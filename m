@@ -1,48 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ty: 0.0.15 -> 0.0.16
-Date: Tue, 10 Feb 2026 22:29:02 +0000
-Message-ID: <489215.c3881081372@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 22:29:38 +0000
+Message-ID: <489215.r3781968001@nixpkgs.nixlore.dev>
 In-Reply-To: <489215@nixpkgs.nixlore.dev>
 References: <489215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489215#issuecomment-3881081372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489215#pullrequestreview-3781968001
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489215`
-Commit: `b1de6d0fccf9b06d80bdbed578f47f9808e72937`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
