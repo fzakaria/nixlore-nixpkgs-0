@@ -1,60 +1,39 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresql: minor version updates
-Date: Tue, 10 Feb 2026 09:37:07 +0000
-Message-ID: <489018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql_14: 14.20 -> 14.21
+Date: Tue, 10 Feb 2026 09:37:08 +0000
+Message-ID: <489018.patch.4fa12916ebb6@nixpkgs.nixlore.dev>
+In-Reply-To: <489018@nixpkgs.nixlore.dev>
+References: <489018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489018/commits/4fa12916ebb6e2e6387491fd5037106dc4b2b0da
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest set of minor version updates.
+Release Notes:
+https://github.com/postgres/postgres/blob/REL_14_STABLE/doc/src/sgml/release-14.sgml
 
-Fixes a bunch of (still unpublished) CVEs:
-- CVE-2026-2003
-- CVE-2026-2004
-- CVE-2026-2005
-- CVE-2026-2006
-- CVE-2026-2007
-
-Release Notes about the CVEs: https://github.com/postgres/postgres/commit/30d2603f5c340133ca03e098fcaa9c242843d5e1
-
-Diff for the CVEs: https://github.com/postgres/postgres/compare/5944beb7398d76f746c9bb32dbca41bd05419925...30d2603f5c340133ca03e098fcaa9c242843d5e1
-
-Full Release Notes:
-- https://github.com/postgres/postgres/blob/REL_18_STABLE/doc/src/sgml/release-18.sgml
-- https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/release-17.sgml
-- https://github.com/postgres/postgres/blob/REL_16_STABLE/doc/src/sgml/release-16.sgml
-- https://github.com/postgres/postgres/blob/REL_15_STABLE/doc/src/sgml/release-15.sgml
-- https://github.com/postgres/postgres/blob/REL_14_STABLE/doc/src/sgml/release-14.sgml
-
-`libpq` will be updated in a [separate PR](https://github.com/NixOS/nixpkgs/pull/489023) to staging. None of the CVEs apply to that, AFAICS.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Security: CVE-2026-2003, CVE-2026-2004, CVE-2026-2005, CVE-2026-2006,
+CVE-2026-2007
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489018
-base-commit: 0dc9e6ebbc14c478916680a08316e5ebc9027990
+ pkgs/servers/sql/postgresql/14.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/14.nix b/pkgs/servers/sql/postgresql/14.nix
+index 4806945ce991..550f9747a66f 100644
+--- a/pkgs/servers/sql/postgresql/14.nix
++++ b/pkgs/servers/sql/postgresql/14.nix
+@@ -1,7 +1,8 @@
+ import ./generic.nix {
+-  version = "14.20";
+-  rev = "refs/tags/REL_14_20";
+-  hash = "sha256-5wWuS78yn1p+ZjlUy5jCf1mLq78D3iI7mWPBVTd1Ufk=";
++  version = "14.21";
++  # rev = "refs/tags/REL_14_21";
++  rev = "eb788b43371849237c61ba2747fc11e96c08d861";
++  hash = "sha256-9uG32BVzXOL2yAJmFVkIvEZJrmI5ToL7ojtivWmufL8=";
+   muslPatches = {
+     disable-test-collate-icu-utf8 = {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
