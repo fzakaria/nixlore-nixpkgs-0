@@ -1,12 +1,12 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] python3Packages.snappy: 3.2 -> 3.3.2, modernise
-Date: Tue, 10 Feb 2026 03:38:55 +0000
-Message-ID: <477313.c3875138037@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 05:40:45 +0000
+Message-ID: <477313.c3875454819@nixpkgs.nixlore.dev>
 In-Reply-To: <477313@nixpkgs.nixlore.dev>
 References: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313#issuecomment-3875138037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313#issuecomment-3875454819
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 477313`
-Commit: [`ce38325631fbcfc15ad6d030667a002babf0826e`](https://github.com/NixOS/nixpkgs/commit/ce38325631fbcfc15ad6d030667a002babf0826e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce38325631fbcfc15ad6d030667a002babf0826e..pull/477313/head))
-Merge: [`5067451cc07414b5ab5a1d68fa1334bc0e28065b`](https://github.com/NixOS/nixpkgs/commit/5067451cc07414b5ab5a1d68fa1334bc0e28065b)
+Commit: [`c460c8d262aa03c7104990aa83fdf0d6309942bf`](https://github.com/NixOS/nixpkgs/commit/c460c8d262aa03c7104990aa83fdf0d6309942bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c460c8d262aa03c7104990aa83fdf0d6309942bf..pull/477313/head))
+Merge: [`5578bee722506546af069d83508674a611a470a7`](https://github.com/NixOS/nixpkgs/commit/5578bee722506546af069d83508674a611a470a7)
 
-Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/21850068054
+Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/21852627849
 
 ---
 ### `x86_64-linux`
