@@ -1,27 +1,24 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 7.4.5 -> 7.4.6
-Date: Tue, 10 Feb 2026 08:18:26 +0000
-Message-ID: <488894.c3876063351@nixpkgs.nixlore.dev>
-In-Reply-To: <488894@nixpkgs.nixlore.dev>
-References: <488894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: 3.3.1 -> 3.3.2
+Date: Tue, 10 Feb 2026 08:18:45 +0000
+Message-ID: <488977.c3876064628@nixpkgs.nixlore.dev>
+In-Reply-To: <488977@nixpkgs.nixlore.dev>
+References: <488977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488894#issuecomment-3876063351
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488977#issuecomment-3876064628
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+While looking into updates, I noticed this comment:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+# between generation of multiple update PRs for each package flavor and manual updates I choose manual updates
+# nixpkgs-update: no auto update
+```
 
-Command: `nixpkgs-review pr 488894`
-Commit: `5e9c02cad4d09f3ab5fffde33ce722ce1f8656e0`
+And suddenly I came up with some idea:
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zabbix-agent2-plugin-postgresql
+To avoid multiple update PRs (one per GPU variant), we can add a `nix-update-script` that pins `attrPath = "nvtopPackages.full"`. That limits nix-update to a single attribute while still updating `build-nvtop.nix`, which is shared by all variants.
