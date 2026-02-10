@@ -1,19 +1,18 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.6.0 -> 1.6.3
-Date: Tue, 10 Feb 2026 17:50:08 +0000
-Message-ID: <486133.r3780599464@nixpkgs.nixlore.dev>
-In-Reply-To: <486133@nixpkgs.nixlore.dev>
-References: <486133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] various: refactor and move to pkgs/by-name
+Date: Tue, 10 Feb 2026 18:06:15 +0000
+Message-ID: <486114.r3780524452@nixpkgs.nixlore.dev>
+In-Reply-To: <486114@nixpkgs.nixlore.dev>
+References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486133#pullrequestreview-3780599464
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114#pullrequestreview-3780524452
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The lilypond refactor is a slightly bigger change, I suggest splitting it up to multiple commits or even into a new PR.
+`openlilylib-fonts` could be also moved to by-name, but not in this PR.
 
-Sorry for the double `nixpkgs-review` missed that I still had the PR number in clipboard when I wanted to do a different PR.
-
-Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
+I tested the update scripts, otherwise looks good.
