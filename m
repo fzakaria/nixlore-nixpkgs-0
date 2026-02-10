@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci: module maintainer review requests; nixos/modules: init `meta.teams`
-Date: Mon, 09 Feb 2026 23:21:29 +0000
-Message-ID: <488014.r3775856246@nixpkgs.nixlore.dev>
-In-Reply-To: <488014@nixpkgs.nixlore.dev>
-References: <488014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixel2svg: fix build, modernise, move to by-name
+Date: Tue, 10 Feb 2026 00:16:27 +0000
+Message-ID: <487923.merged.1770682587@nixpkgs.nixlore.dev>
+In-Reply-To: <487923@nixpkgs.nixlore.dev>
+References: <487923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014#pullrequestreview-3775856246
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as 89d22ccb5af8b54018f2b3e61a404f436a0b0779.
