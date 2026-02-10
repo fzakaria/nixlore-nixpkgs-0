@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.44.0 -> 1.45.0
-Date: Tue, 10 Feb 2026 22:53:10 +0000
-Message-ID: <488824.merged.1770763990@nixpkgs.nixlore.dev>
-In-Reply-To: <488824@nixpkgs.nixlore.dev>
-References: <488824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.mcphub-nvim: init at 6.2.0-unstable-2026-01-18
+Date: Tue, 10 Feb 2026 22:55:18 +0000
+Message-ID: <488779.r3782051070@nixpkgs.nixlore.dev>
+In-Reply-To: <488779@nixpkgs.nixlore.dev>
+References: <488779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488824
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488779#pullrequestreview-3782051070
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 018c964ed78cc7293d3a63f40894a8aa35f38fc2.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
