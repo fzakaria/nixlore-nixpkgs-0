@@ -1,46 +1,136 @@
-From: "qskkk" <qskkk@users.noreply.github.com>
+From: "qskkk" <durand.romain.rd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Feat add git fleet
-Date: Tue, 10 Feb 2026 16:42:13 +0000
-Message-ID: <489137@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] feat(git-fleet): add git fleet package
+Date: Tue, 10 Feb 2026 16:42:14 +0000
+Message-ID: <489137.patch.ee00181677a0@nixpkgs.nixlore.dev>
+In-Reply-To: <489137@nixpkgs.nixlore.dev>
+References: <489137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489137/commits/ee00181677a073e9c1e8418a06db427d5dd7363d
 X-GitHub-Login: qskkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489137
-base-commit: 3d7a70a5bf352b53f0543890dd08f1bb00e1209c
+ pkgs/by-name/gi/git-fleet/package.nix | 111 ++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-fleet/package.nix
+
+diff --git a/pkgs/by-name/gi/git-fleet/package.nix b/pkgs/by-name/gi/git-fleet/package.nix
+new file mode 100644
+index 000000000000..af4104b23ea0
+--- /dev/null
++++ b/pkgs/by-name/gi/git-fleet/package.nix
+@@ -0,0 +1,111 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  installShellFiles,
++  testers,
++  versionCheckHook,
++  git-fleet,
++}:
++
++stdenv.mkDerivation (finalAttrs: 
++let
++  # Map platform to release info
++  platformMap = {
++    "x86_64-linux" = {
++      name = "linux-amd64";
++      hash = "sha256-7+0OkWxNnzj8EpzL10LnHMbhO5EF8uhzlmmL9Klfl+E=";
++    };
++    "aarch64-linux" = {
++      name = "linux-arm64"; 
++      hash = "sha256-hvkGRqn0Lm5Ch3L+2lcQcSO9LWmmAkIQQQ8vm+GKS88=";
++    };
++    "x86_64-darwin" = {
++      name = "darwin-amd64";
++      hash = "sha256-D4NAQBLXJSLxb4gZn4HcyRfq/hznbpCm+kzyZXQzMHo=";
++    };
++    "aarch64-darwin" = {
++      name = "darwin-arm64";
++      hash = "sha256-E/HrQ3ovhlR91Bjvq4654MzZaWYF8wdC9ChcEulsPiU=";
++    };
++  };
++  
++  platformInfo = platformMap.${stdenv.hostPlatform.system} or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
++in
++{
++  pname = "git-fleet";
++  version = "2.4.2";
++
++  src = fetchurl {
++    url = "https://github.com/qskkk/git-fleet/releases/download/v${finalAttrs.version}/git-fleet-v${finalAttrs.version}-${platformInfo.name}.tar.gz";
++    hash = platformInfo.hash;
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++    
++    mkdir -p $out/bin
++    cp gf $out/bin/
++    chmod +x $out/bin/gf
++    
++    runHook postInstall
++  '';
++
++  versionCheckProgram = "${placeholder "out"}/bin/gf";
++  versionCheckProgramArg = "--version";
++  versionCheckPhase = ''
++    runHook preInstallCheck
++
++    $versionCheckProgram $versionCheckProgramArg
++    
++    runHook postInstallCheck
++  '';
++  doInstallCheck = true;
++
++  passthru = {
++    tests = {
++      version = testers.testVersion {
++        package = git-fleet;
++        command = "gf --version";
++      };
++    };
++  };
++
++  meta = {
++    description = "Powerful command-line tool for managing multiple Git repositories";
++    longDescription = ''
++      GitFleet is a high-performance command-line tool written in Go that helps 
++      developers efficiently manage multiple Git repositories from a single place. 
++      Built with concurrency in mind, GitFleet leverages Go's powerful goroutines 
++      to parallelize operations across repositories, dramatically reducing execution 
++      time for bulk operations.
++      
++      Designed for teams, DevOps engineers, and power users working across many 
++      projects, GitFleet excels at handling large repository fleets with 
++      lightning-fast parallel execution. Whether you're performing status checks, 
++      pulling updates, or running custom commands across hundreds of repositories, 
++      GitFleet's concurrent architecture ensures optimal performance and resource 
++      utilization.
++      
++      The tool provides both an intuitive interactive interface and powerful 
++      command-line operations, making it easy to coordinate complex workflows 
++      across distributed development environments while maintaining peak efficiency.
++    '';
++    homepage = "https://github.com/qskkk/git-fleet";
++    changelog = "https://github.com/qskkk/git-fleet/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ]; # Add your maintainer name here
++    mainProgram = "gf";
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++  };
++})
