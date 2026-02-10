@@ -1,19 +1,77 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ncspot: 1.3.2 -> 1.3.3
-Date: Tue, 10 Feb 2026 10:49:41 +0000
-Message-ID: <489033.r3778210711@nixpkgs.nixlore.dev>
-In-Reply-To: <489033@nixpkgs.nixlore.dev>
-References: <489033@nixpkgs.nixlore.dev>
+Subject: firefly-iii: Wrong language
+Date: Tue, 10 Feb 2026 10:53:32 +0000
+Message-ID: <489039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489033#pullrequestreview-3778210711
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489039
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Build locally and runs. Still some issues with the api, but that might be due to my account and/or the program, not the build.
+- Unstable (26.05)
 
-Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
+### Describe the bug
+
+When I set `services.firefly-iii.settings.DEFAULT_LANGUAGE = "de_DE";` the website is in english. I have also a Debian server with installed Firefly (version 6.4.16) and set `DEFAULT_LANGUAGE=de_DE` there is the website in german.
+Also I can see the correct value in the maintenance.sh script.
+
+### Steps to reproduce
+
+Setup Firefly in german (maybe other languages also don't work).
+
+### Expected behaviour
+
+Respect the choosen language
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.4-2-pve, NixOS, 26.05 (Yarara), 26.05.20260203.e6eae2e`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+@savyajha @PatrickDaG
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489039
