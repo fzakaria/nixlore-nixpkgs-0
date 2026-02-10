@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kustomize: 5.8.0 -> 5.8.1
-Date: Tue, 10 Feb 2026 01:20:06 +0000
-Message-ID: <488918.patch.c630f6dd8d39@nixpkgs.nixlore.dev>
-In-Reply-To: <488918@nixpkgs.nixlore.dev>
-References: <488918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.kmscon: improve term test
+Date: Tue, 10 Feb 2026 01:22:42 +0000
+Message-ID: <488919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488918/commits/c630f6dd8d39efe69ae2e00476b8e593028c9d11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488919
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kustomize/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Now, when $TERM is not xterm-256color, it can fail immediately instead of waiting.
+## Things done
 
-diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-index 3867f78ad12d..0a7bf8f797a1 100644
---- a/pkgs/development/tools/kustomize/default.nix
-+++ b/pkgs/development/tools/kustomize/default.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kustomize";
--  version = "5.8.0";
-+  version = "5.8.1";
- 
-   ldflags =
-     let
-@@ -26,13 +26,13 @@ buildGoModule (finalAttrs: {
-     owner = "kubernetes-sigs";
-     repo = "kustomize";
-     rev = "kustomize/v${finalAttrs.version}";
--    hash = "sha256-BOM0m/bigELUf6xHjLbI8wzSscF0lhwCjIxa87xBbWM=";
-+    hash = "sha256-IFof+h6GBlI19ygufNvQ6HgwGbmS0xR5CmrFafknHf0=";
-   };
- 
-   # avoid finding test and development commands
-   modRoot = "kustomize";
-   proxyVendor = true;
--  vendorHash = "sha256-kwvfxHXL189PSK7+PnOr+1TSjuX3uHkV4VnG3gSW5v0=";
-+  vendorHash = "sha256-0nlI8QmZCzSZXlQKs5ZkAwrRMKaQUoFpDuj60gURlf8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488919
+base-commit: bf012c10c3ff414b72807970d86c37c8c7dfa2cb
