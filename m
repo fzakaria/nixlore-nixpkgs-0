@@ -1,51 +1,64 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
-Date: Tue, 10 Feb 2026 11:21:41 +0000
-Message-ID: <489040.c3876999658@nixpkgs.nixlore.dev>
-In-Reply-To: <489040@nixpkgs.nixlore.dev>
-References: <489040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foomatic-db: 0-unstable-2026-01-13 -> 0-unstable-2026-02-09
+Date: Tue, 10 Feb 2026 11:23:11 +0000
+Message-ID: <489046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#issuecomment-3876999658
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489046
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn I'm sorry about the breakage you experienced... I tested what you suggested here and it made `graphest` 1.8.2 fail (see the diff written in the [commit message](https://github.com/NixOS/nixpkgs/commit/366191a9d10d599b984a38e5a3825617a9ea40fc.patch) of https://github.com/NixOS/nixpkgs/pull/488109, also given below.
+The only change https://github.com/OpenPrinting/foomatic-db/pull/58 "is limited strictly to metadata corrections and does not modify PPD generation or driver behavior."  I have confirmed that.
 
-`graphest` diff reproducing the error
-```diff
-diff --git i/pkgs/by-name/gr/graphest/package.nix w/pkgs/by-name/gr/graphest/package.nix
-index 2c6093b385d2..d8f54103a8fc 100644
---- i/pkgs/by-name/gr/graphest/package.nix
-+++ w/pkgs/by-name/gr/graphest/package.nix
-@@ -23,14 +23,13 @@
+## Things done
 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "graphest";
--  # 1.8.2 cannot build due to https://github.com/NixOS/nixpkgs/issues/483500
--  version = "1.8.2-unstable-2026-01-21";
-+  version = "1.8.2";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-   src = fetchFromGitHub {
-     owner = "unageek";
-     repo = "graphest";
--    rev = "2bcb478acd40a1174606e51f4affeca56446c9f6";
--    hash = "sha256-+onb21xb8nhEKIL/B8sNufWaPVhABnpU3uIyRn4ISWQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cFcakTi2SRogz3pge4gxhfowjNwhS1G3QT32N7MFIdw=";
-   };
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-   patches = [
-@@ -65,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-krpJflsoUPIzhdtyQu3WmapM4C63adwOq2Q6inUa3Xk=";
-+    hash = "sha256-3lh1yx2wJyYKkSGx1zMzHBdAZzMj+k0VcKBa4Mf8DAU=";
-   };
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+## `nixpkgs-review` result
 
-```
-Do you maybe have an idea for a solution that will satisfy us both? In the worst case, we can revert #488109 completely since currently the `graphest` derivation is working with and without this PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `aee838e2e0ce4a9bfdce7bc5e278462b8f750110`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- foomatic-db
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489046
+base-commit: f7e442cbe44f5f53e9b8d84ab9b9c1176d0ff493
