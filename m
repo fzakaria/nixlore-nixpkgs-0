@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.51.0 -> 0.52.0
-Date: Tue, 10 Feb 2026 18:51:26 +0000
-Message-ID: <489165.patch.531603423780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.51.0 -> 0.52.0
+Date: Tue, 10 Feb 2026 18:54:20 +0000
+Message-ID: <489165.r3780903626@nixpkgs.nixlore.dev>
 In-Reply-To: <489165@nixpkgs.nixlore.dev>
 References: <489165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489165/commits/531603423780feb6c99e838d21cea07e168dcc51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489165#pullrequestreview-3780903626
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 07e4e672c0f9..0d1b31a0a266 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.51.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-Id1HPBJoeNBknuxiAyRSAay89jPaXGHgUe1s4LzrXhc=";
-+    hash = "sha256-UvYM+j26qIe5yQNp0ttEvdrEoYFDvWY6xFGS0bMFXT4=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-VdF6nUTubF08VfGMHkq9iOvX1UiXOsWck481NgxwzY0=";
-+  cargoHash = "sha256-gzaRZys2F9fyv0Q0gAAg3UdxF9rMMI6+lzZPhnrVC00=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+Changes look ok. Ran nixpkgs-review that will merge on success.
+
+Reviewed-by: cybardev <cybardev@users.noreply.github.com>
