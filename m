@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbutil: migrate to by-name
-Date: Tue, 10 Feb 2026 16:43:06 +0000
-Message-ID: <488835.rc2789085394@nixpkgs.nixlore.dev>
-In-Reply-To: <488835.rc2785210972@nixpkgs.nixlore.dev>
-References: <488835@nixpkgs.nixlore.dev> <488835.rc2785210972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.3.0 -> 3.3.2
+Date: Tue, 10 Feb 2026 16:44:46 +0000
+Message-ID: <488935.c3879260431@nixpkgs.nixlore.dev>
+In-Reply-To: <488935@nixpkgs.nixlore.dev>
+References: <488935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488835#discussion_r2789085394
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488935#issuecomment-3879260431
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mb/mbutil/package.nix b/pkgs/by-name/mb/mbutil/package.nix
-> @@ -20,10 +18,11 @@ buildPythonApplication rec {
-> [...]
->  
-> -  build-system = [ setuptools ];
-> +  build-system = [ python3Packages.setuptools ];
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
->    enabledTestPaths = [ "test/test.py" ];
-> +  disabledTests = [ "test_utf8grid_disk_to_mbtiles" ];
-
-added
+pre release
