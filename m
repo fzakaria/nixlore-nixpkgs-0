@@ -1,45 +1,40 @@
-From: "Electria" <117232210+Elec3137@users.noreply.github.com>
+From: "Elec3137" <elec3137@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos-rebuild-ng: adapt to general diff_closures
-Date: Tue, 10 Feb 2026 20:54:39 +0000
-Message-ID: <489208.patch.c1e16f898e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos-rebuild-ng: align condition for no-op warning with relaxed diff_closures call
+Date: Tue, 10 Feb 2026 20:54:40 +0000
+Message-ID: <489208.patch.388d8d23cd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <489208@nixpkgs.nixlore.dev>
 References: <489208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208/commits/c1e16f898e73574891eecab69537a864fbc56ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208/commits/388d8d23cd7ccb08f6b365ca39d806c678281fe2
 X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also adds a check and warning for if the current_config is missing
-
-Co-authored-by: Thiago Kenji Okada <thiagokokada@gmail.com>
 ---
- .../nixos-rebuild-ng/src/nixos_rebuild/services.py  | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py     | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index 95ff0bede090..2a49084c6f85 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -321,13 +321,12 @@ def build_and_activate_system(
-             grouped_nix_args=grouped_nix_args,
-         )
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index 29e05617d60d..814d6c481c2f 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -266,10 +266,16 @@ def parse_args(
+         parser_warn("--no-build-nix is deprecated, we do not build nix anymore")
  
--    if args.diff and args.action in (
--        Action.SWITCH.value,
--        Action.BOOT.value,
--        Action.BUILD.value,
+     if args.diff and args.action not in (
++        # case for calling build_and_activate_system
++        # except excluding DRY_BUILD and DRY_ACTIVATE,
++        # in which --diff is uniquely a no-op
+         Action.SWITCH.value,
+         Action.BOOT.value,
++        Action.TEST.value,
+         Action.BUILD.value,
 -        Action.TEST.value
--    ):
--        nix.diff_closures(path_to_config)
-+    current_config = Path("/run/current-system")
-+    if args.diff:
-+        if current_config.exists():
-+            nix.diff_closures(current_config=current_config, new_config=path_to_config, target_host=target_host)
-+        else:
-+            logger.warn(f"missing '{str(current_config)}', skipping configuration diff...")
++        Action.BUILD_IMAGE.value,
++        Action.BUILD_VM.value,
++        Action.BUILD_VM_WITH_BOOTLOADER.value,
+     ):
+         parser_warn(f"--diff is a no-op with '{args.action}'")
  
-     _activate_system(
-         path_to_config=path_to_config,
