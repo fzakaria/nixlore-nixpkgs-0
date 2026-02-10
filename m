@@ -1,48 +1,30 @@
-From: "hnefatl" <hnefatl@users.noreply.github.com>
+From: "Keith Collister" <hnefatl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Propagate errors from nvidia-container-toolkit-cdi-generator
-Date: Tue, 10 Feb 2026 21:38:52 +0000
-Message-ID: <489218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-container-toolkit: propagate subprocess failures
+Date: Tue, 10 Feb 2026 21:38:53 +0000
+Message-ID: <489218.patch.9b3676d105a2@nixpkgs.nixlore.dev>
+In-Reply-To: <489218@nixpkgs.nixlore.dev>
+References: <489218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489218/commits/9b3676d105a2f3beebab28c16cd4665b75daa76c
 X-GitHub-Login: hnefatl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Propagate failures from subprocesses of `nvidia-container-toolkit-cdi-generator.service` to ensure the systemd unit  fails. Otherwise this can fail silently, creating an empty JSON file and complicating debugging.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489218
-base-commit: 0e57f0ebe57769b5a75cef09d21debcab4063222
+ .../services/hardware/nvidia-container-toolkit/cdi-generate.nix  | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
+index 801750e67312..2938ee0802c2 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
+@@ -27,6 +27,7 @@ let
+ in
+ writeScriptBin "nvidia-cdi-generator" ''
+   #! ${runtimeShell}
++  set -e -u -o pipefail
+ 
+   function cdiGenerate {
+     ${lib.getExe' nvidia-container-toolkit "nvidia-ctk"} cdi generate \
