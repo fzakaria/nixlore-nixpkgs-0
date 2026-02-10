@@ -1,15 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apache-airflow: 3.1.6 -> 3.1.7
-Date: Tue, 10 Feb 2026 15:27:08 +0000
-Message-ID: <487221.c3878519609@nixpkgs.nixlore.dev>
-In-Reply-To: <487221@nixpkgs.nixlore.dev>
-References: <487221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
+Date: Tue, 10 Feb 2026 15:30:38 +0000
+Message-ID: <487497.c3878556658@nixpkgs.nixlore.dev>
+In-Reply-To: <487497@nixpkgs.nixlore.dev>
+References: <487497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487221#issuecomment-3878519609
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3878556658
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther can you please take a look? I modified the update script of `apache-airlfow` to update subpackages' pnpm hashes as well (using `nix-update`), tested on 3.1.6 -> 3.1.7 locally.
+> systemd-cryptsetup doesn’t have a --token-only mode and will always prompt for a passphrase, so it simply can’t handle this scenario.
+
+Is there an upstream bug about this, or is a result of some of our packaging? This sounds like a serious limitation.
