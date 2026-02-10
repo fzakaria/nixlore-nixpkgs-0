@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharpier: 1.2.5 -> 1.2.6
-Date: Tue, 10 Feb 2026 14:45:29 +0000
-Message-ID: <489022.r3779442924@nixpkgs.nixlore.dev>
-In-Reply-To: <489022@nixpkgs.nixlore.dev>
-References: <489022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 5.3.4 -> 5.3.5
+Date: Tue, 10 Feb 2026 14:49:44 +0000
+Message-ID: <489034.c3878161314@nixpkgs.nixlore.dev>
+In-Reply-To: <489034@nixpkgs.nixlore.dev>
+References: <489034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489022#pullrequestreview-3779442924
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489034#issuecomment-3878161314
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to trigger merge
+@ofborg test pdns-recursor.tests
