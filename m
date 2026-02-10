@@ -1,71 +1,52 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nettika-cat" <nettika-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvtop: 3.3.1 -> 3.3.2
-Date: Tue, 10 Feb 2026 07:57:21 +0000
-Message-ID: <488977.c3875977205@nixpkgs.nixlore.dev>
-In-Reply-To: <488977@nixpkgs.nixlore.dev>
-References: <488977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cavif: init at 1.6.0
+Date: Tue, 10 Feb 2026 08:03:16 +0000
+Message-ID: <488987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488977#issuecomment-3875977205
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488987
+X-GitHub-Login: nettika-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add a package for [cavif](https://lib.rs/cavif)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Adapted from [NUR](https://github.com/nix-community/nur-combined/blob/main/repos/AndrewKvalheim/packages/cavif.nix)
 
-Command: `nixpkgs-review pr 488977`
-Commit: [`86ca0e7ab3b00ff1413cd0afdce7131630508e38`](https://github.com/NixOS/nixpkgs/commit/86ca0e7ab3b00ff1413cd0afdce7131630508e38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86ca0e7ab3b00ff1413cd0afdce7131630508e38..pull/488977/head))
-Merge: [`26db435a7393c2ab2db7c3e952822ec23eca9797`](https://github.com/NixOS/nixpkgs/commit/26db435a7393c2ab2db7c3e952822ec23eca9797)
+The source repo does not commit a Cargo.lock, and GitHub releases seem to be behind crates.io releases. So I stuck with fetchCrate like the NUR package. The downside of this is that the /tests directory is not available for use in passthru.tests, which would have been handy for the image conversion smoketest; instead I'm leveraging nixos-icons.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21856226263
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 11 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- nvtopPackages.amd
-- nvtopPackages.enflame
-- nvtopPackages.full
-- nvtopPackages.intel
-- nvtopPackages.metax
-- nvtopPackages.msm
-- nvtopPackages.nvidia
-- nvtopPackages.panfrost
-- nvtopPackages.panthor
-- nvtopPackages.rockchip
-- nvtopPackages.v3d
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- nvtopPackages.amd
-- nvtopPackages.enflame
-- nvtopPackages.full
-- nvtopPackages.intel
-- nvtopPackages.metax
-- nvtopPackages.msm
-- nvtopPackages.nvidia
-- nvtopPackages.panfrost
-- nvtopPackages.panthor
-- nvtopPackages.rockchip
-- nvtopPackages.v3d
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nvtopPackages.full (nvtopPackages.apple)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nvtopPackages.full (nvtopPackages.apple)
+GitHub: https://github.com/NixOS/nixpkgs/pull/488987
+base-commit: 0e57f0ebe57769b5a75cef09d21debcab4063222
