@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sinrohit-desco" <sinrohit-desco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 29.2.0 -> 29.2.1
-Date: Tue, 10 Feb 2026 12:46:12 +0000
-Message-ID: <489069.patch.78fa37bbd40e@nixpkgs.nixlore.dev>
-In-Reply-To: <489069@nixpkgs.nixlore.dev>
-References: <489069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ldap3: add optional support for GSSAPI
+Date: Tue, 10 Feb 2026 12:46:42 +0000
+Message-ID: <489070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489069/commits/78fa37bbd40e1d6143ba9f58af79a3fc804673a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489070
+X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR adds enables to build packages with gssapi support for python package `ldap3`
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 935e5ab09084..ec1bd9569ea6 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -437,12 +437,12 @@ in
- 
-   docker_29 =
-     let
--      version = "29.2.0";
-+      version = "29.2.1";
-     in
-     callPackage dockerGen {
-       inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-GbXPe8DlhV4WnwJO8OVAdbXZ18IOUlXszenMGvPvSMQ=";
-+      cliHash = "sha256-9foA1MThtq1sQnwki+cxPuU1dZbukOgdMg99Z1EElxk=";
-       mobyRev = "docker-v${version}";
-       mobyHash = "sha256-Uilc5cxKuctSkjVxY3R5aezlmGHhLhHY4opVkTYRVIY=";
-       runcRev = "v1.3.4";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489070
+base-commit: 9ec540b228fee89957fa6320af21494ac38244c9
