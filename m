@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ia-writer-quattro: unstable-2023-06-16 -> 0-unstable-2023-06-16
-Date: Fri, 30 Jan 2026 22:48:30 +0000
-Message-ID: <426314.closed.1769813310@nixpkgs.nixlore.dev>
-In-Reply-To: <426314@nixpkgs.nixlore.dev>
-References: <426314@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.aqua / jetbrains.writerside: Remove
+Date: Tue, 10 Feb 2026 11:33:11 +0000
+Message-ID: <426427.c3877049738@nixpkgs.nixlore.dev>
+In-Reply-To: <426427@nixpkgs.nixlore.dev>
+References: <426427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426314
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426427#issuecomment-3877049738
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed via #466331
