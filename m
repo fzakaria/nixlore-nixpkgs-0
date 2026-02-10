@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.20 -> 1.12.21
-Date: Tue, 10 Feb 2026 23:19:26 +0000
-Message-ID: <489245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-box: 1.12.20 -> 1.12.21
+Date: Tue, 10 Feb 2026 23:19:27 +0000
+Message-ID: <489245.patch.b1e0b19100a7@nixpkgs.nixlore.dev>
+In-Reply-To: <489245@nixpkgs.nixlore.dev>
+References: <489245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489245/commits/b1e0b19100a7159ea9699b191abe06fda745bc87
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489008.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e042ef09e0e838469a874fa37656b4dd65a2986b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489245
-base-commit: f1accb738162ab1d88a248d5e057313ec00f9c34
+ pkgs/by-name/si/sing-box/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index adae60a5104b..5c9effac3bb5 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+-  version = "1.12.20";
++  version = "1.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HYm4DMrCCQi+OInZPfezL0imy9jOLPa45sSpSWn2xgs=";
++    hash = "sha256-glBNYPgjXt2xd3MehiNe8W0OXEigsuhVVbEZ7QRDhDI=";
+   };
+ 
+-  vendorHash = "sha256-Fw03Lf8F7fFpoHwG+/3dkFUIrY9eyd7rgvgXflaMLKw=";
++  vendorHash = "sha256-CSAXPvXMUwD08fsp66vr1pA4Wxy0rY2cEJU1Pl0mdUA=";
+ 
+   tags = [
+     "with_quic"
