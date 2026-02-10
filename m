@@ -1,27 +1,15 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-source: init
-Date: Mon, 09 Feb 2026 22:17:11 +0000
-Message-ID: <482877.rc2784799018@nixpkgs.nixlore.dev>
-In-Reply-To: <482877.rc2780306056@nixpkgs.nixlore.dev>
-References: <482877@nixpkgs.nixlore.dev> <482877.rc2780306056@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.25.10_=E2=86=92_0.26.3?=
+Date: Tue, 10 Feb 2026 00:22:46 +0000
+Message-ID: <482787.c3874612020@nixpkgs.nixlore.dev>
+In-Reply-To: <482787@nixpkgs.nixlore.dev>
+References: <482787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#discussion_r2784799018
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482787#issuecomment-3874612020
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch b/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch
-> @@ -0,0 +1,58 @@
-> [...]
-> +--- a/build/toolchain/linux/BUILD.gn
-> ++++ b/build/toolchain/linux/BUILD.gn
-> +@@ -63,7 +63,7 @@ template("gcc_toolchain_suite") {
-> + }
-> + 
-> + gcc_toolchain_suite("arm") {
-> +-  prefix = "arm-linux-gnueabihf-"
-> ++  prefix = ""
-
-This patch only fixes non-cross cases; using gn-args instead would be better.
+@eldritch-cookie yea gh was having a lot of issues today, if you amend your commit w/ no changes and force push it should rerun ci
