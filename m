@@ -1,49 +1,53 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xtr: init at 0.1.11
-Date: Tue, 10 Feb 2026 04:03:08 +0000
-Message-ID: <488941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xtr: init at 0.1.11
+Date: Tue, 10 Feb 2026 04:03:09 +0000
+Message-ID: <488941.patch.fed103dcf906@nixpkgs.nixlore.dev>
+In-Reply-To: <488941@nixpkgs.nixlore.dev>
+References: <488941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488941/commits/fed103dcf906aa9cfc368cb6681c71ed2c969a81
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This commit adds xtr to nixpkgs.
-xtr is used for rust packages using gettext during development. This tool was needed when using cargo-i18n.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+xtr is used for rust packages using gettext during development.
+This tool was needed when using cargo-i18n.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488941
-base-commit: d28d0b3ad0f185be7b76caf9d89b40d42f08caac
+ pkgs/by-name/xt/xtr/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/xt/xtr/package.nix
+
+diff --git a/pkgs/by-name/xt/xtr/package.nix b/pkgs/by-name/xt/xtr/package.nix
+new file mode 100644
+index 000000000000..2805b788227c
+--- /dev/null
++++ b/pkgs/by-name/xt/xtr/package.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xtr";
++  version = "0.1.11";
++
++  src = fetchCrate {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-ouuctuXZp97OWfM8IfJUMG9WdVji6WCGD2L5mXWHs/I=";
++  };
++
++  cargoHash = "sha256-1nqFGYbW8d4I+H2yyD/cyUE0UmYpYgy5pQ/0aDKpP5w=";
++
++  meta = {
++    description = "Extract strings from a rust crate to be translated with gettext";
++    homepage = "https://crates.io/crates/xtr";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ pineapplehunter ];
++    mainProgram = "xtr";
++  };
++})
