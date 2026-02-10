@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sratoolkit 3.2.1 -> 3.3.0
-Date: Tue, 10 Feb 2026 09:37:29 +0000
-Message-ID: <489019.r3777829551@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 09:39:02 +0000
+Message-ID: <489019.closed.1770716342@nixpkgs.nixlore.dev>
 In-Reply-To: <489019@nixpkgs.nixlore.dev>
 References: <489019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489019#pullrequestreview-3777829551
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `master` instead.
+Closed without merging.
