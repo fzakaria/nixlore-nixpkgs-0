@@ -1,25 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: factorize remote-server executable name
-Date: Tue, 10 Feb 2026 10:58:16 +0000
-Message-ID: <489013.rc2787270237@nixpkgs.nixlore.dev>
-In-Reply-To: <489013.rc2787257146@nixpkgs.nixlore.dev>
-References: <489013@nixpkgs.nixlore.dev> <489013.rc2787257146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diskgraph: init at 0-unstable-2025-11-13
+Date: Tue, 10 Feb 2026 10:59:45 +0000
+Message-ID: <488944.rc2787278942@nixpkgs.nixlore.dev>
+In-Reply-To: <488944.patch.c3e8209d5909@nixpkgs.nixlore.dev>
+References: <488944@nixpkgs.nixlore.dev> <488944.patch.c3e8209d5909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489013#discussion_r2787270237
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488944#discussion_r2787278942
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -50,7 +50,11 @@ assert withGLES -> stdenv.hostPlatform.isLinux;
->  
->  let
->    channel = "stable";
-> +  version = "0.221.5";
+> diff --git a/pkgs/by-name/di/diskgraph/package.nix b/pkgs/by-name/di/diskgraph/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +}:
 > +
->    executableName = "zeditor";
-> +  remoteServerExecutableName = "zed-remote-server-${channel}-${version}+${channel}";
+> +stdenv.mkDerivation {
+> +  pname = "diskgraph";
+> +  version = "unstable-2025-11-13";
 
-Sure! I pushed an update.
+```suggestion
+  version = "0-unstable-2025-11-13";
+```
+For new packages, the version must start with a digit.
