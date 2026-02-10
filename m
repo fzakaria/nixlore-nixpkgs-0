@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] kanidm_1_8: 1.8.5 -> 1.8.6
-Date: Tue, 10 Feb 2026 14:41:26 +0000
-Message-ID: <489108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm_1_8: 1.8.5 -> 1.8.6
+Date: Tue, 10 Feb 2026 14:41:27 +0000
+Message-ID: <489108.patch.49f092c014d8@nixpkgs.nixlore.dev>
+In-Reply-To: <489108@nixpkgs.nixlore.dev>
+References: <489108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489108/commits/49f092c014d8f473b2bb781c06ff14fafd59d734
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #488952.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.8.6
+(cherry picked from commit 8a3b6dd6a8124f72546f244e03db7e634a8797bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489108
-base-commit: 606cd72aaa33b3528a77dd667915099b6d1eb60d
+ pkgs/servers/kanidm/1_8.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/1_8.nix b/pkgs/servers/kanidm/1_8.nix
+index 8f2d586cc91c..f6b401d06c62 100644
+--- a/pkgs/servers/kanidm/1_8.nix
++++ b/pkgs/servers/kanidm/1_8.nix
+@@ -1,5 +1,5 @@
+ import ./generic.nix {
+-  version = "1.8.5";
+-  hash = "sha256-lJX/eObXi468iFOzeFjAnNkPiQ8VbBnfqD1518LDm2s=";
+-  cargoHash = "sha256-LjlXd2zJ2eXr/dyCsbwlzv3Qntg2b0mudtWGtc0V7Lc=";
++  version = "1.8.6";
++  hash = "sha256-+NZs8HHHmWGmlNNymIlbV7E28RiaGLmvtZkCWZJQvMk=";
++  cargoHash = "sha256-NKCQRIxvWAT5saMO85noYZtm7h0OPFhWFqudvkQPYTE=";
+ }
