@@ -1,73 +1,71 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psysh: refactor
-Date: Tue, 10 Feb 2026 07:56:31 +0000
-Message-ID: <488986.patch.1343bd5dfacc@nixpkgs.nixlore.dev>
-In-Reply-To: <488986@nixpkgs.nixlore.dev>
-References: <488986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: 3.3.1 -> 3.3.2
+Date: Tue, 10 Feb 2026 07:57:21 +0000
+Message-ID: <488977.c3875977205@nixpkgs.nixlore.dev>
+In-Reply-To: <488977@nixpkgs.nixlore.dev>
+References: <488977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488986/commits/1343bd5dfaccfafa0f40083755ac0656f2e6f228
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488977#issuecomment-3875977205
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove a need for composerVendor
----
- pkgs/by-name/ps/psysh/package.nix | 33 ++++++++-----------------------
- 1 file changed, 8 insertions(+), 25 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ps/psysh/package.nix b/pkgs/by-name/ps/psysh/package.nix
-index 71b4f2a0e422..eae0ff6b9f10 100644
---- a/pkgs/by-name/ps/psysh/package.nix
-+++ b/pkgs/by-name/ps/psysh/package.nix
-@@ -4,41 +4,24 @@
-   php,
-   versionCheckHook,
- }:
--
--let
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "psysh";
-   version = "0.12.19";
- 
-   src = fetchFromGitHub {
-     owner = "bobthecow";
-     repo = "psysh";
--    tag = "v${version}";
--    hash = "sha256-Gdye6+fdqqxgHqq79XJgSkywP1IMMAIVexh0kEol0Jw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-j2AcpbptbsdK/GOIuglMBwklTZSAEa8oD7g/H9oibUo=";
-     forceFetchGit = true;
--  };
--in
--php.buildComposerProject2 (finalAttrs: {
--  inherit
--    pname
--    version
--    src
--    ;
--
--  composerVendor = php.mkComposerVendor {
--    inherit
--      src
--      version
--      pname
--      ;
--
--    preConfigure = ''
--      cp build/composer.json .
--      cp build/composer.lock .
-+    postFetch = ''
-+      cp $out/build/composer.json $out/
-+      cp $out/build/composer.lock $out/
-     '';
--
--    vendorHash = "sha256-MbYMFQVUmRAV7qttJBEJxzimeFIA0K8wbrwC9yDirf8=";
-   };
- 
-+  vendorHash = "sha256-MbYMFQVUmRAV7qttJBEJxzimeFIA0K8wbrwC9yDirf8=";
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488977`
+Commit: [`86ca0e7ab3b00ff1413cd0afdce7131630508e38`](https://github.com/NixOS/nixpkgs/commit/86ca0e7ab3b00ff1413cd0afdce7131630508e38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86ca0e7ab3b00ff1413cd0afdce7131630508e38..pull/488977/head))
+Merge: [`26db435a7393c2ab2db7c3e952822ec23eca9797`](https://github.com/NixOS/nixpkgs/commit/26db435a7393c2ab2db7c3e952822ec23eca9797)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21856226263
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- nvtopPackages.amd
+- nvtopPackages.enflame
+- nvtopPackages.full
+- nvtopPackages.intel
+- nvtopPackages.metax
+- nvtopPackages.msm
+- nvtopPackages.nvidia
+- nvtopPackages.panfrost
+- nvtopPackages.panthor
+- nvtopPackages.rockchip
+- nvtopPackages.v3d
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- nvtopPackages.amd
+- nvtopPackages.enflame
+- nvtopPackages.full
+- nvtopPackages.intel
+- nvtopPackages.metax
+- nvtopPackages.msm
+- nvtopPackages.nvidia
+- nvtopPackages.panfrost
+- nvtopPackages.panthor
+- nvtopPackages.rockchip
+- nvtopPackages.v3d
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nvtopPackages.full (nvtopPackages.apple)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nvtopPackages.full (nvtopPackages.apple)
