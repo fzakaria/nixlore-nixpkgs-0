@@ -1,34 +1,27 @@
-From: "xdadrm" <xdadrm@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miktex: 25.04 -> 25.12
-Date: Tue, 10 Feb 2026 11:15:30 +0000
-Message-ID: <479302.c3876973081@nixpkgs.nixlore.dev>
-In-Reply-To: <479302@nixpkgs.nixlore.dev>
-References: <479302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] wayvr: init at 26.1.2
+Date: Tue, 10 Feb 2026 12:30:47 +0000
+Message-ID: <479448.c3877306195@nixpkgs.nixlore.dev>
+In-Reply-To: <479448@nixpkgs.nixlore.dev>
+References: <479448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479302#issuecomment-3876973081
-X-GitHub-Login: xdadrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479448#issuecomment-3877306195
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this PR (25.04 continues to work) , I observe pdflatex crashes when processing any .tex files. 
+## `nixpkgs-review` result
 
-Installing the previous package or switching to texlive fixes the issue for me, but I wanted to give a heads-up, in case it's not just 'me' :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 479448`
+Commit: `5168d2cab944d38bb0d8a24ec62cd4bd4ace4dc9`
 
-```
-pdflatex /tmp/tmp_thankyou.tex
+---
+### `x86_64-linux`
 
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
- restricted \write18 enabled.
-Segmentation fault         (core dumped) pdflatex /tmp/tmp_thankyou.tex
-```
+  :white_check_mark: 1 package built:
 
-dmesg:
-```
-[50220.015394] traps: pdflatex[21850] general protection fault ip:560274806e11 sp:7fff9ac34ac0 error:0 in miktex-pdftex[91e11,5602747d9000+186000]
-[50335.137891] traps: miktex-pdftex[21977] general protection fault ip:7f0e63aadf4c sp:7ffec89f0c78 error:0 in libmiktex-texmf.so.4.8.0[17f4c,7f0e63aa5000+37000]
-[50345.741474] traps: pdflatex[22004] general protection fault ip:56165c390e11 sp:7fff5d30c470 error:0 in miktex-pdftex[91e11,56165c363000+186000]
-[50353.454063] traps: pdflatex[22036] general protection fault ip:563bd4e8fe11 sp:7ffde2d6aad0 error:0 in miktex-pdftex[91e11,563bd4e62000+186000]
-```
+- wayvr
