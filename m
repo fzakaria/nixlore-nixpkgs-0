@@ -1,121 +1,86 @@
-From: "fschn90" <79014934+fschn90@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos: introduce a service for prometheus-adguard-exporter
-Date: Tue, 10 Feb 2026 16:02:31 +0000
-Message-ID: <489129.patch.7e94f6e1e699@nixpkgs.nixlore.dev>
-In-Reply-To: <489129@nixpkgs.nixlore.dev>
-References: <489129@nixpkgs.nixlore.dev>
+Subject: Build failure: djgpp_i686
+Date: Tue, 10 Feb 2026 16:02:35 +0000
+Message-ID: <489130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489129/commits/7e94f6e1e699c491a1382ba7b79e31ec376f5701
-X-GitHub-Login: fschn90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489130
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2605.section.md   |  2 +
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/adguard.nix          | 69 +++++++++++++++++++
- 3 files changed, 72 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/adguard.nix
+### Nixpkgs version
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 040de458b015..69fc435dbd9a 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -56,6 +56,8 @@
- 
- - [Shoko](https://shokoanime.com), an anime management system. Available as [services.shoko](#opt-services.shoko.enable).
- 
-+- [Prometheus Adguard Exporter](https://github.com/henrywhitaker3/adguard-exporter), a Prometheus exporter for AdGuardHome metrics.
-+
- ## Backward Incompatibilities {#sec-release-26.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 0e38fb27508f..513c396e9f0b 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -48,6 +48,7 @@ let
-   exporterOpts =
-     (genAttrs
-       [
-+        "adguard"
-         "apcupsd"
-         "artifactory"
-         "bind"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/adguard.nix b/nixos/modules/services/monitoring/prometheus/exporters/adguard.nix
-new file mode 100644
-index 000000000000..d5fc8bde6cef
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/adguard.nix
-@@ -0,0 +1,69 @@
-+{ config
-+, lib
-+, pkgs
-+, options
-+, ...
-+}:
-+
-+let
-+  cfg = config.services.prometheus.exporters.adguard;
-+  inherit (lib)
-+    mkOption
-+    types
-+    mkRemovedOptionModule
-+    ;
-+in
-+{
-+  imports = [
-+    (mkRemovedOptionModule [ "interval" ] "This option has been removed.")
-+    {
-+      options.warnings = options.warnings;
-+      options.assertions = options.assertions;
-+    }
-+  ];
-+
-+  port = 9618;
-+  extraOpts = {
-+    servers = mkOption {
-+      type = types.str;
-+      default = "http://127.0.0.1";
-+      example = "https://adguard.example.org";
-+      description = ''
-+        The servers you want the exporter to scrape. Must include the scheme http(s) and port if non-standard.
-+      '';
-+    };
-+    users = mkOption {
-+      type = types.str;
-+      default = "";
-+      example = "adguard";
-+      description = ''
-+        The username to connect to the adguard api with. Must be in the same order as servers if scraping multiple instances
-+      '';
-+    };
-+    passwordFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = "/path/to/password-file";
-+      description = ''
-+        File containing the password for connecting to adguard home. Make sure that this file is readable by the exporter user.
-+        The password to connect to the adguard api with. Must be in the same order as servers if scraping multiple instances.
-+      '';
-+    };
-+  };
-+  serviceOpts = {
-+    script = ''
-+      passwordfile="$CREDENTIALS_DIRECTORY/password-file"
-+      export ADGUARD_PASSWORDS="$(cat "$passwordfile")"
-+      exec ${pkgs.prometheus-adguard-exporter}/bin/adguard-exporter
-+    '';
-+    serviceConfig = {
-+      LoadCredential = [
-+        "password-file:${config.services.prometheus.exporters.adguard.passwordFile}"
-+      ];
-+      Environment = [
-+        "ADGUARD_SERVERS=${cfg.servers}"
-+        "ADGUARD_USERNAMES=${cfg.users}"
-+      ];
-+    };
-+  };
-+}
+- Unstable (26.05)
+
+### Steps to reproduce
+
+1. Clone nixpkgs (953355a9568f324d232bd920ad09791009f2c4c0 at time of writing)
+2. `nix-build -A djgpp_i686` or `nix build .#djgpp_i686`
+
+
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/316549503
+
+### Relevant log output
+
+```console
+...
+Building gmp
+checking build system type... zen3-pc-linux-gnu
+checking host system type... zen3-pc-linux-gnu
+checking for a BSD-compatible install... /nix/store/d75200gb22v7p0703h5jrkgg8bqydk5q-coreutils-9.8/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /nix/store/d75200gb22v7p0703h5jrkgg8bqydk5q-coreutils-9.8/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether to enable maintainer-specific portions of Makefiles... no
+checking ABI=64
+checking compiler gcc -O2 -pedantic -fomit-frame-pointer -m64 ... no, long long reliability test 1
+checking ABI=x32
+checking compiler gcc -O2 -pedantic -fomit-frame-pointer -mx32 ... no
+checking ABI=32
+checking compiler gcc -m32 -O2 -pedantic -fomit-frame-pointer ... no
+checking compiler gcc -O2 -pedantic -fomit-frame-pointer ... no, long long reliability test 1
+configure: error: could not find a working compiler, see config.log for details
+```
+
+### Additional context
+
+
+Discovered this when updating nixpkgs in https://github.com/BlazingRenderer/BRender.
+
+Last built successfully in mid-November 2025.
+The internal `gmp` is failing, I suspect this is GCC 15 fallout.
+
+### System metadata
+
+26.05.20260123.c5296fd (Yarara)
+
+### Notify maintainers
+
+@hughobrien 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489130
