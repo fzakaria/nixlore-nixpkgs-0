@@ -1,32 +1,68 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
-Date: Tue, 10 Feb 2026 23:56:18 +0000
-Message-ID: <489040.rc2790831003@nixpkgs.nixlore.dev>
-In-Reply-To: <489040.patch.e0cccf48ac61@nixpkgs.nixlore.dev>
-References: <489040@nixpkgs.nixlore.dev> <489040.patch.e0cccf48ac61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyiceberg: 0.10.0 -> 0.11.0
+Date: Tue, 10 Feb 2026 23:56:25 +0000
+Message-ID: <489002.c3881350839@nixpkgs.nixlore.dev>
+In-Reply-To: <489002@nixpkgs.nixlore.dev>
+References: <489002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#discussion_r2790831003
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489002#issuecomment-3881350839
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-> @@ -33,15 +35,58 @@ const fixupYarnLock = async (lockContents, verbose) => {
-> [...]
-> +      if (fixedDep !== dep) {
-> +        // Record the version URL rewrite so we can apply it to internal refs and package.json
-> +        const oldVersion = dep.match(/^@?[^@]+@(.+)$/)[1]
-> +        const newVersion = fixedDep.match(/^@?[^@]+@(.+)$/)[1]
-> +        urlRewrites.set(oldVersion, newVersion)
-> +        return [fixedDep, pkg]
-> +      }
-> +      return [dep, pkg]
+## `nixpkgs-review` result
 
-Nit:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-      }
-      return [fixedDep, pkg]
-```
+Command: `nixpkgs-review pr 489002`
+Commit: `5e11fe44fd3acd4d338927fdd040ec9966bf6fd1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg-core
+- python313Packages.pyiceberg-core.dist
+- python313Packages.pyiceberg.dist
+- python314Packages.pyiceberg-core
+- python314Packages.pyiceberg-core.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg-core
+- python313Packages.pyiceberg-core.dist
+- python313Packages.pyiceberg.dist
+- python314Packages.pyiceberg-core
+- python314Packages.pyiceberg-core.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg-core
+- python313Packages.pyiceberg-core.dist
+- python313Packages.pyiceberg.dist
+- python314Packages.pyiceberg-core
+- python314Packages.pyiceberg-core.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg-core
+- python313Packages.pyiceberg-core.dist
+- python313Packages.pyiceberg.dist
+- python314Packages.pyiceberg-core
+- python314Packages.pyiceberg-core.dist
