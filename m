@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pastadudes" <pastadudes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ooniprobe-cli: 3.28.0 -> 3.29.0
-Date: Tue, 10 Feb 2026 19:26:58 +0000
-Message-ID: <489175.patch.55f2a4c1cda0@nixpkgs.nixlore.dev>
-In-Reply-To: <489175@nixpkgs.nixlore.dev>
-References: <489175@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cmakeMinimal_4.1.2_=E2=86=92_4.2.3?=
+Date: Tue, 10 Feb 2026 19:28:51 +0000
+Message-ID: <489176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489175/commits/55f2a4c1cda0467b47c3122c7422866a06c3c4d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489176
+X-GitHub-Login: pastadudes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oo/ooniprobe-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/oo/ooniprobe-cli/package.nix b/pkgs/by-name/oo/ooniprobe-cli/package.nix
-index df0769839772..bcda401e031d 100644
---- a/pkgs/by-name/oo/ooniprobe-cli/package.nix
-+++ b/pkgs/by-name/oo/ooniprobe-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ooniprobe-cli";
--  version = "3.28.0";
-+  version = "3.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "ooni";
-     repo = "probe-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-94N5pOj73HERGqTt6o6MweW9W5bL2W7CBrUa7jQt7fM=";
-+    hash = "sha256-bh17+yMs7DMffoJstYbYnvwEAue34rPmKadFQQQxYxQ=";
-   };
- 
--  vendorHash = "sha256-3cjohavZfK4hoOMPVLvzwp4ORQ00baqtFUhFyA7Z8OM=";
-+  vendorHash = "sha256-kbvdUqAz9k3AHtitoVr4q1kGMf2Jzfs6iSRUl1sp4UU=";
- 
-   subPackages = [ "cmd/ooniprobe" ];
- 
+- Unstable (26.05)
+
+### Package name
+
+cmakeMinimal
+
+### Upstream version
+
+4.2.3
+
+### Nixpkgs version
+
+4.1.2
+
+### Changelog
+
+https://cmake.org/cmake/help/latest/release/4.2.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ttuegel @LnL7
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489176
