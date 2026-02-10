@@ -1,34 +1,48 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "fschn90" <fschn90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use finalAttrs instead of rec, part 1
-Date: Tue, 10 Feb 2026 16:00:02 +0000
-Message-ID: <489110.c3878869261@nixpkgs.nixlore.dev>
-In-Reply-To: <489110@nixpkgs.nixlore.dev>
-References: <489110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] prometheus-adguard-exporter: init at 1.2.1
+Date: Tue, 10 Feb 2026 16:02:28 +0000
+Message-ID: <489129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489110#issuecomment-3878869261
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489129
+X-GitHub-Login: fschn90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR introduces a new package and NixOS module for monitoring AdGuardHome with Prometheus, via https://github.com/henrywhitaker3/adguard-exporter.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 489110`
-Commit: [`56317a5e6eb4f1edd7a260be70ee765ef7273cfa`](https://github.com/NixOS/nixpkgs/commit/56317a5e6eb4f1edd7a260be70ee765ef7273cfa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56317a5e6eb4f1edd7a260be70ee765ef7273cfa..pull/489110/head))
-Merge: [`d128e1a7ddd7cf68dc7af9d9594d47ef9cc0cd3c`](https://github.com/NixOS/nixpkgs/commit/d128e1a7ddd7cf68dc7af9d9594d47ef9cc0cd3c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21871265077
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- magnetophonDSP.VoiceOfFaust
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/489129
+base-commit: 93820326d27580c75593b3ff8d13aa5e5b5d364f
