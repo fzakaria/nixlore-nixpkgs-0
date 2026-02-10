@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon-session: 6.6.1 -> 6.6.2
-Date: Tue, 10 Feb 2026 01:26:10 +0000
-Message-ID: <488920.patch.b6e0cb642b23@nixpkgs.nixlore.dev>
-In-Reply-To: <488920@nixpkgs.nixlore.dev>
-References: <488920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py3nvml: fix libnvidia-ml filename
+Date: Tue, 10 Feb 2026 01:30:00 +0000
+Message-ID: <488917.merged.1770687000@nixpkgs.nixlore.dev>
+In-Reply-To: <488917@nixpkgs.nixlore.dev>
+References: <488917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488920/commits/b6e0cb642b23ba9559634f2cdbd59f43a40d0c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488917
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinnamon-session/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cinnamon-session/package.nix b/pkgs/by-name/ci/cinnamon-session/package.nix
-index 39981d043e10..29b422d6480c 100644
---- a/pkgs/by-name/ci/cinnamon-session/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-session/package.nix
-@@ -39,13 +39,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cinnamon-session";
--  version = "6.6.1";
-+  version = "6.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "cinnamon-session";
-     tag = finalAttrs.version;
--    hash = "sha256-zPfyPBKN9Qqs2UndW0vYzBqmeFla3ytvdcv/X2dv1zs=";
-+    hash = "sha256-5Cbx0SNBcTovRvxwPSqR4SM/FBLXrfkS5RZGXeU1ULY=";
-   };
- 
-   buildInputs = [
+Merged into master as f70fc80fbea1f193ee8eba3e7d76dcdecaf90dee.
