@@ -1,51 +1,28 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atac: install shell completions & manual page
-Date: Tue, 10 Feb 2026 12:24:58 +0000
-Message-ID: <488908.c3877278404@nixpkgs.nixlore.dev>
-In-Reply-To: <488908@nixpkgs.nixlore.dev>
-References: <488908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 0.9.1 -> 0.9.2
+Date: Tue, 10 Feb 2026 12:31:27 +0000
+Message-ID: <488961.c3877309538@nixpkgs.nixlore.dev>
+In-Reply-To: <488961@nixpkgs.nixlore.dev>
+References: <488961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488908#issuecomment-3877278404
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488961#issuecomment-3877309538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@tlvince wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tlvince is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tlvince is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 488908`
-Commit: [`e3cea9cb48adeba546565933b3ef9cfa6a4e9b77`](https://github.com/NixOS/nixpkgs/commit/e3cea9cb48adeba546565933b3ef9cfa6a4e9b77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3cea9cb48adeba546565933b3ef9cfa6a4e9b77..pull/488908/head))
-Merge: [`eee8f3ae20fb021746902eef0a3267dbdbe9e62e`](https://github.com/NixOS/nixpkgs/commit/eee8f3ae20fb021746902eef0a3267dbdbe9e62e)
-
-Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/21846988880
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- atac
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- atac
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- atac
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- atac
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
