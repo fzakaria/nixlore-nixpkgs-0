@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharpier: 1.2.5 -> 1.2.6
-Date: Tue, 10 Feb 2026 09:43:43 +0000
-Message-ID: <489022.patch.87e58bf2d234@nixpkgs.nixlore.dev>
-In-Reply-To: <489022@nixpkgs.nixlore.dev>
-References: <489022@nixpkgs.nixlore.dev>
+Subject: Re: julia: CairoMakie can't be successfully installed with nix-packaged julia on linux.
+Date: Tue, 10 Feb 2026 09:47:13 +0000
+Message-ID: <488756.c3876522789@nixpkgs.nixlore.dev>
+In-Reply-To: <488756@nixpkgs.nixlore.dev>
+References: <488756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489022/commits/87e58bf2d2345e3fd0fe81ebe3e3261a102385a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488756#issuecomment-3876522789
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csharpier/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cs/csharpier/package.nix b/pkgs/by-name/cs/csharpier/package.nix
-index e419f73ae240..23a75a8bc7a7 100644
---- a/pkgs/by-name/cs/csharpier/package.nix
-+++ b/pkgs/by-name/cs/csharpier/package.nix
-@@ -2,10 +2,10 @@
- 
- buildDotnetGlobalTool {
-   pname = "csharpier";
--  version = "1.2.5";
-+  version = "1.2.6";
-   executables = "csharpier";
- 
--  nugetHash = "sha256-VevPiNTtfRJvmK/eYlJtJEJkYkiSvRoP7nTq7q9Bs9I=";
-+  nugetHash = "sha256-SaBHGaaeg/1c4okHN1Pn8caGZgfLJ/KsGRqgUiAqKlQ=";
- 
-   meta = {
-     description = "Opinionated code formatter for C#";
+It seems like an upstream issue of Makie (CairoMakie is a part of it) being incompatible with outdated Julia and it seems to be fixed in `master` since Julia is updated there
