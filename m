@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] focuswriter: 1.8.13 -> 1.9.0
-Date: Tue, 10 Feb 2026 22:57:56 +0000
-Message-ID: <489195.c3881177542@nixpkgs.nixlore.dev>
-In-Reply-To: <489195@nixpkgs.nixlore.dev>
-References: <489195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2026.01 -> 2026.02
+Date: Tue, 10 Feb 2026 22:57:57 +0000
+Message-ID: <489160.c3881177587@nixpkgs.nixlore.dev>
+In-Reply-To: <489160@nixpkgs.nixlore.dev>
+References: <489160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489195#issuecomment-3881177542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489160#issuecomment-3881177587
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: kashw2 is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
