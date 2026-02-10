@@ -1,46 +1,102 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefly-iii: refactor to buildComposerProject2
-Date: Tue, 10 Feb 2026 14:39:01 +0000
-Message-ID: <489105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefly-iii: refactor to buildComposerProject2
+Date: Tue, 10 Feb 2026 14:39:02 +0000
+Message-ID: <489105.patch.5f6684685695@nixpkgs.nixlore.dev>
+In-Reply-To: <489105@nixpkgs.nixlore.dev>
+References: <489105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489105/commits/5f66846856954ee66d1cbdb5488392df97c4d8c7
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489105
-base-commit: a3a43fb01ab69b7447e696b2c081d8a0ee26cf7c
+ pkgs/by-name/fi/firefly-iii/package.nix | 34 +++++++++----------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index f6eb5bab450d..4674371bc853 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -1,9 +1,8 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  stdenvNoCC,
+-  nodejs,
+   fetchNpmDeps,
++  nodejs,
+   buildPackages,
+   php84,
+   nixosTests,
+@@ -11,7 +10,7 @@
+   dataDir ? "/var/lib/firefly-iii",
+ }:
+ 
+-stdenvNoCC.mkDerivation (finalAttrs: {
++php84.buildComposerProject2 (finalAttrs: {
+   pname = "firefly-iii";
+   version = "6.4.14";
+ 
+@@ -22,34 +21,33 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-hXqLy0i1q2RRx0yg67zOPZPxEQ2c+VsFp90LFIXOE2w=";
+   };
+ 
+-  buildInputs = [ php84 ];
++  vendorHash = "sha256-fLL0FAhd8r2igiZZ+wb1gse+vembHS6rzUnKe9LXXmI=";
+ 
+   nativeBuildInputs = [
+     nodejs
+     nodejs.python
+     buildPackages.npmHooks.npmConfigHook
+-    php84.packages.composer
+-    php84.composerHooks2.composerInstallHook
+   ];
+ 
+-  composerVendor = php84.mkComposerVendor {
+-    inherit (finalAttrs) pname src version;
+-    composerStrictValidation = true;
+-    strictDeps = true;
+-    vendorHash = "sha256-fLL0FAhd8r2igiZZ+wb1gse+vembHS6rzUnKe9LXXmI=";
+-  };
+-
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+     hash = "sha256-kmYxC5+Vi/wCP/mT4n7JtxbzW4nVHOsA4xFpNMn0Li8=";
+   };
+ 
+-  preInstall = ''
++  postBuild = ''
+     npm run prod --workspace=v1
+     npm run build --workspace=v2
+   '';
+ 
++  postInstall = ''
++    chmod -R u+w $out/share
++    mv $out/share/php/firefly-iii/* $out/
++    rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
++    ln -s ${dataDir}/storage $out/storage
++    ln -s ${dataDir}/cache $out/bootstrap/cache
++  '';
++
+   passthru = {
+     phpPackage = php84;
+     tests = nixosTests.firefly-iii;
+@@ -61,14 +59,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     };
+   };
+ 
+-  postInstall = ''
+-    chmod -R u+w $out/share
+-    mv $out/share/php/firefly-iii/* $out/
+-    rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
+-    ln -s ${dataDir}/storage $out/storage
+-    ln -s ${dataDir}/cache $out/bootstrap/cache
+-  '';
+-
+   meta = {
+     changelog = "https://github.com/firefly-iii/firefly-iii/releases/tag/v${finalAttrs.version}";
+     description = "Firefly III: a personal finances manager";
