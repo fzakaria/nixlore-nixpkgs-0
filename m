@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.27.12 -> 2.27.15
-Date: Tue, 10 Feb 2026 21:46:52 +0000
-Message-ID: <489148.r3781809471@nixpkgs.nixlore.dev>
-In-Reply-To: <489148@nixpkgs.nixlore.dev>
-References: <489148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 13.1.0 -> 13.2.0
+Date: Tue, 10 Feb 2026 21:47:14 +0000
+Message-ID: <489150.r3781811142@nixpkgs.nixlore.dev>
+In-Reply-To: <489150@nixpkgs.nixlore.dev>
+References: <489150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489148#pullrequestreview-3781809471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489150#pullrequestreview-3781811142
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
