@@ -1,61 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pysilero-vad: 3.2.0 -> 3.3.0
-Date: Tue, 10 Feb 2026 01:03:48 +0000
-Message-ID: <488912.patch.9e7d1ba242ec@nixpkgs.nixlore.dev>
-In-Reply-To: <488912@nixpkgs.nixlore.dev>
-References: <488912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] open62541: 1.4.14 -> 1.4.15
+Date: Tue, 10 Feb 2026 01:04:04 +0000
+Message-ID: <488913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488912/commits/9e7d1ba242ecc9ff4155bb02d75c8324e87d9ac8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/pysilero-vad/blob/v3.3.0/CHANGELOG.md
----
- .../python-modules/pysilero-vad/default.nix      | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #486426.
 
-diff --git a/pkgs/development/python-modules/pysilero-vad/default.nix b/pkgs/development/python-modules/pysilero-vad/default.nix
-index a9d09932ebef..392d72c8082c 100644
---- a/pkgs/development/python-modules/pysilero-vad/default.nix
-+++ b/pkgs/development/python-modules/pysilero-vad/default.nix
-@@ -5,7 +5,9 @@
-   stdenv,
- 
-   # build-system
--  setuptools,
-+  cmake,
-+  ninja,
-+  scikit-build-core,
- 
-   # tests
-   pytestCheckHook,
-@@ -13,17 +15,23 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysilero-vad";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "pysilero-vad";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cqjuU5JtsL+Fp3m3uzz8flrJEyn+JDUMWsXU0Ioh87U=";
-+    hash = "sha256-S0PDtooVmy09i2fE40ZhaPIKfOTqXQS/rs7dwtm0+pQ=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    cmake
-+    ninja
-+    scikit-build-core
-+  ];
-+
-+  dontUseCmakeConfigure = true;
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488913
+base-commit: ba15c390d612966ff7ebd0e9fcd3b2b4db6407bb
