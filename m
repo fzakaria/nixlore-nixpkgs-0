@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocq_9_1: 9.1.0 -> 9.1.1
-Date: Tue, 10 Feb 2026 09:03:53 +0000
-Message-ID: <488970.merged.1770714233@nixpkgs.nixlore.dev>
-In-Reply-To: <488970@nixpkgs.nixlore.dev>
-References: <488970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-tr-extractor: 1.14.1 -> 1.15.0
+Date: Tue, 10 Feb 2026 09:06:29 +0000
+Message-ID: <488839.merged.1770714389@nixpkgs.nixlore.dev>
+In-Reply-To: <488839@nixpkgs.nixlore.dev>
+References: <488839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488970
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488839
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fabe9a18bafec76d739e6fe7766fc71849ea5674.
+Merged into master as f46cc2e16c83f9fb951ec0228de42330eefc8854.
