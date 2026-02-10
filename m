@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryoppippi" <ryoppippi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paisa: 0.7.3 -> 0.7.4
-Date: Tue, 10 Feb 2026 20:07:29 +0000
-Message-ID: <486506.c3880427953@nixpkgs.nixlore.dev>
-In-Reply-To: <486506@nixpkgs.nixlore.dev>
-References: <486506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-wt: 0.14.2 -> 0.17.0
+Date: Tue, 10 Feb 2026 20:10:36 +0000
+Message-ID: <486496.r3781325297@nixpkgs.nixlore.dev>
+In-Reply-To: <486496@nixpkgs.nixlore.dev>
+References: <486496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486506#issuecomment-3880427953
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486496#pullrequestreview-3781325297
+X-GitHub-Login: ryoppippi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skowalak wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: skowalak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: skowalak is a maintainer of all touched packages.
+lgtm
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: ryoppippi <ryoppippi@users.noreply.github.com>
