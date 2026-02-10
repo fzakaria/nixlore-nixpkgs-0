@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auth0-cli: 1.26.0 -> 1.27.0
-Date: Tue, 10 Feb 2026 22:58:16 +0000
-Message-ID: <489214.merged.1770764296@nixpkgs.nixlore.dev>
-In-Reply-To: <489214@nixpkgs.nixlore.dev>
-References: <489214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] symlinkJoin: to extendMkDerivation, enable finalAttrs
+Date: Tue, 10 Feb 2026 22:59:11 +0000
+Message-ID: <489233.c3881181345@nixpkgs.nixlore.dev>
+In-Reply-To: <489233@nixpkgs.nixlore.dev>
+References: <489233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489214
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489233#issuecomment-3881181345
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edab2963d71fd400a9d511f4e9d7bfc79e656e35.
+I don't think so, I've mainly been doing them as I come across working on them for other things. 
+
+My guess is other people are doing the same, or out of annoyance that the builder they are using doesn't support `finalAttrs`.
+
+I don't think there's a ton left. Most of the derivation builders in `trivial` cannot be migrated since they use curried args. Then many of the lang-specific builders are already there, there's not too many left to migrate.
