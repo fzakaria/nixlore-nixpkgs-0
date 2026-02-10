@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: mark linux as broken
-Date: Tue, 10 Feb 2026 02:09:50 +0000
-Message-ID: <484305.c3874912147@nixpkgs.nixlore.dev>
-In-Reply-To: <484305@nixpkgs.nixlore.dev>
-References: <484305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebuff: 1.0.589 -> 1.0.615
+Date: Tue, 10 Feb 2026 02:11:46 +0000
+Message-ID: <484175.merged.1770689506@nixpkgs.nixlore.dev>
+In-Reply-To: <484175@nixpkgs.nixlore.dev>
+References: <484175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484305#issuecomment-3874912147
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I have a fix for linux:  #485380
+Merged into master as 100d0cc16a5ed34fb8ac96239208c846f41289e3.
