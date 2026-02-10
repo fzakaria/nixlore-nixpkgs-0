@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "shimekukuri" <shimekukuri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.total-connect-client: 2025.5 -> 2025.12.2
-Date: Sat, 31 Jan 2026 07:31:52 +0000
-Message-ID: <439419.closed.1769844712@nixpkgs.nixlore.dev>
-In-Reply-To: <439419@nixpkgs.nixlore.dev>
-References: <439419@nixpkgs.nixlore.dev>
+Subject: Re: nuget-to-json: cannot handle custom feeds
+Date: Tue, 10 Feb 2026 18:09:19 +0000
+Message-ID: <439338.c3879876051@nixpkgs.nixlore.dev>
+In-Reply-To: <439338@nixpkgs.nixlore.dev>
+References: <439338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439419
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439338#issuecomment-3879876051
+X-GitHub-Login: shimekukuri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Was there ever an enhancement issue made for this, or has this just been dead in the water. We are trying to get nix setup for our custom feeds but this has us completely blocked. We're attempting to use GitHub packages which requires auth but there seems to be no attributes to set that would allow us to pass in credentials to allow the fetcher to have access to the credentials.
