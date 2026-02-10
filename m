@@ -1,25 +1,28 @@
-From: "mildsunrise" <mildsunrise@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: enable build of libatomic
-Date: Tue, 10 Feb 2026 06:38:36 +0000
-Message-ID: <488265.rc2786082112@nixpkgs.nixlore.dev>
-In-Reply-To: <488265.rc2783325512@nixpkgs.nixlore.dev>
-References: <488265@nixpkgs.nixlore.dev> <488265.rc2783325512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblastfm-vambrose: rename from liblastfmSF
+Date: Tue, 10 Feb 2026 06:50:03 +0000
+Message-ID: <488486.c3875698069@nixpkgs.nixlore.dev>
+In-Reply-To: <488486@nixpkgs.nixlore.dev>
+References: <488486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488265#discussion_r2786082112
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488486#issuecomment-3875698069
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -190,6 +207,11 @@ stdenv.mkDerivation (finalAttrs: {
->      lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
->        # Fixes https://github.com/NixOS/nixpkgs/issues/393603
->        (lib.cmakeBool "COMPILER_RT_DISABLE_AARCH64_FMV" true)
-> +  ++ lib.optionals withAtomics [
-> +    (lib.cmakeBool "COMPILER_RT_EXCLUDE_ATOMIC_BUILTIN" (!withAtomicsLib))
-> +    (lib.cmakeBool "COMPILER_RT_BUILD_STANDALONE_LIBATOMIC" withAtomicsLib)
-> +    (lib.cmakeBool "COMPILER_RT_LIBATOMIC_USE_PTHREAD" withAtomicsPthread)
+## `nixpkgs-review` result
 
-okay, thanks! wasn't sure if it was a failure or warning
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488486`
+Commit: `9d26b6278471c1818ac2c13b85f29b18f974dede`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- liblastfm-vambrose
+- pragha
