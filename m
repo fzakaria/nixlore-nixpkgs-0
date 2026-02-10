@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.stdlib: 9.0.0 -> 9.1.0
-Date: Tue, 10 Feb 2026 16:19:55 +0000
-Message-ID: <489133.patch.6d1be35e7e0b@nixpkgs.nixlore.dev>
-In-Reply-To: <489133@nixpkgs.nixlore.dev>
-References: <489133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.leanprover.lean4: 0.0.221 -> 0.0.223
+Date: Tue, 10 Feb 2026 16:21:14 +0000
+Message-ID: <489106.c3879039982@nixpkgs.nixlore.dev>
+In-Reply-To: <489106@nixpkgs.nixlore.dev>
+References: <489106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489133/commits/6d1be35e7e0b1af49275e24b2d06adaecec6250c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489106#issuecomment-3879039982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/stdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@alexstaeding wants to merge this PR.
 
-diff --git a/pkgs/development/rocq-modules/stdlib/default.nix b/pkgs/development/rocq-modules/stdlib/default.nix
-index a743f9542079..2d5f47c352df 100644
---- a/pkgs/development/rocq-modules/stdlib/default.nix
-+++ b/pkgs/development/rocq-modules/stdlib/default.nix
-@@ -18,11 +18,11 @@ mkRocqDerivation {
-     in
-     with lib.versions;
-     lib.switch rocq-core.version [
--      (case (range "9.0" "9.1") "9.0.0")
-+      (case (range "9.0" "9.1") "9.1.0")
-     ] null;
-   releaseRev = v: "V${v}";
- 
--  release."9.0.0".sha256 = "sha256-2l7ak5Q/NbiNvUzIVXOniEneDXouBMNSSVFbD1Pf8cQ=";
-+  release."9.1.0".sha256 = "sha256-D/kCMsJDg5OnP37GhvXIr2Fi/xCbgCCzoikKx5rL6p4=";
- 
-   mlPlugin = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: alexstaeding is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
