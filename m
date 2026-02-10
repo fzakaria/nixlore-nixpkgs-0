@@ -1,24 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/systemd: allow disabling the path default for services
-Date: Tue, 10 Feb 2026 01:09:18 +0000
-Message-ID: <488914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: allow disabling the path default for services
+Date: Tue, 10 Feb 2026 01:09:19 +0000
+Message-ID: <488914.patch.a684e9b6723c@nixpkgs.nixlore.dev>
+In-Reply-To: <488914@nixpkgs.nixlore.dev>
+References: <488914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488914/commits/a684e9b6723c69b3f7feed82015029c6b8268eaf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482045.
+There are times where I want to have services without this default,
+especially when writing overrides.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1312b27c07f0b4c37bd46a07fedaad7d37f96244)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488914
-base-commit: ba15c390d612966ff7ebd0e9fcd3b2b4db6407bb
+ nixos/lib/systemd-lib.nix          | 24 +++++++++++++-----------
+ nixos/lib/systemd-unit-options.nix |  8 ++++++++
+ 2 files changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 9db4c6fb8c47..734ab3f28b14 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -688,17 +688,19 @@ rec {
+       };
+     };
+ 
+-  stage2ServiceConfig = {
+-    imports = [ serviceConfig ];
+-    # Default path for systemd services. Should be quite minimal.
+-    config.path = mkAfter [
+-      pkgs.coreutils
+-      pkgs.findutils
+-      pkgs.gnugrep
+-      pkgs.gnused
+-      systemd
+-    ];
+-  };
++  stage2ServiceConfig =
++    { config, ... }:
++    {
++      imports = [ serviceConfig ];
++      # Default path for systemd services. Should be quite minimal.
++      config.path = mkIf config.enableDefaultPath (mkAfter [
++        pkgs.coreutils
++        pkgs.findutils
++        pkgs.gnugrep
++        pkgs.gnused
++        systemd
++      ]);
++    };
+ 
+   stage1ServiceConfig = serviceConfig;
+ 
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index eff78fef265d..5e85a9c2a1d9 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -379,6 +379,14 @@ rec {
+           '';
+         };
+ 
++        enableDefaultPath = mkOption {
++          default = true;
++          type = types.bool;
++          description = ''
++            Whether to append a minimal default {env}`PATH` environment variable to the service, containing common system utilities.
++          '';
++        };
++
+         serviceConfig = mkOption {
+           default = { };
+           example = {
