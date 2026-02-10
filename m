@@ -1,17 +1,17 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: Add Darwin platforms
-Date: Mon, 09 Feb 2026 22:35:14 +0000
-Message-ID: <478305.r3775753181@nixpkgs.nixlore.dev>
-In-Reply-To: <478305@nixpkgs.nixlore.dev>
-References: <478305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 309 -> 312
+Date: Tue, 10 Feb 2026 02:38:36 +0000
+Message-ID: <478552.c3874991147@nixpkgs.nixlore.dev>
+In-Reply-To: <478552@nixpkgs.nixlore.dev>
+References: <478552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478305#pullrequestreview-3775753181
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478552#issuecomment-3874991147
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I did not find a way to rename PR in the UI
 
-Reviewed-by: timon-schelling <timon-schelling@users.noreply.github.com>
+github fixed it
