@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 2.3.1 -> 2.3.2
-Date: Tue, 10 Feb 2026 16:51:23 +0000
-Message-ID: <488862.merged.1770742283@nixpkgs.nixlore.dev>
-In-Reply-To: <488862@nixpkgs.nixlore.dev>
-References: <488862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: update from vivaldi 7.8.3925.62 update-ffmpeg
+Date: Tue, 10 Feb 2026 16:54:18 +0000
+Message-ID: <488855.merged.1770742458@nixpkgs.nixlore.dev>
+In-Reply-To: <488855@nixpkgs.nixlore.dev>
+References: <488855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488862
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488855
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d7d78c3962e24901e31b2929be8ab6ac283b6cd7.
+Merged into master as 7144711ee507e399f808da81d97a4f5816e75c96.
