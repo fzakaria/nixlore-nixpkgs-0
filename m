@@ -1,41 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Sean1708" <Sean1708@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_18: 18.1 -> 18.2
-Date: Tue, 10 Feb 2026 10:28:07 +0000
-Message-ID: <489036.patch.f48ec25e53cc@nixpkgs.nixlore.dev>
-In-Reply-To: <489036@nixpkgs.nixlore.dev>
-References: <489036@nixpkgs.nixlore.dev>
+Subject: Re: julia: CairoMakie can't be successfully installed with nix-packaged julia on linux.
+Date: Tue, 10 Feb 2026 10:30:24 +0000
+Message-ID: <488756.c3876756461@nixpkgs.nixlore.dev>
+In-Reply-To: <488756@nixpkgs.nixlore.dev>
+References: <488756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489036/commits/f48ec25e53ccc38416a9af7c0a0aee77caebc103
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488756#issuecomment-3876756461
+X-GitHub-Login: Sean1708
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/postgres/postgres/blob/REL_18_STABLE/doc/src/sgml/release-18.sgml
-
-Security: CVE-2026-2003, CVE-2026-2004, CVE-2026-2005, CVE-2026-2006,
-CVE-2026-2007
-
-(cherry picked from commit 83d1ab0a17dfa2af611646b6ccf0fb5c1c6161d8)
----
- pkgs/servers/sql/postgresql/18.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/18.nix b/pkgs/servers/sql/postgresql/18.nix
-index f2680efa9249..a5bca108217a 100644
---- a/pkgs/servers/sql/postgresql/18.nix
-+++ b/pkgs/servers/sql/postgresql/18.nix
-@@ -1,7 +1,8 @@
- import ./generic.nix {
--  version = "18.1";
--  rev = "refs/tags/REL_18_1";
--  hash = "sha256-cZA2hWtr5RwsUrRWkvl/yvUzFPSfdtpyAKGXfrVUr0g=";
-+  version = "18.2";
-+  # rev = "refs/tags/REL_18_2";
-+  rev = "5a461dc4dbf72a1ec281394a76eb36d68cbdd935";
-+  hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
-   muslPatches = {
-     dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql17/dont-use-locale-a-on-musl.patch?id=d69ead2c87230118ae7f72cef7d761e761e1f37e";
+Ok, I can confirm it works on master. Thanks again, both, for your help!
