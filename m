@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] open62541: 1.4.14 -> 1.4.15
-Date: Tue, 10 Feb 2026 01:04:04 +0000
-Message-ID: <488913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open62541: 1.4.14 -> 1.4.15
+Date: Tue, 10 Feb 2026 01:04:05 +0000
+Message-ID: <488913.patch.f8c01e817540@nixpkgs.nixlore.dev>
+In-Reply-To: <488913@nixpkgs.nixlore.dev>
+References: <488913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488913/commits/f8c01e81754068b36904545db543f115b5b99f37
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #486426.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/open62541/open62541/releases/tag/v1.4.15
+(cherry picked from commit 7a45fb6e9640997823bf98bbac8aafed46d8be92)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488913
-base-commit: ba15c390d612966ff7ebd0e9fcd3b2b4db6407bb
+ pkgs/by-name/op/open62541/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
+index 86d3f698a829..b49fa670025a 100644
+--- a/pkgs/by-name/op/open62541/package.nix
++++ b/pkgs/by-name/op/open62541/package.nix
+@@ -33,13 +33,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open62541";
+-  version = "1.4.14";
++  version = "1.4.15";
+ 
+   src = fetchFromGitHub {
+     owner = "open62541";
+     repo = "open62541";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-+gE1wlxAyUVgHnDhkHEu9IwCCIKDuAHUzkThuDgdzdE=";
++    hash = "sha256-g0Kp6kdDyPIS1I4lpHNjQpsKes9l0OBcb+7oMTEwC7s=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     with python3Packages;
+     [
+       sphinx
+-      sphinx_rtd_theme
++      sphinx-rtd-theme
+       graphviz-nox
+     ]
+   );
