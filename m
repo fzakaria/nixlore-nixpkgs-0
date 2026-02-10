@@ -1,48 +1,39 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.hydro: `0-unstable-2024-11-02` -> `0-unstable-2025-12-31`
-Date: Tue, 10 Feb 2026 08:15:57 +0000
-Message-ID: <488999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.hydro: `0-unstable-2024-11-02` -> `0-unstable-2025-12-31`
+Date: Tue, 10 Feb 2026 08:15:58 +0000
+Message-ID: <488999.patch.5f7f61bc5f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <488999@nixpkgs.nixlore.dev>
+References: <488999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488999/commits/5f7f61bc5f6b02ae720fb53e18f5406b6c25da3f
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the fish plugin Hydro.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488999
-base-commit: 7db6090a93165f55163133b8eed57817770fae17
+ pkgs/shells/fish/plugins/hydro.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/hydro.nix b/pkgs/shells/fish/plugins/hydro.nix
+index dc33038c5545..d9fbc2fec351 100644
+--- a/pkgs/shells/fish/plugins/hydro.nix
++++ b/pkgs/shells/fish/plugins/hydro.nix
+@@ -6,13 +6,13 @@
+ 
+ buildFishPlugin {
+   pname = "hydro";
+-  version = "0-unstable-2024-11-02";
++  version = "0-unstable-2025-12-31";
+ 
+   src = fetchFromGitHub {
+     owner = "jorgebucaran";
+     repo = "hydro";
+-    rev = "9c93b89573bd722f766f2190a862ae55e728f6ba";
+-    hash = "sha256-QYq4sU41/iKvDUczWLYRGqDQpVASF/+6brJJ8IxypjE=";
++    rev = "24bb2375e3cb29c71ab790c8cfe98b9069de80c3";
++    hash = "sha256-8ixve1ws80q5jNdKoooL25Lk7qopVitCMVTucW490fU=";
+   };
+ 
+   meta = {
