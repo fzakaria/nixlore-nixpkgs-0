@@ -1,21 +1,22 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cygwin-dll-link: improvements from testing on native cygwin
-Date: Tue, 10 Feb 2026 01:41:27 +0000
-Message-ID: <476301.c3874840987@nixpkgs.nixlore.dev>
-In-Reply-To: <476301@nixpkgs.nixlore.dev>
-References: <476301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: init at 9.0.1
+Date: Tue, 10 Feb 2026 17:14:32 +0000
+Message-ID: <476183.c3879519076@nixpkgs.nixlore.dev>
+In-Reply-To: <476183@nixpkgs.nixlore.dev>
+References: <476183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476301#issuecomment-3874840987
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#issuecomment-3879519076
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> since PR #431820 my preference was for DLLs in `lib`, but with symlinks placing them next to `bin`, so we have less per-platform variation.
+There's some non-hermeticity issue, not sure if that's new or just turns out to show up on this PR in certain (FHS) environments
+```console
+$ bazel info
+/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/bash: symbol lookup error: /usr/lib/libc.so.6: undefined symbol: __nptl_change_stack_perm, version GLIBC_PRIVATE
 
-This is still $lib/bin, rather than $bin/bin.  The big difference between $lib/bin and $lib/lib is that things can be found during builds with $PATH.
-
-For example, if you link something against libfoo.dll.a and run it in checkPhase, it'll either need cygfoo.dll in $PATH, or it'll need symlinks next to your test executable.  Patching stuff like that in the middle of builds tends to be painful.
-
-In cross-compilation we take advantage of the same thing and use HOST_PATH to find cygwin dlls for linking.
+$ readlink -f /usr/lib/libc.so.6 
+/nix/store/75w23yfw5mh5wvj1f3j7vgfl3fvmwgyl-glibc-2.40-66/lib/libc.so.6
+```
