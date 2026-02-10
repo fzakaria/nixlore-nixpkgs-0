@@ -1,52 +1,45 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miktex: fix pdflatex segfault
-Date: Tue, 10 Feb 2026 14:36:13 +0000
-Message-ID: <489104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miktex: fix pdflatex segfault
+Date: Tue, 10 Feb 2026 14:36:14 +0000
+Message-ID: <489104.patch.f86fc65fd47a@nixpkgs.nixlore.dev>
+In-Reply-To: <489104@nixpkgs.nixlore.dev>
+References: <489104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489104/commits/f86fc65fd47af4e14423e59d4cde7871668bb92a
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we can't use the global NIX_CFLAGS_COMPILE="-fsingned-char" otherwise pdflatex will segfault.
-
-we can use the global NIX_CFLAGS_COMPILE="-funsingned-char" and call c4p with -chars-are-unsigned. No segfault in pdflatex. And no guess on platform's default char style.
-
-@xdadrm
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489104
-base-commit: ab895a6704a2a6632eb140f8042feeeb7b9341ee
+ pkgs/by-name/mi/miktex/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miktex/package.nix b/pkgs/by-name/mi/miktex/package.nix
+index 466602d9e82f..b8d2d2edf67c 100644
+--- a/pkgs/by-name/mi/miktex/package.nix
++++ b/pkgs/by-name/mi/miktex/package.nix
+@@ -135,6 +135,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace Programs/TeXAndFriends/omega/otps/source/outocp.c \
+       --replace-fail 'fprintf(stderr, s);' 'fprintf(stderr, "%s", s);'
++
++    # we use unsigned-char for all platform
++    substituteInPlace Programs/TeXAndFriends/Knuth/web/CMakeLists.txt \
++      --replace-fail '--using-namespace=MiKTeX::TeXAndFriends' '--using-namespace=MiKTeX::TeXAndFriends --chars-are-unsigned'
+   '';
+ 
+   strictDeps = true;
+@@ -200,9 +204,9 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     LANG = "C.UTF-8";
+     MIKTEX_REPOSITORY = "file://${miktexLocalRepository}/";
+-    # force char to be unsigned on none x86 systems
++    # Force use of unsigned char for all platform
+     # See https://github.com/MiKTeX/miktex/issues/1440
+-    NIX_CFLAGS_COMPILE = "-fsigned-char";
++    NIX_CFLAGS_COMPILE = "-funsigned-char";
+   };
+ 
+   enableParallelBuilding = false;
