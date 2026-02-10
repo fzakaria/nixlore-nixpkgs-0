@@ -1,13 +1,13 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscreen: 1.1.0 -> 1.1.2
-Date: Tue, 10 Feb 2026 05:46:13 +0000
-Message-ID: <488958.c3875469012@nixpkgs.nixlore.dev>
-In-Reply-To: <488958@nixpkgs.nixlore.dev>
-References: <488958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_8: 1.8.5 -> 1.8.6
+Date: Tue, 10 Feb 2026 05:47:04 +0000
+Message-ID: <488952.c3875471173@nixpkgs.nixlore.dev>
+In-Reply-To: <488952@nixpkgs.nixlore.dev>
+References: <488952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488958#issuecomment-3875469012
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488952#issuecomment-3875471173
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 488958`
-Commit: `d97ae510b93022ff92700f02d4830f262152afc0`
+Command: `nixpkgs-review pr 488952 --additional-package kanidm_1_8.tests`
+Commit: `8a3b6dd6a8124f72546f244e03db7e634a8797bc`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- openscreen
+- kanidm_1_8.tests.kanidm
 
----
-### `aarch64-linux`
+  :white_check_mark: 3 packages built:
 
-  :white_check_mark: 1 package built:
-
-- openscreen
+- kanidmWithSecretProvisioning_1_8
+- kanidm_1_8
+- kanidm_1_8.tests.kanidm-provisioning
