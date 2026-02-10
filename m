@@ -1,74 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] anilibria-winmaclinux: modernize derivation
-Date: Tue, 10 Feb 2026 14:41:06 +0000
-Message-ID: <489107.patch.7bd9dde95def@nixpkgs.nixlore.dev>
-In-Reply-To: <489107@nixpkgs.nixlore.dev>
-References: <489107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kanidm_1_8: 1.8.5 -> 1.8.6
+Date: Tue, 10 Feb 2026 14:41:26 +0000
+Message-ID: <489108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489107/commits/7bd9dde95def23d618a488ecf2a6c2c1cb5ebc5c
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/an/anilibria-winmaclinux/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #488952.
 
-diff --git a/pkgs/by-name/an/anilibria-winmaclinux/package.nix b/pkgs/by-name/an/anilibria-winmaclinux/package.nix
-index 0dc7db129217..bb11f1fe635f 100644
---- a/pkgs/by-name/an/anilibria-winmaclinux/package.nix
-+++ b/pkgs/by-name/an/anilibria-winmaclinux/package.nix
-@@ -14,18 +14,18 @@
-   mpv-unwrapped,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "anilibria-winmaclinux";
-   version = "2.2.34";
- 
-   src = fetchFromGitHub {
-     owner = "anilibria";
-     repo = "anilibria-winmaclinux";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-58NFlB6viWXG13J+RBzMj6LlYFClpWpGQ/aCNxJ5wKQ=";
-   };
- 
--  sourceRoot = "${src.name}/src";
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
-   qmakeFlags = [
-     "PREFIX=${placeholder "out"}"
-@@ -82,11 +82,11 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals withMPV [ mpv-unwrapped.dev ];
- 
-   desktopItems = [
--    (makeDesktopItem rec {
-+    (makeDesktopItem {
-       name = "AniLibria";
--      desktopName = name;
-+      desktopName = "AniLibria";
-       icon = "anilibria";
--      comment = meta.description;
-+      comment = finalAttrs.meta.description;
-       genericName = "AniLibria desktop client";
-       categories = [
-         "Qt"
-@@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
-         "Player"
-       ];
-       keywords = [ "anime" ];
--      exec = name;
-+      exec = "AniLibria";
-       terminal = false;
-     })
-   ];
-@@ -107,4 +107,4 @@ stdenv.mkDerivation rec {
-     inherit (libsForQt5.qtbase.meta) platforms;
-     mainProgram = "AniLibria";
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489108
+base-commit: 606cd72aaa33b3528a77dd667915099b6d1eb60d
