@@ -1,64 +1,48 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Verantor" <Verantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_25: 25.6.0 -> 25.6.1
-Date: Tue, 10 Feb 2026 13:49:04 +0000
-Message-ID: <489093.patch.0b7dc4a7205d@nixpkgs.nixlore.dev>
-In-Reply-To: <489093@nixpkgs.nixlore.dev>
-References: <489093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nautilus-admin-gtk4: init at 1.2.0
+Date: Tue, 10 Feb 2026 13:50:06 +0000
+Message-ID: <489094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489093/commits/0b7dc4a7205db089e58c02803a8c49c98f163e0f
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489094
+X-GitHub-Login: Verantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 5 +++++
- pkgs/development/web/nodejs/v25.nix    | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+saw that this package isnt in the repos and i like using the admin functionality so figured i might do a quick package
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index ca91b9d69b2e..c3e8548004d8 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -11,6 +11,7 @@
-   libuv,
-   lief,
-   llhttp,
-+  merve,
-   nghttp2,
-   nghttp3,
-   ngtcp2,
-@@ -126,6 +127,7 @@ let
- 
-   useSharedAdaAndSimd = !stdenv.hostPlatform.isStatic && lib.versionAtLeast version "22.2";
-   useSharedLief = !stdenv.hostPlatform.isStatic && lib.versionAtLeast version "25.6";
-+  useSharedMerve = !stdenv.hostPlatform.isStatic && lib.versionAtLeast version "25.6.1";
-   useSharedSQLite = !stdenv.hostPlatform.isStatic && lib.versionAtLeast version "22.5";
-   useSharedZstd = !stdenv.hostPlatform.isStatic && lib.versionAtLeast version "22.15";
- 
-@@ -166,6 +168,9 @@ let
-     // (lib.optionalAttrs useSharedLief {
-       inherit lief;
-     })
-+    // (lib.optionalAttrs useSharedMerve {
-+      inherit merve;
-+    })
-     // (lib.optionalAttrs useSharedZstd {
-       inherit zstd;
-     });
-diff --git a/pkgs/development/web/nodejs/v25.nix b/pkgs/development/web/nodejs/v25.nix
-index 91215b2a2c32..50f7d9baf93c 100644
---- a/pkgs/development/web/nodejs/v25.nix
-+++ b/pkgs/development/web/nodejs/v25.nix
-@@ -25,8 +25,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "25.6.0";
--  sha256 = "9db6848c802b1981c0faeb71a5b8cc79913f82a747f7f1d50260c6d2f781ef7e";
-+  version = "25.6.1";
-+  sha256 = "cf756781c8b4dc5ee030f87ddf9d51b8d5bf219ad56cbd9855c4a3bdc832c78e";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489094
+base-commit: 20d148068e415c4a68f4c97ae1856bc000949d10
