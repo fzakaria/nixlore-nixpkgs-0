@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: replace ${pname} with strings
+Subject: Re: [PATCH 0/1] nixosTests.kmscon: improve term test
 Date: Tue, 10 Feb 2026 23:20:57 +0000
-Message-ID: <488560.merged.1770765657@nixpkgs.nixlore.dev>
-In-Reply-To: <488560@nixpkgs.nixlore.dev>
-References: <488560@nixpkgs.nixlore.dev>
+Message-ID: <488919.merged.1770765657@nixpkgs.nixlore.dev>
+In-Reply-To: <488919@nixpkgs.nixlore.dev>
+References: <488919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488919
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80d9cbc29daddf4810f969db9c5724401857a6be.
+Merged into master as bdd96e945a6b387082ff6a031c67dec81c629e93.
