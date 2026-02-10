@@ -1,22 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] systemd: drop most patches
-Date: Tue, 10 Feb 2026 22:03:00 +0000
-Message-ID: <488508.rc2790507151@nixpkgs.nixlore.dev>
-In-Reply-To: <488508.rc2784945111@nixpkgs.nixlore.dev>
-References: <488508@nixpkgs.nixlore.dev> <488508.rc2784945111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.19.1 -> 1.23.2
+Date: Tue, 10 Feb 2026 22:12:07 +0000
+Message-ID: <488307.merged.1770761527@nixpkgs.nixlore.dev>
+In-Reply-To: <488307@nixpkgs.nixlore.dev>
+References: <488307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2790507151
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488307
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -239,7 +239,6 @@ stdenv.mkDerivation (finalAttrs: {
->    patches = [
->      ./0001-Start-device-units-for-uninitialised-encrypted-devic.patch
->      ./0003-Fix-NixOS-containers.patch
-> -    ./0004-Add-some-NixOS-specific-unit-directories.patch
-
-Done
+Merged into master as 9e0a37a8cfd8d013968fe1dd107f5c59b7fe8ede.
