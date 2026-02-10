@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.162.0 -> 0.163.2
-Date: Tue, 10 Feb 2026 10:24:56 +0000
-Message-ID: <489035.patch.305bff0db103@nixpkgs.nixlore.dev>
-In-Reply-To: <489035@nixpkgs.nixlore.dev>
-References: <489035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyiceberg: 0.10.0 -> 0.11.0
+Date: Tue, 10 Feb 2026 10:25:28 +0000
+Message-ID: <489002.c3876732154@nixpkgs.nixlore.dev>
+In-Reply-To: <489002@nixpkgs.nixlore.dev>
+References: <489002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489035/commits/305bff0db10385a8cce62bc9bdab628ae1cb0e1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489002#issuecomment-3876732154
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cirrus-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
-index 370e675c843b..f97a4441cacb 100644
---- a/pkgs/by-name/ci/cirrus-cli/package.nix
-+++ b/pkgs/by-name/ci/cirrus-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cirrus-cli";
--  version = "0.162.0";
-+  version = "0.163.2";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = "cirrus-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2YIStmYuJK4k7TUyMTHx8IozoqxQlcp/QvzYq2dOrBw=";
-+    hash = "sha256-x/SwCCgW3wZnQ0VwVUinfPXiBexKdfvFGMFiBdmApFI=";
-   };
- 
--  vendorHash = "sha256-YIDWRKbnXOWrQdjXz/GYzTIduSGQBaeCo21gp469VHc=";
-+  vendorHash = "sha256-7xjt1TP+Wei+iEiCJMn7XyzW4RV2GNf+xX5O3tnXFvc=";
- 
-   ldflags = [
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${finalAttrs.version}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489002 --package python3Packages.pyiceberg-core.tests --package python314Packages.pyiceberg-core.tests`
+Commit: `c045132df7a6215957b07bc178596aab0b8e2eb5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.pyiceberg-core.tests.pytest
+- python3Packages.pyiceberg-core.tests.pytest.dist (python3Packages.pyiceberg-core.tests.pytest.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.pyiceberg-core.tests.pytest
+- python3Packages.pyiceberg-core.tests.pytest.dist (python3Packages.pyiceberg-core.tests.pytest.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.pyiceberg-core.tests.pytest
+- python3Packages.pyiceberg-core.tests.pytest.dist (python3Packages.pyiceberg-core.tests.pytest.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.pyiceberg-core.tests.pytest
+- python3Packages.pyiceberg-core.tests.pytest.dist (python3Packages.pyiceberg-core.tests.pytest.dist.dist)
