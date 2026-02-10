@@ -1,17 +1,17 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.91.1 -> 4.115.0
-Date: Tue, 10 Feb 2026 08:40:31 +0000
-Message-ID: <486785.r3777518129@nixpkgs.nixlore.dev>
-In-Reply-To: <486785@nixpkgs.nixlore.dev>
-References: <486785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: fix broken string escapes in doc comments
+Date: Tue, 10 Feb 2026 13:34:07 +0000
+Message-ID: <486608.r3779004869@nixpkgs.nixlore.dev>
+In-Reply-To: <486608@nixpkgs.nixlore.dev>
+References: <486608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486785#pullrequestreview-3777518129
-X-GitHub-Login: henkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486608#pullrequestreview-3779004869
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: henkery <henkery@users.noreply.github.com>
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
