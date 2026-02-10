@@ -1,56 +1,28 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.1.15 -> 0.1.18
-Date: Tue, 10 Feb 2026 15:47:03 +0000
-Message-ID: <489103.r3779856030@nixpkgs.nixlore.dev>
-In-Reply-To: <489103@nixpkgs.nixlore.dev>
-References: <489103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livi: 0.3.2 -> 0.4.0
+Date: Tue, 10 Feb 2026 15:51:01 +0000
+Message-ID: <489066.c3878779150@nixpkgs.nixlore.dev>
+In-Reply-To: <489066@nixpkgs.nixlore.dev>
+References: <489066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489103#pullrequestreview-3779856030
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489066#issuecomment-3878779150
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@mksafavi wants to merge this PR.
 
-However, updating to 0.1.16 is still good. I will approve this now.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mksafavi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mksafavi is a maintainer of all touched packages.
 
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489103`
-Commit: `d210d61818e6c9055a51f8a9c6987d2777e2be7e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
