@@ -1,84 +1,48 @@
-From: "Nettika" <nettika@leaf.ninja>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-whereis: init at 1.2.3
-Date: Tue, 10 Feb 2026 05:17:19 +0000
-Message-ID: <488955.patch.d839a25962d6@nixpkgs.nixlore.dev>
-In-Reply-To: <488955@nixpkgs.nixlore.dev>
-References: <488955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5-pinyin-moegirl: 20260109 -> 20260209
+Date: Tue, 10 Feb 2026 05:23:22 +0000
+Message-ID: <488956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488955/commits/d839a25962d606971ace6375fe2c720416fae118
-X-GitHub-Login: nettika-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488956
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixpkgs-whereis/package.nix | 59 +++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixpkgs-whereis/package.nix
+Diff: https://github.com/outloudvi/mw2fcitx/compare/20260109...20260209
 
-diff --git a/pkgs/by-name/ni/nixpkgs-whereis/package.nix b/pkgs/by-name/ni/nixpkgs-whereis/package.nix
-new file mode 100644
-index 000000000000..a8ee3698642e
---- /dev/null
-+++ b/pkgs/by-name/ni/nixpkgs-whereis/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchgit,
-+  makeWrapper,
-+  coreutils,
-+  fish,
-+  jq,
-+  nix,
-+  testers,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nixpkgs-whereis";
-+  version = "1.2.3";
-+
-+  src = fetchgit {
-+    url = "https://git.envs.net/binarycat/nixpkgs-whereis.git";
-+    rev = finalAttrs.version;
-+    hash = "sha256-CZokiob077hNf/ipKWQL1bo+8dXoLcpT748xFoQRMbI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    fish
-+    makeWrapper
-+  ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    patchShebangs $out/bin/nixpkgs-whereis
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/nixpkgs-whereis \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          fish
-+          jq
-+          nix
-+        ]
-+      }
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+    command = "nixpkgs-whereis --version";
-+  };
-+
-+  meta = {
-+    description = "Simple command to check where in nixpkgs an attribute is defined";
-+    homepage = "https://git.envs.net/binarycat/nixpkgs-whereis";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ nettika ];
-+    mainProgram = "nixpkgs-whereis";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488956
+base-commit: 881186f87ebd924c71f11435d8d04d3ab1b09bb6
