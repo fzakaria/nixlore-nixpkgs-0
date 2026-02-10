@@ -1,77 +1,50 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefly-iii: Wrong language
-Date: Tue, 10 Feb 2026 10:53:32 +0000
-Message-ID: <489039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
+Date: Tue, 10 Feb 2026 10:55:10 +0000
+Message-ID: <489040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489039
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+`fixup-yarn-lock` rewrites `yarn.lock` keys to strip `git+` prefixes and `.git` suffixes, preventing yarn from detecting them as git dependencies via `hosted-git-info`. However, `package.json` still contained the original URLs, causing a key mismatch. yarn couldn't find the lockfile entry and fell back to git resolution, failing with "Couldn't find the binary git".
 
-- Unstable (26.05)
+Apply the same URL rewriting to `package.json` dependency fields so they stay in sync with the rewritten lockfile keys.
 
-### Describe the bug
+## Things done
 
-When I set `services.firefly-iii.settings.DEFAULT_LANGUAGE = "de_DE";` the website is in english. I have also a Debian server with installed Firefly (version 6.4.16) and set `DEFAULT_LANGUAGE=de_DE` there is the website in german.
-Also I can see the correct value in the maintenance.sh script.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Setup Firefly in german (maybe other languages also don't work).
-
-### Expected behaviour
-
-Respect the choosen language
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.4-2-pve, NixOS, 26.05 (Yarara), 26.05.20260203.e6eae2e`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos"`
- - nixpkgs: `not found`
-
-### Notify maintainers
-
-@savyajha @PatrickDaG
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/489039
+GitHub: https://github.com/NixOS/nixpkgs/pull/489040
+base-commit: 8517dde55ae0b7abceb93843f1f4ab16743b6aac
