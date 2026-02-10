@@ -1,43 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wayvr: 26.1.2 -> 26.2.0
-Date: Tue, 10 Feb 2026 17:34:44 +0000
-Message-ID: <489154.patch.14bb4f1b107d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wayvr: 26.2.0 -> 26.2.1
+Date: Tue, 10 Feb 2026 17:34:45 +0000
+Message-ID: <489154.patch.a87407e818ae@nixpkgs.nixlore.dev>
 In-Reply-To: <489154@nixpkgs.nixlore.dev>
 References: <489154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489154/commits/14bb4f1b107d4728d051e4f9d7882190034ebf68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489154/commits/a87407e818aeb2f5d7455872eca23f00d3d3bdf1
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10de3cd61e76921c7b2821baa41fbd57f28be6fe)
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 4cf3cbc816e035c88831bed46d8ef16a2442f4da)
 ---
  pkgs/by-name/wa/wayvr/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-index 60cac3211124..ae090f1df60d 100644
+index ae090f1df60d..2b1dc5f60d8c 100644
 --- a/pkgs/by-name/wa/wayvr/package.nix
 +++ b/pkgs/by-name/wa/wayvr/package.nix
 @@ -25,16 +25,16 @@
  }:
  rustPlatform.buildRustPackage rec {
    pname = "wayvr";
--  version = "26.1.2";
-+  version = "26.2.0";
+-  version = "26.2.0";
++  version = "26.2.1";
  
    src = fetchFromGitHub {
      owner = "wlx-team";
      repo = "wayvr";
      tag = "v${version}";
--    hash = "sha256-UZ5zcalez6B+212OqCaEXSoRfhaExuy0W8HX8b4flSU=";
-+    hash = "sha256-RjZ9CmTHacw50TVxl53z4E2Yp/XW/sgf4WjYL6pd1s8=";
+-    hash = "sha256-RjZ9CmTHacw50TVxl53z4E2Yp/XW/sgf4WjYL6pd1s8=";
++    hash = "sha256-v1Wkelru825KV+ciXD9esLq39oTyMm/Z4rRbN+jjviY=";
    };
  
--  cargoHash = "sha256-zqB2ybdpQEGdlkNin6mlUfaVRkpOtFl2CVCLAdKDMoQ=";
-+  cargoHash = "sha256-xv6l+zCp3tkJs0c10f+omcwY8/wd2HWlZeFHDiUfkso=";
+-  cargoHash = "sha256-xv6l+zCp3tkJs0c10f+omcwY8/wd2HWlZeFHDiUfkso=";
++  cargoHash = "sha256-d6iRaOHq+4j90L76bx7+EwCLOY4MxPeqm3ELJ5H9O+8=";
  
    nativeBuildInputs = [
      pkg-config
