@@ -1,22 +1,22 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Litestar has an AllowedHosts validation bypass due to unescaped regex metacharacters in configured host patterns
-Date: Tue, 10 Feb 2026 08:03:26 +0000
-Message-ID: <488989@nixpkgs.nixlore.dev>
+Subject: FileStore key canonicalization collisions allow response cache mixup/poisoning (ASCII ord + Unicode NFKD)
+Date: Tue, 10 Feb 2026 08:03:34 +0000
+Message-ID: <488990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488990
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25479](https://nvd.nist.gov/vuln/detail/CVE-2026-25479)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0204)
+- [CVE-2026-25480](https://nvd.nist.gov/vuln/detail/CVE-2026-25480)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0205)
 - affected package maintainers: cc @Bot-wxt1221
 
 ## Description
 
-Litestar is an Asynchronous Server Gateway Interface (ASGI) framework. Prior to 2.20.0, in litestar.middleware.allowed_hosts, allowlist entries are compiled into regex patterns in a way that allows regex metacharacters to retain special meaning (e.g., . matches any character). This enables a bypass where an attacker supplies a host that matches the regex but is not the intended literal hostname. This vulnerability is fixed in 2.20.0.
+Litestar is an Asynchronous Server Gateway Interface (ASGI) framework. Prior to 2.20.0, FileStore maps cache keys to filenames using Unicode NFKD normalization and ord() substitution without separators, creating key collisions. When FileStore is used as response-cache backend, an unauthenticated remote attacker can trigger cache key collisions via crafted paths, causing one URL to serve cached responses of another (cache poisoning/mixup). This vulnerability is fixed in 2.20.0.
 
 CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N
 - CVSS version: 3.1
@@ -37,9 +37,9 @@ Affected packages
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/litestar-org/litestar/security/advisories/GHSA-93ph-p7v4-hwh4
-Upstream patch: https://github.com/litestar-org/litestar/commit/06b36f481d1bfea6f19995cfb4f203aba45c4ace
+Upstream advisory: https://github.com/litestar-org/litestar/security/advisories/GHSA-vxqx-rh46-q2pg
+Upstream patch: https://github.com/litestar-org/litestar/commit/85db6183a76f8a6b3fd6ee3c88d860b9f37a2cca
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/488989
+GitHub: https://github.com/NixOS/nixpkgs/issues/488990
