@@ -1,51 +1,28 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] package-version-server: 0.0.7 -> 0.0.10
-Date: Tue, 10 Feb 2026 02:03:42 +0000
-Message-ID: <488506.c3874897613@nixpkgs.nixlore.dev>
-In-Reply-To: <488506@nixpkgs.nixlore.dev>
-References: <488506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2025.12.1 -> 2026.2.0
+Date: Tue, 10 Feb 2026 02:06:35 +0000
+Message-ID: <488321.c3874904515@nixpkgs.nixlore.dev>
+In-Reply-To: <488321@nixpkgs.nixlore.dev>
+References: <488321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488506#issuecomment-3874897613
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488321#issuecomment-3874904515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@diogotcorreia wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: diogotcorreia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: diogotcorreia is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 488506`
-Commit: [`ddf64a44e3c2e8c48c7fe3baefb8cb4ac1555d17`](https://github.com/NixOS/nixpkgs/commit/ddf64a44e3c2e8c48c7fe3baefb8cb4ac1555d17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ddf64a44e3c2e8c48c7fe3baefb8cb4ac1555d17..pull/488506/head))
-Merge: [`2684a6bea9cffef6a5947adaa6014b66fa9757b1`](https://github.com/NixOS/nixpkgs/commit/2684a6bea9cffef6a5947adaa6014b66fa9757b1)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817439719
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- package-version-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- package-version-server
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- package-version-server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- package-version-server
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
