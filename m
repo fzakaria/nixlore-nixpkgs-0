@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-01-27 -> 0-unstable-2026-03-13
-Date: Tue, 10 Feb 2026 03:06:11 +0000
-Message-ID: <488364.c3875063066@nixpkgs.nixlore.dev>
-In-Reply-To: <488364@nixpkgs.nixlore.dev>
-References: <488364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 1.9.0 -> 1.10.1
+Date: Tue, 10 Feb 2026 03:09:03 +0000
+Message-ID: <488374.c3875069747@nixpkgs.nixlore.dev>
+In-Reply-To: <488374@nixpkgs.nixlore.dev>
+References: <488374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488364#issuecomment-3875063066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488374#issuecomment-3875069747
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 488364`
-Commit: [`dbc3ebe5e3fa3f116d59c89b79a6c321cc9f974b`](https://github.com/NixOS/nixpkgs/commit/dbc3ebe5e3fa3f116d59c89b79a6c321cc9f974b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbc3ebe5e3fa3f116d59c89b79a6c321cc9f974b..pull/488364/head))
-Merge: [`b4ea2d3617b2fbca3f61f839f3dde393de148910`](https://github.com/NixOS/nixpkgs/commit/b4ea2d3617b2fbca3f61f839f3dde393de148910)
+Command: `nixpkgs-review pr 488374`
+Commit: [`e23fc73d7a001229658890a3e1686643e6432097`](https://github.com/NixOS/nixpkgs/commit/e23fc73d7a001229658890a3e1686643e6432097) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e23fc73d7a001229658890a3e1686643e6432097..pull/488374/head))
+Merge: [`a73289801e163138f0e2d4ae7b8e0eaba3afee17`](https://github.com/NixOS/nixpkgs/commit/a73289801e163138f0e2d4ae7b8e0eaba3afee17)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817466191
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817463247
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- graphite
+- homepage-dashboard
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- graphite
+- homepage-dashboard
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- homepage-dashboard
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- homepage-dashboard
