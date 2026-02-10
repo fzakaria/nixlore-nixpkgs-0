@@ -1,35 +1,27 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: set config group for service user
-Date: Tue, 10 Feb 2026 19:11:49 +0000
-Message-ID: <484438.rc2789750900@nixpkgs.nixlore.dev>
-In-Reply-To: <484438.patch.d462c4dd2cca@nixpkgs.nixlore.dev>
-References: <484438@nixpkgs.nixlore.dev> <484438.patch.d462c4dd2cca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shh: 2025.11.3 -> 2026.1.27
+Date: Tue, 10 Feb 2026 19:15:07 +0000
+Message-ID: <484362.rc2789769989@nixpkgs.nixlore.dev>
+In-Reply-To: <484362.patch.0c8f76d0d892@nixpkgs.nixlore.dev>
+References: <484362@nixpkgs.nixlore.dev> <484362.patch.0c8f76d0d892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484438#discussion_r2789750900
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484362#discussion_r2789769989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> diff --git a/pkgs/by-name/sh/shh/fix_run_checks.patch b/pkgs/by-name/sh/shh/fix_run_checks.patch
+> @@ -115,33 +115,32 @@ index cf20ea0..ab9f389 100644
+> [...]
+>               BoxPredicate::new(predicate::str::contains("ProtectHome=").not())
+> -@@ -369,7 +370,7 @@ fn run_ss() {
+> +@@ -362,7 +363,6 @@ fn run_ss() {
+>           .stdout(predicate::str::contains("ProtectKernelModules=true\n").count(1))
+>           .stdout(predicate::str::contains("ProtectKernelLogs=true\n").count(1))
+>           .stdout(predicate::str::contains("ProtectControlGroups=true\n").count(1))
+>  -        .stdout(predicate::str::contains("ProtectProc=").not())
+> -+        //.stdout(predicate::str::contains("ProtectProc=").not())
 
-```suggestion
-  users = lib.mkMerge (
-    lib.mapAttrsToList (
-      name: conf:
-      lib.mkIf (conf.user == redisName name && conf.group == redisName name) {
-        users."${redisName name}" = {
-          description = "System user for the redis-server instance ${name}";
-          isSystemUser = true;
-          group = redisName name;
-        };
-        groups."${redisName name}" = { };
-      }
-    ) enabledServers
-  );
-```
-
-Maybe like this?
-
-The descriptions for the servers' `user` and `group` options would have to be changed too.
+We prefer to remove the line entirely instead of commenting
