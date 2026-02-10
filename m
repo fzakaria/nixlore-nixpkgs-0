@@ -1,19 +1,24 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] applyPatches: to extendMkDerivation, fix meta.position
-Date: Tue, 10 Feb 2026 10:45:24 +0000
-Message-ID: <488861.r3778191719@nixpkgs.nixlore.dev>
-In-Reply-To: <488861@nixpkgs.nixlore.dev>
-References: <488861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] calibre: apply fix for CVE-2026-25636
+Date: Tue, 10 Feb 2026 10:47:01 +0000
+Message-ID: <489038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488861#pullrequestreview-3778191719
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #488503.
 
-Confirmed this works with a few packages' `src`s. Hell yeah.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489038
+base-commit: 9563688377fc0b9bdd0475871e0acc7cf855fcce
