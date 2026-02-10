@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] focuswriter: 1.8.13 -> 1.9.0
-Date: Tue, 10 Feb 2026 20:17:23 +0000
-Message-ID: <489195.patch.1ad147641204@nixpkgs.nixlore.dev>
-In-Reply-To: <489195@nixpkgs.nixlore.dev>
-References: <489195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.im-select-nvim: init at 0-unstable-2025-07-24
+Date: Tue, 10 Feb 2026 20:21:12 +0000
+Message-ID: <489156.c3880503898@nixpkgs.nixlore.dev>
+In-Reply-To: <489156@nixpkgs.nixlore.dev>
+References: <489156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489195/commits/1ad147641204e6ea8ef602c1a8e458981b4d0070
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489156#issuecomment-3880503898
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/focuswriter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/focuswriter/package.nix b/pkgs/by-name/fo/focuswriter/package.nix
-index e1eab242465b..9f04ec316f69 100644
---- a/pkgs/by-name/fo/focuswriter/package.nix
-+++ b/pkgs/by-name/fo/focuswriter/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "focuswriter";
--  version = "1.8.13";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "gottcode";
-     repo = "focuswriter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lKhgfFPEcipQcW1S2+ntglVacH6dEcGpnNHvwgeVIzI=";
-+    hash = "sha256-wGm+0bB4dxH6PA6993pDZopSMDNVoIHPcQXkdllcjHU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489156 --package vimPlugins.im-select-nvim`
+Commit: `873bddf5b9964b18048d813ce8feb3f5825cf82f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.im-select-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.im-select-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.im-select-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.im-select-nvim
