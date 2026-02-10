@@ -1,15 +1,48 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sacloud_sakuracloud: 2.34.1 -> 2.34.2
-Date: Tue, 10 Feb 2026 22:27:30 +0000
-Message-ID: <489114.merged.1770762450@nixpkgs.nixlore.dev>
-In-Reply-To: <489114@nixpkgs.nixlore.dev>
-References: <489114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.15 -> 0.0.16
+Date: Tue, 10 Feb 2026 22:29:02 +0000
+Message-ID: <489215.c3881081372@nixpkgs.nixlore.dev>
+In-Reply-To: <489215@nixpkgs.nixlore.dev>
+References: <489215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489114
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489215#issuecomment-3881081372
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45e71be5f4633ec15b92a0ba03ea0985f60d4516.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489215`
+Commit: `b1de6d0fccf9b06d80bdbed578f47f9808e72937`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
