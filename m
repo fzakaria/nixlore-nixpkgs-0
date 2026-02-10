@@ -1,69 +1,15 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vrcx: Formatting
-Date: Tue, 10 Feb 2026 17:32:31 +0000
-Message-ID: <489153.patch.5eaf7a5c880b@nixpkgs.nixlore.dev>
-In-Reply-To: <489153@nixpkgs.nixlore.dev>
-References: <489153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_25: 25.6.0 -> 25.6.1
+Date: Tue, 10 Feb 2026 17:34:32 +0000
+Message-ID: <489093.merged.1770744872@nixpkgs.nixlore.dev>
+In-Reply-To: <489093@nixpkgs.nixlore.dev>
+References: <489093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489153/commits/5eaf7a5c880be3cc921ec4614541b9dbe7b6d838
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489093
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d68bee3e8fbf6200ecf67c91528d5b27fc0661a0)
----
- pkgs/by-name/vr/vrcx/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index d0aad3e63b98..06d65b96c5d0 100644
---- a/pkgs/by-name/vr/vrcx/package.nix
-+++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -1,15 +1,15 @@
- {
-   lib,
--  fetchFromGitHub,
--  buildDotnetModule,
--  dotnetCorePackages,
--  buildNpmPackage,
-+  stdenv,
-   nodejs_22,
-   electron_39,
-   makeWrapper,
--  copyDesktopItems,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-   makeDesktopItem,
--  stdenv,
-+  copyDesktopItems,
-+  buildDotnetModule,
-+  dotnetCorePackages,
- }:
- let
-   node = nodejs_22;
-@@ -78,11 +78,11 @@ buildNpmPackage (finalAttrs: {
-   desktopItems = [
-     (makeDesktopItem {
-       name = "vrcx";
--      desktopName = "VRCX";
--      comment = "Friendship management tool for VRChat";
-       icon = "vrcx";
-       exec = "vrcx";
-       terminal = false;
-+      desktopName = "VRCX";
-+      comment = "Friendship management tool for VRChat";
-       categories = [
-         "Utility"
-         "Application"
-@@ -93,8 +93,8 @@ buildNpmPackage (finalAttrs: {
- 
-   passthru = {
-     backend = buildDotnetModule {
--      pname = "${finalAttrs.pname}-backend";
-       inherit (finalAttrs) version src;
-+      pname = "${finalAttrs.pname}-backend";
- 
-       dotnet-sdk = dotnet.sdk;
-       dotnet-runtime = dotnet.runtime;
+Merged into master as 20d148068e415c4a68f4c97ae1856bc000949d10.
