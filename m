@@ -1,44 +1,34 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libpng: 1.6.54 -> 1.6.55 on darwin
-Date: Tue, 10 Feb 2026 05:49:49 +0000
-Message-ID: <488962.patch.12a9f5b9509f@nixpkgs.nixlore.dev>
-In-Reply-To: <488962@nixpkgs.nixlore.dev>
-References: <488962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscreen: 1.1.0 -> 1.1.2
+Date: Tue, 10 Feb 2026 05:50:17 +0000
+Message-ID: <488958.c3875479332@nixpkgs.nixlore.dev>
+In-Reply-To: <488958@nixpkgs.nixlore.dev>
+References: <488958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488962/commits/12a9f5b9509f99ab6ca4b4603b52defc7a3000f7
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488958#issuecomment-3875479332
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This finishes 66c5b8edc0d76f28b620f6d2e31a12afad530b68,
-as on nixpkgs staging we don't care about causing stdenv rebuilds.
+## `nixpkgs-review` result
 
-(cherry picked from commit 7a82aba9bc1cbe2910241634044c0249f7614a66)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488958`
+Commit: `d97ae510b93022ff92700f02d4830f262152afc0`
+
 ---
- pkgs/development/libraries/libpng/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+### `x86_64-darwin`
 
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index 62092f318586..074a520d8acb 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
-@@ -20,15 +20,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpng" + whenPatched "-apng";
--  version = if !stdenv.isDarwin then "1.6.55" else "1.6.54"; # FIXME: darwin lags temporarily
-+  version = "1.6.55";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
--    hash =
--      if !stdenv.isDarwin then
--        "sha256-2SVyKGSDetWuKoIHDUsuBgPccq9EvUV8OWIpgli46C0="
--      else
--        "sha256-AcnYowPJQewsURwUMSo7HTbO20Hi9RaMzaqF1TuIeAU=";
-+    hash = "sha256-2SVyKGSDetWuKoIHDUsuBgPccq9EvUV8OWIpgli46C0=";
-   };
-   postPatch =
-     whenPatched "gunzip < ${patch_src} | patch -Np1"
+  :white_check_mark: 1 package built:
+
+- openscreen
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openscreen
