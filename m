@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Tue, 10 Feb 2026 08:53:25 +0000
-Message-ID: <488760.c3876244491@nixpkgs.nixlore.dev>
-In-Reply-To: <488760@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-tr-extractor: 1.14.1 -> 1.15.0
+Date: Tue, 10 Feb 2026 09:01:21 +0000
+Message-ID: <488839.c3876280728@nixpkgs.nixlore.dev>
+In-Reply-To: <488839@nixpkgs.nixlore.dev>
+References: <488839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#issuecomment-3876244491
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488839#issuecomment-3876280728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What’s the rationale for packaging this? If you want to do software archeology, you can find alt-ergo 2.4.3 in earlier versions of nixpkgs. Moreover I am fairly confident that the later developments of alt-ergo have fixed critical (soundness) bugs.
+@woile wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: woile is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: woile is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
