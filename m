@@ -1,76 +1,56 @@
-From: "jokatzke" <jokatzke@fastmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyrsistent: 0.20.0 -> 0.21.0
-Date: Tue, 10 Feb 2026 15:46:25 +0000
-Message-ID: <489128.patch.fb853a30fcd9@nixpkgs.nixlore.dev>
-In-Reply-To: <489128@nixpkgs.nixlore.dev>
-References: <489128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.15 -> 0.1.18
+Date: Tue, 10 Feb 2026 15:47:03 +0000
+Message-ID: <489103.r3779856030@nixpkgs.nixlore.dev>
+In-Reply-To: <489103@nixpkgs.nixlore.dev>
+References: <489103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489128/commits/fb853a30fcd9c8f656b37bd6220b6608bea5f1cc
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489103#pullrequestreview-3779856030
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyrsistent/default.nix     | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
-index e06cd4431fa0..5de60c290814 100644
---- a/pkgs/development/python-modules/pyrsistent/default.nix
-+++ b/pkgs/development/python-modules/pyrsistent/default.nix
-@@ -1,33 +1,31 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  isPy27,
-+  fetchFromGitHub,
-   setuptools,
--  six,
-+  typing-extensions,
-   pytestCheckHook,
-   hypothesis,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyrsistent";
--  version = "0.20.0";
-+  version = "0.21.0";
-   pyproject = true;
- 
--  disabled = isPy27;
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-TEj3j2KrWWxnkIYITQ3RMlSuTz1scqg//fXr3vjyZaQ=";
-+  src = fetchFromGitHub {
-+    owner = "tobgu";
-+    repo = "pyrsistent";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8fLyz8ELOg5GCrBHLSl4iiCgEZ6MuFoBwNKns5AI5Ps=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [ six ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-     hypothesis
-+    typing-extensions
-   ];
- 
-   pythonImportsCheck = [ "pyrsistent" ];
-@@ -35,6 +33,7 @@ buildPythonPackage rec {
-   meta = {
-     homepage = "https://github.com/tobgu/pyrsistent/";
-     description = "Persistent/Functional/Immutable data structures";
-+    changelog = "https://github.com/tobgu/pyrsistent/blob/${finalAttrs.src.tag}/CHANGES.txt";
-     license = lib.licenses.mit;
-   };
--}
-+})
+However, updating to 0.1.16 is still good. I will approve this now.
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489103`
+Commit: `d210d61818e6c9055a51f8a9c6987d2777e2be7e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
