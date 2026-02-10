@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.mypy-boto3-eks: 1.42.42 -> 1.42.45
-Date: Tue, 10 Feb 2026 13:06:14 +0000
-Message-ID: <489078.patch.fbccead86c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.mypy-boto3-imagebuilder: 1.42.3 -> 1.42.45
+Date: Tue, 10 Feb 2026 13:06:15 +0000
+Message-ID: <489078.patch.55001df1415d@nixpkgs.nixlore.dev>
 In-Reply-To: <489078@nixpkgs.nixlore.dev>
 References: <489078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489078/commits/fbccead86c3f70b4fbb0d61007172a4fe6729367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489078/commits/55001df1415d10dca9eb3cf86314736107901847
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 7d4d61bee4bb..39d3f5e6a192 100644
+index 39d3f5e6a192..c5e6d9765f2d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -467,8 +467,8 @@ in
-       "sha256-lNlav7BQkVjbYE9cdnvcdNki9IDo6tTlerD+lt69Rio=";
+@@ -610,8 +610,8 @@ in
+       "sha256-rb8qotqFW+ZcesRS0TUl+NMsrOS7CTQosZ633jSE38k=";
  
-   mypy-boto3-eks =
--    buildMypyBoto3Package "eks" "1.42.42"
--      "sha256-pXTA2pR+HeMrI9BRE3GUGBQwCCzaqXoIukf9Ht/sQ6k=";
-+    buildMypyBoto3Package "eks" "1.42.45"
-+      "sha256-CYyXR5dTt71HA0emAFKI2fv1IRLXDXumeGZ0vOjvnUU=";
+   mypy-boto3-imagebuilder =
+-    buildMypyBoto3Package "imagebuilder" "1.42.3"
+-      "sha256-GfZopebKhtFZH+6sMwsBFlvbKpjyaDHdYaDvDlqq984=";
++    buildMypyBoto3Package "imagebuilder" "1.42.45"
++      "sha256-q8toJ7n/MSEt+w/n21rBEXHV7JAMJEno32RBmznPcKY=";
  
-   mypy-boto3-elastic-inference =
-     buildMypyBoto3Package "elastic-inference" "1.36.0"
+   mypy-boto3-importexport =
+     buildMypyBoto3Package "importexport" "1.42.3"
