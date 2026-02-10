@@ -1,44 +1,87 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wayvr: 26.2.0 -> 26.2.1
-Date: Tue, 10 Feb 2026 17:34:45 +0000
-Message-ID: <489154.patch.a87407e818ae@nixpkgs.nixlore.dev>
-In-Reply-To: <489154@nixpkgs.nixlore.dev>
-References: <489154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litestar: update dependencies
+Date: Tue, 10 Feb 2026 17:37:00 +0000
+Message-ID: <489152.c3879694228@nixpkgs.nixlore.dev>
+In-Reply-To: <489152@nixpkgs.nixlore.dev>
+References: <489152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489154/commits/a87407e818aeb2f5d7455872eca23f00d3d3bdf1
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489152#issuecomment-3879694228
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 4cf3cbc816e035c88831bed46d8ef16a2442f4da)
----
- pkgs/by-name/wa/wayvr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-index ae090f1df60d..2b1dc5f60d8c 100644
---- a/pkgs/by-name/wa/wayvr/package.nix
-+++ b/pkgs/by-name/wa/wayvr/package.nix
-@@ -25,16 +25,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "wayvr";
--  version = "26.2.0";
-+  version = "26.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "wlx-team";
-     repo = "wayvr";
-     tag = "v${version}";
--    hash = "sha256-RjZ9CmTHacw50TVxl53z4E2Yp/XW/sgf4WjYL6pd1s8=";
-+    hash = "sha256-v1Wkelru825KV+ciXD9esLq39oTyMm/Z4rRbN+jjviY=";
-   };
- 
--  cargoHash = "sha256-xv6l+zCp3tkJs0c10f+omcwY8/wd2HWlZeFHDiUfkso=";
-+  cargoHash = "sha256-d6iRaOHq+4j90L76bx7+EwCLOY4MxPeqm3ELJ5H9O+8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489152`
+Commit: `941353f8518655b834e9b678a99b4cd9541088d4`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netbox_4_2
+- netbox_4_3
+
+  :x: 4 packages failed to build:
+
+- python313Packages.weaviate-client
+- python313Packages.weaviate-client.dist
+- python314Packages.weaviate-client
+- python314Packages.weaviate-client.dist
+
+  :white_check_mark: 49 packages built:
+
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- netbox (netbox_4_4)
+- python313Packages.cross-web
+- python313Packages.cross-web.dist
+- python313Packages.netbox-attachments
+- python313Packages.netbox-attachments.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-floorplan-plugin
+- python313Packages.netbox-floorplan-plugin.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-napalm-plugin
+- python313Packages.netbox-napalm-plugin.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.netbox-topology-views
+- python313Packages.netbox-topology-views.dist
+- python313Packages.strawberry-django
+- python313Packages.strawberry-django.dist
+- python313Packages.strawberry-graphql
+- python313Packages.strawberry-graphql.dist
+- python314Packages.litestar
+- python314Packages.litestar.dist
+- python314Packages.netbox-bgp
+- python314Packages.netbox-bgp.dist
+- python314Packages.netbox-documents
+- python314Packages.netbox-documents.dist
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-interface-synchronization.dist
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-plugin-prometheus-sd.dist
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-qrcode.dist
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-reorder-rack.dist
+- python314Packages.netbox-routing
+- python314Packages.netbox-routing.dist
