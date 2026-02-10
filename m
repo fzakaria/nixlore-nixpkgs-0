@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencbm: fix build
-Date: Tue, 10 Feb 2026 22:52:54 +0000
-Message-ID: <489055.c3881160555@nixpkgs.nixlore.dev>
-In-Reply-To: <489055@nixpkgs.nixlore.dev>
-References: <489055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.39.3 -> 0.41.0
+Date: Tue, 10 Feb 2026 22:53:09 +0000
+Message-ID: <488801.merged.1770763989@nixpkgs.nixlore.dev>
+In-Reply-To: <488801@nixpkgs.nixlore.dev>
+References: <488801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489055#issuecomment-3881160555
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488801
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 It seems that your commit is unverified, could you please take a look?
+Merged into master as 7a9e78e84faff49e428417502bf46f172bd394b8.
