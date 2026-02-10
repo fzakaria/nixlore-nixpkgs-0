@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicode-emoji: set pname and version
-Date: Tue, 10 Feb 2026 19:59:07 +0000
-Message-ID: <488675.r3781258631@nixpkgs.nixlore.dev>
-In-Reply-To: <488675@nixpkgs.nixlore.dev>
-References: <488675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrift: set pname and version
+Date: Tue, 10 Feb 2026 20:02:15 +0000
+Message-ID: <488672.r3781279490@nixpkgs.nixlore.dev>
+In-Reply-To: <488672@nixpkgs.nixlore.dev>
+References: <488672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488675#pullrequestreview-3781258631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488672#pullrequestreview-3781279490
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
