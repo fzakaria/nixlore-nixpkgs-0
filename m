@@ -1,40 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "picnoir" <picnoir@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] esphome: 2026.1.4 -> 2026.1.5
-Date: Tue, 10 Feb 2026 23:46:52 +0000
-Message-ID: <489250.patch.6c41bdd2668f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] esphome: add picnoir to maintainers
+Date: Tue, 10 Feb 2026 23:46:53 +0000
+Message-ID: <489250.patch.125d3f23d59d@nixpkgs.nixlore.dev>
 In-Reply-To: <489250@nixpkgs.nixlore.dev>
 References: <489250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489250/commits/6c41bdd2668f1fb6908c0f5b06786faa0f0ef491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489250/commits/125d3f23d59d28b50f3da195a7418887623cbcde
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2026.1.5
 ---
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/es/esphome/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index c5aa4ee3dee8..baac2ab34142 100644
+index baac2ab34142..7ebd1f1e8acf 100644
 --- a/pkgs/by-name/es/esphome/package.nix
 +++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2026.1.4";
-+  version = "2026.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-j7PlHGLBY9M5jxzvOt6H+zr3nCNPpM/FCMLgevt6MnM=";
-+    hash = "sha256-leQkNa2FK7Wagpr+TKbfg/qkRMII03+dnWXoFZwwn9w=";
-   };
- 
-   patches = [
+@@ -195,6 +195,7 @@ python.pkgs.buildPythonApplication rec {
+     ];
+     maintainers = with lib.maintainers; [
+       hexa
++      picnoir
+       thanegill
+     ];
+     mainProgram = "esphome";
