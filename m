@@ -1,27 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: remove some trailing and leading spaces
-Date: Tue, 10 Feb 2026 02:42:45 +0000
-Message-ID: <485593.rc2785501140@nixpkgs.nixlore.dev>
-In-Reply-To: <485593.rc2749655865@nixpkgs.nixlore.dev>
-References: <485593@nixpkgs.nixlore.dev> <485593.rc2749655865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: 2.0.3 -> 2.1.1
+Date: Tue, 10 Feb 2026 07:14:10 +0000
+Message-ID: <485934.r3777121951@nixpkgs.nixlore.dev>
+In-Reply-To: <485934@nixpkgs.nixlore.dev>
+References: <485934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485593#discussion_r2785501140
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485934#pullrequestreview-3777121951
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -787,18 +787,18 @@ stdenvNoCC.mkDerivation {
-> [...]
-> -        ccCFlags+=" -B${cc_solib}/lib64"
-> +        ccLDFlags="-L${cc_solib}/lib64"
-> +        ccCFlags="-B${cc_solib}/lib64"
->        fi
-> -      ccLDFlags+=" -L${cc_solib}/lib"
-> -      ccCFlags+=" -B${cc_solib}/lib"
-> +      ccLDFlags+="''${ccLDFlags:+ }-L${cc_solib}/lib"
-> +      ccCFlags+="''${ccCFlags:+ }-B${cc_solib}/lib"
+Approved.
 
-Done
+Tested the binary, can confirm this works
+
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
