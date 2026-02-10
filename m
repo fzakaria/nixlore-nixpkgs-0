@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex-acp: 0.9.1 -> 0.9.2
-Date: Tue, 10 Feb 2026 05:45:19 +0000
-Message-ID: <488961.patch.b01b71b9edc3@nixpkgs.nixlore.dev>
-In-Reply-To: <488961@nixpkgs.nixlore.dev>
-References: <488961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscreen: 1.1.0 -> 1.1.2
+Date: Tue, 10 Feb 2026 05:46:13 +0000
+Message-ID: <488958.c3875469012@nixpkgs.nixlore.dev>
+In-Reply-To: <488958@nixpkgs.nixlore.dev>
+References: <488958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488961/commits/b01b71b9edc3af4571f6f2dbead1b205871ef852
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488958#issuecomment-3875469012
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex-acp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-index 613308ff33a9..f7c3e064941a 100644
---- a/pkgs/by-name/co/codex-acp/package.nix
-+++ b/pkgs/by-name/co/codex-acp/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex-acp";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "zed-industries";
-     repo = "codex-acp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QQye6H5XCHDsqypXK5ROQ27PYk/W0Cip61sjECZDQo4=";
-+    hash = "sha256-UtfvuejBnciksytIkTE2yFLTTy5gIB/kbOg7abTBGqQ=";
-   };
- 
--  cargoHash = "sha256-pHJhzPSLX9lKa9FXuauF0brwgFSQgPIHOVo6l+PqnnI=";
-+  cargoHash = "sha256-pCHmYa+5xkON2BoAh7RRe5lQeUqSNgqemt0stHQly6c=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488958`
+Commit: `d97ae510b93022ff92700f02d4830f262152afc0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openscreen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openscreen
