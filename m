@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pj: init at 1.11.0
-Date: Tue, 10 Feb 2026 02:41:33 +0000
-Message-ID: <488434.c3874998642@nixpkgs.nixlore.dev>
-In-Reply-To: <488434@nixpkgs.nixlore.dev>
-References: <488434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: 4.5.0b2 -> 4.5.0
+Date: Tue, 10 Feb 2026 02:42:16 +0000
+Message-ID: <488417.c3875000478@nixpkgs.nixlore.dev>
+In-Reply-To: <488417@nixpkgs.nixlore.dev>
+References: <488417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488434#issuecomment-3874998642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488417#issuecomment-3875000478
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 488434`
-Commit: [`356533874df08411843a319bdf100a01e87480b9`](https://github.com/NixOS/nixpkgs/commit/356533874df08411843a319bdf100a01e87480b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/356533874df08411843a319bdf100a01e87480b9..pull/488434/head))
-Merge: [`5119114194b931b3d6de5c101ba48ae09fbf7b4e`](https://github.com/NixOS/nixpkgs/commit/5119114194b931b3d6de5c101ba48ae09fbf7b4e)
+Command: `nixpkgs-review pr 488417`
+Commit: [`da00d9fd55fda1d222ff174db2ef26908c6d6afe`](https://github.com/NixOS/nixpkgs/commit/da00d9fd55fda1d222ff174db2ef26908c6d6afe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da00d9fd55fda1d222ff174db2ef26908c6d6afe..pull/488417/head))
+Merge: [`9491d6cd633f52e612c73a62af212c911431c0e1`](https://github.com/NixOS/nixpkgs/commit/9491d6cd633f52e612c73a62af212c911431c0e1)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817448579
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817451709
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- pj
+- irrd
+- irrd.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- pj
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- pj
+- irrd
+- irrd.dist
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :x: 1 package failed to build:
-
-- pj
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
