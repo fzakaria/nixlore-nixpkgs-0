@@ -1,15 +1,15 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.3.2 -> 11.3.3
-Date: Tue, 10 Feb 2026 15:03:41 +0000
-Message-ID: <488781.c3878290398@nixpkgs.nixlore.dev>
-In-Reply-To: <488781@nixpkgs.nixlore.dev>
-References: <488781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: add `ignoredCompletionPackages` option
+Date: Tue, 10 Feb 2026 15:08:11 +0000
+Message-ID: <488867.c3878334823@nixpkgs.nixlore.dev>
+In-Reply-To: <488867@nixpkgs.nixlore.dev>
+References: <488867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488781#issuecomment-3878290398
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488867#issuecomment-3878334823
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Around 30 seconds on an older laptop, much less on a fairly modern desktop.
