@@ -1,27 +1,27 @@
-From: "jordycoding" <jordycoding@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] leantime: init with module at 3.6.2
-Date: Tue, 10 Feb 2026 11:12:42 +0000
-Message-ID: <487681.rc2787341847@nixpkgs.nixlore.dev>
-In-Reply-To: <487681.rc2778049257@nixpkgs.nixlore.dev>
-References: <487681@nixpkgs.nixlore.dev> <487681.rc2778049257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: 4.0beta44 -> 4.0rc1
+Date: Tue, 10 Feb 2026 12:30:59 +0000
+Message-ID: <487628.c3877307322@nixpkgs.nixlore.dev>
+In-Reply-To: <487628@nixpkgs.nixlore.dev>
+References: <487628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487681#discussion_r2787341847
-X-GitHub-Login: jordycoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487628#issuecomment-3877307322
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/leantime.nix b/nixos/modules/services/web-apps/leantime.nix
-> @@ -0,0 +1,278 @@
-> [...]
-> +      }
-> +      // optionalAttrs (cfg.environmentFile != null) {
-> +        "clear_env" = false;
-> +      };
-> +      phpEnv = {
-> +        # LEAN_SESSION_PASSWORD = $LEAN_SESSION_PASSWORD
-> +        LEAN_DB_SOCKET = "/run/mysqld/mysqld.sock";
-> +        LEAN_DB_DATABASE = "leantime";
+## `nixpkgs-review` result
 
-Good point. I've defaulted the port and host to null, and made the socket the default authentication method under the database settings
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487628`
+Commit: `89459a86a1637c3a1416580a7c42787dcf672768`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- winbox4
