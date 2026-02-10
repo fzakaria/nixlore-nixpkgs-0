@@ -1,15 +1,48 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwloc: 2.12.2 -> 2.13.0
-Date: Tue, 10 Feb 2026 10:27:28 +0000
-Message-ID: <488768.merged.1770719248@nixpkgs.nixlore.dev>
-In-Reply-To: <488768@nixpkgs.nixlore.dev>
-References: <488768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-01-24 -> 0.0.27-unstable-2026-02-03
+Date: Tue, 10 Feb 2026 10:27:33 +0000
+Message-ID: <489029.c3876741976@nixpkgs.nixlore.dev>
+In-Reply-To: <489029@nixpkgs.nixlore.dev>
+References: <489029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488768
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489029#issuecomment-3876741976
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 10fa396b851a4982145e7115efd14772298114b3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489029`
+Commit: `4fcbbd4f1c33c12574b93077d070cb1f78052a50`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
