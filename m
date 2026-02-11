@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adminer has an Unauthenticated Persistent DoS via Array Injection in ?script=version Endpoint
-Date: Wed, 11 Feb 2026 08:12:12 +0000
-Message-ID: <489343@nixpkgs.nixlore.dev>
+Subject: File Browser has an Authentication Bypass in User Password Update
+Date: Wed, 11 Feb 2026 08:12:14 +0000
+Message-ID: <489344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489344
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25892](https://nvd.nist.gov/vuln/detail/CVE-2026-25892)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0219)
-- affected package maintainers: cc @haskelious, @jtojnar
+- [CVE-2026-25889](https://nvd.nist.gov/vuln/detail/CVE-2026-25889)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0220)
+- affected package maintainers: cc @HritwikSinghal
 
 ## Description
 
-Adminer is open-source database management software. Adminer v5.4.1 and earlier has a version check mechanism where adminer.org sends signed version info via JavaScript postMessage, which the browser then POSTs to ?script=version. This endpoint lacks origin validation and accepts POST data from any source. An attacker can POST version[] parameter which PHP converts to an array. On next page load, openssl_verify() receives this array instead of string and throws TypeError, returning HTTP 500 to all users. Upgrade to Adminer 5.4.2.
+File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview, rename and edit files. Prior to 2.57.1, a case-sensitivity flaw in the password validation logic allows any authenticated user to change their password (or an admin to change any user's password) without providing the current password. By using Title Case field name "Password" instead of lowercase "password" in the API request, the current_password verification is completely bypassed. This enables account takeover if an attacker obtains a valid JWT token through XSS, session hijacking, or other means. This vulnerability is fixed in 2.57.1.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `adminer` (5.4.1@nixos-25.11, 5.4.1@nixos-unstable)
+- `filebrowser` (2.55.0@nixos-25.11, 2.55.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/vrana/adminer/security/advisories/GHSA-q4f2-39gr-45jh
-Upstream patch: https://github.com/vrana/adminer/commit/21d3a3150388677b18647d68aec93b7850e457d3
+Upstream advisory: https://github.com/filebrowser/filebrowser/security/advisories/GHSA-hxw8-4h9j-hq2r
+Upstream patch: https://github.com/filebrowser/filebrowser/commit/ff2f00498cff151e2fb1f5f0b16963bf33c3d6d4
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/489343
+GitHub: https://github.com/NixOS/nixpkgs/issues/489344
