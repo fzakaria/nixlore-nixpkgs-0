@@ -1,34 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: fix darwin build
-Date: Wed, 11 Feb 2026 23:28:11 +0000
-Message-ID: <489489.c3887802615@nixpkgs.nixlore.dev>
-In-Reply-To: <489489@nixpkgs.nixlore.dev>
-References: <489489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munge: 0.5.17 -> 0.5.18
+Date: Wed, 11 Feb 2026 23:28:16 +0000
+Message-ID: <489180.r3788019370@nixpkgs.nixlore.dev>
+In-Reply-To: <489180@nixpkgs.nixlore.dev>
+References: <489180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489489#issuecomment-3887802615
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489180#pullrequestreview-3788019370
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489489`
-Commit: `1aac5060909654738c2b014d13f2ef3b2489260b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- godot (godotPackages.godot, godotPackages_4.godot, godotPackages_4_6.godot, godot_4, godot_4_6)
-- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_6.godot-mono, godot_4-mono, godot_4_6-mono)
-- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_6.godot-mono.man, godot_4-mono.man, godot_4_6-mono.man)
-- godot.man (godotPackages.godot.man, godotPackages_4.godot.man, godotPackages_4_6.godot.man, godot_4.man, godot_4_6.man)
-- godot_4_5 (godotPackages_4_5.godot)
-- godot_4_5-mono (godotPackages_4_5.godot-mono)
-- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
-- godot_4_5.man (godotPackages_4_5.godot.man)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
