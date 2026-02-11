@@ -1,19 +1,34 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atac: install shell completions & manual page
-Date: Wed, 11 Feb 2026 21:45:37 +0000
-Message-ID: <488908.r3787640625@nixpkgs.nixlore.dev>
-In-Reply-To: <488908@nixpkgs.nixlore.dev>
-References: <488908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] calibre: apply fix for CVE-2026-25636
+Date: Wed, 11 Feb 2026 21:48:18 +0000
+Message-ID: <489038.r3787649852@nixpkgs.nixlore.dev>
+In-Reply-To: <489038@nixpkgs.nixlore.dev>
+References: <489038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488908#pullrequestreview-3787640625
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489038#pullrequestreview-3787649852
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Did some functional testing, it looks fine.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489038`
+Commit: `7b376710fc6923f6c0c5bc669e2b642b729a1a71`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
