@@ -1,15 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.1.38 -> 2.1.39
-Date: Wed, 11 Feb 2026 16:07:00 +0000
-Message-ID: <489443.c3885412437@nixpkgs.nixlore.dev>
-In-Reply-To: <489443@nixpkgs.nixlore.dev>
-References: <489443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/neovim: update treesitter section
+Date: Wed, 11 Feb 2026 16:07:21 +0000
+Message-ID: <489421.r3785737745@nixpkgs.nixlore.dev>
+In-Reply-To: <489421@nixpkgs.nixlore.dev>
+References: <489421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489443#issuecomment-3885412437
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489421#pullrequestreview-3785737745
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
