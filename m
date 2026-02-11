@@ -1,60 +1,38 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.llm: fix build
-Date: Wed, 11 Feb 2026 11:09:05 +0000
-Message-ID: <489386.patch.35606c0780c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nezha-agent: 1.14.1 -> 1.14.3
+Date: Wed, 11 Feb 2026 11:09:06 +0000
+Message-ID: <489386.patch.d4919fb21d60@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/35606c0780c572993233dcb152613c2d835d58f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/d4919fb21d60a71a1194e1490142e111c189c12b
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a regression introduced with the sqlite 3.51.1 bump.
-
-Thanks to @mrmaxmeier for the diagnosis and the patch.
 ---
- pkgs/development/python-modules/llm/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/ne/nezha-agent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index f04cd5b18be8..c93fe1269bb0 100644
---- a/pkgs/development/python-modules/llm/default.nix
-+++ b/pkgs/development/python-modules/llm/default.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pytestCheckHook,
-   pythonOlder,
-   replaceVars,
-@@ -24,6 +25,7 @@
-   pytest-asyncio,
-   pytest-httpx,
-   pytest-recording,
-+  sqlite,
-   sqlite-utils,
-   syrupy,
-   llm-echo,
-@@ -179,7 +181,17 @@ let
-       hash = "sha256-PMQGyBwP6UCIz7p94atWgepbw9IwW6ym60sfP/PBrCA=";
-     };
+diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
+index 5ac493fa03fc..4b99d7a475b6 100644
+--- a/pkgs/by-name/ne/nezha-agent/package.nix
++++ b/pkgs/by-name/ne/nezha-agent/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "nezha-agent";
+-  version = "1.14.1";
++  version = "1.14.3";
  
--    patches = [ ./001-disable-install-uninstall-commands.patch ];
-+    patches = [
-+      ./001-disable-install-uninstall-commands.patch
-+    ]
-+    # See https://github.com/NixOS/nixpkgs/issues/476258 and https://github.com/simonw/llm/pull/1334
-+    # TODO: Remove when sqlite 3.52.x is released.
-+    ++ lib.optionals (sqlite.version == "3.51.1") [
-+      (fetchpatch {
-+        url = "https://github.com/simonw/llm/commit/6e24b883c3e3c4ddd2ec9006714d0a9ec17b59da.patch";
-+        hash = "sha256-4AKQdZCr6qxuWnjWoSW6I44hPL5e7tnvREx2Ns0WwNc=";
-+      })
-+    ];
+   src = fetchFromGitHub {
+     owner = "nezhahq";
+     repo = "agent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1p/YEAIa0+9FC+TuNHdv7WSXzDJBS7zgrocNJZ0Tuk0=";
++    hash = "sha256-/DDk57rUXiACQaXl4KTMiOFFMopHtYvRI4vnPORseFE=";
+   };
  
-     postPatch = ''
-       substituteInPlace llm/cli.py \
+   vendorHash = "sha256-A0oVUyCflbEY3vBbJwy7cF2m1x9vHCY2jAOsrm3659E=";
