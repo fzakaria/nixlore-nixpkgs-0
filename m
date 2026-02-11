@@ -1,27 +1,28 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] generate-answer-file: init at 2.2
-Date: Wed, 11 Feb 2026 14:37:46 +0000
-Message-ID: <489390.rc2793656502@nixpkgs.nixlore.dev>
-In-Reply-To: <489390.patch.751b46f7513c@nixpkgs.nixlore.dev>
-References: <489390@nixpkgs.nixlore.dev> <489390.patch.751b46f7513c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldmud: fix build, move off of Python310
+Date: Wed, 11 Feb 2026 14:37:56 +0000
+Message-ID: <489427.c3884851198@nixpkgs.nixlore.dev>
+In-Reply-To: <489427@nixpkgs.nixlore.dev>
+References: <489427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489390#discussion_r2793656502
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489427#issuecomment-3884851198
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/generate-answer-file/package.nix b/pkgs/by-name/ge/generate-answer-file/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "CLI tool to generate answer files for Ookii.CommandLine";
-> +    homepage = "https://github.com/SvenGroot/GenerateAnswerFile";
-> +    license = licenses.mit; # or whatever applies
-> +    maintainers = with maintainers; [ Cairnstew ];
-> +    platforms = platforms.all;
-> +  };
+## `nixpkgs-review` result
 
-This should be at the end of `buildDotnetModule { }`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489427`
+Commit: `dd4e2a5485dfa4c874507c242401addef233c5ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ldmud
+- ldmud-full
