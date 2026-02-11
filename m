@@ -1,17 +1,17 @@
-From: "rwyattwalker" <rwyattwalker@users.noreply.github.com>
+From: "mupdt" <mupdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Wed, 11 Feb 2026 14:29:29 +0000
-Message-ID: <488750.rc2793612897@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.rc2783658336@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.rc2783658336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.maintainers: Require uniqueness of github[Id], email and matrix fields
+Date: Wed, 11 Feb 2026 14:56:00 +0000
+Message-ID: <488851.c3884975021@nixpkgs.nixlore.dev>
+In-Reply-To: <488851@nixpkgs.nixlore.dev>
+References: <488851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2793612897
-X-GitHub-Login: rwyattwalker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488851#issuecomment-3884975021
+X-GitHub-Login: mupdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/elastic-agent/package.nix b/pkgs/by-name/el/elastic-agent/package.nix
+Thanks @infinisil and apologies for the non-uniqueness!
 
-Oh I see, I had already made changes and wasn't able to tell what was being pointed at. I removed the direct invocation of autoPatchelf and re-added running the preInstall and postInstall hooks to the install phase.
+Could we ask you to maybe change the `nix@pdtpartners.com` addresses to `nix+<github hadle>@pdtpartners.com`? This seems to work with our email server and it would be nice if we could still be reachable via email in case our attention is required in nixpkgs.
