@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: fix path to wine executable
-Date: Wed, 11 Feb 2026 09:23:56 +0000
-Message-ID: <489196.c3883231819@nixpkgs.nixlore.dev>
-In-Reply-To: <489196@nixpkgs.nixlore.dev>
-References: <489196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebrowser: 2.55.0 -> 2.57.1 [CVE]
+Date: Wed, 11 Feb 2026 09:24:11 +0000
+Message-ID: <489366.c3883232924@nixpkgs.nixlore.dev>
+In-Reply-To: <489366@nixpkgs.nixlore.dev>
+References: <489366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489196#issuecomment-3883231819
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489366#issuecomment-3883232924
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 you might be interested and/or have a test case.
+I've tested this on my x86-64-linux system and is currently running updated package just fine. We can merge it if no blockers are there.
