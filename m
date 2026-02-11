@@ -1,45 +1,24 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beancount-language-server: 1.4.1 -> 1.9.1
-Date: Wed, 11 Feb 2026 02:09:54 +0000
-Message-ID: <489282.patch.670aacc3d18f@nixpkgs.nixlore.dev>
-In-Reply-To: <489282@nixpkgs.nixlore.dev>
-References: <489282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] modemmanager: 1.24.0 -> 1.24.2
+Date: Wed, 11 Feb 2026 02:11:12 +0000
+Message-ID: <489283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489282/commits/670aacc3d18feafa3080ec3c130c8674bea6a755
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The naming scheme for the tags was changed, they are no longer prefixed
-with a v.
----
- pkgs/by-name/be/beancount-language-server/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #486732.
 
-diff --git a/pkgs/by-name/be/beancount-language-server/package.nix b/pkgs/by-name/be/beancount-language-server/package.nix
-index 71e68c8db3a8..2c03056895c8 100644
---- a/pkgs/by-name/be/beancount-language-server/package.nix
-+++ b/pkgs/by-name/be/beancount-language-server/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "beancount-language-server";
--  version = "1.4.1";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "polarmutex";
-     repo = "beancount-language-server";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-cx/Y0jBpnNN+QVEovpbhCG70VwOqwDE+8lBcRAJtlF4=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-HQXLPXs/huoFSM0tqs8FN/hggJauMwef7SbLb2tZoZc=";
-   };
- 
--  cargoHash = "sha256-P3Oug9YNsTmsOz68rGUcYJwq9NsKErHt/fOCvqXixNU=";
-+  cargoHash = "sha256-Zdz+zn8oZnLAarQySVpuBK+Mwf21Bm7Ug9ECNwlAZYs=";
- 
-   doInstallCheck = true;
-   postInstallCheck = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489283
+base-commit: c403f70b74cf83b4089526d9ad2b01f2104ab094
