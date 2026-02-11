@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpwcenter: 0.1.1 -> 0.1.2
-Date: Wed, 11 Feb 2026 04:11:13 +0000
-Message-ID: <489191.merged.1770783073@nixpkgs.nixlore.dev>
-In-Reply-To: <489191@nixpkgs.nixlore.dev>
-References: <489191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] microcode-intel: 20251111 -> 20260210
+Date: Wed, 11 Feb 2026 04:14:28 +0000
+Message-ID: <489301.merged.1770783268@nixpkgs.nixlore.dev>
+In-Reply-To: <489301@nixpkgs.nixlore.dev>
+References: <489301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489191
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489301
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 897671288b95e380d318e9cd4427d2c5cbc535ad.
+Merged into release-25.11 as c9820f3cd03d57a109e0609ccf81c36230e75f06.
