@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Wed, 11 Feb 2026 19:29:28 +0000
-Message-ID: <488760.merged.1770838168@nixpkgs.nixlore.dev>
-In-Reply-To: <488760@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `postgresql`: fix overrides being forgotten on `withPackages`
+Date: Wed, 11 Feb 2026 19:43:48 +0000
+Message-ID: <488692.rc2795151953@nixpkgs.nixlore.dev>
+In-Reply-To: <488692.patch.a1c890271242@nixpkgs.nixlore.dev>
+References: <488692@nixpkgs.nixlore.dev> <488692.patch.a1c890271242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488692#discussion_r2795151953
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4f9df8a27c2b4871c665368e65bdb6852dd93e6.
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -563,65 +563,65 @@ let
+> [...]
+> +        psqlSchema = lib.versions.major version;
+> +
+> +        withJIT =
+> +          if jitSupport then
+> +            finalAttrs.finalPackage.withPackages (_: [ finalAttrs.finalPackage.jit ])
+> +          else
+> +            null;
+> +        withoutJIT = finalAttrs.finalPackage;
+
+The old `withoutJIT = this;` line was somewhat intuitive because the fixed point is local to `passthru`, but when using `finalAttrs.finalPackage` i believe a comment is warranted so the reader doesn't waste time on investigating whether this is a logic error or not
