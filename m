@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Minegame YTB" <53137994+minegameYTB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] prismlauncher: add jdk25 support
-Date: Wed, 11 Feb 2026 23:20:45 +0000
-Message-ID: <489574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: add jdk25 support
+Date: Wed, 11 Feb 2026 23:20:46 +0000
+Message-ID: <489574.patch.d58ec3a3672d@nixpkgs.nixlore.dev>
+In-Reply-To: <489574@nixpkgs.nixlore.dev>
+References: <489574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489574/commits/d58ec3a3672d3f20062d9739128f25de1d3fb39d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489451.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fa1c3479a64ddf680c846dc1af05d3c0e64172f3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489574
-base-commit: ee04d4f7339e7599cf742a03491ba3c128f0ed3c
+ pkgs/by-name/pr/prismlauncher/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
+index b1a27bcfbb9f..b082eceefb91 100644
+--- a/pkgs/by-name/pr/prismlauncher/package.nix
++++ b/pkgs/by-name/pr/prismlauncher/package.nix
+@@ -6,6 +6,7 @@
+   glfw3-minecraft,
+   jdk17,
+   jdk21,
++  jdk25,
+   jdk8,
+   kdePackages,
+   lib,
+@@ -34,6 +35,7 @@
+   controllerSupport ? stdenv.hostPlatform.isLinux,
+   gamemodeSupport ? stdenv.hostPlatform.isLinux,
+   jdks ? [
++    jdk25
+     jdk21
+     jdk17
+     jdk8
