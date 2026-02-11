@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] firefox-devedition-unwrapped: 148.0b10 -> 148.0b13
-Date: Wed, 11 Feb 2026 13:25:52 +0000
-Message-ID: <489413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 148.0b10 -> 148.0b13
+Date: Wed, 11 Feb 2026 13:25:53 +0000
+Message-ID: <489394.c3884435344@nixpkgs.nixlore.dev>
+In-Reply-To: <489394@nixpkgs.nixlore.dev>
+References: <489394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489394#issuecomment-3884435344
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489394.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/489413
-base-commit: 11a4f2ff8811828a79a1bb189939b5cef14ed32b
+Successfully created backport PR for `release-25.11`:
+- #489413
