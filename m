@@ -1,23 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Wed, 11 Feb 2026 05:28:00 +0000
-Message-ID: <488760.rc2791478197@nixpkgs.nixlore.dev>
-In-Reply-To: <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev> <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dovecot: init at 2.4.2, nixos/dovecot: support 2.4
+Date: Wed, 11 Feb 2026 05:35:32 +0000
+Message-ID: <488676.rc2791492732@nixpkgs.nixlore.dev>
+In-Reply-To: <488676.patch.6d6bf79009c0@nixpkgs.nixlore.dev>
+References: <488676@nixpkgs.nixlore.dev> <488676.patch.6d6bf79009c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2791478197
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488676#discussion_r2791492732
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -1561,7 +1563,9 @@ let
->  
->          ocplib-endian = callPackage ../development/ocaml-modules/ocplib-endian { };
->  
-> -        ocplib-simplex = callPackage ../development/ocaml-modules/ocplib-simplex { };
-> +        ocplib-simplex = callPackage ../development/ocaml-modules/ocplib-simplex/0_5.nix { };
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -645,14 +788,24 @@ in
+> [...]
+> -          sieve_plugins = concatStringsSep " " cfg.sieve.plugins;
+> -          sieve_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions);
+> -          sieve_global_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions);
+> -          sieve_pipe_bin_dir = sievePipeBinScriptDirectory;
+> -        }
+> -        // sieveScriptSettings
+> -        // imapSieveMailboxSettings
+> +        if versionAtLeast cfg.package.version "2.4" then
 
-Please keep the latest unpinned version in file `default.nix`, so that the name stays consistent when this library is updated.
+2.3 ignores these options if sieve is not enabled, but 2.4 will read these and complain if dovecot_pigeonhole is not present.
