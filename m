@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: some buttons not working because JavaFX version
-Date: Wed, 11 Feb 2026 15:52:23 +0000
-Message-ID: <475932.r3785684319@nixpkgs.nixlore.dev>
-In-Reply-To: <475932@nixpkgs.nixlore.dev>
-References: <475932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minipro: 0.7.2 -> 0.7.4
+Date: Wed, 11 Feb 2026 16:15:26 +0000
+Message-ID: <475962.r3785812661@nixpkgs.nixlore.dev>
+In-Reply-To: <475962@nixpkgs.nixlore.dev>
+References: <475962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475932#pullrequestreview-3785684319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475962#pullrequestreview-3785812661
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
