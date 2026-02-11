@@ -1,47 +1,23 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldmud: fix build, move off of Python310
-Date: Wed, 11 Feb 2026 14:51:42 +0000
-Message-ID: <489427.c3884944119@nixpkgs.nixlore.dev>
-In-Reply-To: <489427@nixpkgs.nixlore.dev>
-References: <489427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hfsutils: modernize
+Date: Wed, 11 Feb 2026 14:52:08 +0000
+Message-ID: <489429.rc2793731296@nixpkgs.nixlore.dev>
+In-Reply-To: <489429.patch.aa5281f89b04@nixpkgs.nixlore.dev>
+References: <489429@nixpkgs.nixlore.dev> <489429.patch.aa5281f89b04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489427#issuecomment-3884944119
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489429#discussion_r2793731296
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hf/hfsutils/package.nix b/pkgs/by-name/hf/hfsutils/package.nix
+> @@ -97,16 +98,18 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 489427`
-Commit: [`dd4e2a5485dfa4c874507c242401addef233c5ff`](https://github.com/NixOS/nixpkgs/commit/dd4e2a5485dfa4c874507c242401addef233c5ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd4e2a5485dfa4c874507c242401addef233c5ff..pull/489427/head))
-Merge: [`4a49fb27f2b478e58252e6fa9e925a169becb564`](https://github.com/NixOS/nixpkgs/commit/4a49fb27f2b478e58252e6fa9e925a169becb564)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21909670440
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ldmud
-- ldmud-full
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ldmud
-- ldmud-full
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ldmud
-- ldmud-full
+I would rather have this check as a separate task, like it currently is via `testers.testVersion`. I don't want the entire build to fail just because someone forgot to change a version value somewhere (either upstream, or while locally overriding).
