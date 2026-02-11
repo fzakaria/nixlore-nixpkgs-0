@@ -1,37 +1,15 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
-Date: Wed, 11 Feb 2026 12:18:23 +0000
-Message-ID: <485395.c3884070429@nixpkgs.nixlore.dev>
-In-Reply-To: <485395@nixpkgs.nixlore.dev>
-References: <485395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtkclient: 2.0.1-unstable-2025-09-26 -> 2.1.2
+Date: Wed, 11 Feb 2026 12:45:07 +0000
+Message-ID: <485467.c3884204036@nixpkgs.nixlore.dev>
+In-Reply-To: <485467@nixpkgs.nixlore.dev>
+References: <485467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#issuecomment-3884070429
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485467#issuecomment-3884204036
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff looks good. nixpkgs-review is happy.
->
-> ## `nixpkgs-review` result
->
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
->
-> Command: `nixpkgs-review pr 485395`
-> Commit: `4617f9ba305646db34b942df0f27a11e461aa671`
->
-> ---
-> ### `aarch64-darwin`
->
->   :white_check_mark: 2 packages built:
->
->
-- net-news-wire
->
-- nixpkgs-manual
->
->
->
-
-Thanks.
+It's also good to add a desktop item for mtk_gui
