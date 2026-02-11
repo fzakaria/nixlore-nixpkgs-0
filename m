@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apache-airflow: 3.1.6 -> 3.1.7
-Date: Wed, 11 Feb 2026 11:36:43 +0000
-Message-ID: <487221.merged.1770809803@nixpkgs.nixlore.dev>
-In-Reply-To: <487221@nixpkgs.nixlore.dev>
-References: <487221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.anthropic: 0.75.0 -> 0.78.0
+Date: Wed, 11 Feb 2026 12:30:41 +0000
+Message-ID: <487464.merged.1770813041@nixpkgs.nixlore.dev>
+In-Reply-To: <487464@nixpkgs.nixlore.dev>
+References: <487464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487221
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487464
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3ae1328834d5c0818b7d0bf8070b877e1f86848e.
+Merged into master as 752dc1f5581ae36cdb7071c1626952a339e40fb1.
