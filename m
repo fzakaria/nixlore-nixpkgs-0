@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyiceberg: 0.10.0 -> 0.11.0
-Date: Tue, 10 Feb 2026 23:58:33 +0000
-Message-ID: <489002.rc2790835969@nixpkgs.nixlore.dev>
-In-Reply-To: <489002.patch.c4ce4e2a1b60@nixpkgs.nixlore.dev>
-References: <489002@nixpkgs.nixlore.dev> <489002.patch.c4ce4e2a1b60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
+Date: Wed, 11 Feb 2026 00:01:20 +0000
+Message-ID: <489040.rc2790841601@nixpkgs.nixlore.dev>
+In-Reply-To: <489040.patch.e0cccf48ac61@nixpkgs.nixlore.dev>
+References: <489040@nixpkgs.nixlore.dev> <489040.patch.e0cccf48ac61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489002#discussion_r2790835969
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#discussion_r2790841601
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyiceberg/default.nix b/pkgs/development/python-modules/pyiceberg/default.nix
-> @@ -237,6 +223,18 @@ buildPythonPackage rec {
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
+> @@ -33,15 +35,58 @@ const fixupYarnLock = async (lockContents, verbose) => {
 > [...]
-> +    # AssertionError: assert 'grant_type=c...scope=catalog' == 'grant_type=c...scope=catalog'
-> +    "test_auth_header"
-> +
-> +    # AttributeError: module 'azure' has no attribute 'identity'
-> +    "test_entra_auth_manager_default_credential"
-> +    "test_entra_auth_manager_custom_scopes"
-> +    "test_entra_auth_manager_token_failure"
-> +    "test_entra_auth_manager_with_managed_identity_client_id"
+> +      // dependency as a regular tarball resolved from the offline cache.
+>        let fixedDep = dep.replace(/@git\+/, '@').replace(/\.git(#|$)/, '$1')
+> -      return [fixedDep, pkg]
+> +      if (fixedDep !== dep) {
+> +        // Record the version URL rewrite so we can apply it to internal refs and package.json
+> +        const oldVersion = dep.match(/^@?[^@]+@(.+)$/)[1]
+> +        const newVersion = fixedDep.match(/^@?[^@]+@(.+)$/)[1]
+> +        urlRewrites.set(oldVersion, newVersion)
 
-These should be fixed by adding azure-identity? Try adding optional-deps.entra-auth to nativeCheckInputs.
+It doesn't feel right that this is a map between old versions and new versions. In principal two different Git dependencies could get have the same old version string and hence step on each other? Maybe the full `dep` string should be used as a key? Also, could you explain a bit these regular expressions?
