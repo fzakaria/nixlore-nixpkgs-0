@@ -1,22 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Halbaroth" <Halbaroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octorus: init at 0.3.1
-Date: Wed, 11 Feb 2026 11:53:38 +0000
-Message-ID: <488674.c3883956161@nixpkgs.nixlore.dev>
-In-Reply-To: <488674@nixpkgs.nixlore.dev>
-References: <488674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
+Date: Wed, 11 Feb 2026 12:01:39 +0000
+Message-ID: <488760.rc2792897935@nixpkgs.nixlore.dev>
+In-Reply-To: <488760.rc2789208949@nixpkgs.nixlore.dev>
+References: <488760@nixpkgs.nixlore.dev> <488760.rc2789208949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488674#issuecomment-3883956161
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2792897935
+X-GitHub-Login: Halbaroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @matthiasbeyer 
+> diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    hash = "sha256-bhlTBpJg031x2lUjwuVrhQgOGmDLW/+0naN8wRjv6i4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  propagatedBuildInputs = [
+> +    ocaml
+> +    findlib
 
-Sorry to bother you.
-You can change `rev` to `tag`  ?
-and add changelog because this project have changelog.
-If you have time.
-
-Best Regards
+I moved `ocaml` and `findlib` in `nativeBuildInputs` as we need them to build the package.
