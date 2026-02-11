@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-init: do not use chroot to resolve path in another root
-Date: Tue, 10 Feb 2026 22:21:20 +0000
-Message-ID: <485656.merged.1770762080@nixpkgs.nixlore.dev>
-In-Reply-To: <485656@nixpkgs.nixlore.dev>
-References: <485656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg_original: 9f -> 10
+Date: Wed, 11 Feb 2026 00:01:43 +0000
+Message-ID: <485806.r3782226854@nixpkgs.nixlore.dev>
+In-Reply-To: <485806@nixpkgs.nixlore.dev>
+References: <485806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485656
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485806#pullrequestreview-3782226854
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6456b174eec3d37b782748f833cc1c967e5cbeef.
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
