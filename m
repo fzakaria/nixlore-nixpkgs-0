@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libargs: 6.4.7 -> 6.4.8
-Date: Wed, 11 Feb 2026 02:26:07 +0000
-Message-ID: <489285.patch.721c735abd12@nixpkgs.nixlore.dev>
-In-Reply-To: <489285@nixpkgs.nixlore.dev>
-References: <489285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: echo "setting up /etc..." into stderr
+Date: Wed, 11 Feb 2026 02:26:34 +0000
+Message-ID: <489216.c3881756131@nixpkgs.nixlore.dev>
+In-Reply-To: <489216@nixpkgs.nixlore.dev>
+References: <489216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489285/commits/721c735abd12ab70826947b86a4b5a71388a78cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489216#issuecomment-3881756131
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libargs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@thiagokokada This PR is closely related to `nixos-rebuild`, and I'm also proposing a different solution directly in `nixos-rebuild` due to the fragility of this fix.
 
-diff --git a/pkgs/by-name/li/libargs/package.nix b/pkgs/by-name/li/libargs/package.nix
-index 5702f094ed8e..bd068e1396f5 100644
---- a/pkgs/by-name/li/libargs/package.nix
-+++ b/pkgs/by-name/li/libargs/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "args";
--  version = "6.4.7";
-+  version = "6.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "Taywee";
-     repo = "args";
-     rev = finalAttrs.version;
--    sha256 = "sha256-IQzhbXl1CfEV164EjulKrOUdCTZNZAFgVyzxk4rTNlU=";
-+    sha256 = "sha256-FUM2QXKveESKTL4svgCw/SpwHypsF7DCW+RMoTBnh3c=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+> This PR isn't a perfect solution though, since there might be other places in the code where something prints to stdin. Perhaps instead of this it'd be best to redirect all output from "subprocesses" within nixos-rebuild to stderr?
