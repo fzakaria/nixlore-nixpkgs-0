@@ -1,41 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] ergoscf: move env variable(s) into env for structuredAttrs
-Date: Wed, 11 Feb 2026 10:06:59 +0000
-Message-ID: <489376.patch.ff8d9195bd0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] honeycomb-refinery: move env variable(s) into env for structuredAttrs
+Date: Wed, 11 Feb 2026 10:07:00 +0000
+Message-ID: <489376.patch.1c09ea7e2830@nixpkgs.nixlore.dev>
 In-Reply-To: <489376@nixpkgs.nixlore.dev>
 References: <489376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489376/commits/ff8d9195bd0db0b128a1e2dfe670e5006185bb62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489376/commits/1c09ea7e28305b044f5b706ee1e6747e7f1f40a6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/er/ergoscf/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ho/honeycomb-refinery/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/er/ergoscf/package.nix b/pkgs/by-name/er/ergoscf/package.nix
-index 322f6915cae3..de4d74093589 100644
---- a/pkgs/by-name/er/ergoscf/package.nix
-+++ b/pkgs/by-name/er/ergoscf/package.nix
-@@ -35,13 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
-   env = {
-     # Required for compilation with gcc-14
-     NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
--    LDFLAGS = "-lblas -llapack";
-+    LDFLAGS = toString [
-+      "-lblas"
-+      "-llapack"
-+    ];
-+    OMP_NUM_THREADS = 2; # required for check phase
+diff --git a/pkgs/by-name/ho/honeycomb-refinery/package.nix b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+index f64c596e492f..142581a155cf 100644
+--- a/pkgs/by-name/ho/honeycomb-refinery/package.nix
++++ b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-JHjjaK5WFRzDYuVkenfYowFsPnrF+Wjo85gQAbaVxO8=";
    };
  
-   enableParallelBuilding = true;
+-  NO_REDIS_TEST = true;
++  env.NO_REDIS_TEST = true;
  
--  OMP_NUM_THREADS = 2; # required for check phase
--
-   # With "fortify3", there are test failures, such as:
-   # Testing cnof CAMB3LYP/6-31G using FMM
-   # *** buffer overflow detected ***: terminated
+   patches = [
+     # Allows turning off the one test requiring a Redis service during build.
