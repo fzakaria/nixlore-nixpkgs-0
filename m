@@ -1,27 +1,24 @@
-From: "sinrohit-desco" <sinrohit-desco@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: enable http plugin and expose headers for SSL detection
-Date: Wed, 11 Feb 2026 19:08:19 +0000
-Message-ID: <489504.c3886381457@nixpkgs.nixlore.dev>
-In-Reply-To: <489504@nixpkgs.nixlore.dev>
-References: <489504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 26.1.31 -> 26.2.11
+Date: Wed, 11 Feb 2026 19:11:18 +0000
+Message-ID: <489487.c3886400331@nixpkgs.nixlore.dev>
+In-Reply-To: <489487@nixpkgs.nixlore.dev>
+References: <489487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489504#issuecomment-3886381457
-X-GitHub-Login: sinrohit-desco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489487#issuecomment-3886400331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After building it by overriding `plugins = [ "http" ]` 
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-```console
-λ /nix/store/w1r9n3gx1bkfzmnm4dxaq1b3dnnsq007-uwsgi-2.0.31/bin/uwsgi --help | grep https
-    --https-socket                          bind to the specified UNIX/TCP socket using HTTPS protocol
-    --https-socket-modifier1                force the specified modifier1 when using HTTPS protocol
-    --https-socket-modifier2                force the specified modifier2 when using HTTPS protocol
-    --https                                 add an https router/server on the specified address with specified certificate and key
-    --https2                                add an https/spdy router/server using keyval options
-    --https-export-cert                     export uwsgi variable HTTPS_CC containing the raw client certificate
-    --https-session-context                 set the session id context to the specified value
-    --http-to-https                         add an http router/server on the specified address and redirect all of the requests to https
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-489487-to-release-25.11 origin/release-25.11
+cd .worktree/backport-489487-to-release-25.11
+git switch --create backport-489487-to-release-25.11
+git cherry-pick -x a8f5d4f045a6649657ebaeae6d7400d5f30d7994
 ```
