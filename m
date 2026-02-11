@@ -1,67 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.timm: 1.0.22 -> 1.0.23
-Date: Wed, 11 Feb 2026 11:10:12 +0000
-Message-ID: <489386.patch.f477f3b3b1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.cmudict: 1.1.2 -> 1.1.3 (#477045)
+Date: Wed, 11 Feb 2026 11:10:13 +0000
+Message-ID: <489386.patch.6fb45ad9a05c@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/f477f3b3b1eb1af28231cbe979beaf8b1f8052c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/6fb45ad9a05c6ddfa8e4b04065176bd2822050d7
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/pytorch-image-models/compare/v1.0.22...v1.0.23
-
-Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.23/README.md#whats-new
----
- pkgs/development/python-modules/timm/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
-index f3b6b2acc884..cd300cbc4eb5 100644
---- a/pkgs/development/python-modules/timm/default.nix
-+++ b/pkgs/development/python-modules/timm/default.nix
-@@ -21,16 +21,16 @@
-   pytest-timeout,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "timm";
--  version = "1.0.22";
-+  version = "1.0.23";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "pytorch-image-models";
--    tag = "v${version}";
--    hash = "sha256-ilOnC1tqSb4TuSGRafMNl8hi9P2qdsBWbv3G9azy6Gs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TOIg5/ddkAvFqqpnq/P0yURb/1wF2bgyQ0Odzc9WPEc=";
-   };
- 
-   build-system = [ pdm-backend ];
-@@ -55,6 +55,9 @@ buildPythonPackage rec {
-     lib.optionals (pythonAtLeast "3.14") [
-       # RuntimeError: torch.compile is not supported on Python 3.14+
-       "test_kron"
-+
-+      # AttributeError: 'LsePlus2d' object has no attribute '__annotations__'. Did you mean: '__annotate_func__'?
-+      "test_torchscript"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
-@@ -76,8 +79,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "PyTorch image models, scripts, and pretrained weights";
-     homepage = "https://huggingface.co/docs/timm/index";
--    changelog = "https://github.com/huggingface/pytorch-image-models/blob/v${version}/README.md#whats-new";
-+    changelog = "https://github.com/huggingface/pytorch-image-models/blob/${finalAttrs.src.tag}/README.md#whats-new";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+[nixlore: commit 6fb45ad9a05c6ddfa8e4b04065176bd2822050d7 is a merge and has no patch of its own.]
