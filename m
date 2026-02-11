@@ -1,27 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n2-as-ninja: init
-Date: Wed, 11 Feb 2026 09:57:37 +0000
-Message-ID: <448640.rc2792366369@nixpkgs.nixlore.dev>
-In-Reply-To: <448640.rc2620005038@nixpkgs.nixlore.dev>
-References: <448640@nixpkgs.nixlore.dev> <448640.rc2620005038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.39.4 -> 5.0.0
+Date: Wed, 11 Feb 2026 16:52:22 +0000
+Message-ID: <448898.c3885682694@nixpkgs.nixlore.dev>
+In-Reply-To: <448898@nixpkgs.nixlore.dev>
+References: <448898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448640#discussion_r2792366369
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448898#issuecomment-3885682694
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/n2/n2-as-ninja/package.nix b/pkgs/by-name/n2/n2-as-ninja/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +      # The code that produces the wrapper is in the Nixpkgs repo, and the
-> +      # Nixpkgs repo is MIT Licensed.
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [ sandarukasa ];
-> +    };
-> +  }
-> +  ''
-> +    mkdir -p $out/bin/ && ln -s ${n2}/bin/${n2.meta.mainProgram} $out/bin/${mainProgram}
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@SuperSandro2000 your suggestion was integrated. Care to take another look?
+https://discourse.nixos.org/t/when-will-nixos-fix-cve-2025-62725/75230/1
