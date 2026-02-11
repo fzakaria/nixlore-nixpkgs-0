@@ -1,48 +1,88 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] tail-tray: 0.2.28 -> 0.2.29
-Date: Wed, 11 Feb 2026 11:08:46 +0000
-Message-ID: <489386@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] vmTools: introduce CentOS Stream 10
+Date: Wed, 11 Feb 2026 11:08:47 +0000
+Message-ID: <489386.patch.c906fa0b6da4@nixpkgs.nixlore.dev>
+In-Reply-To: <489386@nixpkgs.nixlore.dev>
+References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/c906fa0b6da4922b8898da8b1df0d83971eae1ce
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bef3c5db8c645d62d419a21bdafdd3b3c1b5e85)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489386
-base-commit: d79dfb1c7f39e5e06d200aa2654f46d50ade2bde
+ pkgs/build-support/vm/default.nix | 34 ++++++++++++++++++++++++++++---
+ pkgs/build-support/vm/test.nix    |  1 +
+ 2 files changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 333848f1bdca..4d4965a9f7e2 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1072,7 +1072,36 @@ let
+         "noarch"
+         "x86_64"
+       ];
+-      packages = commonCentOSStreamPackages;
++      packages = commonCentOSStreamPackages ++ [
++        "annobin"
++      ];
++      unifiedSystemDir = true;
++    };
++
++    centosStream10x86_64 = {
++      name = "centos-stream-10-x86_64";
++      fullName = "CentOS Stream 10 (x86_64)";
++      packagesLists = [
++        (fetchurl {
++          url = "https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/os/repodata/b3bb8f59e9c3dfedf3439c8357dc6fb727dc3e6fd2e351ab5e1fb0cfbbf07381-primary.xml.gz";
++          hash = "sha256-s7uPWenD3+3zQ5yDV9xvtyfcPm/S41GrXh+wz7vwc4E=";
++        })
++        (fetchurl {
++          url = "https://mirror.stream.centos.org/10-stream/AppStream/x86_64/os/repodata/962343afafa14dcc36a6c054608ae9bbf700c8ead08d1ca8898b5b1a192e3106-primary.xml.gz";
++          hash = "sha256-liNDr6+hTcw2psBUYIrpu/cAyOrQjRyoiYtbGhkuMQY=";
++        })
++      ];
++      urlPrefixes = [
++        "https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/os"
++        "https://mirror.stream.centos.org/10-stream/AppStream/x86_64/os"
++      ];
++      archs = [
++        "noarch"
++        "x86_64"
++      ];
++      packages = commonCentOSStreamPackages ++ [
++        "annobin-plugin-gcc"
++      ];
+       unifiedSystemDir = true;
+     };
+   };
+@@ -1330,14 +1359,13 @@ let
+   ];
+ 
+   commonCentOSStreamPackages = [
+-    "annobin"
+     "autoconf"
+     "automake"
+     "basesystem"
+     "bzip2"
++    "centos-stream-release"
+     "curl"
+     "diffutils"
+-    "centos-stream-release"
+     "findutils"
+     "gawk"
+     "gcc-c++"
+diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
+index 6c4d7cb8b0dd..cebe45cc8a3d 100644
+--- a/pkgs/build-support/vm/test.nix
++++ b/pkgs/build-support/vm/test.nix
+@@ -49,5 +49,6 @@ in
+   testFedora42Image = makeImageTestScript diskImages.fedora42x86_64;
+   testFedora43Image = makeImageTestScript diskImages.fedora43x86_64;
+   testCentOSStream9Image = makeImageTestScript diskImages.centosStream9x86_64;
++  testCentOSStream10Image = makeImageTestScript diskImages.centosStream10x86_64;
+   testUbuntuImage = makeImageTestScript diskImages.ubuntu2404x86_64;
+ }
