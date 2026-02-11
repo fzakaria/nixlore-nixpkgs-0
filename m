@@ -1,41 +1,17 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] js8call: replace with js8call-improved
-Date: Wed, 11 Feb 2026 08:21:11 +0000
-Message-ID: <486609.rc2791972105@nixpkgs.nixlore.dev>
-In-Reply-To: <486609.rc2791836413@nixpkgs.nixlore.dev>
-References: <486609@nixpkgs.nixlore.dev> <486609.rc2791836413@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 08:23:09 +0000
+Message-ID: <486609.c3882985850@nixpkgs.nixlore.dev>
+In-Reply-To: <486609@nixpkgs.nixlore.dev>
+References: <486609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609#discussion_r2791972105
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609#issuecomment-3882985850
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/js8call/package.nix b/pkgs/by-name/js/js8call/package.nix
+> Well it definitely works (and is making electrons move). Never used JS8CALL before, was pretty much like WSJT-X to set up :)
 
-The vast majority of unix commands are lowercase, it would align with the standard for the system, what users expect and was previous behavior. Asking the project to fix this upstream in js8call-improved would be a good idea long term. 
-
-This is what js8call off `master` builds for previous version of js8call note `results/bin/js8call` (lowercase):
-
-```
-$ tree result/
-result/
-├── bin
-│   ├── js8call
-│   ├── rigctld-local
-│   └── rigctl-local
-└── share
-    ├── applications
-    │   └── js8call.desktop
-    ├── doc
-    │   └── js8call
-    │       ├── COPYING
-    │       ├── INSTALL
-    │       ├── INSTALL-WSJTX
-    │       └── README
-    ├── js8call
-    │   └── eclipse.txt
-    └── pixmaps
-        └── js8call_icon.png
- ```
+I heard most of that over here but I guess you couldn't copy my replies! Maybe try 20m later, there's a lot of activity there in the daytime.
