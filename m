@@ -1,37 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stremio-linux-shell: init at 1.0.0-beta.13
-Date: Wed, 11 Feb 2026 13:41:26 +0000
-Message-ID: <468728.c3884516821@nixpkgs.nixlore.dev>
-In-Reply-To: <468728@nixpkgs.nixlore.dev>
-References: <468728@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 13:47:54 +0000
+Message-ID: <468728.rc2793392476@nixpkgs.nixlore.dev>
+In-Reply-To: <468728.patch.8a0debedb2cc@nixpkgs.nixlore.dev>
+References: <468728@nixpkgs.nixlore.dev> <468728.patch.8a0debedb2cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468728#issuecomment-3884516821
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468728#discussion_r2793392476
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#468728](https://github.com/NixOS/nixpkgs/pull/468728)
+> diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +
+> +let
+> +  # Follow upstream
+> +  # https://github.com/Stremio/stremio-linux-shell/blob/v1.0.0-beta.13/flatpak/com.stremio.Stremio.Devel.json#L150
+> +  cefPinned = cef-binary.override {
+> +    version = "138.0.21";
+> +    gitRevision = "54811fe";
+> +    chromiumVersion = "138.0.7204.101";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 468728`
-Commit: [`f06f7b6b2c95aa149e180cd2d979f1f1cba921d3`](https://github.com/NixOS/nixpkgs/commit/f06f7b6b2c95aa149e180cd2d979f1f1cba921d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f06f7b6b2c95aa149e180cd2d979f1f1cba921d3..pull/468728/head))
-Merge: [`a5f94b08977032d2ce25b02fa6ebd0cfac0543f4`](https://github.com/NixOS/nixpkgs/commit/a5f94b08977032d2ce25b02fa6ebd0cfac0543f4)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/21906489536
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stremio-linux-shell
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stremio-linux-shell
+No. Pinning chromium is bad. Please don't do this.
