@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NiceGUI's XSS vulnerability in ui.markdown() allows arbitrary JavaScript execution through unsanitized HTML content
-Date: Wed, 11 Feb 2026 15:50:09 +0000
-Message-ID: <488032.closed.1770825009@nixpkgs.nixlore.dev>
-In-Reply-To: <488032@nixpkgs.nixlore.dev>
-References: <488032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
+Date: Wed, 11 Feb 2026 15:52:25 +0000
+Message-ID: <487711.rc2794060500@nixpkgs.nixlore.dev>
+In-Reply-To: <487711.patch.a84cf49a7a27@nixpkgs.nixlore.dev>
+References: <487711@nixpkgs.nixlore.dev> <487711.patch.a84cf49a7a27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488032
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r2794060500
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/electron/hooks/electron-wrap-hook.sh b/pkgs/development/tools/electron/hooks/electron-wrap-hook.sh
+
+Same as the previous comment.
