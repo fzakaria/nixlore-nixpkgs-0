@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ubelt: 1.4.0 -> 1.4.1
-Date: Wed, 11 Feb 2026 05:12:55 +0000
-Message-ID: <489323.patch.9662a5007289@nixpkgs.nixlore.dev>
-In-Reply-To: <489323@nixpkgs.nixlore.dev>
-References: <489323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.1.15 -> 0.1.18
+Date: Wed, 11 Feb 2026 05:20:43 +0000
+Message-ID: <489308.c3882226177@nixpkgs.nixlore.dev>
+In-Reply-To: <489308@nixpkgs.nixlore.dev>
+References: <489308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489323/commits/9662a5007289c8d73d0d7a93344373b43c223616
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489308#issuecomment-3882226177
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ubelt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/ubelt/default.nix b/pkgs/development/python-modules/ubelt/default.nix
-index c0d5e324e22e..70f4fd7a4293 100644
---- a/pkgs/development/python-modules/ubelt/default.nix
-+++ b/pkgs/development/python-modules/ubelt/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "ubelt";
--  version = "1.4.0";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Erotemic";
-     repo = "ubelt";
-     tag = "v${version}";
--    hash = "sha256-9f22hNi/YrxAVoEOGojdziogUN/YNCrpUuOfib9nqfQ=";
-+    hash = "sha256-iEKwJaOWiotyGcz1orc8z3Iqq5Va7p639ebStOA1bCo=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
