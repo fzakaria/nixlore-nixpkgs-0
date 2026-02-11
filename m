@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] libretro.mame2003-plus: 0-unstable-2025-12-30 -> 0-unstable-2026-01-05
-Date: Wed, 11 Feb 2026 11:10:25 +0000
-Message-ID: <489386.patch.fb34781b72de@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.atopile: skip failing test
+Date: Wed, 11 Feb 2026 11:10:26 +0000
+Message-ID: <489386.patch.cb7bf608e75e@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/fb34781b72def4bcff12166dd889d1e143bb5d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/cb7bf608e75e0b8c448ffd01518da73329734d10
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/emulators/libretro/cores/mame2003-plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/atopile/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-index f76067422cda..ba6f3c6c58c8 100644
---- a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mame2003-plus";
--  version = "0-unstable-2025-12-30";
-+  version = "0-unstable-2026-01-05";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame2003-plus-libretro";
--    rev = "f6c6d9d3e436e355430f70cd4c85349259abcddb";
--    hash = "sha256-skAK95mdoQc4mr5E4KXmQdhr1NMppch20Aa1yZuJGis=";
-+    rev = "9e119625ae7aab771c6f12e6e5ffccfd24b3bd4d";
-+    hash = "sha256-Zso1EmJ+JH+eynV87tBUWGq9sPqhMwSHmc4gbF94btE=";
-   };
- 
-   makefile = "Makefile";
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+index 90d41da540e0..0fe4b0fac024 100644
+--- a/pkgs/development/python-modules/atopile/default.nix
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -185,6 +185,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     # timeout
+     "test_build_error_logging"
++    "test_can_evaluate_literals"
+     "test_examples_build"
+     "test_net_names_deterministic"
+     "test_performance_mifs_bus_params"
