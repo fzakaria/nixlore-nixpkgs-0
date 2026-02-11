@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-25.11] python3Packages.cryptography: 46.0.2 -> 46.0.5
-Date: Wed, 11 Feb 2026 03:01:33 +0000
-Message-ID: <489249.merged.1770778893@nixpkgs.nixlore.dev>
-In-Reply-To: <489249@nixpkgs.nixlore.dev>
-References: <489249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzotero: init at 1.10.0
+Date: Wed, 11 Feb 2026 03:01:35 +0000
+Message-ID: <489296.c3881856796@nixpkgs.nixlore.dev>
+In-Reply-To: <489296@nixpkgs.nixlore.dev>
+References: <489296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489249
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489296#issuecomment-3881856796
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 485f140b468dafc05e7f5101244de54fafa02dea.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489296`
+Commit: `15c494945ced5d975bb28800111397c7b66d7c3b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyzotero
+- python313Packages.pyzotero.dist
+- python314Packages.pyzotero
+- python314Packages.pyzotero.dist
