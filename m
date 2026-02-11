@@ -1,28 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawarich: 0.37.3 -> 1.3.1
-Date: Wed, 11 Feb 2026 20:18:40 +0000
-Message-ID: <485771.r3787205792@nixpkgs.nixlore.dev>
-In-Reply-To: <485771@nixpkgs.nixlore.dev>
-References: <485771@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Wed, 11 Feb 2026 20:35:19 +0000
+Message-ID: <485742.c3887030050@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485771#pullrequestreview-3787205792
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3887030050
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485771 --additional-package dawarich.tests`
-Commit: `15f9cadfbd82ed370735c13cf61f62efbed5e532`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dawarich
-- dawarich.tests.dawarich
+I agree that `lib.trivial.version` seems like a decent way of declaring something as developed in tree.
