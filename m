@@ -1,38 +1,30 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: set provider configuration to initrc
-Date: Wed, 11 Feb 2026 22:23:41 +0000
-Message-ID: <487390.rc2795816510@nixpkgs.nixlore.dev>
-In-Reply-To: <487390.rc2790594194@nixpkgs.nixlore.dev>
-References: <487390@nixpkgs.nixlore.dev> <487390.rc2790594194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weaver: 0.20.0 -> 0.21.2
+Date: Wed, 11 Feb 2026 22:45:46 +0000
+Message-ID: <487152.rc2795903389@nixpkgs.nixlore.dev>
+In-Reply-To: <487152.patch.01fab05d9664@nixpkgs.nixlore.dev>
+References: <487152@nixpkgs.nixlore.dev> <487152.patch.01fab05d9664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487390#discussion_r2795816510
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487152#discussion_r2795903389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -125,12 +126,7 @@ let
+> diff --git a/pkgs/by-name/we/weaver/package.nix b/pkgs/by-name/we/weaver/package.nix
+> @@ -3,30 +3,69 @@
+> [...]
+>    };
 >  
->          wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
->  
-> -        generatedWrapperArgs = [
-> -          # vim accepts a limited number of commands so we join all the provider ones
-> -          "--add-flags"
-> -          ''--cmd "lua ${providerLuaRc}"''
-> -        ]
+> -  cargoHash = "sha256-4ezcHKXmEmnkRG6/Pt0ENUlkga7SesMfI52txEH9ph0=";
+> +  cargoHash = "sha256-EzY7OtgPDxT3g2ISV0VZTKa9kLqtKJZH4zT9v2xN/s8=";
+> +
+> +  postPatch = ''
+> +    # Remove build.rs to build UI separately.
+> +    rm -f build.rs
 
-Before this PR, the neovim wrapper was invoked with
-
-```sh
-nvim --cmd ":lua ${providerLuaRc}" "$@"
+```suggestion
+    rm build.rs
 ```
-
-`--cmd` flags are invoked _after_ `init.lua` (you can test this by adding `vim.g.foo = "hello"` to your `init.lua` and then running `nvim --cmd ":lua vim.print(vim.g.foo or 'foo unset')"`).
-
-So this PR moves the sourcing of the `providerLuaRc` to an *earlier point of Neovim's startup sequence*.
-
-Technically, a config could break if it tries to use one of the providers in the `init.lua` and the user doesn't know that they have it disabled.
-I think it's highly unlikely, as providers are typically used by plugins and Neovim loads providers lazily using [`:h autoload` scripts](https://neovim.io/doc/user/userfunc.html#autoload).
-For example, the python provider is only loaded if a user or a plugin calls the Vimscript function `provider#python3#Call` or `provider#python3#Require`.
+lets not collect dead code in the future
