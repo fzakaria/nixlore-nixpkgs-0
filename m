@@ -1,51 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python313Packages.pscript: migrate to finalAttrs
-Date: Wed, 11 Feb 2026 11:09:31 +0000
-Message-ID: <489386.patch.36472c9fd95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] flake-checker: 0.2.10 -> 0.2.11
+Date: Wed, 11 Feb 2026 11:09:32 +0000
+Message-ID: <489386.patch.3a9ac8e9fa71@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/36472c9fd95cb4c10b810e903f3a5f2aee4756ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/3a9ac8e9fa71f107b7bbb65d511d059cf173f3bb
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pscript/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fl/flake-checker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pscript/default.nix b/pkgs/development/python-modules/pscript/default.nix
-index c6b812c7368a..542339c6caef 100644
---- a/pkgs/development/python-modules/pscript/default.nix
-+++ b/pkgs/development/python-modules/pscript/default.nix
-@@ -7,7 +7,7 @@
-   nodejs,
- }:
+diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
+index f44ad711e0a2..246de955fe4f 100644
+--- a/pkgs/by-name/fl/flake-checker/package.nix
++++ b/pkgs/by-name/fl/flake-checker/package.nix
+@@ -6,16 +6,16 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pscript";
-   version = "0.8.0";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ rustPlatform.buildRustPackage rec {
+   pname = "flake-checker";
+-  version = "0.2.10";
++  version = "0.2.11";
+ 
    src = fetchFromGitHub {
-     owner = "flexxui";
-     repo = "pscript";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-pqjig3dFJ4zfpor6TT6fiBMS7lAtJE/bAYbzl46W/YY=";
+     owner = "DeterminateSystems";
+     repo = "flake-checker";
+     rev = "v${version}";
+-    hash = "sha256-/hwcRsaVdLvjKnCjFzy4T/zdvWjWAMBtfgJX/cNpmOc=";
++    hash = "sha256-0ftHzqFpFkKZKByWJ49/YySrXBU4lCxvcpbTuMY8ZXs=";
    };
  
-@@ -41,8 +41,8 @@ buildPythonPackage rec {
+-  cargoHash = "sha256-5pK0l84L4cEhw5d8n8j6JWEXEbsmWHmHJxB5ZMrnAU0=";
++  cargoHash = "sha256-5zzSLk5QT3X6rdGEPHPelXFd5nOxNtlbqDHwV7fFDKY=";
+ 
    meta = {
-     description = "Python to JavaScript compiler";
-     homepage = "https://pscript.readthedocs.io";
--    changelog = "https://github.com/flexxui/pscript/blob/${src.tag}/docs/releasenotes.rst";
-+    changelog = "https://github.com/flexxui/pscript/blob/${finalAttrs.src.tag}/docs/releasenotes.rst";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ matthiasbeyer ];
-   };
--}
-+})
+     description = "Health checks for your Nix flakes";
