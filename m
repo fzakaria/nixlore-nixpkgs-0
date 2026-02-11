@@ -1,61 +1,161 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] axel: migrate to by-name, modernize
-Date: Wed, 11 Feb 2026 21:53:11 +0000
-Message-ID: <489553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] axel: migrate to by-name
+Date: Wed, 11 Feb 2026 21:53:12 +0000
+Message-ID: <489553.patch.8ad0f6692345@nixpkgs.nixlore.dev>
+In-Reply-To: <489553@nixpkgs.nixlore.dev>
+References: <489553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489553/commits/8ad0f66923456352fe39cd9e418941d3d70bf1fe
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request reorganizes the `axel` package and updates its dependencies to improve maintainability and consistency. The package definition has been moved and renamed, and the dependency on `libssl` has been replaced with `openssl`. Additionally, the package expression has been updated to follow modern conventions.
-
-Package restructuring and modernization:
-
-* Renamed and moved the `axel` package from `pkgs/tools/networking/axel/default.nix` to `pkgs/by-name/ax/axel/package.nix`, aligning it with the new package organization scheme.
-* Updated the package expression to use the `finalAttrs` argument style instead of `rec`, modernizing the Nix expression.
-
-Dependency updates:
-
-* Replaced the `libssl` dependency with `openssl` in both the `buildInputs` and the package call, ensuring compatibility and consistency with other packages.
-
-Repository source improvements:
-
-* Changed the GitHub source fetch to use `repo = "axel"` and `tag = "v${finalAttrs.version}"` for improved clarity and accuracy.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489553
-base-commit: 07721b9bef91d6e95371f7e3d616006decc07e46
+ pkgs/by-name/ax/axel/package.nix       | 56 ++++++++++++++++++++++++++
+ pkgs/tools/networking/axel/default.nix | 56 --------------------------
+ pkgs/top-level/all-packages.nix        |  4 --
+ 3 files changed, 56 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/ax/axel/package.nix
+ delete mode 100644 pkgs/tools/networking/axel/default.nix
+
+diff --git a/pkgs/by-name/ax/axel/package.nix b/pkgs/by-name/ax/axel/package.nix
+new file mode 100644
+index 000000000000..9183e500511e
+--- /dev/null
++++ b/pkgs/by-name/ax/axel/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  autoconf-archive,
++  pkg-config,
++  gettext,
++  openssl,
++  txt2man,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "axel";
++  version = "2.17.14";
++
++  src = fetchFromGitHub {
++    owner = "axel-download-accelerator";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-5GUna5k8GhAx1Xe8n9IvXT7IO6gksxCLh+sMANlxTBM=";
++  };
++
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace-fail "AM_GNU_GETTEXT_VERSION([0.11.1])" "AM_GNU_GETTEXT_VERSION([0.12])"
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    autoconf-archive
++    txt2man
++  ];
++
++  buildInputs = [
++    gettext
++    openssl
++  ];
++
++  installFlags = [ "ETCDIR=${placeholder "out"}/etc" ];
++
++  postInstall = ''
++    mkdir -p $out/share/doc
++    cp doc/axelrc.example $out/share/doc/axelrc.example
++  '';
++
++  meta = {
++    description = "Console downloading program with some features for parallel connections for faster downloading";
++    homepage = "https://github.com/axel-download-accelerator/axel";
++    maintainers = with lib.maintainers; [ pSub ];
++    platforms = with lib.platforms; unix;
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "axel";
++  };
++}
+diff --git a/pkgs/tools/networking/axel/default.nix b/pkgs/tools/networking/axel/default.nix
+deleted file mode 100644
+index 9c06651ff328..000000000000
+--- a/pkgs/tools/networking/axel/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  autoconf-archive,
+-  pkg-config,
+-  gettext,
+-  libssl,
+-  txt2man,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "axel";
+-  version = "2.17.14";
+-
+-  src = fetchFromGitHub {
+-    owner = "axel-download-accelerator";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-5GUna5k8GhAx1Xe8n9IvXT7IO6gksxCLh+sMANlxTBM=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-      --replace-fail "AM_GNU_GETTEXT_VERSION([0.11.1])" "AM_GNU_GETTEXT_VERSION([0.12])"
+-  '';
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    autoconf-archive
+-    txt2man
+-  ];
+-
+-  buildInputs = [
+-    gettext
+-    libssl
+-  ];
+-
+-  installFlags = [ "ETCDIR=${placeholder "out"}/etc" ];
+-
+-  postInstall = ''
+-    mkdir -p $out/share/doc
+-    cp doc/axelrc.example $out/share/doc/axelrc.example
+-  '';
+-
+-  meta = {
+-    description = "Console downloading program with some features for parallel connections for faster downloading";
+-    homepage = "https://github.com/axel-download-accelerator/axel";
+-    maintainers = with lib.maintainers; [ pSub ];
+-    platforms = with lib.platforms; unix;
+-    license = lib.licenses.gpl2Plus;
+-    mainProgram = "axel";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cb7b195c2e66..c9f3fed0ac60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1559,10 +1559,6 @@ with pkgs;
+     withLibdnssdCompat = true;
+   };
+ 
+-  axel = callPackage ../tools/networking/axel {
+-    libssl = openssl;
+-  };
+-
+   babelfish = callPackage ../shells/fish/babelfish.nix { };
+ 
+   bat-extras = recurseIntoAttrs (lib.makeScope newScope (import ../tools/misc/bat-extras));
