@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supermariowar: 2024-unstable-2025-06-18 -> 2024-unstable-2026-01-31
-Date: Wed, 11 Feb 2026 18:26:11 +0000
-Message-ID: <489493.patch.735a39ee7457@nixpkgs.nixlore.dev>
-In-Reply-To: <489493@nixpkgs.nixlore.dev>
-References: <489493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.libpysal:_4.13.0_=E2=86=92_4.14.1?=
+Date: Wed, 11 Feb 2026 18:26:21 +0000
+Message-ID: <489494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489493/commits/735a39ee74572209f54b431a6eeed6458c96043d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489494
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supermariowar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/pysal/libpysal/releases
 
-diff --git a/pkgs/by-name/su/supermariowar/package.nix b/pkgs/by-name/su/supermariowar/package.nix
-index 507b94324f89..f3d66d87d185 100644
---- a/pkgs/by-name/su/supermariowar/package.nix
-+++ b/pkgs/by-name/su/supermariowar/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "supermariowar";
--  version = "2024-unstable-2025-06-18";
-+  version = "2024-unstable-2026-01-31";
- 
-   src = fetchFromGitHub {
-     owner = "mmatyas";
-     repo = "supermariowar";
--    rev = "71383b07b99a52b57be79cf371ab718337365019";
--    hash = "sha256-PjweE8cGAp8V4LY0/6QzLekQ80Q1qbwDiiSzDirA29s=";
-+    rev = "356efb5b3ac298bae33e9a00ded6ba5de29a8f52";
-+    hash = "sha256-gvQztcgC9Cp177UwiXgdaVVJy+8eUFQ9ueT9AdUTxC8=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489494
+base-commit: 8bf3d93e95ff34696dc320ec0ad8d7dfef0311ae
