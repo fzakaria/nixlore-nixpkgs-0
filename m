@@ -1,30 +1,27 @@
-From: "what-the-functor" <what-the-functor@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inetutils: build failure
-Date: Wed, 11 Feb 2026 10:20:19 +0000
-Message-ID: <488689.c3883511744@nixpkgs.nixlore.dev>
-In-Reply-To: <488689@nixpkgs.nixlore.dev>
-References: <488689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
+Date: Wed, 11 Feb 2026 10:20:55 +0000
+Message-ID: <489040.rc2792471904@nixpkgs.nixlore.dev>
+In-Reply-To: <489040.rc2790848407@nixpkgs.nixlore.dev>
+References: <489040@nixpkgs.nixlore.dev> <489040.rc2790848407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689#issuecomment-3883511744
-X-GitHub-Login: what-the-functor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#discussion_r2792471904
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here’s an overlay that simply reverts back to the 2.6 release, keeping all patches.
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
+> @@ -33,15 +35,58 @@ const fixupYarnLock = async (lockContents, verbose) => {
+> [...]
+> +      // dependency as a regular tarball resolved from the offline cache.
+>        let fixedDep = dep.replace(/@git\+/, '@').replace(/\.git(#|$)/, '$1')
+> -      return [fixedDep, pkg]
+> +      if (fixedDep !== dep) {
+> +        // Record the version URL rewrite so we can apply it to internal refs and package.json
+> +        const oldVersion = dep.match(/^@?[^@]+@(.+)$/)[1]
+> +        const newVersion = fixedDep.match(/^@?[^@]+@(.+)$/)[1]
+> +        urlRewrites.set(oldVersion, newVersion)
 
-> [!NOTE]
->  I haven’t tested that the CVE patches actually fix 2.6.
-
-```nix
-(self: super: {
-  inetutils = super.inetutils.overrideAttrs (attrs: rec {
-    version = "2.6";
-    src = super.fetchurl {
-      url = "mirror://gnu/${attrs.pname}/${attrs.pname}-${version}.tar.xz";
-      hash = "sha256-aL7b/q9z99hr4qfZm8+9QJPYKfUncIk5Ga4XTAsjV8o=";
-    };
-  });
-})
-```
+This doesn't work cleanly because we're inside a `.map()` over lockfile entries when we discover git deps. We'd have to read/parse `package.json` multiple times, and the internal lockfile refs pass below also needs all keys collected first.
