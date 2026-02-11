@@ -1,22 +1,15 @@
-From: "Halbaroth" <Halbaroth@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Wed, 11 Feb 2026 12:03:14 +0000
-Message-ID: <488760.rc2792904255@nixpkgs.nixlore.dev>
-In-Reply-To: <488760.rc2789202151@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev> <488760.rc2789202151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sratoolkit 3.2.1 -> 3.3.0
+Date: Wed, 11 Feb 2026 12:10:37 +0000
+Message-ID: <489019.merged.1770811837@nixpkgs.nixlore.dev>
+In-Reply-To: <489019@nixpkgs.nixlore.dev>
+References: <489019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2792904255
-X-GitHub-Login: Halbaroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489019
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -32,6 +32,8 @@ let
->  
->          alsa = callPackage ../development/ocaml-modules/alsa { };
->  
-> +        alt-ergo-free = callPackage ../development/ocaml-modules/alt-ergo-free { };
-
-I moved `alt-ergo-free` into `pkgs/by-name`.
+Merged into master as bdab31c9a2b55965b2f993592f165ee042a58dbd.
