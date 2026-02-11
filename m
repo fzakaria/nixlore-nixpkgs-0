@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cryptk" <cryptk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 5.5.0 -> 5.5.1
-Date: Wed, 11 Feb 2026 18:30:10 +0000
-Message-ID: <489496.patch.a045978d283c@nixpkgs.nixlore.dev>
-In-Reply-To: <489496@nixpkgs.nixlore.dev>
-References: <489496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-runtime: backport CWSR/stack kernel discovery patch
+Date: Wed, 11 Feb 2026 18:31:43 +0000
+Message-ID: <489098.c3886198556@nixpkgs.nixlore.dev>
+In-Reply-To: <489098@nixpkgs.nixlore.dev>
+References: <489098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489496/commits/a045978d283c9834aa470f2024a881cb99ab2eeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489098#issuecomment-3886198556
+X-GitHub-Login: cryptk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-image-renderer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently building ROCm 7.1.1 with these patches for gfx908 and gfx1151 (only including gfx908 because composable_kernel reports as broken if there aren't any gfx9 targets and the build refuses to run).
 
-diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-index d9cf86d37ad7..ed92f1e61b37 100644
---- a/pkgs/by-name/gr/grafana-image-renderer/package.nix
-+++ b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana-image-renderer";
--  version = "5.5.0";
-+  version = "5.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/ZvWE8FVK9EBXo1V0AD/rCc5ZyQFea1WiQrKg1JOwt4=";
-+    hash = "sha256-1SntOvAoHf0GwWG3wS2OLY9eiBXhS1mA0OEtKSFOApU=";
-   };
- 
-   vendorHash = "sha256-kGLvstSkucM0tN5l+Vp78IP9EwDx62kukAiOwYD4Vfs=";
+I'll let you know how it goes, build should be complete pretty soon.
