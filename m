@@ -1,83 +1,70 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] vmTools: add Rocky Linux 9
-Date: Wed, 11 Feb 2026 11:08:50 +0000
-Message-ID: <489386.patch.89def9fcce5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] vmTools: add Rocky Linux 10
+Date: Wed, 11 Feb 2026 11:08:51 +0000
+Message-ID: <489386.patch.0101fa5e711f@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/89def9fcce5f733e128f915dfc83fa256b6245a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/0101fa5e711fd129d51d659525cfafd487ac87ef
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/vm/default.nix | 35 +++++++++++++++++++++++++++++++
+ pkgs/build-support/vm/default.nix | 29 +++++++++++++++++++++++++++++
  pkgs/build-support/vm/test.nix    |  1 +
- 2 files changed, 36 insertions(+)
+ 2 files changed, 30 insertions(+)
 
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 6c3e6ac21bc4..fc8b44baf1a3 100644
+index fc8b44baf1a3..c493248c61ff 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -1104,6 +1104,35 @@ let
+@@ -1133,6 +1133,35 @@ let
        ];
        unifiedSystemDir = true;
      };
 +
-+    # Rocky Linux's /pub/rocky/9/ URL is rolling and changes with each minor release. We use the
++    # Rocky Linux's /pub/rocky/10/ URL is rolling and changes with each minor release. We use the
 +    # vault instead, which provides stable URLs for specific minor versions.
-+    rocky9x86_64 = {
-+      name = "rocky-9.5-x86_64";
-+      fullName = "Rocky Linux 9.5 (x86_64)";
++    rocky10x86_64 = {
++      name = "rocky-10.0-x86_64";
++      fullName = "Rocky Linux 10.0 (x86_64)";
 +      packagesLists = [
 +        (fetchurl {
-+          url = "https://dl.rockylinux.org/vault/rocky/9.5/BaseOS/x86_64/os/repodata/554cd09406b7bf632fc7014d0a567094272d37ac08f75af955de96183425dfa8-primary.xml.gz";
-+          hash = "sha256-VUzQlAa3v2MvxwFNClZwlCctN6wI91r5Vd6WGDQl36g=";
++          url = "https://dl.rockylinux.org/vault/rocky/10.0/BaseOS/x86_64/os/repodata/484d5c43cdb1058dd1328a6b891f45c85f1cb2620c528f2ef423d4b9feb9e2f0-primary.xml.gz";
++          hash = "sha256-SE1cQ82xBY3RMopriR9FyF8csmIMUo8u9CPUuf654vA=";
 +        })
 +        (fetchurl {
-+          url = "https://dl.rockylinux.org/vault/rocky/9.5/AppStream/x86_64/os/repodata/db8f32057dd37687574ea660d322ff7a0b5dc01bfba42888818b48ef686837cd-primary.xml.gz";
-+          hash = "sha256-248yBX3TdodXTqZg0yL/egtdwBv7pCiIgYtI72hoN80=";
++          url = "https://dl.rockylinux.org/vault/rocky/10.0/AppStream/x86_64/os/repodata/32c93064142d89f3f19c11e92642c5abd8368418f7ab3f3bdd752e4afa9b5b23-primary.xml.gz";
++          hash = "sha256-MskwZBQtifPxnBHpJkLFq9g2hBj3qz873XUuSvqbWyM=";
 +        })
 +      ];
 +      urlPrefixes = [
-+        "https://dl.rockylinux.org/vault/rocky/9.5/BaseOS/x86_64/os"
-+        "https://dl.rockylinux.org/vault/rocky/9.5/AppStream/x86_64/os"
++        "https://dl.rockylinux.org/vault/rocky/10.0/BaseOS/x86_64/os"
++        "https://dl.rockylinux.org/vault/rocky/10.0/AppStream/x86_64/os"
 +      ];
 +      archs = [
 +        "noarch"
 +        "x86_64"
 +      ];
 +      packages = commonRockyPackages ++ [
-+        "annobin"
++        "annobin-plugin-gcc"
 +      ];
 +      unifiedSystemDir = true;
 +    };
    };
  
    # The set of supported Dpkg-based distributions.
-@@ -1345,6 +1374,12 @@ let
-     "pkgconf"
-   ];
- 
-+  commonRockyPackages = baseRHELFamilyPackages ++ [
-+    "gcc-plugin-annobin"
-+    "pkgconf"
-+    "rocky-release"
-+  ];
-+
-   # Common packages for openSUSE images.
-   commonOpenSUSEPackages = [
-     "aaa_base"
 diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
-index cebe45cc8a3d..e308a5a58771 100644
+index e308a5a58771..c0c7ae41cd7a 100644
 --- a/pkgs/build-support/vm/test.nix
 +++ b/pkgs/build-support/vm/test.nix
-@@ -50,5 +50,6 @@ in
-   testFedora43Image = makeImageTestScript diskImages.fedora43x86_64;
+@@ -51,5 +51,6 @@ in
    testCentOSStream9Image = makeImageTestScript diskImages.centosStream9x86_64;
    testCentOSStream10Image = makeImageTestScript diskImages.centosStream10x86_64;
-+  testRocky9Image = makeImageTestScript diskImages.rocky9x86_64;
+   testRocky9Image = makeImageTestScript diskImages.rocky9x86_64;
++  testRocky10Image = makeImageTestScript diskImages.rocky10x86_64;
    testUbuntuImage = makeImageTestScript diskImages.ubuntu2404x86_64;
  }
