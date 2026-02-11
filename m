@@ -1,54 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 2.8.0 -> 2.9.0
+Subject: [PATCH 1/1] python3Packages.pyring-buffer: 1.0.2 -> 1.1.0
 Date: Wed, 11 Feb 2026 02:06:33 +0000
-Message-ID: <489279.patch.5658e3793ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <489279@nixpkgs.nixlore.dev>
-References: <489279@nixpkgs.nixlore.dev>
+Message-ID: <489280.patch.094a9240ad60@nixpkgs.nixlore.dev>
+In-Reply-To: <489280@nixpkgs.nixlore.dev>
+References: <489280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489279/commits/5658e3793ef17f837c67f830a9d3bef3e12ecded
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489280/commits/094a9240ad605a9099242c62ec1a399ced3ad847
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/rhasspy/pyring-buffer/blob/v1.1.0/CHANGELOG.md
 ---
- pkgs/by-name/go/golangci-lint/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyring-buffer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
-index 637ac955e0f6..05eca0f72a34 100644
---- a/pkgs/by-name/go/golangci-lint/package.nix
-+++ b/pkgs/by-name/go/golangci-lint/package.nix
-@@ -4,7 +4,7 @@
-   # rather than buildGoLatestModule.
-   # This can be bumped when the release notes of golangci-lint detail support for
-   # new version of go.
--  buildGo125Module,
-+  buildGo126Module,
-   buildPackages,
-   fetchFromGitHub,
-   installShellFiles,
-@@ -12,18 +12,18 @@
-   stdenv,
- }:
+diff --git a/pkgs/development/python-modules/pyring-buffer/default.nix b/pkgs/development/python-modules/pyring-buffer/default.nix
+index 3cc187c2e5bf..b3329215d709 100644
+--- a/pkgs/development/python-modules/pyring-buffer/default.nix
++++ b/pkgs/development/python-modules/pyring-buffer/default.nix
+@@ -9,14 +9,14 @@
  
--buildGo125Module (finalAttrs: {
-+buildGo126Module (finalAttrs: {
-   pname = "golangci-lint";
--  version = "2.8.0";
-+  version = "2.9.0";
+ buildPythonPackage rec {
+   pname = "pyring-buffer";
+-  version = "1.0.2";
++  version = "1.1.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w6MAOirj8rPHYbKrW4gJeemXCS64fNtteV6IioqIQTQ=";
-+    hash = "sha256-8LEtm1v0slKwdLBtS41OilKJLXytSxcI9fUlZbj5Gfw=";
+     owner = "rhasspy";
+     repo = "pyring-buffer";
+     tag = "v${version}";
+-    hash = "sha256-YBkBuptoOc3d746WkqoCHOr0LuG+QlORt/z1oqSf+AA=";
++    hash = "sha256-woFFPb+NwYTsQ9YRETHmEnt9KxvNql8NDOBg5Rp0UGE=";
    };
  
--  vendorHash = "sha256-/Vqo/yrmGh6XipELQ9NDtlMEO2a654XykmvnMs0BdrI=";
-+  vendorHash = "sha256-w8JfF6n1ylrU652HEv/cYdsOdDZz9J2uRQDqxObyhkY=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
+   nativeBuildInputs = [ setuptools ];
