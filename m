@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Ladas552" <Ladas552@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --diff argument
-Date: Wed, 11 Feb 2026 18:43:08 +0000
-Message-ID: <489208.rc2794878169@nixpkgs.nixlore.dev>
-In-Reply-To: <489208.rc2792716052@nixpkgs.nixlore.dev>
-References: <489208@nixpkgs.nixlore.dev> <489208.rc2792716052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: fix broken docs link
+Date: Wed, 11 Feb 2026 18:46:35 +0000
+Message-ID: <489122.r3786625299@nixpkgs.nixlore.dev>
+In-Reply-To: <489122@nixpkgs.nixlore.dev>
+References: <489122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208#discussion_r2794878169
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489122#pullrequestreview-3786625299
+X-GitHub-Login: Ladas552
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-> @@ -537,6 +537,18 @@ def get_generation_info(generation: Generation) -> GenerationJson:
-> [...]
-> +            "nix",
-> +            *FLAKE_FLAGS,
-> +            "store",
-> +            "diff-closures",
-> +            "/run/current-system",
-> +            path_to_config
-> +        ]
-> +    )
+Approved.
 
-I want to name the parameters in a way that make it easier for the user to use it correctly. Either current/new or old/new or something similar. a/b is easy to mess up the order.
+Reviewed-by: Ladas552 <Ladas552@users.noreply.github.com>
