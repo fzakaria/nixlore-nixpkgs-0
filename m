@@ -1,15 +1,15 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lintspec: 0.12.2 -> 0.13.0
-Date: Wed, 11 Feb 2026 06:20:31 +0000
-Message-ID: <489189.c3882506713@nixpkgs.nixlore.dev>
-In-Reply-To: <489189@nixpkgs.nixlore.dev>
-References: <489189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ooniprobe-cli: 3.28.0 -> 3.29.0
+Date: Wed, 11 Feb 2026 06:21:05 +0000
+Message-ID: <489175.merged.1770790865@nixpkgs.nixlore.dev>
+In-Reply-To: <489175@nixpkgs.nixlore.dev>
+References: <489175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489189#issuecomment-3882506713
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489175
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2499d480a0dbe91c5fd801090b433b987e5be702.
