@@ -1,33 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swift: fix linux build
-Date: Wed, 11 Feb 2026 01:39:50 +0000
-Message-ID: <485380.rc2791064478@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 02:09:07 +0000
+Message-ID: <485380.rc2791113588@nixpkgs.nixlore.dev>
 In-Reply-To: <485380.rc2785415537@nixpkgs.nixlore.dev>
 References: <485380@nixpkgs.nixlore.dev> <485380.rc2785415537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380#discussion_r2791064478
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380#discussion_r2791113588
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
 
-It can break some C code that happens to use headers that conflict with C++ standard library stuff. I was trying to use the following patch, but I got blocked by the other issues and didn’t dig further.
+I agree that this needs to become `-I` on the Swift side (because Swift 5.10 doesn't yet support newer Swifts' `-Isystem` flag), but is there a reason to transform it into `-isystem` instead of just adding another case alongside `-isystem | -idirafter` in the match arm? It seems like the wrapped Clang does still support `-cxx-isystem`.
 
-```diff
-diff --git a/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch b/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch
-index a2e84a193d..331d463b55 100644
---- a/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch
-+++ b/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch
-@@ -24,7 +24,7 @@
- +  // Nix adds the C++ stdlib include path using `-isystem`.
- +  llvm::append_range(includeDirs,
- +                     DriverArgs.getAllArgValues(
--+                         clang::driver::options::OPT_isystem));
-++                         clang::driver::options::OPT_cxx_isystem));
-  
-    for (const auto &includeDir : includeDirs) {
-      Path dir(includeDir);
-```
+(I'm building Swift and will build the cxx-interop-test to verify that this still works, but given that this flag is passed directly to Clang I imagine it should work)
