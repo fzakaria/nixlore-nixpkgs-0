@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph-csi: 3.16.0 -> 3.16.1
-Date: Wed, 11 Feb 2026 05:06:51 +0000
-Message-ID: <489321.patch.0f3194865e77@nixpkgs.nixlore.dev>
-In-Reply-To: <489321@nixpkgs.nixlore.dev>
-References: <489321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.02.04.01 -> 26.02.04.03
+Date: Wed, 11 Feb 2026 05:09:36 +0000
+Message-ID: <489312.r3782843049@nixpkgs.nixlore.dev>
+In-Reply-To: <489312@nixpkgs.nixlore.dev>
+References: <489312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489321/commits/0f3194865e77bead2ffae426a1749118979a2b95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489312#pullrequestreview-3782843049
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/ceph-csi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ce/ceph-csi/package.nix b/pkgs/by-name/ce/ceph-csi/package.nix
-index 9db06c4c4176..e8940b342260 100644
---- a/pkgs/by-name/ce/ceph-csi/package.nix
-+++ b/pkgs/by-name/ce/ceph-csi/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ceph-csi";
--  version = "3.16.0";
-+  version = "3.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "ceph";
-     repo = "ceph-csi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dVSztcnfofPkd4lv/WBZQNS6POHWdAeNqMta1p7G51c=";
-+    hash = "sha256-dp/dSZG+kaX2S78KxreSNERZJ2BmF0oSknA62U9UT78=";
-   };
- 
-   preConfigure = ''
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
