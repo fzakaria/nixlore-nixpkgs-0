@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] museum: 1.2.18 -> 1.3.10
-Date: Wed, 11 Feb 2026 16:38:55 +0000
-Message-ID: <489181.merged.1770827935@nixpkgs.nixlore.dev>
-In-Reply-To: <489181@nixpkgs.nixlore.dev>
-References: <489181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.3.14 -> 0.3.15
+Date: Wed, 11 Feb 2026 16:39:01 +0000
+Message-ID: <489382.c3885606217@nixpkgs.nixlore.dev>
+In-Reply-To: <489382@nixpkgs.nixlore.dev>
+References: <489382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489382#issuecomment-3885606217
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c33c1273dd7a529b583ae9709b2356f5e03b21d9.
+@NixOS/nixpkgs-merge-bot merge
