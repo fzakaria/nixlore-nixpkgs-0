@@ -1,31 +1,63 @@
-From: "Diego" <diego@strebel.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] convfont: fix license
-Date: Wed, 11 Feb 2026 18:37:29 +0000
-Message-ID: <489498.patch.15eb03bc9fde@nixpkgs.nixlore.dev>
-In-Reply-To: <489498@nixpkgs.nixlore.dev>
-References: <489498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helium: 6.0.0 -> 7.0.0
+Date: Wed, 11 Feb 2026 18:37:42 +0000
+Message-ID: <489450.c3886224805@nixpkgs.nixlore.dev>
+In-Reply-To: <489450@nixpkgs.nixlore.dev>
+References: <489450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489498/commits/15eb03bc9fdeec144cf693d8d0351aae50f82909
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489450#issuecomment-3886224805
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/convfont/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/convfont/package.nix b/pkgs/by-name/co/convfont/package.nix
-index 3db04468e74f..8687c4bb0d67 100644
---- a/pkgs/by-name/co/convfont/package.nix
-+++ b/pkgs/by-name/co/convfont/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Converts font for use with FontLibC";
-     homepage = "https://github.com/drdnar/convfont";
--    license = lib.licenses.unfree;
-+    license = lib.licenses.wtfpl;
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-     mainProgram = "convfont";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489450`
+Commit: [`5c361a1a55ae079b4f880d58eefcc3442e8ad158`](https://github.com/NixOS/nixpkgs/commit/5c361a1a55ae079b4f880d58eefcc3442e8ad158) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c361a1a55ae079b4f880d58eefcc3442e8ad158..pull/489450/head))
+Merge: [`c47ea8b58367ec725ad3524d505d57f028c387ff`](https://github.com/NixOS/nixpkgs/commit/c47ea8b58367ec725ad3524d505d57f028c387ff)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21917728851
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
