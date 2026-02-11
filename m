@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "greenphire-cilie" <greenphire-cilie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coccinelle: 1.3.0 -> 1.3.1
-Date: Tue, 10 Feb 2026 10:45:12 +0000
-Message-ID: <464929.r3778190785@nixpkgs.nixlore.dev>
-In-Reply-To: <464929@nixpkgs.nixlore.dev>
-References: <464929@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.qemu-user
+Date: Wed, 11 Feb 2026 12:59:16 +0000
+Message-ID: <464805.c3884286382@nixpkgs.nixlore.dev>
+In-Reply-To: <464805@nixpkgs.nixlore.dev>
+References: <464805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464929#pullrequestreview-3778190785
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464805#issuecomment-3884286382
+X-GitHub-Login: greenphire-cilie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Faced the same issue when setting up `boot.binfmt.emulatedSystems = ["x86_64-linux"]` for running x86_64 containers on a aarch64 system
