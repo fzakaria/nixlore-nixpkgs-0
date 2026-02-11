@@ -1,15 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] overskride: 0.6.5 -> 0.6.6
-Date: Wed, 11 Feb 2026 18:15:43 +0000
-Message-ID: <485963.merged.1770833743@nixpkgs.nixlore.dev>
-In-Reply-To: <485963@nixpkgs.nixlore.dev>
-References: <485963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 0.37.3 -> 1.3.1
+Date: Wed, 11 Feb 2026 20:18:40 +0000
+Message-ID: <485771.r3787205792@nixpkgs.nixlore.dev>
+In-Reply-To: <485771@nixpkgs.nixlore.dev>
+References: <485771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485963
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485771#pullrequestreview-3787205792
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 708d5108693aec881852df695a50fe9c188eb638.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485771 --additional-package dawarich.tests`
+Commit: `15f9cadfbd82ed370735c13cf61f62efbed5e532`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dawarich
+- dawarich.tests.dawarich
