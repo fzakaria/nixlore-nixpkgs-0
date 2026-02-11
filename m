@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Wed, 11 Feb 2026 21:55:04 +0000
-Message-ID: <489449.merged.1770846904@nixpkgs.nixlore.dev>
-In-Reply-To: <489449@nixpkgs.nixlore.dev>
-References: <489449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mistral-vibe: 2.0.2 -> 2.1.0, python3Packages.agent-client-protocol: 0.7.1 -> 0.8.0
+Date: Wed, 11 Feb 2026 21:57:11 +0000
+Message-ID: <489527.merged.1770847031@nixpkgs.nixlore.dev>
+In-Reply-To: <489527@nixpkgs.nixlore.dev>
+References: <489527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489449
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489527
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b709f30e87a081ea8a625ebd233de18bb12d50b.
+Merged into master as 072bee7b733dbbbb880f8e3eda2e63cfa673b4d7.
