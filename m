@@ -1,40 +1,48 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dazel: migrate to by-name and modernize
-Date: Wed, 11 Feb 2026 21:32:46 +0000
-Message-ID: <489544.c3887337521@nixpkgs.nixlore.dev>
-In-Reply-To: <489544@nixpkgs.nixlore.dev>
-References: <489544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sratom: 0.6.20 -> 0.6.22
+Date: Wed, 11 Feb 2026 21:33:06 +0000
+Message-ID: <489547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489544#issuecomment-3887337521
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489547
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://drobilla.net/2026/02/10/sratom-0-6-22.html
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 489544`
-Commit: [`2c39b0b82206c3c4f1614d37e63ac3045e377d6b`](https://github.com/NixOS/nixpkgs/commit/2c39b0b82206c3c4f1614d37e63ac3045e377d6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c39b0b82206c3c4f1614d37e63ac3045e377d6b..pull/489544/head))
-Merge: [`7cbcff48a29bed16c8dc69ef34c0ef9718975ca6`](https://github.com/NixOS/nixpkgs/commit/7cbcff48a29bed16c8dc69ef34c0ef9718975ca6)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21923715111
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/489547
+base-commit: 2ee9a22e4a6d73332304adfbc50836557cb6b0d0
