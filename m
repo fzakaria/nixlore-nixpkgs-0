@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.mwdblib: 4.6.0 -> 4.7.0
-Date: Wed, 11 Feb 2026 20:40:06 +0000
-Message-ID: <489455.r3787347140@nixpkgs.nixlore.dev>
-In-Reply-To: <489455@nixpkgs.nixlore.dev>
-References: <489455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] COSMIC stable 1.0.6
+Date: Wed, 11 Feb 2026 20:40:56 +0000
+Message-ID: <489304.c3887066404@nixpkgs.nixlore.dev>
+In-Reply-To: <489304@nixpkgs.nixlore.dev>
+References: <489304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489455#pullrequestreview-3787347140
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489304#issuecomment-3887066404
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Shouldn't we add nixos-wallpapers into COSMIC as well?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Did we have that before?
