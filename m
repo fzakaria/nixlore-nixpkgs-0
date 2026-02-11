@@ -1,49 +1,48 @@
-From: "Lu Wang" <rebmit@rebmit.moe>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-desktop: use wrapper instead of symlink for bin on darwin
-Date: Wed, 11 Feb 2026 09:10:42 +0000
-Message-ID: <489364.patch.41342d866de4@nixpkgs.nixlore.dev>
-In-Reply-To: <489364@nixpkgs.nixlore.dev>
-References: <489364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terminusdb: 12.0.2 -> 12.0.4
+Date: Wed, 11 Feb 2026 09:12:35 +0000
+Message-ID: <489365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489364/commits/41342d866de4ca8b1901c9087121c732a7104bcd
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489365
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Release notes: https://github.com/terminusdb/terminusdb/releases/tag/v12.0.4
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index d5c1082760ab..a980af9a4ee8 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -7,6 +7,7 @@
-   cinny,
-   desktop-file-utils,
-   wrapGAppsHook3,
-+  makeBinaryWrapper,
-   pkg-config,
-   openssl,
-   glib-networking,
-@@ -52,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   postInstall =
-     lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mkdir -p "$out/bin"
--      ln -sf "$out/Applications/Cinny.app/Contents/MacOS/Cinny" "$out/bin/cinny"
-+      makeWrapper "$out/Applications/Cinny.app/Contents/MacOS/Cinny" "$out/bin/cinny"
-     ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
-       desktop-file-edit \
-@@ -74,6 +75,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     desktop-file-utils
-     pkg-config
-     wrapGAppsHook3
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    makeBinaryWrapper
-   ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489365
+base-commit: 418bded2e8f06ec5d4c6b8c4b9711a4b111cc25e
