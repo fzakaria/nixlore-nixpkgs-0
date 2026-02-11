@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dovecot: init at 2.4.2, nixos/dovecot: support 2.4
-Date: Wed, 11 Feb 2026 00:52:32 +0000
-Message-ID: <488676.c3881538727@nixpkgs.nixlore.dev>
-In-Reply-To: <488676@nixpkgs.nixlore.dev>
-References: <488676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 5.3.7 -> 6.4.1
+Date: Wed, 11 Feb 2026 00:53:05 +0000
+Message-ID: <488653.c3881540001@nixpkgs.nixlore.dev>
+In-Reply-To: <488653@nixpkgs.nixlore.dev>
+References: <488653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488676#issuecomment-3881538727
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488653#issuecomment-3881540001
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package seems to build locally, can you try `sandbox = false`?  Also, the package is already broken in a similar way on Hydra: https://hydra.nixos.org/job/nixpkgs/unstable/dovecot.aarch64-darwin.
+https://github.com/user-attachments/assets/9d954490-ed72-4484-ad28-23fdf84d72df
+
+Did you click this in System Preferences?
