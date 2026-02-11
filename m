@@ -1,19 +1,17 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "RaySlash" <RaySlash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initrd: unsafeDiscardReferences.out = true
-Date: Wed, 11 Feb 2026 22:26:55 +0000
-Message-ID: <489274.c3887569825@nixpkgs.nixlore.dev>
-In-Reply-To: <489274@nixpkgs.nixlore.dev>
-References: <489274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hid-tmff2: 0-unstable-2026-01-26 -> 0.83-unstable-2026-02-08
+Date: Wed, 11 Feb 2026 22:28:27 +0000
+Message-ID: <489538.r3787793681@nixpkgs.nixlore.dev>
+In-Reply-To: <489538@nixpkgs.nixlore.dev>
+References: <489538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489274#issuecomment-3887569825
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489538#pullrequestreview-3787793681
+X-GitHub-Login: RaySlash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should include these changes in the initrd builder behind `makeInitrd` as well
+Approved.
 
-ElvishJerricco said  that systemd-initrd is expected to become the default later this year. It is painful to spend time on  something will deprecated soon.
-
-make-initrd-ng is easy to change since the rust program does most of work, whereas [make-initrd.sh](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/kernel/make-initrd.sh) requires touching a lot of Bash logic
+Reviewed-by: RaySlash <RaySlash@users.noreply.github.com>
