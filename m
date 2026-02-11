@@ -1,43 +1,17 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ckolivas lrzip stream.c lzma_decompress_buf use after free
-Date: Wed, 11 Feb 2026 08:12:30 +0000
-Message-ID: <489351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktf-cli: fix: use nodejs_20
+Date: Wed, 11 Feb 2026 08:12:43 +0000
+Message-ID: <489273.r3783363139@nixpkgs.nixlore.dev>
+In-Reply-To: <489273@nixpkgs.nixlore.dev>
+References: <489273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489351
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489273#pullrequestreview-3783363139
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-15570](https://nvd.nist.gov/vuln/detail/CVE-2025-15570)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0227)
+Thank you for submitting this! I raised https://github.com/NixOS/nixpkgs/pull/483989 a while ago to use nodejs_22 instead of 24, but no one merged it. That fixes things on some arches, but I didn't realise others needed 20 (node-pty-prebuilt-multiarch claims that 22 should work).
 
-## Description
-
-A vulnerability was found in ckolivas lrzip up to 0.651. This impacts the function lzma_decompress_buf of the file stream.c. Performing a manipulation results in use after free. Attacking locally is a requirement. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.
-
-CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:X/RC:R
-- CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
-- Exploit Code Maturity (E): Proof-of-Concept (P)
-- Remediation Level (RL): Not Defined (X)
-- Report Confidence (RC): Reasonable (R)
-
-Affected packages
-- `lrzip` (0.651@nixos-25.11, 0.651@nixos-unstable)
-
-## Additional comment
-```
-Upstream issue: https://github.com/ckolivas/lrzip/issues/262
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/489351
+By the way, even though Hashicorp aren't maintaining this anymore, there is a fork maintaining it (https://github.com/open-constructs/cdk-terrain), but they haven't released a new version yet, so there didn't seem any point updating the derivation to point to that yet.
