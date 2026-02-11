@@ -1,12 +1,12 @@
 From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyzotero: init at 1.10.0
-Date: Wed, 11 Feb 2026 03:01:35 +0000
-Message-ID: <489296.c3881856796@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 03:02:09 +0000
+Message-ID: <489296.c3881858145@nixpkgs.nixlore.dev>
 In-Reply-To: <489296@nixpkgs.nixlore.dev>
 References: <489296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489296#issuecomment-3881856796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489296#issuecomment-3881858145
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 489296`
 Commit: `15c494945ced5d975bb28800111397c7b66d7c3b`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 4 packages built:
 
