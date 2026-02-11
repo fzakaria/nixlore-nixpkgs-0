@@ -1,39 +1,75 @@
-From: "Mio" <mio@mio19.uk>
+From: "vicgeentor" <vicgeentor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/hardened/patches/6.12: v6.12.66-hardened1 -> v6.12.69-hardened1
-Date: Wed, 11 Feb 2026 12:12:20 +0000
-Message-ID: <489392.patch.0d75ec717aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <489392@nixpkgs.nixlore.dev>
-References: <489392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
+Date: Wed, 11 Feb 2026 12:14:51 +0000
+Message-ID: <489388.c3884052092@nixpkgs.nixlore.dev>
+In-Reply-To: <489388@nixpkgs.nixlore.dev>
+References: <489388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489392/commits/0d75ec717aa566eeaf61588aea4ec1bca276133d
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489388#issuecomment-3884052092
+X-GitHub-Login: vicgeentor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index eea3b26bc9ce..bcda85c9fcc3 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -2,11 +2,11 @@
-     "6.12": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.12.66-hardened1.patch",
--            "sha256": "056zy8yk98v639qpap5ym2k7iy4lsx7kglnqz540zgw012289f5h",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.12.66-hardened1/linux-hardened-v6.12.66-hardened1.patch"
-+            "name": "linux-hardened-v6.12.69-hardened1.patch",
-+            "sha256": "15zgha5qvn8a6ibx4b8mn5bwsm9z4xnpx3kz49ncpnk3iagcr2vw",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.12.69-hardened1/linux-hardened-v6.12.69-hardened1.patch"
-         },
--        "sha256": "1bvfadb5149sh927f8cbr1rnypn7v0h6znjdrc1mmc30q2hrff5s",
--        "version": "6.12.66"
-+        "sha256": "0rbnbynhm7w4ig8snq97px4ljr5k4zq1a97jqhwk4w0qy9bkcjab",
-+        "version": "6.12.69"
-     }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489388`
+Commit: [`7ee47e468b2daa9c96927f9d29b71884dd9dcbb7`](https://github.com/NixOS/nixpkgs/commit/7ee47e468b2daa9c96927f9d29b71884dd9dcbb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ee47e468b2daa9c96927f9d29b71884dd9dcbb7..pull/489388/head))
+Merge: [`e7caa41019130dcf0d4f2d9a2cc01f5a45263234`](https://github.com/NixOS/nixpkgs/commit/e7caa41019130dcf0d4f2d9a2cc01f5a45263234)
+
+Logs: https://github.com/vicgeentor/nixpkgs-review-gha/actions/runs/21904477075
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tdarr
+- tdarr-node
+- tdarr-server
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- tdarr
+- tdarr-node
+- tdarr-server
+
+---
+
+Error logs: `aarch64-linux`
+
+tdarr-node
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/hs583nggl9cj4iaz6q5n7fa8caiy1xdw-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+chmod: cannot access &#x27;/nix/store/26pizw38vpf7qr6q14janqlzz2903xfr-tdarr-node-2.58.02/share/tdarr-node/Tdarr_Node_Tray&#x27;: No such file or directory</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
