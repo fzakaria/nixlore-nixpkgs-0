@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.llm-anthropic: 0.20 -> 0.23, adopt
-Date: Wed, 11 Feb 2026 19:44:00 +0000
-Message-ID: <487509.c3886643357@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 19:44:22 +0000
+Message-ID: <487509.c3886646069@nixpkgs.nixlore.dev>
 In-Reply-To: <487509@nixpkgs.nixlore.dev>
 References: <487509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487509#issuecomment-3886643357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487509#issuecomment-3886646069
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 487509`
 Commit: `14b8fd2c167d3f488583789f6dd082f563648291`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
