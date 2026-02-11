@@ -1,27 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] generate-answer-file: init at 2.2
-Date: Wed, 11 Feb 2026 14:34:06 +0000
-Message-ID: <489390.rc2793637161@nixpkgs.nixlore.dev>
-In-Reply-To: <489390.patch.e541d260890a@nixpkgs.nixlore.dev>
-References: <489390@nixpkgs.nixlore.dev> <489390.patch.e541d260890a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] museum: 1.2.18 -> 1.3.10
+Date: Wed, 11 Feb 2026 14:35:07 +0000
+Message-ID: <489181.c3884833015@nixpkgs.nixlore.dev>
+In-Reply-To: <489181@nixpkgs.nixlore.dev>
+References: <489181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489390#discussion_r2793637161
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489181#issuecomment-3884833015
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4203,6 +4211,12 @@
-> [...]
->      name = "Caique";
->    };
-> +  Cairnstew = {
-> +    email = "sean.cairnsst@gmail.com";
-> +    github = "Cairnstew";
-> +    githubId = 15699393;
-> +    name = "Sean Cairns";
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This needs to be in a separate commit `maintainers: add Cairnstew`, preceding `generate-answer-file: init at 2.2`
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6393
