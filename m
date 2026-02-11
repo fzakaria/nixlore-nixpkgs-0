@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2026.1.2 -> 2026.2.0
-Date: Wed, 11 Feb 2026 16:24:13 +0000
-Message-ID: <488611.c3885511408@nixpkgs.nixlore.dev>
-In-Reply-To: <488611@nixpkgs.nixlore.dev>
-References: <488611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utfcpp: init at 4.0.9
+Date: Wed, 11 Feb 2026 16:25:28 +0000
+Message-ID: <489049.merged.1770827128@nixpkgs.nixlore.dev>
+In-Reply-To: <489049@nixpkgs.nixlore.dev>
+References: <489049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488611#issuecomment-3885511408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489049
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-488611-to-release-25.11 origin/release-25.11
-cd .worktree/backport-488611-to-release-25.11
-git switch --create backport-488611-to-release-25.11
-git cherry-pick -x 5796e548d4f14f90ef9a28cdef0c9110bab68deb
-```
+Merged into master as 3f53949e668985a985d01d68867d21988f7e79a4.
