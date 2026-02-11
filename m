@@ -1,38 +1,28 @@
-From: "Minegame YTB" <53137994+minegameYTB@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: add jdk25 support
-Date: Wed, 11 Feb 2026 15:58:54 +0000
-Message-ID: <489451.patch.fa1c3479a64d@nixpkgs.nixlore.dev>
-In-Reply-To: <489451@nixpkgs.nixlore.dev>
-References: <489451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 144.0.7559.132 -> 145.0.7632.45 (linux)
+Date: Wed, 11 Feb 2026 16:00:04 +0000
+Message-ID: <489426.c3885376636@nixpkgs.nixlore.dev>
+In-Reply-To: <489426@nixpkgs.nixlore.dev>
+References: <489426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489451/commits/fa1c3479a64ddf680c846dc1af05d3c0e64172f3
-X-GitHub-Login: minegameYTB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489426#issuecomment-3885376636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prismlauncher/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
-index d443d52220e1..c841c5dfa867 100644
---- a/pkgs/by-name/pr/prismlauncher/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher/package.nix
-@@ -6,6 +6,7 @@
-   glfw3-minecraft,
-   jdk17,
-   jdk21,
-+  jdk25,
-   jdk8,
-   kdePackages,
-   lib,
-@@ -34,6 +35,7 @@
-   controllerSupport ? stdenv.hostPlatform.isLinux,
-   gamemodeSupport ? stdenv.hostPlatform.isLinux,
-   jdks ? [
-+    jdk25
-     jdk21
-     jdk17
-     jdk8
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
