@@ -1,31 +1,19 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] octorus: add meta.changelog
-Date: Wed, 11 Feb 2026 15:43:55 +0000
-Message-ID: <489447.patch.2add28fc34f1@nixpkgs.nixlore.dev>
-In-Reply-To: <489447@nixpkgs.nixlore.dev>
-References: <489447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cpe-search: 0.2.5 -> 0.2.6
+Date: Wed, 11 Feb 2026 15:44:01 +0000
+Message-ID: <489408.r3785633447@nixpkgs.nixlore.dev>
+In-Reply-To: <489408@nixpkgs.nixlore.dev>
+References: <489408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489447/commits/2add28fc34f186d8dfdddd021c9fa426a3ee9c9d
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489408#pullrequestreview-3785633447
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/oc/octorus/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/oc/octorus/package.nix b/pkgs/by-name/oc/octorus/package.nix
-index 3f9d1cfb41a7..f468ceeed8af 100644
---- a/pkgs/by-name/oc/octorus/package.nix
-+++ b/pkgs/by-name/oc/octorus/package.nix
-@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "TUI PR review tool for GitHub";
-     homepage = "https://github.com/ushironoko/octorus";
-+    changelog = "https://github.com/ushironoko/octorus/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       matthiasbeyer
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
