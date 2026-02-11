@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbst: remove PostInstallCheckPhase
-Date: Wed, 11 Feb 2026 17:29:36 +0000
-Message-ID: <488559.merged.1770830976@nixpkgs.nixlore.dev>
-In-Reply-To: <488559@nixpkgs.nixlore.dev>
-References: <488559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
+Date: Wed, 11 Feb 2026 18:10:39 +0000
+Message-ID: <488760.rc2794743868@nixpkgs.nixlore.dev>
+In-Reply-To: <488760.patch.a01950e1c6a6@nixpkgs.nixlore.dev>
+References: <488760@nixpkgs.nixlore.dev> <488760.patch.a01950e1c6a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488559
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2794743868
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce5cae416327391b29e2c4d9c4c8a79ac5547adc.
+> diff --git a/pkgs/by-name/al/alt-ergo-free/package.nix b/pkgs/by-name/al/alt-ergo-free/package.nix
+
+This should also go to the following directory `pkgs/development/ocaml-modules/` and have a similar shape like the other package recipes there. I.e. the package-funciton should take the ocaml libraries as arguments instead of `ocamlPackages`
