@@ -1,21 +1,25 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_9: init at 9.0.1
-Date: Wed, 11 Feb 2026 18:59:50 +0000
-Message-ID: <476183.r3786686063@nixpkgs.nixlore.dev>
-In-Reply-To: <476183@nixpkgs.nixlore.dev>
-References: <476183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: 1.24.0 -> 1.25.95-dev
+Date: Wed, 11 Feb 2026 20:10:44 +0000
+Message-ID: <476425.c3886852456@nixpkgs.nixlore.dev>
+In-Reply-To: <476425@nixpkgs.nixlore.dev>
+References: <476425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#pullrequestreview-3786686063
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476425#issuecomment-3886852456
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @hustlerone It is possible to override locally, but don't use an overlay, that will rebuild everything. I think this is normally not required. See example [#470554 (comment)](https://github.com/NixOS/nixpkgs/pull/470554#issuecomment-3650510239)
+> 
+> Hopping #486732 will get into master soon, then will think about updating it to the current stable version.
+> 
+> https://nixpk.gs/pr-tracker.html?pr=486732
+> 
+> It seems to work for me. Suspend/resume is very much dodgy unless I disable the modem. I think this might be a kernel level issue though, not a modemmanager issue.
 
-I think it's probably ok to merge, there's couple caveats that I noticed
-- darwin builds don't work for me, but since ofborg doesn't complete hard to tell if they'll pass on hydra, will be a follow-up to make it better for darwin then (on some machines and/or on hydra). Since it's a new package might be worth taking a chance that it does build fine on hydra?
-- there's diff that adds `bash` (not `defaultBash`) to `defaultShellUtils`, I'm not sure if that's best solution to some bazel rules failing without it, but evaluation which way is better and what are alternatives isn't very simple. So maybe having `bazel_{7,9}` have it and `bazel_8` not have it can be useful to collect a bit of diverse selection (if there's work to investigate it, could be possible to quickly check which bazel fits in, and/or if any issues relating to adding/not adding arise also may help with quick triage)
+Usually using an overlay is the correct way. After all, GNOME also handles your modem.
 
-Reviewed-by: boltzmannrain <boltzmannrain@users.noreply.github.com>
+Regarding S3, many modem + laptop configurations are... dodgy. The T480 is a bit funky regarding modems.
