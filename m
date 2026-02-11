@@ -1,82 +1,77 @@
 From: "Maevi" <me@maevi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libzdb: 3.4.1 -> 3.5.0, adopt
-Date: Wed, 11 Feb 2026 18:03:56 +0000
-Message-ID: <489486.patch.3023c5bbf05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opendkim: mark insecure, adopt
+Date: Wed, 11 Feb 2026 18:03:57 +0000
+Message-ID: <489486.patch.45d67bc48516@nixpkgs.nixlore.dev>
 In-Reply-To: <489486@nixpkgs.nixlore.dev>
 References: <489486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489486/commits/3023c5bbf05caf8c34c5cee7ef7c811990a54105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489486/commits/45d67bc48516752a4c24c01e788ff3abfeb990d7
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libzdb/package.nix | 41 ++++++++++++++++++++++++------
- 1 file changed, 33 insertions(+), 8 deletions(-)
+ pkgs/by-name/op/opendkim/package.nix | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libzdb/package.nix b/pkgs/by-name/li/libzdb/package.nix
-index 8238ba41117d..3ccb1f6d9388 100644
---- a/pkgs/by-name/li/libzdb/package.nix
-+++ b/pkgs/by-name/li/libzdb/package.nix
-@@ -1,26 +1,51 @@
- {
+diff --git a/pkgs/by-name/op/opendkim/package.nix b/pkgs/by-name/op/opendkim/package.nix
+index a39efe59c53d..c80d68b098af 100644
+--- a/pkgs/by-name/op/opendkim/package.nix
++++ b/pkgs/by-name/op/opendkim/package.nix
+@@ -2,13 +2,14 @@
    lib,
    stdenv,
--  fetchurl,
-+  fetchFromBitbucket,
+   fetchFromGitHub,
 +  nix-update-script,
-+  autoconf,
-+  automake,
-+  libtool,
-+  re2c,
-   sqlite,
++  autoreconfHook,
+   pkg-config,
++  makeWrapper,
+   libbsd,
+-  openssl,
+   libmilter,
+-  autoreconfHook,
++  openssl,
+   perl,
+-  makeWrapper,
+   unbound,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "3.4.1";
-+  version = "3.5.0";
-   pname = "libzdb";
- 
--  src = fetchurl {
--    url = "https://www.tildeslash.com/libzdb/dist/libzdb-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-W0Yz/CoWiA93YZf0BF9i7421Bi9jAw+iIQEdS4XXNss=";
-+  src = fetchFromBitbucket {
-+    owner = "tildeslash";
-+    repo = "libzdb";
-+    tag = "release-${lib.replaceString "." "-" finalAttrs.version}";
-+    hash = "sha256-fZSTu/BGIFsbEHSB/+2SObb9myg+Iyc1IDxnpv/EEhU=";
+@@ -19,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "trusteddomainproject";
+     repo = "OpenDKIM";
+-    rev = "rel-opendkim-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
+-    sha256 = "0nx3in8sa6xna4vfacj8g60hfzk61jpj2ldag80xzxip9c3rd2pw";
++    tag = "rel-opendkim-${lib.replaceString "." "-" finalAttrs.version}";
++    hash = "sha256-/IqWB0s39t8BeqpRIa8MZn4HgXlIMuU2UbYbpZGNo1s=";
    };
  
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+    re2c
-+  ];
-   buildInputs = [ sqlite ];
+   configureFlags = [
+@@ -49,11 +50,24 @@ stdenv.mkDerivation (finalAttrs: {
+       --prefix PATH : ${openssl.bin}/bin
+   '';
  
-+  strictDeps = true;
-+
-+  preConfigure = "sh ./bootstrap";
-+
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
-+      "--version-regex"
-+      "release-(\\d+)-(\\d+)-(\\d+)"
++      "--version=unstable"
++      "--version-regex=rel-opendkim-(\\d+)-(\\d+)-(.*)"
 +    ];
 +  };
 +
    meta = {
--    homepage = "http://www.tildeslash.com/libzdb/";
-     description = "Small, easy to use Open Source Database Connection Pool Library";
--    license = lib.licenses.gpl3;
-+    homepage = "http://www.tildeslash.com/libzdb/";
-+    downloadPage = "https://bitbucket.org/tildeslash/libzdb/";
-+    license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
+     description = "C library for producing DKIM-aware applications and an open source milter for providing DKIM service";
+     homepage = "http://www.opendkim.org/";
 -    maintainers = [ ];
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.unix;
++    mainProgram = "opendkim";
++    knownVulnerabilities = [
++      "CVE-2020-35766: Privilege escalation in test suite"
++      "CVE-2022-48521: Specially crafted e-mails can bypass DKIM signature validation"
++      "Upstream OpenDKIM hasn't been updated in years, and is assumed to be unmaintained. Consider using an alternative such as rspamd."
++    ];
 +    maintainers = with lib.maintainers; [ maevii ];
    };
  })
