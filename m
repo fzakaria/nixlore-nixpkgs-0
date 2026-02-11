@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_walker_0.13.26_=E2=86=92_2.0.0?=
-Date: Sun, 08 Feb 2026 14:36:19 +0000
-Message-ID: <448779.closed.1770561379@nixpkgs.nixlore.dev>
-In-Reply-To: <448779@nixpkgs.nixlore.dev>
-References: <448779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2-as-ninja: init
+Date: Wed, 11 Feb 2026 09:57:37 +0000
+Message-ID: <448640.rc2792366369@nixpkgs.nixlore.dev>
+In-Reply-To: <448640.rc2620005038@nixpkgs.nixlore.dev>
+References: <448640@nixpkgs.nixlore.dev> <448640.rc2620005038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448779
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448640#discussion_r2792366369
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/n2/n2-as-ninja/package.nix b/pkgs/by-name/n2/n2-as-ninja/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +      # The code that produces the wrapper is in the Nixpkgs repo, and the
+> +      # Nixpkgs repo is MIT Licensed.
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ sandarukasa ];
+> +    };
+> +  }
+> +  ''
+> +    mkdir -p $out/bin/ && ln -s ${n2}/bin/${n2.meta.mainProgram} $out/bin/${mainProgram}
+
+@SuperSandro2000 your suggestion was integrated. Care to take another look?
