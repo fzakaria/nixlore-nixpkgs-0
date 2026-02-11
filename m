@@ -1,34 +1,21 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.anthropic.claude-code: 2.1.37 -> 2.1.39
-Date: Wed, 11 Feb 2026 13:01:30 +0000
-Message-ID: <489406.patch.a7acea02bcf5@nixpkgs.nixlore.dev>
-In-Reply-To: <489406@nixpkgs.nixlore.dev>
-References: <489406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: update patch hash
+Date: Wed, 11 Feb 2026 13:02:13 +0000
+Message-ID: <489356.rc2793176764@nixpkgs.nixlore.dev>
+In-Reply-To: <489356.rc2792138928@nixpkgs.nixlore.dev>
+References: <489356@nixpkgs.nixlore.dev> <489356.rc2792138928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489406/commits/a7acea02bcf59353524ea8fe387b1bdc00867355
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489356#discussion_r2793176764
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
+> @@ -27,7 +27,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
+>      # https://github.com/mrmn2/PdfDing/pull/248
+>      (fetchpatch2 {
+>        url = "https://github.com/mrmn2/PdfDing/pull/248/commits/8f6900dddd1dbbe1a1024a484f63b792dd022f99.patch?full_index=1";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index f9c2b3006210..8a6faa45e21b 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.37";
--    hash = "sha256-Lc3TNj74BW/M1sK+bz/xw4L5B6KKBUh2uzXckScwPr8=";
-+    version = "2.1.39";
-+    hash = "sha256-8OaNOwG9lRHca/hjqGpmcuY+2OGkv7rPSt0faO72vIc=";
-   };
- 
-   postInstall = ''
+It is discouraged and this anti pattern should have been caught in review
