@@ -1,15 +1,24 @@
-From: "aniketd" <aniketd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flow-control: fails patchPhase
-Date: Wed, 11 Feb 2026 05:00:34 +0000
-Message-ID: <489144.closed.1770786034@nixpkgs.nixlore.dev>
-In-Reply-To: <489144@nixpkgs.nixlore.dev>
-References: <489144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_easycrypt:_2025.11_?= =?utf-8?q?=E2=86=92_2026.02?=
+Date: Wed, 11 Feb 2026 05:05:52 +0000
+Message-ID: <489320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489144
-X-GitHub-Login: aniketd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.11`, triggered by a label in #487650.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489320
+base-commit: d59427dccb0990c6b493a44412d2718295bdd2f6
