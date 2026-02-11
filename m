@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.28.0 -> 16.32.0
-Date: Wed, 11 Feb 2026 18:33:29 +0000
-Message-ID: <486814.c3886206116@nixpkgs.nixlore.dev>
-In-Reply-To: <486814@nixpkgs.nixlore.dev>
-References: <486814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/lint-commits: support PRs with over 250 commits, check for "fixup!" commits
+Date: Wed, 11 Feb 2026 19:16:04 +0000
+Message-ID: <486796.rc2795024863@nixpkgs.nixlore.dev>
+In-Reply-To: <486796.rc2794495424@nixpkgs.nixlore.dev>
+References: <486796@nixpkgs.nixlore.dev> <486796.rc2794495424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486814#issuecomment-3886206116
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486796#discussion_r2795024863
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+> @@ -42,15 +65,71 @@ async function checkCommitMessages({ github, context, core }) {
+> [...]
+> +      core,
+> +    })
+> +
+> +    const shas = (
+> +      await runGit({
+> +        args: [
+> +          'log',
+> +          '--format=%H',
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6396
+None in particular, changed
