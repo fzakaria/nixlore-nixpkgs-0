@@ -1,22 +1,93 @@
-From: "ja14000" <ja14000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inetutils: build failure
-Date: Wed, 11 Feb 2026 21:34:58 +0000
-Message-ID: <488689.c3887345613@nixpkgs.nixlore.dev>
-In-Reply-To: <488689@nixpkgs.nixlore.dev>
-References: <488689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atac: install shell completions & manual page
+Date: Wed, 11 Feb 2026 21:45:36 +0000
+Message-ID: <488908.c3887394564@nixpkgs.nixlore.dev>
+In-Reply-To: <488908@nixpkgs.nixlore.dev>
+References: <488908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689#issuecomment-3887345613
-X-GitHub-Login: ja14000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488908#issuecomment-3887394564
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > unstable is using inetutils 2.6, is there any reason it shouldn't just be set back to 2.6 on stable?
-> > 
-> > 
-> > [It's showing 2.7 for me](https://github.com/NixOS/nixpkgs/blob/2db38e08fdadcc0ce3232f7279bab59a15b94482/pkgs/by-name/in/inetutils/package.nix#L16)
-> 
-> If I replace the commit you're using with nixos-unstable it [[shows 2.6]](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/in/inetutils/package.nix). I might be misunderstanding smth about how Nixpkgs works tho.
+## `nixpkgs-review` result
 
-You're right, my nixpkgs-darwin.url is set to track [nixpkgs-25.11-darwin](https://github.com/NixOS/nixpkgs/blob/nixpkgs-25.11-darwin/pkgs/by-name/in/inetutils/package.nix#L16), nixos-unstable is still set to 2.6 like you said.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488908`
+Commit: [`e3cea9cb48adeba546565933b3ef9cfa6a4e9b77`](https://github.com/NixOS/nixpkgs/commit/e3cea9cb48adeba546565933b3ef9cfa6a4e9b77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3cea9cb48adeba546565933b3ef9cfa6a4e9b77..pull/488908/head))
+Merge: [`8e4115cec54fe668093cdc28c0abcca89378250b`](https://github.com/NixOS/nixpkgs/commit/8e4115cec54fe668093cdc28c0abcca89378250b)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/21923457031
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-488908-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/c959dfj00x7vj8la5h67mmf3pbm898kj-atac-0.23.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-488908-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/qv797jwwr7251k63ryzyjqdcwiy23ssa-atac-0.23.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-488908-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/qk6m536wzj4fknh3dg9iy1fhh722m8g7-atac-0.23.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-488908-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/0c6xb9nn96p4ql94a9x9zc14xfr7bn7h-atac-0.23.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atac
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atac
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atac
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atac
