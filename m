@@ -1,17 +1,15 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: wrap app binary into bin on darwin
-Date: Wed, 11 Feb 2026 14:20:50 +0000
-Message-ID: <489379.c3884740849@nixpkgs.nixlore.dev>
-In-Reply-To: <489379@nixpkgs.nixlore.dev>
-References: <489379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 144.0.7559.132 -> 145.0.7632.45 (linux)
+Date: Wed, 11 Feb 2026 14:23:24 +0000
+Message-ID: <489265.merged.1770819804@nixpkgs.nixlore.dev>
+In-Reply-To: <489265@nixpkgs.nixlore.dev>
+References: <489265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489379#issuecomment-3884740849
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489265
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't I understand, isn't `bin/nheko` already a (binary) wrapper? Why is another wrapper needed?
-
-Thanks for pointing that out. I just realized that since `$out/Applications/nheko.app/Contents/MacOS/nheko` is already a binary wrapper, using a symlink here should not run into the potential issues mentioned above.
+Merged into master as defcbaa76c3a6ab6af9012b390a80dbcf35a4c23.
