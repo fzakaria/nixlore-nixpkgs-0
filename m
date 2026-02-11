@@ -1,17 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-prompt: 1.26.0 -> 1.27.0
-Date: Wed, 11 Feb 2026 23:27:34 +0000
-Message-ID: <489168.r3788017911@nixpkgs.nixlore.dev>
-In-Reply-To: <489168@nixpkgs.nixlore.dev>
-References: <489168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: fix darwin build
+Date: Wed, 11 Feb 2026 23:28:11 +0000
+Message-ID: <489489.c3887802615@nixpkgs.nixlore.dev>
+In-Reply-To: <489489@nixpkgs.nixlore.dev>
+References: <489489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489168#pullrequestreview-3788017911
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489489#issuecomment-3887802615
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489489`
+Commit: `1aac5060909654738c2b014d13f2ef3b2489260b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- godot (godotPackages.godot, godotPackages_4.godot, godotPackages_4_6.godot, godot_4, godot_4_6)
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_6.godot-mono, godot_4-mono, godot_4_6-mono)
+- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_6.godot-mono.man, godot_4-mono.man, godot_4_6-mono.man)
+- godot.man (godotPackages.godot.man, godotPackages_4.godot.man, godotPackages_4_6.godot.man, godot_4.man, godot_4_6.man)
+- godot_4_5 (godotPackages_4_5.godot)
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
+- godot_4_5.man (godotPackages_4_5.godot.man)
