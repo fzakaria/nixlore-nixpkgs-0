@@ -1,28 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-02-04 -> 0-unstable-2026-02-11
-Date: Wed, 11 Feb 2026 15:02:33 +0000
-Message-ID: <489424.c3885021315@nixpkgs.nixlore.dev>
-In-Reply-To: <489424@nixpkgs.nixlore.dev>
-References: <489424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --diff argument
+Date: Wed, 11 Feb 2026 15:03:41 +0000
+Message-ID: <489208.rc2793794080@nixpkgs.nixlore.dev>
+In-Reply-To: <489208.rc2792732935@nixpkgs.nixlore.dev>
+References: <489208@nixpkgs.nixlore.dev> <489208.rc2792732935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489424#issuecomment-3885021315
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208#discussion_r2793794080
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+> @@ -321,6 +321,14 @@ def build_and_activate_system(
+> [...]
+>  
+> +    if args.diff and args.action in (
+> +        Action.SWITCH.value,
+> +        Action.BOOT.value,
+> +        Action.BUILD.value,
+> +        Action.TEST.value
+> +    ):
+> +        nix.diff_closures(path_to_config)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> Doesn't `nix diff-closures` print which are the 2 closures that it is diff'ing? E.g.:
+>
+> ```
+> <<< /run/current-system
+> >>> /nix/store/<something>
+> ```
+It looks like it doesn't; you might be confusing it with [`nvd`](https://git.sr.ht/~khumba/nvd) here, which seems to do that. Unfortunately `nvd` is about 60 times as slow in my testing, so it's not appropriate for this. We can trivially print something like that out in `nixos-rebuild` though.
