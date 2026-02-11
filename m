@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonplus: 0.5.15 -> 0.5.17
-Date: Wed, 11 Feb 2026 16:13:43 +0000
-Message-ID: <489453.patch.bc9ef91ca29d@nixpkgs.nixlore.dev>
-In-Reply-To: <489453@nixpkgs.nixlore.dev>
-References: <489453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initrd: unsafeDiscardReferences.out = true
+Date: Wed, 11 Feb 2026 16:16:35 +0000
+Message-ID: <489274.rc2794182410@nixpkgs.nixlore.dev>
+In-Reply-To: <489274.patch.8446dfc3c92c@nixpkgs.nixlore.dev>
+References: <489274@nixpkgs.nixlore.dev> <489274.patch.8446dfc3c92c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489453/commits/bc9ef91ca29d26bdd3adb5b773f3261abbeca333
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489274#discussion_r2794182410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonplus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+> @@ -74,47 +74,59 @@ in
+> [...]
+> +
+> +  dontUnpack = true;
+> +  dontPatch = true;
+> +  dontConfigure = true;
+> +  dontInstall = true;
+> +  dontFixup = true;
+> +
+> +  buildPhase = ''
 
-diff --git a/pkgs/by-name/pr/protonplus/package.nix b/pkgs/by-name/pr/protonplus/package.nix
-index 2da4a29ce212..23145b3ae290 100644
---- a/pkgs/by-name/pr/protonplus/package.nix
-+++ b/pkgs/by-name/pr/protonplus/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "protonplus";
--  version = "0.5.15";
-+  version = "0.5.17";
- 
-   src = fetchFromGitHub {
-     owner = "Vysp3r";
-     repo = "protonplus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VFoPFKbKyupsZNNb1V9Bb1BdgigKfRsgn5HmRHybqyY=";
-+    hash = "sha256-RusqseGVmHw9mWerKo1ooGRx1WZqWhaBPTpcqZsQ7ME=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  buildCommand = ''
+```
