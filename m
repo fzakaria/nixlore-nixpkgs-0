@@ -1,33 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
-Date: Wed, 11 Feb 2026 13:26:31 +0000
-Message-ID: <489040.rc2793288443@nixpkgs.nixlore.dev>
-In-Reply-To: <489040.rc2790848407@nixpkgs.nixlore.dev>
-References: <489040@nixpkgs.nixlore.dev> <489040.rc2790848407@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 13:35:42 +0000
+Message-ID: <489040.c3884486691@nixpkgs.nixlore.dev>
+In-Reply-To: <489040@nixpkgs.nixlore.dev>
+References: <489040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#discussion_r2793288443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#issuecomment-3884486691
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-> @@ -33,15 +35,58 @@ const fixupYarnLock = async (lockContents, verbose) => {
-> [...]
-> +      // dependency as a regular tarball resolved from the offline cache.
->        let fixedDep = dep.replace(/@git\+/, '@').replace(/\.git(#|$)/, '$1')
-> -      return [fixedDep, pkg]
-> +      if (fixedDep !== dep) {
-> +        // Record the version URL rewrite so we can apply it to internal refs and package.json
-> +        const oldVersion = dep.match(/^@?[^@]+@(.+)$/)[1]
-> +        const newVersion = fixedDep.match(/^@?[^@]+@(.+)$/)[1]
-> +        urlRewrites.set(oldVersion, newVersion)
+> > The more this PR is "progressing" I feel it diverges and becomes too complex.
+> 
+> I tend to agree and am totally fine with just closing this. In particular because I'm not an expert in any of these things and therefore can't authoritatively vouch for these changes.
 
-> This doesn't work cleanly because we're inside a `.map()` over lockfile entries when we discover git deps. We'd have to read/parse `package.json` multiple times, 
+OK, then I'm reverting #488109 here:
 
-You could read the `package.json` file contents before that loop, and write it afterwards.
+- https://github.com/NixOS/nixpkgs/pull/489414
 
-> and the internal lockfile refs pass below also needs all keys collected first.
+After the above will be merged the correct thing to do will be to apply in this PR both the changes of #488109 and your changes in the same commit, and it'll be easier to test them. We can also apply here as a commit the `graphest: 1.9.2-unstable* -> 1.9.2` commit to test the changes further.
 
-What are the internal lockfile refs exactly?
+> The only upside is that I've built all packages using `yarnConfigHook` and they all pass, which gives me some comfort that these changes aren't entirely incorrect.
+
+If you wish so, maybe you can generate a Nixpkgs-review report once https://github.com/NixOS/nixpkgs/pull/489414 is merged and this PR has merge conflicts fixed as described above.
