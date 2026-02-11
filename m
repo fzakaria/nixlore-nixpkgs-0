@@ -1,17 +1,15 @@
-From: "listx" <listx@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] constructium: 2025-09-01 -> 2026-02-08
-Date: Wed, 11 Feb 2026 10:28:56 +0000
-Message-ID: <488536.r3783979238@nixpkgs.nixlore.dev>
-In-Reply-To: <488536@nixpkgs.nixlore.dev>
-References: <488536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metaBuildEnv: drop
+Date: Wed, 11 Feb 2026 10:38:34 +0000
+Message-ID: <488425.c3883605000@nixpkgs.nixlore.dev>
+In-Reply-To: <488425@nixpkgs.nixlore.dev>
+References: <488425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488536#pullrequestreview-3783979238
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488425#issuecomment-3883605000
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: listx <listx@users.noreply.github.com>
+I was wondering whether it was too old to have an alias, because i've already seen that done sometimes :eyes:
