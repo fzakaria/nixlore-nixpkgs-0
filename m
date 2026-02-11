@@ -1,27 +1,30 @@
-From: "easrng" <easrng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdktf-cli: fix: use nodejs_20
-Date: Wed, 11 Feb 2026 15:51:43 +0000
-Message-ID: <489273.rc2794056760@nixpkgs.nixlore.dev>
-In-Reply-To: <489273.rc2791917227@nixpkgs.nixlore.dev>
-References: <489273@nixpkgs.nixlore.dev> <489273.rc2791917227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.tencentcloud-sdk-python: 3.1.46 -> 3.1.47
+Date: Wed, 11 Feb 2026 15:52:15 +0000
+Message-ID: <489444.c3885329975@nixpkgs.nixlore.dev>
+In-Reply-To: <489444@nixpkgs.nixlore.dev>
+References: <489444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489273#discussion_r2794056760
-X-GitHub-Login: easrng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489444#issuecomment-3885329975
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdktf-cli/package.nix b/pkgs/by-name/cd/cdktf-cli/package.nix
-> @@ -63,10 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      go
->      makeWrapper
-> -    nodejs
-> +    nodejs_20
->      patchelf
->      removeReferencesTo
-> -    yarn
-> +    (yarn.override { nodejs = nodejs_20; })
+## `nixpkgs-review` result
 
-Without the yarn override the resulting program should work but the tests fail because yarn runs tasks with its version of node.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489444`
+Commit: `2d30917d9e5d90f4564954da9e455aad0d713f3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+- python314Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python.dist
