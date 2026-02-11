@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: use yad instead of zenity to reduce closure size
-Date: Wed, 11 Feb 2026 15:35:36 +0000
-Message-ID: <489428.closed.1770824136@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 15:35:38 +0000
+Message-ID: <489428.reopened.1770824138@nixpkgs.nixlore.dev>
 In-Reply-To: <489428@nixpkgs.nixlore.dev>
 References: <489428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
