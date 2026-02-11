@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] docker-compose: 2.39.4 -> 2.40.3
-Date: Wed, 11 Feb 2026 17:21:46 +0000
-Message-ID: <489478.c3885840354@nixpkgs.nixlore.dev>
-In-Reply-To: <489478@nixpkgs.nixlore.dev>
-References: <489478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhanko: 0.31.0 -> 0.33.0
+Date: Wed, 11 Feb 2026 17:22:54 +0000
+Message-ID: <489358.c3885845862@nixpkgs.nixlore.dev>
+In-Reply-To: <489358@nixpkgs.nixlore.dev>
+References: <489358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489478#issuecomment-3885840354
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489358#issuecomment-3885845862
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/when-will-nixos-fix-cve-2025-62725/75230/2
+Thanks for opening the PR! Have you built `pyhanko-cli` on darwin successfully? That's the reason #464901 has stalled…
