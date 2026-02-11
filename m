@@ -1,15 +1,19 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initrd: unsafeDiscardReferences.out = true
-Date: Wed, 11 Feb 2026 05:33:27 +0000
-Message-ID: <489274.c3882262326@nixpkgs.nixlore.dev>
-In-Reply-To: <489274@nixpkgs.nixlore.dev>
-References: <489274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_26: 1.26rc3 -> 1.26.0
+Date: Wed, 11 Feb 2026 05:36:28 +0000
+Message-ID: <489224.r3782895656@nixpkgs.nixlore.dev>
+In-Reply-To: <489224@nixpkgs.nixlore.dev>
+References: <489224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489274#issuecomment-3882262326
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489224#pullrequestreview-3782895656
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the motivation for splitting up the steps into the normal phases? This opens up the amount of backward compat this derivation would need to try and maintain, as opposed to just using `buildCommand` like `runCommand` does. Plus, the initrd isn't usually something that is overridden like in an overlay where `post`/`pre` phase attributes get added.
+Approved.
+
+LGTM :)
+
+Reviewed-by: mfrw <mfrw@users.noreply.github.com>
