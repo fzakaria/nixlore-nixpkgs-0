@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] optinix: 0.1.4 -> 0.2.0
-Date: Wed, 11 Feb 2026 11:09:04 +0000
-Message-ID: <489386.patch.7a1cb9d39724@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.llm: fix build
+Date: Wed, 11 Feb 2026 11:09:05 +0000
+Message-ID: <489386.patch.35606c0780c5@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/7a1cb9d39724b1d5df388f19a52b26113527b93f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/35606c0780c572993233dcb152613c2d835d58f6
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/optinix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a regression introduced with the sqlite 3.51.1 bump.
 
-diff --git a/pkgs/by-name/op/optinix/package.nix b/pkgs/by-name/op/optinix/package.nix
-index ea20a86f16af..c7321f65d1fc 100644
---- a/pkgs/by-name/op/optinix/package.nix
-+++ b/pkgs/by-name/op/optinix/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule rec {
-   pname = "optinix";
--  version = "0.1.4";
-+  version = "0.2.0";
+Thanks to @mrmaxmeier for the diagnosis and the patch.
+---
+ pkgs/development/python-modules/llm/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+index f04cd5b18be8..c93fe1269bb0 100644
+--- a/pkgs/development/python-modules/llm/default.nix
++++ b/pkgs/development/python-modules/llm/default.nix
+@@ -4,6 +4,7 @@
+   callPackage,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pytestCheckHook,
+   pythonOlder,
+   replaceVars,
+@@ -24,6 +25,7 @@
+   pytest-asyncio,
+   pytest-httpx,
+   pytest-recording,
++  sqlite,
+   sqlite-utils,
+   syrupy,
+   llm-echo,
+@@ -179,7 +181,17 @@ let
+       hash = "sha256-PMQGyBwP6UCIz7p94atWgepbw9IwW6ym60sfP/PBrCA=";
+     };
  
-   src = fetchFromGitLab {
-     owner = "hmajid2301";
-     repo = "optinix";
-     tag = "v${version}";
--    hash = "sha256-OuzLTygfJj1ILT0lAcBC28vU5YLuq0ErZHsLHoQNWBA=";
-+    hash = "sha256-cFzu88EFo27c6r7pqYDzMj9z1jPx4RxcylKYa4yxZXo=";
-   };
+-    patches = [ ./001-disable-install-uninstall-commands.patch ];
++    patches = [
++      ./001-disable-install-uninstall-commands.patch
++    ]
++    # See https://github.com/NixOS/nixpkgs/issues/476258 and https://github.com/simonw/llm/pull/1334
++    # TODO: Remove when sqlite 3.52.x is released.
++    ++ lib.optionals (sqlite.version == "3.51.1") [
++      (fetchpatch {
++        url = "https://github.com/simonw/llm/commit/6e24b883c3e3c4ddd2ec9006714d0a9ec17b59da.patch";
++        hash = "sha256-4AKQdZCr6qxuWnjWoSW6I44hPL5e7tnvREx2Ns0WwNc=";
++      })
++    ];
  
--  vendorHash = "sha256-gnxG4VqdZbGQyXc1dl3pU7yr3BbZPH17OLAB3dffcrk=";
-+  vendorHash = "sha256-b834KT/5P49hW6SqG6fPSiOanzQ1oAfpZ8wNkJP6pNs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+     postPatch = ''
+       substituteInPlace llm/cli.py \
