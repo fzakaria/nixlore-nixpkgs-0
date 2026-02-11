@@ -1,69 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "easrng" <easrng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.immutabledict: 4.2.2 -> 4.3.0
-Date: Wed, 11 Feb 2026 01:25:31 +0000
-Message-ID: <489255.c3881615094@nixpkgs.nixlore.dev>
-In-Reply-To: <489255@nixpkgs.nixlore.dev>
-References: <489255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdktf-cli: fix: use nodejs_20
+Date: Wed, 11 Feb 2026 01:28:48 +0000
+Message-ID: <489273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489255#issuecomment-3881615094
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489273
+X-GitHub-Login: easrng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+i noticed that hydra hasn't been able to build cdktf-cli on aarch64 and looked in to it, it turns out cdktf-cli is unmaintained and one of its dependencies only supports node 20 on aarch64-linux. this change should make it build successfully again.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 489255`
-Commit: `61cedf4de7d54242eed028c63b1bd8aa6473957d`
+ - replaced `nodejs` dependency with `nodejs_20`
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- mozphab
-- mozphab.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-
-  :white_check_mark: 36 packages built:
-
-- librelane
-- librelane.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- octoprint
-- octoprint.dist
-- openroad
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python313Packages.clu
-- python313Packages.clu.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.immutabledict
-- python313Packages.immutabledict.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
-- python314Packages.immutabledict
-- python314Packages.immutabledict.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/489273
+base-commit: 01696241af8a576337634776b012881730b364c2
