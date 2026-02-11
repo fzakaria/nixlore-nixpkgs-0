@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 26.1.31 -> 26.2.11
-Date: Wed, 11 Feb 2026 19:11:18 +0000
-Message-ID: <489487.c3886400331@nixpkgs.nixlore.dev>
-In-Reply-To: <489487@nixpkgs.nixlore.dev>
-References: <489487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initrd: unsafeDiscardReferences.out = true
+Date: Wed, 11 Feb 2026 19:13:42 +0000
+Message-ID: <489274.rc2795013014@nixpkgs.nixlore.dev>
+In-Reply-To: <489274.rc2794182410@nixpkgs.nixlore.dev>
+References: <489274@nixpkgs.nixlore.dev> <489274.rc2794182410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489487#issuecomment-3886400331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489274#discussion_r2795013014
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+> @@ -74,47 +74,59 @@ in
+> [...]
+> +
+> +  dontUnpack = true;
+> +  dontPatch = true;
+> +  dontConfigure = true;
+> +  dontInstall = true;
+> +  dontFixup = true;
+> +
+> +  buildPhase = ''
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-489487-to-release-25.11 origin/release-25.11
-cd .worktree/backport-489487-to-release-25.11
-git switch --create backport-489487-to-release-25.11
-git cherry-pick -x a8f5d4f045a6649657ebaeae6d7400d5f30d7994
-```
+Thanks for pointing that out — I hadn’t noticed this part of genericBuild before:
+https://github.com/NixOS/nixpkgs/blob/cd722fa1874cad723bfff4b2cc7e7042c8159c7c/pkgs/stdenv/generic/setup.sh#L1801-L1804
