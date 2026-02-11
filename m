@@ -1,17 +1,15 @@
-From: "raylas" <raylas@users.noreply.github.com>
+From: "Sergash" <Sergash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnictl: 1.4.8 -> 1.4.9
-Date: Wed, 11 Feb 2026 18:58:41 +0000
-Message-ID: <489438.r3786678595@nixpkgs.nixlore.dev>
-In-Reply-To: <489438@nixpkgs.nixlore.dev>
-References: <489438@nixpkgs.nixlore.dev>
+Subject: Re: throne: no start tun mode
+Date: Wed, 11 Feb 2026 19:01:01 +0000
+Message-ID: <489183.c3886337200@nixpkgs.nixlore.dev>
+In-Reply-To: <489183@nixpkgs.nixlore.dev>
+References: <489183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489438#pullrequestreview-3786678595
-X-GitHub-Login: raylas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489183#issuecomment-3886337200
+X-GitHub-Login: Sergash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: raylas <raylas@users.noreply.github.com>
+I'm sorry. Thank you. It worked.
