@@ -1,17 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phing: 3.1.1 -> 3.1.2
-Date: Wed, 11 Feb 2026 10:24:12 +0000
-Message-ID: <489163.r3783959324@nixpkgs.nixlore.dev>
-In-Reply-To: <489163@nixpkgs.nixlore.dev>
-References: <489163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_26: 1.26rc3 -> 1.26.0
+Date: Wed, 11 Feb 2026 10:26:37 +0000
+Message-ID: <489224.c3883540251@nixpkgs.nixlore.dev>
+In-Reply-To: <489224@nixpkgs.nixlore.dev>
+References: <489224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489163#pullrequestreview-3783959324
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489224#issuecomment-3883540251
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does this require a backport to `staging`?
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+not staging but can be backported to 25.11
