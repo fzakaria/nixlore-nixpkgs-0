@@ -1,27 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waves: init at 0.1.39
-Date: Wed, 11 Feb 2026 14:55:53 +0000
-Message-ID: <489381.rc2793751529@nixpkgs.nixlore.dev>
-In-Reply-To: <489381.r3785334242@nixpkgs.nixlore.dev>
-References: <489381@nixpkgs.nixlore.dev> <489381.r3785334242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tig: prefer git that's in PATH over the bundled one
+Date: Wed, 11 Feb 2026 14:56:01 +0000
+Message-ID: <489353.r3785335042@nixpkgs.nixlore.dev>
+In-Reply-To: <489353@nixpkgs.nixlore.dev>
+References: <489353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489381#discussion_r2793751529
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489353#pullrequestreview-3785335042
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15210,6 +15210,12 @@
-> [...]
->      name = "llakala";
->    };
-> +  llehouerou = {
-> +    email = "laurent@lehouerou.net";
-> +    github = "llehouerou";
-> +    githubId = 3669155;
-> +    name = "Laurent Le Houerou";
-> +  };
+Approved.
 
-This needs to be put in another commit `maintainers: add llehouerou` preceding `waves: init at 0.1.39`
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
