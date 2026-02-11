@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
-Date: Wed, 11 Feb 2026 09:27:16 +0000
-Message-ID: <484635.c3883246359@nixpkgs.nixlore.dev>
-In-Reply-To: <484635@nixpkgs.nixlore.dev>
-References: <484635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-identity-broker: 2.0.1 -> 2.5.0
+Date: Wed, 11 Feb 2026 13:46:54 +0000
+Message-ID: <484880.r3784921042@nixpkgs.nixlore.dev>
+In-Reply-To: <484880@nixpkgs.nixlore.dev>
+References: <484880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#issuecomment-3883246359
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484880#pullrequestreview-3784921042
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build lua51Packages.lua-resty-hmac-ffi
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
