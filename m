@@ -1,24 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
-Date: Wed, 11 Feb 2026 10:02:16 +0000
-Message-ID: <485742.c3883417905@nixpkgs.nixlore.dev>
-In-Reply-To: <485742@nixpkgs.nixlore.dev>
-References: <485742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] js8call: move icon to spec-compliant location
+Date: Wed, 11 Feb 2026 12:42:07 +0000
+Message-ID: <486033.merged.1770813727@nixpkgs.nixlore.dev>
+In-Reply-To: <486033@nixpkgs.nixlore.dev>
+References: <486033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3883417905
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486033
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- 
-
-> also that `pname` fallsback to `name` makes it sometimes contain information other than package name.
-
-Would having `pname` default to `lib.getName` be a better solution, then?
-
-
-> Repology filters out packages that have an empty `version`.
-
-That's reasonable, if they choose not to display "unversioned" packages.
+Merged into master as 86c5b6518139dc40ed127e6c284bb2185a18385e.
