@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python315: 3.15.0a5 -> 3.15.0a6
-Date: Wed, 11 Feb 2026 17:55:49 +0000
-Message-ID: <489481.merged.1770832549@nixpkgs.nixlore.dev>
-In-Reply-To: <489481@nixpkgs.nixlore.dev>
-References: <489481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python315: 3.15.0a5 -> 3.15.0a6
+Date: Wed, 11 Feb 2026 17:56:24 +0000
+Message-ID: <489483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489481
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60d770f889d71e14378f2349596751833ab29d56.
+Bot-based backport to `release-25.11`, triggered by a label in #489481.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489483
+base-commit: 7ff1c931dcb2e7de368b9a7ab85bbcf52467671c
