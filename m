@@ -1,32 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] fish: disable more flaky tests
-Date: Wed, 11 Feb 2026 11:09:58 +0000
-Message-ID: <489386.patch.9101f1899fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] aws-vault: 7.8.6 -> 7.8.7 (#477279)
+Date: Wed, 11 Feb 2026 11:09:59 +0000
+Message-ID: <489386.patch.6f02fdea6513@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/9101f1899fbaa89b4ea7445678bab29ab2bcc404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/6f02fdea65130cc463cc125b1a65609d5e0870b4
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fish-shell/fish-shell/issues/12253#issuecomment-3707996020
----
- pkgs/by-name/fi/fish/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
-index eb8748075079..e9179633a25f 100644
---- a/pkgs/by-name/fi/fish/package.nix
-+++ b/pkgs/by-name/fi/fish/package.nix
-@@ -163,6 +163,8 @@ stdenv.mkDerivation (finalAttrs: {
-     FISH_BUILD_VERSION = finalAttrs.version;
-     # Skip tests that are known to be flaky in CI
-     CI = 1;
-+    # really skip them all https://github.com/fish-shell/fish-shell/issues/12253#issuecomment-3707996020
-+    FISH_CI_SAN = 1;
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+[nixlore: commit 6f02fdea65130cc463cc125b1a65609d5e0870b4 is a merge and has no patch of its own.]
