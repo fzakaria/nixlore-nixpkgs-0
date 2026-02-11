@@ -1,62 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.10.0 -> 0.10.2
-Date: Wed, 11 Feb 2026 08:32:20 +0000
-Message-ID: <489257.c3883020917@nixpkgs.nixlore.dev>
-In-Reply-To: <489257@nixpkgs.nixlore.dev>
-References: <489257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultralytics: init at 8.4.13
+Date: Wed, 11 Feb 2026 08:33:05 +0000
+Message-ID: <489101.r3783464911@nixpkgs.nixlore.dev>
+In-Reply-To: <489101@nixpkgs.nixlore.dev>
+References: <489101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489257#issuecomment-3883020917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489101#pullrequestreview-3783464911
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489257`
-Commit: `b44892644fd1404acdfa929c10d5feef53dea2f4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 36 packages built:
-
-- anki
-- anki.doc
-- anki.lib
-- anki.man
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- fromager
-- fromager.dist
-- gcovr
-- gcovr.dist
-- hatch
-- hatch.dist
-- ki
-- ki.dist
-- mistral-vibe
-- mistral-vibe.dist
-- mnemosyne
-- mnemosyne.dist
-- openllm
-- openllm.dist
-- prefect (python313Packages.prefect, python314Packages.prefect)
-- prefect.dist (python313Packages.prefect.dist, python314Packages.prefect.dist)
-- prek
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-- python313Packages.nox
-- python313Packages.nox.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- python314Packages.nox
-- python314Packages.nox.dist
-- python314Packages.uv
-- python314Packages.uv.dist
-- servo
-- uv
-- windmill
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
