@@ -1,27 +1,15 @@
-From: "mbarneyjr" <mbarneyjr@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-cloudformation-languageserver: init at 1.12.0
-Date: Wed, 11 Feb 2026 04:09:27 +0000
-Message-ID: <489310.c3882013662@nixpkgs.nixlore.dev>
-In-Reply-To: <489310@nixpkgs.nixlore.dev>
-References: <489310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpwcenter: 0.1.1 -> 0.1.2
+Date: Wed, 11 Feb 2026 04:11:13 +0000
+Message-ID: <489191.merged.1770783073@nixpkgs.nixlore.dev>
+In-Reply-To: <489191@nixpkgs.nixlore.dev>
+References: <489191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489310#issuecomment-3882013662
-X-GitHub-Login: mbarneyjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489191
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489310`
-Commit: `1e3d9fdb0f42b34140d074a1866466eec8db9d90`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- aws-cloudformation-languageserver
+Merged into master as 897671288b95e380d318e9cd4427d2c5cbc535ad.
