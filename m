@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 144.0.7559.132 -> 145.0.7632.45 (linux)
-Date: Wed, 11 Feb 2026 16:00:04 +0000
-Message-ID: <489426.c3885376636@nixpkgs.nixlore.dev>
-In-Reply-To: <489426@nixpkgs.nixlore.dev>
-References: <489426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/neovim: update treesitter section
+Date: Wed, 11 Feb 2026 16:01:37 +0000
+Message-ID: <489421.rc2794107190@nixpkgs.nixlore.dev>
+In-Reply-To: <489421.patch.5ad3a9556252@nixpkgs.nixlore.dev>
+References: <489421@nixpkgs.nixlore.dev> <489421.patch.5ad3a9556252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489426#issuecomment-3885376636
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489421#discussion_r2794107190
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+> diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+> @@ -124,10 +124,36 @@ To update these packages, you should use the lua updater rather than vim's.
+> [...]
+> +
+> +- You can use tree-sitter features **without** installing `nvim-treesitter`.
+> +- You only need `nvim-treesitter` if you want its custom indentation implementation.
+> +- Plugins that depend on grammars can reference them directly.
+> +
+> +##### Treesitter setup using `nvim-treesitter` {#neovim-plugin-nvim-treesitter}
+> +
+> +> [!TIP]
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iedame is a maintainer of all touched packages.
+This is not a valid syntax. The only time it is in the docs is an entry about `yarn2nix` and `mkYarnPackages`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+https://nixos.org/manual/nixpkgs/unstable/#javascript-yarn2nix
+https://github.com/NixOS/nixpkgs/blob/8605a9be3795437e3717dab6c542d2d571369e70/doc/languages-frameworks/javascript.section.md?plain=1#L642-L642
+
+The proper way to do this is
+
+https://github.com/NixOS/nixpkgs/blob/8605a9be3795437e3717dab6c542d2d571369e70/doc/languages-frameworks/maven.section.md?plain=1#L58-L60
