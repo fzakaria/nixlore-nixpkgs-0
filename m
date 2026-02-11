@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] tail-tray: 0.2.28 -> 0.2.29
-Date: Wed, 11 Feb 2026 11:12:48 +0000
-Message-ID: <489386.closed.1770808368@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 11:12:50 +0000
+Message-ID: <489386.reopened.1770808370@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
