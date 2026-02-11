@@ -1,44 +1,28 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "Cairnstew" <Cairnstew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-lighthouse: 12.8.2 -> 13.0.2
-Date: Wed, 11 Feb 2026 17:01:20 +0000
-Message-ID: <489473.patch.dcf20cea97c9@nixpkgs.nixlore.dev>
-In-Reply-To: <489473@nixpkgs.nixlore.dev>
-References: <489473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] generate-answer-file: init at 2.2
+Date: Wed, 11 Feb 2026 17:01:34 +0000
+Message-ID: <489390.c3885732693@nixpkgs.nixlore.dev>
+In-Reply-To: <489390@nixpkgs.nixlore.dev>
+References: <489390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489473/commits/dcf20cea97c9a8c18c23916cc18d811b7e649dcc
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489390#issuecomment-3885732693
+X-GitHub-Login: Cairnstew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-lighthouse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @SkohTV,
 
-diff --git a/pkgs/by-name/go/google-lighthouse/package.nix b/pkgs/by-name/go/google-lighthouse/package.nix
-index 83ca86149b7e..4fbe384ba384 100644
---- a/pkgs/by-name/go/google-lighthouse/package.nix
-+++ b/pkgs/by-name/go/google-lighthouse/package.nix
-@@ -13,18 +13,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "google-lighthouse";
--  version = "12.8.2";
-+  version = "13.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleChrome";
-     repo = "lighthouse";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pluMFOyW352tEWjz28jhI4AZcKDB5jhoWIzTWyLxwGY=";
-+    hash = "sha256-jbyp8RJChX6CjXucQLcvRwkUJWptUer3xNNbwaB8vi4=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-yQT2JUsu/3ttJU8zUdtlhzUscepISNUr3wlxKHLaz3I=";
-+    hash = "sha256-Tm9MgjeIxGRY89EiflttJSEaotMHAo4V7oaw6+6Dzco=";
-   };
- 
-   yarnBuildScript = "build-report";
+Thanks for the detailed feedback! New to both git and Nix :). I've addressed the points in your review with the latest updates:
+
+- Split the changes into separate commits: one for adding myself as a maintainer (`maintainers: add Cairnstew`) and another for the package initialization (`generate-answer-file: init at 2.2`).
+- Removed the unnecessary `let ... in` block.
+- Moved the `meta` attribute to the end of the `buildDotnetModule {}` derivation.
+- Switched the `fetchFromGitHub` to use the upstream owner ("SvenGroot") instead of my fork—confirmed the `rev` and `hash` match exactly.
+- Cleaned up any extraneous comments in the code.
+- Ran `nix fmt` to ensure proper formatting.
+- Tested locally: Builds successfully with `nix build .#generate-answer-file` on x86_64-linux (and runs fine too).
+- Run locally: Build ran successfully with `./result/bin/GenerateAnswerFile` and `nix run .#generate-answer-file`. 
+
+Let me know if there's anything else needed!
