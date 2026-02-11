@@ -1,15 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 144.0.7559.132 -> 145.0.7632.45 (linux)
-Date: Wed, 11 Feb 2026 14:23:24 +0000
-Message-ID: <489265.merged.1770819804@nixpkgs.nixlore.dev>
-In-Reply-To: <489265@nixpkgs.nixlore.dev>
-References: <489265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: re-enable xdg autostart
+Date: Wed, 11 Feb 2026 14:23:32 +0000
+Message-ID: <489425.r3785139406@nixpkgs.nixlore.dev>
+In-Reply-To: <489425@nixpkgs.nixlore.dev>
+References: <489425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489265
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489425#pullrequestreview-3785139406
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as defcbaa76c3a6ab6af9012b390a80dbcf35a4c23.
+The PR's base branch is set to `master`, and this PR causes 583 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
