@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.fff-nvim: 0523fe3-unstable-2026-01-25 -> 896355b-unstable-2026-02-07
-Date: Wed, 11 Feb 2026 23:57:35 +0000
-Message-ID: <489581.patch.cf5e25a91a49@nixpkgs.nixlore.dev>
-In-Reply-To: <489581@nixpkgs.nixlore.dev>
-References: <489581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.triton-cuda.tests.axpy-cuda.gpuCheck: fix by making $HOME writable
+Date: Wed, 11 Feb 2026 23:59:21 +0000
+Message-ID: <489582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489581/commits/cf5e25a91a49cc75aab88fd0e6e79dbe739fe617
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/fff-nvim/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #484582.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-index 09663744d933..0e4596fe0d4e 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-@@ -10,12 +10,12 @@
-   vimUtils,
- }:
- let
--  version = "0523fe3-unstable-2026-01-25";
-+  version = "896355b-unstable-2026-02-07";
-   src = fetchFromGitHub {
-     owner = "dmtrKovalenko";
-     repo = "fff.nvim";
--    rev = "0523fe39ffc59373de0648ba636705d35a6fdfc2";
--    hash = "sha256-7rP6C/zPhpTMcsewR9LZlB23Ot7W23E2WM7Fnj89rlA=";
-+    rev = "d7bc72786d4362ca70aa05d397f8d08bbaf39604";
-+    hash = "sha256-CqX2QoDO7InjXYMzvljufA0QYhvFbsht2auE0+nVktw=";
-   };
-   fff-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "fff-nvim-lib";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489582
+base-commit: ee04d4f7339e7599cf742a03491ba3c128f0ed3c
