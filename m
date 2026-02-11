@@ -1,15 +1,25 @@
-From: "briancarbone" <briancarbone@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive: 2025.20250703 -> 2025.20260202
-Date: Tue, 10 Feb 2026 22:42:08 +0000
-Message-ID: <479358.c3881125003@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 08:19:03 +0000
+Message-ID: <479358.c3882971115@nixpkgs.nixlore.dev>
 In-Reply-To: <479358@nixpkgs.nixlore.dev>
 References: <479358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479358#issuecomment-3881125003
-X-GitHub-Login: briancarbone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479358#issuecomment-3882971115
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be appreciated, it seems we don't have `\UseTaggingSocket` from the November update.
+Merge conflicts resolved. I kept the `inherit git-latexdiff;` from #463389 for now. If we decide to stick with the texlive/CTAN version instead this should be replaced by the following block.
+
+```
+  # Untracked dependencies
+  git-latexdiff.deps = (orig.git-latexdiff.deps or [ ]) ++ [
+    "latexdiff"
+    "latexpand"
+  ];
+```
+
+Ran tests (`nix-build ../../../../.. -A tests.texlive --no-out-link`) on top of `master`, `staging` has a bit too many rebuilds to test locally.
