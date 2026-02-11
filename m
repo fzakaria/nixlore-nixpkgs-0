@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_original: 9f -> 10
-Date: Wed, 11 Feb 2026 00:08:10 +0000
-Message-ID: <485806.merged.1770768490@nixpkgs.nixlore.dev>
-In-Reply-To: <485806@nixpkgs.nixlore.dev>
-References: <485806@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Wed, 11 Feb 2026 00:08:14 +0000
+Message-ID: <485742.c3881382944@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485806
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3881382944
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aadfb2ef3250039faab3036b7618d373c799ae5.
+What's the hack, @jopejoe1? Is it setting version to [empty string](https://github.com/NixOS/nixpkgs/blob/9feeb8661e1c14f1c3ad8c59706614fc7445b438/pkgs/top-level/packages-info.nix#L35)? That doesn't seem like a totally crazy way of handling "unversioned" software. Where does something like nixfmt-tree appear on repology? I don't see it here: https://repology.org/projects/?search=Nixfmt&maintainer=&category=&inrepo=&notinrepo=&repos=&families=&repos_newest=&families_newest=.
