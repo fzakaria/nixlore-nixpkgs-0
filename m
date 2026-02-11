@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "epetousis" <epetousis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.luasandbox: 4.1.2 -> 4.1.3
-Date: Sun, 08 Feb 2026 08:49:53 +0000
-Message-ID: <473141.c3866544821@nixpkgs.nixlore.dev>
-In-Reply-To: <473141@nixpkgs.nixlore.dev>
-References: <473141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirtd: allow passt-based networking
+Date: Wed, 11 Feb 2026 04:47:11 +0000
+Message-ID: <473249.c3882091307@nixpkgs.nixlore.dev>
+In-Reply-To: <473249@nixpkgs.nixlore.dev>
+References: <473249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473141#issuecomment-3866544821
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473249#issuecomment-3882091307
+X-GitHub-Login: epetousis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for #488008
+Would it be possible to add `passt` to the `binPath` of the libvirt package? I think that would allow using `passt` within user sessions, rather than requiring people to use the system session.
