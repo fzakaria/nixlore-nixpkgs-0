@@ -1,67 +1,50 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] _7zz: 25.01 -> 26.00, enable asm, _7zip-zstd: init at 25.01-v1.5.7-R4
-Date: Wed, 11 Feb 2026 05:49:58 +0000
-Message-ID: <489204.c3882315868@nixpkgs.nixlore.dev>
-In-Reply-To: <489204@nixpkgs.nixlore.dev>
-References: <489204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltatouch: 2.25.1 -> 2.35.0
+Date: Wed, 11 Feb 2026 05:50:06 +0000
+Message-ID: <489327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489204#issuecomment-3882315868
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489327
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://codeberg.org/lk108/deltatouch/compare/v2.25.1...v2.35.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://codeberg.org/lk108/deltatouch/src/tag/v2.35.0/CHANGELOG
 
-Command: `nixpkgs-review pr 489204 -p _7zz -p _7zip-zstd -p _7zip-zstd-rar`
-Commit: [`471fd1d080e893e8763429286b8c0c35665a86a9`](https://github.com/NixOS/nixpkgs/commit/471fd1d080e893e8763429286b8c0c35665a86a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/471fd1d080e893e8763429286b8c0c35665a86a9..pull/489204/head))
-Merge: [`e1842d9e748aa3a37d4258abf9a1dfd94e2f83a5`](https://github.com/NixOS/nixpkgs/commit/e1842d9e748aa3a37d4258abf9a1dfd94e2f83a5)
+## Things done
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/21893504343
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 5 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
-- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
-- _7zip-zstd.doc (_7zip-zstd.doc.doc)
-- _7zz
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
-- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
-- _7zip-zstd.doc (_7zip-zstd.doc.doc)
-- _7zz
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
-- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
-- _7zip-zstd.doc (_7zip-zstd.doc.doc)
-- _7zz
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- _7zip-zstd
-- _7zip-zstd-rar
-- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
-- _7zip-zstd.doc (_7zip-zstd.doc.doc)
-- _7zz
+GitHub: https://github.com/NixOS/nixpkgs/pull/489327
+base-commit: 0dd2c4bf925900b38b9c0055d3560982834a896f
