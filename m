@@ -1,15 +1,15 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python314Packages.posthog: 6.7.0 -> 7.0.1 (#477202)
-Date: Wed, 11 Feb 2026 11:09:34 +0000
-Message-ID: <489386.patch.a34c25727569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_049/100]_lixPackageSets.git:_2.95.0-pre-20251121=5Fb7074?= =?utf-8?q?03a3080_->_2.95.0-pre-20=E2=80=A6?=
+Date: Wed, 11 Feb 2026 11:09:35 +0000
+Message-ID: <489386.patch.45151bb84ef1@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/a34c257275695c90f9b0d517d43ca333301b066b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/45151bb84ef1afdfaa2ce5c128da369c0c1c0d22
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a34c257275695c90f9b0d517d43ca333301b066b is a merge and has no patch of its own.]
+[nixlore: commit 45151bb84ef1afdfaa2ce5c128da369c0c1c0d22 is a merge and has no patch of its own.]
