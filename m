@@ -1,36 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.triton.gpuCheck: skip flaky tests
-Date: Wed, 11 Feb 2026 11:24:31 +0000
-Message-ID: <489387.patch.274e73a888b1@nixpkgs.nixlore.dev>
-In-Reply-To: <489387@nixpkgs.nixlore.dev>
-References: <489387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.6 -> 4.1.8
+Date: Wed, 11 Feb 2026 11:26:34 +0000
+Message-ID: <489292.c3883827440@nixpkgs.nixlore.dev>
+In-Reply-To: <489292@nixpkgs.nixlore.dev>
+References: <489292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489387/commits/274e73a888b1bdb10deb52edb72e22b93ddb9396
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489292#issuecomment-3883827440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/triton/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@toast003 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index 6e088a1921f5..fcc9e19d3dc8 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -277,6 +277,13 @@ buildPythonPackage (finalAttrs: {
- 
-         # ptxas fatal   : Unknown option 'sass'
-         "python/test/unit/tools/test_disasm.py"
-+
-+        # assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ptx
-+        # AssertionError: assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ...
-+        "python/test/unit/language/test_core.py::test_dot[1-1-2-32-1-False-False-None-ieee-float8e5-float32-1-None]"
-+
-+        # AssertionError: Tensor-likes are not close!
-+        "python/test/unit/language/test_core.py::test_scaled_dot[64-128-128-True-False-True-e4m3-fp16-4-16-1]"
-       ];
- 
-       enabledTestPaths = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: toast003 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: toast003 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
