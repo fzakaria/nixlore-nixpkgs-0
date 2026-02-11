@@ -1,42 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.hdfury: 1.4.2 -> 1.5.0
-Date: Wed, 11 Feb 2026 16:18:14 +0000
-Message-ID: <489454.patch.e509354f702c@nixpkgs.nixlore.dev>
-In-Reply-To: <489454@nixpkgs.nixlore.dev>
-References: <489454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python314Packages.mwdblib: 4.6.0 -> 4.7.0
+Date: Wed, 11 Feb 2026 16:18:33 +0000
+Message-ID: <489455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489454/commits/e509354f702cf1e47eaad10264bb7e42711bcb1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489455
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/glenndehaan/python-hdfury/compare/1.4.2...1.5.0
+Diff: https://github.com/CERT-Polska/mwdblib/compare/v4.6.0...v4.7.0
 
-Changelog: https://github.com/glenndehaan/python-hdfury/releases/tag/1.5.0
+Changelog: https://github.com/CERT-Polska/mwdblib/releases/tag/v4.7.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/hdfury/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hdfury/default.nix b/pkgs/development/python-modules/hdfury/default.nix
-index 7b2d774ac81e..a656d8124a52 100644
---- a/pkgs/development/python-modules/hdfury/default.nix
-+++ b/pkgs/development/python-modules/hdfury/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hdfury";
--  version = "1.4.2";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "glenndehaan";
-     repo = "python-hdfury";
-     tag = finalAttrs.version;
--    hash = "sha256-prqaH868nC5b7+1TrVRDxCcAt4v1dyF3bQAnkQgjKx0=";
-+    hash = "sha256-UVJgmCwsvtx/Zq2qqTI8E1DmC4ayoWWI7duaommUQ2I=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/489455
+base-commit: 6a825c042ec6f6d0d6f484109d055cb9141e36a2
