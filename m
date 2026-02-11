@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaver: 0.20.0 -> 0.21.2
-Date: Wed, 11 Feb 2026 05:33:16 +0000
-Message-ID: <487152.c3882261974@nixpkgs.nixlore.dev>
-In-Reply-To: <487152@nixpkgs.nixlore.dev>
-References: <487152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: Fix Krokiet GUI startup on Wayland
+Date: Wed, 11 Feb 2026 09:31:04 +0000
+Message-ID: <487201.c3883264886@nixpkgs.nixlore.dev>
+In-Reply-To: <487201@nixpkgs.nixlore.dev>
+References: <487201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487152#issuecomment-3882261974
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487201#issuecomment-3883264886
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6389
+Should we do these changes on Linux only?
