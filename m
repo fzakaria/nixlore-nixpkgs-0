@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
-Date: Wed, 11 Feb 2026 11:41:54 +0000
-Message-ID: <482166.c3883903631@nixpkgs.nixlore.dev>
-In-Reply-To: <482166@nixpkgs.nixlore.dev>
-References: <482166@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wivrn: wivrn-server --systemd option appears to have been removed from upstream program
+Date: Wed, 11 Feb 2026 17:40:10 +0000
+Message-ID: <482152.closed.1770831610@nixpkgs.nixlore.dev>
+In-Reply-To: <482152@nixpkgs.nixlore.dev>
+References: <482152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482166#issuecomment-3883903631
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482152
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vicgeentor new PR if you want to take a look in the future https://github.com/NixOS/nixpkgs/pull/489388
+Closed.
