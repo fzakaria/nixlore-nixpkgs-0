@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-lighthouse: 12.8.2 -> 13.0.2; add update-script
+Subject: Re: [PATCH 0/1] _3cpio: 0.13.1 -> 0.14.0
 Date: Wed, 11 Feb 2026 19:37:40 +0000
-Message-ID: <489473.merged.1770838660@nixpkgs.nixlore.dev>
-In-Reply-To: <489473@nixpkgs.nixlore.dev>
-References: <489473@nixpkgs.nixlore.dev>
+Message-ID: <489499.merged.1770838660@nixpkgs.nixlore.dev>
+In-Reply-To: <489499@nixpkgs.nixlore.dev>
+References: <489499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489473
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d58448524db8982be1f46ffc47eaae6224ea911.
+Merged into master as 0a028e5a50eed689cb634ad832d5d395f1045052.
