@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.12 -> 2.16.13
-Date: Wed, 11 Feb 2026 02:40:50 +0000
-Message-ID: <489289.c3881800256@nixpkgs.nixlore.dev>
-In-Reply-To: <489289@nixpkgs.nixlore.dev>
-References: <489289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.19 -> 2.21.21
+Date: Wed, 11 Feb 2026 02:41:11 +0000
+Message-ID: <489290.c3881801020@nixpkgs.nixlore.dev>
+In-Reply-To: <489290@nixpkgs.nixlore.dev>
+References: <489290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489289#issuecomment-3881800256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489290#issuecomment-3881801020
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
