@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.nicegui: 3.6.1 -> 3.7.1
-Date: Wed, 11 Feb 2026 15:50:47 +0000
-Message-ID: <488530.c3885321333@nixpkgs.nixlore.dev>
-In-Reply-To: <488530@nixpkgs.nixlore.dev>
-References: <488530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] systemd: drop most patches
+Date: Wed, 11 Feb 2026 15:55:57 +0000
+Message-ID: <488508.rc2794079003@nixpkgs.nixlore.dev>
+In-Reply-To: <488508.patch.6e92ac9c5860@nixpkgs.nixlore.dev>
+References: <488508@nixpkgs.nixlore.dev> <488508.patch.6e92ac9c5860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488530#issuecomment-3885321333
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2794079003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -730,8 +730,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    postConfigure = ''
+>      substituteInPlace config.h \
+>        --replace "POLKIT_AGENT_BINARY_PATH" "_POLKIT_AGENT_BINARY_PATH" \
+> -      --replace "SYSTEMD_BINARY_PATH" "_SYSTEMD_BINARY_PATH" \
+> -      --replace "SYSTEMD_CGROUP_AGENTS_PATH" "_SYSTEMD_CGROUP_AGENT_PATH"
+> +      --replace "SYSTEMD_BINARY_PATH" "_SYSTEMD_BINARY_PATH"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-488530-to-release-25.11 origin/release-25.11
-cd .worktree/backport-488530-to-release-25.11
-git switch --create backport-488530-to-release-25.11
-git cherry-pick -x 5b1eefc30094b2a73cf3308be51902a293ba65c5 cb8762aa46c3111e2951ccef9758e9086a1b9c17 e6529f5da55a1c1d5dc8bcc493aee1a6ab6694b1
-```
+Should this not be --replace-fail to catch such things in future updates?
