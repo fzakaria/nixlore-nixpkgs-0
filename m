@@ -1,51 +1,63 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] microcode-intel: Use stdenvNoCC instead of stdenv
-Date: Wed, 11 Feb 2026 03:31:18 +0000
-Message-ID: <489301.patch.0ccce634076f@nixpkgs.nixlore.dev>
-In-Reply-To: <489301@nixpkgs.nixlore.dev>
-References: <489301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] teleport_17: 17.7.14 -> 17.7.16; teleport_18 : 18.6.5 -> 18.6.6
+Date: Wed, 11 Feb 2026 03:32:29 +0000
+Message-ID: <489243.c3881928805@nixpkgs.nixlore.dev>
+In-Reply-To: <489243@nixpkgs.nixlore.dev>
+References: <489243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489301/commits/0ccce634076febd3e8d78a1fb7bd6185bd430bd2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489243#issuecomment-3881928805
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need a compiler in the std environment, so use stdenvNoCC.
+## `nixpkgs-review` result
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-(cherry picked from commit 638169e2d3d7c524db2eafce9ace997961a076ff)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489243`
+Commit: [`1f8c6e03fb7b52fae98c5abaf0784aad461db282`](https://github.com/NixOS/nixpkgs/commit/1f8c6e03fb7b52fae98c5abaf0784aad461db282) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f8c6e03fb7b52fae98c5abaf0784aad461db282..pull/489243/head))
+Merge: [`dd51f66b599edcb8512b412478535dd0832d1502`](https://github.com/NixOS/nixpkgs/commit/dd51f66b599edcb8512b412478535dd0832d1502)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/21888105052
+
 ---
- pkgs/by-name/mi/microcode-intel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mi/microcode-intel/package.nix b/pkgs/by-name/mi/microcode-intel/package.nix
-index a77973162b44..b3874cf6c597 100644
---- a/pkgs/by-name/mi/microcode-intel/package.nix
-+++ b/pkgs/by-name/mi/microcode-intel/package.nix
-@@ -1,13 +1,13 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
-   libarchive,
-   iucode-tool,
-   buildPackages,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microcode-intel";
-   version = "20260210";
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir -p $out kernel/x86/microcode
--    ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe iucode-tool} -w kernel/x86/microcode/GenuineIntel.bin intel-ucode/
-+    ${stdenvNoCC.hostPlatform.emulator buildPackages} ${lib.getExe iucode-tool} -w kernel/x86/microcode/GenuineIntel.bin intel-ucode/
-     touch -d @$SOURCE_DATE_EPOCH kernel/x86/microcode/GenuineIntel.bin
-     echo kernel/x86/microcode/GenuineIntel.bin | bsdtar --uid 0 --gid 0 -cnf - -T - | bsdtar --null -cf - --format=newc @- > $out/intel-ucode.img
- 
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
