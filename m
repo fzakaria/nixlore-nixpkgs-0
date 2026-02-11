@@ -1,22 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mistral-vibe: 2.0.2 -> 2.1.0, python3Packages.agent-client-protocol: 0.7.1 -> 0.8.0
-Date: Wed, 11 Feb 2026 21:12:51 +0000
-Message-ID: <489527.rc2795556982@nixpkgs.nixlore.dev>
-In-Reply-To: <489527.patch.d774e1ee4ad5@nixpkgs.nixlore.dev>
-References: <489527@nixpkgs.nixlore.dev> <489527.patch.d774e1ee4ad5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libparse-python: refactor and add updateScript
+Date: Wed, 11 Feb 2026 21:13:44 +0000
+Message-ID: <489522.r3787513220@nixpkgs.nixlore.dev>
+In-Reply-To: <489522@nixpkgs.nixlore.dev>
+References: <489522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489527#discussion_r2795556982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489522#pullrequestreview-3787513220
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+Approved.
 
-```suggestion
-  ];
-  
-  __darwinAllowLocalNetworking = true;
-```
-Some tests are failing in the sandbox.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
