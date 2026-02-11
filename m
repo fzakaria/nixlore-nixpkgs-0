@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.55.1 -> 0.57.2
-Date: Wed, 11 Feb 2026 21:41:40 +0000
-Message-ID: <489420.c3887378099@nixpkgs.nixlore.dev>
-In-Reply-To: <489420@nixpkgs.nixlore.dev>
-References: <489420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhanko: 0.31.0 -> 0.33.0
+Date: Wed, 11 Feb 2026 21:41:48 +0000
+Message-ID: <489358.rc2795666366@nixpkgs.nixlore.dev>
+In-Reply-To: <489358.rc2794536449@nixpkgs.nixlore.dev>
+References: <489358@nixpkgs.nixlore.dev> <489358.rc2794536449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489420#issuecomment-3887378099
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489358#discussion_r2795666366
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
+> @@ -134,29 +130,28 @@ buildPythonPackage rec {
+> [...]
+> -    "test_no_certificates"
+> -    "test_ocsp_without_nextupdate_embed"
+> +    # "test_detached_cms_with_duplicated_attr"
+> +    # "test_detached_cms_with_wrong_tst"
+> +    # "test_diff_analysis_add_extensions_dict"
+> +    # "test_diff_analysis_update_indirect_extensions_not_all_path"
+> +    # "test_no_certificates"
+> +    # "test_ocsp_without_nextupdate_embed"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Removed.
