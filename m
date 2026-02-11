@@ -1,15 +1,27 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urwid: 3.0.4 -> 3.0.5
-Date: Wed, 11 Feb 2026 19:47:58 +0000
-Message-ID: <487674.c3886672532@nixpkgs.nixlore.dev>
-In-Reply-To: <487674@nixpkgs.nixlore.dev>
-References: <487674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
+Date: Wed, 11 Feb 2026 20:10:47 +0000
+Message-ID: <487711.rc2795274641@nixpkgs.nixlore.dev>
+In-Reply-To: <487711.rc2794046901@nixpkgs.nixlore.dev>
+References: <487711@nixpkgs.nixlore.dev> <487711.rc2794046901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487674#issuecomment-3886672532
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r2795274641
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/doc/hooks/electron-wrap.section.md b/doc/hooks/electron-wrap.section.md
+> @@ -0,0 +1,120 @@
+> [...]
+> +
+> +#### `electronWrapperArgs` {#electron-wrap-hook-args}
+> +
+> +Controls the arguments to `makeWrapper`.
+> +
+> +Default flags:
+> +- `--inherit-argv0`
+> +- `--set-default ELECTRON_IS_DEV 0`
+
+Cool, I'll remove it.
