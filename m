@@ -1,27 +1,15 @@
-From: "llehouerou" <llehouerou@users.noreply.github.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waves: init at 0.1.41
-Date: Wed, 11 Feb 2026 18:04:30 +0000
-Message-ID: <489484.c3886056029@nixpkgs.nixlore.dev>
-In-Reply-To: <489484@nixpkgs.nixlore.dev>
-References: <489484@nixpkgs.nixlore.dev>
+Subject: Re: lemurs: `lemurs` + `labwc` cannot login
+Date: Wed, 11 Feb 2026 18:07:49 +0000
+Message-ID: <489407.c3886074172@nixpkgs.nixlore.dev>
+In-Reply-To: <489407@nixpkgs.nixlore.dev>
+References: <489407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489484#issuecomment-3886056029
-X-GitHub-Login: llehouerou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489407#issuecomment-3886074172
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489484`
-Commit: `d50bf787f4fb56fe7ce7107b0c6074f7719e98cf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waves
+No, not working with `services.seatd.enable = true;`
