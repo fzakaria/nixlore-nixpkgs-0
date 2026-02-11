@@ -1,15 +1,15 @@
 From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tetrio-desktop: 9 -> 10
-Date: Wed, 11 Feb 2026 17:14:30 +0000
-Message-ID: <477901.c3885802897@nixpkgs.nixlore.dev>
-In-Reply-To: <477901@nixpkgs.nixlore.dev>
-References: <477901@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_tetrio-desktop_9_=E2=86=92_10?=
+Date: Wed, 11 Feb 2026 17:15:09 +0000
+Message-ID: <477898.c3885806208@nixpkgs.nixlore.dev>
+In-Reply-To: <477898@nixpkgs.nixlore.dev>
+References: <477898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477901#issuecomment-3885802897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477898#issuecomment-3885806208
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Wups sorry aaa
