@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kmscon: 9.3.1 -> 9.3.2
-Date: Wed, 11 Feb 2026 16:58:24 +0000
-Message-ID: <489469.patch.b72f8ddb4d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kmscon: fix systemd unit path and runtime dependency
+Date: Wed, 11 Feb 2026 16:58:25 +0000
+Message-ID: <489469.patch.b81e9cfd597e@nixpkgs.nixlore.dev>
 In-Reply-To: <489469@nixpkgs.nixlore.dev>
 References: <489469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489469/commits/b72f8ddb4d133f028b50c243e371ba64e38ae6e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489469/commits/b81e9cfd597ea79c3f11a2b058a77a27da318b7a
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/km/kmscon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/km/kmscon/package.nix   | 9 +++++++++
+ pkgs/by-name/km/kmscon/sandbox.patch | 2 +-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
-index 5723f7bc1568..8b3eb391ffc6 100644
+index 8b3eb391ffc6..afa8e2909951 100644
 --- a/pkgs/by-name/km/kmscon/package.nix
 +++ b/pkgs/by-name/km/kmscon/package.nix
-@@ -24,13 +24,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kmscon";
--  version = "9.3.1";
-+  version = "9.3.2";
+@@ -18,6 +18,8 @@
+   ninja,
+   check,
+   bash,
++  gawk,
++  inotify-tools,
+   buildPackages,
+   nix-update-script,
+   nixosTests,
+@@ -78,6 +80,13 @@ stdenv.mkDerivation (finalAttrs: {
+     done
+   '';
  
-   src = fetchFromGitHub {
-     owner = "kmscon";
-     repo = "kmscon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pH+dBcUKXrVh9/y6mNWmYBx6HVbuSZX/F2sCG/Yj5UQ=";
-+    hash = "sha256-a1H9/j92Z/vjvFp226Ps9PFy5dAS8yg+RErgJWIb9HQ=";
-   };
- 
-   strictDeps = true;
++  postFixup = ''
++    substituteInPlace $out/bin/kmscon \
++      --replace-fail "awk" "${lib.getExe gawk}"
++    substituteInPlace $out/bin/kmscon-launch-gui \
++      --replace-fail "inotifywait" "${lib.getExe' inotify-tools "inotifywait"}"
++  '';
++
+   passthru = {
+     tests.kmscon = nixosTests.kmscon;
+     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+diff --git a/pkgs/by-name/km/kmscon/sandbox.patch b/pkgs/by-name/km/kmscon/sandbox.patch
+index 0a9292328aa3..9f896b761143 100644
+--- a/pkgs/by-name/km/kmscon/sandbox.patch
++++ b/pkgs/by-name/km/kmscon/sandbox.patch
+@@ -7,7 +7,7 @@ index de29a32..e731bbd 100644
+  
+  systemd_deps = dependency('systemd', required: false)
+ -systemdsystemunitdir = systemd_deps.get_variable('systemdsystemunitdir', default_value: 'lib/systemd/system')
+-+systemdsystemunitdir = get_option('libdir') / 'systemd'
+++systemdsystemunitdir = get_option('libdir') / 'systemd' / 'system'
+  
+  #
+  # Required dependencies
