@@ -1,70 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyhanko-cli: 0.2.0 -> 0.2.1
-Date: Wed, 11 Feb 2026 08:55:54 +0000
-Message-ID: <489358.patch.52c5f5a180d5@nixpkgs.nixlore.dev>
-In-Reply-To: <489358@nixpkgs.nixlore.dev>
-References: <489358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emscripten: 4.0.23 -> 5.0.0
+Date: Wed, 11 Feb 2026 08:55:55 +0000
+Message-ID: <489359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489358/commits/52c5f5a180d539d1f6d5c6804fd0bd690b77108b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489359
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthiasValvekens/pyhanko/compare/pyhanko-cli/v0.2.0...pyhanko-cli/v0.2.1
+## Things done
 
-Changelog: https://github.com/MatthiasValvekens/pyHanko/blob/pyhanko-cli/pyhanko-cli/v0.2.1/docs/changelog.rst#pyhanko-cli
+Bumped version, removed or adapted outdated patches.
+
+I should note that *I am not quite sure this actually works*. Trying to compile a trivial hello world program produces this linker error:
+
+```
+error: undefined symbol: _emscripten_memcpy_js (referenced by root reference (e.g. compiled C/C++ code))
+warning: To disable errors for undefined symbols use `-sERROR_ON_UNDEFINED_SYMBOLS=0`
+warning: __emscripten_memcpy_js may need to be added to EXPORTED_FUNCTIONS if it arrives from a system library
+Error: Aborting compilation due to previous errors
+    at finalCombiner (file:///nix/store/m6krjlnbjh3afk3ygn2di5ck43l2dfyi-emscripten-5.0.0/share/emscripten/src/jsifier.mjs:926:13)
+    at Module.runJSify (file:///nix/store/m6krjlnbjh3afk3ygn2di5ck43l2dfyi-emscripten-5.0.0/share/emscripten/src/jsifier.mjs:962:5)
+    at file:///nix/store/m6krjlnbjh3afk3ygn2di5ck43l2dfyi-emscripten-5.0.0/share/emscripten/tools/compiler.mjs:108:17
+emcc: error: '/nix/store/9cyx2v23dip6p9q98384k9v06c96qskb-nodejs-24.13.0/bin/node /nix/store/m6krjlnbjh3afk3ygn2di5ck43l2dfyi-emscripten-5.0.0/share/emscripten/tools/compiler.mjs -' failed (returned 1)
+```
+
+My Emscripten enthusiasm exceeds my expertise, so maybe I am holding it wrong. I have seen similar errors with previous versions in Nixpkgs, although current `master` works. It would be appreciated if one of the maintainers (@qknight, @raitobezarius, @willcohen).
+
+Also, the version number reported by `emcc` is wrong, because the version number in the Emscripten release tarball is wrong - I think they switched to 5.0.0 quite late in the process. We could patch that ourselves, of course.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/py/pyhanko-cli/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/py/pyhanko-cli/package.nix b/pkgs/by-name/py/pyhanko-cli/package.nix
-index db211fb50a52..b39dd5350d33 100644
---- a/pkgs/by-name/py/pyhanko-cli/package.nix
-+++ b/pkgs/by-name/py/pyhanko-cli/package.nix
-@@ -2,18 +2,19 @@
-   lib,
-   fetchFromGitHub,
-   python3Packages,
-+  versionCheckHook,
-   nix-update-script,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pyhanko-cli";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MatthiasValvekens";
-     repo = "pyhanko";
-     tag = "pyhanko-cli/v${finalAttrs.version}";
--    hash = "sha256-ZDHAcI2yoiVifYt05V85lz8mJmoyi10g4XoLQ+LhLHE=";
-+    hash = "sha256-UyJ9odchy63CcCkJVtBgraRQuD2fxqCciwLuhN4+8aw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pkgs/pyhanko-cli";
-@@ -40,13 +41,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ]
-     ++ lib.concatAttrValues pyhanko.optional-dependencies;
- 
--  nativeCheckInputs = with python3Packages; [
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ]
-+  ++ (with python3Packages; [
-     pytestCheckHook
-     pyhanko.testData
-     requests-mock
-     freezegun
-     certomancer
-     aiohttp
-+  ]);
-+
-+  disabledTestPaths = [
-+    # ImportError: cannot import name 'SOFTHSM' from 'test_utils.signing_commons'
-+    "tests/test_cli_signing_pkcs11.py"
-   ];
- 
-   passthru.updateScript = nix-update-script {
+GitHub: https://github.com/NixOS/nixpkgs/pull/489359
+base-commit: 2b3fbf9d381d35fb054eab53652aa6fac9748e34
