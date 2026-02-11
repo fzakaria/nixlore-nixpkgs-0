@@ -1,33 +1,50 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --diff argument
-Date: Wed, 11 Feb 2026 16:59:11 +0000
-Message-ID: <489208.rc2794421877@nixpkgs.nixlore.dev>
-In-Reply-To: <489208.rc2792732935@nixpkgs.nixlore.dev>
-References: <489208@nixpkgs.nixlore.dev> <489208.rc2792732935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moonlight: 1.3.39 -> 2026.2.1
+Date: Wed, 11 Feb 2026 17:00:12 +0000
+Message-ID: <489470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208#discussion_r2794421877
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489470
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-> @@ -321,6 +321,14 @@ def build_and_activate_system(
-> [...]
->  
-> +    if args.diff and args.action in (
-> +        Action.SWITCH.value,
-> +        Action.BOOT.value,
-> +        Action.BUILD.value,
-> +        Action.TEST.value
-> +    ):
-> +        nix.diff_closures(path_to_config)
+Diff: https://github.com/moonlight-mod/moonlight/compare/v1.3.39...v2026.2.1
 
-> ```
-> <<< /run/current-system
-> >>> /nix/store/<something>
-> ```
-This is actually not ideal; in `nixos-rebuild switch` the symlink at `/run/current-system` would change. Probably should instead readlink to print out the store path for that too, along with a helpful hint.
+Changelog: https://raw.githubusercontent.com/moonlight-mod/moonlight/refs/tags/v2026.2.1/CHANGELOG.md
 
-Or maybe it's fine as it is. Are the colors acceptable?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489470
+base-commit: ccfdfa82b17efedecb3e46f1b8d4298e857d92f8
