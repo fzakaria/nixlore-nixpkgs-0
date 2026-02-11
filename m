@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] python3Packages.pillow: 12.1.0 -> 12.1.1
-Date: Wed, 11 Feb 2026 16:37:48 +0000
-Message-ID: <489463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pillow: 12.1.0 -> 12.1.1
+Date: Wed, 11 Feb 2026 16:37:49 +0000
+Message-ID: <489463.patch.48b03458adf7@nixpkgs.nixlore.dev>
+In-Reply-To: <489463@nixpkgs.nixlore.dev>
+References: <489463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489463/commits/48b03458adf722e7ad1003c5296e90aa6747d977
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #489370.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://pillow.readthedocs.io/en/stable/releasenotes/12.1.1.html
+(cherry picked from commit 0d08329ea869994518e76731736cc038dd29c97b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489463
-base-commit: 485f140b468dafc05e7f5101244de54fafa02dea
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 3b301afdc59b..bc4007bd63c9 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -44,14 +44,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pillow";
+-  version = "12.1.0";
++  version = "12.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-pillow";
+     repo = "pillow";
+     tag = version;
+-    hash = "sha256-QGtuxKpkx2FScQHj9lH4mhEAo6jE+NAR2sR5/zvHUuA=";
++    hash = "sha256-NlmNabyoHiakwvomjivTA7N304ovNCMDSaBLSmcmZ7w=";
+   };
+ 
+   build-system = [
