@@ -1,44 +1,66 @@
-From: "turian" <turian@users.noreply.github.com>
+From: "Joseph Turian" <turian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolt: 1.59.10 -> 1.81.2
-Date: Wed, 11 Feb 2026 10:28:03 +0000
-Message-ID: <489380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolt: 1.59.10 -> 1.81.2
+Date: Wed, 11 Feb 2026 10:28:04 +0000
+Message-ID: <489380.patch.46c327e83c35@nixpkgs.nixlore.dev>
+In-Reply-To: <489380@nixpkgs.nixlore.dev>
+References: <489380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489380/commits/46c327e83c35bd9c9d3a80e461b7690bcdf755cf
 X-GitHub-Login: turian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+Since v1.59.13, dolt depends on dolthub/go-icu-regex which requires
+ICU C headers (unicode/uregex.h) at build time. The nixpkgs-update bot
+has failed to update dolt for ~21 consecutive weeks due to this missing
+dependency. Adding icu to buildInputs unblocks automated updates.
 
-Add `icu` to `buildInputs` for the dolt package. Since [v1.59.13](https://github.com/dolthub/dolt/releases/tag/v1.59.13), dolt depends on [`dolthub/go-icu-regex`](https://github.com/dolthub/go-icu-regex) which requires ICU C headers (`unicode/uregex.h`) at build time via CGO.
+Update dolt to latest version compatible with nixpkgs Go 1.25.5.
+v1.81.3+ requires Go >= 1.25.6 which is not yet in nixpkgs.
 
-## Motivation
+Build verified via `nix-build -A dolt` in Docker.
 
-The [nixpkgs-update bot logs](https://nixpkgs-update-logs.nix-community.org/dolt/) show **~21 consecutive weekly update failures** since September 2025, all failing with:
-
-```
-unicode/uregex.h: No such file or directory
-```
-
-The dolt package has been stuck at v1.59.10 since 2025-09-16, while upstream is now at v1.81.7. This one-line fix unblocks the automated update pipeline.
-
-The ICU dependency was introduced upstream in [dolthub/dolt#8681](https://github.com/dolthub/dolt/pull/8681) (December 2024). Dolt's own CI and Docker builds also require ICU — see their [serverDockerfile](https://github.com/dolthub/dolt/blob/main/docker/serverDockerfile) which installs `libicu-dev`.
-
-## Changes
-
-- Added `icu` to function inputs
-- Added `buildInputs = [ icu ];`
-
-No version bump in this PR — the current v1.59.10 builds fine with the extra input (it's a no-op for this version). Once this lands, the nixpkgs-update bot should be able to bump to the latest version in its next cycle.
-
-## Testing
-
-- [ ] Built on x86_64-linux
-
-cc @danbst (listed maintainer)
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489380
-base-commit: c41b02578316fac7dadfa99740c465a13214c02b
+ pkgs/by-name/do/dolt/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
+index cd571f791097..c400a8d1e826 100644
+--- a/pkgs/by-name/do/dolt/package.nix
++++ b/pkgs/by-name/do/dolt/package.nix
+@@ -1,26 +1,29 @@
+ {
+   fetchFromGitHub,
++  icu,
+   lib,
+   buildGoModule,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dolt";
+-  version = "1.59.10";
++  version = "1.81.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dolthub";
+     repo = "dolt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DfocUOHpPdNeMcL7kVm7ggm2cVgWp/ifvCFyFosxhcs=";
++    hash = "sha256-dL6WJvApRGC8ADFowms81YbJpLbbTyNQfI/RIotgTdc=";
+   };
+ 
+   modRoot = "./go";
+   subPackages = [ "cmd/dolt" ];
+-  vendorHash = "sha256-yZ+q4KNfIiR2gpk10dpZOMiEN3V/Lk/pzhgaqp7lKag=";
++  vendorHash = "sha256-wufwBlRiRiNVZgkBFRqZIB6vNeWBBaCDdV2tcynhatk=";
+   proxyVendor = true;
+   doCheck = false;
+ 
++  buildInputs = [ icu ];
++
+   meta = {
+     description = "Relational database with version control and CLI a-la Git";
+     mainProgram = "dolt";
