@@ -1,40 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pdm-backend: 2.4.6 -> 2.4.7
-Date: Wed, 11 Feb 2026 02:33:08 +0000
-Message-ID: <489288.patch.8d21f6496da9@nixpkgs.nixlore.dev>
-In-Reply-To: <489288@nixpkgs.nixlore.dev>
-References: <489288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.12 -> 2.16.13
+Date: Wed, 11 Feb 2026 02:35:54 +0000
+Message-ID: <489289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489288/commits/8d21f6496da936fe1ec6a3dcfba50d729997f1c4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm-backend/releases/tag/2.4.7
----
- pkgs/development/python-modules/pdm-backend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #488789.
 
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index 481f79690c61..996973e0ac85 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.4.6";
-+  version = "2.4.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
-     tag = version;
--    hash = "sha256-lR3ZxwPvyv/Ffez6cfz8Gzc6h4PeqmgsTGNEVv9K+tU=";
-+    hash = "sha256-zWlavlYteXNUpWG2hxYikDfFEoZexTT3JOU64RqBhN4=";
-   };
- 
-   env.PDM_BUILD_SCM_VERSION = version;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489289
+base-commit: 6c5e707c6b5339359a9a9e215c5e66d6d802fd7a
