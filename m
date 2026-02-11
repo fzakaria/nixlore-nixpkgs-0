@@ -1,42 +1,44 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kanboard is missing authorization check in getSwimlane API allows cross-project data access
-Date: Wed, 11 Feb 2026 08:12:23 +0000
-Message-ID: <489347@nixpkgs.nixlore.dev>
+Subject: aardappel lobster Parsing parser.h ParseStatements memory corruption
+Date: Wed, 11 Feb 2026 08:12:25 +0000
+Message-ID: <489348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489348
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25530](https://nvd.nist.gov/vuln/detail/CVE-2026-25530)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0223)
-- affected package maintainers: cc @yzx9
+- [CVE-2026-2259](https://nvd.nist.gov/vuln/detail/CVE-2026-2259)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0224)
+- affected package maintainers: cc @fgaz
 
 ## Description
 
-Kanboard is project management software focused on Kanban methodology. Prior to 1.2.50, the getSwimlane API method lacks project-level authorization, allowing authenticated users to access swimlane data from projects they cannot access. This vulnerability is fixed in 1.2.50.
+A vulnerability has been found in aardappel lobster up to 2025.4. Affected by this issue is the function lobster::Parser::ParseStatements in the library dev/src/lobster/parser.h of the component Parsing. The manipulation leads to memory corruption. The attack can only be performed from a local environment. The exploit has been disclosed to the public and may be used. The identifier of the patch is 2f45fe860d00990e79e13250251c1dde633f1f89. Applying a patch is the recommended action to fix this issue.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
+- Confidentiality (C): None (N)
 - Integrity (I): None (N)
-- Availability (A): None (N)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Official Fix (O)
+- Report Confidence (RC): Confirmed (C)
 
 Affected packages
-- `kanboard` (1.2.49@nixos-25.11, 1.2.49@nixos-unstable)
+- `lobster` (2025.3@nixos-25.11, 2025.3@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/kanboard/kanboard/security/advisories/GHSA-6rxw-vvvj-r93q
-Upstream patch: https://github.com/kanboard/kanboard/commit/c3d8d20e05322b09e036fed7afb57194d624a414
+Upstream patch: https://github.com/aardappel/lobster/commit/2f45fe860d00990e79e13250251c1dde633f1f89
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/489347
+GitHub: https://github.com/NixOS/nixpkgs/issues/489348
