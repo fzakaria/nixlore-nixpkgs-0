@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diun: init at 4.31.0
-Date: Wed, 11 Feb 2026 17:53:00 +0000
-Message-ID: <480935.c3885994701@nixpkgs.nixlore.dev>
-In-Reply-To: <480935@nixpkgs.nixlore.dev>
-References: <480935@nixpkgs.nixlore.dev>
+Subject: Re: anki: GLib-GIO-ERROR: crashes when importing a file
+Date: Wed, 11 Feb 2026 17:57:01 +0000
+Message-ID: <481053.closed.1770832621@nixpkgs.nixlore.dev>
+In-Reply-To: <481053@nixpkgs.nixlore.dev>
+References: <481053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480935#issuecomment-3885994701
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481053
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6395
+Closed.
