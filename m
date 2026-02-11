@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-02-03 -> 0-unstable-2026-02-10
-Date: Wed, 11 Feb 2026 23:20:33 +0000
-Message-ID: <489246.r3788002201@nixpkgs.nixlore.dev>
-In-Reply-To: <489246@nixpkgs.nixlore.dev>
-References: <489246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: add jdk25 support
+Date: Wed, 11 Feb 2026 23:20:46 +0000
+Message-ID: <489451.c3887783588@nixpkgs.nixlore.dev>
+In-Reply-To: <489451@nixpkgs.nixlore.dev>
+References: <489451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489246#pullrequestreview-3788002201
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489451#issuecomment-3887783588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #489574
