@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] firefoxpwa: 2.17.0 -> 2.18.0
-Date: Wed, 11 Feb 2026 00:45:19 +0000
-Message-ID: <485727.merged.1770770719@nixpkgs.nixlore.dev>
-In-Reply-To: <485727@nixpkgs.nixlore.dev>
-References: <485727@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Wed, 11 Feb 2026 06:32:14 +0000
+Message-ID: <485742.c3882593416@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3882593416
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6c5e707c6b5339359a9a9e215c5e66d6d802fd7a.
+> What's the hack, @jopejoe1? Is it setting version to [empty string](https://github.com/NixOS/nixpkgs/blob/9feeb8661e1c14f1c3ad8c59706614fc7445b438/pkgs/top-level/packages-info.nix#L35)? That doesn't seem like a totally crazy way of handling "unversioned" software.
+
+The hack is not that `version` is set to an empty string it's where it is set to an empty string, also that `pname` fallsback to `name` makes it sometimes contain information other than package name.
+
+> Where does something like nixfmt-tree appear on repology? I don't see it here: https://repology.org/projects/?search=Nixfmt&maintainer=&category=&inrepo=&notinrepo=&repos=&families=&repos_newest=&families_newest=.
+
+Repology filters out packages that have an empty `version`.
