@@ -1,127 +1,70 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyhanko: 0.31.0 -> 0.33.0
-Date: Wed, 11 Feb 2026 08:55:53 +0000
-Message-ID: <489358.patch.220a7a5d04b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyhanko-cli: 0.2.0 -> 0.2.1
+Date: Wed, 11 Feb 2026 08:55:54 +0000
+Message-ID: <489358.patch.52c5f5a180d5@nixpkgs.nixlore.dev>
 In-Reply-To: <489358@nixpkgs.nixlore.dev>
 References: <489358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489358/commits/220a7a5d04b7f1b5688417e5821095a8bd4bd0c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489358/commits/52c5f5a180d539d1f6d5c6804fd0bd690b77108b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthiasValvekens/pyHanko/compare/v0.31.0...v0.33.0
+Diff: https://github.com/MatthiasValvekens/pyhanko/compare/pyhanko-cli/v0.2.0...pyhanko-cli/v0.2.1
 
-Changelog: https://github.com/MatthiasValvekens/pyHanko/blob/v0.33.0/docs/changelog.rst#pyhanko
+Changelog: https://github.com/MatthiasValvekens/pyHanko/blob/pyhanko-cli/pyhanko-cli/v0.2.1/docs/changelog.rst#pyhanko-cli
 ---
- .../python-modules/pyhanko/default.nix        | 48 +++++++------------
- 1 file changed, 17 insertions(+), 31 deletions(-)
+ pkgs/by-name/py/pyhanko-cli/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
-index 9e7aaadbfe34..32e1e8c3b1f4 100644
---- a/pkgs/development/python-modules/pyhanko/default.nix
-+++ b/pkgs/development/python-modules/pyhanko/default.nix
-@@ -36,26 +36,26 @@
-   signxml,
+diff --git a/pkgs/by-name/py/pyhanko-cli/package.nix b/pkgs/by-name/py/pyhanko-cli/package.nix
+index db211fb50a52..b39dd5350d33 100644
+--- a/pkgs/by-name/py/pyhanko-cli/package.nix
++++ b/pkgs/by-name/py/pyhanko-cli/package.nix
+@@ -2,18 +2,19 @@
+   lib,
+   fetchFromGitHub,
+   python3Packages,
++  versionCheckHook,
+   nix-update-script,
  }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyhanko";
--  version = "0.31.0";
-+  version = "0.33.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "pyhanko-cli";
+-  version = "0.2.0";
++  version = "0.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "MatthiasValvekens";
-     repo = "pyHanko";
--    tag = "v${version}";
+     repo = "pyhanko";
+     tag = "pyhanko-cli/v${finalAttrs.version}";
 -    hash = "sha256-ZDHAcI2yoiVifYt05V85lz8mJmoyi10g4XoLQ+LhLHE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+576MAbtWFGaPu/HqhdeeRNHi84pLnDaMDa0e/J/CUs=";
++    hash = "sha256-UyJ9odchy63CcCkJVtBgraRQuD2fxqCciwLuhN4+8aw=";
    };
  
--  sourceRoot = "${src.name}/pkgs/pyhanko";
-+  sourceRoot = "${finalAttrs.src.name}/pkgs/pyhanko";
+   sourceRoot = "${finalAttrs.src.name}/pkgs/pyhanko-cli";
+@@ -40,13 +41,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ]
+     ++ lib.concatAttrValues pyhanko.optional-dependencies;
  
-   postPatch = ''
-     substituteInPlace src/pyhanko/version/__init__.py \
--      --replace-fail "0.0.0.dev1" "${version}" \
--      --replace-fail "(0, 0, 0, 'dev1')" "tuple(\"${version}\".split(\".\"))"
-+      --replace-fail "0.0.0.dev1" "${finalAttrs.version}" \
-+      --replace-fail "(0, 0, 0, 'dev1')" "tuple(\"${finalAttrs.version}\".split(\".\"))"
-     substituteInPlace pyproject.toml \
--      --replace-fail "0.0.0.dev1" "${version}"
-+      --replace-fail "0.0.0.dev1" "${finalAttrs.version}"
-   '';
- 
-   build-system = [ setuptools ];
-@@ -96,18 +96,14 @@ buildPythonPackage rec {
+-  nativeCheckInputs = with python3Packages; [
++  nativeCheckInputs = [
++    versionCheckHook
++  ]
++  ++ (with python3Packages; [
      pytestCheckHook
-     python-pae
+     pyhanko.testData
      requests-mock
--    passthru.testData
-+    finalAttrs.passthru.testData
-     signxml
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   disabledTestPaths = [
-     # ModuleNotFoundError: No module named 'csc_dummy'
-     "tests/test_csc.py"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # OSError: One or more parameters passed to a function were not valid.
--    "tests/cli_tests"
-   ];
- 
-   disabledTests = [
-@@ -134,29 +130,19 @@ buildPythonPackage rec {
-     "test_ocsp_embed"
-     "test_ts_fetch_aiohttp"
-     "test_ts_fetch_requests"
--
--    # https://github.com/MatthiasValvekens/pyHanko/pull/595
--    "test_simple_text_stamp_on_page_with_leaky_graphics_state"
--    "test_simple_text_stamp_on_page_with_leaky_graphics_state_without_coord_correction"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # OSError: One or more parameters passed to a function were not valid.
--    "test_detached_cms_with_duplicated_attr"
--    "test_detached_cms_with_wrong_tst"
--    "test_diff_analysis_add_extensions_dict"
--    "test_diff_analysis_update_indirect_extensions_not_all_path"
--    "test_no_certificates"
--    "test_ocsp_without_nextupdate_embed"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
+     freezegun
+     certomancer
+     aiohttp
++  ]);
 +
-   pythonImportsCheck = [ "pyhanko" ];
++  disabledTestPaths = [
++    # ImportError: cannot import name 'SOFTHSM' from 'test_utils.signing_commons'
++    "tests/test_cli_signing_pkcs11.py"
+   ];
  
-   passthru = {
-     testData = buildPythonPackage {
-       pname = "common-test-utils";
--      inherit version pyproject src;
-+      inherit (finalAttrs) version src;
-+      pyproject = true;
- 
--      sourceRoot = "${src.name}/internal/common-test-utils";
-+      sourceRoot = "${finalAttrs.src.name}/internal/common-test-utils";
-       # Include the test pdf/xml files etc. in the build output
-       postPatch = ''
-         echo "graft src/test_data" > MANIFEST.in
-@@ -176,8 +162,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Sign and stamp PDF files";
-     homepage = "https://github.com/MatthiasValvekens/pyHanko";
--    changelog = "https://github.com/MatthiasValvekens/pyHanko/blob/${src.tag}/docs/changelog.rst#pyhanko";
-+    changelog = "https://github.com/MatthiasValvekens/pyHanko/blob/${finalAttrs.src.tag}/docs/changelog.rst#pyhanko";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.antonmosich ];
-   };
--}
-+})
+   passthru.updateScript = nix-update-script {
