@@ -1,29 +1,27 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "easrng" <easrng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fancy-cat: 0.4.0 -> 0.6.0
-Date: Wed, 11 Feb 2026 15:50:36 +0000
-Message-ID: <489405.rc2794050923@nixpkgs.nixlore.dev>
-In-Reply-To: <489405.patch.7b50fe2d5fc8@nixpkgs.nixlore.dev>
-References: <489405@nixpkgs.nixlore.dev> <489405.patch.7b50fe2d5fc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktf-cli: fix: use nodejs_20
+Date: Wed, 11 Feb 2026 15:51:43 +0000
+Message-ID: <489273.rc2794056760@nixpkgs.nixlore.dev>
+In-Reply-To: <489273.rc2791917227@nixpkgs.nixlore.dev>
+References: <489273@nixpkgs.nixlore.dev> <489273.rc2791917227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489405#discussion_r2794050923
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489273#discussion_r2794056760
+X-GitHub-Login: easrng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fancy-cat/package.nix b/pkgs/by-name/fa/fancy-cat/package.nix
-> @@ -12,28 +12,24 @@
+> diff --git a/pkgs/by-name/cd/cdktf-cli/package.nix b/pkgs/by-name/cd/cdktf-cli/package.nix
+> @@ -63,10 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -    zig_0_14
-> -  ];
-> -
-> -  zigBuildFlags = [ "--release=fast" ];
-> -
-> -  buildInputs = [
-> +    pkg-config
-> +    zig_0_15
+>      go
+>      makeWrapper
+> -    nodejs
+> +    nodejs_20
+>      patchelf
+>      removeReferencesTo
+> -    yarn
+> +    (yarn.override { nodejs = nodejs_20; })
 
-Seeing those in `buildInputs` feels wrong.
-
-They very likely belong into `nativeBuildInputs`-
+Without the yarn override the resulting program should work but the tests fail because yarn runs tasks with its version of node.
