@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph-csi: 3.16.0 -> 3.16.1
-Date: Wed, 11 Feb 2026 23:04:09 +0000
-Message-ID: <489321.r3787947023@nixpkgs.nixlore.dev>
-In-Reply-To: <489321@nixpkgs.nixlore.dev>
-References: <489321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-esc: 0.21.0 -> 0.22.0
+Date: Wed, 11 Feb 2026 23:06:49 +0000
+Message-ID: <489297.merged.1770851209@nixpkgs.nixlore.dev>
+In-Reply-To: <489297@nixpkgs.nixlore.dev>
+References: <489297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489321#pullrequestreview-3787947023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489297
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5f14cf97494a5c4ae145ae539a269e9d83e30623.
