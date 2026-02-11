@@ -1,35 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.pytest-resource-path: 1.4.0 -> 1.4.1
-Date: Wed, 11 Feb 2026 16:55:03 +0000
-Message-ID: <489465.c3885695917@nixpkgs.nixlore.dev>
-In-Reply-To: <489465@nixpkgs.nixlore.dev>
-References: <489465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.pillow: 12.1.0 -> 12.1.1
+Date: Wed, 11 Feb 2026 16:56:43 +0000
+Message-ID: <489463.merged.1770829003@nixpkgs.nixlore.dev>
+In-Reply-To: <489463@nixpkgs.nixlore.dev>
+References: <489463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489465#issuecomment-3885695917
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489463
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489465`
-Commit: `8b553d74531035db9eec6100df353e6e0fecb53e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- python313Packages.aioswitcher
-- python313Packages.aioswitcher.dist
-- python313Packages.pytest-resource-path
-- python313Packages.pytest-resource-path.dist
-- python314Packages.aioswitcher
-- python314Packages.aioswitcher.dist
-- python314Packages.pytest-resource-path
-- python314Packages.pytest-resource-path.dist
-- tests.home-assistant-component-tests.switcher_kis
+Merged into staging-25.11 as f2d83c71ef69646d28e88ba0d31b931566a067bd.
