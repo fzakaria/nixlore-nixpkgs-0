@@ -1,17 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "SergioRibera" <SergioRibera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: replace fakeroot with unshare
-Date: Tue, 03 Feb 2026 04:57:45 +0000
-Message-ID: <434122.c3839057767@nixpkgs.nixlore.dev>
-In-Reply-To: <434122@nixpkgs.nixlore.dev>
-References: <434122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplemoji: init at 1.2.4
+Date: Wed, 11 Feb 2026 21:50:37 +0000
+Message-ID: <434311.c3887413658@nixpkgs.nixlore.dev>
+In-Reply-To: <434311@nixpkgs.nixlore.dev>
+References: <434311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434122#issuecomment-3839057767
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434311#issuecomment-3887413658
+X-GitHub-Login: SergioRibera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does `qemu-aarch64` lack support for the user namespace?
-
-It appears so. This [bug report](https://gitlab.com/qemu-project/qemu/-/issues/871), although originally for `x86_64`, is also reproducible on `qemu-aarch64` in my environment.
+Hey @jopejoe1 , I just saw that you approved a merge request in another package that I reviewed. Could you please take a look at this one and queue it for merging, please?
