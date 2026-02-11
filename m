@@ -1,50 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.triton.gpuCheck: skip flaky tests
-Date: Wed, 11 Feb 2026 11:24:30 +0000
-Message-ID: <489387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.triton.gpuCheck: skip flaky tests
+Date: Wed, 11 Feb 2026 11:24:31 +0000
+Message-ID: <489387.patch.274e73a888b1@nixpkgs.nixlore.dev>
+In-Reply-To: <489387@nixpkgs.nixlore.dev>
+References: <489387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489387/commits/274e73a888b1bdb10deb52edb72e22b93ddb9396
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-While those two tests are successfull on my GPU, they fail on the CUDA team GPU builder: https://hydra.nixos-cuda.org/build/170114
-
-cc @NixOS/cuda-maintainers
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489387
-base-commit: 4100faef51d187e69cfaefe2605db78015d2c22e
+ pkgs/development/python-modules/triton/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 6e088a1921f5..fcc9e19d3dc8 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -277,6 +277,13 @@ buildPythonPackage (finalAttrs: {
+ 
+         # ptxas fatal   : Unknown option 'sass'
+         "python/test/unit/tools/test_disasm.py"
++
++        # assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ptx
++        # AssertionError: assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ...
++        "python/test/unit/language/test_core.py::test_dot[1-1-2-32-1-False-False-None-ieee-float8e5-float32-1-None]"
++
++        # AssertionError: Tensor-likes are not close!
++        "python/test/unit/language/test_core.py::test_scaled_dot[64-128-128-True-False-True-e4m3-fp16-4-16-1]"
+       ];
+ 
+       enabledTestPaths = [
