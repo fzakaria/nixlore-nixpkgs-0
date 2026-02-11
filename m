@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
-Date: Wed, 11 Feb 2026 00:04:34 +0000
-Message-ID: <489040.rc2790848407@nixpkgs.nixlore.dev>
-In-Reply-To: <489040.patch.e0cccf48ac61@nixpkgs.nixlore.dev>
-References: <489040@nixpkgs.nixlore.dev> <489040.patch.e0cccf48ac61@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 00:06:43 +0000
+Message-ID: <489040.r3782215791@nixpkgs.nixlore.dev>
+In-Reply-To: <489040@nixpkgs.nixlore.dev>
+References: <489040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#discussion_r2790848407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#pullrequestreview-3782215791
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-> @@ -33,15 +35,58 @@ const fixupYarnLock = async (lockContents, verbose) => {
-> [...]
-> +      // dependency as a regular tarball resolved from the offline cache.
->        let fixedDep = dep.replace(/@git\+/, '@').replace(/\.git(#|$)/, '$1')
-> -      return [fixedDep, pkg]
-> +      if (fixedDep !== dep) {
-> +        // Record the version URL rewrite so we can apply it to internal refs and package.json
-> +        const oldVersion = dep.match(/^@?[^@]+@(.+)$/)[1]
-> +        const newVersion = fixedDep.match(/^@?[^@]+@(.+)$/)[1]
-> +        urlRewrites.set(oldVersion, newVersion)
-
-Maybe in general it'd be simpler to edit the `package.json` file here instead of writing a map object, and then iterating it?
+The more this PR is "progressing" I feel it diverges and becomes too complex.
