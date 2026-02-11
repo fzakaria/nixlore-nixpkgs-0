@@ -1,22 +1,36 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.universal-pidff: add broken build targets
-Date: Wed, 11 Feb 2026 11:21:20 +0000
-Message-ID: <488572.c3883804562@nixpkgs.nixlore.dev>
-In-Reply-To: <488572@nixpkgs.nixlore.dev>
-References: <488572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 5.3.7 -> 6.4.1
+Date: Wed, 11 Feb 2026 11:46:15 +0000
+Message-ID: <488653.r3784315175@nixpkgs.nixlore.dev>
+In-Reply-To: <488653@nixpkgs.nixlore.dev>
+References: <488653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488572#issuecomment-3883804562
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488653#pullrequestreview-3784315175
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @DaRacci 
+Approved.
 
-Don't worry, I think the best thing to do is ask for advice.
-i'd prefer your opinion on this, right? @GaetanLepage 
-Is it limited to x86_64, or do you have any ideas on how to test it with aarch64?
-if you have idea ?
+All good!
 
-Best Regards
+https://github.com/user-attachments/assets/e8de5138-e3da-41bb-9291-9a39bf747826
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488653`
+Commit: `90a69ec976877d3a0c804129922f9f805c797603`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bartender
+- nixpkgs-manual
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
