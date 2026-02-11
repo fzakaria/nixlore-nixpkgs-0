@@ -1,42 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: File Browser has a Path-Based Access Control Bypass via Multiple Leading Slashes in URL
-Date: Wed, 11 Feb 2026 08:12:19 +0000
-Message-ID: <489345@nixpkgs.nixlore.dev>
+Subject: aardappel lobster wfc.h WaveFunctionCollapse memory corruption
+Date: Wed, 11 Feb 2026 08:12:21 +0000
+Message-ID: <489346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489346
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25890](https://nvd.nist.gov/vuln/detail/CVE-2026-25890)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0221)
-- affected package maintainers: cc @HritwikSinghal
+- [CVE-2026-2258](https://nvd.nist.gov/vuln/detail/CVE-2026-2258)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0222)
+- affected package maintainers: cc @fgaz
 
 ## Description
 
-File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview, rename and edit files. Prior to 2.57.1, an authenticated user can bypass the application's "Disallow" file path rules by modifying the request URL. By adding multiple slashes (e.g., //private/) to the path, the authorization check fails to match the rule, while the underlying filesystem resolves the path correctly, granting unauthorized access to restricted files. This vulnerability is fixed in 2.57.1.
+A flaw has been found in aardappel lobster up to 2025.4. Affected by this vulnerability is the function WaveFunctionCollapse in the library dev/src/lobster/wfc.h. Executing a manipulation can lead to memory corruption. The attack can only be executed locally. The exploit has been published and may be used. This patch is called c2047a33e1ac2c42ab7e8704b33f7ea518a11ffd. It is advisable to implement a patch to correct this issue.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Official Fix (O)
+- Report Confidence (RC): Confirmed (C)
 
 Affected packages
-- `filebrowser` (2.55.0@nixos-25.11, 2.55.0@nixos-unstable)
+- `lobster` (2025.3@nixos-25.11, 2025.3@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/aardappel/lobster/issues/395
-Upstream patch: https://github.com/filebrowser/filebrowser/commit/489af403a19057f6b6b4b1dc0e48cbb26a202ef9
+Upstream patch: https://github.com/aardappel/lobster/commit/c2047a33e1ac2c42ab7e8704b33f7ea518a11ffd
+Upstream issue: https://github.com/aardappel/lobster/issues/395
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/489345
+GitHub: https://github.com/NixOS/nixpkgs/issues/489346
