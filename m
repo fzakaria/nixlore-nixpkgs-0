@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.2 -> 1.35.3
-Date: Wed, 11 Feb 2026 00:49:33 +0000
-Message-ID: <489225.c3881531525@nixpkgs.nixlore.dev>
-In-Reply-To: <489225@nixpkgs.nixlore.dev>
-References: <489225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litestar: update dependencies
+Date: Wed, 11 Feb 2026 00:50:38 +0000
+Message-ID: <489152.merged.1770771038@nixpkgs.nixlore.dev>
+In-Reply-To: <489152@nixpkgs.nixlore.dev>
+References: <489152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489225#issuecomment-3881531525
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489152
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-489225-to-release-25.11 origin/release-25.11
-cd .worktree/backport-489225-to-release-25.11
-git switch --create backport-489225-to-release-25.11
-git cherry-pick -x 4900a864119892190bf32c80d8ea60752947533e b8bd28534feb7b66310c331c96d9fe597b8537ff
-```
+Merged into staging-next as 09b3af7c910dd68587d0ec859a23db929c75064c.
