@@ -1,45 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aardappel lobster wfc.h WaveFunctionCollapse memory corruption
-Date: Wed, 11 Feb 2026 08:12:21 +0000
-Message-ID: <489346@nixpkgs.nixlore.dev>
+Subject: Kanboard is missing authorization check in getSwimlane API allows cross-project data access
+Date: Wed, 11 Feb 2026 08:12:23 +0000
+Message-ID: <489347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489347
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2258](https://nvd.nist.gov/vuln/detail/CVE-2026-2258)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0222)
-- affected package maintainers: cc @fgaz
+- [CVE-2026-25530](https://nvd.nist.gov/vuln/detail/CVE-2026-25530)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0223)
+- affected package maintainers: cc @yzx9
 
 ## Description
 
-A flaw has been found in aardappel lobster up to 2025.4. Affected by this vulnerability is the function WaveFunctionCollapse in the library dev/src/lobster/wfc.h. Executing a manipulation can lead to memory corruption. The attack can only be executed locally. The exploit has been published and may be used. This patch is called c2047a33e1ac2c42ab7e8704b33f7ea518a11ffd. It is advisable to implement a patch to correct this issue.
+Kanboard is project management software focused on Kanban methodology. Prior to 1.2.50, the getSwimlane API method lacks project-level authorization, allowing authenticated users to access swimlane data from projects they cannot access. This vulnerability is fixed in 1.2.50.
 
-CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Confidentiality (C): Low (L)
 - Integrity (I): None (N)
-- Availability (A): Low (L)
-- Exploit Code Maturity (E): Proof-of-Concept (P)
-- Remediation Level (RL): Official Fix (O)
-- Report Confidence (RC): Confirmed (C)
+- Availability (A): None (N)
 
 Affected packages
-- `lobster` (2025.3@nixos-25.11, 2025.3@nixos-unstable)
+- `kanboard` (1.2.49@nixos-25.11, 1.2.49@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream patch: https://github.com/aardappel/lobster/commit/c2047a33e1ac2c42ab7e8704b33f7ea518a11ffd
-Upstream issue: https://github.com/aardappel/lobster/issues/395
+Upstream advisory: https://github.com/kanboard/kanboard/security/advisories/GHSA-6rxw-vvvj-r93q
+Upstream patch: https://github.com/kanboard/kanboard/commit/c3d8d20e05322b09e036fed7afb57194d624a414
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/489346
+GitHub: https://github.com/NixOS/nixpkgs/issues/489347
