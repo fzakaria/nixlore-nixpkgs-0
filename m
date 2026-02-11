@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hid: 1.0.8 -> 1.0.9
-Date: Wed, 11 Feb 2026 18:12:05 +0000
-Message-ID: <489488.patch.ba6e0a80e385@nixpkgs.nixlore.dev>
-In-Reply-To: <489488@nixpkgs.nixlore.dev>
-References: <489488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-lighthouse: 12.8.2 -> 13.0.2; add update-script
+Date: Wed, 11 Feb 2026 18:13:05 +0000
+Message-ID: <489473.r3786451756@nixpkgs.nixlore.dev>
+In-Reply-To: <489473@nixpkgs.nixlore.dev>
+References: <489473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489488/commits/ba6e0a80e38550a40b976f63c775edf62fa62297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489473#pullrequestreview-3786451756
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/hid/default.nix b/pkgs/development/python-modules/hid/default.nix
-index 8e02f2f48d1e..1a5cdec0f63c 100644
---- a/pkgs/development/python-modules/hid/default.nix
-+++ b/pkgs/development/python-modules/hid/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "hid";
--  version = "1.0.8";
-+  version = "1.0.9";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XKEpp7lDSs5ePkKcEJKhZ5L+/68Geka2ZunFhocs3P4=";
-+    hash = "sha256-9EcfEfDhdtGwyxskPlVJjMkDR6Ou3nNWVTBDlWlKwYI=";
-   };
- 
-   postPatch = ''
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489473`
+Commit: `dcf20cea97c9a8c18c23916cc18d811b7e649dcc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
