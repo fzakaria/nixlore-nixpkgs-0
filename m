@@ -1,32 +1,35 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/home-assistant: add themes support
-Date: Wed, 11 Feb 2026 19:02:22 +0000
-Message-ID: <441878.c3886345367@nixpkgs.nixlore.dev>
-In-Reply-To: <441878@nixpkgs.nixlore.dev>
-References: <441878@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 20:08:08 +0000
+Message-ID: <441878.rc2795262756@nixpkgs.nixlore.dev>
+In-Reply-To: <441878.patch.63b4d66ff5d3@nixpkgs.nixlore.dev>
+References: <441878@nixpkgs.nixlore.dev> <441878.patch.63b4d66ff5d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#issuecomment-3886345367
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#discussion_r2795262756
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -324,6 +345,28 @@ in
+>        '';
+>      };
+>  
+> +    customThemes = mkOption {
+> +      type = types.listOf types.package;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+      type = types.listOf (
+        types.addCheck types.package (package: package.isHomeAssistantTheme or false)
+        // {
+          name = "home-assistant-themes";
+          description = "packages that are a Home Assistant themes";
+        }
+      );
+```
 
-Command: `nixpkgs-review pr 441878`
-Commit: `d77d99f2cfeb734a4b8fcf7c4f300ebef5189f2d`
+And check for the attribute. Not sure what we need `name` for. 🤔
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-themes.material-you-theme
+This is similar to what we have for custom components.
