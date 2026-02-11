@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] js8call: replace with js8call-improved
-Date: Wed, 11 Feb 2026 08:06:18 +0000
-Message-ID: <486609.c3882919670@nixpkgs.nixlore.dev>
-In-Reply-To: <486609@nixpkgs.nixlore.dev>
-References: <486609@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 08:13:11 +0000
+Message-ID: <486609.rc2791945128@nixpkgs.nixlore.dev>
+In-Reply-To: <486609.rc2791836413@nixpkgs.nixlore.dev>
+References: <486609@nixpkgs.nixlore.dev> <486609.rc2791836413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609#issuecomment-3882919670
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609#discussion_r2791945128
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/c7458998-af79-4a6c-8f2e-fbccf03a2726
+> diff --git a/pkgs/by-name/js/js8call/package.nix b/pkgs/by-name/js/js8call/package.nix
 
-Well it definitely works (and is making electrons move). Never used JS8CALL before, was pretty much like WSJT-X to set up :)
+Sorry, not done. I missed the comments about the Desktop file but was just figuring that out. Why would we change it to lowercase anyway? Seems like a lot of trouble to maintain a different name if capitalized is going to be the standard.
