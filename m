@@ -1,17 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eca: init at 0.173.1
-Date: Wed, 11 Feb 2026 14:50:03 +0000
-Message-ID: <479537.r3785294571@nixpkgs.nixlore.dev>
-In-Reply-To: <479537@nixpkgs.nixlore.dev>
-References: <479537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: 2025.20250703 -> 2025.20260202
+Date: Wed, 11 Feb 2026 15:53:43 +0000
+Message-ID: <479358.r3785692961@nixpkgs.nixlore.dev>
+In-Reply-To: <479358@nixpkgs.nixlore.dev>
+References: <479358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#pullrequestreview-3785294571
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479358#pullrequestreview-3785692961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
