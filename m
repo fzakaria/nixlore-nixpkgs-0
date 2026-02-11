@@ -1,75 +1,48 @@
-From: "mana-byte" <manaikilaut@gmail.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mistral-vibe: 2.0.2 -> 2.1.0
+Subject: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
 Date: Wed, 11 Feb 2026 20:37:02 +0000
-Message-ID: <489527.patch.9dd951af18dc@nixpkgs.nixlore.dev>
-In-Reply-To: <489527@nixpkgs.nixlore.dev>
-References: <489527@nixpkgs.nixlore.dev>
+Message-ID: <489528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489527/commits/9dd951af18dcff2b87db5c3a057831250ae39409
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mistral-vibe/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+https://github.com/pimalaya/comodoro/releases/tag/v1.0.0
 
-diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-index 615784301b3a..c258d84f9af6 100644
---- a/pkgs/by-name/mi/mistral-vibe/package.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/package.nix
-@@ -12,14 +12,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mistral-vibe";
--  version = "2.0.2";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mistralai";
-     repo = "mistral-vibe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eZqNxibJ0Ps65tHT6msaizRxvUPNNq0OZ++aAYvUi0E=";
-+    hash = "sha256-Xeb16Ravk60DXAjRs1OcCl8axCRwTf9yqXWnva9VQro=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -29,16 +29,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   pythonRelaxDeps = [
--    "agent-client-protocol"
-+    "gitpython"
-     "mistralai"
-     "pydantic"
-     "pydantic-settings"
-     "watchfiles"
-+    "zstandard"
-   ];
-   dependencies = with python3Packages; [
-     agent-client-protocol
-     anyio
-+    cryptography
-+    gitpython
-+    giturlparse
-     httpx
-+    keyring
-     mcp
-     mistralai
-     packaging
-@@ -51,10 +56,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rich
-     textual
-     textual-speedups
-+    tomli-w
-     tree-sitter
-     tree-sitter-grammars.tree-sitter-bash
--    tomli-w
-     watchfiles
-+    zstandard
-   ];
- 
-   pythonImportsCheck = [ "vibe" ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489528
+base-commit: c53e5d1c2bfc2b905062022bee7380609f0f5029
