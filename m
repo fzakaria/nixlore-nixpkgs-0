@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pj: init at 1.11.0
-Date: Wed, 11 Feb 2026 22:41:36 +0000
-Message-ID: <488434.rc2795886464@nixpkgs.nixlore.dev>
-In-Reply-To: <488434.patch.71ae0ad107dc@nixpkgs.nixlore.dev>
-References: <488434@nixpkgs.nixlore.dev> <488434.patch.71ae0ad107dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
+Date: Wed, 11 Feb 2026 22:45:18 +0000
+Message-ID: <488272.r3787865931@nixpkgs.nixlore.dev>
+In-Reply-To: <488272@nixpkgs.nixlore.dev>
+References: <488272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488434#discussion_r2795886464
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488272#pullrequestreview-3787865931
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pj/pj/package.nix b/pkgs/by-name/pj/pj/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    "-X main.version=${finalAttrs.version}"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Fast project directory finder that searches filesystems for git repositories";
-> +    homepage = "https://github.com/josephschmitt/pj";
+Approved.
 
-```suggestion
-    homepage = "https://github.com/josephschmitt/pj";
-    changelog = "https://github.com/josephschmitt/pj/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-```
+Reviewed-by: konst-aa <konst-aa@users.noreply.github.com>
