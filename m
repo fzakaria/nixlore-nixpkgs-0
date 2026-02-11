@@ -1,33 +1,21 @@
-From: "K900" <me@0upti.me>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_5_10: 5.10.249 -> 5.10.250
-Date: Wed, 11 Feb 2026 13:23:40 +0000
-Message-ID: <489412.patch.99d3d70a7aff@nixpkgs.nixlore.dev>
-In-Reply-To: <489412@nixpkgs.nixlore.dev>
-References: <489412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: update patch hash
+Date: Wed, 11 Feb 2026 13:25:07 +0000
+Message-ID: <489356.rc2793281759@nixpkgs.nixlore.dev>
+In-Reply-To: <489356.rc2792138928@nixpkgs.nixlore.dev>
+References: <489356@nixpkgs.nixlore.dev> <489356.rc2792138928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489412/commits/99d3d70a7aff4404f4d697a413b70300cfa47aeb
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489356#discussion_r2793281759
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
+> @@ -27,7 +27,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
+>      # https://github.com/mrmn2/PdfDing/pull/248
+>      (fetchpatch2 {
+>        url = "https://github.com/mrmn2/PdfDing/pull/248/commits/8f6900dddd1dbbe1a1024a484f63b792dd022f99.patch?full_index=1";
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index ffb9d35a7fbc..121b8e175905 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.249",
--        "hash": "sha256:0ihh9pjnaz3lq9my6yhlikacadc5lldsypifjcpm8j8i4qsfv45r",
-+        "version": "5.10.250",
-+        "hash": "sha256:0afmjzlkx5ry8w01p7mafy3zq0xf9md5fpdy2ywn9wm94fi4sxa7",
-         "lts": true
-     },
-     "6.6": {
+It happens. Thanks for the fix, @B4dM4n!
