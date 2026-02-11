@@ -1,29 +1,27 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] generate-answer-file: init at 2.2
-Date: Wed, 11 Feb 2026 14:36:01 +0000
-Message-ID: <489390.rc2793647220@nixpkgs.nixlore.dev>
-In-Reply-To: <489390.patch.751b46f7513c@nixpkgs.nixlore.dev>
-References: <489390@nixpkgs.nixlore.dev> <489390.patch.751b46f7513c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignition: 2.2.0 -> 2.3.1
+Date: Wed, 11 Feb 2026 14:36:15 +0000
+Message-ID: <489422.c3884840527@nixpkgs.nixlore.dev>
+In-Reply-To: <489422@nixpkgs.nixlore.dev>
+References: <489422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489390#discussion_r2793647220
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489422#issuecomment-3884840527
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/generate-answer-file/package.nix b/pkgs/by-name/ge/generate-answer-file/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  sdk_9_0 = dotnetCorePackages.sdk_9_0;
-> +  combinePackages = dotnetCorePackages.combinePackages [
-> +    sdk_8_0
-> +    sdk_9_0
-> +  ];
-> +
-> +  version = "2.2";
-> +in
+## `nixpkgs-review` result
 
-```suggestion
-```
-The `let ... in ...` is unnecessary here
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489422`
+Commit: `065fb0f93b5e3f416b8e713aa4b957be3289876e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ignition
