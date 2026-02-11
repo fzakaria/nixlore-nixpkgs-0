@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop offline
-Date: Wed, 11 Feb 2026 13:50:22 +0000
-Message-ID: <483520.c3884563635@nixpkgs.nixlore.dev>
-In-Reply-To: <483520@nixpkgs.nixlore.dev>
-References: <483520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
+Date: Wed, 11 Feb 2026 15:31:18 +0000
+Message-ID: <483360.c3885201129@nixpkgs.nixlore.dev>
+In-Reply-To: <483360@nixpkgs.nixlore.dev>
+References: <483360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483520#issuecomment-3884563635
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360#issuecomment-3885201129
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+New packages must have a maintainer, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#new-packages. Also, one thing I previously missed, the package and service should be added in separate commits. The first commit should be the package since the service depends on it.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-483520-to-release-25.11 origin/release-25.11
-cd .worktree/backport-483520-to-release-25.11
-git switch --create backport-483520-to-release-25.11
-git cherry-pick -x e9cfcb3b5d9f5a7a9adca632c602b16fde42eb83
-```
+Other than that, this PR only needs a committer to review and merge it.
