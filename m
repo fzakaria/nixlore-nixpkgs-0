@@ -1,36 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] Revert "qemu: disable debug info on aarch64-linux"
-Date: Wed, 11 Feb 2026 13:56:41 +0000
-Message-ID: <489419.patch.ffacd242d6cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] nixos/logind: remove redundant unit
+Date: Wed, 11 Feb 2026 13:56:42 +0000
+Message-ID: <489419.patch.7eed65b9c80b@nixpkgs.nixlore.dev>
 In-Reply-To: <489419@nixpkgs.nixlore.dev>
 References: <489419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489419/commits/ffacd242d6cff96796176370953bde9ea079248d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489419/commits/7eed65b9c80b005feb5fb95ac0dccc549d6e058f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The debug output is now 1.8 GiB, and in the meantime Hydra's output
-limit has grown, so this is no longer even approaching the limit.
-
-This reverts commit c3131d5c325c892aa900a5c3485a9f63b3acaa97.
+dbus-org.freedesktop.portable1.service is already included in
+nixos/modules/system/boot/systemd.nix.
 ---
- pkgs/applications/virtualization/qemu/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/system/boot/systemd/logind.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 7c78704ef8c6..bbdf7f6515ef 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -261,8 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
-   dontAddStaticConfigureFlags = true;
- 
-   outputs = [ "out" ] ++ lib.optional enableDocs "doc" ++ lib.optional guestAgentSupport "ga";
--  # On aarch64-linux we would shoot over the Hydra's 2G output limit.
--  separateDebugInfo = !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux);
-+  separateDebugInfo = true;
- 
-   patches = [
-     ./fix-qemu-ga.patch
+diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
+index d0878542514d..22d9195536b3 100644
+--- a/nixos/modules/system/boot/systemd/logind.nix
++++ b/nixos/modules/system/boot/systemd/logind.nix
+@@ -52,9 +52,6 @@
+     ++ lib.optionals config.systemd.package.withMachined [
+       "dbus-org.freedesktop.machine1.service"
+     ]
+-    ++ lib.optionals config.systemd.package.withPortabled [
+-      "dbus-org.freedesktop.portable1.service"
+-    ]
+     ++ [
+       "dbus-org.freedesktop.login1.service"
+       "user@.service"
