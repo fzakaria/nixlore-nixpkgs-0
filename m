@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.publicsuffixlist: 1.0.2.20260207 -> 1.0.2.20260211
-Date: Wed, 11 Feb 2026 15:42:32 +0000
-Message-ID: <489445.patch.c13c6a8802db@nixpkgs.nixlore.dev>
-In-Reply-To: <489445@nixpkgs.nixlore.dev>
-References: <489445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_26.01_=E2=86=92_26.02?=
+Date: Wed, 11 Feb 2026 15:42:40 +0000
+Message-ID: <489374.merged.1770824560@nixpkgs.nixlore.dev>
+In-Reply-To: <489374@nixpkgs.nixlore.dev>
+References: <489374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489445/commits/c13c6a8802db7bb58795e620b2b249272b80af87
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489374
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20260211-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index f387413b085a..bd6d7ae226e1 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20260207";
-+  version = "1.0.2.20260211";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-yit/A5RBoGdiY6IDc/2HnMl6QkAp4IGYywfCIo4cbZ8=";
-+    hash = "sha256-GNa+6TzEoy2G4xhCvl6lm9WvdDs0e4HAZPF6oBCc4PM=";
-   };
- 
-   postPatch = ''
+Merged into master as 6d053e90fd02cf17afcd5f1d83c6a0e15f7da969.
