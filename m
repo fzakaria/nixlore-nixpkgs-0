@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.intellifire4py: 4.2.1 -> 4.4.0
-Date: Wed, 11 Feb 2026 16:35:17 +0000
-Message-ID: <489456.c3885583915@nixpkgs.nixlore.dev>
-In-Reply-To: <489456@nixpkgs.nixlore.dev>
-References: <489456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.mwdblib: 4.6.0 -> 4.7.0
+Date: Wed, 11 Feb 2026 16:36:05 +0000
+Message-ID: <489455.c3885588973@nixpkgs.nixlore.dev>
+In-Reply-To: <489455@nixpkgs.nixlore.dev>
+References: <489455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489456#issuecomment-3885583915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489455#issuecomment-3885588973
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 489456`
-Commit: `32cfe73dc3ae6e86346de6e1f9c73b7c80e0dd6b`
+Command: `nixpkgs-review pr 489455`
+Commit: `5ad579d210d7574c6c65c062319ddef7b5f3ca9b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.intellifire4py
-- python313Packages.intellifire4py.dist
-- python314Packages.intellifire4py
-- python314Packages.intellifire4py.dist
-- tests.home-assistant-component-tests.intellifire
+- python313Packages.karton-mwdb-reporter
+- python313Packages.karton-mwdb-reporter.dist
+- python313Packages.mwdblib
+- python313Packages.mwdblib.dist
+- python314Packages.mwdblib
+- python314Packages.mwdblib.dist
