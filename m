@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocm: 1.0.10 -> 1.0.11
-Date: Wed, 11 Feb 2026 02:47:45 +0000
-Message-ID: <489293.patch.fe6cb854d09f@nixpkgs.nixlore.dev>
-In-Reply-To: <489293@nixpkgs.nixlore.dev>
-References: <489293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miktex: fix pdflatex segfault
+Date: Wed, 11 Feb 2026 02:48:26 +0000
+Message-ID: <489104.c3881818845@nixpkgs.nixlore.dev>
+In-Reply-To: <489104@nixpkgs.nixlore.dev>
+References: <489104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489293/commits/fe6cb854d09f4bee4785f84bac2e1a45f1b61ea6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489104#issuecomment-3881818845
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oc/ocm/package.nix b/pkgs/by-name/oc/ocm/package.nix
-index 5404e99e8e20..4222f65ad932 100644
---- a/pkgs/by-name/oc/ocm/package.nix
-+++ b/pkgs/by-name/oc/ocm/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ocm";
--  version = "1.0.10";
-+  version = "1.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "openshift-online";
-     repo = "ocm-cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-tY7THl1mv9XTL6KVO1/lvZpcNimk3M8pmCbXoH0oet0=";
-+    sha256 = "sha256-nyfuXgpgQEpiXRIpAxFiNG+ANChwunl19qeibZIse10=";
-   };
- 
--  vendorHash = "sha256-GOdRYVnFPS1ovFmU+9MEnwTNg1sa9/25AjzbcbBJrQ0=";
-+  vendorHash = "sha256-4GwmUURR0yUAbTJc6v66JiqmvcDEPs6pVgOzuho//Lk=";
- 
-   # Strip the final binary.
-   ldflags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489104`
+Commit: [`f86fc65fd47af4e14423e59d4cde7871668bb92a`](https://github.com/NixOS/nixpkgs/commit/f86fc65fd47af4e14423e59d4cde7871668bb92a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f86fc65fd47af4e14423e59d4cde7871668bb92a..pull/489104/head))
+Merge: [`bb5e789199c32c9e364ef494287a06a5e7b2275b`](https://github.com/NixOS/nixpkgs/commit/bb5e789199c32c9e364ef494287a06a5e7b2275b)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/21869247094
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miktex
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miktex
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
