@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rattler-build: 0.55.1 -> 0.57.2
-Date: Wed, 11 Feb 2026 13:57:05 +0000
-Message-ID: <489420.patch.33fae72a125b@nixpkgs.nixlore.dev>
-In-Reply-To: <489420@nixpkgs.nixlore.dev>
-References: <489420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.244.0 -> 1.245.0
+Date: Wed, 11 Feb 2026 13:57:14 +0000
+Message-ID: <489303.c3884601669@nixpkgs.nixlore.dev>
+In-Reply-To: <489303@nixpkgs.nixlore.dev>
+References: <489303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489420/commits/33fae72a125b6c7e9711d91eec8d8e373b2814ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489303#issuecomment-3884601669
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rattler-build/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ereslibre wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
-index 0d11a7ca58e0..bc7f19c12254 100644
---- a/pkgs/by-name/ra/rattler-build/package.nix
-+++ b/pkgs/by-name/ra/rattler-build/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rattler-build";
--  version = "0.55.1";
-+  version = "0.57.2";
- 
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "rattler-build";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H0cEyr0iLkbviYnY/xHrFwiQjzX7w5qQ4O0MhQFghuM=";
-+    hash = "sha256-N8sNK/twsDQQt4WQh+4jB6yUX7Aj7kyIt3T0vabzv6U=";
-   };
- 
--  cargoHash = "sha256-P6KTDVhBlOdvs4CIQDZJWwh8uCQeZo3atmpo6zVEA/Q=";
-+  cargoHash = "sha256-3uGrCDvaKZCusdHtqyAQ+9T6K6ZWovgBB4z/ZsrviU0=";
- 
-   doCheck = false; # test requires network access
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ereslibre is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
