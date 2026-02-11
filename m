@@ -1,34 +1,15 @@
-From: "Rohit Singh" <Rohit1.Singh@deshaw.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tig: prefer git that's in PATH over the bundled one
-Date: Wed, 11 Feb 2026 08:36:53 +0000
-Message-ID: <489353.patch.f66438c6903a@nixpkgs.nixlore.dev>
-In-Reply-To: <489353@nixpkgs.nixlore.dev>
-References: <489353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.10.0 -> 0.10.2
+Date: Wed, 11 Feb 2026 08:37:41 +0000
+Message-ID: <489257.merged.1770799061@nixpkgs.nixlore.dev>
+In-Reply-To: <489257@nixpkgs.nixlore.dev>
+References: <489257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489353/commits/f66438c6903af701976faba9a26d6849c664dde7
-X-GitHub-Login: sinrohit-desco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489257
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make git in your PATH win
----
- pkgs/by-name/ti/tig/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ti/tig/package.nix b/pkgs/by-name/ti/tig/package.nix
-index 306fdf907fca..a593723f6d6f 100644
---- a/pkgs/by-name/ti/tig/package.nix
-+++ b/pkgs/by-name/ti/tig/package.nix
-@@ -73,8 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
-     # ZSH can be used (Completion/Unix/Command/_git: "_tig () { _git-log }"):
-     #install -D contrib/tig-completion.zsh $out/share/zsh/site-functions/_tig
- 
-+    # Prefer the git in PATH, but add a fallback one in case there isn't one.
-     wrapProgram $out/bin/tig \
--      --prefix PATH ':' "${git}/bin"
-+      --suffix PATH ':' "${git}/bin"
-   '';
- 
-   outputs = [
+Merged into master as 983dbec859a48bfcce5fb901343c96df203baa3f.
