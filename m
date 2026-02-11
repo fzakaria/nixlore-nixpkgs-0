@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 3.4.0 -> 3.4.1
-Date: Wed, 11 Feb 2026 18:38:25 +0000
-Message-ID: <489389.merged.1770835105@nixpkgs.nixlore.dev>
-In-Reply-To: <489389@nixpkgs.nixlore.dev>
-References: <489389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --diff argument
+Date: Wed, 11 Feb 2026 18:40:25 +0000
+Message-ID: <489208.c3886237981@nixpkgs.nixlore.dev>
+In-Reply-To: <489208@nixpkgs.nixlore.dev>
+References: <489208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208#issuecomment-3886237981
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efb818a067ab8701c34aad23027d5a9915b2df7e.
+> I noticed that `nix store diff-closures` outputs everything into `stdout`. That causes problems much like #489216. What is the best way to redirect it to `stderr` here?
+
+This is not an error so it should go to `stdout` IMO.
+
+Edit: oh wait, does the normal logging from `nix` goes to stderr? I don't remember to be honest.
