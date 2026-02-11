@@ -1,15 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convertx: init at 0.16.1
-Date: Wed, 11 Feb 2026 09:08:40 +0000
-Message-ID: <479527.closed.1770800920@nixpkgs.nixlore.dev>
-In-Reply-To: <479527@nixpkgs.nixlore.dev>
-References: <479527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eca: init at 0.173.1
+Date: Wed, 11 Feb 2026 14:50:03 +0000
+Message-ID: <479537.r3785294571@nixpkgs.nixlore.dev>
+In-Reply-To: <479537@nixpkgs.nixlore.dev>
+References: <479537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479527
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#pullrequestreview-3785294571
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
