@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: replace activation script in test with tmpfiles
-Date: Wed, 11 Feb 2026 16:48:38 +0000
-Message-ID: <488501.merged.1770828518@nixpkgs.nixlore.dev>
-In-Reply-To: <488501@nixpkgs.nixlore.dev>
-References: <488501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdbi-drivers{,-base}: refactor and rename from libdbiDrivers{,Base}
+Date: Wed, 11 Feb 2026 17:28:56 +0000
+Message-ID: <488484.rc2794564292@nixpkgs.nixlore.dev>
+In-Reply-To: <488484.patch.ad60ee44067b@nixpkgs.nixlore.dev>
+References: <488484@nixpkgs.nixlore.dev> <488484.patch.ad60ee44067b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488501
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488484#discussion_r2794564292
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4a37e804018a73d81c2bdc2643a64c944b57d92.
+> diff --git a/pkgs/by-name/li/libdbi-drivers/package.nix b/pkgs/by-name/li/libdbi-drivers/package.nix
+> @@ -3,10 +3,12 @@
+> [...]
+> -  sqlite ? null,
+> -  libpq ? null,
+> +  withMysql ? true,
+> +  libmysqlclient,
+> +  withSqlite ? true,
+> +  sqlite,
+> +  withLibpg ? true,
+> +  libpq,
+
+These changes should be moved into a separate commit.
