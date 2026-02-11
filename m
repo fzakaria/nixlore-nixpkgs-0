@@ -1,27 +1,22 @@
 From: "Halbaroth" <Halbaroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Wed, 11 Feb 2026 12:02:57 +0000
-Message-ID: <488760.rc2792903106@nixpkgs.nixlore.dev>
-In-Reply-To: <488760.rc2789200611@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev> <488760.rc2789200611@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 12:03:14 +0000
+Message-ID: <488760.rc2792904255@nixpkgs.nixlore.dev>
+In-Reply-To: <488760.rc2789202151@nixpkgs.nixlore.dev>
+References: <488760@nixpkgs.nixlore.dev> <488760.rc2789202151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2792903106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2792904255
 X-GitHub-Login: Halbaroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    mv $out/lib/${finalAttrs.pname} $out/lib/ocaml/${ocaml.version}/site-lib
-> +  '';
-> +
-> +  meta = {
-> +    description = "OCaml library implementing a simplex algorithm, in a functional style, for solving systems of linear inequalities";
-> +    homepage = "https://github.com/OCamlPro/ocplib-simplex";
-> +    license = lib.licenses.lgpl21Only;
-> +    maintainers = with lib.maintainers; [ vbgl ];
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -32,6 +32,8 @@ let
+>  
+>          alsa = callPackage ../development/ocaml-modules/alsa { };
+>  
+> +        alt-ergo-free = callPackage ../development/ocaml-modules/alt-ergo-free { };
 
-Same here.
+I moved `alt-ergo-free` into `pkgs/by-name`.
