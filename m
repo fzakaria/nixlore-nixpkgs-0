@@ -1,40 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyring-buffer: 1.0.2 -> 1.1.0
-Date: Wed, 11 Feb 2026 02:06:33 +0000
-Message-ID: <489280.patch.094a9240ad60@nixpkgs.nixlore.dev>
-In-Reply-To: <489280@nixpkgs.nixlore.dev>
-References: <489280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] overturemaps: 0.18.0 -> 0.19.0
+Date: Wed, 11 Feb 2026 02:08:23 +0000
+Message-ID: <489281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489280/commits/094a9240ad605a9099242c62ec1a399ced3ad847
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489281
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/pyring-buffer/blob/v1.1.0/CHANGELOG.md
----
- pkgs/development/python-modules/pyring-buffer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to [overturemaps v0.19.0](https://github.com/OvertureMaps/overturemaps-py/releases/tag/v0.19.0).
 
-diff --git a/pkgs/development/python-modules/pyring-buffer/default.nix b/pkgs/development/python-modules/pyring-buffer/default.nix
-index 3cc187c2e5bf..b3329215d709 100644
---- a/pkgs/development/python-modules/pyring-buffer/default.nix
-+++ b/pkgs/development/python-modules/pyring-buffer/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyring-buffer";
--  version = "1.0.2";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "pyring-buffer";
-     tag = "v${version}";
--    hash = "sha256-YBkBuptoOc3d746WkqoCHOr0LuG+QlORt/z1oqSf+AA=";
-+    hash = "sha256-woFFPb+NwYTsQ9YRETHmEnt9KxvNql8NDOBg5Rp0UGE=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+This update includes some changes to the project dependencies and a switch to a different build system (uv, hatchling).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489281
+base-commit: b794773062232510428b34828fe4f3f9232ba734
