@@ -1,30 +1,24 @@
-From: "Ruud van Asseldonk" <dev@ruuda.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nsd: add ruuda as maintainer
-Date: Wed, 11 Feb 2026 22:38:00 +0000
-Message-ID: <489566.patch.21edf1617253@nixpkgs.nixlore.dev>
-In-Reply-To: <489566@nixpkgs.nixlore.dev>
-References: <489566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] {,ungoogled-}chromium,chromedriver: 144.0.7559.132 -> 145.0.7632.45
+Date: Wed, 11 Feb 2026 22:41:01 +0000
+Message-ID: <489567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489566/commits/21edf1617253c6c23337d1521713a2d23717ad24
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I depend on this package in production, I'm willing to maintain it.
----
- pkgs/by-name/ns/nsd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #489228.
 
-diff --git a/pkgs/by-name/ns/nsd/package.nix b/pkgs/by-name/ns/nsd/package.nix
-index b6cf8db8ed3c..e60228f1b7ce 100644
---- a/pkgs/by-name/ns/nsd/package.nix
-+++ b/pkgs/by-name/ns/nsd/package.nix
-@@ -90,5 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Authoritative only, high performance, simple and open source name server";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ ruuda ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489567
+base-commit: ee04d4f7339e7599cf742a03491ba3c128f0ed3c
