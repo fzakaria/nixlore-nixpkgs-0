@@ -1,32 +1,27 @@
-From: "Michael Roitzsch" <reactorcontrol@icloud.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: fix build on darwin
-Date: Wed, 11 Feb 2026 14:38:00 +0000
-Message-ID: <489430.patch.c03b3f049bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <489430@nixpkgs.nixlore.dev>
-References: <489430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hfsutils: modernize
+Date: Wed, 11 Feb 2026 14:40:52 +0000
+Message-ID: <489429.c3884871046@nixpkgs.nixlore.dev>
+In-Reply-To: <489429@nixpkgs.nixlore.dev>
+References: <489429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489430/commits/c03b3f049bb29be7a8d479df76a9a9c2d07665d7
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489429#issuecomment-3884871046
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove test that fails due to sendboxing
-(the Metal compiler service cannot be invoked)
----
- pkgs/by-name/ol/ollama/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index f1f56848f645..6369f10dd48f 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -192,6 +192,7 @@ goBuild (finalAttrs: {
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     rm ml/backend/ggml/ggml_test.go
-     rm ml/nn/pooling/pooling_test.go
-+    rm model/models/qwen3next/checkpoints_test.go
-   '';
- 
-   overrideModAttrs = (
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489429`
+Commit: `aec888c3be72ed98f98c8620ac2e4ef72162af96`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hfsutils
