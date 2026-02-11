@@ -1,19 +1,30 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inetutils: build failure
-Date: Wed, 11 Feb 2026 16:38:24 +0000
-Message-ID: <488689.c3885602525@nixpkgs.nixlore.dev>
-In-Reply-To: <488689@nixpkgs.nixlore.dev>
-References: <488689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
+Date: Wed, 11 Feb 2026 16:40:22 +0000
+Message-ID: <488760.rc2794320623@nixpkgs.nixlore.dev>
+In-Reply-To: <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
+References: <488760@nixpkgs.nixlore.dev> <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689#issuecomment-3885602525
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2794320623
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > unstable is using inetutils 2.6, is there any reason it shouldn't just be set back to 2.6 on stable?
-> 
-> [It's showing 2.7 for me](https://github.com/NixOS/nixpkgs/blob/2db38e08fdadcc0ce3232f7279bab59a15b94482/pkgs/by-name/in/inetutils/package.nix#L16)
+> diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    ocaml
+> +    findlib
+> +  ];
+> +
+> +  propagatedBuildInputs = [ num ];
 
-If I replace the commit you're using with nixos-unstable it [[shows 2.6]](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/in/inetutils/package.nix). I might be misunderstanding smth about how Nixpkgs works tho.
+```suggestion
+```
+
+The `num` library does not seem to be a dependency of `ocplib-simplex`.
