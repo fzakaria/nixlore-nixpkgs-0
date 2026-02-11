@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyunpan: 0.3.7 -> 0.3.8
-Date: Wed, 11 Feb 2026 19:32:05 +0000
-Message-ID: <489514.patch.76856c906827@nixpkgs.nixlore.dev>
-In-Reply-To: <489514@nixpkgs.nixlore.dev>
-References: <489514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3cpio: 0.13.1 -> 0.14.0
+Date: Wed, 11 Feb 2026 19:32:15 +0000
+Message-ID: <489499.c3886552225@nixpkgs.nixlore.dev>
+In-Reply-To: <489499@nixpkgs.nixlore.dev>
+References: <489499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489514/commits/76856c90682749529374671822a42d19da0d594e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489499#issuecomment-3886552225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyunpan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jmbaur wants to merge this PR.
 
-diff --git a/pkgs/by-name/al/aliyunpan/package.nix b/pkgs/by-name/al/aliyunpan/package.nix
-index 56c79d41749e..bd86f235db20 100644
---- a/pkgs/by-name/al/aliyunpan/package.nix
-+++ b/pkgs/by-name/al/aliyunpan/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aliyunpan";
--  version = "0.3.7";
-+  version = "0.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "tickstep";
-     repo = "aliyunpan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9sbAKv2SOZPKnP56vL0rfMEDhTpIV524s9sIvlWAM6o=";
-+    hash = "sha256-6aukI4woQvNI8zcstF92VL7M70GKAiwj9viaTX3iJ2o=";
-   };
- 
--  vendorHash = "sha256-tNUXB+pU/0gJL3oG9rdk6J+SvO5ASqkuO+gVZiRdaVg=";
-+  vendorHash = "sha256-or1C88KE0RkXL08ZjaXELqKlNP3PoY31ib4PWDdDmNA=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jmbaur is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
