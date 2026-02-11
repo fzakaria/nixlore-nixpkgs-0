@@ -1,57 +1,43 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bentopdf: init at 1.15.4
-Date: Wed, 11 Feb 2026 11:47:07 +0000
-Message-ID: <477863.c3883929144@nixpkgs.nixlore.dev>
-In-Reply-To: <477863@nixpkgs.nixlore.dev>
-References: <477863@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 11:53:39 +0000
+Message-ID: <477863.rc2792865169@nixpkgs.nixlore.dev>
+In-Reply-To: <477863.patch.be0dc0ee0436@nixpkgs.nixlore.dev>
+References: <477863@nixpkgs.nixlore.dev> <477863.patch.be0dc0ee0436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477863#issuecomment-3883929144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477863#discussion_r2792865169
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/be/bentopdf/package.nix b/pkgs/by-name/be/bentopdf/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    # Remove dependencies from package-lock.json
+> +    jq '
+> +      del(.packages."node_modules/embedpdf-snippet") |
+> +      del(.packages."node_modules/xlsx") |
+> +      del(.packages."".dependencies."embedpdf-snippet") |
+> +      del(.packages."".dependencies."xlsx")
+> +    ' package-lock.json > package-lock.json.tmp && mv package-lock.json.tmp package-lock.json
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think what happens is `nativeBuildInputs = [ jq ]` provides the executable to the main derivation but the `postPatch` phase runs in another derivation (`bentopdf-1.15.4-npm-deps`).
 
-Command: `nixpkgs-review pr 477863`
-Commit: `be0dc0ee04368f8573001cfc19bc59d3e72ae31a`
+I am not sure if there is a way to provide a list of executable to this `*-npm-deps` derivation, but hard-coding the path like this should fix the problem:
+```suggestion
+  postPatch = ''
+    # Remove dependencies from package.json that are provided as local files
+    ${lib.getExe jq} 'del(.dependencies."embedpdf-snippet") | del(.dependencies."xlsx")' package.json > package.json.tmp && mv package.json.tmp package.json
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- bentopdf
-```nix
-bentopdf-1.15.4-npm-deps> building '/nix/store/9nyzk8gb5x0z34c8v02adin76xihq0gj-bentopdf-1.15.4-npm-deps.drv'
-bentopdf-1.15.4-npm-deps> Running phase: unpackPhase
-bentopdf-1.15.4-npm-deps> unpacking source archive /nix/store/7s0paxzj3dsikj2acpx78qivp350v83w-source
-bentopdf-1.15.4-npm-deps> source root is source
-bentopdf-1.15.4-npm-deps> Running phase: patchPhase
-bentopdf-1.15.4-npm-deps> /nix/store/lajqvvaxn87hc409wkxlzfq89ycf0pw4-stdenv-linux/setup: line 260: jq: command not found
-bentopdf-1.15.4-npm-deps> /nix/store/lajqvvaxn87hc409wkxlzfq89ycf0pw4-stdenv-linux/setup: line 263: jq: command not found
-error: Cannot build '/nix/store/9nyzk8gb5x0z34c8v02adin76xihq0gj-bentopdf-1.15.4-npm-deps.drv'.
-       Reason: builder failed with exit code 127.
-       Output paths:
-         /nix/store/4wk016zdiccxw6nxwnm2bq5dwymlqh3n-bentopdf-1.15.4-npm-deps
-       Last 6 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/7s0paxzj3dsikj2acpx78qivp350v83w-source
-       > source root is source
-       > Running phase: patchPhase
-       > /nix/store/lajqvvaxn87hc409wkxlzfq89ycf0pw4-stdenv-linux/setup: line 260: jq: command not found
-       > /nix/store/lajqvvaxn87hc409wkxlzfq89ycf0pw4-stdenv-linux/setup: line 263: jq: command not found
-       For full logs, run:
-         nix log /nix/store/9nyzk8gb5x0z34c8v02adin76xihq0gj-bentopdf-1.15.4-npm-deps.drv
-error: Cannot build '/nix/store/b65g036c51h9iysmzncxfkgjdcnrbjnw-bentopdf-1.15.4.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/h12g833ifqf30v5nm0fiv1jsj9s27cx4-bentopdf-1.15.4
-error: Cannot build '/nix/store/7hw9m5hvc2iss2w5sp72c19ajcrajqdx-review-shell.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/bqrzahc3087ggcp3k6jyb3zw36fcfsy8-review-shell
+    # Remove dependencies from package-lock.json
+    ${lib.getExe jq} '
+      del(.packages."node_modules/embedpdf-snippet") |
+      del(.packages."node_modules/xlsx") |
+      del(.packages."".dependencies."embedpdf-snippet") |
+      del(.packages."".dependencies."xlsx")
+    ' package-lock.json > package-lock.json.tmp && mv package-lock.json.tmp package-lock.json
+  '';
 ```
