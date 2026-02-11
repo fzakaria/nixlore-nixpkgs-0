@@ -1,19 +1,17 @@
-From: "arcuru" <arcuru@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.maintainers: Require uniqueness of github[Id], email and matrix fields
-Date: Wed, 11 Feb 2026 16:10:57 +0000
-Message-ID: <488851.c3885433830@nixpkgs.nixlore.dev>
-In-Reply-To: <488851@nixpkgs.nixlore.dev>
-References: <488851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2026.1.2 -> 2026.2.0
+Date: Wed, 11 Feb 2026 16:17:23 +0000
+Message-ID: <488611.r3785824747@nixpkgs.nixlore.dev>
+In-Reply-To: <488611@nixpkgs.nixlore.dev>
+References: <488611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488851#issuecomment-3885433830
-X-GitHub-Login: arcuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488611#pullrequestreview-3785824747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explaining mine:
+Approved.
 
-1. I renamed my account - #263460
-2. This unrelated change re-added the original - #240329
-3. Both point to "arcuru" after - #362419
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
