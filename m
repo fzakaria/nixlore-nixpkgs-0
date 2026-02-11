@@ -1,15 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasilibc: fix override of fetchgit
-Date: Wed, 11 Feb 2026 20:19:51 +0000
-Message-ID: <489186.c3886918642@nixpkgs.nixlore.dev>
-In-Reply-To: <489186@nixpkgs.nixlore.dev>
-References: <489186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stestrCheckHook: init
+Date: Wed, 11 Feb 2026 20:21:05 +0000
+Message-ID: <489221.rc2795328011@nixpkgs.nixlore.dev>
+In-Reply-To: <489221.rc2790498280@nixpkgs.nixlore.dev>
+References: <489221@nixpkgs.nixlore.dev> <489221.rc2790498280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489186#issuecomment-3886918642
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489221#discussion_r2795328011
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the override destroys the spliced package fetchgit and wasilibc is built for a different target architecture. This combination be the problem. I was amazed that the old version already covered this case.
+> diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
+> @@ -51,37 +57,75 @@ buildPythonPackage rec {
+> [...]
+> 
+> -  pythonImportsCheck = [ "heatclient" ];
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      package = python-heatclient;
+> +      command = "heat --version";
+> +    };
+> +  };
+
+That is right : https://nixos.org/manual/nixpkgs/stable/#var-passthru-tests-packages
