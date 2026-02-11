@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: init at 24.06.3-unstable-2025-01-28
-Date: Wed, 11 Feb 2026 16:24:16 +0000
-Message-ID: <458360.rc2794224338@nixpkgs.nixlore.dev>
-In-Reply-To: <458360.patch.c4ceca2a72f5@nixpkgs.nixlore.dev>
-References: <458360@nixpkgs.nixlore.dev> <458360.patch.c4ceca2a72f5@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 17:10:10 +0000
+Message-ID: <458360.rc2794477456@nixpkgs.nixlore.dev>
+In-Reply-To: <458360.rc2794224338@nixpkgs.nixlore.dev>
+References: <458360@nixpkgs.nixlore.dev> <458360.rc2794224338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458360#discussion_r2794224338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458360#discussion_r2794477456
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-Yoj4pqO0DgQZ8v7KrnEs/OrdUr/AdbV6SXB3dpbg55M=";
 > +    fetchSubmodules = true;
 
-Can we devendor python313Packages.python-i18n?
+Should be good, now.
