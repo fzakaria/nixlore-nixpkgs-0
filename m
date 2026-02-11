@@ -1,71 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] squeezelite: move env variable(s) into env for structuredAttrs
-Date: Wed, 11 Feb 2026 10:07:10 +0000
-Message-ID: <489376.patch.1dc69c1a4646@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] stalwart: move env variable(s) into env for structuredAttrs
+Date: Wed, 11 Feb 2026 10:07:11 +0000
+Message-ID: <489376.patch.15d2cbfba731@nixpkgs.nixlore.dev>
 In-Reply-To: <489376@nixpkgs.nixlore.dev>
 References: <489376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489376/commits/1dc69c1a46463a4921698a664f275758be96d0c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489376/commits/15d2cbfba7319718bd4cb7cb31537dc632571eb4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/squeezelite/package.nix | 42 +++++++++++++++----------
- 1 file changed, 25 insertions(+), 17 deletions(-)
+ pkgs/by-name/st/stalwart/webadmin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sq/squeezelite/package.nix b/pkgs/by-name/sq/squeezelite/package.nix
-index 46a973d744d3..38d6f1cd6c56 100644
---- a/pkgs/by-name/sq/squeezelite/package.nix
-+++ b/pkgs/by-name/sq/squeezelite/package.nix
-@@ -72,23 +72,31 @@ stdenv.mkDerivation {
-       --replace "<opusfile.h>" "<opus/opusfile.h>"
-   '';
+diff --git a/pkgs/by-name/st/stalwart/webadmin.nix b/pkgs/by-name/st/stalwart/webadmin.nix
+index d62ee5258c28..323a4833303a 100644
+--- a/pkgs/by-name/st/stalwart/webadmin.nix
++++ b/pkgs/by-name/st/stalwart/webadmin.nix
+@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zip
+   ];
  
--  EXECUTABLE = binName;
--
--  OPTS = [
--    "-DLINKALL"
--    "-DGPIO"
--  ]
--  ++ optional dsdSupport "-DDSD"
--  ++ optional (!faad2Support) "-DNO_FAAD"
--  ++ optional ffmpegSupport "-DFFMPEG"
--  ++ optional opusSupport "-DOPUS"
--  ++ optional portaudioSupport "-DPORTAUDIO"
--  ++ optional pulseSupport "-DPULSEAUDIO"
--  ++ optional resampleSupport "-DRESAMPLE"
--  ++ optional sslSupport "-DUSE_SSL"
--  ++ optional (stdenv.hostPlatform.isAarch32 or stdenv.hostPlatform.isAarch64) "-DRPI";
--
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { LDADD = "-lportaudio -lpthread"; };
-+  env = {
-+    EXECUTABLE = binName;
-+
-+    OPTS = toString (
-+      [
-+        "-DLINKALL"
-+        "-DGPIO"
-+      ]
-+      ++ optional dsdSupport "-DDSD"
-+      ++ optional (!faad2Support) "-DNO_FAAD"
-+      ++ optional ffmpegSupport "-DFFMPEG"
-+      ++ optional opusSupport "-DOPUS"
-+      ++ optional portaudioSupport "-DPORTAUDIO"
-+      ++ optional pulseSupport "-DPULSEAUDIO"
-+      ++ optional resampleSupport "-DRESAMPLE"
-+      ++ optional sslSupport "-DUSE_SSL"
-+      ++ optional (stdenv.hostPlatform.isAarch32 or stdenv.hostPlatform.isAarch64) "-DRPI"
-+    );
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    LDADD = toString [
-+      "-lportaudio"
-+      "-lpthread"
-+    ];
-+  };
+-  NODE_PATH = "$npmDeps";
++  env.NODE_PATH = "$npmDeps";
  
-   installPhase = ''
-     runHook preInstall
+   buildPhase = ''
+     trunk build --offline --frozen --release
