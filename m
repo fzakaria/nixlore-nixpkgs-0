@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pillow: 12.1.0 -> 12.1.1
-Date: Wed, 11 Feb 2026 16:03:59 +0000
-Message-ID: <489370.closed.1770825839@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 16:04:00 +0000
+Message-ID: <489370.reopened.1770825840@nixpkgs.nixlore.dev>
 In-Reply-To: <489370@nixpkgs.nixlore.dev>
 References: <489370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
