@@ -1,17 +1,27 @@
 From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Wed, 11 Feb 2026 18:10:39 +0000
-Message-ID: <488760.rc2794743868@nixpkgs.nixlore.dev>
-In-Reply-To: <488760.patch.a01950e1c6a6@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev> <488760.patch.a01950e1c6a6@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 18:11:33 +0000
+Message-ID: <488760.rc2794747341@nixpkgs.nixlore.dev>
+In-Reply-To: <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
+References: <488760@nixpkgs.nixlore.dev> <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2794743868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2794747341
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alt-ergo-free/package.nix b/pkgs/by-name/al/alt-ergo-free/package.nix
+> diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  autoreconfHook,
+> +  ocaml,
+> +  findlib,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-This should also go to the following directory `pkgs/development/ocaml-modules/` and have a similar shape like the other package recipes there. I.e. the package-funciton should take the ocaml libraries as arguments instead of `ocamlPackages`
+The project has a dune project file, why not use `buildDunePackage`?
