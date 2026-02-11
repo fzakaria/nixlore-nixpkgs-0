@@ -1,51 +1,47 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inspectrum: build on darwin
-Date: Wed, 11 Feb 2026 00:36:41 +0000
-Message-ID: <489260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inspectrum: build on darwin
+Date: Wed, 11 Feb 2026 00:36:42 +0000
+Message-ID: <489260.patch.34b427571b68@nixpkgs.nixlore.dev>
+In-Reply-To: <489260@nixpkgs.nixlore.dev>
+References: <489260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489260/commits/34b427571b680719d6acf1098b3ed0fb1d4787d3
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing the install name for libliquid allows running on darwin.
-
-I'm not sure if directly pointing it at the unwrapped binary is the best approach,
-but I see this done in other packages so suppose it's okay.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489260
-base-commit: ab851d8d2b726b5560a9e74e0ada869bd3291990
+ pkgs/by-name/in/inspectrum/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/in/inspectrum/package.nix b/pkgs/by-name/in/inspectrum/package.nix
+index c84fea8d95a1..79e1b5602fe3 100644
+--- a/pkgs/by-name/in/inspectrum/package.nix
++++ b/pkgs/by-name/in/inspectrum/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   gnuradioMinimal,
+   thrift,
+   fetchFromGitHub,
+@@ -42,12 +43,16 @@ gnuradioMinimal.pkgs.mkDerivation rec {
+     gnuradioMinimal.unwrapped.python.pkgs.thrift
+   ];
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    ${stdenv.cc.targetPrefix}install_name_tool -change libliquid.dylib ${lib.getLib liquid-dsp}/lib/libliquid.dylib $out/bin/.inspectrum-wrapped
++  '';
++
+   meta = {
+     description = "Tool for analysing captured signals from sdr receivers";
+     mainProgram = "inspectrum";
+     homepage = "https://github.com/miek/inspectrum";
+     maintainers = with lib.maintainers; [ mog ];
+-    platforms = lib.platforms.linux;
++    platforms = with lib.platforms; linux ++ darwin;
+     license = lib.licenses.gpl3Plus;
+   };
+ }
