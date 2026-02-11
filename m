@@ -1,26 +1,51 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Wed, 11 Feb 2026 19:07:02 +0000
-Message-ID: <483099.c3886373229@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2026 19:39:41 +0000
+Message-ID: <483099.c3886610181@nixpkgs.nixlore.dev>
 In-Reply-To: <483099@nixpkgs.nixlore.dev>
 References: <483099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3886373229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3886610181
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Hi, congrats! Were you aware that Zotero 7 was already buildable from source using Nix in: https://github.com/camillemndn/zotero-nix or did you have to start from scratch?
+Command: `nixpkgs-review pr 483099`
+Commit: [`fbbca38ddee3337f1e133110ce757d51033988dc`](https://github.com/NixOS/nixpkgs/commit/fbbca38ddee3337f1e133110ce757d51033988dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fbbca38ddee3337f1e133110ce757d51033988dc..pull/483099/head))
+Merge: [`dbdcc36c99068260d184b739a012b4342868f48b`](https://github.com/NixOS/nixpkgs/commit/dbdcc36c99068260d184b739a012b4342868f48b)
 
-No, I had no idea and started from scratch. Thanks for the link and your work!
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/21919166095
 
-> [...] except maybe the update script which assumes that all latest versions of each dependencies are compatible with each other, you could use something like mine if you want.
+---
+### `x86_64-linux`
 
-@camillemndn I don't quite get what you mean. I get the main repo and its submodules, which checks out all the submodules at their right commit. This should lead to compatible dependencies on updates? I also see that the submodules are frequently updated, and in particular before git tags/releases.
-The only "impure" thing regarding dependencies is that I re-use pdfjs from pdf-worker in pdf-reader, which might be on a different revision. This currently works in practice and I'd leave it as is until it leads to problems.
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zotero
