@@ -1,33 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `postgresql`: fix overrides being forgotten on `withPackages`
-Date: Wed, 11 Feb 2026 19:48:35 +0000
-Message-ID: <488692.c3886677374@nixpkgs.nixlore.dev>
-In-Reply-To: <488692@nixpkgs.nixlore.dev>
-References: <488692@nixpkgs.nixlore.dev>
+Subject: Re: inetutils: build failure
+Date: Wed, 11 Feb 2026 21:07:55 +0000
+Message-ID: <488689.c3887233941@nixpkgs.nixlore.dev>
+In-Reply-To: <488689@nixpkgs.nixlore.dev>
+References: <488689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488692#issuecomment-3886677374
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689#issuecomment-3887233941
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested repl on master and on this PR rebased on top of master. The hashes are unchanged:
-```nix
-nix-repl> postgresql
-«derivation /nix/store/im972g5bmwm2zwajb7ivzldym3hkzsmb-postgresql-17.8.drv»
-
-nix-repl> postgresql.withoutJIT
-«derivation /nix/store/im972g5bmwm2zwajb7ivzldym3hkzsmb-postgresql-17.8.drv»
-
-nix-repl> postgresql_jit.withoutJIT
-«derivation /nix/store/j6gz26adiq25xf3dn5bm5wigqjsm232b-postgresql-and-plugins-17.8.drv»
-
-nix-repl> postgresql_jit
-«derivation /nix/store/rrgs7mxm5i0rdvygjvmmgjvk279ls7g9-postgresql-and-plugins-17.8.drv»
-
-nix-repl> postgresql.withJIT
-«derivation /nix/store/rrgs7mxm5i0rdvygjvmmgjvk279ls7g9-postgresql-and-plugins-17.8.drv»
-```
-
-I don't have a full grasp of the full nixpkgs machinery behind postgresql, but the changes LGTM after having read your discussion :+1:
+Did some looking into the root error. There's an [email chain](https://lists.gnu.org/r/bug-gnulib/2025-06/msg00327.html) about this, the basic details are that the warning will continue to appear when using clang as a compiler and gnulib won't be fixing it upstream. Perhaps a patch should be made or the errors should be ignored?
