@@ -1,170 +1,19 @@
-From: "user" <email@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] software-center: init at 0.1.2
-Date: Wed, 11 Feb 2026 15:43:05 +0000
-Message-ID: <489446.patch.10064ffdfbd0@nixpkgs.nixlore.dev>
-In-Reply-To: <489446@nixpkgs.nixlore.dev>
-References: <489446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocstrings: 1.0.2 -> 1.0.3
+Date: Wed, 11 Feb 2026 15:43:39 +0000
+Message-ID: <489404.r3785631448@nixpkgs.nixlore.dev>
+In-Reply-To: <489404@nixpkgs.nixlore.dev>
+References: <489404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489446/commits/10064ffdfbd0204757ccc589c1770fe9beb31347
-X-GitHub-Login: rafanochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489404#pullrequestreview-3785631448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-software-center: init at 0.1.2
+Approved.
 
-remove `?`
+Change looks good to me.
 
-remove `with pkgs`
-
-resolve comments
----
- .../software-center/nixos-appstream-data.nix  | 31 ++++++
- pkgs/by-name/so/software-center/package.nix   | 99 +++++++++++++++++++
- 2 files changed, 130 insertions(+)
- create mode 100644 pkgs/by-name/so/software-center/nixos-appstream-data.nix
- create mode 100644 pkgs/by-name/so/software-center/package.nix
-
-diff --git a/pkgs/by-name/so/software-center/nixos-appstream-data.nix b/pkgs/by-name/so/software-center/nixos-appstream-data.nix
-new file mode 100644
-index 000000000000..8e82d6873369
---- /dev/null
-+++ b/pkgs/by-name/so/software-center/nixos-appstream-data.nix
-@@ -0,0 +1,31 @@
-+{
-+  set ? "all",
-+  stdenv,
-+  fetchFromGitHub,
-+  appstream,
-+}:
-+stdenv.mkDerivation {
-+  pname = "nixos-appstream-data";
-+  version = "0.0.1";
-+
-+  buildInputs = [
-+    appstream
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "korfuri";
-+    repo = "nixos-appstream-data";
-+    rev = "flake";
-+    hash = "sha256-XE7gr+zU3N4SHPAhsgk8cVAFp1iBg+Lxxp3y4dUF1vE=";
-+  };
-+
-+  installPhase = ''
-+    runHook	preInstall
-+    ./build.sh	${set}
-+    mkdir	-p	$out/share/app-info/{icons/nixos,xmls}
-+    cp	dest/*.gz	$out/share/app-info/xmls/
-+    cp	-r	dest/icons/64x64	$out/share/app-info/icons/nixos/
-+    cp	-r	dest/icons/128x128	$out/share/app-info/icons/nixos/
-+    runHook	postInstall
-+  '';
-+}
-diff --git a/pkgs/by-name/so/software-center/package.nix b/pkgs/by-name/so/software-center/package.nix
-new file mode 100644
-index 000000000000..e73c42b28cbc
---- /dev/null
-+++ b/pkgs/by-name/so/software-center/package.nix
-@@ -0,0 +1,99 @@
-+{ pkgs
-+, stdenv
-+, lib
-+, desktop-file-utils
-+, gdk-pixbuf
-+, gtk4
-+, gtksourceview5
-+, libadwaita
-+, meson
-+, ninja
-+, openssl
-+, pkg-config
-+, polkit
-+, wrapGAppsHook4
-+, rustPlatform
-+, fetchFromGitHub
-+, callPackage
-+, appstream-glib
-+, gettext
-+, git
-+, glib
-+, libxml2
-+, wayland
-+, adwaita-icon-theme
-+, cargo
-+, rustc
-+
-+}:
-+let nixos-appstream-data = callPackage ./nixos-appstream-data.nix { };
-+in stdenv.mkDerivation (finalAttrs: rec {
-+  pname = "software-center";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "xinux-org";
-+    repo = "software-center";
-+    tag = version;
-+    hash = "sha256-KwdctGfzR2H8GbAL7OWizM2Y6afoQEJKjuffUS1mmnI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-QIV/X6zfZUKmMSnu6KdTCLiEWMm2zApPqQobs8QEsAk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    polkit
-+    gettext
-+    desktop-file-utils
-+    meson
-+    ninja
-+    pkg-config
-+    git
-+    wrapGAppsHook4
-+    cargo
-+    rustc
-+    rustPlatform.cargoSetupHook
-+  ];
-+
-+  buildInputs = [
-+    gdk-pixbuf
-+    glib
-+    gtk4
-+    gtksourceview5
-+    libadwaita
-+    libxml2
-+    openssl
-+    wayland
-+    adwaita-icon-theme
-+    desktop-file-utils
-+    nixos-appstream-data
-+  ];
-+
-+  patchPhase = ''
-+    substituteInPlace ./src/lib.rs \
-+        --replace "/usr/share/app-info" "${nixos-appstream-data}/share/app-info"
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/nix-software-center --prefix PATH : '${
-+      lib.makeBinPath [
-+        pkgs.gnome-console
-+        pkgs.gtk3 # provides gtk-launch
-+        pkgs.sqlite
-+      ]
-+    }'
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/xinux-org/software-center";
-+    mainProgram = "Software Center";
-+    description =
-+      "A simple gtk4/libadwaita software center to easily install and manage nix packages";
-+    license = with lib.licenses; [ gpl3 ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ orzklv bahrom04 ];
-+  };
-+})
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
