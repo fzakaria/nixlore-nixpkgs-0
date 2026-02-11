@@ -1,48 +1,17 @@
-From: "Sped0n" <Sped0n@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diun: init at 4.31.0
-Date: Tue, 10 Feb 2026 19:25:37 +0000
-Message-ID: <480935.c3880240635@nixpkgs.nixlore.dev>
-In-Reply-To: <480935@nixpkgs.nixlore.dev>
-References: <480935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.git: 2.95.0-pre-20260103_d387c9113c73 -> 2.95.0-pre-20260131_64d610fddca5
+Date: Wed, 11 Feb 2026 03:48:06 +0000
+Message-ID: <480992.r3782698674@nixpkgs.nixlore.dev>
+In-Reply-To: <480992@nixpkgs.nixlore.dev>
+References: <480992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480935#issuecomment-3880240635
-X-GitHub-Login: Sped0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480992#pullrequestreview-3782698674
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480935`
-Commit: `82d4f4d8c5f76058a907c993d7711645137f16d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diun
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- diun
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- diun
+Reviewed-by: qweered <qweered@users.noreply.github.com>
