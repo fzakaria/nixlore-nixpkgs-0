@@ -1,48 +1,39 @@
-From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
+From: =?utf-8?q?Adomas_Jatu=C5=BEis?= <adomixaszvers@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keystore-explorer: use jdk17
-Date: Wed, 11 Feb 2026 06:48:15 +0000
-Message-ID: <489334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keystore-explorer: use jdk17
+Date: Wed, 11 Feb 2026 06:48:16 +0000
+Message-ID: <489334.patch.845879107082@nixpkgs.nixlore.dev>
+In-Reply-To: <489334@nixpkgs.nixlore.dev>
+References: <489334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489334/commits/845879107082d3d9c705f8faa63b65ddb3d489e9
 X-GitHub-Login: adomixaszvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Java 17 is the new minimal version as stated in release notes of 5.6.1 https://keystore-explorer.org/releases.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Java 17 is the new minimal version as stated in release notes of 5.6.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489334
-base-commit: 5af02a79fb391b31a8c0bd1b149fbbda5eeb5433
+ pkgs/by-name/ke/keystore-explorer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keystore-explorer/package.nix b/pkgs/by-name/ke/keystore-explorer/package.nix
+index 44f463c149ca..978ee1f17ce1 100644
+--- a/pkgs/by-name/ke/keystore-explorer/package.nix
++++ b/pkgs/by-name/ke/keystore-explorer/package.nix
+@@ -2,13 +2,13 @@
+   fetchzip,
+   lib,
+   stdenv,
+-  jdk11,
++  jdk17,
+   runtimeShell,
+   glib,
+   wrapGAppsHook3,
+ }:
+ let
+-  jdk = jdk11;
++  jdk = jdk17;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   version = "5.6.1";
