@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: throne: no start tun mode
-Date: Wed, 11 Feb 2026 20:02:35 +0000
-Message-ID: <489183.c3886788734@nixpkgs.nixlore.dev>
-In-Reply-To: <489183@nixpkgs.nixlore.dev>
-References: <489183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.libpysal:_4.13.0_=E2=86=92_4.14?= =?utf-8?q?.1?=
+Date: Wed, 11 Feb 2026 20:02:47 +0000
+Message-ID: <489494.c3886790556@nixpkgs.nixlore.dev>
+In-Reply-To: <489494@nixpkgs.nixlore.dev>
+References: <489494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489183#issuecomment-3886788734
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489494#issuecomment-3886790556
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR that tries to improve the error message: https://github.com/NixOS/nixpkgs/pull/489520
-Is there anything I should change in the message, or are the changes understandable?
+What is the reason of `x86_64-darwin` failures ?
