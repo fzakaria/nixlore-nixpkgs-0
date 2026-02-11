@@ -1,28 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0.3.6 -> 0.4.0
-Date: Wed, 11 Feb 2026 06:58:03 +0000
-Message-ID: <488773.c3882703623@nixpkgs.nixlore.dev>
-In-Reply-To: <488773@nixpkgs.nixlore.dev>
-References: <488773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.18 -> 0.2.19
+Date: Wed, 11 Feb 2026 06:59:10 +0000
+Message-ID: <488857.c3882706760@nixpkgs.nixlore.dev>
+In-Reply-To: <488857@nixpkgs.nixlore.dev>
+References: <488857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488773#issuecomment-3882703623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488857#issuecomment-3882706760
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-488857-to-release-25.11 origin/release-25.11
+cd .worktree/backport-488857-to-release-25.11
+git switch --create backport-488857-to-release-25.11
+git cherry-pick -x e7e2b14e30720d65a55972fbc94fa5b61e250c2d
+```
