@@ -1,15 +1,19 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "cryptk" <cryptk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: kombuchaPatches: 80f87fd -> 05927db
-Date: Wed, 11 Feb 2026 16:17:00 +0000
-Message-ID: <484361.merged.1770826620@nixpkgs.nixlore.dev>
-In-Reply-To: <484361@nixpkgs.nixlore.dev>
-References: <484361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.1.1_=E2=86=92_7.2.0?=
+Date: Wed, 11 Feb 2026 18:33:20 +0000
+Message-ID: <484525.c3886205465@nixpkgs.nixlore.dev>
+In-Reply-To: <484525@nixpkgs.nixlore.dev>
+References: <484525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484525#issuecomment-3886205465
+X-GitHub-Login: cryptk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a825c042ec6f6d0d6f484109d055cb9141e36a2.
+> > I'm currently building ROCm 7.2.0 from [#484792](https://github.com/NixOS/nixpkgs/pull/484792),
+> 
+> Don't waste your resources on that! That one is definitely not going to succeed, haven't got it to a buildable state yet :c
+
+Yeah, I got pretty far along with fixing issues with the PR until I got to a version mismatch between ROCm llvm being at 22.0.0 and the llvm that it's building from being at 22.1.0-rc2 from nixpkgs unstable. Working on the 7.1.1 build now, will report results over in the PR with those two patches.
