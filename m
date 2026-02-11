@@ -1,39 +1,31 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] cosmic-osd: 1.0.5 -> 1.0.6
-Date: Wed, 11 Feb 2026 03:47:23 +0000
-Message-ID: <489304.patch.c9a060942a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] cosmic-panel: 1.0.5 -> 1.0.6
+Date: Wed, 11 Feb 2026 03:47:24 +0000
+Message-ID: <489304.patch.523f74eeb9dc@nixpkgs.nixlore.dev>
 In-Reply-To: <489304@nixpkgs.nixlore.dev>
 References: <489304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489304/commits/c9a060942a048704f7cdf89b2909d338f22f7847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489304/commits/523f74eeb9dc98b3ae7387fc298738d97d4735c2
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-osd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-panel/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index 96ea51febf0b..63db13520c12 100644
---- a/pkgs/by-name/co/cosmic-osd/package.nix
-+++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+index 5ab5f744448b..f5e6a05b2db1 100644
+--- a/pkgs/by-name/co/cosmic-panel/package.nix
++++ b/pkgs/by-name/co/cosmic-panel/package.nix
+@@ -11,7 +11,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-osd";
+   pname = "cosmic-panel";
 -  version = "1.0.5";
 +  version = "1.0.6";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-osd";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-O3HGAz0Sk3LI/5J68/CVYserSFZztLxbMYp5fkLqgfY=";
-+    hash = "sha256-i0fGEwLBpbqmz808Z6uqQlykSsi6hAFUsShMBXtRpl8=";
-   };
- 
-   cargoHash = "sha256-DNQvmE/2swrDybjcQfCAjMRkAttjl+ibbLG0HSlcZwU=";
