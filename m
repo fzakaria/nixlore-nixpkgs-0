@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.triton-cuda.tests.axpy-cuda.gpuCheck: fix by making $HOME writable
-Date: Wed, 11 Feb 2026 23:59:21 +0000
-Message-ID: <489582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.triton-cuda.tests.axpy-cuda.gpuCheck: fix by making $HOME writable
+Date: Wed, 11 Feb 2026 23:59:22 +0000
+Message-ID: <489582.patch.d79eae6062ed@nixpkgs.nixlore.dev>
+In-Reply-To: <489582@nixpkgs.nixlore.dev>
+References: <489582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489582/commits/d79eae6062edb19fbe5ced9db9bd832a727af0ce
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484582.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0a379705cef72e298e4fbe844abae612b58bd386)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489582
-base-commit: ee04d4f7339e7599cf742a03491ba3c128f0ed3c
+ pkgs/development/python-modules/triton/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 1906e1c6f75b..9b904f5b1728 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -258,6 +258,11 @@ buildPythonPackage rec {
+               ps.triton
+               ps.torch-no-triton
+             ];
++
++            gpuCheckArgs.nativeBuildInputs = [
++              # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
++              writableTmpDirAsHomeHook
++            ];
+           }
+           ''
+             # Adopted from Philippe Tillet https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html
