@@ -1,43 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discordo: 0-unstable-2026-02-01 -> 0-unstable-2026-02-09
-Date: Wed, 11 Feb 2026 11:06:19 +0000
-Message-ID: <489385.patch.5a78d29c0990@nixpkgs.nixlore.dev>
-In-Reply-To: <489385@nixpkgs.nixlore.dev>
-References: <489385@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] tail-tray: 0.2.28 -> 0.2.29
+Date: Wed, 11 Feb 2026 11:08:46 +0000
+Message-ID: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489385/commits/5a78d29c0990564b8427406c38736e44516cb0a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/discordo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+(cherry picked from commit 7bef3c5db8c645d62d419a21bdafdd3b3c1b5e85)
 
-diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
-index 11834fce9352..d152977a0444 100644
---- a/pkgs/by-name/di/discordo/package.nix
-+++ b/pkgs/by-name/di/discordo/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "discordo";
--  version = "0-unstable-2026-02-01";
-+  version = "0-unstable-2026-02-09";
- 
-   src = fetchFromGitHub {
-     owner = "ayn2op";
-     repo = "discordo";
--    rev = "5f884cdf288d9950c9ef4bbced100458af89ca46";
--    hash = "sha256-+6jfxVLJxGzDnIJD1P8dGOKf3DJKwoYCYhycrNXrJtg=";
-+    rev = "4c61e7c67a78d0906ffa77794deeb45e53d659d2";
-+    hash = "sha256-3UHQJDi+9TW7yD2yWfD+1hr8iSvyd1HLGqbtk0iYlVg=";
-   };
- 
--  vendorHash = "sha256-IGPQkfM/wNsgbyUtwGhjJNfTbpa/Xge5/wU0Rj/QZZY=";
-+  vendorHash = "sha256-8Le/d6sXXH0dCORWLOFUjHlbGcKr0yqQ2l8GQzLaYt0=";
- 
-   env.CGO_ENABLED = 1;
- 
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489386
+base-commit: d79dfb1c7f39e5e06d200aa2654f46d50ade2bde
