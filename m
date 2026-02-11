@@ -1,59 +1,75 @@
 From: "mana-byte" <manaikilaut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.agent-client-protocol: 0.7.1 -> 0.8.0
-Date: Wed, 11 Feb 2026 20:37:01 +0000
-Message-ID: <489527.patch.d774e1ee4ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mistral-vibe: 2.0.2 -> 2.1.0
+Date: Wed, 11 Feb 2026 20:37:02 +0000
+Message-ID: <489527.patch.9dd951af18dc@nixpkgs.nixlore.dev>
 In-Reply-To: <489527@nixpkgs.nixlore.dev>
 References: <489527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489527/commits/d774e1ee4ad5b3d695024673c488c75d019cb04f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489527/commits/9dd951af18dcff2b87db5c3a057831250ae39409
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../agent-client-protocol/default.nix              | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/by-name/mi/mistral-vibe/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
-index 647eed219ba2..f4f50b6ecd9e 100644
---- a/pkgs/development/python-modules/agent-client-protocol/default.nix
-+++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
-@@ -17,16 +17,16 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 615784301b3a..c258d84f9af6 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -12,14 +12,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "agent-client-protocol";
--  version = "0.7.1";
-+  version = "0.8.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "2.0.2";
++  version = "2.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "agentclientprotocol";
-     repo = "python-sdk";
--    tag = version;
--    hash = "sha256-pUOs6TUc0qmY+/AWTtm5kKouHKL8cLMhJ+nZT4r+6sI=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-MFfHr0bPBSMxb6HMndbrw/Aidd8TXUKwFam6+TroXkI=";
+     owner = "mistralai";
+     repo = "mistral-vibe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eZqNxibJ0Ps65tHT6msaizRxvUPNNq0OZ++aAYvUi0E=";
++    hash = "sha256-Xeb16Ravk60DXAjRs1OcCl8axCRwTf9yqXWnva9VQro=";
    };
  
-   build-system = [
-@@ -56,11 +56,13 @@ buildPythonPackage rec {
-     "test_spawn_agent_process_roundtrip"
+   build-system = with python3Packages; [
+@@ -29,16 +29,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
    ];
  
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Python SDK for ACP clients and agents";
-     homepage = "https://github.com/agentclientprotocol/python-sdk";
--    changelog = "https://github.com/agentclientprotocol/python-sdk/releases/tag/${src.tag}";
-+    changelog = "https://github.com/agentclientprotocol/python-sdk/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
+   pythonRelaxDeps = [
+-    "agent-client-protocol"
++    "gitpython"
+     "mistralai"
+     "pydantic"
+     "pydantic-settings"
+     "watchfiles"
++    "zstandard"
+   ];
+   dependencies = with python3Packages; [
+     agent-client-protocol
+     anyio
++    cryptography
++    gitpython
++    giturlparse
+     httpx
++    keyring
+     mcp
+     mistralai
+     packaging
+@@ -51,10 +56,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     rich
+     textual
+     textual-speedups
++    tomli-w
+     tree-sitter
+     tree-sitter-grammars.tree-sitter-bash
+-    tomli-w
+     watchfiles
++    zstandard
+   ];
+ 
+   pythonImportsCheck = [ "vibe" ];
