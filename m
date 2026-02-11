@@ -1,48 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyring-buffer: 1.0.2 -> 1.1.0
-Date: Wed, 11 Feb 2026 02:06:32 +0000
-Message-ID: <489280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golangci-lint: 2.8.0 -> 2.9.0
+Date: Wed, 11 Feb 2026 02:06:33 +0000
+Message-ID: <489279.patch.5658e3793ef1@nixpkgs.nixlore.dev>
+In-Reply-To: <489279@nixpkgs.nixlore.dev>
+References: <489279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489280
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489279/commits/5658e3793ef17f837c67f830a9d3bef3e12ecded
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/pyring-buffer/blob/v1.1.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489280
-base-commit: b794773062232510428b34828fe4f3f9232ba734
+ pkgs/by-name/go/golangci-lint/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
+index 637ac955e0f6..05eca0f72a34 100644
+--- a/pkgs/by-name/go/golangci-lint/package.nix
++++ b/pkgs/by-name/go/golangci-lint/package.nix
+@@ -4,7 +4,7 @@
+   # rather than buildGoLatestModule.
+   # This can be bumped when the release notes of golangci-lint detail support for
+   # new version of go.
+-  buildGo125Module,
++  buildGo126Module,
+   buildPackages,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -12,18 +12,18 @@
+   stdenv,
+ }:
+ 
+-buildGo125Module (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "golangci-lint";
+-  version = "2.8.0";
++  version = "2.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-w6MAOirj8rPHYbKrW4gJeemXCS64fNtteV6IioqIQTQ=";
++    hash = "sha256-8LEtm1v0slKwdLBtS41OilKJLXytSxcI9fUlZbj5Gfw=";
+   };
+ 
+-  vendorHash = "sha256-/Vqo/yrmGh6XipELQ9NDtlMEO2a654XykmvnMs0BdrI=";
++  vendorHash = "sha256-w8JfF6n1ylrU652HEv/cYdsOdDZz9J2uRQDqxObyhkY=";
+ 
+   subPackages = [ "cmd/golangci-lint" ];
+ 
