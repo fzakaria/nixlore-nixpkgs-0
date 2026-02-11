@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.3.13 -> 0.3.14
-Date: Wed, 11 Feb 2026 23:56:10 +0000
-Message-ID: <489372.c3887874519@nixpkgs.nixlore.dev>
-In-Reply-To: <489372@nixpkgs.nixlore.dev>
-References: <489372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.claude-agent-sdk: 0.1.33 -> 0.1.35
+Date: Wed, 11 Feb 2026 23:56:45 +0000
+Message-ID: <489458.merged.1770854205@nixpkgs.nixlore.dev>
+In-Reply-To: <489458@nixpkgs.nixlore.dev>
+References: <489458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489372#issuecomment-3887874519
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489458
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zupo wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zupo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zupo is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as 1d1bb2436c6a91f1e54e34dfd936929754dae6e5.
