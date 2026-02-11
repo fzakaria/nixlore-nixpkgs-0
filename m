@@ -1,38 +1,48 @@
-From: "Patrick Jeremic" <pjeremic@chorus.one>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ledger-bitcoin: add missing hidapi dependency
-Date: Wed, 11 Feb 2026 17:00:53 +0000
-Message-ID: <489472.patch.4f2971fd5a0e@nixpkgs.nixlore.dev>
-In-Reply-To: <489472@nixpkgs.nixlore.dev>
-References: <489472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] google-lighthouse: 12.8.2 -> 13.0.2; add update-script
+Date: Wed, 11 Feb 2026 17:01:18 +0000
+Message-ID: <489473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489472/commits/4f2971fd5a0e185757ac907dd7e773aec65b6a36
-X-GitHub-Login: patrickjeremic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489473
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ledger-bitcoin/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Updates Google Lighthouse to the latest version & adds support for the update script mechanism.
 
-diff --git a/pkgs/development/python-modules/ledger-bitcoin/default.nix b/pkgs/development/python-modules/ledger-bitcoin/default.nix
-index 5c0d96015904..c847dd1dd9dc 100644
---- a/pkgs/development/python-modules/ledger-bitcoin/default.nix
-+++ b/pkgs/development/python-modules/ledger-bitcoin/default.nix
-@@ -8,6 +8,7 @@
-   bip32,
-   coincurve,
-   typing-extensions,
-+  hidapi,
- }:
- 
- buildPythonPackage rec {
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-     bip32
-     coincurve
-     typing-extensions
-+    hidapi
-   ];
- 
-   pythonImportsCheck = [ "ledger_bitcoin" ];
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489473
+base-commit: b29eaad54a81a197efcffc2181b3e9d7af911235
