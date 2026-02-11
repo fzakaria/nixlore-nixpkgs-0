@@ -1,39 +1,32 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "Michael Roitzsch" <reactorcontrol@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: fix sandboxed build on darwin
-Date: Wed, 11 Feb 2026 14:37:59 +0000
-Message-ID: <489430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fix build on darwin
+Date: Wed, 11 Feb 2026 14:38:00 +0000
+Message-ID: <489430.patch.c03b3f049bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <489430@nixpkgs.nixlore.dev>
+References: <489430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489430/commits/c03b3f049bb29be7a8d479df76a9a9c2d07665d7
 X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ollama fails to build on Darwin, because a test added in version 0.15.5 of Ollama fails to run.
-
-The test failure is caused by the build sandbox preventing access to the Metal compiler service (`MTLCompilerService`). A similar issue was solved [here](https://github.com/NixOS/nixpkgs/commit/275411d99d123478fad2c77b916cf7c886f41d38), also by removing the test. I believe this is the correct cause of action, as the build sandbox should prevent such service access, so the test itself cannot be salvaged.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
+remove test that fails due to sendboxing
+(the Metal compiler service cannot be invoked)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489430
-base-commit: defcbaa76c3a6ab6af9012b390a80dbcf35a4c23
+ pkgs/by-name/ol/ollama/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index f1f56848f645..6369f10dd48f 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -192,6 +192,7 @@ goBuild (finalAttrs: {
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     rm ml/backend/ggml/ggml_test.go
+     rm ml/nn/pooling/pooling_test.go
++    rm model/models/qwen3next/checkpoints_test.go
+   '';
+ 
+   overrideModAttrs = (
