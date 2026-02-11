@@ -1,21 +1,59 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vicgeentor" <vicgeentor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfding: update patch hash
-Date: Wed, 11 Feb 2026 13:02:13 +0000
-Message-ID: <489356.rc2793176764@nixpkgs.nixlore.dev>
-In-Reply-To: <489356.rc2792138928@nixpkgs.nixlore.dev>
-References: <489356@nixpkgs.nixlore.dev> <489356.rc2792138928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
+Date: Wed, 11 Feb 2026 13:04:03 +0000
+Message-ID: <489388.c3884316685@nixpkgs.nixlore.dev>
+In-Reply-To: <489388@nixpkgs.nixlore.dev>
+References: <489388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489356#discussion_r2793176764
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489388#issuecomment-3884316685
+X-GitHub-Login: vicgeentor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-> @@ -27,7 +27,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
->      # https://github.com/mrmn2/PdfDing/pull/248
->      (fetchpatch2 {
->        url = "https://github.com/mrmn2/PdfDing/pull/248/commits/8f6900dddd1dbbe1a1024a484f63b792dd022f99.patch?full_index=1";
+## `nixpkgs-review` result
 
-It is discouraged and this anti pattern should have been caught in review
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489388`
+Commit: [`a44d248227a98858228dca9be0ddd098e15b52f9`](https://github.com/NixOS/nixpkgs/commit/a44d248227a98858228dca9be0ddd098e15b52f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a44d248227a98858228dca9be0ddd098e15b52f9..pull/489388/head))
+Merge: [`55d8a6dce93a6a0177d87189ad41de3c9ae32ed2`](https://github.com/NixOS/nixpkgs/commit/55d8a6dce93a6a0177d87189ad41de3c9ae32ed2)
+
+Logs: https://github.com/vicgeentor/nixpkgs-review-gha/actions/runs/21905973494
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tdarr
+- tdarr-node
+- tdarr-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tdarr
+- tdarr-node
+- tdarr-server
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- tdarr
+- tdarr-node
+- tdarr-server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- tdarr
+- tdarr-node
+- tdarr-server
