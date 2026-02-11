@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossmacro-daemon: 0.9.6 -> 0.9.7
-Date: Wed, 11 Feb 2026 05:20:45 +0000
-Message-ID: <488937.c3882226443@nixpkgs.nixlore.dev>
-In-Reply-To: <488937@nixpkgs.nixlore.dev>
-References: <488937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossmacro: 0.9.6 -> 0.9.7
+Date: Wed, 11 Feb 2026 05:20:46 +0000
+Message-ID: <488938.c3882226575@nixpkgs.nixlore.dev>
+In-Reply-To: <488938@nixpkgs.nixlore.dev>
+References: <488938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488937#issuecomment-3882226443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488938#issuecomment-3882226575
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
