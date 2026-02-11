@@ -1,54 +1,48 @@
-From: "Robert Medeiros" <robert@crimeminister.org>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] overturemaps: 0.18.0 -> 0.19.0
-Date: Wed, 11 Feb 2026 02:08:26 +0000
-Message-ID: <489281.patch.4d082c7db04c@nixpkgs.nixlore.dev>
-In-Reply-To: <489281@nixpkgs.nixlore.dev>
-References: <489281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beancount-language-server: 1.4.1 -> 1.9.1
+Date: Wed, 11 Feb 2026 02:09:53 +0000
+Message-ID: <489282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489281/commits/4d082c7db04cae6c0e595cddbc0444a65fd2b78b
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489282
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/overturemaps/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+The naming scheme for the tags was changed, they are no longer prefixed with a v.
 
-diff --git a/pkgs/by-name/ov/overturemaps/package.nix b/pkgs/by-name/ov/overturemaps/package.nix
-index 1ebab5ccd797..2b84d362553b 100644
---- a/pkgs/by-name/ov/overturemaps/package.nix
-+++ b/pkgs/by-name/ov/overturemaps/package.nix
-@@ -6,22 +6,28 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "overturemaps";
--  version = "0.18.0";
-+  version = "0.19.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-D2WAeuwT0ujr30YiWlMuIM3oFohTrOBKdSlW6AL9BrA=";
-+    hash = "sha256-y91x+S6YKBldy7OWIXCJQ5HuR3KrFRdfBkfMmkaeXy8=";
-   };
- 
--  build-system = with python3Packages; [ poetry-core ];
-+  nativeBuildInputs = with python3Packages; [
-+    hatchling
-+  ];
- 
-   dependencies = with python3Packages; [
-     click
-+    geopandas
-+    numpy
-     pyarrow
-     shapely
-   ];
- 
-+  pythonImportsCheck = [ "overturemaps" ];
-+
-   meta = {
-     description = "Official command-line tool of the Overture Maps Foundation";
-     homepage = "https://overturemaps.org/";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489282
+base-commit: b794773062232510428b34828fe4f3f9232ba734
