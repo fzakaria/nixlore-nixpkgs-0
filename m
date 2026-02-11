@@ -1,27 +1,48 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] _7zz: 25.01 -> 26.00, enable asm, _7zip-zstd: init at 25.01-v1.5.7-R4
-Date: Wed, 11 Feb 2026 15:20:38 +0000
-Message-ID: <489204.rc2793887562@nixpkgs.nixlore.dev>
-In-Reply-To: <489204.rc2793798661@nixpkgs.nixlore.dev>
-References: <489204@nixpkgs.nixlore.dev> <489204.rc2793798661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picoleaf: init at 1.4.0
+Date: Wed, 11 Feb 2026 15:20:52 +0000
+Message-ID: <489436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489204#discussion_r2793887562
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489436
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ua/uasm/package.nix b/pkgs/by-name/ua/uasm/package.nix
-> @@ -1,57 +1,84 @@
-> [...]
-> +      if stdenv.hostPlatform.isWindows then
-> +        ''
-> +          install -Dm0755 DJGPPr/hjwasm.exe "$out/bin/hjwasm.exe"
-> +          install -Dm0755 DJGPPr/hjwasm.exe "$out/bin/uasm.exe"
-> +        ''
-> +      else
-> +        ''
-> +          install -Dt "$out/bin" -m0755 GccUnixR/uasm
+https://github.com/tessro/picoleaf
 
-The location and name of the build product differ entirely; it is not just a matter of suffixes.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489436
+base-commit: 733cb77c02998d649cc03007b0721ce95a172261
