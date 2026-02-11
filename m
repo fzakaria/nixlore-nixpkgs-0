@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turian" <turian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.integrations_github: 6.10.2 -> 6.11.0
-Date: Wed, 11 Feb 2026 16:32:21 +0000
-Message-ID: <489461.patch.fba7ca528c9a@nixpkgs.nixlore.dev>
-In-Reply-To: <489461@nixpkgs.nixlore.dev>
-References: <489461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 1.59.10 -> 1.81.2
+Date: Wed, 11 Feb 2026 16:33:21 +0000
+Message-ID: <489380.c3885572374@nixpkgs.nixlore.dev>
+In-Reply-To: <489380@nixpkgs.nixlore.dev>
+References: <489380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489461/commits/fba7ca528c9afdbbe875e2e857d1782eea5b4a29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489380#issuecomment-3885572374
+X-GitHub-Login: turian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SuperSandro2000 Good call — updated to v1.81.2 in the latest push, which is a big jump from v1.59.10.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 00652c48938f..6567aa32d1e2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -751,11 +751,11 @@
-     "vendorHash": null
-   },
-   "integrations_github": {
--    "hash": "sha256-WN8G05llSdh7IE7mJelrehTkNNtWBMG8Co/YLJUNLmk=",
-+    "hash": "sha256-qf6iGCGE5Hod5PEasxqjdMij+4DS5vDvaiPBKkeQOwU=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v6.10.2",
-+    "rev": "v6.11.0",
-     "spdx": "MIT",
-     "vendorHash": null
-   },
+I went with v1.81.2 rather than v1.81.7 because v1.81.3+ requires Go >= 1.25.6, which is still in staging-next (#480465). Happy to do a follow-up bump once that lands on master.
