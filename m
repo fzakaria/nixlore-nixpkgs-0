@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.19 -> 2.21.21
-Date: Wed, 11 Feb 2026 02:41:11 +0000
-Message-ID: <489290.c3881801020@nixpkgs.nixlore.dev>
-In-Reply-To: <489290@nixpkgs.nixlore.dev>
-References: <489290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.15 -> 0.1.18
+Date: Wed, 11 Feb 2026 02:41:58 +0000
+Message-ID: <489103.rc2791164833@nixpkgs.nixlore.dev>
+In-Reply-To: <489103.rc2788498851@nixpkgs.nixlore.dev>
+References: <489103@nixpkgs.nixlore.dev> <489103.rc2788498851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489290#issuecomment-3881801020
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489103#discussion_r2791164833
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+> @@ -11,16 +11,16 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "rumdl";
+> -  version = "0.1.15";
+> +  version = "0.1.16";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+I've updated the PR to https://github.com/rvben/rumdl/releases/tag/v0.1.18
