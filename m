@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdp-tools: 1.6.0 -> 1.6.1
-Date: Wed, 11 Feb 2026 15:21:52 +0000
-Message-ID: <489437.patch.3ec334383405@nixpkgs.nixlore.dev>
-In-Reply-To: <489437@nixpkgs.nixlore.dev>
-References: <489437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uasm: fix building with gcc > 13
+Date: Wed, 11 Feb 2026 15:22:08 +0000
+Message-ID: <489125.r3785498744@nixpkgs.nixlore.dev>
+In-Reply-To: <489125@nixpkgs.nixlore.dev>
+References: <489125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489437/commits/3ec334383405104d9c4587943eca69e3930c560e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489125#pullrequestreview-3785498744
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdp-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
-index 3607ae911ad9..d588642cddc1 100644
---- a/pkgs/by-name/xd/xdp-tools/package.nix
-+++ b/pkgs/by-name/xd/xdp-tools/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdp-tools";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "xdp-project";
-     repo = "xdp-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Smu93zwZN2jn9bLkVRpyubqTUh8VnVFMGqzc9myryLU=";
-+    hash = "sha256-KIUuAaWmU5BsmLsp8T3S2hSF4p7BJ506luS82RpmOKs=";
-   };
- 
-   outputs = [
+## `nixpkgs-review` result for [#489125](https://github.com/NixOS/nixpkgs/pull/489125)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489125`
+Commit: [`be2dd70ac898abc6a8f27bcff998e03b3be7ad70`](https://github.com/NixOS/nixpkgs/commit/be2dd70ac898abc6a8f27bcff998e03b3be7ad70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be2dd70ac898abc6a8f27bcff998e03b3be7ad70..pull/489125/head))
+Merge: [`1d4a28c5c4ab0188e4aa2f71e5e1ae0cfa65ffd8`](https://github.com/NixOS/nixpkgs/commit/1d4a28c5c4ab0188e4aa2f71e5e1ae0cfa65ffd8)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/21910664565
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uasm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uasm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
+
+Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
