@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: 1.51.0 -> 1.52.0
-Date: Wed, 11 Feb 2026 05:47:20 +0000
-Message-ID: <489326.patch.a2373f597cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <489326@nixpkgs.nixlore.dev>
-References: <489326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] _7zz: 25.01 -> 26.00, enable asm, _7zip-zstd: init at 25.01-v1.5.7-R4
+Date: Wed, 11 Feb 2026 05:49:58 +0000
+Message-ID: <489204.c3882315868@nixpkgs.nixlore.dev>
+In-Reply-To: <489204@nixpkgs.nixlore.dev>
+References: <489204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489326/commits/a2373f597cd875b1e203943e2935c4abb4ca095a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489204#issuecomment-3882315868
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libuv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
-index b5eab694e9f0..c8da6b259ed3 100644
---- a/pkgs/by-name/li/libuv/package.nix
-+++ b/pkgs/by-name/li/libuv/package.nix
-@@ -24,14 +24,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.51.0";
-+  version = "1.52.0";
-   pname = "libuv";
- 
-   src = fetchFromGitHub {
-     owner = "libuv";
-     repo = "libuv";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ayTk3qkeeAjrGj5ab7wF7vpWI8XWS1EeKKUqzaD/LY0=";
-+    hash = "sha256-WyIBJjxsGo1sSjmbM1zRBF2cR97n6iSBK12FGbg73n0=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489204 -p _7zz -p _7zip-zstd -p _7zip-zstd-rar`
+Commit: [`471fd1d080e893e8763429286b8c0c35665a86a9`](https://github.com/NixOS/nixpkgs/commit/471fd1d080e893e8763429286b8c0c35665a86a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/471fd1d080e893e8763429286b8c0c35665a86a9..pull/489204/head))
+Merge: [`e1842d9e748aa3a37d4258abf9a1dfd94e2f83a5`](https://github.com/NixOS/nixpkgs/commit/e1842d9e748aa3a37d4258abf9a1dfd94e2f83a5)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/21893504343
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- _7zip-zstd
+- _7zip-zstd-rar
+- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
+- _7zip-zstd.doc (_7zip-zstd.doc.doc)
+- _7zz
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- _7zip-zstd
+- _7zip-zstd-rar
+- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
+- _7zip-zstd.doc (_7zip-zstd.doc.doc)
+- _7zz
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- _7zip-zstd
+- _7zip-zstd-rar
+- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
+- _7zip-zstd.doc (_7zip-zstd.doc.doc)
+- _7zz
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- _7zip-zstd
+- _7zip-zstd-rar
+- _7zip-zstd-rar.doc (_7zip-zstd-rar.doc.doc)
+- _7zip-zstd.doc (_7zip-zstd.doc.doc)
+- _7zz
