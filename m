@@ -1,39 +1,38 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] perlPackages.JSON: fix cross build
-Date: Wed, 11 Feb 2026 11:09:17 +0000
-Message-ID: <489386.patch.a34ef0b0a105@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nixbit: 0.6.2 -> 0.6.3
+Date: Wed, 11 Feb 2026 11:09:18 +0000
+Message-ID: <489386.patch.c74c4e67cc3f@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/a34ef0b0a105671c72c7813212d86cd209ea311a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/c74c4e67cc3ff300d8e56d70d874604a8f01b5a2
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix cross build by forcing the core provided JSON::PP backend. Also
-remove cross related Makefile.PL patch that is no longer needed.
 ---
- pkgs/top-level/perl-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nixbit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 968612bf3171..e15319aa85d9 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18100,9 +18100,12 @@ with self;
-       url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.10.tar.gz";
-       hash = "sha256-34tRQ9mn3pnEe1XxoXC9H2n3EZNcGGptwKtW3QV1jjU=";
-     };
--    # Do not abort cross-compilation on failure to load native JSON module into host perl
-+    # Force core provided JSON::PP backend when cross building since dynamic
-+    # loading attempts of other backends presumably fail
-     preConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
--      substituteInPlace Makefile.PL --replace "exit 0;" ""
-+      substituteInPlace lib/JSON.pm \
-+        --replace-fail 'my $backend = exists $ENV{PERL_JSON_BACKEND} ? $ENV{PERL_JSON_BACKEND} : 1;' \
-+                       'my $backend = "JSON::PP";'
-     '';
-     buildInputs = [ TestPod ];
-     meta = {
+diff --git a/pkgs/by-name/ni/nixbit/package.nix b/pkgs/by-name/ni/nixbit/package.nix
+index 70b75a5e6b75..533f5196db13 100644
+--- a/pkgs/by-name/ni/nixbit/package.nix
++++ b/pkgs/by-name/ni/nixbit/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nixbit";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "pbek";
+     repo = "nixbit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Vbv6+d0jUNxI7TP06vIey3a7fCzX/jgnNJZ18ntBN2k=";
++    hash = "sha256-wh7pXUinqjlNA2gGbxY/48f4yScqWqQTWF9SIPOz3/w=";
+   };
+ 
+   nativeBuildInputs = [
