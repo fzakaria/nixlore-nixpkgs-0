@@ -1,49 +1,32 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kmscon: 9.3.1 -> 9.3.2, nixos/kmscon: run agetty under kmscon
-Date: Wed, 11 Feb 2026 16:58:23 +0000
-Message-ID: <489469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/neovim: update treesitter section
+Date: Wed, 11 Feb 2026 16:58:24 +0000
+Message-ID: <489421.rc2794417431@nixpkgs.nixlore.dev>
+In-Reply-To: <489421.patch.5ad3a9556252@nixpkgs.nixlore.dev>
+References: <489421@nixpkgs.nixlore.dev> <489421.patch.5ad3a9556252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489469
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489421#discussion_r2794417431
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on #490911.
-Cherry-picked from NixOS/nixpkgs#391574.
-Closes #385497 and #391574.
-## Things done
+> diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+> @@ -124,10 +124,36 @@ To update these packages, you should use the lua updater rather than vim's.
+> [...]
+> -poorly on NixOS.  Instead, to install the `nvim-treesitter` plugins with a set
+> -of precompiled grammars, you can use the `nvim-treesitter.withPlugins` function:
+> +[Treesitter](https://tree-sitter.github.io/) provides syntax parsing for Neovim, enabling features like:
+> +
+> +- Advanced syntax highlighting
+> +- Code folding
+> +- Indentation
+> +- ...and more
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+It doesn't look good in the result file, I'd avoid lists here
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/489469
-base-commit: 9cf7092bdd603554bd8b63c216e8943cf9b12512
+https://github.com/user-attachments/assets/d2220cb0-85ce-4a60-9ee7-23d5d2340845
+```suggestion
+[Treesitter](https://tree-sitter.github.io/) provides syntax parsing for Neovim, enabling features like: Advanced syntax highlighting, Code folding, Indentation and more
+```
