@@ -1,101 +1,91 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] doc: update vmTools documentation based on the newly added disk images
-Date: Wed, 11 Feb 2026 11:08:56 +0000
-Message-ID: <489386.patch.0f6e482a7fae@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] vmTools: use AlmaLinux vault URLs for stable package lists
+Date: Wed, 11 Feb 2026 11:08:57 +0000
+Message-ID: <489386.patch.60e98283d2e3@nixpkgs.nixlore.dev>
 In-Reply-To: <489386@nixpkgs.nixlore.dev>
 References: <489386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/0f6e482a7faeccea25bdf5b8b858ba92c9ded145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489386/commits/60e98283d2e33d2f24e2a238d7f677b306020979
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/build-helpers/special/vm-tools.section.md | 46 +++++++++----------
- 1 file changed, 23 insertions(+), 23 deletions(-)
+The repo.almalinux.org URLs are rolling and change with each minor
+release, causing hash mismatches. Switch to vault.almalinux.org which
+provides stable URLs for specific versions.
 
-diff --git a/doc/build-helpers/special/vm-tools.section.md b/doc/build-helpers/special/vm-tools.section.md
-index 142093274987..4e4de3e85b54 100644
---- a/doc/build-helpers/special/vm-tools.section.md
-+++ b/doc/build-helpers/special/vm-tools.section.md
-@@ -92,14 +92,14 @@ Generate a script that can be used to run an interactive session in the given im
+- alma9x86_64: use vault 9.6
+- alma10x86_64: use vault 10.0
+---
+ pkgs/build-support/vm/default.nix | 34 ++++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index fdce25d41ae0..4f9b1b8217cd 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1164,22 +1164,24 @@ let
+       unifiedSystemDir = true;
+     };
  
- ### Examples {#vm-tools-makeImageTestScript-examples}
++    # AlmaLinux's repo.almalinux.org URLs are rolling and change with each minor release.
++    # We use vault.almalinux.org instead, which provides stable URLs for specific versions.
+     alma9x86_64 = {
+-      name = "alma-9-x86_64";
+-      fullName = "AlmaLinux 9 (x86_64)";
++      name = "alma-9.6-x86_64";
++      fullName = "AlmaLinux 9.6 (x86_64)";
+       packagesLists = [
+         (fetchurl {
+-          url = "https://repo.almalinux.org/almalinux/9/BaseOS/x86_64/os/repodata/e7e7e537062ffd6778b5190b7b6785086efab6647401014d1985c10a0d3de609-primary.xml.gz";
+-          hash = "sha256-5+flNwYv/Wd4tRkLe2eFCG76tmR0AQFNGYXBCg095gk=";
++          url = "https://vault.almalinux.org/9.6/BaseOS/x86_64/os/repodata/26d6cf944c86ef850773e61919e892a375ff10bb2254003e1d71673db9900b07-primary.xml.gz";
++          hash = "sha256-JtbPlEyG74UHc+YZGeiSo3X/ELsiVAA+HXFnPbmQCwc=";
+         })
+         (fetchurl {
+-          url = "https://repo.almalinux.org/almalinux/9/AppStream/x86_64/os/repodata/e61f480b84cb0a671452c21cbd52930a6fa111e7fb3407ed75cabff71c1a07b7-primary.xml.gz";
+-          hash = "sha256-5h9IC4TLCmcUUsIcvVKTCm+hEef7NAftdcq/9xwaB7c=";
++          url = "https://vault.almalinux.org/9.6/AppStream/x86_64/os/repodata/afb5d18b78d819d826d3d0e32ba439da7b9e0fd91d726dd833366496b1b8ca20-primary.xml.gz";
++          hash = "sha256-r7XRi3jYGdgm09DjK6Q52nueD9kdcm3YMzZklrG4yiA=";
+         })
+       ];
+       urlPrefixes = [
+-        "https://repo.almalinux.org/almalinux/9/BaseOS/x86_64/os"
+-        "https://repo.almalinux.org/almalinux/9/AppStream/x86_64/os"
++        "https://vault.almalinux.org/9.6/BaseOS/x86_64/os"
++        "https://vault.almalinux.org/9.6/AppStream/x86_64/os"
+       ];
+       archs = [
+         "noarch"
+@@ -1192,21 +1194,21 @@ let
+     };
  
--Create a script for running a Fedora 27 VM:
-+Create a script for running a Fedora 43 VM:
- ```nix
--{ pkgs }: with pkgs; with vmTools; makeImageTestScript diskImages.fedora27x86_64
-+{ pkgs }: pkgs.vmTools.makeImageTestScript pkgs.vmTools.diskImages.fedora43x86_64
- ```
- 
--Create a script for running an Ubuntu 20.04 VM:
-+Create a script for running an Ubuntu 24.04 VM:
- ```nix
--{ pkgs }: with pkgs; with vmTools; makeImageTestScript diskImages.ubuntu2004x86_64
-+{ pkgs }: pkgs.vmTools.makeImageTestScript pkgs.vmTools.diskImages.ubuntu2404x86_64
- ```
- 
- ## `vmTools.diskImageFuns` {#vm-tools-diskImageFuns}
-@@ -109,30 +109,32 @@ A set of functions that build a predefined set of minimal Linux distributions im
- ### Images {#vm-tools-diskImageFuns-images}
- 
- * Fedora
--  * `fedora26x86_64`
--  * `fedora27x86_64`
--* CentOS
--  * `centos6i386`
--  * `centos6x86_64`
--  * `centos7x86_64`
-+  * `fedora42x86_64`
-+  * `fedora43x86_64`
-+* CentOS Stream
-+  * `centosStream9x86_64`
-+  * `centosStream10x86_64`
-+* Rocky Linux
-+  * `rocky9x86_64`
-+  * `rocky10x86_64`
-+* AlmaLinux
-+  * `alma9x86_64`
-+  * `alma10x86_64`
-+* Oracle Linux
-+  * `oracle9x86_64`
-+* Amazon Linux
-+  * `amazon2023x86_64`
- * Ubuntu
--  * `ubuntu1404i386`
--  * `ubuntu1404x86_64`
--  * `ubuntu1604i386`
--  * `ubuntu1604x86_64`
--  * `ubuntu1804i386`
--  * `ubuntu1804x86_64`
--  * `ubuntu2004i386`
--  * `ubuntu2004x86_64`
-   * `ubuntu2204i386`
-   * `ubuntu2204x86_64`
-+  * `ubuntu2404x86_64`
- * Debian
--  * `debian10i386`
--  * `debian10x86_64`
-   * `debian11i386`
-   * `debian11x86_64`
-   * `debian12i386`
-   * `debian12x86_64`
-+  * `debian13i386`
-+  * `debian13x86_64`
- 
- ### Attributes {#vm-tools-diskImageFuns-attributes}
- 
-@@ -144,9 +146,7 @@ A set of functions that build a predefined set of minimal Linux distributions im
- 8GiB image containing Firefox in addition to the default packages:
- ```nix
- { pkgs }:
--with pkgs;
--with vmTools;
--diskImageFuns.ubuntu2004x86_64 {
-+pkgs.vmTools.diskImageFuns.ubuntu2404x86_64 {
-   extraPackages = [ "firefox" ];
-   size = 8192;
- }
+     alma10x86_64 = {
+-      name = "alma-10-x86_64";
+-      fullName = "AlmaLinux 10 (x86_64)";
++      name = "alma-10.0-x86_64";
++      fullName = "AlmaLinux 10.0 (x86_64)";
+       packagesLists = [
+         (fetchurl {
+-          url = "https://repo.almalinux.org/almalinux/10/BaseOS/x86_64/os/repodata/e0a4a18c4f302fa3188b757197b81d606199eccddd8480602c378def572fabbf-primary.xml.gz";
+-          hash = "sha256-4KShjE8wL6MYi3Vxl7gdYGGZ7M3dhIBgLDeN71cvq78=";
++          url = "https://vault.almalinux.org/10.0/BaseOS/x86_64/os/repodata/4d88695fa7ccb6298897fa9682ac1ded4628df342ffe08312846225e4469e3e4-primary.xml.gz";
++          hash = "sha256-TYhpX6fMtimIl/qWgqwd7UYo3zQv/ggxKEYiXkRp4+Q=";
+         })
+         (fetchurl {
+-          url = "https://repo.almalinux.org/almalinux/10/AppStream/x86_64/os/repodata/fb3e7acc93f1b0969c3c00dc3bc4364d4f5837d11274cae650c34cf71c0f80ae-primary.xml.gz";
+-          hash = "sha256-+z56zJPxsJacPADcO8Q2TU9YN9ESdMrmUMNM9xwPgK4=";
++          url = "https://vault.almalinux.org/10.0/AppStream/x86_64/os/repodata/11ac32065bae6f2c2451803458690fc550e79f93a4ea9f438930f0c228964791-primary.xml.gz";
++          hash = "sha256-EawyBluubywkUYA0WGkPxVDnn5Ok6p9DiTDwwiiWR5E=";
+         })
+       ];
+       urlPrefixes = [
+-        "https://repo.almalinux.org/almalinux/10/BaseOS/x86_64/os"
+-        "https://repo.almalinux.org/almalinux/10/AppStream/x86_64/os"
++        "https://vault.almalinux.org/10.0/BaseOS/x86_64/os"
++        "https://vault.almalinux.org/10.0/AppStream/x86_64/os"
+       ];
+       archs = [
+         "noarch"
