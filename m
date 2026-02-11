@@ -1,47 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.libpysal:_4.13.0_=E2=86=92_4.14.1?=
-Date: Wed, 11 Feb 2026 18:26:21 +0000
-Message-ID: <489494@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.libpysal:_4.13.0_=E2=86=92_4.14.1?=
+Date: Wed, 11 Feb 2026 18:26:22 +0000
+Message-ID: <489494.patch.4c839045799c@nixpkgs.nixlore.dev>
+In-Reply-To: <489494@nixpkgs.nixlore.dev>
+References: <489494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489494/commits/4c839045799cf94db35055ca2729d2999ddd5d25
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pysal/libpysal/releases
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489494
-base-commit: 8bf3d93e95ff34696dc320ec0ad8d7dfef0311ae
+ pkgs/development/python-modules/libpysal/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libpysal/default.nix b/pkgs/development/python-modules/libpysal/default.nix
+index e3b11918a3cf..100f35e1f62d 100644
+--- a/pkgs/development/python-modules/libpysal/default.nix
++++ b/pkgs/development/python-modules/libpysal/default.nix
+@@ -8,6 +8,7 @@
+   fiona,
+   geodatasets,
+   geopandas,
++  jinja2,
+   numpy,
+   packaging,
+   pandas,
+@@ -21,14 +22,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "libpysal";
+-  version = "4.13.0";
++  version = "4.14.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pysal";
+     repo = "libpysal";
+     tag = "v${version}";
+-    hash = "sha256-lUaSUNNT2alfbBOjo59Dbjc3Yrkim3ZQHdLbxdrhDFw=";
++    hash = "sha256-epwviJtQ97MxUA4Gpw6SJceCdBPFXnZBF13A1HiJcOo=";
+   };
+ 
+   build-system = [ setuptools-scm ];
+@@ -37,6 +38,7 @@ buildPythonPackage rec {
+     beautifulsoup4
+     fiona
+     geopandas
++    jinja2
+     numpy
+     packaging
+     pandas
