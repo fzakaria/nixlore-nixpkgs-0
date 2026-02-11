@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtconsole: 5.7.0 -> 5.7.1
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-vision: 3.12.0 -> 3.12.1
 Date: Wed, 11 Feb 2026 23:08:11 +0000
-Message-ID: <489316.merged.1770851291@nixpkgs.nixlore.dev>
-In-Reply-To: <489316@nixpkgs.nixlore.dev>
-References: <489316@nixpkgs.nixlore.dev>
+Message-ID: <489317.merged.1770851291@nixpkgs.nixlore.dev>
+In-Reply-To: <489317@nixpkgs.nixlore.dev>
+References: <489317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489317
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd851fda155de489b11ec9761d1e974886cf9f12.
+Merged into master as 5126ce77bc40b09066d8af6dc5fe904e724ee28c.
