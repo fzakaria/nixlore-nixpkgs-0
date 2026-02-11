@@ -1,18 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3.pkgs.beets: 2.5.1 -> 2.6.2
-Date: Wed, 11 Feb 2026 07:33:39 +0000
-Message-ID: <488255.c3882814353@nixpkgs.nixlore.dev>
-In-Reply-To: <488255@nixpkgs.nixlore.dev>
-References: <488255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2026-01-31 -> 0-unstable-2026-02-07
+Date: Wed, 11 Feb 2026 07:40:23 +0000
+Message-ID: <488458.merged.1770795623@nixpkgs.nixlore.dev>
+In-Reply-To: <488458@nixpkgs.nixlore.dev>
+References: <488458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488255#issuecomment-3882814353
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488458
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, this update should fix the Spotify plugin, which is broken on 2.5.1.
-
-- https://github.com/beetbox/beets/issues/6270
-- https://github.com/beetbox/beets/pull/6271
+Merged into release-25.11 as 3a19034d5bede15f7be8236ab0e94520913f936f.
