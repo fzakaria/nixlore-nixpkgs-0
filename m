@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovistovis" <lovistovis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.6.41 -> 0.6.42
-Date: Thu, 12 Feb 2026 02:19:18 +0000
-Message-ID: <489621.patch.c76e6677cd8c@nixpkgs.nixlore.dev>
-In-Reply-To: <489621@nixpkgs.nixlore.dev>
-References: <489621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpvScripts.mpv-sub-select: init at 0-unstable-2025-04-04
+Date: Thu, 12 Feb 2026 02:22:45 +0000
+Message-ID: <489622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489621/commits/c76e6677cd8ccfc4b8f148a9c0130315565b5efc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489622
+X-GitHub-Login: lovistovis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-hack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# Description of changes
+Add new derivation mpvScripts.mpv-sub-select with myself as contributor
 
-diff --git a/pkgs/by-name/ca/cargo-hack/package.nix b/pkgs/by-name/ca/cargo-hack/package.nix
-index 68c58c09f016..66aa21aa6bdd 100644
---- a/pkgs/by-name/ca/cargo-hack/package.nix
-+++ b/pkgs/by-name/ca/cargo-hack/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-hack";
--  version = "0.6.41";
-+  version = "0.6.42";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-JfYsMlu+eYZvQ5HtAIhJ/y33BNkdj9LvQeSJUVL5F7Y=";
-+    hash = "sha256-ebKnXTEWROIy4MREcBQ+ahbQoQZCSttiCMrgW+/buj4=";
-   };
- 
--  cargoHash = "sha256-fC9EUu0j/M2dfpFS5Th2pqveFia+lSEtQdaH6Xv32ww=";
-+  cargoHash = "sha256-4Vg0JD2FeZV8SiD5Kzg1KLkPnQ20NVlkbiguwbpYip8=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+## Notes
+Usage requires a config file at `~/.config/mpv/scripts-opts/sub-select.json`. This location can be changed using home-manager with `programs.mpv.scriptsOpts.sub_select.config = "path/to/config/dir/"`. The upstream project contains a default `sub-select.json`. Should this be placed at the default location somehow or is that up to home-manager/equivalent?
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (has no binaries)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489622
+base-commit: a0809b5f35d2015a4ce34f115d7d68c99936e550
