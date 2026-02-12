@@ -1,15 +1,15 @@
-From: "felix-hedenstrom" <felix-hedenstrom@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Intune 1.2511.11
-Date: Thu, 12 Feb 2026 12:27:23 +0000
-Message-ID: <488693.closed.1770899243@nixpkgs.nixlore.dev>
-In-Reply-To: <488693@nixpkgs.nixlore.dev>
-References: <488693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.ghc: 9.4 -> 9.12
+Date: Thu, 12 Feb 2026 12:27:43 +0000
+Message-ID: <488658.merged.1770899263@nixpkgs.nixlore.dev>
+In-Reply-To: <488658@nixpkgs.nixlore.dev>
+References: <488658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488693
-X-GitHub-Login: felix-hedenstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488658
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9ae96f2f36c46929ca4bcfdfba2cb0d435d9d175.
