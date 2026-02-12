@@ -1,46 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] nsis: move env variable(s) into env for structuredAttrs
-Date: Thu, 12 Feb 2026 10:22:14 +0000
-Message-ID: <489749.patch.b26df2318580@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] nushell-plugin-bson: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:22:15 +0000
+Message-ID: <489749.patch.4035071b0bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <489749@nixpkgs.nixlore.dev>
 References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/b26df2318580c59dc700e6ff6b9ebc7b5b32265b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/4035071b0bd2d608139c128b34dda970f3b9bcd1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ns/nsis/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/nu/nushell-plugin-bson/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ns/nsis/package.nix b/pkgs/by-name/ns/nsis/package.nix
-index 172d5d0459a5..05e25a5ed97d 100644
---- a/pkgs/by-name/ns/nsis/package.nix
-+++ b/pkgs/by-name/ns/nsis/package.nix
-@@ -32,14 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ scons ];
-   buildInputs = [ zlib ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+diff --git a/pkgs/by-name/nu/nushell-plugin-bson/package.nix b/pkgs/by-name/nu/nushell-plugin-bson/package.nix
+index d0208edde789..df0ab8b9d969 100644
+--- a/pkgs/by-name/nu/nushell-plugin-bson/package.nix
++++ b/pkgs/by-name/nu/nushell-plugin-bson/package.nix
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     llvmPackages.libclang
+   ];
  
--  CPPPATH = symlinkJoin {
--    name = "nsis-includes";
--    paths = [ zlib.dev ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
--  };
-+  env = {
-+    CPPPATH = symlinkJoin {
-+      name = "nsis-includes";
-+      paths = [ zlib.dev ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+    };
+-  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
++  env.LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
  
--  LIBPATH = symlinkJoin {
--    name = "nsis-libs";
--    paths = [ zlib ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+    LIBPATH = symlinkJoin {
-+      name = "nsis-libs";
-+      paths = [ zlib ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+    };
-   };
- 
-   sconsFlags = [
+   passthru.update-script = nix-update-script { };
+   meta = {
