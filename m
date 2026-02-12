@@ -1,37 +1,51 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixosTests.prometheus-exporters.bind: check bind_up metric
-Date: Thu, 12 Feb 2026 00:20:23 +0000
-Message-ID: <489588.patch.f9e4559b7738@nixpkgs.nixlore.dev>
-In-Reply-To: <489588@nixpkgs.nixlore.dev>
-References: <489588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0523fe3-unstable-2026-01-25 -> 896355b-unstable-2026-02-07
+Date: Thu, 12 Feb 2026 00:23:34 +0000
+Message-ID: <489581.c3887959553@nixpkgs.nixlore.dev>
+In-Reply-To: <489581@nixpkgs.nixlore.dev>
+References: <489581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489588/commits/f9e4559b773822abfa1c3a8decc9377144aa3bb2
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489581#issuecomment-3887959553
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check for 'bind_up 1' instead of 'bind_query_recursions_total 0'.
+## `nixpkgs-review` result
 
-The bind_query_recursions_total metric is only emitted when there have
-been recursive queries. In a fresh BIND instance with no traffic, this
-counter doesn't exist. The bind_up metric reliably indicates that the
-exporter successfully connected to BIND's statistics channel.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489581`
+Commit: [`cf5e25a91a49cc75aab88fd0e6e79dbe739fe617`](https://github.com/NixOS/nixpkgs/commit/cf5e25a91a49cc75aab88fd0e6e79dbe739fe617) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf5e25a91a49cc75aab88fd0e6e79dbe739fe617..pull/489581/head))
+Merge: [`27dfb50571a1ab394f90155cc78987474ea4c5ce`](https://github.com/NixOS/nixpkgs/commit/27dfb50571a1ab394f90155cc78987474ea4c5ce)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/21928022136
+
 ---
- nixos/tests/prometheus-exporters.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 6383f1b54cfd..3f8d5fa61110 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -108,7 +108,7 @@ let
-           wait_for_unit("prometheus-bind-exporter.service")
-           wait_for_open_port(9119)
-           succeed(
--              "curl -sSf http://localhost:9119/metrics | grep 'bind_query_recursions_total 0'"
-+              "curl -sSf http://localhost:9119/metrics | grep 'bind_up 1'"
-           )
-         '';
-       };
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
