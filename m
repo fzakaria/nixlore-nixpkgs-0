@@ -1,25 +1,17 @@
-From: "Cairnstew" <Cairnstew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] generate-answer-file: init at 2.2
-Date: Thu, 12 Feb 2026 19:57:05 +0000
-Message-ID: <489390.c3893085291@nixpkgs.nixlore.dev>
-In-Reply-To: <489390@nixpkgs.nixlore.dev>
-References: <489390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 6.18 -> 6.19
+Date: Thu, 12 Feb 2026 20:00:29 +0000
+Message-ID: <489546.c3893100154@nixpkgs.nixlore.dev>
+In-Reply-To: <489546@nixpkgs.nixlore.dev>
+References: <489546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489390#issuecomment-3893085291
-X-GitHub-Login: Cairnstew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489546#issuecomment-3893100154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got there in the end.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```console
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/489390
---------- Report for 'x86_64-linux' ---------
-1 package built:
-generate-answer-file
-```
-
-Only 2 commits, and got rid of the co-authoring commits.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2800
