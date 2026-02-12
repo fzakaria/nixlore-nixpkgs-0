@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] mediainfo: 25.10 -> 26.01
-Date: Thu, 12 Feb 2026 12:03:33 +0000
-Message-ID: <489768.patch.e958308ebcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] limine: 10.6.6 -> 10.7.0
+Date: Thu, 12 Feb 2026 12:03:34 +0000
+Message-ID: <489768.patch.eabee7d804c2@nixpkgs.nixlore.dev>
 In-Reply-To: <489768@nixpkgs.nixlore.dev>
 References: <489768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489768/commits/e958308ebcc4722c789367703efd7786638357e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489768/commits/eabee7d804c2c4328b5d65162f1550cde3940bf6
 X-GitHub-Login: dbeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://codeberg.org/Limine/Limine/releases/tag/v10.7.0
+Diff: https://codeberg.org/Limine/Limine/compare/v10.6.6...v10.7.0
 ---
- pkgs/by-name/me/mediainfo/package.nix | 4 ++--
+ pkgs/by-name/li/limine/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/mediainfo/package.nix b/pkgs/by-name/me/mediainfo/package.nix
-index dd9f50623d80..07f6a45dd05a 100644
---- a/pkgs/by-name/me/mediainfo/package.nix
-+++ b/pkgs/by-name/me/mediainfo/package.nix
-@@ -11,11 +11,11 @@
- 
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index 547fb8c08d5f..442f393016f8 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -47,14 +47,14 @@ in
+ # as bootloader for various platforms and corresponding binary and helper files.
  stdenv.mkDerivation (finalAttrs: {
-   pname = "mediainfo";
--  version = "25.10";
-+  version = "26.01";
+   pname = "limine";
+-  version = "10.6.6";
++  version = "10.7.0";
  
+   # We don't use the Git source but the release tarball, as the source has a
+   # `./bootstrap` script performing network access to download resources.
+   # Packaging that in Nix is very cumbersome.
    src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${finalAttrs.version}/mediainfo_${finalAttrs.version}.tar.xz";
--    hash = "sha256-NmsyUQGrGppO55+9uOPdnni8wKIcD5sZZjE6rtPTNQI=";
-+    hash = "sha256-FQZWytiO9O+k6Cmc/CTZt6cjVFdqaTSZIFiKzuLMPHY=";
+     url = "https://codeberg.org/Limine/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-xU0uygvqeWfsy5FsYQQAEwc0H15j8amW0097Fojw1DM=";
++    hash = "sha256-1gwgzyISeOj4QE8hZ/KDCVW8qCQYvpQE6lf/N1jt0J4=";
    };
  
-   nativeBuildInputs = [
+   enableParallelBuilding = true;
