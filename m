@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltatouch: 2.25.1 -> 2.35.0
-Date: Thu, 12 Feb 2026 03:21:51 +0000
-Message-ID: <489327.merged.1770866511@nixpkgs.nixlore.dev>
-In-Reply-To: <489327@nixpkgs.nixlore.dev>
-References: <489327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.15.4 -> 4.15.7
+Date: Thu, 12 Feb 2026 03:22:17 +0000
+Message-ID: <489314.c3888456989@nixpkgs.nixlore.dev>
+In-Reply-To: <489314@nixpkgs.nixlore.dev>
+References: <489314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489327
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489314#issuecomment-3888456989
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 377da054cf608f4e1be640466763fc77cd33bcfa.
+Maybe, I'll leave that to you. It is probably fine, I'm not familiar enough and haven't traced the failures to see which were already failing.
