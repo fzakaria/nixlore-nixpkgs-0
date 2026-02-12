@@ -1,15 +1,28 @@
-From: "nsrkn2n" <nsrkn2n@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ly-1.3.1
-Date: Thu, 12 Feb 2026 23:50:34 +0000
-Message-ID: <489922.c3894018693@nixpkgs.nixlore.dev>
-In-Reply-To: <489922@nixpkgs.nixlore.dev>
-References: <489922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
+Date: Thu, 12 Feb 2026 23:55:48 +0000
+Message-ID: <489829.rc2801601055@nixpkgs.nixlore.dev>
+In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
+References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489922#issuecomment-3894018693
-X-GitHub-Login: nsrkn2n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2801601055
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No it wasn't fixed, the build is still failing on my end and I'm on the unstable channel (using flakes).
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -0,0 +1,303 @@
+> [...]
+> +
+> +let
+> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+> +
+> +  # Pre-fetched dependencies for cmake FetchContent.
+> +  # These are copied into the source tree so cmake finds them locally
+> +  # instead of trying to download them (which fails in the sandbox).
+> +  cache = [
+
+PR is open: https://github.com/k2-fsa/sherpa-onnx/pull/3178
+Reference to the PR is added to the package.
