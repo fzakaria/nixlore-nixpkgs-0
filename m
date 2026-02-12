@@ -1,51 +1,17 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0523fe3-unstable-2026-01-25 -> 896355b-unstable-2026-02-07
-Date: Thu, 12 Feb 2026 00:23:34 +0000
-Message-ID: <489581.c3887959553@nixpkgs.nixlore.dev>
-In-Reply-To: <489581@nixpkgs.nixlore.dev>
-References: <489581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus-bind-exporter: 0.7.0 -> 0.8.0, bind: add json_c support
+Date: Thu, 12 Feb 2026 00:25:12 +0000
+Message-ID: <489588.r3788142814@nixpkgs.nixlore.dev>
+In-Reply-To: <489588@nixpkgs.nixlore.dev>
+References: <489588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489581#issuecomment-3887959553
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489588#pullrequestreview-3788142814
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 489581`
-Commit: [`cf5e25a91a49cc75aab88fd0e6e79dbe739fe617`](https://github.com/NixOS/nixpkgs/commit/cf5e25a91a49cc75aab88fd0e6e79dbe739fe617) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf5e25a91a49cc75aab88fd0e6e79dbe739fe617..pull/489581/head))
-Merge: [`27dfb50571a1ab394f90155cc78987474ea4c5ce`](https://github.com/NixOS/nixpkgs/commit/27dfb50571a1ab394f90155cc78987474ea4c5ce)
-
-Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/21928022136
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.fff-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.fff-nvim
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.fff-nvim
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.fff-nvim
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
