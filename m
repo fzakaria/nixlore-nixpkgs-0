@@ -1,59 +1,17 @@
-From: "noonamer" <github@mail.noonamer.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/cross-seed: allow null outputDir
-Date: Thu, 12 Feb 2026 17:04:23 +0000
-Message-ID: <489850.patch.f04ace391231@nixpkgs.nixlore.dev>
-In-Reply-To: <489850@nixpkgs.nixlore.dev>
-References: <489850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysofa: 1.3.3 -> 1.3.4
+Date: Thu, 12 Feb 2026 17:05:34 +0000
+Message-ID: <489847.r3792341202@nixpkgs.nixlore.dev>
+In-Reply-To: <489847@nixpkgs.nixlore.dev>
+References: <489847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489850/commits/f04ace3912319410bfa2abdb433a5843e8e8adcd
-X-GitHub-Login: NooNameR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489847#pullrequestreview-3792341202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/cross-seed.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/torrent/cross-seed.nix b/nixos/modules/services/torrent/cross-seed.nix
-index ed25edbb2f8c..2bf7da623370 100644
---- a/nixos/modules/services/torrent/cross-seed.nix
-+++ b/nixos/modules/services/torrent/cross-seed.nix
-@@ -105,7 +105,7 @@ in
-           };
- 
-           outputDir = mkOption {
--            type = types.path;
-+            type = types.nullOr types.path;
-             default = "${cfg.configDir}/output";
-             defaultText = "\${cfg.configDir}/output";
-             description = "Directory where cross-seed will place torrent files it finds.";
-@@ -193,7 +193,8 @@ in
-           inherit (cfg) group user;
-           mode = "700";
-         };
--
-+      }
-+      // lib.optionalAttrs (cfg.settings.outputDir != null) {
-         ${cfg.settings.outputDir}.d = {
-           inherit (cfg) group user;
-           mode = "750";
-@@ -222,7 +223,7 @@ in
-           LoadCredential = lib.mkIf (cfg.settingsFile != null) "secretSettingsFile:${cfg.settingsFile}";
- 
-           StateDirectory = "cross-seed";
--          ReadWritePaths = [ cfg.settings.outputDir ];
-+          ReadWritePaths = lib.optional (cfg.settings.outputDir != null) cfg.settings.outputDir;
-           ReadOnlyPaths = lib.optional (cfg.settings.torrentDir != null) cfg.settings.torrentDir;
-         };
- 
-@@ -231,7 +232,7 @@ in
-           RequiresMountsFor = lib.flatten [
-             cfg.settings.dataDirs
-             cfg.settings.linkDirs
--            cfg.settings.outputDir
-+            (lib.optional (cfg.settings.outputDir != null) cfg.settings.outputDir)
-           ];
-         };
-       };
+The PR's base branch is set to `master`, but this PR causes 5460 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
