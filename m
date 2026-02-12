@@ -1,28 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wit-bindgen: 0.52.0 -> 0.53.0
-Date: Thu, 12 Feb 2026 10:02:12 +0000
-Message-ID: <489680.c3889897526@nixpkgs.nixlore.dev>
-In-Reply-To: <489680@nixpkgs.nixlore.dev>
-References: <489680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.pymodbus: 3.11.4 -> 3.12.0
+Date: Thu, 12 Feb 2026 10:02:29 +0000
+Message-ID: <489713.c3889898853@nixpkgs.nixlore.dev>
+In-Reply-To: <489713@nixpkgs.nixlore.dev>
+References: <489713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489680#issuecomment-3889897526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489713#issuecomment-3889898853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xrelkd is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 489713`
+Commit: `8e15077c23f3349ab826c1b73782d73f9c7c3361`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-custom-components.solax_modbus
+- home-assistant-custom-components.systemair
+- python313Packages.pyiskra
+- python313Packages.pyiskra.dist
+- python313Packages.pymodbus
+- python313Packages.pymodbus.dist
+- python313Packages.pysmarty2
+- python313Packages.pysmarty2.dist
+- python313Packages.pystiebeleltron
+- python313Packages.pystiebeleltron.dist
+- python313Packages.python-dali
+- python313Packages.python-dali.dist
+- python314Packages.pyiskra
+- python314Packages.pyiskra.dist
+- python314Packages.pymodbus
+- python314Packages.pymodbus.dist
+- python314Packages.pysmarty2
+- python314Packages.pysmarty2.dist
+- python314Packages.pystiebeleltron
+- python314Packages.pystiebeleltron.dist
+- python314Packages.python-dali
+- python314Packages.python-dali.dist
+- tests.home-assistant-component-tests.iskra
+- tests.home-assistant-component-tests.modbus
+- tests.home-assistant-component-tests.smarty
+- tests.home-assistant-component-tests.stiebel_eltron
