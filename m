@@ -1,37 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/36] pspp: move env variable(s) into env for structuredAttrs
-Date: Thu, 12 Feb 2026 10:22:20 +0000
-Message-ID: <489749.patch.5c38443c1fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/36] smlpkg: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:22:21 +0000
+Message-ID: <489749.patch.e3cfdf4a5a82@nixpkgs.nixlore.dev>
 In-Reply-To: <489749@nixpkgs.nixlore.dev>
 References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/5c38443c1fd648e83ca3a73b6d8aec80ffbd0f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/e3cfdf4a5a82ad9f8e456006e53a248bb838c4ca
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/pspp/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/sm/smlpkg/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ps/pspp/package.nix b/pkgs/by-name/ps/pspp/package.nix
-index 3ef4dbbe2423..bb720dc07489 100644
---- a/pkgs/by-name/ps/pspp/package.nix
-+++ b/pkgs/by-name/ps/pspp/package.nix
-@@ -55,9 +55,11 @@ stdenv.mkDerivation rec {
-     iconv
-   ];
+diff --git a/pkgs/by-name/sm/smlpkg/package.nix b/pkgs/by-name/sm/smlpkg/package.nix
+index 5f9123f7a528..b5d66880f220 100644
+--- a/pkgs/by-name/sm/smlpkg/package.nix
++++ b/pkgs/by-name/sm/smlpkg/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ mlton ];
  
--  C_INCLUDE_PATH =
--    "${libxml2.dev}/include/libxml2/:" + lib.makeSearchPathOutput "dev" "include" buildInputs;
--  LIBRARY_PATH = lib.makeLibraryPath buildInputs;
-+  env = {
-+    C_INCLUDE_PATH =
-+      "${libxml2.dev}/include/libxml2/:" + lib.makeSearchPathOutput "dev" "include" buildInputs;
-+    LIBRARY_PATH = lib.makeLibraryPath buildInputs;
-+  };
+   # Set as an environment variable in all the phase scripts.
+-  MLCOMP = "mlton";
++  env.MLCOMP = "mlton";
  
-   doCheck = false;
- 
+   buildFlags = [ "all" ];
+   installFlags = [ "prefix=$(out)" ];
