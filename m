@@ -1,17 +1,15 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.37 -> 2.1.39
-Date: Thu, 12 Feb 2026 02:53:49 +0000
-Message-ID: <489406.r3788494429@nixpkgs.nixlore.dev>
-In-Reply-To: <489406@nixpkgs.nixlore.dev>
-References: <489406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.15.4 -> 4.15.7
+Date: Thu, 12 Feb 2026 02:55:21 +0000
+Message-ID: <489314.c3888386351@nixpkgs.nixlore.dev>
+In-Reply-To: <489314@nixpkgs.nixlore.dev>
+References: <489314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489406#pullrequestreview-3788494429
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489314#issuecomment-3888386351
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
+May not want to backport it, then. I've seen failing `deal` tests before with a z3 upgrade and I think they fixed it eventually...
