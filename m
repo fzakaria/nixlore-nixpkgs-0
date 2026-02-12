@@ -1,15 +1,19 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: disable auto update for extlib-1-7-7 and luv
-Date: Thu, 12 Feb 2026 09:38:04 +0000
-Message-ID: <489600.c3889786875@nixpkgs.nixlore.dev>
-In-Reply-To: <489600@nixpkgs.nixlore.dev>
-References: <489600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-expand: 1.0.119 -> 1.0.120
+Date: Thu, 12 Feb 2026 09:38:17 +0000
+Message-ID: <489627.r3789826625@nixpkgs.nixlore.dev>
+In-Reply-To: <489627@nixpkgs.nixlore.dev>
+References: <489627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489600#issuecomment-3889786875
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489627#pullrequestreview-3789826625
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wondering why the bump to luv is spam? https://github.com/NixOS/nixpkgs/pull/307255#pullrequestreview-2027640009
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
