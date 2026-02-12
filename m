@@ -1,21 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moderngl: fix darwin build
-Date: Thu, 12 Feb 2026 01:51:54 +0000
-Message-ID: <486759.c3888221069@nixpkgs.nixlore.dev>
-In-Reply-To: <486759@nixpkgs.nixlore.dev>
-References: <486759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: 16.28.0 -> 16.32.0
+Date: Thu, 12 Feb 2026 02:44:40 +0000
+Message-ID: <486814.merged.1770864280@nixpkgs.nixlore.dev>
+In-Reply-To: <486814@nixpkgs.nixlore.dev>
+References: <486814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486759#issuecomment-3888221069
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486814
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viraptor late, but: as far as I'm aware, the only things required for the job to enter the queue are
-* the "No PR failures" job must be green. (That job, in turn, requires all of the "PR / *" jobs other than "Bot" to succeed).
-* no merge conflicts[^1]
-
-As you have seen, there is no approval requirement.
-
-[^1]: This is actually not a given: a merge conflict can occur in the time between auto-merge being enabled and the PR otherwise being ready for merge.
+Merged into master as 449ee20537d49aa4fb865977da339ce2c5cb45ac.
