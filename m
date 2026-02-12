@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt720dw: init at 3.5.0-1
-Date: Thu, 12 Feb 2026 13:34:32 +0000
-Message-ID: <460141.c3891001223@nixpkgs.nixlore.dev>
-In-Reply-To: <460141@nixpkgs.nixlore.dev>
-References: <460141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamback: move to pkgs/by-name and modernize packaging
+Date: Thu, 12 Feb 2026 20:41:05 +0000
+Message-ID: <460487.closed.1770928865@nixpkgs.nixlore.dev>
+In-Reply-To: <460487@nixpkgs.nixlore.dev>
+References: <460487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460141#issuecomment-3891001223
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460487
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6400
+Closed without merging.
