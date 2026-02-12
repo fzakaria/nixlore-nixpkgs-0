@@ -1,31 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] intel-vaapi-driver: move env variable(s) into env for structuredAttrs
-Date: Thu, 12 Feb 2026 10:22:06 +0000
-Message-ID: <489749.patch.6ef37e78f833@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] lc3tools: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:22:07 +0000
+Message-ID: <489749.patch.3d2328c2e914@nixpkgs.nixlore.dev>
 In-Reply-To: <489749@nixpkgs.nixlore.dev>
 References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/6ef37e78f833fa6b4ae7c89f0b85846651d9f723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/3d2328c2e914af81d157531c8f3aea8fa04e1df0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intel-vaapi-driver/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/lc/lc3tools/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-vaapi-driver/package.nix b/pkgs/by-name/in/intel-vaapi-driver/package.nix
-index b461933e2d85..33f06004ae1b 100644
---- a/pkgs/by-name/in/intel-vaapi-driver/package.nix
-+++ b/pkgs/by-name/in/intel-vaapi-driver/package.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-   };
+diff --git a/pkgs/by-name/lc/lc3tools/package.nix b/pkgs/by-name/lc/lc3tools/package.nix
+index c9ef1484bb24..461a85ea2aea 100644
+--- a/pkgs/by-name/lc/lc3tools/package.nix
++++ b/pkgs/by-name/lc/lc3tools/package.nix
+@@ -41,10 +41,12 @@ stdenv.mkDerivation {
+     readline
+   ];
  
-   # Set the correct install path:
--  LIBVA_DRIVERS_PATH = "${placeholder "out"}/lib/dri";
-+  env.LIBVA_DRIVERS_PATH = "${placeholder "out"}/lib/dri";
+-  # lumetta published this a while ago but handrolled his configure
+-  # jank in the original packaging makes this necessary:
+-  LIBS = "${flex}/lib:${ncurses}/lib:${readline}/lib";
+-  INCLUDES = "${flex}/include:${ncurses}/include:${readline}/include";
++  env = {
++    # lumetta published this a while ago but handrolled his configure
++    # jank in the original packaging makes this necessary:
++    LIBS = "${flex}/lib:${ncurses}/lib:${readline}/lib";
++    INCLUDES = "${flex}/include:${ncurses}/include:${readline}/include";
++  };
  
-   postInstall = lib.optionalString enableHybridCodec ''
-     ln -s ${vaapi-intel-hybrid}/lib/dri/* $out/lib/dri/
+   # it doesn't take `--prefix`
+   prefixKey = "--installdir ";
