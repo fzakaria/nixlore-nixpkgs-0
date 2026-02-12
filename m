@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-relay: 0.65.3 -> 0.66.0
+Subject: [PATCH 1/1] netbird-management: 0.65.3 -> 0.66.0
 Date: Thu, 12 Feb 2026 13:45:41 +0000
-Message-ID: <489792.patch.fcb2b39e2f3f@nixpkgs.nixlore.dev>
-In-Reply-To: <489792@nixpkgs.nixlore.dev>
-References: <489792@nixpkgs.nixlore.dev>
+Message-ID: <489793.patch.364c73112268@nixpkgs.nixlore.dev>
+In-Reply-To: <489793@nixpkgs.nixlore.dev>
+References: <489793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489792/commits/fcb2b39e2f3f9506ef447eef19711581515a1a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489793/commits/364c73112268ee669c695e1c321cea38b9dcc470
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
