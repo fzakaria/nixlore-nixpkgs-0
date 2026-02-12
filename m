@@ -1,30 +1,21 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "llehouerou" <llehouerou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] factorio: 2.0.72 -> 2.0.73
-Date: Thu, 12 Feb 2026 09:18:44 +0000
-Message-ID: <489373.c3889692856@nixpkgs.nixlore.dev>
-In-Reply-To: <489373@nixpkgs.nixlore.dev>
-References: <489373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waves: init at 0.1.41
+Date: Thu, 12 Feb 2026 09:24:44 +0000
+Message-ID: <489484.c3889721753@nixpkgs.nixlore.dev>
+In-Reply-To: <489484@nixpkgs.nixlore.dev>
+References: <489484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489373#issuecomment-3889692856
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489484#issuecomment-3889721753
+X-GitHub-Login: llehouerou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the thorough review and testing on all platforms!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I've pushed an update (0.1.39 -> 0.1.41) that addresses everything:
 
-Command: `nixpkgs-review pr 489373`
-Commit: `9685e1407ac3ab772f8f6dfa75847d0dbf4b5cdb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- factorio (factorio-experimental)
-- factorio-demo (factorio-demo-experimental)
-- factorio-headless (factorio-headless-experimental)
-- factorio-space-age (factorio-space-age-experimental)
+- **`versionCheckHook`** added as requested
+- **Darwin tests disabled** (`doCheck = !stdenv.hostPlatform.isDarwin`) — the `modernc.org/libc` dependency (used by the pure-Go SQLite driver) panics when the macOS sandbox blocks access to `/etc/protocols`
+- **aarch64-linux build fixed** — `syscall.Dup2` doesn't exist on arm64 Linux (the kernel only implements `dup3`), replaced with `golang.org/x/sys/unix.Dup2` which handles the fallback automatically
