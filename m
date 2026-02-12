@@ -1,39 +1,36 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmysofa: 1.3.3 -> 1.3.4
-Date: Thu, 12 Feb 2026 17:00:41 +0000
-Message-ID: <489847.patch.6cb48beedbd0@nixpkgs.nixlore.dev>
-In-Reply-To: <489847@nixpkgs.nixlore.dev>
-References: <489847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi.pkgs.pulumiverse-talos: init at 0.7.1
+Date: Thu, 12 Feb 2026 17:00:58 +0000
+Message-ID: <489848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489847/commits/6cb48beedbd0d4faa894ba5232ff21b2fece10c9
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489848
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hoene/libmysofa/compare/v1.3.3...v1.3.4
----
- pkgs/by-name/li/libmysofa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A Pulumi resource provider for installing, bootstrapping, and managing clusters running [Talos Linux](https://talos.dev), a Kubernetes distribution.
 
-diff --git a/pkgs/by-name/li/libmysofa/package.nix b/pkgs/by-name/li/libmysofa/package.nix
-index b32265cc07a7..ae140ada101d 100644
---- a/pkgs/by-name/li/libmysofa/package.nix
-+++ b/pkgs/by-name/li/libmysofa/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmysofa";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "hoene";
-     repo = "libmysofa";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jvib1hGPJEY2w/KjlD7iTtRy1s8LFG+Qhb2d6xdpUyc=";
-+    hash = "sha256-gP/RjKzMx8JIYcyiivBGvy3kIdwHMEKY6abssyVUKNQ=";
-   };
- 
-   outputs = [
+Depends on #489840
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489848
+base-commit: fb9ae7940d6a126660863e77f5d9629462087142
