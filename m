@@ -1,48 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pj: init at 1.11.0
-Date: Thu, 12 Feb 2026 21:36:39 +0000
-Message-ID: <488434.c3893513046@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 21:37:03 +0000
+Message-ID: <488434.r3793807421@nixpkgs.nixlore.dev>
 In-Reply-To: <488434@nixpkgs.nixlore.dev>
 References: <488434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488434#issuecomment-3893513046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488434#pullrequestreview-3793807421
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Well done @josephschmitt!
 
-Command: `nixpkgs-review pr 488434`
-Commit: `71ae0ad107dce3d8e919b0a318e2b1bda69dee84`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pj
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pj
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pj
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pj
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
