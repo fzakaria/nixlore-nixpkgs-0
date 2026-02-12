@@ -1,19 +1,19 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pybatfish: init at 0.36.0
-Date: Thu, 12 Feb 2026 14:52:55 +0000
-Message-ID: <483109.r3791504362@nixpkgs.nixlore.dev>
-In-Reply-To: <483109@nixpkgs.nixlore.dev>
-References: <483109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xla: init at unstable-2025-01-21
+Date: Thu, 12 Feb 2026 14:58:28 +0000
+Message-ID: <483141.c3891447215@nixpkgs.nixlore.dev>
+In-Reply-To: <483141@nixpkgs.nixlore.dev>
+References: <483141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483109#pullrequestreview-3791504362
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141#issuecomment-3891447215
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Build failures need fixed?
-
-Also, possibly relevant to the skipped test: https://github.com/kivy/python-for-android/pull/3003
+@GaetanLepage ah damn, thought i solved it before! ok would you mind sharing the output of
+```
+sed -i 's/sha256-UID3A.*fSY=/sha256-mZ6mfckVgjaWx5tZUC0++7cTYkXsCplwwZMjBs8jPWw=/' pkgs/by-name/xl/xla/package.nix && cp "$(nix-build -A xla.deps --no-out-link)" ./xla-deps-gaetan.tar.gz && git checkout pkgs/by-name/xl/xla/package.nix && echo "Created xla-deps-gaetan.tar.gz"
+```
+with me? then i can diff your deps tarball with mine and get to the bottom of the discrepancy
