@@ -1,34 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "kiliankoe" <kiliankoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python2Packages.mkPythonDerivation: move LANG into env for structuredAttrs
+Subject: [PATCH 0/1] tuist: 4.81.1 -> 4.144.0
 Date: Thu, 12 Feb 2026 10:25:33 +0000
-Message-ID: <489751.patch.0efd1693f75d@nixpkgs.nixlore.dev>
-In-Reply-To: <489751@nixpkgs.nixlore.dev>
-References: <489751@nixpkgs.nixlore.dev>
+Message-ID: <489752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489751/commits/0efd1693f75d9090f4ddfb086a78704150e6e0c3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489752
+X-GitHub-Login: kiliankoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/python2/mk-python-derivation.nix     | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/tuist/tuist/releases/tag/4.144.0
+https://github.com/tuist/tuist/blob/4.144.0/cli/CHANGELOG.md
 
-diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-index 4bdda1506290..817225bcc47c 100644
---- a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-@@ -248,7 +248,10 @@ let
- 
-         inherit strictDeps;
- 
--        LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
-+        env = {
-+          LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
-+        }
-+        // (attrs.env or { });
- 
-         # Python packages don't have a checkPhase, only an installCheckPhase
-         doCheck = false;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489752
+base-commit: 7ad9e3b90ab61ceba0a153923ac36bff0ff3f68a
