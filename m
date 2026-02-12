@@ -1,37 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/36] msbuild: move env variable(s) into env for structuredAttrs
-Date: Thu, 12 Feb 2026 10:22:11 +0000
-Message-ID: <489749.patch.456c9c578d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/36] netop: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:22:12 +0000
+Message-ID: <489749.patch.d4e22fb2031f@nixpkgs.nixlore.dev>
 In-Reply-To: <489749@nixpkgs.nixlore.dev>
 References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/456c9c578d3ea8de9612955e858a18234354e645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/d4e22fb2031fcf66e7b7574f85bb0bfe4742e082
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ms/msbuild/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/netop/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ms/msbuild/package.nix b/pkgs/by-name/ms/msbuild/package.nix
-index 6d8010e4e0cb..ce9f87d20088 100644
---- a/pkgs/by-name/ms/msbuild/package.nix
-+++ b/pkgs/by-name/ms/msbuild/package.nix
-@@ -55,9 +55,11 @@ mkPackage rec {
-     glibcLocales
-   ];
+diff --git a/pkgs/by-name/ne/netop/package.nix b/pkgs/by-name/ne/netop/package.nix
+index e303475d1804..103fa61fd84a 100644
+--- a/pkgs/by-name/ne/netop/package.nix
++++ b/pkgs/by-name/ne/netop/package.nix
+@@ -16,8 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-Rnp2VNAi8BNbKqkGFoYUb4C5db5BS1P1cqpWlroTmdQ=";
+   };
  
--  # https://github.com/NixOS/nixpkgs/issues/38991
--  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
--  LOCALE_ARCHIVE = lib.optionalString stdenv.hostPlatform.isLinux "${glibcLocales}/lib/locale/locale-archive";
-+  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    # https://github.com/NixOS/nixpkgs/issues/38991
-+    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-+    LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
+-  LIBPCAP_LIBDIR = lib.makeLibraryPath [ libpcap ];
+-  LIBPCAP_VER = libpcap.version;
++  env = {
++    LIBPCAP_LIBDIR = lib.makeLibraryPath [ libpcap ];
++    LIBPCAP_VER = libpcap.version;
 +  };
  
-   postPatch = ''
-     # not patchShebangs, there is /bin/bash in the body of the script as well
+   cargoHash = "sha256-WGwtRMARwRvcUflN3JYL32aib+IG1Q0j0D9BEfaiME4=";
+ 
