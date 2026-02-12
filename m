@@ -1,17 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-tree: set pname and version
-Date: Thu, 12 Feb 2026 10:03:06 +0000
-Message-ID: <487791.c3889901900@nixpkgs.nixlore.dev>
-In-Reply-To: <487791@nixpkgs.nixlore.dev>
-References: <487791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] balatro: add support for Google Play and Xbox PC editions
+Date: Thu, 12 Feb 2026 10:10:25 +0000
+Message-ID: <487860.rc2797952574@nixpkgs.nixlore.dev>
+In-Reply-To: <487860.patch.5122924f493a@nixpkgs.nixlore.dev>
+References: <487860@nixpkgs.nixlore.dev> <487860.patch.5122924f493a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487791#issuecomment-3889901900
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487860#discussion_r2797952574
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of all the options that involve setting a version, I like ~`lib.trivial.version`~ (actually `lib.trivial.release`, see https://github.com/NixOS/nixpkgs/pull/490976/) best.
+> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+> @@ -57,16 +64,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      runHook preInstall
+>      install -Dm644 $srcIcon $out/share/icons/hicolor/scalable/apps/balatro.png
+>  
+>      cat ${lib.getExe love} $patchedExe > $out/share/Balatro
+>      chmod +x $out/share/Balatro
+>  
+> -    makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods "--prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so'"}
+> +    makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods "--prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so' --prefix LD_LIBRARY_PATH : '${lib.makeLibraryPath [ curl ]}'"}
 
-I would also be fine with a solution that involves no version, and this package therefore not ending up on repology.org.
+Nit: this is starting to be a very long line.
