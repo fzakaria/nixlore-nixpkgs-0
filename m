@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-management: 0.65.3 -> 0.66.0
-Date: Thu, 12 Feb 2026 13:45:41 +0000
-Message-ID: <489793.patch.364c73112268@nixpkgs.nixlore.dev>
-In-Reply-To: <489793@nixpkgs.nixlore.dev>
-References: <489793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgrc: 0.6.7 -> 0.6.9
+Date: Thu, 12 Feb 2026 13:46:13 +0000
+Message-ID: <489780.merged.1770903973@nixpkgs.nixlore.dev>
+In-Reply-To: <489780@nixpkgs.nixlore.dev>
+References: <489780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489793/commits/364c73112268ee669c695e1c321cea38b9dcc470
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 3b38bcc0481a..8d045a4cbfac 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -68,13 +68,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.65.3";
-+  version = "0.66.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7OLCrmgkRViFhzxhyuRZGua6Bu8ntWdYNNlEpC0tB+o=";
-+    hash = "sha256-Kp/doDg9gNaGpsQYkmY+vghznxeh0htU5m7UC6fhKvc=";
-   };
- 
-   vendorHash = "sha256-zMjbciItpzzCmUoLZy+gEF9etQy2dRmZrRVg4iSC0+o=";
+Merged into master as d2191fc8db65b9769036191ea4c61e5d64ea1128.
