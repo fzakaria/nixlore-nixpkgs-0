@@ -1,54 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pymodbus: 3.11.4 -> 3.12.0
-Date: Thu, 12 Feb 2026 10:02:29 +0000
-Message-ID: <489713.c3889898853@nixpkgs.nixlore.dev>
-In-Reply-To: <489713@nixpkgs.nixlore.dev>
-References: <489713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libglycin: fix patchVendorHook to support cross
+Date: Thu, 12 Feb 2026 10:02:49 +0000
+Message-ID: <489743.rc2797916906@nixpkgs.nixlore.dev>
+In-Reply-To: <489743.patch.10e0d8baa43a@nixpkgs.nixlore.dev>
+References: <489743@nixpkgs.nixlore.dev> <489743.patch.10e0d8baa43a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489713#issuecomment-3889898853
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489743#discussion_r2797916906
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
+> @@ -139,9 +136,9 @@ stdenv.mkDerivation (finalAttrs: {
+>          }
+>          (
+>            replaceVars ./patch-vendor-hook.sh {
+> -            bwrap = "${bubblewrap}/bin/bwrap";
+> -            jq = "${jq}/bin/jq";
+> -            sponge = "${moreutils}/bin/sponge";
+> +            bwrap = "${buildPackages.bubblewrap}/bin/bwrap";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489713`
-Commit: `8e15077c23f3349ab826c1b73782d73f9c7c3361`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- expliot
-- expliot.dist
-- home-assistant-custom-components.solax_modbus
-- home-assistant-custom-components.systemair
-- python313Packages.pyiskra
-- python313Packages.pyiskra.dist
-- python313Packages.pymodbus
-- python313Packages.pymodbus.dist
-- python313Packages.pysmarty2
-- python313Packages.pysmarty2.dist
-- python313Packages.pystiebeleltron
-- python313Packages.pystiebeleltron.dist
-- python313Packages.python-dali
-- python313Packages.python-dali.dist
-- python314Packages.pyiskra
-- python314Packages.pyiskra.dist
-- python314Packages.pymodbus
-- python314Packages.pymodbus.dist
-- python314Packages.pysmarty2
-- python314Packages.pysmarty2.dist
-- python314Packages.pystiebeleltron
-- python314Packages.pystiebeleltron.dist
-- python314Packages.python-dali
-- python314Packages.python-dali.dist
-- tests.home-assistant-component-tests.iskra
-- tests.home-assistant-component-tests.modbus
-- tests.home-assistant-component-tests.smarty
-- tests.home-assistant-component-tests.stiebel_eltron
+Bubblewrap should be for target (the hook hardcodes its path), only sponge and jq are used at build time.
