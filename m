@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission_4: 4.0.6 -> 4.1.0
-Date: Thu, 12 Feb 2026 15:03:02 +0000
-Message-ID: <485318.closed.1770908582@nixpkgs.nixlore.dev>
-In-Reply-To: <485318@nixpkgs.nixlore.dev>
-References: <485318@nixpkgs.nixlore.dev>
+Subject: Re: nixos/uwsm: Could not find entry
+Date: Thu, 12 Feb 2026 16:51:06 +0000
+Message-ID: <485123.closed.1770915066@nixpkgs.nixlore.dev>
+In-Reply-To: <485123@nixpkgs.nixlore.dev>
+References: <485123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485123
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
