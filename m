@@ -1,50 +1,70 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasctui: init at 1.0.4
-Date: Thu, 12 Feb 2026 13:52:28 +0000
-Message-ID: <489795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasctui: init at 1.0.4
+Date: Thu, 12 Feb 2026 13:52:29 +0000
+Message-ID: <489795.patch.117aabf968dd@nixpkgs.nixlore.dev>
+In-Reply-To: <489795@nixpkgs.nixlore.dev>
+References: <489795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489795/commits/117aabf968dd437086e239d2619d8420fe7b77f0
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-A really cool calculator TUI
-
-![image](https://github.com/parnoldx/nascTUI/raw/master/demo.gif)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489795
-base-commit: d2191fc8db65b9769036191ea4c61e5d64ea1128
+ pkgs/by-name/na/nasctui/package.nix | 45 +++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/na/nasctui/package.nix
+
+diff --git a/pkgs/by-name/na/nasctui/package.nix b/pkgs/by-name/na/nasctui/package.nix
+new file mode 100644
+index 000000000000..854730a17c13
+--- /dev/null
++++ b/pkgs/by-name/na/nasctui/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  pkg-config,
++  libqalculate,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "nasctui";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "parnoldx";
++    repo = "nascTUI";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-h9tdoQv/Uj9r3RSvmUBGa+aFHxAlhpy4yIrKhrg/aAE=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/src";
++
++  vendorHash = "sha256-ys9VEv8PisvO9UCD6M3aLrJeF88ZNAUATxyTVV02z44=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libqalculate
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Do maths like a normal person - A terminal calculator";
++    homepage = "https://github.com/parnoldx/nascTUI";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ matthewcroughan ];
++    mainProgram = "nasc";
++    platforms = lib.platforms.linux;
++  };
++})
