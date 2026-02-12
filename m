@@ -1,29 +1,19 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutter341: 3.41.0-0.3.pre -> 3.41.0
-Date: Thu, 12 Feb 2026 06:59:50 +0000
-Message-ID: <489632.c3889024303@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 06:59:51 +0000
+Message-ID: <489632.r3789034089@nixpkgs.nixlore.dev>
 In-Reply-To: <489632@nixpkgs.nixlore.dev>
 References: <489632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489632#issuecomment-3889024303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489632#pullrequestreview-3789034089
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 489632`
-Commit: `805fe4e2c557eafcf2f98bf30599f6b0e21dc3e6`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- flutter (flutter341, flutterPackages-bin.stable, flutterPackages-bin.v3_41, flutterPackages.stable, flutterPackages.v3_41)
-- flutterPackages-source.v3_41 (flutterPackages-source.stable)
-- hover
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
