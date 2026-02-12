@@ -1,13 +1,13 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] source-highlight: rename from sourceHighlight, enable structuredAttrs
-Date: Thu, 12 Feb 2026 08:41:05 +0000
-Message-ID: <489656.rc2797503511@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 09:29:48 +0000
+Message-ID: <489656.rc2797761359@nixpkgs.nixlore.dev>
 In-Reply-To: <489656.rc2796936189@nixpkgs.nixlore.dev>
 References: <489656@nixpkgs.nixlore.dev> <489656.rc2796936189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2797503511
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2797761359
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,12 @@ Content-Transfer-Encoding: 8bit
 >    sourceHanSerifPackages.traditional-chinese = throw "'sourceHanSerifPackages.traditional-chinese' has been renamed to/replaced by 'source-han-serif'"; # Converted to throw 2025-10-27
 > +  sourceHighlight = warnAlias "'sourceHighlight' has been renamed to 'source-highlight'" source-highlight; # Added 2026-02-12
 
-Using a package with a `warnAlias` is supported, you only get a warning, which isn't the end of the world.
-I find it way more abrupt when packages skip step 2, which happens when a `warnAlias` isn't immediately added e.g. in a9e1f4e0abe8f8b5f6b6169323d990a0954280e4.
-Furthermore not having a `warnAlias` strips the context of the alias, so instead of `"'sourceHighlight' has been renamed to 'source-highlight'"` whoever converts the aliases would probably write `"'sourceHighlight' has been renamed to/replaced by 'source-highlight'"`.
+> Using a package with a warnAlias is supported, you only get a warning, which isn't the end of the world.
+
+Right, but then I have to live with the warning until the next stable release. (And these warnings quickly accumulate; it's not just about this single one over the 6 months between releases.) Alternatively, I have to implement conditionals in my config, with reminders to remove them after the next stable release.
+
+Warnings should be actionable, and skipping step 1 makes it needlessly difficult for people who run stable + unstable.
+
+If you want to speed up the process, how about implement step 1 and backport it to the stable release? And after it hits the channels, add the "warning alias" on unstable?
+
+I didn't understand the point about "strips the context of the alias"; both warnings/errors seem fine to me.
