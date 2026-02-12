@@ -1,17 +1,15 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistralai: 1.12.0 -> 1.12.2
-Date: Thu, 12 Feb 2026 22:22:00 +0000
-Message-ID: <489856.r3794003060@nixpkgs.nixlore.dev>
-In-Reply-To: <489856@nixpkgs.nixlore.dev>
-References: <489856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.200 -> 2.15.204
+Date: Thu, 12 Feb 2026 22:22:04 +0000
+Message-ID: <489762.merged.1770934924@nixpkgs.nixlore.dev>
+In-Reply-To: <489762@nixpkgs.nixlore.dev>
+References: <489762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489856#pullrequestreview-3794003060
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489762
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
+Merged into master as 7fcd003369069ad8ff1136b645dc7dacc4b5efba.
