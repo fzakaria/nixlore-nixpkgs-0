@@ -1,17 +1,17 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.1.53 -> 1.1.59
-Date: Thu, 12 Feb 2026 08:47:08 +0000
-Message-ID: <489459.r3789525899@nixpkgs.nixlore.dev>
-In-Reply-To: <489459@nixpkgs.nixlore.dev>
-References: <489459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: re-enable xdg autostart
+Date: Thu, 12 Feb 2026 08:54:33 +0000
+Message-ID: <489425.c3889577081@nixpkgs.nixlore.dev>
+In-Reply-To: <489425@nixpkgs.nixlore.dev>
+References: <489425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489459#pullrequestreview-3789525899
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489425#issuecomment-3889577081
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does adding it to `systemd.packages` solve the issue?
 
-Reviewed-by: graham33 <graham33@users.noreply.github.com>
+No, it doesn't seem to. The service appears in `/etc/systemd/user/xdg-user-dirs.service` but still is not started automatically.
