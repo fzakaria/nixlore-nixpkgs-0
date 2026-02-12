@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.119 -> 1.0.120
-Date: Thu, 12 Feb 2026 10:02:11 +0000
-Message-ID: <489627.c3889897447@nixpkgs.nixlore.dev>
-In-Reply-To: <489627@nixpkgs.nixlore.dev>
-References: <489627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wit-bindgen: 0.52.0 -> 0.53.0
+Date: Thu, 12 Feb 2026 10:02:12 +0000
+Message-ID: <489680.c3889897526@nixpkgs.nixlore.dev>
+In-Reply-To: <489680@nixpkgs.nixlore.dev>
+References: <489680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489627#issuecomment-3889897447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489680#issuecomment-3889897526
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
