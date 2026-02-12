@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.grandalf: 0.7 -> 0.8
-Date: Thu, 12 Feb 2026 02:13:52 +0000
-Message-ID: <436372.closed.1770862432@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 02:13:57 +0000
+Message-ID: <436372.reopened.1770862437@nixpkgs.nixlore.dev>
 In-Reply-To: <436372@nixpkgs.nixlore.dev>
 References: <436372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
