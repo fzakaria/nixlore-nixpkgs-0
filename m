@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nodePackages: remove unused packages
-Date: Thu, 12 Feb 2026 22:31:12 +0000
-Message-ID: <489930.r3794042651@nixpkgs.nixlore.dev>
-In-Reply-To: <489930@nixpkgs.nixlore.dev>
-References: <489930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.11.1 -> 1.11.2
+Date: Thu, 12 Feb 2026 22:31:29 +0000
+Message-ID: <489935.r3794043419@nixpkgs.nixlore.dev>
+In-Reply-To: <489935@nixpkgs.nixlore.dev>
+References: <489935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489930#pullrequestreview-3794042651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489935#pullrequestreview-3794043419
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+LGTM
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
