@@ -1,41 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "dbeley" <dbeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] limine: 10.6.6 -> 10.7.0
-Date: Thu, 12 Feb 2026 12:03:34 +0000
-Message-ID: <489768.patch.eabee7d804c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/pipewire: pin the linked docs (#442440)
+Date: Thu, 12 Feb 2026 12:03:35 +0000
+Message-ID: <489768.patch.9ba2235a88b3@nixpkgs.nixlore.dev>
 In-Reply-To: <489768@nixpkgs.nixlore.dev>
 References: <489768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489768/commits/eabee7d804c2c4328b5d65162f1550cde3940bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489768/commits/9ba2235a88b3089315da36817291e22f994fc5e2
 X-GitHub-Login: dbeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/Limine/Limine/releases/tag/v10.7.0
-Diff: https://codeberg.org/Limine/Limine/compare/v10.6.6...v10.7.0
----
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 547fb8c08d5f..442f393016f8 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "10.6.6";
-+  version = "10.7.0";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://codeberg.org/Limine/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-xU0uygvqeWfsy5FsYQQAEwc0H15j8amW0097Fojw1DM=";
-+    hash = "sha256-1gwgzyISeOj4QE8hZ/KDCVW8qCQYvpQE6lf/N1jt0J4=";
-   };
- 
-   enableParallelBuilding = true;
+[nixlore: commit 9ba2235a88b3089315da36817291e22f994fc5e2 is a merge and has no patch of its own.]
