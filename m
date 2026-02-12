@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20260205133226 -> 20260210190702
-Date: Thu, 12 Feb 2026 23:23:57 +0000
-Message-ID: <489815.merged.1770938637@nixpkgs.nixlore.dev>
-In-Reply-To: <489815@nixpkgs.nixlore.dev>
-References: <489815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: 2.6.0 -> 2.6.1
+Date: Thu, 12 Feb 2026 23:24:22 +0000
+Message-ID: <489890.merged.1770938662@nixpkgs.nixlore.dev>
+In-Reply-To: <489890@nixpkgs.nixlore.dev>
+References: <489890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489815
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489890
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8b695e112105754d8fc5800f375f0a247f86da3.
+Merged into master as 1283ba2cbe262ec77d0d2aead514686ad0532ebc.
