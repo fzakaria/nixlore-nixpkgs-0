@@ -1,151 +1,60 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] applyPatches: migrate to extendMkDerivation
-Date: Thu, 12 Feb 2026 18:27:46 +0000
-Message-ID: <489874.patch.52d0a3d2c028@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] applyPatches: use extendMkDerivation machinery for arg inheritance
+Date: Thu, 12 Feb 2026 18:27:47 +0000
+Message-ID: <489874.patch.f711810d99f3@nixpkgs.nixlore.dev>
 In-Reply-To: <489874@nixpkgs.nixlore.dev>
 References: <489874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489874/commits/52d0a3d2c02861be0c147332e1a0c4f7c75160d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489874/commits/f711810d99f3297e878275906ff7533ec146925f
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-naive translation
 ---
- .../trivial-builders/default.nix              | 114 +++++++++---------
- 1 file changed, 57 insertions(+), 57 deletions(-)
+ pkgs/build-support/trivial-builders/default.nix | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 7a73baea2388..c420d70b6e9c 100644
+index c420d70b6e9c..6dd64f215273 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -1019,33 +1019,34 @@ rec {
-       ];
-     }
-   */
--  applyPatches =
--    {
--      src,
--      name ?
--        (
--          if builtins.typeOf src == "path" then
--            baseNameOf src
--          else if builtins.isAttrs src && builtins.hasAttr "name" src then
--            src.name
--          else
--            throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
--        )
--        + "-patched",
--      patches ? [ ],
--      prePatch ? "",
--      postPatch ? "",
--      ...
--    }@args:
--    assert lib.assertMsg (
--      !args ? meta
--    ) "applyPatches will not merge 'meta', change it in 'src' instead";
--    assert lib.assertMsg (
--      !args ? passthru
--    ) "applyPatches will not merge 'passthru', change it in 'src' instead";
--    if patches == [ ] && prePatch == "" && postPatch == "" then
--      src # nothing to do, so use original src to avoid additional drv
--    else
-+  applyPatches = lib.extendMkDerivation {
-+    constructDrv = stdenvNoCC.mkDerivation;
-+
-+    extendDrvArgs =
-+      finalAttrs:
-+      {
-+        src,
-+        name ?
-+          (
-+            if builtins.typeOf src == "path" then
-+              baseNameOf src
-+            else if builtins.isAttrs src && builtins.hasAttr "name" src then
-+              src.name
-+            else
-+              throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
-+          )
-+          + "-patched",
-+        patches ? [ ],
-+        prePatch ? "",
-+        postPatch ? "",
-+        ...
-+      }@args:
-+      assert lib.assertMsg (
-+        !args ? meta
-+      ) "applyPatches will not merge 'meta', change it in 'src' instead";
-+      assert lib.assertMsg (
-+        !args ? passthru
-+      ) "applyPatches will not merge 'passthru', change it in 'src' instead";
-       let
-         keepAttrs = names: lib.filterAttrs (name: val: lib.elem name names);
-         # enables tools like nix-update to determine what src attributes to replace
-@@ -1059,36 +1060,35 @@ rec {
-           ] src
-         );
-       in
--      stdenvNoCC.mkDerivation (
--        {
--          inherit
--            name
--            src
--            patches
--            prePatch
--            postPatch
--            ;
--          preferLocalBuild = true;
--          allowSubstitutes = false;
--          phases = "unpackPhase patchPhase installPhase";
--          installPhase = "cp -R ./ $out";
--        }
--        # Carry (and merge) information from the underlying `src` if present.
--        // (optionalAttrs (src ? meta) {
--          inherit (src) meta;
--        })
--        // (optionalAttrs (extraPassthru != { } || src ? passthru) {
--          passthru = extraPassthru // src.passthru or { };
--        })
--        # Forward any additional arguments to the derivation
--        // (removeAttrs args [
--          "src"
--          "name"
--          "patches"
--          "prePatch"
--          "postPatch"
--        ])
--      );
-+      {
-+        inherit
-+          name
-+          src
-+          patches
-+          prePatch
-+          postPatch
-+          ;
-+        preferLocalBuild = true;
-+        allowSubstitutes = false;
-+        phases = "unpackPhase patchPhase installPhase";
-+        installPhase = "cp -R ./ $out";
-+      }
-+      # Carry (and merge) information from the underlying `src` if present.
-+      // (optionalAttrs (src ? meta) {
-+        inherit (src) meta;
-+      })
-+      // (optionalAttrs (extraPassthru != { } || src ? passthru) {
-+        passthru = extraPassthru // src.passthru or { };
-+      })
-+      # Forward any additional arguments to the derivation
-+      // (removeAttrs args [
-+        "src"
-+        "name"
-+        "patches"
-+        "prePatch"
-+        "postPatch"
-+      ]);
-+  };
+@@ -1036,9 +1036,6 @@ rec {
+               throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
+           )
+           + "-patched",
+-        patches ? [ ],
+-        prePatch ? "",
+-        postPatch ? "",
+         ...
+       }@args:
+       assert lib.assertMsg (
+@@ -1063,10 +1060,6 @@ rec {
+       {
+         inherit
+           name
+-          src
+-          patches
+-          prePatch
+-          postPatch
+           ;
+         preferLocalBuild = true;
+         allowSubstitutes = false;
+@@ -1079,15 +1072,7 @@ rec {
+       })
+       // (optionalAttrs (extraPassthru != { } || src ? passthru) {
+         passthru = extraPassthru // src.passthru or { };
+-      })
+-      # Forward any additional arguments to the derivation
+-      // (removeAttrs args [
+-        "src"
+-        "name"
+-        "patches"
+-        "prePatch"
+-        "postPatch"
+-      ]);
++      });
+   };
  
    # TODO: move docs to Nixpkgs manual
-   # An immutable file in the store with a length of 0 bytes.
