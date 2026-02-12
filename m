@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.15.902 -> 2.15.903
-Date: Thu, 12 Feb 2026 00:42:49 +0000
-Message-ID: <489577.merged.1770856969@nixpkgs.nixlore.dev>
-In-Reply-To: <489577@nixpkgs.nixlore.dev>
-References: <489577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.urllib3-future: 2.15.902 -> 2.15.903
+Date: Thu, 12 Feb 2026 00:43:35 +0000
+Message-ID: <489594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489577
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 371660f474c75a1404ce791ded9dd7866c9f6920.
+Bot-based backport to `release-25.11`, triggered by a label in #489577.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489594
+base-commit: ee04d4f7339e7599cf742a03491ba3c128f0ed3c
