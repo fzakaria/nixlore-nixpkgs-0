@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] prometheus-bind-exporter: 0.7.0 -> 0.8.0, bind: add json_c support
-Date: Thu, 12 Feb 2026 00:26:29 +0000
-Message-ID: <489588.closed.1770855989@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 00:26:31 +0000
+Message-ID: <489588.reopened.1770855991@nixpkgs.nixlore.dev>
 In-Reply-To: <489588@nixpkgs.nixlore.dev>
 References: <489588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
