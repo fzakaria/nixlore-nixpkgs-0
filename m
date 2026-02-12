@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nrgkick-api: 1.7.0 -> 1.7.1
+Subject: Re: [PATCH 0/2] python3Packages.docling-core: 2.63.0 -> 2.64.0
 Date: Thu, 12 Feb 2026 22:43:24 +0000
-Message-ID: <489648.merged.1770936204@nixpkgs.nixlore.dev>
-In-Reply-To: <489648@nixpkgs.nixlore.dev>
-References: <489648@nixpkgs.nixlore.dev>
+Message-ID: <489669.merged.1770936204@nixpkgs.nixlore.dev>
+In-Reply-To: <489669@nixpkgs.nixlore.dev>
+References: <489669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489669
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ed1f001ff8b5f9e8f73577591ce065de256df0b.
+Merged into master as ba54854d8521dbe7511a5fe496f04f8611ff6399.
