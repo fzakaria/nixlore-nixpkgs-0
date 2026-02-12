@@ -1,27 +1,24 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
-Date: Thu, 12 Feb 2026 19:58:45 +0000
-Message-ID: <489829.rc2800803789@nixpkgs.nixlore.dev>
-In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
-References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mongodb-7_0: 7.0.28 -> 7.0.30
+Date: Thu, 12 Feb 2026 19:59:12 +0000
+Message-ID: <489901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2800803789
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489901
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -0,0 +1,303 @@
-> [...]
-> +
-> +let
-> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-> +
-> +  # Pre-fetched dependencies for cmake FetchContent.
-> +  # These are copied into the source tree so cmake finds them locally
-> +  # instead of trying to download them (which fails in the sandbox).
-> +  cache = [
+Bot-based backport to `release-25.11`, triggered by a label in #489859.
 
-I also tried to make AI package `kaldi-native-fbank, simple-sentencepiece, kaldifst, kaldi-decoder, cargs, hclust-cpp` as separate nixpkgs packages but even with AI making 6 different high quality packages without fully understanding them is too much(I can't guarantee they will be as good as if I tried to package them myself). And after actually checking out what they are it seems like at the moment it's better to just vendor them in `sherpa-onnx`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489901
+base-commit: 69826e886b23679b46b3416ec62b22164a257934
