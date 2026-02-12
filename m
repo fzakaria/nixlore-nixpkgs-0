@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pymodbus: 3.11.4 -> 3.12.0
+Subject: Re: [PATCH 0/1] wkg: 0.14.0 -> 0.15.0
 Date: Thu, 12 Feb 2026 19:39:00 +0000
-Message-ID: <489713.merged.1770925140@nixpkgs.nixlore.dev>
-In-Reply-To: <489713@nixpkgs.nixlore.dev>
-References: <489713@nixpkgs.nixlore.dev>
+Message-ID: <489877.merged.1770925140@nixpkgs.nixlore.dev>
+In-Reply-To: <489877@nixpkgs.nixlore.dev>
+References: <489877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489713
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf2857ebed91a1ea78da0f3704498415a3c8e50.
+Merged into master as 4d01774b7477edca6b7d917f250a92edf1082384.
