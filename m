@@ -1,40 +1,96 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "Skye J" <skye@skyenet.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inetutils: fix darwin build failure
-Date: Thu, 12 Feb 2026 20:27:10 +0000
-Message-ID: <489908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inetutils: fix darwin builds not working due to warning
+Date: Thu, 12 Feb 2026 20:27:11 +0000
+Message-ID: <489908.patch.c68cb86269e4@nixpkgs.nixlore.dev>
+In-Reply-To: <489908@nixpkgs.nixlore.dev>
+References: <489908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489908/commits/c68cb86269e47d395bce0731aff720dfd8728b05
 X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Fixes #488689. When building on MacOS/darwin, the build uses clang reports a format-security error that upstream has stated [they won't fix](https://lists.gnu.org/r/bug-gnulib/2025-06/msg00327.html). This disables format-security to avoid that error and also tweaks the existing libls test patch ignore an error on APFS caused by -c ("last changed for sorting or printing) and -u ("last access time") having the same result.
-
-Note that for some reason unstable/master are running inetutils 2.6, while 25.11 was updated to 2.7. The error only occurs on 2.7, but the same changes should probably by added to unstable as well.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. 
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489908
-base-commit: 6c5e707c6b5339359a9a9e215c5e66d6d802fd7a
+ pkgs/by-name/in/inetutils/package.nix         |  2 +-
+ .../by-name/in/inetutils/tests-libls.sh.patch | 43 +++++++++++++++++--
+ 2 files changed, 41 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/in/inetutils/package.nix b/pkgs/by-name/in/inetutils/package.nix
+index ebbcb629359a..cfe251a06eff 100644
+--- a/pkgs/by-name/in/inetutils/package.nix
++++ b/pkgs/by-name/in/inetutils/package.nix
+@@ -10,7 +10,6 @@
+   libxcrypt,
+   util-linux,
+ }:
+-
+ stdenv.mkDerivation rec {
+   pname = "inetutils";
+   version = "2.7";
+@@ -76,6 +75,7 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-servers";
+ 
++  hardeningDisable = [ ] ++ lib.optional stdenv.hostPlatform.isDarwin "format";
+   doCheck = true;
+ 
+   installFlags = [ "SUIDMODE=" ];
+diff --git a/pkgs/by-name/in/inetutils/tests-libls.sh.patch b/pkgs/by-name/in/inetutils/tests-libls.sh.patch
+index d3fc7c68fae5..49925a5a8e4e 100644
+--- a/pkgs/by-name/in/inetutils/tests-libls.sh.patch
++++ b/pkgs/by-name/in/inetutils/tests-libls.sh.patch
+@@ -1,12 +1,49 @@
+-tests: Remove bogus test for unsorted file listing
++tests: Remove bogus test for unsorted file listing and tests for -u and -c, which fail on apfs.
+ 
+ Minimized from what Debian applies:
+ https://git.hadrons.org/cgit/debian/pkgs/inetutils.git/tree/debian/patches/local/0006-tests-Remove-bogus-test-for-unsorted-file-listing.patch?id=8ab7f49fe5cf194e989ae6ae6a78eb65397c5778
+ --- a/tests/libls.sh
+ +++ b/tests/libls.sh
+-@@ -91,1 +91,0 @@
++@@ -91,7 +91,6 @@ REPLY_a1=`$LS -a1 $LSDIR`
++ REPLY_A1=`$LS -A1 $LSDIR`
++
++ REPLY_C=`$LS -C $LSDIR`
+ -REPLY_Cf=`$LS -Cf $LSDIR`
+-@@ -130,3 +129,0 @@
++ REPLY_Cr=`$LS -Cr $LSDIR`
++ REPLY_Ct=`$LS -Ct $LSDIR`
++ REPLY_x=`$LS -x $LSDIR`
++@@ -101,13 +100,6 @@ REPLY_l=`$LS -l $LSDIR`
++ REPLY_lT=`$LS -l $LSDIR`
++ REPLY_n=`$LS -n $LSDIR`
++
++-# In an attempt to counteract lack of subsecond accuracy,
++-# probe the parent directory where timing is known to be more
++-# varied, than in the subdirectory "tests/".
++-#
++-REPLY_Ccts=`$LS -Ccts $LSDIR`
++-REPLY_Cuts=`$LS -Cuts $LSDIR`
++-
++ # All the following failure causes are checked and possibly
++ # brought to attention, independently of the other instances.
++ #
++@@ -130,9 +122,6 @@ test `echo "$diff" | $GREP -c -v '^[.]\{1,2\}$'` -eq 0 ||
++     fi
++   }
++
+ -test x"$REPLY_C" != x"$REPLY_Cf" ||
+ -  { errno=1; echo >&2 'Failed to disable sorting with "-f".'; }
+ -
++ test x"$REPLY_C" != x"$REPLY_Cr" ||
++   { errno=1; echo >&2 'Failed to reverse sorting with "-r".'; }
++
++@@ -150,9 +139,6 @@ test x"$REPLY_l" != x"$REPLY_n" ||
++   { id -u && ! id -u -n ;} ||
++   { errno=1; echo >&2 'Failed to distinguish "-l" from "-n".'; }
++
++-test x"$REPLY_Ccts" != x"$REPLY_Cuts" ||
++-  { errno=1; echo >&2 'Failed to distinguish "-u" from "-c".'; }
++-
++ test $errno -ne 0 || $silence echo "Successful testing".
++
++ exit $errno
++
