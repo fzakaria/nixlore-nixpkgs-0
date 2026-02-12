@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kexan" <kexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: 2.15.0 -> 2.18.0
-Date: Thu, 12 Feb 2026 07:05:40 +0000
-Message-ID: <488925.merged.1770879940@nixpkgs.nixlore.dev>
-In-Reply-To: <488925@nixpkgs.nixlore.dev>
-References: <488925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thermald: 2.5.10 -> 2.5.11
+Date: Thu, 12 Feb 2026 08:16:07 +0000
+Message-ID: <488943.c3889351312@nixpkgs.nixlore.dev>
+In-Reply-To: <488943@nixpkgs.nixlore.dev>
+References: <488943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488925
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488943#issuecomment-3889351312
+X-GitHub-Login: kexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2528e6e4589cc8fe482beee6f07fc2c966c9c781.
+I’ve tested the build locally and it works fine on x86_64-linux.
