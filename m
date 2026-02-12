@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: fix lvresize with filesystem
-Date: Tue, 10 Feb 2026 09:21:54 +0000
-Message-ID: <475280.merged.1770715314@nixpkgs.nixlore.dev>
-In-Reply-To: <475280@nixpkgs.nixlore.dev>
-References: <475280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.motivesoft.vscode-man-page-syntax: init at 1.1.4
+Date: Thu, 12 Feb 2026 02:58:15 +0000
+Message-ID: <475136.c3888393281@nixpkgs.nixlore.dev>
+In-Reply-To: <475136@nixpkgs.nixlore.dev>
+References: <475136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475280
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475136#issuecomment-3888393281
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0ce2714bb758a4053416f0b827dd797f7bdc12b6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6397
