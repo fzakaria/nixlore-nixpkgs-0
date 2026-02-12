@@ -1,27 +1,17 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 1.11.3 -> 1.12.0
-Date: Thu, 12 Feb 2026 02:51:35 +0000
-Message-ID: <487408.rc2796522029@nixpkgs.nixlore.dev>
-In-Reply-To: <487408.rc2774553596@nixpkgs.nixlore.dev>
-References: <487408@nixpkgs.nixlore.dev> <487408.rc2774553596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goofcord: 1.7.1 -> 2.2.0
+Date: Thu, 12 Feb 2026 02:56:36 +0000
+Message-ID: <487177.c3888389420@nixpkgs.nixlore.dev>
+In-Reply-To: <487177@nixpkgs.nixlore.dev>
+References: <487177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487408#discussion_r2796522029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487177#issuecomment-3888389420
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-> @@ -14,20 +15,21 @@
-> [...]
-> +  version = "1.12.0";
->  
->    src = fetchFromGitHub {
->      owner = "clockworklabs";
->      repo = "spacetimedb";
-> -    rev = "02449737ca3b29e7e39679fccbef541a50f32094";
-> -    hash = "sha256-3e/uxyvxWsEpKV0ynDZ2rqLNIeuBtiG8EEoawswg+0o=";
-> +    rev = "v${finalAttrs.version}";
+> Seems fine to me, will other packages be able to use venbind and venmic as well, just to be discord client agnostic. Also anything that the developer of Goofcord that can make your life easier with maintaining this?
 
-I think the commit is fine because users can resolve the tag back to the commit in GitHub. After all, this indeed makes updating with a bot easier in the future.
+The problem isn’t Goofcord itself. Instead, it’s Venmic, which seems to have most of the dependencies that we need to vendor and manage. It looks like Goofcord developers expected prebuilt Venmic and Venbind, so they didn’t pay much attention about us building those addons on our own, which is fair enough.
