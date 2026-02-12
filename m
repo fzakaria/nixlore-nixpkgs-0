@@ -1,35 +1,24 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.11.1 -> 1.11.2
-Date: Thu, 12 Feb 2026 20:01:57 +0000
-Message-ID: <489902.patch.c9475372c206@nixpkgs.nixlore.dev>
-In-Reply-To: <489902@nixpkgs.nixlore.dev>
-References: <489902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wiremix: 0.8.0 -> 0.9.0
+Date: Thu, 12 Feb 2026 20:02:29 +0000
+Message-ID: <489903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489902/commits/c9475372c206faaf0a21fe0cf073b7a169f22594
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix:
- - CVE-2026-24895 : https://github.com/php/frankenphp/security/advisories/GHSA-g966-83w7-6w38
- - CVE-2026-24894 : https://github.com/php/frankenphp/security/advisories/GHSA-r3xh-3r3w-47gp
- - https://github.com/php/frankenphp/security/advisories/GHSA-x9p2-77v6-6vhf
----
- pkgs/by-name/fr/frankenphp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #484724.
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index e6e2cecfe19e..15b6385d18e3 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -30,7 +30,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "frankenphp";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "php";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489903
+base-commit: 69826e886b23679b46b3416ec62b22164a257934
