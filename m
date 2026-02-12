@@ -1,15 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.60.0 -> 0.60.3
-Date: Thu, 12 Feb 2026 18:07:34 +0000
-Message-ID: <488091.c3892564288@nixpkgs.nixlore.dev>
-In-Reply-To: <488091@nixpkgs.nixlore.dev>
-References: <488091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
+Date: Thu, 12 Feb 2026 18:33:16 +0000
+Message-ID: <488068.c3892696986@nixpkgs.nixlore.dev>
+In-Reply-To: <488068@nixpkgs.nixlore.dev>
+References: <488068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488091#issuecomment-3892564288
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3892696986
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.60.3 was released.
+@gepbird https://github.com/NixOS/nixpkgs/pull/489872
