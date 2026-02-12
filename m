@@ -1,15 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift: fix linux build
-Date: Thu, 12 Feb 2026 05:28:14 +0000
-Message-ID: <485380.c3888761096@nixpkgs.nixlore.dev>
-In-Reply-To: <485380@nixpkgs.nixlore.dev>
-References: <485380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] transmission_4: 4.0.6 -> 4.1.0
+Date: Thu, 12 Feb 2026 09:35:00 +0000
+Message-ID: <485318.c3889771997@nixpkgs.nixlore.dev>
+In-Reply-To: <485318@nixpkgs.nixlore.dev>
+References: <485318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380#issuecomment-3888761096
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485318#issuecomment-3889771997
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's _probably_ an easy enough fix (adding `ncurses` to `LD_LIBRARY_PATH`) but you should also not feel the need to fix that in this PR if it becomes more complicated. `swift repl` is broken on Darwin anyway because we can't build a debugserver with the special entitlements it needs
+@xentec oops yes you are right but I managed to build it without postPatch maybe it could be merged into the other PR
