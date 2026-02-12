@@ -1,61 +1,48 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eden: pin httplib input
-Date: Thu, 12 Feb 2026 09:28:49 +0000
-Message-ID: <489735.patch.12c5a31da8d2@nixpkgs.nixlore.dev>
-In-Reply-To: <489735@nixpkgs.nixlore.dev>
-References: <489735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxwidgets_3_{1,2}: rename from wxGTK3{1,2}
+Date: Thu, 12 Feb 2026 09:29:03 +0000
+Message-ID: <489736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489735/commits/12c5a31da8d2e744d54315f92ef3e18d46d876f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489736
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/eden/package.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+fit attrname to pname
 
-diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
-index 1566a8a4d7bc..6335c7d44f28 100644
---- a/pkgs/by-name/ed/eden/package.nix
-+++ b/pkgs/by-name/ed/eden/package.nix
-@@ -10,7 +10,7 @@
-   cubeb,
-   enet,
-   fetchFromGitea,
--  fetchpatch,
-+  fetchFromGitHub,
-   fetchurl,
-   ffmpeg-headless,
-   fmt,
-@@ -54,6 +54,20 @@ let
-   };
- 
-   nx_tzdb = callPackage ./nx_tzdb.nix { };
-+
-+  # eden broken by latest httplib version bump
-+  # upstream likely not interested in fixes, actively looking to remove the dependency (https://git.eden-emu.dev/eden-emu/eden/issues/4194)
-+  # pin httplib for now, hopefully can entirely drop in next eden release
-+  httplib' = httplib.overrideAttrs (finalAttrs: {
-+    version = "0.30.2";
-+
-+    src = fetchFromGitHub {
-+      owner = "yhirose";
-+      repo = "cpp-httplib";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-psVyn14QHMXG/x9SOOiR7ZBt8dHqa2A/w92WQQDukKM=";
-+    };
-+  });
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -91,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fmt
-     frozen-containers
-     gamemode
--    httplib
-+    httplib'
-     kdePackages.quazip
-     libopus
-     libusb1
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489736
+base-commit: 9aea19ce34a3e09f42b809d1975f441ac9db0a10
