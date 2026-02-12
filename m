@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.57 -> 3.16.58
-Date: Thu, 12 Feb 2026 06:02:28 +0000
-Message-ID: <489199.c3888847725@nixpkgs.nixlore.dev>
-In-Reply-To: <489199@nixpkgs.nixlore.dev>
-References: <489199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.15.4 -> 4.15.7
+Date: Thu, 12 Feb 2026 06:04:47 +0000
+Message-ID: <489314.merged.1770876287@nixpkgs.nixlore.dev>
+In-Reply-To: <489314@nixpkgs.nixlore.dev>
+References: <489314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489199#issuecomment-3888847725
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489314
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 08d3cc3121d46dd3e799b7233f69c4ea844937bf.
