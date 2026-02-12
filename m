@@ -1,55 +1,46 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/nixpkgs.config: make use of the module defined in config.nix
-Date: Thu, 12 Feb 2026 19:12:59 +0000
-Message-ID: <489889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] config.nix: document `packageOverrides` and `perlPackageOverrides`
+Date: Thu, 12 Feb 2026 19:13:00 +0000
+Message-ID: <489889.patch.cbcbede8e0aa@nixpkgs.nixlore.dev>
+In-Reply-To: <489889@nixpkgs.nixlore.dev>
+References: <489889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889/commits/cbcbede8e0aaf050406da3f7b5eaaf185da77f6b
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it so that the `nixpkgs.config` options can be merged with the module system
-
-It also makes the defined options show up in search and the manual.
-
-closes #368051
-closes #468647
-closes #356739
-closes #330627
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These are handled in the NixOS modules for `nixpkgs.config` as special merges; add them here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489889
-base-commit: 78e497f54cb7e7511aa4745311a79b073d627b8e
+ pkgs/top-level/config.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 526dd4182702..3f7ad3b20f29 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -471,6 +471,22 @@ let
+       '';
+     };
+ 
++    packageOverrides = mkOption {
++      type = types.functionTo types.attrs;
++      default = pkgs: { };
++      description = ''
++        A function to replace or add packages in `pkgs` expects an attrset to be returned when called.
++      '';
++    };
++
++    perlPackageOverrides = mkOption {
++      type = types.functionTo types.attrs;
++      default = pkgs: { };
++      description = ''
++        The same as `packageOverrides` but for packages in the perl package set.
++      '';
++    };
++
+     problems = (import ../stdenv/generic/problems.nix { inherit lib; }).configOptions;
+   };
+ 
