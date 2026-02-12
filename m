@@ -1,27 +1,17 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prettier-plugin-tailwindcss: init at 0.7.2
-Date: Thu, 12 Feb 2026 11:51:56 +0000
-Message-ID: <478435.c3890481698@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 11:52:40 +0000
+Message-ID: <478435.r3790526251@nixpkgs.nixlore.dev>
 In-Reply-To: <478435@nixpkgs.nixlore.dev>
 References: <478435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478435#issuecomment-3890481698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478435#pullrequestreview-3790526251
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478435`
-Commit: `86c53367efe0e222751e42bc0fc4240783f19343`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prettier-plugin-tailwindcss
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
