@@ -1,50 +1,54 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nm-applet: add package option
-Date: Thu, 12 Feb 2026 14:59:29 +0000
-Message-ID: <489811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nm-applet: add package option
+Date: Thu, 12 Feb 2026 14:59:30 +0000
+Message-ID: <489811.patch.abf15dd573dc@nixpkgs.nixlore.dev>
+In-Reply-To: <489811@nixpkgs.nixlore.dev>
+References: <489811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489811/commits/abf15dd573dcbb2e2499755fb636a0cc0dec3438
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `programs.nm-applet.package` option to allow overriding the networkmanagerapplet package, also add package to systemPackages so user will have e.g. nm-connection-editor
-
-This follows the standard NixOS module pattern using `lib.mkPackageOption` and introduces a `cfg` variable for cleaner option access.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489811
-base-commit: b680694cb4b9b26d05f0ee3c44322be2d162172e
+ nixos/modules/programs/nm-applet.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/nm-applet.nix b/nixos/modules/programs/nm-applet.nix
+index 285e0a896280..7aecbadd2ebf 100644
+--- a/nixos/modules/programs/nm-applet.nix
++++ b/nixos/modules/programs/nm-applet.nix
+@@ -5,6 +5,9 @@
+   ...
+ }:
+ 
++let
++  cfg = config.programs.nm-applet;
++in
+ {
+   meta = {
+     maintainers = lib.teams.freedesktop.members;
+@@ -21,15 +24,19 @@
+         It is needed for Appindicator environments, like Enlightenment.
+       '';
+     };
++
++    package = lib.mkPackageOption pkgs "networkmanagerapplet" { };
+   };
+ 
+-  config = lib.mkIf config.programs.nm-applet.enable {
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
+     systemd.user.services.nm-applet = {
+       description = "Network manager applet";
+       wantedBy = [ "graphical-session.target" ];
+       partOf = [ "graphical-session.target" ];
+       after = [ "graphical-session.target" ];
+-      serviceConfig.ExecStart = "${pkgs.networkmanagerapplet}/bin/nm-applet ${lib.optionalString config.programs.nm-applet.indicator "--indicator"}";
++      serviceConfig.ExecStart = "${cfg.package}/bin/nm-applet ${lib.optionalString cfg.indicator "--indicator"}";
+     };
+ 
+     services.dbus.packages = [ pkgs.gcr ];
