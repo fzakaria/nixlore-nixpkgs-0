@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tmuxPlugins.lazy-restore: 0.1.1 -> 0.1.2
-Date: Thu, 12 Feb 2026 00:12:39 +0000
-Message-ID: <489587.closed.1770855159@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 00:12:40 +0000
+Message-ID: <489587.reopened.1770855160@nixpkgs.nixlore.dev>
 In-Reply-To: <489587@nixpkgs.nixlore.dev>
 References: <489587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
