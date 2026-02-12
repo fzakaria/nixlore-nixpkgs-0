@@ -1,51 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Sped0n" <Sped0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diun: init at 4.31.0
-Date: Thu, 12 Feb 2026 10:02:28 +0000
-Message-ID: <480935.c3889898795@nixpkgs.nixlore.dev>
-In-Reply-To: <480935@nixpkgs.nixlore.dev>
-References: <480935@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 10:08:54 +0000
+Message-ID: <480935.rc2797945636@nixpkgs.nixlore.dev>
+In-Reply-To: <480935.rc2797760237@nixpkgs.nixlore.dev>
+References: <480935@nixpkgs.nixlore.dev> <480935.rc2797760237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480935#issuecomment-3889898795
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480935#discussion_r2797945636
+X-GitHub-Login: Sped0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/di/diun/package.nix b/pkgs/by-name/di/diun/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+yeah after some trial and error, i filtered out tests that require a network connection (9 out of 30)
 
-Command: `nixpkgs-review pr 480935`
-Commit: [`82d4f4d8c5f76058a907c993d7711645137f16d9`](https://github.com/NixOS/nixpkgs/commit/82d4f4d8c5f76058a907c993d7711645137f16d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82d4f4d8c5f76058a907c993d7711645137f16d9..pull/480935/head))
-Merge: [`3c4ed2f080569afd07eb3fe70ac98dca7aa8bbe6`](https://github.com/NixOS/nixpkgs/commit/3c4ed2f080569afd07eb3fe70ac98dca7aa8bbe6)
-
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/21941504717
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diun
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- diun
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- diun
+my bad for being too lazy(
