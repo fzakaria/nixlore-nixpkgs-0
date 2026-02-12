@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "applyPatches: to extendMkDerivation, fix meta.position"
-Date: Thu, 12 Feb 2026 17:47:31 +0000
-Message-ID: <489860.merged.1770918451@nixpkgs.nixlore.dev>
-In-Reply-To: <489860@nixpkgs.nixlore.dev>
-References: <489860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchMixDeps, mixRelease: move env variables into env
+Date: Thu, 12 Feb 2026 17:47:39 +0000
+Message-ID: <489754.c3892433685@nixpkgs.nixlore.dev>
+In-Reply-To: <489754@nixpkgs.nixlore.dev>
+References: <489754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489860
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489754#issuecomment-3892433685
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b5377ce47acaed463022bb109ff548c43dd9444.
+I'm curious how this affects your cognitive load, buried inside these builders. :)
+
+Anyway, I was working on it again last night and need to fix one or two more things before the buildMix refactor will be ready.
