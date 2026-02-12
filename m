@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: disable C++ bindings for static FreeBSD cross builds
-Date: Thu, 12 Feb 2026 17:34:39 +0000
-Message-ID: <485688.c3892352514@nixpkgs.nixlore.dev>
-In-Reply-To: <485688@nixpkgs.nixlore.dev>
-References: <485688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satisfactorymodmanager: 3.0.3 -> 3.0.5
+Date: Thu, 12 Feb 2026 17:47:49 +0000
+Message-ID: <486050.merged.1770918469@nixpkgs.nixlore.dev>
+In-Reply-To: <486050@nixpkgs.nixlore.dev>
+References: <486050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485688#issuecomment-3892352514
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486050
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be willing to merge this as a temporary fix if you can't find a better method. I haven't really had the spare capacity to search more for a clean solution.
+Merged into master as c7662e1dde5d15f099ed5adbca9d0c2af8d90f06.
