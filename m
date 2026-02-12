@@ -1,47 +1,58 @@
-From: "Vikingnope" <aidsch0605@outlook.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vesktop: 1.6.4 -> 1.6.5
-Date: Thu, 12 Feb 2026 15:47:51 +0000
-Message-ID: <489826.patch.6485483e1bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <489826@nixpkgs.nixlore.dev>
-References: <489826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.6.0 -> 1.7.0
+Date: Thu, 12 Feb 2026 15:48:40 +0000
+Message-ID: <489724.c3891730501@nixpkgs.nixlore.dev>
+In-Reply-To: <489724@nixpkgs.nixlore.dev>
+References: <489724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489826/commits/6485483e1bb3e0f5674a78c4a44e8be4e27481ec
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489724#issuecomment-3891730501
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 41508c70122f..d6d66ae12670 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vesktop";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "Vencord";
-     repo = "Vesktop";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jLaA6tHupiMdzZK42TLB1oqd9/5pt1TERJiRG4FIM7k=";
-+    hash = "sha256-YPDlqiO+0BtDgC7aFl8B2KPYsT41WqzOQ7et2Tejs3M=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 2;
--    hash = "sha256-V38oQAhj4PBuaFXyeEHdBKaTXeIdeqNk887gPSmtZoU=";
-+    hash = "sha256-o9dxtqXfCKTQpvNrbD/h0F3Hh39TEEA1qqYA9tN3j5I=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489724`
+Commit: [`26adb1aad603c43fa2a7d3998c046f5cac3b70a6`](https://github.com/NixOS/nixpkgs/commit/26adb1aad603c43fa2a7d3998c046f5cac3b70a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26adb1aad603c43fa2a7d3998c046f5cac3b70a6..pull/489724/head))
+Merge: [`5cf804f6d4110ab50dbbc7c55d6bae3e4e6e51b5`](https://github.com/NixOS/nixpkgs/commit/5cf804f6d4110ab50dbbc7c55d6bae3e4e6e51b5)
+
+Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/21952498884
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.elijah-potter.harper
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
