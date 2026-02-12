@@ -1,23 +1,33 @@
-From: "NooNameR" <NooNameR@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update cross-seed 6.13.5 -> 6.13.6
-Date: Thu, 12 Feb 2026 17:10:21 +0000
-Message-ID: <489850.rc2800066894@nixpkgs.nixlore.dev>
-In-Reply-To: <489850.patch.f04ace391231@nixpkgs.nixlore.dev>
-References: <489850@nixpkgs.nixlore.dev> <489850.patch.f04ace391231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi.pkgs.mkPulumiPackage: cleanup unnecessary `inherit`s
+Date: Thu, 12 Feb 2026 17:11:24 +0000
+Message-ID: <489852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489850#discussion_r2800066894
-X-GitHub-Login: NooNameR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489852
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/cross-seed.nix b/nixos/modules/services/torrent/cross-seed.nix
-> @@ -105,7 +105,7 @@ in
->            };
->  
->            outputDir = mkOption {
-> -            type = types.path;
-> +            type = types.nullOr types.path;
+Inherited attributes are always superfluous in
+```nix
+{ inherit (x) a b c; ... } // x
+```
 
-it is recommended not to use `outputDir` anymore by docs: https://www.cross-seed.org/docs/basics/options#outputdir
+## Things done
+
+- Evaluated with no changed derivation on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489852
+base-commit: ae2e2e6fda6c04bce950b82bb321f8e631c46193
