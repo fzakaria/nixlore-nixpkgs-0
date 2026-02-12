@@ -1,17 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistralai: 1.12.0 -> 1.12.2
-Date: Thu, 12 Feb 2026 22:41:48 +0000
-Message-ID: <489856.r3794075819@nixpkgs.nixlore.dev>
-In-Reply-To: <489856@nixpkgs.nixlore.dev>
-References: <489856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: 2.0.10 -> 2.0.11
+Date: Thu, 12 Feb 2026 22:41:50 +0000
+Message-ID: <489919.c3893789451@nixpkgs.nixlore.dev>
+In-Reply-To: <489919@nixpkgs.nixlore.dev>
+References: <489919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489856#pullrequestreview-3794075819
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489919#issuecomment-3893789451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@cjshearer wants to merge this PR.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: cjshearer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cjshearer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
