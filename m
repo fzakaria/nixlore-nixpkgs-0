@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jasonodoom" <jasonodoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsoup_3: add patch for CVE-2025-11021
-Date: Thu, 12 Feb 2026 06:34:40 +0000
-Message-ID: <489681.rc2797006379@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 06:41:22 +0000
+Message-ID: <489681.rc2797034209@nixpkgs.nixlore.dev>
 In-Reply-To: <489681.rc2797003583@nixpkgs.nixlore.dev>
 References: <489681@nixpkgs.nixlore.dev> <489681.rc2797003583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489681#discussion_r2797006379
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489681#discussion_r2797034209
+X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-08WiDnqg4//y8uPhIcV6svWdpRo27FmW+6DHy4OEZk8=";
 > +    })
 
-But this (`libsoup_2_4`) can probably be left unpatched, as it was marked as insecure already.
+Aah sorry. I should have rebuilt after rebasing to staging-next. libsoup_2_4 is already EOL/insecure so just going to remove it.
