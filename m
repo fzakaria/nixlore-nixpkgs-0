@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.imap: 1.0.2 -> 1.0.3
-Date: Thu, 12 Feb 2026 16:34:47 +0000
-Message-ID: <488697.merged.1770914087@nixpkgs.nixlore.dev>
-In-Reply-To: <488697@nixpkgs.nixlore.dev>
-References: <488697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] paperless-ngx: specify build-system, unpin django-auditlog and scikit-learn
+Date: Thu, 12 Feb 2026 16:42:07 +0000
+Message-ID: <488795.c3892036871@nixpkgs.nixlore.dev>
+In-Reply-To: <488795@nixpkgs.nixlore.dev>
+References: <488795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488697
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488795#issuecomment-3892036871
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b253fbca8856b1a87ccc9ae377105d6ca4ad3a6a.
+The tests still fail. I am locally trying to make the best out of it.
