@@ -1,48 +1,36 @@
 From: "sudo-mac" <sudo-mac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weathr: init at 1.4.0
-Date: Thu, 12 Feb 2026 06:02:46 +0000
-Message-ID: <489687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sudo-mac
+Date: Thu, 12 Feb 2026 06:02:47 +0000
+Message-ID: <489687.patch.9a4b36ba5f82@nixpkgs.nixlore.dev>
+In-Reply-To: <489687@nixpkgs.nixlore.dev>
+References: <489687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489687/commits/9a4b36ba5f8229016a551d29dc6e3ea9643687df
 X-GitHub-Login: sudo-mac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- homepage: https://github.com/Veirt/weathr
-
-## Things done
-
-- Built on platform:
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: sudo-mac <sudo-mac@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489687
-base-commit: ddfe4a3018761a2028156d8c67f38f7c791aef18
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c66180c9329f..401b9c5540c1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25542,6 +25542,12 @@
+     githubId = 12984845;
+     name = "Subhrajyoti Sen";
+   };
++  sudo-mac = {
++    email = "dreems2reality@gmail.com";
++    github = "sudo-mac";
++    githubId = 90754995;
++    name = "sudo-mac";
++  };
+   sudoforge = {
+     github = "sudoforge";
+     githubId = 3893293;
