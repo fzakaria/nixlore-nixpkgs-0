@@ -1,58 +1,17 @@
 From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swift: fix linux build
-Date: Thu, 12 Feb 2026 03:33:08 +0000
-Message-ID: <485380.c3888482120@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 03:34:49 +0000
+Message-ID: <485380.c3888485726@nixpkgs.nixlore.dev>
 In-Reply-To: <485380@nixpkgs.nixlore.dev>
 References: <485380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380#issuecomment-3888482120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380#issuecomment-3888485726
 X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`swift repl` errors out:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485380`
-Commit: `20a48f24b407903f5b094225447d303b1b867ab9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- age-plugin-se
-- deadbeef
-- deadbeef-with-plugins
-- deadbeefPlugins.headerbar-gtk3
-- deadbeefPlugins.lyricbar
-- deadbeefPlugins.mpris2
-- deadbeefPlugins.musical-spectrum
-- deadbeefPlugins.playlist-manager
-- deadbeefPlugins.statusnotifier
-- deadbeefPlugins.waveform-seekbar
-- protoc-gen-swift
-- sourcekit-lsp (swiftPackages.sourcekit-lsp)
-- swift (swiftPackages.swift)
-- swiftPackages.Dispatch (swift-corelibs-libdispatch)
-- swiftPackages.Dispatch.dev (swift-corelibs-libdispatch.dev)
-- swiftPackages.Dispatch.man (swift-corelibs-libdispatch.man)
-- swift-format (swiftPackages.swift-format)
-- swift.man (swiftPackages.swift.man)
-- swiftPackages.Foundation
-- swiftPackages.Foundation.dev
-- swiftPackages.XCTest
-- swiftPackages.swift-docc
-- swiftPackages.swift-driver
-- swiftPackages.swift-unwrapped
-- swiftPackages.swift-unwrapped.dev
-- swiftPackages.swift-unwrapped.doc
-- swiftPackages.swift-unwrapped.lib
-- swiftPackages.swift-unwrapped.man
-- swiftPackages.swiftNoSwiftDriver
-- swiftPackages.swiftNoSwiftDriver.man
-- swiftpm (swiftPackages.swiftpm)
-- swiftformat
+`/nix/store/50vwq2s4k233n5a079hvzck1da6fy2qc-swift-5.10.1/bin/lldb: error while loading shared libraries: libncursesw.so.6: cannot open shared object file: No such file or directory`
