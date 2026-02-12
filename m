@@ -1,37 +1,34 @@
 From: "haennetz" <johannes.kress@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] maintainers: add haennetz
-Date: Thu, 12 Feb 2026 08:03:16 +0000
-Message-ID: <489709.patch.3625b0a48190@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] cloudlog: add maintainer
+Date: Thu, 12 Feb 2026 08:03:17 +0000
+Message-ID: <489709.patch.bf7a8d9bae0e@nixpkgs.nixlore.dev>
 In-Reply-To: <489709@nixpkgs.nixlore.dev>
 References: <489709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489709/commits/3625b0a48190bc2ebd413b9ef60d9cfd0f7ed65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489709/commits/bf7a8d9bae0ed8ad6e7332a78990996e1fd8177a
 X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit deef8dc7883d5793ad960ee1db7aa9562a8ad9bf)
+(cherry picked from commit 73197c5a15ed91595109fc3e6a12c0112292a4e9)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/cl/cloudlog/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f362c8788393..e84b0efccec0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10072,6 +10072,13 @@
-     github = "HadziqM";
-     githubId = 50319538;
+diff --git a/pkgs/by-name/cl/cloudlog/package.nix b/pkgs/by-name/cl/cloudlog/package.nix
+index 43401869f0d9..9c82b212717d 100644
+--- a/pkgs/by-name/cl/cloudlog/package.nix
++++ b/pkgs/by-name/cl/cloudlog/package.nix
+@@ -40,6 +40,9 @@ stdenvNoCC.mkDerivation rec {
+     license = lib.licenses.mit;
+     homepage = "https://www.magicbug.co.uk/cloudlog";
+     platforms = php.meta.platforms;
+-    maintainers = with lib.maintainers; [ melling ];
++    maintainers = with lib.maintainers; [
++      melling
++      haennetz
++    ];
    };
-+  haennetz = {
-+    name = "Hännetz";
-+    email = "me@haennetz.net";
-+    matrix = "@me:haennetz.net";
-+    github = "Haennetz";
-+    githubId = 34142036;
-+  };
-   hagl = {
-     email = "harald@glie.be";
-     github = "hagl";
+ }
