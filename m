@@ -1,15 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.92.0 -> 0.99.0
-Date: Thu, 12 Feb 2026 07:29:05 +0000
-Message-ID: <489674.closed.1770881345@nixpkgs.nixlore.dev>
-In-Reply-To: <489674@nixpkgs.nixlore.dev>
-References: <489674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] filebrowser: 2.55.0 -> 2.57.1 [CVE]
+Date: Thu, 12 Feb 2026 07:29:52 +0000
+Message-ID: <489698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489674
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489698
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.11`, triggered by a label in #489366.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489698
+base-commit: fa304dda2e254712105dd5aeb63111870503a290
