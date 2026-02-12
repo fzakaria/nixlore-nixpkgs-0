@@ -1,32 +1,15 @@
-From: "DomHoney" <DomHoney@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mullvad, nixos/mullvad-vpn: Match upstream config
-Date: Thu, 12 Feb 2026 22:18:52 +0000
-Message-ID: <476945.c3893697715@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 22:43:24 +0000
+Message-ID: <476945.merged.1770936204@nixpkgs.nixlore.dev>
 In-Reply-To: <476945@nixpkgs.nixlore.dev>
 References: <476945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476945#issuecomment-3893697715
-X-GitHub-Login: DomHoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476945
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476945`
-Commit: `c001f7763cb504886e16bf50875134c8518c41cb`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- mullvad
+Merged into master as c35c6d8ff173dffd33234b3c356b98a83064e3e9.
