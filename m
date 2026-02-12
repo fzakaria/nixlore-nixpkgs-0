@@ -1,15 +1,15 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "MH0386" <MH0386@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradia: 1.11.1 -> 1.11.3
-Date: Thu, 12 Feb 2026 18:09:30 +0000
-Message-ID: <489845.c3892576018@nixpkgs.nixlore.dev>
-In-Reply-To: <489845@nixpkgs.nixlore.dev>
-References: <489845@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vscode_1.109.0_=E2=86=92_1.109.2?=
+Date: Thu, 12 Feb 2026 18:11:02 +0000
+Message-ID: <489831.closed.1770919862@nixpkgs.nixlore.dev>
+In-Reply-To: <489831@nixpkgs.nixlore.dev>
+References: <489831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489845#issuecomment-3892576018
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489831
+X-GitHub-Login: MH0386
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yea it seems they stopped tagging them since 1.11.2, no idea why's that, i noly found out the nixpkgs version wasn't up to date when looking at the repo and saw it was red
+Closed.
