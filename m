@@ -1,35 +1,18 @@
-From: "jys1670" <jys1670@hotmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distrobox: fix bind-mounting by preserving $0
-Date: Thu, 12 Feb 2026 15:26:41 +0000
-Message-ID: <489819.patch.2f87ef8fdbab@nixpkgs.nixlore.dev>
-In-Reply-To: <489819@nixpkgs.nixlore.dev>
-References: <489819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix UB causing SIGTRAP on aarch64-darwin MPS
+Date: Thu, 12 Feb 2026 15:27:18 +0000
+Message-ID: <489817.r3791713341@nixpkgs.nixlore.dev>
+In-Reply-To: <489817@nixpkgs.nixlore.dev>
+References: <489817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489819/commits/2f87ef8fdbabc6df0fbaf59ad14598864711ed4c
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489817#pullrequestreview-3791713341
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/distrobox/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
-index 92864244106a..96c09f66cda0 100644
---- a/pkgs/by-name/di/distrobox/package.nix
-+++ b/pkgs/by-name/di/distrobox/package.nix
-@@ -43,8 +43,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     wrapProgram "$out/bin/distrobox-generate-entry" \
-       --prefix PATH ":" ${lib.makeBinPath [ wget ]}
- 
--    wrapProgram "$out/bin/${finalAttrs.meta.mainProgram}" \
--      --prefix PATH ":" ${lib.makeBinPath [ gnugrep ]}
-+    mv "$out/bin/${finalAttrs.meta.mainProgram}" "$out/bin/.${finalAttrs.meta.mainProgram}-wrapped"
-+    makeWrapper "${stdenvNoCC.shell}" "$out/bin/${finalAttrs.meta.mainProgram}" \
-+      --prefix PATH ":" "${lib.makeBinPath [ gnugrep ]}" \
-+      --add-flags "-c 'source \"$out/bin/.${finalAttrs.meta.mainProgram}-wrapped\"' \"\$0\""
- 
-     mkdir -p $out/share/distrobox
-     echo 'container_additional_volumes="/nix:/nix"' > $out/share/distrobox/distrobox.conf
+The PR's base branch is set to `master`, and this PR causes 571 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
