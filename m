@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FerranAD" <FerranAD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.2.14 -> 5.2.15
-Date: Thu, 12 Feb 2026 15:12:51 +0000
-Message-ID: <484754.c3891530356@nixpkgs.nixlore.dev>
-In-Reply-To: <484754@nixpkgs.nixlore.dev>
-References: <484754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reqable: add wrapGAppsHook3 to fix GSettings runtime error
+Date: Thu, 12 Feb 2026 16:27:16 +0000
+Message-ID: <484793.c3891945334@nixpkgs.nixlore.dev>
+In-Reply-To: <484793@nixpkgs.nixlore.dev>
+References: <484793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484754#issuecomment-3891530356
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484793#issuecomment-3891945334
+X-GitHub-Login: FerranAD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6401
+Done!
