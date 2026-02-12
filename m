@@ -1,39 +1,119 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitter: 0-unstable-2026-01-29 -> 0-unstable-2026-04-16
-Date: Thu, 12 Feb 2026 09:57:01 +0000
-Message-ID: <489745.patch.36a9d4efb2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <489745@nixpkgs.nixlore.dev>
-References: <489745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxaw3d: refactor and rename from Xaw3d
+Date: Thu, 12 Feb 2026 09:57:08 +0000
+Message-ID: <489686.c3889873806@nixpkgs.nixlore.dev>
+In-Reply-To: <489686@nixpkgs.nixlore.dev>
+References: <489686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489745/commits/36a9d4efb2c2dcd61582e954acd551f6cb38fbdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489686#issuecomment-3889873806
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nitter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nitter/package.nix b/pkgs/by-name/ni/nitter/package.nix
-index 91fb44d61a3e..d9ea958247d5 100644
---- a/pkgs/by-name/ni/nitter/package.nix
-+++ b/pkgs/by-name/ni/nitter/package.nix
-@@ -10,13 +10,13 @@
- buildNimPackage (
-   finalAttrs: prevAttrs: {
-     pname = "nitter";
--    version = "0-unstable-2026-01-29";
-+    version = "0-unstable-2026-04-16";
- 
-     src = fetchFromGitHub {
-       owner = "zedeus";
-       repo = "nitter";
--      rev = "a45227b8835719dfb443600052d69374db8b515c";
--      hash = "sha256-e6u+CBdOoxLnxC4L1vE7XFr7YlXQ379Ow+khohSXNpg=";
-+      rev = "74f5ff8accc0faace7c0955a4be03b3ad159609b";
-+      hash = "sha256-qSrQICQND+9LqNvuFx6VjCdcl3FZZWbhjuxjgfPB3Ss=";
-     };
- 
-     lockFile = ./lock.json;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489686`
+Commit: `1f2345d106033955aa7e15326b468f7e5731932b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 93 packages built:
+
+- aerc
+- afew
+- afew.dist
+- afew.doc
+- afew.man
+- agda (agdaPackages.agda)
+- agdaPackages._1lab
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.agda2hs-base
+- agdaPackages.agdarsec
+- agdaPackages.cubical
+- agdaPackages.cubical-mini
+- agdaPackages.functional-linear-algebra
+- agdaPackages.generics
+- agdaPackages.standard-library
+- alot
+- alot.dist
+- astroid
+- auctex
+- auctex.tex
+- cflow
+- cp2k
+- cp2k.dev
+- cscope
+- easycrypt
+- emacs (emacs30)
+- emacs-gtk (emacs30-gtk3)
+- emacs-lsp-booster
+- emacspeak
+- framac
+- gv
+- haskellPackages.Agda
+- haskellPackages.Agda.bin
+- haskellPackages.Agda.data
+- haskellPackages.Agda.doc
+- haskellPackages.agda2hs
+- haskellPackages.agda2hs.data
+- haskellPackages.agda2hs.doc
+- haskellPackages.notmuch
+- haskellPackages.notmuch.doc
+- haskellPackages.trexio-hs
+- idutils
+- klong
+- lbdb
+- libxaw3d
+- lieer
+- lieer.dist
+- meli
+- mu
+- mu.mu4e
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notifymuch.dist
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- notmuch.bindingconfig
+- notmuch.emacs
+- notmuch.info
+- notmuch.man
+- notmuch.vim (vimPlugins.notmuch-vim, vimPlugins.notmuch-vim.bindingconfig, vimPlugins.notmuch-vim.emacs, vimPlugins.notmuch-vim.info, vimPlugins.notmuch-vim.man, vimPlugins.notmuch-vim.vim)
+- ocamlPackages.frama-c
+- ocamlPackages.frama-c-lannotate
+- ocamlPackages.frama-c-luncov
+- ocamlPackages.lambdapi
+- ocamlPackages_latest.frama-c
+- ocamlPackages_latest.frama-c-lannotate
+- ocamlPackages_latest.frama-c-luncov
+- ocamlPackages_latest.lambdapi
+- pycflow2dot (python313Packages.pycflow2dot)
+- pycflow2dot.dist (python313Packages.pycflow2dot.dist)
+- python313Packages.notmuch
+- python313Packages.notmuch.dist
+- python313Packages.notmuch2
+- python313Packages.notmuch2.dist
+- python314Packages.notmuch
+- python314Packages.notmuch.dist
+- python314Packages.notmuch2
+- python314Packages.notmuch2.dist
+- python314Packages.pycflow2dot
+- python314Packages.pycflow2dot.dist
+- rtags
+- supercollider_scel
+- trexio
+- trexio.dev
+- why3
+- why3.dev
+- why3find
+- xfig
+- xvkbd
