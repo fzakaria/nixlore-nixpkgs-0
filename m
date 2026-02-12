@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mqtt_cpp: 13.2.2 -> 13.2.3
-Date: Thu, 12 Feb 2026 01:59:32 +0000
-Message-ID: <489614.patch.efa2aa90070a@nixpkgs.nixlore.dev>
-In-Reply-To: <489614@nixpkgs.nixlore.dev>
-References: <489614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hmcl: support wayland for game instances
+Date: Thu, 12 Feb 2026 02:02:54 +0000
+Message-ID: <489615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489614/commits/efa2aa90070a07a72430f71142853dacc18048e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mq/mqtt_cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #488585.
 
-diff --git a/pkgs/by-name/mq/mqtt_cpp/package.nix b/pkgs/by-name/mq/mqtt_cpp/package.nix
-index 1df6bc114e37..4503f2bd962a 100644
---- a/pkgs/by-name/mq/mqtt_cpp/package.nix
-+++ b/pkgs/by-name/mq/mqtt_cpp/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mqtt_cpp";
--  version = "13.2.2";
-+  version = "13.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "redboltz";
-     repo = "mqtt_cpp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-L1XscNriCBZF3PB2QXhA08s9aUqoQ1SwE9wnHHCUHvg=";
-+    hash = "sha256-Ls/sOc/kKE/Y2OUuVHAgt+5U079FdwQz0GXHelWn5+4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489615
+base-commit: 081020f15a6714c3c609d5723f9a2506fccbb301
