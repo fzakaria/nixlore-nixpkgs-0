@@ -1,13 +1,13 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
-Date: Thu, 12 Feb 2026 15:46:31 +0000
-Message-ID: <489528.c3891718852@nixpkgs.nixlore.dev>
-In-Reply-To: <489528@nixpkgs.nixlore.dev>
-References: <489528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmail: init at 3.5.5
+Date: Thu, 12 Feb 2026 15:49:27 +0000
+Message-ID: <489477.c3891734862@nixpkgs.nixlore.dev>
+In-Reply-To: <489477@nixpkgs.nixlore.dev>
+References: <489477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#issuecomment-3891718852
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489477#issuecomment-3891734862
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 489528`
-Commit: [`b1c4304dfef3cb15318f915e7afdba1392e14c4e`](https://github.com/NixOS/nixpkgs/commit/b1c4304dfef3cb15318f915e7afdba1392e14c4e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1c4304dfef3cb15318f915e7afdba1392e14c4e..pull/489528/head))
-Merge: [`befb70f56298b4518f89ad6c3d8659e49a6a739b`](https://github.com/NixOS/nixpkgs/commit/befb70f56298b4518f89ad6c3d8659e49a6a739b)
+Command: `nixpkgs-review pr 489477`
+Commit: [`3bb95d4b0f43b63fbfc19d0a2ae253249b13edfe`](https://github.com/NixOS/nixpkgs/commit/3bb95d4b0f43b63fbfc19d0a2ae253249b13edfe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bb95d4b0f43b63fbfc19d0a2ae253249b13edfe..pull/489477/head))
+Merge: [`93a66e5796c79ce39c832e51c64e4397cfa5b828`](https://github.com/NixOS/nixpkgs/commit/93a66e5796c79ce39c832e51c64e4397cfa5b828)
 
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/21952867169
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21953583005
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package blacklisted:
+  :white_check_mark: 1 package built:
 
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- comodoro
-- nixpkgs-manual
+- dbmail
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 1 package blacklisted:
+  :white_check_mark: 1 package built:
 
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- comodoro
-- nixpkgs-manual
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- comodoro
-- nixpkgs-manual
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- comodoro
-- nixpkgs-manual
+- dbmail
