@@ -1,15 +1,15 @@
-From: "BillCGutierrez" <BillCGutierrez@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spice-vdagent: Fails to start on QEMU/KVM guest (GNOME)
-Date: Thu, 12 Feb 2026 08:04:16 +0000
-Message-ID: <481078.c3889253988@nixpkgs.nixlore.dev>
-In-Reply-To: <481078@nixpkgs.nixlore.dev>
-References: <481078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add SPIRE NixOS Module
+Date: Thu, 12 Feb 2026 16:22:07 +0000
+Message-ID: <481447.r3792027742@nixpkgs.nixlore.dev>
+In-Reply-To: <481447@nixpkgs.nixlore.dev>
+References: <481447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481078#issuecomment-3889253988
-X-GitHub-Login: BillCGutierrez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481447#pullrequestreview-3792027742
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manually calling spice-vdagent solves the problem temporary; the issue seems to be that spice-vdagent is being run before xwayland session creation
+Not trialed it on a NixOS box or in a VM but overall looks good. 🚀
