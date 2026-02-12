@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remarkable-remember: init at 1.8.2
-Date: Thu, 12 Feb 2026 12:24:01 +0000
-Message-ID: <489765.r3790697173@nixpkgs.nixlore.dev>
-In-Reply-To: <489765@nixpkgs.nixlore.dev>
-References: <489765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: change source back to tags
+Date: Thu, 12 Feb 2026 12:26:57 +0000
+Message-ID: <489764.merged.1770899217@nixpkgs.nixlore.dev>
+In-Reply-To: <489764@nixpkgs.nixlore.dev>
+References: <489764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489765#pullrequestreview-3790697173
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489764
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Welcome to nixpkgs, please make sure to squash the change done on the package, in order to keep only 2 commit in this pr (one to add yourself as a maintainer, one for the package)
+Merged into master as f05475a4bd0b80677c77ac3217274206d599c556.
