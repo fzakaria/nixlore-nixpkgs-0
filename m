@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: disable auto update for extlib-1-7-7 and luv
-Date: Thu, 12 Feb 2026 11:33:41 +0000
-Message-ID: <489600.c3890388761@nixpkgs.nixlore.dev>
-In-Reply-To: <489600@nixpkgs.nixlore.dev>
-References: <489600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] js8call: replace with js8call-improved
+Date: Thu, 12 Feb 2026 11:42:46 +0000
+Message-ID: <489709.c3890440326@nixpkgs.nixlore.dev>
+In-Reply-To: <489709@nixpkgs.nixlore.dev>
+References: <489709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489600#issuecomment-3890388761
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489709#issuecomment-3890440326
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marijanp Likely because the PR was opened by a bot.
+Probably should merge it as close to unstable as possible (looks like there are only two maintainers, not three)?
