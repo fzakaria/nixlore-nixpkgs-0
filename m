@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebrowser: 2.55.0 -> 2.57.1 [CVE]
-Date: Thu, 12 Feb 2026 07:29:54 +0000
-Message-ID: <489366.c3889118712@nixpkgs.nixlore.dev>
-In-Reply-To: <489366@nixpkgs.nixlore.dev>
-References: <489366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initrd: unsafeDiscardReferences.out = true
+Date: Thu, 12 Feb 2026 07:30:40 +0000
+Message-ID: <489274.r3789128279@nixpkgs.nixlore.dev>
+In-Reply-To: <489274@nixpkgs.nixlore.dev>
+References: <489274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489366#issuecomment-3889118712
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489274#pullrequestreview-3789128279
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #489698
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
