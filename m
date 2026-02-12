@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gopro-tool: move overrides to package.nix, modernize
-Date: Thu, 12 Feb 2026 11:22:16 +0000
-Message-ID: <485675.merged.1770895336@nixpkgs.nixlore.dev>
-In-Reply-To: <485675@nixpkgs.nixlore.dev>
-References: <485675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pandoc: 0.10.5 -> 0.11.0
+Date: Thu, 12 Feb 2026 12:46:12 +0000
+Message-ID: <485869.merged.1770900372@nixpkgs.nixlore.dev>
+In-Reply-To: <485869@nixpkgs.nixlore.dev>
+References: <485869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485675
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2b7f186687ecbb3b8cf84e00f9076fc86320bd9.
+Merged into master as c77fb40c171ccc2a5eb0b49381583096fb52dc14.
