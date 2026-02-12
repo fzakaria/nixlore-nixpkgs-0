@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-gadget: 0.49.0 -> 0.49.1
-Date: Thu, 12 Feb 2026 14:53:18 +0000
-Message-ID: <489810.patch.2d97d5d1bd9a@nixpkgs.nixlore.dev>
-In-Reply-To: <489810@nixpkgs.nixlore.dev>
-References: <489810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm_1_9: init at 1.9.0-pre
+Date: Thu, 12 Feb 2026 14:54:17 +0000
+Message-ID: <489809.rc2799350006@nixpkgs.nixlore.dev>
+In-Reply-To: <489809.patch.c6bfb50774d0@nixpkgs.nixlore.dev>
+References: <489809@nixpkgs.nixlore.dev> <489809.patch.c6bfb50774d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489810/commits/2d97d5d1bd9acbe7654da7307a1607334e07e3e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489809#discussion_r2799350006
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-gadget/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/kanidm/generic.nix b/pkgs/servers/kanidm/generic.nix
+> @@ -85,11 +85,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>      in
+>      ''
+>        cp ${format profile} libs/profiles/${finalAttrs.env.KANIDM_BUILD_PROFILE}.toml
+>        substituteInPlace libs/profiles/${finalAttrs.env.KANIDM_BUILD_PROFILE}.toml --replace-fail '@htmx_ui_pkg_path@' "$out/ui/hpkg"
+> +    ''
+> +    + lib.optionalString (lib.versionAtLeast finalAttrs.version "1.9") ''
+> +      substituteInPlace Cargo.toml \
+> +        --replace-fail 'rust-version = "1.93"' 'rust-version = "1.91"'
 
-diff --git a/pkgs/by-name/ku/kubectl-gadget/package.nix b/pkgs/by-name/ku/kubectl-gadget/package.nix
-index eaac253e77cd..141764426aa4 100644
---- a/pkgs/by-name/ku/kubectl-gadget/package.nix
-+++ b/pkgs/by-name/ku/kubectl-gadget/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubectl-gadget";
--  version = "0.49.0";
-+  version = "0.49.1";
- 
-   src = fetchFromGitHub {
-     owner = "inspektor-gadget";
-     repo = "inspektor-gadget";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BXkBxfe9/UgqllaF2canR/mkSPeLUERhF33KIilXQHw=";
-+    hash = "sha256-YWH/iW5jVxxKkrlqXIAq30wdrxpLLqZ9Lv6oAWTpZSg=";
-   };
- 
-   vendorHash = "sha256-IIRSEqE+cXpQGt3Z9U7fhSuspj5y2l4aRdjY5HnQCbU=";
+Loosened to 1.91 so we can backport.
