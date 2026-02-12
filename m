@@ -1,15 +1,28 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.6.14 -> 2.6.19
-Date: Thu, 12 Feb 2026 20:42:52 +0000
-Message-ID: <489016.c3893289779@nixpkgs.nixlore.dev>
-In-Reply-To: <489016@nixpkgs.nixlore.dev>
-References: <489016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-01-11 -> automated-release-b36dfd7
+Date: Thu, 12 Feb 2026 22:20:42 +0000
+Message-ID: <488936.c3893705526@nixpkgs.nixlore.dev>
+In-Reply-To: <488936@nixpkgs.nixlore.dev>
+References: <488936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489016#issuecomment-3893289779
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488936#issuecomment-3893705526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mullvad's OpenVPN support will be removed in this PR: https://github.com/NixOS/nixpkgs/pull/476945
+@vmfunc wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vmfunc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vmfunc is a maintainer of all touched packages.
+
+:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
