@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kagglehub: 0.4.2 -> 1.0.0
-Date: Thu, 12 Feb 2026 22:43:11 +0000
-Message-ID: <489946.patch.a6b4b4187995@nixpkgs.nixlore.dev>
-In-Reply-To: <489946@nixpkgs.nixlore.dev>
-References: <489946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nrgkick-api: 1.7.0 -> 1.7.1
+Date: Thu, 12 Feb 2026 22:43:24 +0000
+Message-ID: <489648.merged.1770936204@nixpkgs.nixlore.dev>
+In-Reply-To: <489648@nixpkgs.nixlore.dev>
+References: <489648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489946/commits/a6b4b41879952f04f7943b30ea9fed48a54ea555
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489648
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kagglehub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/kagglehub/default.nix b/pkgs/development/python-modules/kagglehub/default.nix
-index edf16ebc882f..06202f7cc505 100644
---- a/pkgs/development/python-modules/kagglehub/default.nix
-+++ b/pkgs/development/python-modules/kagglehub/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kagglehub";
--  version = "0.4.2";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kaggle";
-     repo = "kagglehub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r7PP9d6W/rAjt/PUNeF5xlo7EpEfAbyNTNr7/oEpbN0=";
-+    hash = "sha256-TwyOC4ym46zjTyikOQk5qyHoMcaY6jHEzHddXKYJwhc=";
-   };
- 
-   build-system = [
+Merged into master as 1ed1f001ff8b5f9e8f73577591ce065de256df0b.
