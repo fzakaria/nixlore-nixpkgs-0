@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: make gvproxy a darwin-only strict requirement
-Date: Thu, 12 Feb 2026 08:25:03 +0000
-Message-ID: <484386.c3889409975@nixpkgs.nixlore.dev>
-In-Reply-To: <484386@nixpkgs.nixlore.dev>
-References: <484386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-pack: 0.13.1 -> 0.14.0
+Date: Thu, 12 Feb 2026 08:29:22 +0000
+Message-ID: <484358.c3889433101@nixpkgs.nixlore.dev>
+In-Reply-To: <484358@nixpkgs.nixlore.dev>
+References: <484358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484386#issuecomment-3889409975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484358#issuecomment-3889433101
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: saschagrunert is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Note that the repository was moved to https://github.com/drager/wasm-pack since it seems the https://github.com/rustwasm organization was archived.
