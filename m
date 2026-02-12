@@ -1,20 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxsvg: rename from wxSVG
-Date: Thu, 12 Feb 2026 04:35:51 +0000
-Message-ID: <489649.c3888639970@nixpkgs.nixlore.dev>
-In-Reply-To: <489649@nixpkgs.nixlore.dev>
-References: <489649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terracotta: 0.4.1 -> 0.4.2
+Date: Thu, 12 Feb 2026 04:36:01 +0000
+Message-ID: <489670.merged.1770870961@nixpkgs.nixlore.dev>
+In-Reply-To: <489670@nixpkgs.nixlore.dev>
+References: <489670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489649#issuecomment-3888639970
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 489649`
-Commit: `a8b636ac2bc21c4aec3e269e322dd9fb480ad197`
+Merged into master as 20865fc80fe865a753c9a20cb3383fe1d22146da.
