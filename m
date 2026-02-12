@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602111 -> 0.1.202602121
-Date: Thu, 12 Feb 2026 08:26:42 +0000
-Message-ID: <489700.c3889418551@nixpkgs.nixlore.dev>
-In-Reply-To: <489700@nixpkgs.nixlore.dev>
-References: <489700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.pydaikin: 2.17.1 -> 2.18.0
+Date: Thu, 12 Feb 2026 08:27:38 +0000
+Message-ID: <489703.c3889423675@nixpkgs.nixlore.dev>
+In-Reply-To: <489703@nixpkgs.nixlore.dev>
+References: <489703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489700#issuecomment-3889418551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489703#issuecomment-3889423675
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 489700`
-Commit: `397a49cdd099acb4e2c86e16ad3221dc279819bb`
+Command: `nixpkgs-review pr 489703`
+Commit: `c94c21122460628cadf0ccd58416916fbcf901b3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 5 packages built:
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+- python313Packages.pydaikin
+- python313Packages.pydaikin.dist
+- python314Packages.pydaikin
+- python314Packages.pydaikin.dist
+- tests.home-assistant-component-tests.daikin
