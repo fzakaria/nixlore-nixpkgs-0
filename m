@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.11.1 -> 1.11.2
-Date: Thu, 12 Feb 2026 22:31:29 +0000
-Message-ID: <489935.r3794043419@nixpkgs.nixlore.dev>
-In-Reply-To: <489935@nixpkgs.nixlore.dev>
-References: <489935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ufmt: 2.9.0 -> 2.9.1
+Date: Thu, 12 Feb 2026 22:32:02 +0000
+Message-ID: <489726.merged.1770935522@nixpkgs.nixlore.dev>
+In-Reply-To: <489726@nixpkgs.nixlore.dev>
+References: <489726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489935#pullrequestreview-3794043419
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489726
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as e6ef9edb3a7aa755dc1fa62f4bee007336363df4.
