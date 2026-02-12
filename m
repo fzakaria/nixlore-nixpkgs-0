@@ -1,40 +1,37 @@
-From: "Jason Odoom" <jasonodoom@riseup.net>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adminer: 5.4.1 -> 5.4.2
-Date: Thu, 12 Feb 2026 07:41:20 +0000
-Message-ID: <489701.patch.f27ab26fba25@nixpkgs.nixlore.dev>
-In-Reply-To: <489701@nixpkgs.nixlore.dev>
-References: <489701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter341: 3.41.0-0.3.pre -> 3.41.0
+Date: Thu, 12 Feb 2026 07:45:10 +0000
+Message-ID: <489632.c3889168605@nixpkgs.nixlore.dev>
+In-Reply-To: <489632@nixpkgs.nixlore.dev>
+References: <489632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489701/commits/f27ab26fba25b7386b53f96a0d0978bb55dfbf9f
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489632#issuecomment-3889168605
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vrana/adminer/releases/tag/v5.4.2
 
-Fixes: CVE-2026-25892
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489632`
+Commit: `805fe4e2c557eafcf2f98bf30599f6b0e21dc3e6`
+
 ---
- pkgs/by-name/ad/adminer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ad/adminer/package.nix b/pkgs/by-name/ad/adminer/package.nix
-index 0b31e2d5449b..099e3f6e9d81 100644
---- a/pkgs/by-name/ad/adminer/package.nix
-+++ b/pkgs/by-name/ad/adminer/package.nix
-@@ -9,12 +9,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "adminer";
--  version = "5.4.1";
-+  version = "5.4.2";
- 
-   # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
-   src = fetchurl {
-     url = "https://github.com/vrana/adminer/releases/download/v${finalAttrs.version}/adminer-${finalAttrs.version}.zip";
--    hash = "sha256-+Ki46mR+E82F/spU0DBM7kWelY3zA9bdFad44HeZ5Lo=";
-+    hash = "sha256-nzMc1Iq9YxaKh4oYTCox5vVqV2yUn0o7XqMTLmTWkXs=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 3 packages built:
+
+- flutter (flutter341, flutterPackages-bin.stable, flutterPackages-bin.v3_41, flutterPackages.stable, flutterPackages.v3_41)
+- flutterPackages-source.v3_41 (flutterPackages-source.stable)
+- hover
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flutter (flutter341, flutterPackages-bin.stable, flutterPackages-bin.v3_41, flutterPackages.stable, flutterPackages.v3_41)
