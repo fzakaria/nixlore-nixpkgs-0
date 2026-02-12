@@ -1,15 +1,17 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "kvendingoldo" <kvendingoldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vscode_1.109.0_=E2=86=92_1.109.2?=
-Date: Thu, 12 Feb 2026 09:34:35 +0000
-Message-ID: <489697.c3889770206@nixpkgs.nixlore.dev>
-In-Reply-To: <489697@nixpkgs.nixlore.dev>
-References: <489697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 4.9.1 -> 4.9.3
+Date: Thu, 12 Feb 2026 09:36:15 +0000
+Message-ID: <489598.r3789816399@nixpkgs.nixlore.dev>
+In-Reply-To: <489598@nixpkgs.nixlore.dev>
+References: <489598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489697#issuecomment-3889770206
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489598#pullrequestreview-3789816399
+X-GitHub-Login: kvendingoldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved by https://github.com/NixOS/nixpkgs/pull/489440
+Approved.
+
+Reviewed-by: kvendingoldo <kvendingoldo@users.noreply.github.com>
