@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] libpq: 18.1 -> 18.2
-Date: Thu, 12 Feb 2026 12:40:04 +0000
-Message-ID: <489775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpq: 18.1 -> 18.2
+Date: Thu, 12 Feb 2026 12:40:05 +0000
+Message-ID: <489775.patch.6366e2d52182@nixpkgs.nixlore.dev>
+In-Reply-To: <489775@nixpkgs.nixlore.dev>
+References: <489775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489775/commits/6366e2d521820333a4b6c28e8e2886c29732f516
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #489023.
+Release Notes:
+https://github.com/postgres/postgres/blob/REL_18_STABLE/doc/src/sgml/release-18.sgml
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c9967163b89c10f8b4891a19f7d4003f013a1502)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489775
-base-commit: 08550a9530b2ad3c898017f73384bc235a59f3e3
+ pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 0faf9f4f6ed5..393341f0c919 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -40,14 +40,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+-  version = "18.1";
++  version = "18.2";
+ 
+   src = fetchFromGitHub {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+-    rev = "refs/tags/REL_18_1";
+-    hash = "sha256-cZA2hWtr5RwsUrRWkvl/yvUzFPSfdtpyAKGXfrVUr0g=";
++    rev = "refs/tags/REL_18_2";
++    hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
+   };
+ 
+   __structuredAttrs = true;
