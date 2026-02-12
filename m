@@ -1,73 +1,51 @@
-From: "sudo-mac" <sudo-mac@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] weathr: init at 1.4.0
-Date: Thu, 12 Feb 2026 06:02:48 +0000
-Message-ID: <489687.patch.038c6af60d18@nixpkgs.nixlore.dev>
-In-Reply-To: <489687@nixpkgs.nixlore.dev>
-References: <489687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-avahi-cname: init module
+Date: Thu, 12 Feb 2026 06:03:06 +0000
+Message-ID: <489685.c3888849394@nixpkgs.nixlore.dev>
+In-Reply-To: <489685@nixpkgs.nixlore.dev>
+References: <489685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489687/commits/038c6af60d18fe49cd0c55241e6265d883ca094a
-X-GitHub-Login: sudo-mac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489685#issuecomment-3888849394
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: sudo-mac <sudo-mac@users.noreply.github.com>
+## `nixpkgs-review` result
 
-merge
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-format
+Command: `nixpkgs-review pr 489685`
+Commit: [`d4439cc8ddc7c93cc1aad70a801c1071099cb31e`](https://github.com/NixOS/nixpkgs/commit/d4439cc8ddc7c93cc1aad70a801c1071099cb31e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4439cc8ddc7c93cc1aad70a801c1071099cb31e..pull/489685/head))
+Merge: [`969816e4f8227998bd70c43040bce6bf0710e77e`](https://github.com/NixOS/nixpkgs/commit/969816e4f8227998bd70c43040bce6bf0710e77e)
 
-checkv
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/21935391887
+
 ---
- pkgs/by-name/we/weathr/package.nix | 41 ++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/we/weathr/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/we/weathr/package.nix b/pkgs/by-name/we/weathr/package.nix
-new file mode 100644
-index 000000000000..693d018b22ce
---- /dev/null
-+++ b/pkgs/by-name/we/weathr/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "weathr";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "veirt";
-+    repo = "weathr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BaG8K17RNuswtGx74CEBzMKjFMaNW0RZ5FjM3EfSVTE=";
-+  };
-+
-+  cargoHash = "sha256-xIjFleANgzoTS+4Yky+mvtX1IeU6IdaH1YuB8W8bYIo=";
-+
-+  # These test fail due to internet access requirement
-+  checkFlags = [
-+    "--skip=test_cache_invalidation"
-+    "--skip=test_weather_client_integration_cache_behavior"
-+    "--skip=test_weather_client_integration_cache_invalidation"
-+    "--skip=test_weather_client_integration_realistic_weather_ranges"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Terminal weather app with ascii animation";
-+    homepage = "https://github.com/veirt/weathr";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [
-+      sudo-mac
-+      phanirithvij
-+    ];
-+    mainProgram = "weathr";
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- go-avahi-cname
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-avahi-cname
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- go-avahi-cname
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- go-avahi-cname
