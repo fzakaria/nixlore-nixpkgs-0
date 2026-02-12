@@ -1,75 +1,28 @@
-From: "Johan Larsson" <johan@jolars.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: init at 2.18.0
-Date: Thu, 12 Feb 2026 07:13:21 +0000
-Message-ID: <489696.patch.13d7a1b060dc@nixpkgs.nixlore.dev>
-In-Reply-To: <489696@nixpkgs.nixlore.dev>
-References: <489696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zensical: 0.0.21 -> 0.0.23
+Date: Thu, 12 Feb 2026 07:13:43 +0000
+Message-ID: <489570.c3889067180@nixpkgs.nixlore.dev>
+In-Reply-To: <489570@nixpkgs.nixlore.dev>
+References: <489570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489696/commits/13d7a1b060dc89d36cdca6a3f54a19e02f608e02
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489570#issuecomment-3889067180
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Panache, which is a language server, formatter, and linter for
-Pandoc, Quarto, and R Markdown. The repo is at
-https://github.com/jolars/panache.
----
- pkgs/by-name/pa/panache/package.nix | 47 +++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/pa/panache/package.nix
+@aljazerzen wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-new file mode 100644
-index 000000000000..ccb6657c9947
---- /dev/null
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "panache";
-+  version = "2.18.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jolars";
-+    repo = "panache";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VI4Ma0wSHeQc5Rofz2sIyUkHmZSBm5woMcHTEM/a9wk=";
-+  };
-+
-+  cargoHash = "sha256-iliilk0uAOwdiYqJwkbdslwxcU6WLgReN2ZDEVki6js=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd panache \
-+      --bash target/completions/panache.bash \
-+      --fish target/completions/panache.fish \
-+      --zsh target/completions/_panache
-+
-+    installManPage target/man/*
-+  '';
-+
-+  meta = {
-+    description = "Language server, formatter, and linter for Pandoc, Quarto, and R Markdown";
-+    homepage = "https://github.com/jolars/panache";
-+    changelog = "https://github.com/jolars/panache/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jolars ];
-+    mainProgram = "panache";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aljazerzen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aljazerzen is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
