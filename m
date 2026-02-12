@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awkward-cpp: 51 -> 52
-Date: Thu, 12 Feb 2026 12:17:55 +0000
-Message-ID: <489769.patch.82c98f8f98c9@nixpkgs.nixlore.dev>
-In-Reply-To: <489769@nixpkgs.nixlore.dev>
-References: <489769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remarkable-remember: init at 1.8.2
+Date: Thu, 12 Feb 2026 12:20:14 +0000
+Message-ID: <489765.rc2798589364@nixpkgs.nixlore.dev>
+In-Reply-To: <489765.patch.190dc84a8f9a@nixpkgs.nixlore.dev>
+References: <489765@nixpkgs.nixlore.dev> <489765.patch.190dc84a8f9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489769/commits/82c98f8f98c9f7ecefbb477695848f6626b83f50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489765#discussion_r2798589364
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/remarkable-remember/package.nix b/pkgs/by-name/re/remarkable-remember/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  meta = with lib; {
+> +    homepage = "https://github.com/ds160/remarkable-remember";
+> +    description = "A cross-platform management application for your reMarkable tablet.";
+> +    license = licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      MeRayORG
+> +    ];
+> +  };
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index 2e5393c32117..5ac7ddf1ce3c 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "51";
-+  version = "52";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "awkward_cpp";
-     inherit version;
--    hash = "sha256-jHTo+fslAXZtGw+fLrh3fjhEEdM1NKj6Zn1WWZIjoEs=";
-+    hash = "sha256-7xQesgVE3yYblzyYbPrle+MpAiBhvoaBdQat1nZZcnU=";
-   };
- 
-   build-system = [
+Description should follow the following rule (see [#meta-attributes](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes)):
+- Not start with the definite or an indefinite article.
+- Not end with a period (or any punctuation for that matter).
+```suggestion
+  meta = {
+    homepage = "https://github.com/ds160/remarkable-remember";
+    description = "Cross-platform management application for your reMarkable tablet";
+    license = lib.licenses.mit;
+    maintainers = with lib.lib.maintainers; [
+      MeRayORG
+    ];
+  };
+```
