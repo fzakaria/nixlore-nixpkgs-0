@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] proton-ge-bin: GE-Proton10-29 -> GE-Proton10-30
-Date: Thu, 12 Feb 2026 17:14:02 +0000
-Message-ID: <489854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-29 -> GE-Proton10-30
+Date: Thu, 12 Feb 2026 17:14:03 +0000
+Message-ID: <489854.patch.e227af8f14c2@nixpkgs.nixlore.dev>
+In-Reply-To: <489854@nixpkgs.nixlore.dev>
+References: <489854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489854/commits/e227af8f14c22982a3df5ea4cfeeff4a69831b62
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489571.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8ee470655096242eb225df493febe880ffa96442)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489854
-base-commit: b253fbca8856b1a87ccc9ae377105d6ca4ad3a6a
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+index 9b177adc74ad..1ecde8b1fbd9 100644
+--- a/pkgs/by-name/pr/proton-ge-bin/package.nix
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "proton-ge-bin";
+-  version = "GE-Proton10-29";
++  version = "GE-Proton10-30";
+ 
+   src = fetchzip {
+     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ATtKLEKA+r557FVnBoW/iYrRR4Ki9G8rjlV4+2rki0I=";
++    hash = "sha256-YZ+v+dzO70qTs3JxOAk9n7ByIYb3r8SeJBWnzjKQwuQ=";
+   };
+ 
+   dontUnpack = true;
