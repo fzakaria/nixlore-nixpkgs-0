@@ -1,15 +1,32 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.28.0 -> 16.32.0
-Date: Thu, 12 Feb 2026 02:44:40 +0000
-Message-ID: <486814.merged.1770864280@nixpkgs.nixlore.dev>
-In-Reply-To: <486814@nixpkgs.nixlore.dev>
-References: <486814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] js8call: replace with js8call-improved
+Date: Thu, 12 Feb 2026 05:49:42 +0000
+Message-ID: <486609.r3788846437@nixpkgs.nixlore.dev>
+In-Reply-To: <486609@nixpkgs.nixlore.dev>
+References: <486609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486814
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609#pullrequestreview-3788846437
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 449ee20537d49aa4fb865977da339ce2c5cb45ac.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486609`
+Commit: `389fddabdd6291096e9c7bec660cb68fc31c6502`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- js8call
+- nixpkgs-manual
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
