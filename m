@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/4]_transmission=5F4:_4.0.6_=E2=86=92_4.1.0?=
-Date: Thu, 12 Feb 2026 15:05:14 +0000
-Message-ID: <457906.rc2799411245@nixpkgs.nixlore.dev>
-In-Reply-To: <457906.rc2799394590@nixpkgs.nixlore.dev>
-References: <457906@nixpkgs.nixlore.dev> <457906.rc2799394590@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 15:05:49 +0000
+Message-ID: <457906.c3891486567@nixpkgs.nixlore.dev>
+In-Reply-To: <457906@nixpkgs.nixlore.dev>
+References: <457906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457906#discussion_r2799411245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457906#issuecomment-3891486567
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-> @@ -62,30 +65,16 @@ let
-> [...]
-> -        "Transmission.xcodeproj/project.pbxproj"
-> -      ];
-> -    })
-> -  ];
-> -
->    outputs = [
->      "out"
->      "apparmor"
+> Hello, could you have a look at #485318 ? I managed to build it without a post patch stage
 
-https://github.com/transmission/transmission/commit/6327cc6c2e55e8885841c0094dc7d1a5cdd54b11
+We want to use those new features in the next update but carrying so many patches is not great for us.
