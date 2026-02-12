@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-socketio: 5.16.0 -> 5.16.1
-Date: Thu, 12 Feb 2026 22:22:04 +0000
-Message-ID: <489511.merged.1770934924@nixpkgs.nixlore.dev>
-In-Reply-To: <489511@nixpkgs.nixlore.dev>
-References: <489511@nixpkgs.nixlore.dev>
+Subject: Re: Adminer has an Unauthenticated Persistent DoS via Array Injection in ?script=version Endpoint
+Date: Thu, 12 Feb 2026 22:27:05 +0000
+Message-ID: <489343.closed.1770935225@nixpkgs.nixlore.dev>
+In-Reply-To: <489343@nixpkgs.nixlore.dev>
+References: <489343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489511
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489343
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce1ea23d9c21a4f1478ae03892ce75eda604b503.
+Closed.
