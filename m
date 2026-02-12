@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.15.4 -> 4.15.7
-Date: Thu, 12 Feb 2026 05:59:23 +0000
-Message-ID: <489314.c3888839373@nixpkgs.nixlore.dev>
-In-Reply-To: <489314@nixpkgs.nixlore.dev>
-References: <489314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.57 -> 3.16.58
+Date: Thu, 12 Feb 2026 06:02:13 +0000
+Message-ID: <489199.r3788875539@nixpkgs.nixlore.dev>
+In-Reply-To: <489199@nixpkgs.nixlore.dev>
+References: <489199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489314#issuecomment-3888839373
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489199#pullrequestreview-3788875539
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's mostly fine to leave in unstable.
+Approved.
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
