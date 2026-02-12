@@ -1,15 +1,47 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clash-verge-rev: 2.4.3 -> 2.4.6; nixos/clash-verge: add group option
-Date: Thu, 12 Feb 2026 03:24:39 +0000
-Message-ID: <486142.c3888462755@nixpkgs.nixlore.dev>
-In-Reply-To: <486142@nixpkgs.nixlore.dev>
-References: <486142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprwhspr-rs: init at 0.3.20
+Date: Thu, 12 Feb 2026 09:42:44 +0000
+Message-ID: <486473.c3889807322@nixpkgs.nixlore.dev>
+In-Reply-To: <486473@nixpkgs.nixlore.dev>
+References: <486473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486142#issuecomment-3888462755
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486473#issuecomment-3889807322
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Guanran928 @Bot-wxt1221 Is it OK to remove you from the maintainer list of this module?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486473`
+Commit: [`7f06106aebeaaa4a3c5b0258333dc488889f779a`](https://github.com/NixOS/nixpkgs/commit/7f06106aebeaaa4a3c5b0258333dc488889f779a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f06106aebeaaa4a3c5b0258333dc488889f779a..pull/486473/head))
+Merge: [`365512f2cc73092eaf9bd0594dccfa3b870896c6`](https://github.com/NixOS/nixpkgs/commit/365512f2cc73092eaf9bd0594dccfa3b870896c6)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/21941072411
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- hyprwhspr-rs
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- hyprwhspr-rs
