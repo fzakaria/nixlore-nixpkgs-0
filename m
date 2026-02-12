@@ -1,18 +1,27 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genefer: init at 25.12.0
-Date: Thu, 12 Feb 2026 13:43:13 +0000
-Message-ID: <474889.c3891047800@nixpkgs.nixlore.dev>
-In-Reply-To: <474889@nixpkgs.nixlore.dev>
-References: <474889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lappverk: init at 0.1.0
+Date: Thu, 12 Feb 2026 18:47:21 +0000
+Message-ID: <474975.rc2800516469@nixpkgs.nixlore.dev>
+In-Reply-To: <474975.rc2650590571@nixpkgs.nixlore.dev>
+References: <474975@nixpkgs.nixlore.dev> <474975.rc2650590571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474889#issuecomment-3891047800
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975#discussion_r2800516469
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Thanks for you review 
-I think, I have adressed all of your suggestions.
-Since genefer doesn't use tags or releases, I got the version number from the `VERSION` string in `main.cpp`
-https://github.com/galloty/genefer22/commit/37ea9f8f531ee625d10408e1d2a4ec4dcf270438
+> diff --git a/pkgs/by-name/la/lappverk/package.nix b/pkgs/by-name/la/lappverk/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  zlib,
+> +  stdenv,
+> +  darwin,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "lappverk";
+> +  version = "unstable-2025-08-15";
+
+Oh huh, I thought I had cut 0.1.0 already. I should probably do that...
