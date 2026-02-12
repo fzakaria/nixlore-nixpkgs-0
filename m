@@ -1,17 +1,17 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoat-desktop: build from source, darwin support, 1.1.12 -> 1.2.0
-Date: Thu, 12 Feb 2026 21:52:29 +0000
-Message-ID: <489913.r3793885892@nixpkgs.nixlore.dev>
-In-Reply-To: <489913@nixpkgs.nixlore.dev>
-References: <489913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mona-sans: 2.0 -> 2.0.8
+Date: Thu, 12 Feb 2026 21:53:01 +0000
+Message-ID: <489635.r3793888189@nixpkgs.nixlore.dev>
+In-Reply-To: <489635@nixpkgs.nixlore.dev>
+References: <489635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489913#pullrequestreview-3793885892
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489635#pullrequestreview-3793888189
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: v3rm1n0 <v3rm1n0@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
