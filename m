@@ -1,53 +1,72 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isync: Adopt package & small improvements
-Date: Thu, 12 Feb 2026 12:32:54 +0000
-Message-ID: <489772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isync: Adopt package & small improvements
+Date: Thu, 12 Feb 2026 12:32:55 +0000
+Message-ID: <489772.patch.fd4575e6a251@nixpkgs.nixlore.dev>
+In-Reply-To: <489772@nixpkgs.nixlore.dev>
+References: <489772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489772/commits/fd4575e6a251c52e56287fda523460059664e5e5
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopt package.
-
-Small improvements:
 - Perl::TimeDate no longer seems to be needed
 - enable checks
 - update homepage
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489772
-base-commit: 067929dfe80aebbe875bb246a320cf0640faf1cd
+ pkgs/by-name/is/isync/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/is/isync/package.nix b/pkgs/by-name/is/isync/package.nix
+index 6e514b3dec23..b22d6bcfcf14 100644
+--- a/pkgs/by-name/is/isync/package.nix
++++ b/pkgs/by-name/is/isync/package.nix
+@@ -8,7 +8,6 @@
+   db,
+   cyrus_sasl,
+   zlib,
+-  perlPackages,
+   autoreconfHook,
+   # Disabled by default as XOAUTH2 is an "OBSOLETE" SASL mechanism and this relies
+   # on a package that isn't really maintained anymore:
+@@ -42,14 +41,16 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+   ]
+   ++ lib.optionals withCyrusSaslXoauth2 [ makeWrapper ];
++
+   buildInputs = [
+-    perlPackages.TimeDate
+     openssl
+     db
+     cyrus_sasl
+     zlib
+   ];
+ 
++  doCheck = true;
++
+   postInstall = lib.optionalString withCyrusSaslXoauth2 ''
+     wrapProgram "$out/bin/mbsync" \
+         --prefix SASL_PATH : "${
+@@ -61,8 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
+-    homepage = "http://isync.sourceforge.net/";
+-    # https://sourceforge.net/projects/isync/
++    homepage = "https://isync.sourceforge.io";
+     changelog = "https://sourceforge.net/p/isync/isync/ci/v${finalAttrs.version}/tree/NEWS";
+     description = "Free IMAP and MailDir mailbox synchronizer";
+     longDescription = ''
+@@ -72,7 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      Necoro
++    ];
+     mainProgram = "mbsync";
+   };
+ })
