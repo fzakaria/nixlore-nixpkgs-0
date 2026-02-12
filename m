@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prmers: 4.15.78-alpha -> 4.15.85-alpha
-Date: Thu, 12 Feb 2026 16:28:43 +0000
-Message-ID: <489839.patch.57c09bf1f36c@nixpkgs.nixlore.dev>
-In-Reply-To: <489839@nixpkgs.nixlore.dev>
-References: <489839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.421.0 -> 1.429.0
+Date: Thu, 12 Feb 2026 16:31:07 +0000
+Message-ID: <489807.c3891969891@nixpkgs.nixlore.dev>
+In-Reply-To: <489807@nixpkgs.nixlore.dev>
+References: <489807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489839/commits/57c09bf1f36cf436ff57e8b772b6813230772cd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489807#issuecomment-3891969891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prmers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prmers/package.nix b/pkgs/by-name/pr/prmers/package.nix
-index 2244a0e9ba34..0d3050d45c05 100644
---- a/pkgs/by-name/pr/prmers/package.nix
-+++ b/pkgs/by-name/pr/prmers/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prmers";
--  version = "4.15.78-alpha";
-+  version = "4.15.85-alpha";
- 
-   src = fetchFromGitHub {
-     owner = "cherubrock-seb";
-     repo = "PrMers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zTYc8V+d44W0H88ISLp8pQmg8Q//Ym2VFw5I3qO2V6I=";
-+    hash = "sha256-3WcEK02sRIMNPgoVn+3WKRWS/5LRTE1HdsJG3jlU7IA=";
-   };
- 
-   enableParallelBuilding = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arunoruto is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
