@@ -1,13 +1,13 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn-cli: 0.1.5 -> 0.1.6
-Date: Thu, 12 Feb 2026 22:04:03 +0000
-Message-ID: <489837.c3893645022@nixpkgs.nixlore.dev>
-In-Reply-To: <489837@nixpkgs.nixlore.dev>
-References: <489837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 145.0.7632.45 -> 145.0.7632.{67 (linux),68 (darwin)}, unmark as vulnerable on darwin
+Date: Thu, 12 Feb 2026 22:04:14 +0000
+Message-ID: <489937.c3893645946@nixpkgs.nixlore.dev>
+In-Reply-To: <489937@nixpkgs.nixlore.dev>
+References: <489937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489837#issuecomment-3893645022
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489937#issuecomment-3893645946
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 489837`
-Commit: [`228289a2a3bcd7aa6b246e5512f4f3b0afa2903a`](https://github.com/NixOS/nixpkgs/commit/228289a2a3bcd7aa6b246e5512f4f3b0afa2903a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/228289a2a3bcd7aa6b246e5512f4f3b0afa2903a..pull/489837/head))
-Merge: [`7d8218d404a0d5d5ab5a4b41198a102451cdbbd0`](https://github.com/NixOS/nixpkgs/commit/7d8218d404a0d5d5ab5a4b41198a102451cdbbd0)
+Command: `nixpkgs-review pr 489937`
+Commit: [`529ee99a47cc33895d930099b772f5b4839b11c7`](https://github.com/NixOS/nixpkgs/commit/529ee99a47cc33895d930099b772f5b4839b11c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/529ee99a47cc33895d930099b772f5b4839b11c7..pull/489937/head))
+Merge: [`e1cfb97d027e396068cd6cbf69fda22151f8f721`](https://github.com/NixOS/nixpkgs/commit/e1cfb97d027e396068cd6cbf69fda22151f8f721)
 
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21965882751
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/21965879515
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- proton-vpn-cli
-- proton-vpn-cli.dist
+- google-chrome
+- netflix
 
 ---
 ### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 2 packages built:
 
-- proton-vpn-cli
-- proton-vpn-cli.dist
+- google-chrome
+- netflix
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
