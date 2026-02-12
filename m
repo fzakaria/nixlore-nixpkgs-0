@@ -1,15 +1,16 @@
-From: "vivwasik" <vivwasik@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel 6.18.3: MT7925 WiFi driver missing (regression from 6.18.2)
-Date: Thu, 12 Feb 2026 00:37:01 +0000
-Message-ID: <477924.c3887997425@nixpkgs.nixlore.dev>
-In-Reply-To: <477924@nixpkgs.nixlore.dev>
-References: <477924@nixpkgs.nixlore.dev>
+Subject: Re: clash-verge: TUN is blocked by nftables by default
+Date: Thu, 12 Feb 2026 03:19:40 +0000
+Message-ID: <477636.c3888451092@nixpkgs.nixlore.dev>
+In-Reply-To: <477636@nixpkgs.nixlore.dev>
+References: <477636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477924#issuecomment-3887997425
-X-GitHub-Login: vivwasik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477636#issuecomment-3888451092
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is the same issue, but I am also running a Framework laptop (13 w/ Ryzen 7040U), and my WiFi has completely stopped working after updating from kernel 6.18.8 to 6.18.9.
+After a rebuild, I can reproduce the problem now...Switching back to previous generations doesn't work, so I think something on the filesystem changed...
+Would you like to send a PR to fix this problem?
