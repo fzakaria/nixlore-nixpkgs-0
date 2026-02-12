@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] quadprogpp: rename from QuadProgpp
+Subject: [PATCH 1/1] primus-lib: rename from primusLib
 Date: Thu, 12 Feb 2026 04:17:56 +0000
-Message-ID: <489663.patch.1a6916b69a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <489663@nixpkgs.nixlore.dev>
-References: <489663@nixpkgs.nixlore.dev>
+Message-ID: <489665.patch.00122a7d6183@nixpkgs.nixlore.dev>
+In-Reply-To: <489665@nixpkgs.nixlore.dev>
+References: <489665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489663/commits/1a6916b69a7e780818733e93be1c7b67921a2a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489665/commits/00122a7d6183e390b78f84812541a46a07a147cc
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,116 +14,229 @@ Content-Transfer-Encoding: 8bit
 
 fit attrname to pname
 ---
- pkgs/by-name/qu/QuadProgpp/package.nix        | 34 -------------------
- pkgs/by-name/qu/quadprogpp/package.nix        | 34 +++++++++++++++++++
- .../haskell-modules/hackage-packages.nix      |  2 +-
- pkgs/top-level/aliases.nix                    |  1 +
- 4 files changed, 36 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/by-name/qu/QuadProgpp/package.nix
- create mode 100644 pkgs/by-name/qu/quadprogpp/package.nix
+ pkgs/by-name/bu/bumblebee/package.nix  |  2 +-
+ pkgs/by-name/pr/primus-lib/package.nix | 69 ++++++++++++++++++++++++++
+ pkgs/by-name/pr/primus/package.nix     | 16 +++---
+ pkgs/by-name/pr/primusLib/package.nix  | 69 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 5 files changed, 79 insertions(+), 78 deletions(-)
+ create mode 100644 pkgs/by-name/pr/primus-lib/package.nix
+ delete mode 100644 pkgs/by-name/pr/primusLib/package.nix
 
-diff --git a/pkgs/by-name/qu/QuadProgpp/package.nix b/pkgs/by-name/qu/QuadProgpp/package.nix
-deleted file mode 100644
-index 50861e076df6..000000000000
---- a/pkgs/by-name/qu/QuadProgpp/package.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--}:
--
--stdenv.mkDerivation {
--  pname = "quadprogpp";
--  version = "1.2.2-unstable-2025-12-03";
--
--  src = fetchFromGitHub {
--    owner = "liuq";
--    repo = "QuadProgpp";
--    rev = "0c25447365c980876fdc395f55d60300a5e5793c";
--    hash = "sha256-yXKctOTBbUNiSM2j7hKfSvd1i7FH7kcgP990DXVkrRY=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--  ];
--
--  meta = {
--    description = "C++ library for Quadratic Programming";
--    longDescription = ''
--      QuadProg++ is a C++ library for Quadratic Programming which implements
--      the Goldfarb-Idnani active-set dual method.
--    '';
--    homepage = "https://github.com/liuq/QuadProgpp";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ wegank ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/by-name/qu/quadprogpp/package.nix b/pkgs/by-name/qu/quadprogpp/package.nix
+diff --git a/pkgs/by-name/bu/bumblebee/package.nix b/pkgs/by-name/bu/bumblebee/package.nix
+index c1bbb4ae962b..01809953c540 100644
+--- a/pkgs/by-name/bu/bumblebee/package.nix
++++ b/pkgs/by-name/bu/bumblebee/package.nix
+@@ -159,7 +159,7 @@ stdenv.mkDerivation rec {
+     # Don't use a special group, just reuse wheel.
+     "CONF_GID=wheel"
+     # see #10282
+-    #"CONF_PRIMUS_LD_PATH=${primusLibs}"
++    #"CONF_PRIMUS_LD_PATH=${primus-lib}"
+   ]
+   ++ lib.optionals useNvidia [
+     "CONF_LDPATH_NVIDIA=${nvidiaLibs}"
+diff --git a/pkgs/by-name/pr/primus-lib/package.nix b/pkgs/by-name/pr/primus-lib/package.nix
 new file mode 100644
-index 000000000000..50861e076df6
+index 000000000000..9294249a419b
 --- /dev/null
-+++ b/pkgs/by-name/qu/quadprogpp/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/pr/primus-lib/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
++  fetchpatch,
++  libx11,
++  libGL,
++  linuxPackages,
++  nvidia_x11 ? linuxPackages.nvidia_x11.override { libsOnly = true; },
++  libglvnd,
 +}:
 +
++let
++  aPackage =
++    if nvidia_x11 == null then
++      libGL
++    else if nvidia_x11.useGLVND then
++      libglvnd
++    else
++      nvidia_x11;
++
++in
 +stdenv.mkDerivation {
-+  pname = "quadprogpp";
-+  version = "1.2.2-unstable-2025-12-03";
++  pname = "primus-lib";
++  version = "unstable-2015-04-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "liuq";
-+    repo = "QuadProgpp";
-+    rev = "0c25447365c980876fdc395f55d60300a5e5793c";
-+    hash = "sha256-yXKctOTBbUNiSM2j7hKfSvd1i7FH7kcgP990DXVkrRY=";
++    owner = "amonakov";
++    repo = "primus";
++    rev = "d1afbf6fce2778c0751eddf19db9882e04f18bfd";
++    sha256 = "118jm57ccawskb8vjq3a9dpa2gh72nxzvx2zk7zknpy0arrdznj1";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
++  patches = [
++    # Bump buffer size for long library paths.
++    (fetchpatch {
++      url = "https://github.com/abbradar/primus/commit/2f429e232581c556df4f4bf210aee8a0c99c60b7.patch";
++      sha256 = "1da6ynz7r7x98495i329sf821308j1rpy8prcdraqahz7p4c89nc";
++    })
 +  ];
 +
++  buildInputs = [
++    libx11
++    libGL
++  ];
++
++  makeFlags = [
++    "LIBDIR=$(out)/lib"
++    "PRIMUS_libGLa=${aPackage}/lib/libGL.so"
++    "PRIMUS_libGLd=${libGL}/lib/libGL.so"
++  ];
++
++  installPhase = ''
++    ln -s $out/lib/libGL.so.1 $out/lib/libGL.so
++  '';
++
++  passthru.glvnd = if nvidia_x11 != null && nvidia_x11.useGLVND then nvidia_x11 else null;
++
 +  meta = {
-+    description = "C++ library for Quadratic Programming";
-+    longDescription = ''
-+      QuadProg++ is a C++ library for Quadratic Programming which implements
-+      the Goldfarb-Idnani active-set dual method.
-+    '';
-+    homepage = "https://github.com/liuq/QuadProgpp";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ wegank ];
-+    platforms = lib.platforms.all;
++    description = "Low-overhead client-side GPU offloading";
++    homepage = "https://github.com/amonakov/primus";
++    platforms = [
++      "i686-linux"
++      "x86_64-linux"
++    ];
++    license = lib.licenses.bsd2;
++    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 028dae8f8bfb..fac1c4325b9a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -342110,7 +342110,7 @@ self: {
-       description = "Bindings to the QuadProg++ quadratic programming library";
-       license = lib.licenses.bsd3;
-     }
--  ) { quadprogpp = null; };
-+  ) { inherit (pkgs) quadprogpp; };
+diff --git a/pkgs/by-name/pr/primus/package.nix b/pkgs/by-name/pr/primus/package.nix
+index cb1a886ea962..0f4293694c87 100644
+--- a/pkgs/by-name/pr/primus/package.nix
++++ b/pkgs/by-name/pr/primus/package.nix
+@@ -7,29 +7,29 @@
+   stdenv,
+   pkgsi686Linux,
+   lib,
+-  primusLib,
++  primus-lib,
+   writeScriptBin,
+   runtimeShell,
+-  primusLib_i686 ?
+-    if stdenv.hostPlatform.system == "x86_64-linux" then pkgsi686Linux.primusLib else null,
++  primus-lib_i686 ?
++    if stdenv.hostPlatform.system == "x86_64-linux" then pkgsi686Linux.primus-lib else null,
+   useNvidia ? true,
+ }:
  
-   hmatrix-repa = callPackage (
-     {
+ let
+   # We override stdenv in case we need different ABI for libGL
+-  primusLib_ = primusLib.override { inherit stdenv; };
+-  primusLib_i686_ = primusLib_i686.override { stdenv = pkgsi686Linux.stdenv; };
++  primus-lib_ = primus-lib.override { inherit stdenv; };
++  primus-lib_i686_ = primus-lib_i686.override { stdenv = pkgsi686Linux.stdenv; };
+ 
+-  primus = if useNvidia then primusLib_ else primusLib_.override { nvidia_x11 = null; };
++  primus = if useNvidia then primus-lib_ else primus-lib_.override { nvidia_x11 = null; };
+   primus_i686 =
+-    if useNvidia then primusLib_i686_ else primusLib_i686_.override { nvidia_x11 = null; };
++    if useNvidia then primus-lib_i686_ else primus-lib_i686_.override { nvidia_x11 = null; };
+   ldPath = lib.makeLibraryPath (
+     lib.filter (x: x != null) (
+       [
+         primus
+         primus.glvnd
+       ]
+-      ++ lib.optionals (primusLib_i686 != null) [
++      ++ lib.optionals (primus-lib_i686 != null) [
+         primus_i686
+         primus_i686.glvnd
+       ]
+diff --git a/pkgs/by-name/pr/primusLib/package.nix b/pkgs/by-name/pr/primusLib/package.nix
+deleted file mode 100644
+index 9294249a419b..000000000000
+--- a/pkgs/by-name/pr/primusLib/package.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  libx11,
+-  libGL,
+-  linuxPackages,
+-  nvidia_x11 ? linuxPackages.nvidia_x11.override { libsOnly = true; },
+-  libglvnd,
+-}:
+-
+-let
+-  aPackage =
+-    if nvidia_x11 == null then
+-      libGL
+-    else if nvidia_x11.useGLVND then
+-      libglvnd
+-    else
+-      nvidia_x11;
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "primus-lib";
+-  version = "unstable-2015-04-28";
+-
+-  src = fetchFromGitHub {
+-    owner = "amonakov";
+-    repo = "primus";
+-    rev = "d1afbf6fce2778c0751eddf19db9882e04f18bfd";
+-    sha256 = "118jm57ccawskb8vjq3a9dpa2gh72nxzvx2zk7zknpy0arrdznj1";
+-  };
+-
+-  patches = [
+-    # Bump buffer size for long library paths.
+-    (fetchpatch {
+-      url = "https://github.com/abbradar/primus/commit/2f429e232581c556df4f4bf210aee8a0c99c60b7.patch";
+-      sha256 = "1da6ynz7r7x98495i329sf821308j1rpy8prcdraqahz7p4c89nc";
+-    })
+-  ];
+-
+-  buildInputs = [
+-    libx11
+-    libGL
+-  ];
+-
+-  makeFlags = [
+-    "LIBDIR=$(out)/lib"
+-    "PRIMUS_libGLa=${aPackage}/lib/libGL.so"
+-    "PRIMUS_libGLd=${libGL}/lib/libGL.so"
+-  ];
+-
+-  installPhase = ''
+-    ln -s $out/lib/libGL.so.1 $out/lib/libGL.so
+-  '';
+-
+-  passthru.glvnd = if nvidia_x11 != null && nvidia_x11.useGLVND then nvidia_x11 else null;
+-
+-  meta = {
+-    description = "Low-overhead client-side GPU offloading";
+-    homepage = "https://github.com/amonakov/primus";
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ];
+-    license = lib.licenses.bsd2;
+-    maintainers = [ ];
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 39e674b6a9e5..9ba78dd9f0c9 100644
+index 8823598b6f53..fc2722641131 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1699,6 +1699,7 @@ mapAliases {
-   qt-video-wlr = throw "'qt-video-wlr' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
-   qtchan = throw "'qtchan' has been removed due to lack of maintenance upstream"; # Added 2025-07-01
-   qtile-unwrapped = throw "'qtile-unwrapped' has been renamed to/replaced by 'python3.pkgs.qtile'"; # Converted to throw 2025-10-27
-+  QuadProgpp = warnAlias "'QuadProgpp' has been renamed to 'quadprogpp'" quadprogpp; # Added 2026-02-12
-   quantum-espresso-mpi = throw "'quantum-espresso-mpi' has been renamed to/replaced by 'quantum-espresso'"; # Converted to throw 2025-10-27
-   quaternion-qt5 = throw "'quaternion-qt5' has been removed as quaternion dropped Qt5 support with v0.0.97.1"; # Added 2025-05-24
-   quaternion-qt6 = warnAlias "'quaternion-qt6 has been renamed to quaternion" quaternion; # Added 2025-12-31
+@@ -1557,6 +1557,7 @@ mapAliases {
+   preload = throw "'preload' has been removed due to lack of usage and being broken since its introduction into nixpkgs"; # Added 2025-11-29
+   presage = throw "presage has been removed, as it has been unmaintained since 2018"; # Added 2025-06-19
+   preserves-nim = throw "'preserves-nim' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
++  primusLib = warnAlias "'primusLib' has been renamed to 'primus-lib'" primus-lib; # Added 2026-02-12
+   prisma = prisma_7; # Added 2025-12-19
+   prisma-engines = prisma-engines_7; # Added 2025-12-19
+   private-gpt = throw "'private-gpt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2025-07-28
