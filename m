@@ -1,21 +1,23 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knossosnet: 1.3.1 -> 1.3.2, modernize
-Date: Thu, 12 Feb 2026 01:05:21 +0000
-Message-ID: <489579.c3888099636@nixpkgs.nixlore.dev>
-In-Reply-To: <489579@nixpkgs.nixlore.dev>
-References: <489579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages: disable auto update for extlib-1-7-7 and luv
+Date: Thu, 12 Feb 2026 01:06:51 +0000
+Message-ID: <489600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489579#issuecomment-3888099636
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489600
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver can we try adding 
-```
-env = {
-  AVALONIA_TELEMETRY_OPTOUT="1";
-};
-```
-to fix the darwin errors?
+Disable nixpkgs-update auto updates for two OCaml packages:
+
+- **ocamlPackages.extlib-1-7-7**: versioned attribute that should not be updated
+- **ocamlPackages.luv**: haxe depends on specific version of luv
+
+Closes https://github.com/NixOS/nixpkgs/pull/294917
+Closes https://github.com/NixOS/nixpkgs/pull/307255
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489600
+base-commit: 371660f474c75a1404ce791ded9dd7866c9f6920
