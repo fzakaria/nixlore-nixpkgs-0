@@ -1,13 +1,13 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gitbutler_0.14.4_=E2=86=92_0.16.10?=
-Date: Wed, 11 Feb 2026 15:24:26 +0000
-Message-ID: <456654.closed.1770823466@nixpkgs.nixlore.dev>
-In-Reply-To: <456654@nixpkgs.nixlore.dev>
-References: <456654@nixpkgs.nixlore.dev>
+Subject: Re: ruby: openssl 3.6 incompatibility
+Date: Thu, 12 Feb 2026 22:34:15 +0000
+Message-ID: <456753.closed.1770935655@nixpkgs.nixlore.dev>
+In-Reply-To: <456753@nixpkgs.nixlore.dev>
+References: <456753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456654
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456753
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
