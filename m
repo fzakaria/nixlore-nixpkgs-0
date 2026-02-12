@@ -1,17 +1,24 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
-Date: Thu, 12 Feb 2026 03:34:50 +0000
-Message-ID: <489528.r3788558809@nixpkgs.nixlore.dev>
-In-Reply-To: <489528@nixpkgs.nixlore.dev>
-References: <489528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldmud: fix build, move off of Python310
+Date: Thu, 12 Feb 2026 04:08:08 +0000
+Message-ID: <489427.rc2796671838@nixpkgs.nixlore.dev>
+In-Reply-To: <489427.rc2796495784@nixpkgs.nixlore.dev>
+References: <489427@nixpkgs.nixlore.dev> <489427.rc2796495784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#pullrequestreview-3788558809
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489427#discussion_r2796671838
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ld/ldmud/package.nix b/pkgs/by-name/ld/ldmud/package.nix
+> @@ -94,6 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        export LDFLAGS="$LDFLAGS -L${libiconv}/lib -liconv"
+>      '';
+>  
+> +  # needed to fix compile
 
-Reviewed-by: DaVinci42 <DaVinci42@users.noreply.github.com>
+> Separately I'll see about getting upstream to build with gnu23.
+
+https://github.com/ldmud/ldmud/pull/106
