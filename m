@@ -1,58 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.pyweatherflowudp: 1.4.5 -> 1.5.0
-Date: Thu, 12 Feb 2026 08:10:44 +0000
-Message-ID: <489712.patch.d5205d10b4fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.pyweatherflowudp: migrat to finalAttrs
+Date: Thu, 12 Feb 2026 08:10:45 +0000
+Message-ID: <489712.patch.66e36ef23b59@nixpkgs.nixlore.dev>
 In-Reply-To: <489712@nixpkgs.nixlore.dev>
 References: <489712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489712/commits/d5205d10b4fc707d8d09389216e9363d287ffa7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489712/commits/66e36ef23b599beb9d7270780fea6362789d501f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/briis/pyweatherflowudp/blob/1.5.0/CHANGELOG.md
 ---
- .../python-modules/pyweatherflowudp/default.nix      | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/pyweatherflowudp/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyweatherflowudp/default.nix b/pkgs/development/python-modules/pyweatherflowudp/default.nix
-index 250601311e8c..db1bae3d5abc 100644
+index db1bae3d5abc..1c0e63837a71 100644
 --- a/pkgs/development/python-modules/pyweatherflowudp/default.nix
 +++ b/pkgs/development/python-modules/pyweatherflowudp/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pint,
-   poetry-core,
-+  poetry-dynamic-versioning,
-   psychrolib,
-   pytest-asyncio,
+@@ -10,7 +10,7 @@
    pytestCheckHook,
-@@ -11,19 +12,22 @@
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pyweatherflowudp";
--  version = "1.4.5";
-+  version = "1.5.0";
+   version = "1.5.0";
    pyproject = true;
- 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "briis";
      repo = "pyweatherflowudp";
-     tag = "v${version}";
--    hash = "sha256-aTwGFYTtd07BsWFaFc7ns+8oh2AxTUfRFSu81Zv5OoA=";
-+    hash = "sha256-mo42Y6vPREuH5EaoALTJdzoaQLVEvfTeuJqV+N+PFRE=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-mo42Y6vPREuH5EaoALTJdzoaQLVEvfTeuJqV+N+PFRE=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pint
-     psychrolib
-   ];
+@@ -52,8 +52,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to receive UDP Packets from Weatherflow Weatherstations";
+     homepage = "https://github.com/briis/pyweatherflowudp";
+-    changelog = "https://github.com/briis/pyweatherflowudp/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/briis/pyweatherflowudp/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
