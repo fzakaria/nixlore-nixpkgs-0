@@ -1,17 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "ulucs" <ulucs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-spreed-signaling: 2.0.4 -> 2.1.0
-Date: Thu, 12 Feb 2026 12:56:20 +0000
-Message-ID: <488596.r3790872747@nixpkgs.nixlore.dev>
-In-Reply-To: <488596@nixpkgs.nixlore.dev>
-References: <488596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdl: init 0.1.5+1.12.1
+Date: Thu, 12 Feb 2026 13:14:24 +0000
+Message-ID: <488829.c3890892108@nixpkgs.nixlore.dev>
+In-Reply-To: <488829@nixpkgs.nixlore.dev>
+References: <488829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488596#pullrequestreview-3790872747
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488829#issuecomment-3890892108
+X-GitHub-Login: ulucs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Tested builds on aarch64-darwin and aarch64-linux, both are passing
