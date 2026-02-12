@@ -1,33 +1,57 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi.pkgs.mkPulumiPackage: allow overriding the Python SDK's args
-Date: Thu, 12 Feb 2026 16:32:59 +0000
-Message-ID: <489840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulumi.pkgs.mkPulumiPackage: allow overriding the Python SDK's args
+Date: Thu, 12 Feb 2026 16:33:00 +0000
+Message-ID: <489840.patch.d696483c8bde@nixpkgs.nixlore.dev>
+In-Reply-To: <489840@nixpkgs.nixlore.dev>
+References: <489840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489840/commits/d696483c8bde5d43235bfa72c60b0a7598bcd32d
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- “Pulumiverse” packages typically have a Python package name of `pulumiverse_${repo}`, unlike SDKs for official Pulumi providers ; see #489848
-- some Python SDKs may have additional dependencies ; see #489894
-
-## Things done
-- No build or test needed, since none of the derivations changed (as per CI's eval)
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is necessary for some “pulumiverse” packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489840
-base-commit: 02313e8681a46bf844101c0eab7018c7905c9e28
+ .../by-name/pu/pulumi/extra/mk-pulumi-package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pu/pulumi/extra/mk-pulumi-package.nix b/pkgs/by-name/pu/pulumi/extra/mk-pulumi-package.nix
+index 643cf73e62e2..eb03f7df1e19 100644
+--- a/pkgs/by-name/pu/pulumi/extra/mk-pulumi-package.nix
++++ b/pkgs/by-name/pu/pulumi/extra/mk-pulumi-package.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   buildGoModule,
+   fetchFromGitHub,
+   python3Packages,
+@@ -118,6 +119,7 @@ in
+   env ? { },
+   meta,
+   fetchSubmodules ? false,
++  pythonArgs ? { },
+   ...
+ }@args:
+ let
+@@ -175,11 +177,14 @@ mkBasePackage (
+       VERSION=v${version} go generate cmd/${cmdRes}/main.go
+     '';
+ 
+-    passthru.sdks.python = mkPythonPackage {
+-      inherit meta src version;
++    passthru.sdks.python = mkPythonPackage (
++      {
++        inherit meta src version;
+ 
+-      pname = repo;
+-    };
++        pname = repo;
++      }
++      // pythonArgs
++    );
+   }
+-  // args
++  // (lib.removeAttrs args [ "pythonArgs" ])
+ )
