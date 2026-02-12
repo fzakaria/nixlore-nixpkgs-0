@@ -1,15 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wivrn: wivrn-server --systemd option appears to have been removed from upstream program
-Date: Wed, 11 Feb 2026 17:40:10 +0000
-Message-ID: <482152.closed.1770831610@nixpkgs.nixlore.dev>
-In-Reply-To: <482152@nixpkgs.nixlore.dev>
-References: <482152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tuwunel: set systemd service type to notify
+Date: Thu, 12 Feb 2026 05:05:35 +0000
+Message-ID: <482347.c3888708390@nixpkgs.nixlore.dev>
+In-Reply-To: <482347@nixpkgs.nixlore.dev>
+References: <482347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482152
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482347#issuecomment-3888708390
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482347 --additional-package nixosTests.matrix-tuwunel`
+Commit: `ac2a607d711c840b83e22b4e5db00e475444f267`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.matrix-tuwunel
