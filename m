@@ -1,26 +1,26 @@
 From: "Alexey Orlenko" <alex@aqrln.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prisma_6: use `pnpm pack` instead of `npm pack`
-Date: Thu, 12 Feb 2026 18:27:15 +0000
-Message-ID: <489872.patch.ec230043f357@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prisma_7: use `pnpm pack` instead of `npm pack`
+Date: Thu, 12 Feb 2026 18:27:16 +0000
+Message-ID: <489872.patch.9d02a59f6f79@nixpkgs.nixlore.dev>
 In-Reply-To: <489872@nixpkgs.nixlore.dev>
 References: <489872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489872/commits/ec230043f357edeeb13e5c5414565fe422e884f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489872/commits/9d02a59f6f79b589e1fde91b4cd9313724c71dc6
 X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prisma_6/package.nix | 13 +++++++++++--
+ pkgs/by-name/pr/prisma_7/package.nix | 13 +++++++++++--
  1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prisma_6/package.nix b/pkgs/by-name/pr/prisma_6/package.nix
-index b89e067eafc3..bf2ac5b5fc27 100644
---- a/pkgs/by-name/pr/prisma_6/package.nix
-+++ b/pkgs/by-name/pr/prisma_6/package.nix
-@@ -72,13 +72,22 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
+index 0a6ccb981adf..786df96e015a 100644
+--- a/pkgs/by-name/pr/prisma_7/package.nix
++++ b/pkgs/by-name/pr/prisma_7/package.nix
+@@ -73,13 +73,22 @@ stdenv.mkDerivation (finalAttrs: {
      pnpm install --offline --ignore-scripts --frozen-lockfile --prod
      cp -r node_modules $out/lib/prisma
  
