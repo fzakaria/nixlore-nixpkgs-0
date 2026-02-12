@@ -1,19 +1,15 @@
-From: "NooNameR" <NooNameR@users.noreply.github.com>
+From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update cross-seed 6.13.5 -> 6.13.6
-Date: Thu, 12 Feb 2026 18:05:47 +0000
-Message-ID: <489850.rc2800329264@nixpkgs.nixlore.dev>
-In-Reply-To: <489850.rc2800053447@nixpkgs.nixlore.dev>
-References: <489850@nixpkgs.nixlore.dev> <489850.rc2800053447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradia: 1.11.1 -> 1.11.3
+Date: Thu, 12 Feb 2026 18:09:30 +0000
+Message-ID: <489845.c3892576018@nixpkgs.nixlore.dev>
+In-Reply-To: <489845@nixpkgs.nixlore.dev>
+References: <489845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489850#discussion_r2800329264
-X-GitHub-Login: NooNameR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489845#issuecomment-3892576018
+X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-
-> It seems like commit is a little messed up with #489807. Since that PR is already merged you can safely remove this commit from this PR.
-
-done
+yea it seems they stopped tagging them since 1.11.2, no idea why's that, i noly found out the nixpkgs version wasn't up to date when looking at the repo and saw it was red
