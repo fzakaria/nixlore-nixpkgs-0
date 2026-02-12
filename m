@@ -1,19 +1,28 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hypothesis-jsonschema: init at 0.23.1
-Date: Thu, 12 Feb 2026 09:19:31 +0000
-Message-ID: <478136.r3789736994@nixpkgs.nixlore.dev>
-In-Reply-To: <478136@nixpkgs.nixlore.dev>
-References: <478136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authsock-filter: init at 0.1.39
+Date: Thu, 12 Feb 2026 10:56:59 +0000
+Message-ID: <478393.rc2798185342@nixpkgs.nixlore.dev>
+In-Reply-To: <478393.patch.9c80c326bdea@nixpkgs.nixlore.dev>
+References: <478393@nixpkgs.nixlore.dev> <478393.patch.9c80c326bdea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478136#pullrequestreview-3789736994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478393#discussion_r2798185342
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/au/authsock-filter/package.nix b/pkgs/by-name/au/authsock-filter/package.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-The derivation seems to fail due to pytest failure.
-
-Also the 3rd commit (`hypothesis-jsonschema: address review comments`) should be a fixup and merged with the 2nd.
+https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
