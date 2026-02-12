@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] git-latexdiff: 1.6.0 -> 1.7.1
-Date: Mon, 09 Feb 2026 21:42:18 +0000
-Message-ID: <463389.merged.1770673338@nixpkgs.nixlore.dev>
-In-Reply-To: <463389@nixpkgs.nixlore.dev>
-References: <463389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tuned: add recommend option, fix ppdSupport, minor refactor
+Date: Thu, 12 Feb 2026 11:05:52 +0000
+Message-ID: <463443.c3890225113@nixpkgs.nixlore.dev>
+In-Reply-To: <463443@nixpkgs.nixlore.dev>
+References: <463443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463389
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463443#issuecomment-3890225113
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcedee1eda465af6e275d84a21045af80c7d4610.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6399
