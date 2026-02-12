@@ -1,28 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-01-11 -> automated-release-b36dfd7
-Date: Thu, 12 Feb 2026 22:41:49 +0000
-Message-ID: <488936.c3893789358@nixpkgs.nixlore.dev>
-In-Reply-To: <488936@nixpkgs.nixlore.dev>
-References: <488936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: Improve derivation positioning
+Date: Thu, 12 Feb 2026 22:42:42 +0000
+Message-ID: <488813.c3893793009@nixpkgs.nixlore.dev>
+In-Reply-To: <488813@nixpkgs.nixlore.dev>
+References: <488813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488936#issuecomment-3893789358
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488813#issuecomment-3893793009
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vmfunc wants to merge this PR.
+Bisect claims that 2fe88c3f4e5472078d25831c78d6404d893354e8 caused eval failure in `master` on attributes like `cudaPackages.tests.redists-installed`:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vmfunc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vmfunc is a maintainer of all touched packages.
+```
+$ NIXPKGS_ALLOW_BROKEN=1 nix-instantiate -A cudaPackages.tests.redists-installed
+error:
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at /home/slyfox/dev/git/nixpkgs-master/lib/customisation.nix:334:7:
+          333|     if missingArgs == { } then
+          334|       makeOverridable f allArgs
+             |       ^
+          335|     # This needs to be an abort so it can't be caught with `builtins.tryEval`,
 
-:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
+       … while evaluating a branch condition
+         at /home/slyfox/dev/git/nixpkgs-master/lib/customisation.nix:199:7:
+          198|       in
+          199|       if isAttrs result then
+             |       ^
+          200|         result
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: 'builtins.head' called on an empty list
+```
