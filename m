@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] circt: move env variable(s) into env for structuredAttrs
-Date: Thu, 12 Feb 2026 10:21:59 +0000
-Message-ID: <489749.patch.0e25cb57d9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] dnspeep: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:22:00 +0000
+Message-ID: <489749.patch.cec2f4f62ae1@nixpkgs.nixlore.dev>
 In-Reply-To: <489749@nixpkgs.nixlore.dev>
 References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/0e25cb57d9e2f07a6b34c2272162ee6bf66ed623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/cec2f4f62ae173658c3b2398e572aaebddf2da6b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/circt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/dn/dnspeep/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
-index d28a4de75e5f..f855bf648c17 100644
---- a/pkgs/by-name/ci/circt/package.nix
-+++ b/pkgs/by-name/ci/circt/package.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/dn/dnspeep/package.nix b/pkgs/by-name/dn/dnspeep/package.nix
+index bbdb1a80aecf..a7767de99e47 100644
+--- a/pkgs/by-name/dn/dnspeep/package.nix
++++ b/pkgs/by-name/dn/dnspeep/package.nix
+@@ -18,8 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   # cannot use lib.optionalString as it creates an empty string, disabling all tests
--  LIT_FILTER_OUT =
-+  env.LIT_FILTER_OUT =
-     let
-       lit-filters =
-         # There are some tests depending on `clang-tools` to work. They are activated only when detected
+   cargoHash = "sha256-tZlh7+END6oOy3uWOrjle+nwqFhMU6bbXmr4hdt6gqY=";
+ 
+-  LIBPCAP_LIBDIR = lib.makeLibraryPath [ libpcap ];
+-  LIBPCAP_VER = libpcap.version;
++  env = {
++    LIBPCAP_LIBDIR = lib.makeLibraryPath [ libpcap ];
++    LIBPCAP_VER = libpcap.version;
++  };
+ 
+   meta = {
+     description = "Spy on the DNS queries your computer is making";
