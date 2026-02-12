@@ -1,27 +1,30 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-next: 3.7.3 -> 3.8.1
-Date: Thu, 12 Feb 2026 17:43:45 +0000
-Message-ID: <484448.c3892407379@nixpkgs.nixlore.dev>
-In-Reply-To: <484448@nixpkgs.nixlore.dev>
-References: <484448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clipman: init at 3.3.3
+Date: Thu, 12 Feb 2026 21:51:50 +0000
+Message-ID: <484357.rc2801233850@nixpkgs.nixlore.dev>
+In-Reply-To: <484357.patch.a57b91623200@nixpkgs.nixlore.dev>
+References: <484357@nixpkgs.nixlore.dev> <484357.patch.a57b91623200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484448#issuecomment-3892407379
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484357#discussion_r2801233850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/clipman/default.nix b/pkgs/development/python-modules/clipman/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  pname = "clipman";
+  version = "3.3.3";
+  pyproject = true;
 
-Command: `nixpkgs-review pr 484448`
-Commit: `9d9986638e9b8313726b92453174b1a4371f5ed6`
+  src = fetchFromGitHub {
+    owner = "NikitaBeloglazov";
+    repo = finalAttrs.pname;
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-m50yxbbMBLooVQD1QYQi6QekaiQlzTHXSJIMdU+/+Rw=";
+  };
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scala-next
+  buildInputs = [
+```
