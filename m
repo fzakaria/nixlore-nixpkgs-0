@@ -1,15 +1,28 @@
 From: "ulucs" <ulucs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avdl: init 0.1.5+1.12.1
-Date: Thu, 12 Feb 2026 13:14:24 +0000
-Message-ID: <488829.c3890892108@nixpkgs.nixlore.dev>
-In-Reply-To: <488829@nixpkgs.nixlore.dev>
-References: <488829@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 13:15:46 +0000
+Message-ID: <488829.rc2798843635@nixpkgs.nixlore.dev>
+In-Reply-To: <488829.patch.88da5fc10f60@nixpkgs.nixlore.dev>
+References: <488829@nixpkgs.nixlore.dev> <488829.patch.88da5fc10f60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488829#issuecomment-3890892108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488829#discussion_r2798843635
 X-GitHub-Login: ulucs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested builds on aarch64-darwin and aarch64-linux, both are passing
+> diff --git a/pkgs/by-name/av/avdl/package.nix b/pkgs/by-name/av/avdl/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+the `rec` can be dropped here
