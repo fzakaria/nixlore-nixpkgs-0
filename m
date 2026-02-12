@@ -1,44 +1,48 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpq: 18.1 -> 18.2
-Date: Thu, 12 Feb 2026 12:40:05 +0000
-Message-ID: <489775.patch.6366e2d52182@nixpkgs.nixlore.dev>
-In-Reply-To: <489775@nixpkgs.nixlore.dev>
-References: <489775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update mfussenegger plugin URLs
+Date: Thu, 12 Feb 2026 12:40:25 +0000
+Message-ID: <489776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489775/commits/6366e2d521820333a4b6c28e8e2886c29732f516
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489776
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/postgres/postgres/blob/REL_18_STABLE/doc/src/sgml/release-18.sgml
+The developer moved all of their plugins from GitHub to Codeberg.
 
-(cherry picked from commit c9967163b89c10f8b4891a19f7d4003f013a1502)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index 0faf9f4f6ed5..393341f0c919 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -40,14 +40,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpq";
--  version = "18.1";
-+  version = "18.2";
- 
-   src = fetchFromGitHub {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "refs/tags/REL_18_1";
--    hash = "sha256-cZA2hWtr5RwsUrRWkvl/yvUzFPSfdtpyAKGXfrVUr0g=";
-+    rev = "refs/tags/REL_18_2";
-+    hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
-   };
- 
-   __structuredAttrs = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/489776
+base-commit: 61ccac3aede1128d0fa51771d4728418a02704e9
