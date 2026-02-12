@@ -1,17 +1,25 @@
-From: "Awakened-Redstone" <Awakened-Redstone@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Thu, 12 Feb 2026 20:22:40 +0000
-Message-ID: <485812.c3893199617@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 20:47:48 +0000
+Message-ID: <485812.rc2800992104@nixpkgs.nixlore.dev>
 In-Reply-To: <485812@nixpkgs.nixlore.dev>
 References: <485812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-3893199617
-X-GitHub-Login: Awakened-Redstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#discussion_r2800992104
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a small issue I encountered with the OpenJDK package when working on this port, which was with [this line](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/generic.nix#L339), where it sets `--with-vendor-version-string` to `(nix)`, which isn't quoted, and resulted in bash trying to parse the parenthesis and failing, it is handled by the override, so isn't currently an issue.
+> diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
+> @@ -66,9 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      LOCALCLASSPATH="\$ANT_HOME/lib/ant-launcher.jar\''${LOCALCLASSPATH:+:}\$LOCALCLASSPATH"
+>  
+> -    exec \$NIX_JVM \$NIX_ANT_OPTS \$ANT_OPTS -classpath "\$LOCALCLASSPATH" \
+> -        -Dant.home=\$ANT_HOME -Dant.library.dir="\$ANT_LIB" \
+> -        org.apache.tools.ant.launch.Launcher \$NIX_ANT_ARGS \$ANT_ARGS \
+> +    if [ -n "$ANT_LIB" ]; then
 
-I've considered opening an issue on that, as my previous attempts of fixing it on the OpenJDK package failed (I'm unsure on if I forgot to commit locally before testing or not), but it seems to only affect JBR 25
+There's currently an open PR to remove our custom wrapper entirely, which might make this redundant? https://github.com/NixOS/nixpkgs/pull/364094
