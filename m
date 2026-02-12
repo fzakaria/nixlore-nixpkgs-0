@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettierd: 0.26.2 -> 0.27.0
-Date: Thu, 12 Feb 2026 05:56:50 +0000
-Message-ID: <489679.c3888832775@nixpkgs.nixlore.dev>
-In-Reply-To: <489679@nixpkgs.nixlore.dev>
-References: <489679@nixpkgs.nixlore.dev>
+Subject: Re: mill: fails with Could not start dynamically linked executable
+Date: Thu, 12 Feb 2026 05:59:08 +0000
+Message-ID: <489671.c3888838701@nixpkgs.nixlore.dev>
+In-Reply-To: <489671@nixpkgs.nixlore.dev>
+References: <489671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489679#issuecomment-3888832775
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489671#issuecomment-3888838701
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I am so sorry, For breaking the package.
