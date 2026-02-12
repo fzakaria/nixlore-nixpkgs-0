@@ -1,43 +1,48 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskellPackages.cabal2nix-unstable: use latest Cabal
+Subject: [PATCH 0/1] pyca: rename from pyCA
 Date: Thu, 12 Feb 2026 04:17:54 +0000
-Message-ID: <489663.patch.c87bcf8c8557@nixpkgs.nixlore.dev>
-In-Reply-To: <489663@nixpkgs.nixlore.dev>
-References: <489663@nixpkgs.nixlore.dev>
+Message-ID: <489664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489663/commits/c87bcf8c8557b5450a16e956849a0e113cb657d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489664
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke in 25eb3594716b6f1c344ca632d82aeb228084e27b, but some
-packages on hackage need at least 3.14 now.
----
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+fit attrname to pname
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ddfdbfb2bfaf..d436c8199564 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -144,6 +144,8 @@ with haskellLib;
-         cabal-install-solver = super.cabal-install-solver.overrideScope cabalInstallOverlay;
- 
-         cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
-+        distribution-nixpkgs-unstable = super.distribution-nixpkgs-unstable.overrideScope cabalInstallOverlay;
-+        hackage-db-unstable = super.hackage-db-unstable.overrideScope cabalInstallOverlay;
- 
-         # Needs cabal-install >= 3.8 /as well as/ matching Cabal
-         guardian = lib.pipe (super.guardian.overrideScope cabalInstallOverlay) [
-@@ -156,6 +158,9 @@ with haskellLib;
-     )
-     cabal-install
-     cabal-install-solver
-+    cabal2nix-unstable
-+    distribution-nixpkgs-unstable
-+    hackage-db-unstable
-     guardian
-     ;
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489664
+base-commit: fae19804cf7ee5024f133719e55d4697487dc04a
