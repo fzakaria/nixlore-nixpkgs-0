@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
-Date: Thu, 12 Feb 2026 23:35:24 +0000
-Message-ID: <489829.rc2801549219@nixpkgs.nixlore.dev>
-In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
-References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elephant: 2.19.2 -> 2.19.3
+Date: Thu, 12 Feb 2026 23:36:32 +0000
+Message-ID: <489878.merged.1770939392@nixpkgs.nixlore.dev>
+In-Reply-To: <489878@nixpkgs.nixlore.dev>
+References: <489878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2801549219
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489878
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -0,0 +1,303 @@
-> [...]
-> +
-> +let
-> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-> +
-> +  # Pre-fetched dependencies for cmake FetchContent.
-> +  # These are copied into the source tree so cmake finds them locally
-> +  # instead of trying to download them (which fails in the sandbox).
-> +  cache = [
-
-Vendor the patch until upstream merges it. Add a comment referring to the upstream PR above the patch file reference in the package.
+Merged into master as c66fad7f335e8523c395dcb84fc0465ff9fc3430.
