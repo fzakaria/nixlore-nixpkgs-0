@@ -1,27 +1,30 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quadprogpp: rename from QuadProgpp
-Date: Thu, 12 Feb 2026 08:27:41 +0000
-Message-ID: <489663.rc2797425849@nixpkgs.nixlore.dev>
-In-Reply-To: <489663.rc2797389498@nixpkgs.nixlore.dev>
-References: <489663@nixpkgs.nixlore.dev> <489663.rc2797389498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.mitogen: 0.3.40 -> 0.3.41
+Date: Thu, 12 Feb 2026 08:28:02 +0000
+Message-ID: <489706.c3889425760@nixpkgs.nixlore.dev>
+In-Reply-To: <489706@nixpkgs.nixlore.dev>
+References: <489706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489663#discussion_r2797425849
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489706#issuecomment-3889425760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -337801,11 +337801,11 @@ self: {
-> [...]
->        ];
-> -      librarySystemDepends = [ QuadProgpp ];
-> +      librarySystemDepends = [ quadprogpp ];
->        description = "Bindings to the QuadProg++ quadratic programming library";
->        license = lib.licenses.bsd3;
->      }
-> -  ) { inherit (pkgs) QuadProgpp; };
-> +  ) { inherit (pkgs) quadprogpp; };
+## `nixpkgs-review` result
 
-https://github.com/NixOS/cabal2nix/pull/695
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489706`
+Commit: `244e05f9c336de91af94b7da4a79e19eec26da3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mitogen
+- python313Packages.mitogen.dist
+- python314Packages.mitogen
+- python314Packages.mitogen.dist
