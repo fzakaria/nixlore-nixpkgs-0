@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "jmmv" <jmmv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstrophe: use patch from upstream
-Date: Thu, 12 Feb 2026 02:01:30 +0000
-Message-ID: <487580.r3788374234@nixpkgs.nixlore.dev>
-In-Reply-To: <487580@nixpkgs.nixlore.dev>
-References: <487580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-agent-switcher: init at 1.0.1 (plus shtk: init shtk at 1.7)
+Date: Thu, 12 Feb 2026 03:57:39 +0000
+Message-ID: <487983.rc2796651331@nixpkgs.nixlore.dev>
+In-Reply-To: <487983.rc2794143015@nixpkgs.nixlore.dev>
+References: <487983@nixpkgs.nixlore.dev> <487983.rc2794143015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487580#pullrequestreview-3788374234
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487983#discussion_r2796651331
+X-GitHub-Login: jmmv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we replace the vendored patch with `fetchpatch2`?  I'm not sure if we want to update to latest commit just fix building.
+> diff --git a/pkgs/by-name/sh/shtk/package.nix b/pkgs/by-name/sh/shtk/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    license = lib.licenses.bsd3;
+> +    maintainers = [ lib.maintainers.jmmv ];
+> +    platforms = lib.platforms.unix;
+> +    mainProgram = "shtk";
+> +    outputsToInstall = [
+> +      "out"
+> +      "man"
+> +    ];
+
+I don't understand what you mean. This package installs manpages, and I had to do this to put them in a separate package (per other examples in nixpkgs). Why shouldn't I add this snippet?
