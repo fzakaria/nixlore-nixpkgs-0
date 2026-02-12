@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ecmel.vscode-html-css: 2.0.13 -> 2.0.14
-Date: Thu, 12 Feb 2026 15:57:29 +0000
-Message-ID: <489832.patch.e3e0fb4c2710@nixpkgs.nixlore.dev>
-In-Reply-To: <489832@nixpkgs.nixlore.dev>
-References: <489832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_webkitgtk=5F6=5F0:_2.50.4_?= =?utf-8?q?=E2=86=92_2.50.5?=
+Date: Thu, 12 Feb 2026 15:57:49 +0000
+Message-ID: <489833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489832/commits/e3e0fb4c27104774170026da3fe939802752215e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #489116.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 919a45c31b6d..14e4fa79bed5 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1458,8 +1458,8 @@ let
-         mktplcRef = {
-           name = "vscode-html-css";
-           publisher = "ecmel";
--          version = "2.0.13";
--          hash = "sha256-2BtvIyeUaABsWjQNCSAk0WaGD75ecRA6yWbM/OiMyM0=";
-+          version = "2.0.14";
-+          hash = "sha256-0IAwX/KPh1CKCQENcztDnCkbYDWipO09zl3Qcb1RPfA=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/ecmel.vscode-html-css/changelog";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489833
+base-commit: f97dd1ea4ade34260ce8794d2588881a0c1bdc29
