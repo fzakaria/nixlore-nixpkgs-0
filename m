@@ -1,35 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad_1_11: 1.11.1 -> 1.11.3
-Date: Thu, 12 Feb 2026 02:08:39 +0000
-Message-ID: <489618.patch.612c21bae471@nixpkgs.nixlore.dev>
-In-Reply-To: <489618@nixpkgs.nixlore.dev>
-References: <489618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cffconvert: 2.0.0-unstable-2024-02-12 -> 2.0.0-unstable-2024-04-19
+Date: Thu, 12 Feb 2026 02:09:41 +0000
+Message-ID: <489613.c3888268546@nixpkgs.nixlore.dev>
+In-Reply-To: <489613@nixpkgs.nixlore.dev>
+References: <489613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489618/commits/612c21bae471a887181e239ec0f7f50f4d19b6c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489613#issuecomment-3888268546
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 0d8e2121910f..640fb08ed35e 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -84,9 +84,9 @@ rec {
- 
-   nomad_1_11 = generic {
-     buildGoModule = buildGo125Module;
--    version = "1.11.1";
--    hash = "sha256-xP3wSxDo59hme9G4+ATfGD0LTdf11+c/cSfPoKfeBLc=";
--    vendorHash = "sha256-CXWaEwJCKzggyCrHsa+PrLnQNQKI8G14uWno2NAvOwU=";
-+    version = "1.11.3";
-+    hash = "sha256-J+w53HlMlrXX5yKjDYhf3rSGt1pmOyNcPlOqyUrkLWE=";
-+    vendorHash = "sha256-67etQUjcPXz4VVpNXLVusQlEybxEqKfYQcNTNL4X8bA=";
-     license = lib.licenses.bsl11;
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489613`
+Commit: [`4427d398b441554b69dda6bb4caf66379f5c55cb`](https://github.com/NixOS/nixpkgs/commit/4427d398b441554b69dda6bb4caf66379f5c55cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4427d398b441554b69dda6bb4caf66379f5c55cb..pull/489613/head))
+Merge: [`f75c776503db3ddc71f6b59e7657c159f10d077a`](https://github.com/NixOS/nixpkgs/commit/f75c776503db3ddc71f6b59e7657c159f10d077a)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21930710849
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cffconvert (python313Packages.cffconvert)
+- cffconvert.dist (python313Packages.cffconvert.dist)
+- python314Packages.cffconvert
+- python314Packages.cffconvert.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cffconvert (python313Packages.cffconvert)
+- cffconvert.dist (python313Packages.cffconvert.dist)
+- python314Packages.cffconvert
+- python314Packages.cffconvert.dist
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- cffconvert (python313Packages.cffconvert)
+- cffconvert.dist (python313Packages.cffconvert.dist)
+- python314Packages.cffconvert
+- python314Packages.cffconvert.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- cffconvert (python313Packages.cffconvert)
+- cffconvert.dist (python313Packages.cffconvert.dist)
+- python314Packages.cffconvert
+- python314Packages.cffconvert.dist
