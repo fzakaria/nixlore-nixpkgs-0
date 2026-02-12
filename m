@@ -1,55 +1,40 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adminer: 5.4.1 -> 5.4.2
-Date: Thu, 12 Feb 2026 07:41:19 +0000
-Message-ID: <489701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adminer: 5.4.1 -> 5.4.2
+Date: Thu, 12 Feb 2026 07:41:20 +0000
+Message-ID: <489701.patch.f27ab26fba25@nixpkgs.nixlore.dev>
+In-Reply-To: <489701@nixpkgs.nixlore.dev>
+References: <489701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489701/commits/f27ab26fba25b7386b53f96a0d0978bb55dfbf9f
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `adminer` from 5.4.1 to 5.4.2
+https://github.com/vrana/adminer/releases/tag/v5.4.2
 
-- Fixes [CVE-2026-25892](https://nvd.nist.gov/vuln/detail/CVE-2026-25892)
-- [GitHub Advisory](https://github.com/advisories/GHSA-q4f2-39gr-45jh)
-- [Upstream Patch](https://github.com/vrana/adminer/commit/21d3a3150388677b18647d68aec93b7850e457d3)
-- [Tracker Issue](https://github.com/NixOS/nixpkgs/issues/489343)
-
-Closes https://github.com/NixOS/nixpkgs/issues/489343
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-25892
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489701
-base-commit: ee76116259d8b417d16286364c9ac48ef1eaee92
+ pkgs/by-name/ad/adminer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adminer/package.nix b/pkgs/by-name/ad/adminer/package.nix
+index 0b31e2d5449b..099e3f6e9d81 100644
+--- a/pkgs/by-name/ad/adminer/package.nix
++++ b/pkgs/by-name/ad/adminer/package.nix
+@@ -9,12 +9,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "adminer";
+-  version = "5.4.1";
++  version = "5.4.2";
+ 
+   # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
+   src = fetchurl {
+     url = "https://github.com/vrana/adminer/releases/download/v${finalAttrs.version}/adminer-${finalAttrs.version}.zip";
+-    hash = "sha256-+Ki46mR+E82F/spU0DBM7kWelY3zA9bdFad44HeZ5Lo=";
++    hash = "sha256-nzMc1Iq9YxaKh4oYTCox5vVqV2yUn0o7XqMTLmTWkXs=";
+   };
+ 
+   nativeBuildInputs = [
