@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedock: 0.20.2 -> 0.20.3
-Date: Thu, 12 Feb 2026 22:27:03 +0000
-Message-ID: <489798.merged.1770935223@nixpkgs.nixlore.dev>
-In-Reply-To: <489798@nixpkgs.nixlore.dev>
-References: <489798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] adminer: 5.4.1 -> 5.4.2
+Date: Thu, 12 Feb 2026 22:27:51 +0000
+Message-ID: <489943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489798
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57b16a6fd60e98d0f9549ee5f87bdb1f0618ceb.
+Bot-based backport to `release-25.11`, triggered by a label in #489701.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489943
+base-commit: 43c2c5eb5de19a5275eab0000992a0996c168148
