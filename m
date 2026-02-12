@@ -1,33 +1,27 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] balatro: fix missing quote
-Date: Thu, 12 Feb 2026 14:31:10 +0000
-Message-ID: <489805.patch.10910c4c0336@nixpkgs.nixlore.dev>
-In-Reply-To: <489805@nixpkgs.nixlore.dev>
-References: <489805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nasctui: init at 1.0.4
+Date: Thu, 12 Feb 2026 14:31:30 +0000
+Message-ID: <489795.rc2799224934@nixpkgs.nixlore.dev>
+In-Reply-To: <489795.rc2799163145@nixpkgs.nixlore.dev>
+References: <489795@nixpkgs.nixlore.dev> <489795.rc2799163145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489805/commits/10910c4c03365ae3b813615f415dcb8c737fbecb
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489795#discussion_r2799224934
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another rebase issue.
----
- pkgs/by-name/ba/balatro/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/na/nasctui/package.nix b/pkgs/by-name/na/nasctui/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Do maths like a normal person - A terminal calculator";
+> +    homepage = "https://github.com/parnoldx/nascTUI";
+> +    license = lib.licenses.gpl2Only;
+> +    maintainers = with lib.maintainers; [ matthewcroughan ];
+> +    mainProgram = "nasc";
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
-index 5e06b59caec2..0b7e85ad56e7 100644
---- a/pkgs/by-name/ba/balatro/package.nix
-+++ b/pkgs/by-name/ba/balatro/package.nix
-@@ -153,7 +153,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods ''
-       --prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so' \
--      --prefix LD_LIBRARY_PATH : '${lib.makeLibraryPath [ curl ]}''}
-+      --prefix LD_LIBRARY_PATH : '${lib.makeLibraryPath [ curl ]}'
-+    ''}
- 
-     runHook postInstall
-   '';
+@Necoro No, I just have no will to test on Darwin because I don't use macOS, so if you can test it as working without the restriction, I can remove it.
