@@ -1,21 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpaper: enable tests
-Date: Thu, 12 Feb 2026 15:10:34 +0000
-Message-ID: <489012.c3891514392@nixpkgs.nixlore.dev>
-In-Reply-To: <489012@nixpkgs.nixlore.dev>
-References: <489012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-01-11 -> automated-release-b36dfd7
+Date: Thu, 12 Feb 2026 15:32:44 +0000
+Message-ID: <488936.c3891638385@nixpkgs.nixlore.dev>
+In-Reply-To: <488936@nixpkgs.nixlore.dev>
+References: <488936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489012#issuecomment-3891514392
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488936#issuecomment-3891638385
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are the tests run in parallel? They take 5 minutes.
-> 
-> ```
-> checkPhase completed in 5 minutes 31 seconds
-> ```
-
-To my knowledge, `pytest` runs tests sequentially. Is it worth to get parallelization in there, for example with `pytest-xdist`? I'm by no means an expert here, just repeating quick google results :)
+~~`@NixOS/nixpkgs-merge-bot` merge~~
