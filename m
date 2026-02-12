@@ -1,32 +1,20 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tuwunel: set systemd service type to notify
-Date: Thu, 12 Feb 2026 05:05:35 +0000
-Message-ID: <482347.c3888708390@nixpkgs.nixlore.dev>
-In-Reply-To: <482347@nixpkgs.nixlore.dev>
-References: <482347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: expose option for LDAP support
+Date: Thu, 12 Feb 2026 10:58:57 +0000
+Message-ID: <482356.c3890184307@nixpkgs.nixlore.dev>
+In-Reply-To: <482356@nixpkgs.nixlore.dev>
+References: <482356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482347#issuecomment-3888708390
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482356#issuecomment-3890184307
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the PR!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changes look good and I can build this fine locally if I cherry-pick the changes on top of master.
 
-Command: `nixpkgs-review pr 482347 --additional-package nixosTests.matrix-tuwunel`
-Commit: `ac2a607d711c840b83e22b4e5db00e475444f267`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.matrix-tuwunel
+Could you rebase onto the latest master so that we see the tests passing in hydra as well, please?
+(They're currently failing because 1.4.9.1 had some weird version strings that our tests don't like.)
