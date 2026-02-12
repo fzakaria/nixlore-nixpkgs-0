@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 3.20.2 -> 3.21.1
-Date: Thu, 12 Feb 2026 09:17:24 +0000
-Message-ID: <489721.reopened.1770887844@nixpkgs.nixlore.dev>
-In-Reply-To: <489721@nixpkgs.nixlore.dev>
-References: <489721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.18.8 -> 6.18.9
+Date: Thu, 12 Feb 2026 09:17:27 +0000
+Message-ID: <489603.r3789724874@nixpkgs.nixlore.dev>
+In-Reply-To: <489603@nixpkgs.nixlore.dev>
+References: <489603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489603#pullrequestreview-3789724874
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
