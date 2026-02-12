@@ -1,51 +1,48 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 145.0.7632.45 -> 145.0.7632.{67 (linux),68 (darwin)}, unmark as vulnerable on darwin
-Date: Thu, 12 Feb 2026 22:04:14 +0000
-Message-ID: <489937.c3893645946@nixpkgs.nixlore.dev>
-In-Reply-To: <489937@nixpkgs.nixlore.dev>
-References: <489937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: drop matteopacini as maintainer
+Date: Thu, 12 Feb 2026 22:04:25 +0000
+Message-ID: <489940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489937#issuecomment-3893645946
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489940
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Have not used the browser in a while and have very little time to help maintaining it.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 489937`
-Commit: [`529ee99a47cc33895d930099b772f5b4839b11c7`](https://github.com/NixOS/nixpkgs/commit/529ee99a47cc33895d930099b772f5b4839b11c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/529ee99a47cc33895d930099b772f5b4839b11c7..pull/489937/head))
-Merge: [`e1cfb97d027e396068cd6cbf69fda22151f8f721`](https://github.com/NixOS/nixpkgs/commit/e1cfb97d027e396068cd6cbf69fda22151f8f721)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/21965879515
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+GitHub: https://github.com/NixOS/nixpkgs/pull/489940
+base-commit: 05a12ef48523dc74dbefdcfbd6575249d3922e61
