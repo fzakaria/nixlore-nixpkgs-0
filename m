@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tig: prefer git that's in PATH over the bundled one
-Date: Thu, 12 Feb 2026 19:48:12 +0000
-Message-ID: <489353.merged.1770925692@nixpkgs.nixlore.dev>
-In-Reply-To: <489353@nixpkgs.nixlore.dev>
-References: <489353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --diff argument
+Date: Thu, 12 Feb 2026 19:56:20 +0000
+Message-ID: <489208.c3893082076@nixpkgs.nixlore.dev>
+In-Reply-To: <489208@nixpkgs.nixlore.dev>
+References: <489208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489353
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208#issuecomment-3893082076
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c69f204dc51872628ed89ce53e21ee7b01798f46.
+LGTM.
+
+https://github.com/user-attachments/assets/246a1000-adca-49c4-b170-79082981c47f
