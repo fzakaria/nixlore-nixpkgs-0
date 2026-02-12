@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-02-02 -> 0-unstable-2026-02-12
-Date: Thu, 12 Feb 2026 18:03:14 +0000
-Message-ID: <489834.merged.1770919394@nixpkgs.nixlore.dev>
-In-Reply-To: <489834@nixpkgs.nixlore.dev>
-References: <489834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update cross-seed 6.13.5 -> 6.13.6
+Date: Thu, 12 Feb 2026 18:03:53 +0000
+Message-ID: <489850.rc2800321078@nixpkgs.nixlore.dev>
+In-Reply-To: <489850.rc2800053447@nixpkgs.nixlore.dev>
+References: <489850@nixpkgs.nixlore.dev> <489850.rc2800053447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489834
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489850#discussion_r2800321078
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cbf09a009b202ccaadc8af075f341ddc3b4fee7.
+> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
+
+It seems like commit is a little messed up with #489807. Since that PR is already merged you can safely remove this commit from this PR.
