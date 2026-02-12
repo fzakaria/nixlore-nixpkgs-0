@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.1.53 -> 1.1.59
-Date: Thu, 12 Feb 2026 08:01:14 +0000
-Message-ID: <489459.r3789235352@nixpkgs.nixlore.dev>
-In-Reply-To: <489459@nixpkgs.nixlore.dev>
-References: <489459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: 2.1.37 -> 2.1.39
+Date: Thu, 12 Feb 2026 08:08:50 +0000
+Message-ID: <489357.closed.1770883730@nixpkgs.nixlore.dev>
+In-Reply-To: <489357@nixpkgs.nixlore.dev>
+References: <489357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489459#pullrequestreview-3789235352
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489357
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Closed without merging.
