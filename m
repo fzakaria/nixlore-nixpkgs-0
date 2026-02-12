@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "henopied" <henopied@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merge-fmt: migrate to by-name
-Date: Thu, 12 Feb 2026 02:07:41 +0000
-Message-ID: <486040.merged.1770862061@nixpkgs.nixlore.dev>
-In-Reply-To: <486040@nixpkgs.nixlore.dev>
-References: <486040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pandoc: 0.10.5 -> 0.11.0
+Date: Thu, 12 Feb 2026 03:33:04 +0000
+Message-ID: <485869.c3888481919@nixpkgs.nixlore.dev>
+In-Reply-To: <485869@nixpkgs.nixlore.dev>
+References: <485869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486040
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485869#issuecomment-3888481919
+X-GitHub-Login: henopied
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f51673543ec655640ef2354c0e98e3eb92970f5e.
+I'm not sure what the right approach is with this because this is the version of `mdbook` already packaged in nixpkgs. It's currently the case that they are incompatible when installed from nixpkgs.
