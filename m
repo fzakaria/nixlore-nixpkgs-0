@@ -1,46 +1,57 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/36] treewide: move env variable(s) into env for structuredAttrs (K-M)
-Date: Thu, 12 Feb 2026 10:21:53 +0000
-Message-ID: <489749@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/36] ardour: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:21:54 +0000
+Message-ID: <489749.patch.e8ad4159f11d@nixpkgs.nixlore.dev>
+In-Reply-To: <489749@nixpkgs.nixlore.dev>
+References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/e8ad4159f11d3890b17b3df0aa7401974fb78d8a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489749
-base-commit: b1c76ee7828298f0013d5e6e43dd20e03be4deee
+ pkgs/by-name/ar/ardour/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ar/ardour/package.nix b/pkgs/by-name/ar/ardour/package.nix
+index 9f7f7be04f7d..1a2e14771506 100644
+--- a/pkgs/by-name/ar/ardour/package.nix
++++ b/pkgs/by-name/ar/ardour/package.nix
+@@ -192,14 +192,17 @@ stdenv.mkDerivation (
+     ]
+     ++ lib.optional optimize "--optimize";
+ 
+-    env.NIX_CFLAGS_COMPILE = toString [
+-      # 'ioprio_set' syscall support:
+-      "-D_GNU_SOURCE"
+-      # compiler doesn't find headers without these:
+-      "-I${lib.getDev serd}/include/serd-0"
+-      "-I${lib.getDev sratom}/include/sratom-0"
+-      "-I${lib.getDev sord}/include/sord-0"
+-    ];
++    env = {
++      NIX_CFLAGS_COMPILE = toString [
++        # 'ioprio_set' syscall support:
++        "-D_GNU_SOURCE"
++        # compiler doesn't find headers without these:
++        "-I${lib.getDev serd}/include/serd-0"
++        "-I${lib.getDev sratom}/include/sratom-0"
++        "-I${lib.getDev sord}/include/sord-0"
++      ];
++      LINKFLAGS = "-lpthread";
++    };
+ 
+     postInstall = ''
+       # wscript does not install these for some reason
+@@ -227,8 +230,6 @@ stdenv.mkDerivation (
+         }"
+     '';
+ 
+-    LINKFLAGS = "-lpthread";
+-
+     meta = {
+       description = "Multi-track hard disk recording software";
+       longDescription = ''
