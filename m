@@ -1,16 +1,17 @@
-From: "MathisWellmann" <MathisWellmann@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hongdown: init at 0.3.2
-Date: Thu, 12 Feb 2026 17:32:49 +0000
-Message-ID: <478761.c3892341663@nixpkgs.nixlore.dev>
-In-Reply-To: <478761@nixpkgs.nixlore.dev>
-References: <478761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
+Date: Thu, 12 Feb 2026 20:50:14 +0000
+Message-ID: <478650.c3893319029@nixpkgs.nixlore.dev>
+In-Reply-To: <478650@nixpkgs.nixlore.dev>
+References: <478650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478761#issuecomment-3892341663
-X-GitHub-Login: MathisWellmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3893319029
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stigtsp bumped the version to `0.3.2` with the appropriate hash changes.
-Next time around I'll create a PR from a branch instead of master, good call :+1:
+> @nemeott There shouldn't be a merge commit (3rd commit), you should rebase your initial 2 commits onto master instead. Otherwise CI linting fails: https://github.com/NixOS/nixpkgs/actions/runs/21934108959/job/63344530372?pr=478650
+
+I'm confused on how to do that. I tried just updating my version of maintainers manually to fix the merge conflict but now am getting another issue.
