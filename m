@@ -1,51 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.librouteros: migrate to finalAttrs
-Date: Thu, 12 Feb 2026 07:48:28 +0000
-Message-ID: <489702.patch.0b4f6636a0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <489702@nixpkgs.nixlore.dev>
-References: <489702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.pydaikin: 2.17.1 -> 2.18.0
+Date: Thu, 12 Feb 2026 07:48:35 +0000
+Message-ID: <489703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489702/commits/0b4f6636a0f282bab80b36da51684e0162e44fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489703
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/librouteros/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/fredrike/pydaikin/compare/v2.17.1...v2.18.0
 
-diff --git a/pkgs/development/python-modules/librouteros/default.nix b/pkgs/development/python-modules/librouteros/default.nix
-index ce0fcb0b2914..77a468961c20 100644
---- a/pkgs/development/python-modules/librouteros/default.nix
-+++ b/pkgs/development/python-modules/librouteros/default.nix
-@@ -11,7 +11,7 @@
-   uv-build,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "librouteros";
-   version = "3.4.2";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "luqasz";
-     repo = "librouteros";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-5b/f8B0npEF81nfYGpQ6vT9Px45m0ACQry6CJUXjIiI=";
-   };
- 
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python implementation of the MikroTik RouterOS API";
-     homepage = "https://librouteros.readthedocs.io/";
--    changelog = "https://github.com/luqasz/librouteros/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/luqasz/librouteros/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Changelog: https://github.com/fredrike/pydaikin/releases/tag/v2.18.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489703
+base-commit: ee76116259d8b417d16286364c9ac48ef1eaee92
