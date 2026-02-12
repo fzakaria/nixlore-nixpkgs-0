@@ -1,15 +1,17 @@
-From: "MH0386" <MH0386@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vscode_1.109.0_=E2=86=92_1.109.2?=
-Date: Thu, 12 Feb 2026 18:11:02 +0000
-Message-ID: <489831.closed.1770919862@nixpkgs.nixlore.dev>
-In-Reply-To: <489831@nixpkgs.nixlore.dev>
-References: <489831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update cross-seed 6.13.5 -> 6.13.6
+Date: Thu, 12 Feb 2026 18:11:35 +0000
+Message-ID: <489850.r3792789854@nixpkgs.nixlore.dev>
+In-Reply-To: <489850@nixpkgs.nixlore.dev>
+References: <489850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489831
-X-GitHub-Login: MH0386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489850#pullrequestreview-3792789854
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Just another little thing. You should split your commit into two separate commits, one for bumping the package and another for making changes to the NixOS modules. Don’t forget to follow our [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)!
