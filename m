@@ -1,25 +1,24 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mill: fails with Could not start dynamically linked executable
-Date: Thu, 12 Feb 2026 07:04:06 +0000
-Message-ID: <489671.c3889036846@nixpkgs.nixlore.dev>
-In-Reply-To: <489671@nixpkgs.nixlore.dev>
-References: <489671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] libsoup_3: add patch for CVE-2025-11021
+Date: Thu, 12 Feb 2026 07:06:16 +0000
+Message-ID: <489694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489671#issuecomment-3889036846
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I've been away from nixpkgs and scala for a while...I'll try to debug.
+Bot-based backport to `staging-25.11`, triggered by a label in #489681.
 
-Seems to be caused by https://github.com/com-lihaoyi/mill/pull/6005 (landed in 1.1.0, after 1.0.6) and a `mill-jvm-version: system` can restore back to behavior as in 1.0.6?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Changelog for 1.1.0
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> Mill no longer uses system java unless explicitly specified, instead using latest LTS Java version unless explicitly overridden with system (https://github.com/com-lihaoyi/mill/pull/6005). This is intended to improve the reproduce-ability of Mill projects built across different environments.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-> Mill instead uses a fixed default version zulu:21 when no mill-jvm-version is specified. Please set an explicit //| mill-jvm-version: in your build header to specify the version you need, or revert to the old default of using the environmental java installation via //| mill-jvm-version: system
-
-A fix for it might be beyond the capability of package manager (i.e. violating its original intention) as this is the intended behavior in new version.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489694
+base-commit: 08550a9530b2ad3c898017f73384bc235a59f3e3
