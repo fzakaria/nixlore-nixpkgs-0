@@ -1,17 +1,23 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nix-required-mounts: fix infinite recursion with userborn
-Date: Thu, 12 Feb 2026 04:08:34 +0000
-Message-ID: <488199.rc2796672611@nixpkgs.nixlore.dev>
-In-Reply-To: <488199.rc2796602288@nixpkgs.nixlore.dev>
-References: <488199@nixpkgs.nixlore.dev> <488199.rc2796602288@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 04:11:41 +0000
+Message-ID: <488199.rc2796678756@nixpkgs.nixlore.dev>
+In-Reply-To: <488199.patch.867b4878b711@nixpkgs.nixlore.dev>
+References: <488199@nixpkgs.nixlore.dev> <488199.patch.867b4878b711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488199#discussion_r2796672611
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488199#discussion_r2796678756
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nix-required-mounts/eval-nvidia-gpu-preset.nix b/nixos/tests/nix-required-mounts/eval-nvidia-gpu-preset.nix
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/eval-test.nix b/pkgs/by-name/ni/nix-required-mounts/eval-test.nix
+> @@ -0,0 +1,42 @@
+> +{
+> +  pkgs,
 
-Relocated to `passthru.tests` on the package. Base config omits explicit `hardware.graphics.enable` so it exercises the `mkDefault` path from the second commit; `extendModules` layers on explicit `hardware.graphics.enable = true` for the recursion-fix variant. Both assert `system.build.toplevel` evaluates.
+```suggestion
+  nixos,
+  lib,
+```
