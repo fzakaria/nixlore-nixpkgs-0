@@ -1,31 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/36] python3Packages.emborg: move env variable(s) into env for structuredAttrs
-Date: Thu, 12 Feb 2026 10:22:28 +0000
-Message-ID: <489749.patch.3690c0788d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/36] verible: move env variable(s) into env for structuredAttrs
+Date: Thu, 12 Feb 2026 10:22:29 +0000
+Message-ID: <489749.patch.252159118a3f@nixpkgs.nixlore.dev>
 In-Reply-To: <489749@nixpkgs.nixlore.dev>
 References: <489749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/3690c0788d67d9c066e77210374b44d5302db184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489749/commits/252159118a3f31892e8b9b723b0736e4fb77d4aa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/emborg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ve/verible/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/emborg/default.nix b/pkgs/development/python-modules/emborg/default.nix
-index b45a6e5c1a9e..223613f55988 100644
---- a/pkgs/development/python-modules/emborg/default.nix
-+++ b/pkgs/development/python-modules/emborg/default.nix
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/by-name/ve/verible/package.nix b/pkgs/by-name/ve/verible/package.nix
+index fc7ea87868e1..067d8d8336e6 100644
+--- a/pkgs/by-name/ve/verible/package.nix
++++ b/pkgs/by-name/ve/verible/package.nix
+@@ -30,6 +30,9 @@ buildBazelPackage {
+     # a build string shown in the tools --version output.
+     # If env variables not set, it would attempt to extract it from .git/.
+     inherit GIT_DATE GIT_VERSION;
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    LIBTOOL = "${cctools}/bin/libtool";
+   };
  
-   # this disables testing fuse mounts
--  MISSING_DEPENDENCIES = "fuse";
-+  env.MISSING_DEPENDENCIES = "fuse";
+   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
+@@ -67,7 +70,6 @@ buildBazelPackage {
+     flex # .. to compile with newer glibc
+     python3
+   ];
+-  LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
  
    postPatch = ''
-     patchShebangs .
+     patchShebangs \
