@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2026-02-02 -> 0-unstable-2026-02-12
-Date: Thu, 12 Feb 2026 15:58:10 +0000
-Message-ID: <489834.patch.dd27e297f158@nixpkgs.nixlore.dev>
-In-Reply-To: <489834@nixpkgs.nixlore.dev>
-References: <489834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] openvswitch: 3.6.1 -> 3.6.2
+Date: Thu, 12 Feb 2026 15:58:13 +0000
+Message-ID: <489828.c3891785429@nixpkgs.nixlore.dev>
+In-Reply-To: <489828@nixpkgs.nixlore.dev>
+References: <489828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489834/commits/dd27e297f158600882893bcc18c733b515364752
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489828#issuecomment-3891785429
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index ab7cf2ea2731..e2f0555ae501 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2026-02-02";
-+  version = "0-unstable-2026-02-12";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "95a35c7e65f7d71a3cc7d8e4d2dd9ffdac2bee28";
--    hash = "sha256-CdSAJ0QlJekOZDI4ZgRUBM9p0VDcGm7M+MAoBv9L3c4=";
-+    rev = "c9e695ef7709d9f2e5d8e44e36e27b56b881366f";
-+    hash = "sha256-IH3oEmaTzeiUARJSWgurG9ZYBGDMWMOMyQO6zg7WwLw=";
-   };
- 
-   dontBuild = true;
+Tests appear to be flaky. Passed on second run. I'll have to retry later when I'm not doing remote builds (because nix doesn't support check/rebuild on remote builders)
+```
+openvswitch-aarch64-linux> ERROR: 2709 tests were run,
+openvswitch-aarch64-linux> 2 failed unexpectedly.
+openvswitch-aarch64-linux> 10 tests were skipped.
+openvswitch-aarch64-linux> ## -------------------------- ##
+openvswitch-aarch64-linux> ## testsuite.log was created. ##
+openvswitch-aarch64-linux> ## -------------------------- ##
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> Please send 'tests/testsuite.log' and all information you think might help:
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux>    To: <bugs@openvswitch.org>
+openvswitch-aarch64-linux>    Subject: [openvswitch 3.6.2] testsuite: 1240 2066 failed
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> You may investigate any problem if you feel able to do so, in which
+openvswitch-aarch64-linux> case the test suite provides a good starting point.  Its output may
+openvswitch-aarch64-linux> be found below 'tests/testsuite.dir'.
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> ## ----------------------------- ##
+openvswitch-aarch64-linux> ## openvswitch 3.6.2 test suite. ##
+openvswitch-aarch64-linux> ## ----------------------------- ##
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> ofproto-dpif
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> 1240: ofproto-dpif - mirroring, filter                FAILED (ofproto-dpif.at:5790)
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> OVSDB -- ovsdb-server relay
+openvswitch-aarch64-linux>
+openvswitch-aarch64-linux> 2066: insert rows, delete rows by value - relay - standalone ok
+openvswitch-aarch64-linux>
+```
