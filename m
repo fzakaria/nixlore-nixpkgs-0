@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lovistovis" <lovistovis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.32.0 -> 18.0.1
-Date: Thu, 12 Feb 2026 15:41:44 +0000
-Message-ID: <489822.c3891692567@nixpkgs.nixlore.dev>
-In-Reply-To: <489822@nixpkgs.nixlore.dev>
-References: <489822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.mpv-sub-select: init at 0-unstable-2025-04-04
+Date: Thu, 12 Feb 2026 15:42:18 +0000
+Message-ID: <489622.c3891695411@nixpkgs.nixlore.dev>
+In-Reply-To: <489622@nixpkgs.nixlore.dev>
+References: <489622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489822#issuecomment-3891692567
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489622#issuecomment-3891695411
+X-GitHub-Login: lovistovis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Regarding your note: If the package does not work without any config, a default config should be added. (Maybe in the postInstall step?) But I'm not sure, how home-manager would handle it then.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6402
+I moved the default search location to `$out/share/mpv/script-opts` and placed the default config there. The search location can still be changed like normal with home-manager if the end user wants to configure it themselves. Thanks for the feedback!
