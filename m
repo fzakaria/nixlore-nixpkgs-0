@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: drop matteopacini as maintainer
-Date: Thu, 12 Feb 2026 23:03:31 +0000
-Message-ID: <489940.merged.1770937411@nixpkgs.nixlore.dev>
-In-Reply-To: <489940@nixpkgs.nixlore.dev>
-References: <489940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] google-chrome: 145.0.7632.45 -> 145.0.7632.{67 (linux),68 (darwin)}, unmark as vulnerable on darwin
+Date: Thu, 12 Feb 2026 23:04:21 +0000
+Message-ID: <489948.r3794159696@nixpkgs.nixlore.dev>
+In-Reply-To: <489948@nixpkgs.nixlore.dev>
+References: <489948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489940
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489948#pullrequestreview-3794159696
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e895c65e73c1e45739bb5dc475eb51550ad55032.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
