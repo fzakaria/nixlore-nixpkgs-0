@@ -1,15 +1,48 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
-Date: Thu, 12 Feb 2026 18:33:16 +0000
-Message-ID: <488068.c3892696986@nixpkgs.nixlore.dev>
-In-Reply-To: <488068@nixpkgs.nixlore.dev>
-References: <488068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pj: init at 1.11.0
+Date: Thu, 12 Feb 2026 21:36:39 +0000
+Message-ID: <488434.c3893513046@nixpkgs.nixlore.dev>
+In-Reply-To: <488434@nixpkgs.nixlore.dev>
+References: <488434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3892696986
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488434#issuecomment-3893513046
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird https://github.com/NixOS/nixpkgs/pull/489872
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488434`
+Commit: `71ae0ad107dce3d8e919b0a318e2b1bda69dee84`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pj
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pj
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pj
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pj
