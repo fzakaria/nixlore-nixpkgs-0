@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.18 -> 6.19
-Date: Thu, 12 Feb 2026 20:00:29 +0000
-Message-ID: <489546.c3893100154@nixpkgs.nixlore.dev>
-In-Reply-To: <489546@nixpkgs.nixlore.dev>
-References: <489546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --diff argument
+Date: Thu, 12 Feb 2026 20:04:54 +0000
+Message-ID: <489208.merged.1770926694@nixpkgs.nixlore.dev>
+In-Reply-To: <489208@nixpkgs.nixlore.dev>
+References: <489208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489546#issuecomment-3893100154
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489208
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2800
+Merged into staging-nixos as f4449f3f2252960122adfb1148eb12bf3269b60f.
