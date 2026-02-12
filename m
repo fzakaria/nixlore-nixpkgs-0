@@ -1,55 +1,48 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coc-pyright: 0-unstable-2026-02-01 -> 0-unstable-2026-02-10
-Date: Thu, 12 Feb 2026 18:27:08 +0000
-Message-ID: <489871.patch.4f458a9d63d4@nixpkgs.nixlore.dev>
-In-Reply-To: <489871@nixpkgs.nixlore.dev>
-References: <489871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prisma_6,prisma_7: use `pnpm pack` instead of `npm pack`
+Date: Thu, 12 Feb 2026 18:27:14 +0000
+Message-ID: <489872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489871/commits/4f458a9d63d4fd8984197c162abb45d003bb1069
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489872
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removes me as a maintainer, since I never used this and only added
-myself as a maintainer during the nodePackages migration as a
-convenience.
----
- pkgs/by-name/co/coc-pyright/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+`prisma_6` and `prisma_7` packages incorrectly used `npm pack` in a pnpm workspace to create the package tarballs. This worked until it didn't in https://github.com/NixOS/nixpkgs/pull/488068. ~~This change unblocks updating pnpm in nixpkgs.~~ UPD: there are more issues in Prisma packages that block it
 
-diff --git a/pkgs/by-name/co/coc-pyright/package.nix b/pkgs/by-name/co/coc-pyright/package.nix
-index 05b85464a88e..4399b43fac00 100644
---- a/pkgs/by-name/co/coc-pyright/package.nix
-+++ b/pkgs/by-name/co/coc-pyright/package.nix
-@@ -7,17 +7,17 @@
- 
- buildNpmPackage {
-   pname = "coc-pyright";
--  version = "0-unstable-2026-02-01";
-+  version = "0-unstable-2026-02-10";
- 
-   src = fetchFromGitHub {
-     owner = "fannheyward";
-     repo = "coc-pyright";
-     # No tagged releases, this commit corresponds to the latest release of the package.
--    rev = "8160b7e315c3b2480749b141f9a24d19323d4282";
--    hash = "sha256-0pdbwZa7ikFVKP3OTDufOobIoWUlfWheIC5mSRAF198=";
-+    rev = "4bcc312b40fecbf7cad50d7c75579a1eedae337b";
-+    hash = "sha256-rh3d3IlX9EKxJamJ1ldbsjOQ4n6+WLt+Lgh24sQfRBQ=";
-   };
- 
--  npmDepsHash = "sha256-01AvG8BPwFIqqYwqHbbEonA0jMIKhF5wnl/azjfmaPE=";
-+  npmDepsHash = "sha256-e7S8TS+ZvTGmTYChgYhicoHoESIT4fjkby1FO9D/ZNY=";
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
-@@ -25,6 +25,6 @@ buildNpmPackage {
-     description = "Pyright extension for coc.nvim";
-     homepage = "https://github.com/fannheyward/coc-pyright";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pyrox0 ];
-+    maintainers = [ ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489872
+base-commit: 3cbf09a009b202ccaadc8af075f341ddc3b4fee7
