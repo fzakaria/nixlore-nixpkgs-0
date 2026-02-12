@@ -1,17 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/netbird/server: make 'stateDir' configurable
-Date: Mon, 09 Feb 2026 07:53:02 +0000
-Message-ID: <447461.c3869920101@nixpkgs.nixlore.dev>
-In-Reply-To: <447461@nixpkgs.nixlore.dev>
-References: <447461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/power-management: add bootCommands and pre-shutdown hooks
+Date: Thu, 12 Feb 2026 11:05:53 +0000
+Message-ID: <447426.c3890225204@nixpkgs.nixlore.dev>
+In-Reply-To: <447426@nixpkgs.nixlore.dev>
+References: <447426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447461#issuecomment-3869920101
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426#issuecomment-3890225204
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do agree that it is nice, but the consensus seems to be that systemd should manage the state directory, and that we generally have stopped exposing the `dataDir`/`stateDir`. Instead this can be handled with bindmounts/symlinks like impermanence, etc. does.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-See discussion here when ersatztv was merged into nixpkgs - https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314132354:)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6399
