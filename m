@@ -1,12 +1,12 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primus-lib: rename from primusLib
-Date: Thu, 12 Feb 2026 05:01:25 +0000
-Message-ID: <489665.c3888698433@nixpkgs.nixlore.dev>
-In-Reply-To: <489665@nixpkgs.nixlore.dev>
-References: <489665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcmciautils: rename from pcmciaUtils
+Date: Thu, 12 Feb 2026 05:01:47 +0000
+Message-ID: <489666.c3888699274@nixpkgs.nixlore.dev>
+In-Reply-To: <489666@nixpkgs.nixlore.dev>
+References: <489666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489665#issuecomment-3888698433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489666#issuecomment-3888699274
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,5 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 489665`
-Commit: `00122a7d6183e390b78f84812541a46a07a147cc`
+Command: `nixpkgs-review pr 489666`
+Commit: `23b47864faa7da93016a145bfc1311ab92f7a9b0`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
