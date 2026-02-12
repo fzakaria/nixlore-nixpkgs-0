@@ -1,51 +1,62 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "waltharius" <waltharius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-avahi-cname: init module
-Date: Thu, 12 Feb 2026 06:03:06 +0000
-Message-ID: <489685.c3888849394@nixpkgs.nixlore.dev>
-In-Reply-To: <489685@nixpkgs.nixlore.dev>
-References: <489685@nixpkgs.nixlore.dev>
+Subject: buku 5.1: bukuserver fails with "No module named 'flask_admin.theme'"
+Date: Thu, 12 Feb 2026 06:07:32 +0000
+Message-ID: <489688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489685#issuecomment-3888849394
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489688
+X-GitHub-Login: waltharius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
+Buku 5.1's bukuserver fails to start due to missing flask-admin.theme module.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Steps to reproduce
+1. Install buku with server support: `pkgs.buku.override { withServer = true; }`
+2. Run bukuserver: `bukuserver run --host 127.0.0.1 --port 5001`
+3. Observe error
 
-Command: `nixpkgs-review pr 489685`
-Commit: [`d4439cc8ddc7c93cc1aad70a801c1071099cb31e`](https://github.com/NixOS/nixpkgs/commit/d4439cc8ddc7c93cc1aad70a801c1071099cb31e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4439cc8ddc7c93cc1aad70a801c1071099cb31e..pull/489685/head))
-Merge: [`969816e4f8227998bd70c43040bce6bf0710e77e`](https://github.com/NixOS/nixpkgs/commit/969816e4f8227998bd70c43040bce6bf0710e77e)
+## Error
+Traceback (most recent call last):
+File ".../bukuserver", line 6, in <module>
+from bukuserver.server import cli
+File ".../bukuserver/server.py", line 14, in <module>
+from flask_admin.theme import Bootstrap4Theme
+ModuleNotFoundError: No module named 'flask_admin.theme'
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/21935391887
+## Root cause
+Buku 5.1 requires flask-admin with Bootstrap4Theme support, but nixpkgs provides flask-admin 1.6.1 which doesn't have the `theme` module.
+
+The `theme` module was added in flask-admin 2.0+ according to upstream.
+
+## Bisect
+- **Works**: nixpkgs `41e216c0ca66` (buku 5.0)
+- **Broken**: nixpkgs `23d72da` (buku 5.1)
+
+## Workaround
+Pin to buku 5.0:
+```nix
+bukuWithServer = (pkgs.buku.override { withServer = true; }).overridePythonAttrs (old: {
+  version = "5.0";
+  src = pkgs.fetchFromGitHub {
+    owner = "jarun";
+    repo = "buku";
+    rev = "v5.0";
+    hash = "sha256-b3j3WLMXl4sXZpIObC+F7RRpo07cwJpAK7lQ7+yIzro=";
+  };
+});
+```
+## Proposed fix
+Either:
+1. Update flask-admin to >= 2.0, OR
+2. Downgrade buku to 5.0 until flask-admin is updated, OR
+3. Add flask-admin compatibility patch to buku
+
+## Metadata
+NixOS version: 25.11
+Platform: x86_64-linux
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- go-avahi-cname
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- go-avahi-cname
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- go-avahi-cname
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- go-avahi-cname
+GitHub: https://github.com/NixOS/nixpkgs/issues/489688
