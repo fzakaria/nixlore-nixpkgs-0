@@ -1,17 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: avoid R build dependency when unused
-Date: Thu, 12 Feb 2026 13:43:50 +0000
-Message-ID: <488972.r3791107647@nixpkgs.nixlore.dev>
-In-Reply-To: <488972@nixpkgs.nixlore.dev>
-References: <488972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.37 -> 2.1.38
+Date: Thu, 12 Feb 2026 14:54:12 +0000
+Message-ID: <489014.closed.1770908052@nixpkgs.nixlore.dev>
+In-Reply-To: <489014@nixpkgs.nixlore.dev>
+References: <489014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488972#pullrequestreview-3791107647
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489014
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+Closed without merging.
