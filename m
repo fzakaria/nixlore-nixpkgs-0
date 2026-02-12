@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop gaelreyrol
-Date: Thu, 12 Feb 2026 21:38:33 +0000
-Message-ID: <475666.c3893522910@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 21:38:43 +0000
+Message-ID: <475666.c3893523652@nixpkgs.nixlore.dev>
 In-Reply-To: <475666@nixpkgs.nixlore.dev>
 References: <475666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475666#issuecomment-3893522910
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475666#issuecomment-3893523652
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to backport Frankenphp.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-475666-to-release-25.11 origin/release-25.11
+cd .worktree/backport-475666-to-release-25.11
+git switch --create backport-475666-to-release-25.11
+git cherry-pick -x ada3a4aa114f94d8b4125b2904e77f9324682454
+```
