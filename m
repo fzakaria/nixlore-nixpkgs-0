@@ -1,20 +1,26 @@
 From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-tuwunel: expose option for LDAP support
-Date: Thu, 12 Feb 2026 10:58:57 +0000
-Message-ID: <482356.c3890184307@nixpkgs.nixlore.dev>
-In-Reply-To: <482356@nixpkgs.nixlore.dev>
-References: <482356@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 11:14:28 +0000
+Message-ID: <482356.rc2798281864@nixpkgs.nixlore.dev>
+In-Reply-To: <482356.patch.67cdda895552@nixpkgs.nixlore.dev>
+References: <482356@nixpkgs.nixlore.dev> <482356.patch.67cdda895552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482356#issuecomment-3890184307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482356#discussion_r2798281864
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+> @@ -173,6 +175,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          inherit (finalAttrs) version;
+>          package = matrix-tuwunel;
+>        };
+> +
+> +      ldap = matrix-tuwunel.override {
+> +        enableLdap = true;
 
-Changes look good and I can build this fine locally if I cherry-pick the changes on top of master.
+Is this supposed to be in `passthru.tests`?  I think this just makes hydra build the `ldap` version of the package as a test, but doesn't make it available to users.
 
-Could you rebase onto the latest master so that we see the tests passing in hydra as well, please?
-(They're currently failing because 1.4.9.1 had some weird version strings that our tests don't like.)
+I think we'd want to make `ldap` a direct child of `passthru` if we wanted to use it as `pkgs.matrix-tuwunel.ldap` somewhere.
