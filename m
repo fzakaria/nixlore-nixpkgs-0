@@ -1,27 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quadprogpp: rename from QuadProgpp
-Date: Thu, 12 Feb 2026 08:21:39 +0000
-Message-ID: <489663.rc2797389498@nixpkgs.nixlore.dev>
-In-Reply-To: <489663.patch.1a6916b69a7e@nixpkgs.nixlore.dev>
-References: <489663@nixpkgs.nixlore.dev> <489663.patch.1a6916b69a7e@nixpkgs.nixlore.dev>
+Subject: Podman 6.0: BoltDB removal and SQLite migration plan
+Date: Thu, 12 Feb 2026 08:23:39 +0000
+Message-ID: <489717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489663#discussion_r2797389498
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489717
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -337801,11 +337801,11 @@ self: {
-> [...]
->        ];
-> -      librarySystemDepends = [ QuadProgpp ];
-> +      librarySystemDepends = [ quadprogpp ];
->        description = "Bindings to the QuadProg++ quadratic programming library";
->        license = lib.licenses.bsd3;
->      }
-> -  ) { inherit (pkgs) QuadProgpp; };
-> +  ) { inherit (pkgs) quadprogpp; };
+Podman 6.0 (expected Spring 2026) will remove BoltDB support entirely. Users with databases created before Podman 5.0 are currently on BoltDB and see a deprecation warning since 5.6/5.7.
 
-These changes need a change to https://github.com/NixOS/cabal2nix/blob/41509af4cbcfe423735ac34e4247ddf2ca0b5ee0/cabal2nix/src/Distribution/Nixpkgs/Haskell/FromCabal/Name.hs#L262, otherwise they will be reverted on the next run of hackage2nix.
+Upstream timeline:
+- 5.0: BoltDB deprecated, new installs default to SQLite
+- 5.7.x (current in nixpkgs): WARN-level deprecation notice
+- 5.8: podman system migrate --migrate-db for lossless BoltDB-to-SQLite migration
+- 6.0: BoltDB support removed
+
+Action items for nixpkgs:
+- Package Podman 5.8 when available (required migration step before 6.0)
+- Add NixOS release note about podman system migrate --migrate-db
+- Consider NixOS module activation warning for leftover BoltDB databases
+- Ensure upgrade path doesn't skip 5.8 when jumping to 6.0
+
+cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489717
