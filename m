@@ -1,15 +1,15 @@
-From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bpftune:_0-unstable-2025-03-20_=E2=86=92_0.4-2?=
-Date: Thu, 12 Feb 2026 08:34:34 +0000
-Message-ID: <483359.c3889461572@nixpkgs.nixlore.dev>
-In-Reply-To: <483359@nixpkgs.nixlore.dev>
-References: <483359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 3.2.2 -> 3.2.4
+Date: Thu, 12 Feb 2026 08:52:25 +0000
+Message-ID: <483107.c3889566612@nixpkgs.nixlore.dev>
+In-Reply-To: <483107@nixpkgs.nixlore.dev>
+References: <483107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483359#issuecomment-3889461572
-X-GitHub-Login: name-tar-xz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483107#issuecomment-3889566612
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have fixed what caused the previous merge failure.
+@NixOS/nixpkgs-merge-bot merge
