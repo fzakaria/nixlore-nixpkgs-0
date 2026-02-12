@@ -1,15 +1,17 @@
-From: "Dinth" <Dinth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/apparmor: causes `audit-rules-nixos.service` to fail
-Date: Thu, 12 Feb 2026 06:44:48 +0000
-Message-ID: <483085.c3888978779@nixpkgs.nixlore.dev>
-In-Reply-To: <483085@nixpkgs.nixlore.dev>
-References: <483085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
+Date: Thu, 12 Feb 2026 08:16:19 +0000
+Message-ID: <483360.c3889353181@nixpkgs.nixlore.dev>
+In-Reply-To: <483360@nixpkgs.nixlore.dev>
+References: <483360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483085#issuecomment-3888978779
-X-GitHub-Login: Dinth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360#issuecomment-3889353181
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using apparmor, but i dont want to disable it - while i want to use audit for notifications from AppArmor, but its AppArmor whats more important for me.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6398
