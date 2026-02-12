@@ -1,27 +1,44 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Thu, 12 Feb 2026 21:56:55 +0000
-Message-ID: <446307.c3893613022@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 22:41:07 +0000
+Message-ID: <446307.c3893786165@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3893613022
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3893786165
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for trying out the changes and reporting any issues :)
+`cscli hubtest list`: the error seems to originate from [this upstream line](https://github.com/crowdsecurity/crowdsec/blob/356d3111dda77b75e4531c47c6574dbf77f2e433/pkg/hubtest/hubtest.go#L109) so I tried to add the creation of `/var/lib/private/crowdsec/hub/.cache` to the module, but I still get the same error.
 
-> Error: cscli hubtest list: unable to load hubtest: while creating data dir: mkdir /.cache: read-only file system
+`data/detect.yaml`: I tried to add an empty file but I get `cscli setup: parsing /var/lib/crowdsec/data/detect.yaml: EOF`
 
-That's really weird. Why does it want to write to `/.cache`? Hm... I assume that it uses an environment variable which is somehow set to `/` per default.
+But really, is it really worthwile to allow `cscli setup` in NixOS ?
 
-> Error: cscli setup: open /var/lib/crowdsec/data/detect.yaml: no such file or directory
+Completions: I tried allowing `ALL=(ALL)) NOPASSWD: /run/current-system/sw/bin/cscli` for my user but that didn't work, presumably because it's systemd that's asking for root:
 
-This should be fixeable by just creating the file.
+```
+ cscli ==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ====                                          ─╯
+Authentication is required to start transient unit 'run-p113200-i113201.service'.
+Authenticating as: Gaël James,gaeljames@gmail.com (gaj)
 
-> but it asks for the sudo password on each tab press, and displays every completion in duplicate... Which isn't ideal.
+ cscli setup
+==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ====
+Authentication is required to start transient unit 'run-p112633-i112634.service'.
+Authenticating as: Gaël James,gaeljames@gmail.com (gaj)
+Password: 
+==== AUTHENTICATION COMPLETE ====
+Error: cscli setup: parsing /var/lib/crowdsec/data/detect.yaml: EOF
+```
 
-Hm... one idea would be to introduce an option where you can set a group name which will then be used in the sudoers-file to disable passwords for all users which are in this group to invoke the `cscli` without asking for a password. https://emojis.tornaxo7.de/thonk.png but I'm unsure about this approach
+versus normal root elevation prompt:
+
+```
+ sudo lsd -la /var/lib/private/crowdsec/
+[sudo] password for gaj: 
+```
+
+If I do `sudo su`, completions don't need a password.
