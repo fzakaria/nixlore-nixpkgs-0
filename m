@@ -1,15 +1,30 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dysnomia: replace activation script
-Date: Thu, 12 Feb 2026 16:16:59 +0000
-Message-ID: <485919.merged.1770913019@nixpkgs.nixlore.dev>
-In-Reply-To: <485919@nixpkgs.nixlore.dev>
-References: <485919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satisfactorymodmanager: 3.0.3 -> 3.0.5
+Date: Thu, 12 Feb 2026 17:28:07 +0000
+Message-ID: <486050.c3892313830@nixpkgs.nixlore.dev>
+In-Reply-To: <486050@nixpkgs.nixlore.dev>
+References: <486050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485919
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486050#issuecomment-3892313830
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec6d844e59fe243e14ccf1fa2b587968ac7185d0.
+Little nudge :)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486050`
+Commit: `b25898f898c48f50beee59b7b7ac262954ba7713`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- satisfactorymodmanager
