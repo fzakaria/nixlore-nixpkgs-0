@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev-hid-bpf: init at 2.2.0-20251121
-Date: Wed, 11 Feb 2026 00:30:22 +0000
-Message-ID: <466876.c3881482441@nixpkgs.nixlore.dev>
-In-Reply-To: <466876@nixpkgs.nixlore.dev>
-References: <466876@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/gmrender
+Date: Thu, 12 Feb 2026 22:50:30 +0000
+Message-ID: <466956.c3893823040@nixpkgs.nixlore.dev>
+In-Reply-To: <466956@nixpkgs.nixlore.dev>
+References: <466956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466876#issuecomment-3881482441
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466956#issuecomment-3893823040
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should leave those FHS directories as is or remove all of them, and provide a directory for extra .bpf.o files at runtime in udev rules, in e.g. a NixOS module.
+Doesn't  [nixos/modules/services/audio/gmediarender.nix](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/audio/gmediarender.nix) do the trick?
