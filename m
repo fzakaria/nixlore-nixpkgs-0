@@ -1,30 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.aioquic: add changelog to meta
-Date: Thu, 12 Feb 2026 02:06:11 +0000
-Message-ID: <489617.patch.7edb874d2a38@nixpkgs.nixlore.dev>
-In-Reply-To: <489617@nixpkgs.nixlore.dev>
-References: <489617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: support wayland for game instances
+Date: Thu, 12 Feb 2026 02:07:27 +0000
+Message-ID: <489615.c3888261309@nixpkgs.nixlore.dev>
+In-Reply-To: <489615@nixpkgs.nixlore.dev>
+References: <489615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489617/commits/7edb874d2a38dd77d92e26d2fbb3426de602792f
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489615#issuecomment-3888261309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioquic/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
-index 68fe67073552..703cd81b3583 100644
---- a/pkgs/development/python-modules/aioquic/default.nix
-+++ b/pkgs/development/python-modules/aioquic/default.nix
-@@ -43,6 +43,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Implementation of QUIC and HTTP/3";
-     homepage = "https://github.com/aiortc/aioquic";
-+    changelog = "https://github.com/aiortc/aioquic/blob/${version}/docs/changelog.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ onny ];
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
