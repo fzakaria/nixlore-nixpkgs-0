@@ -1,17 +1,21 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/console: ensure colors list is empty or contains 16 elements
-Date: Thu, 12 Feb 2026 11:27:37 +0000
-Message-ID: <478427.r3790416380@nixpkgs.nixlore.dev>
-In-Reply-To: <478427@nixpkgs.nixlore.dev>
-References: <478427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier-plugin-astro: init at 0.14.1
+Date: Thu, 12 Feb 2026 11:36:17 +0000
+Message-ID: <478434.rc2798379243@nixpkgs.nixlore.dev>
+In-Reply-To: <478434.patch.03290a276a97@nixpkgs.nixlore.dev>
+References: <478434@nixpkgs.nixlore.dev> <478434.patch.03290a276a97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478427#pullrequestreview-3790416380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478434#discussion_r2798379243
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/prettier-plugin-astro/package.nix b/pkgs/by-name/pr/prettier-plugin-astro/package.nix
 
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+```suggestion
+  fetchPnpmDeps,
+  pnpm_9,
+  pnpmConfigHook,  
+```
