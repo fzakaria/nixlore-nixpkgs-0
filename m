@@ -1,15 +1,27 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
-Date: Thu, 12 Feb 2026 14:13:24 +0000
-Message-ID: <478650.c3891196603@nixpkgs.nixlore.dev>
-In-Reply-To: <478650@nixpkgs.nixlore.dev>
-References: <478650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blowfish-tools: 1.10.0 -> 1.13.1
+Date: Thu, 12 Feb 2026 14:15:04 +0000
+Message-ID: <478623.c3891205082@nixpkgs.nixlore.dev>
+In-Reply-To: <478623@nixpkgs.nixlore.dev>
+References: <478623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3891196603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478623#issuecomment-3891205082
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nemeott There shouldn't be a merge commit (3rd commit), you should rebase your initial 2 commits onto master instead. Otherwise CI linting fails: https://github.com/NixOS/nixpkgs/actions/runs/21934108959/job/63344530372?pr=478650
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478623`
+Commit: `bf3fcbe60b759375eba80bc521e963fec14156d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blowfish-tools
