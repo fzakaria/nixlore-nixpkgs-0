@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n-m3u8dl-re: 0.3.0-beta -> 0.5.1-beta
-Date: Fri, 13 Feb 2026 15:18:57 +0000
-Message-ID: <490024.c3897774057@nixpkgs.nixlore.dev>
-In-Reply-To: <490024@nixpkgs.nixlore.dev>
-References: <490024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webhook: 2.8.2 -> 2.8.3
+Date: Fri, 13 Feb 2026 15:19:18 +0000
+Message-ID: <489961.merged.1770995958@nixpkgs.nixlore.dev>
+In-Reply-To: <489961@nixpkgs.nixlore.dev>
+References: <489961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490024#issuecomment-3897774057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489961
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #490136
+Merged into master as 0a4980de41791938187f7001afff13f872fa6bf6.
