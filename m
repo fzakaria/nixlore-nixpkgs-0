@@ -1,58 +1,30 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/36] rPackages.RAppArmor: remove old patch
-Date: Fri, 13 Feb 2026 06:13:25 +0000
-Message-ID: <490019.patch.41378358e6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/36] rPackages.PKbioanalysis: fix build
+Date: Fri, 13 Feb 2026 06:13:26 +0000
+Message-ID: <490019.patch.c9f7982decb3@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/41378358e6ecfce6746170e3ecf528e9e4008e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/c9f7982decb373e349f867e8f5a29ac32c39f358
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix        |  1 -
- .../r-modules/patches/RAppArmor.patch         | 20 -------------------
- 2 files changed, 21 deletions(-)
- delete mode 100644 pkgs/development/r-modules/patches/RAppArmor.patch
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2546967bc243..49e4c1f55d4d 100644
+index 49e4c1f55d4d..2f95bebb45db 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -2502,7 +2502,6 @@ let
-     });
- 
-     RAppArmor = old.RAppArmor.overrideAttrs (attrs: {
--      patches = [ ./patches/RAppArmor.patch ];
-       LIBAPPARMOR_HOME = pkgs.libapparmor;
-     });
- 
-diff --git a/pkgs/development/r-modules/patches/RAppArmor.patch b/pkgs/development/r-modules/patches/RAppArmor.patch
-deleted file mode 100644
-index f2dc49bd4766..000000000000
---- a/pkgs/development/r-modules/patches/RAppArmor.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff -ru -x '*~' RAppArmor_orig/configure RAppArmor/configure
----- RAppArmor_orig/configure	2013-12-17 11:23:00.000000000 +0900
--+++ RAppArmor/configure	2014-10-18 22:22:39.641341244 +0900
--@@ -1,15 +1,2 @@
---if [ ! -e /usr/include/sys/apparmor.h ]
---then
---  echo "sys/apparmor.h not found. Make sure libapparmor-dev is installed."
---  exit 1
---fi
---
---LIBFILE=$(/sbin/ldconfig -p | egrep -oh " [-_a-zA-Z0-9/]*/libapparmor.so(.1)?$")
---
---if [ -z "$LIBFILE" ]
---then
---  echo "libapparmor.so not found. Make sure libapparmor-dev is installed."
---  exit 1
---fi 
---
--+LIBFILE="$LIBAPPARMOR_HOME/lib/libapparmor.so.1"
-- echo "PKG_LIBS="$LIBFILE > src/Makevars
+@@ -1749,6 +1749,7 @@ let
+     "teal_code"
+     "TreeTools"
+     "TreeSearch"
++    "PKbioanalysis"
+     "ACNE"
+     "APAlyzer"
+     "BAT"
