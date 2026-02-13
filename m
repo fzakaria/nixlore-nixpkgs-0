@@ -1,21 +1,24 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modular services: expose metadata about ports
-Date: Tue, 01 Dec 2026 09:52:55 +0000
-Message-ID: <490640.c7307343385@nixpkgs.nixlore.dev>
-In-Reply-To: <490640@nixpkgs.nixlore.dev>
-References: <490640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] swift: fix linux build
+Date: Fri, 13 Feb 2026 09:34:22 +0000
+Message-ID: <490056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490640#issuecomment-7307343385
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we could also use this info for hardening:
+Bot-based backport to `release-25.11`, triggered by a label in #485380.
 
-- address families (`AF_UNIX`, `AF_INET`, `AF_INET6`)
-- `CAP_NET_BIND_SERVICE` (when a port is below `net.ipv4.ip_unprivileged_port_start`)
-- `UMask`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-(`RestrictAddressFamilies` would need exhaustive info, so would be harder)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490056
+base-commit: d62e0ddf4e31aa0c6950328df262687520c14292
