@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.statistics: 1.8.0 -> 1.8.2
-Date: Fri, 13 Feb 2026 13:13:32 +0000
-Message-ID: <490110.patch.bca7c9a6635b@nixpkgs.nixlore.dev>
-In-Reply-To: <490110@nixpkgs.nixlore.dev>
-References: <490110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gerrit: 3.13.2 -> 3.13.3
+Date: Fri, 13 Feb 2026 13:13:44 +0000
+Message-ID: <490111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490110/commits/bca7c9a6635b27316ab1bce58e6b8562a5522742
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/octave-modules/statistics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #489862.
 
-diff --git a/pkgs/development/octave-modules/statistics/default.nix b/pkgs/development/octave-modules/statistics/default.nix
-index 290df7cb3873..c6e2885e73ff 100644
---- a/pkgs/development/octave-modules/statistics/default.nix
-+++ b/pkgs/development/octave-modules/statistics/default.nix
-@@ -7,13 +7,13 @@
- 
- buildOctavePackage rec {
-   pname = "statistics";
--  version = "1.8.0";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "gnu-octave";
-     repo = "statistics";
-     tag = "release-${version}";
--    hash = "sha256-4nwkrnYaFdBkLLbIUJX0U4tytHrSIKltWu7Srx43K5g=";
-+    hash = "sha256-5wUQLIMr1X07Yi4AANBFjd0izDzGNsI5ccY7IherB3I=";
-   };
- 
-   requiredOctavePackages = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490111
+base-commit: 0419df45cc0d38e770a422e37e9c846ea3b845c9
