@@ -1,46 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] treewide: move env variable(s) into env for structuredAttrs (H-J)
-Date: Fri, 13 Feb 2026 11:02:02 +0000
-Message-ID: <490081@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] cilium-cli: move env variable(s) into env for structuredAttrs
+Date: Fri, 13 Feb 2026 11:02:03 +0000
+Message-ID: <490081.patch.46a64a46c862@nixpkgs.nixlore.dev>
+In-Reply-To: <490081@nixpkgs.nixlore.dev>
+References: <490081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/46a64a46c862da4b5d4558fb1f0bf75264b2e0ac
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490081
-base-commit: 49e41dc2168c6bb3c06b08526f8a001f20dc1cda
+ pkgs/by-name/ci/cilium-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ci/cilium-cli/package.nix b/pkgs/by-name/ci/cilium-cli/package.nix
+index df4adcea164d..495017ae71de 100644
+--- a/pkgs/by-name/ci/cilium-cli/package.nix
++++ b/pkgs/by-name/ci/cilium-cli/package.nix
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+ 
+   # Required to workaround install check error:
+   # 2022/06/25 10:36:22 Unable to start gops: mkdir /homeless-shelter: permission denied
+-  HOME = "$TMPDIR";
++  env.HOME = "$TMPDIR";
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd cilium \
