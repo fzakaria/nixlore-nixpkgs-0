@@ -1,17 +1,15 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "nobbele" <nobbele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] museum: 1.3.10 -> 1.3.13
-Date: Fri, 13 Feb 2026 14:01:06 +0000
-Message-ID: <490013.r3797449381@nixpkgs.nixlore.dev>
-In-Reply-To: <490013@nixpkgs.nixlore.dev>
-References: <490013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mymake: 2.4.1 -> 2.4.2
+Date: Fri, 13 Feb 2026 14:06:52 +0000
+Message-ID: <490043.c3897425627@nixpkgs.nixlore.dev>
+In-Reply-To: <490043@nixpkgs.nixlore.dev>
+References: <490043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490013#pullrequestreview-3797449381
-X-GitHub-Login: nicegamer7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490043#issuecomment-3897425627
+X-GitHub-Login: nobbele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicegamer7 <nicegamer7@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
