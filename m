@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2026-01-20 -> 0-unstable-2026-02-09
-Date: Fri, 13 Feb 2026 10:02:47 +0000
-Message-ID: <484603.merged.1770976967@nixpkgs.nixlore.dev>
-In-Reply-To: <484603@nixpkgs.nixlore.dev>
-References: <484603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.36.0 -> 0.36.3
+Date: Fri, 13 Feb 2026 11:20:12 +0000
+Message-ID: <485031.c3896650219@nixpkgs.nixlore.dev>
+In-Reply-To: <485031@nixpkgs.nixlore.dev>
+References: <485031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484603
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485031#issuecomment-3896650219
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2b9deb5b02b72f8e60ac60edd7e419c2d7bcd65.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2802
