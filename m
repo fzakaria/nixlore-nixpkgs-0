@@ -1,35 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: re-init at 1.26.2
-Date: Thu, 12 Feb 2026 21:36:24 +0000
-Message-ID: <485640.rc2801171343@nixpkgs.nixlore.dev>
-In-Reply-To: <485640.patch.6df884224bb7@nixpkgs.nixlore.dev>
-References: <485640@nixpkgs.nixlore.dev> <485640.patch.6df884224bb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: 6.11.0 -> 6.12.0
+Date: Fri, 13 Feb 2026 04:07:09 +0000
+Message-ID: <485959.c3894743230@nixpkgs.nixlore.dev>
+In-Reply-To: <485959@nixpkgs.nixlore.dev>
+References: <485959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485640#discussion_r2801171343
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485959#issuecomment-3894743230
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  preFixup = ''
-> +    patchelf --add-needed libGL.so.1 $out/opt/sparkle/sparkle
-> +  '';
-> +
-> +  passthru.updateScript = ./update.sh;
+I made a PR to mark this broken #490001, but it doesn't look like there's any pending feedback here, and it's approved by a maintainer.  Should we just merge this one?
 
-```nix
-  passthru.updateScript = _experimental-update-script-combinators.sequence [
-    (nix-update-script { })
-    (nix-update-script {
-      attrPath = "pkgsCross.aarch64-multiplatform.sparkle";
-      extraArgs = [ "--version=skip" ];
-    })
-  ];
-```
+Having it broken is killing me with nixpkgs-review because I have to keep building the custom webkit.
