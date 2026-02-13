@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.videoclip: 0-unstable-2026-01-19 -> 0-unstable-2026-01-22
-Date: Fri, 13 Feb 2026 19:42:15 +0000
-Message-ID: <489997.merged.1771011735@nixpkgs.nixlore.dev>
-In-Reply-To: <489997@nixpkgs.nixlore.dev>
-References: <489997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] applyPatches: to extendMkDerivation, fix meta.position [v2]
+Date: Fri, 13 Feb 2026 19:48:37 +0000
+Message-ID: <489874.rc2805835770@nixpkgs.nixlore.dev>
+In-Reply-To: <489874.rc2805690549@nixpkgs.nixlore.dev>
+References: <489874@nixpkgs.nixlore.dev> <489874.rc2805690549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489997
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489874#discussion_r2805835770
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa27b2d4a6497de95224668a9ebcf0d47315feee.
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -1019,76 +1019,73 @@ rec {
+> [...]
+> -            src
+> -            patches
+> -            prePatch
+> -            postPatch
+> -            ;
+> -          preferLocalBuild = true;
+> -          allowSubstitutes = false;
+> -          phases = "unpackPhase patchPhase installPhase";
+
+yeah
