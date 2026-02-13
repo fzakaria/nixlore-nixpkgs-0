@@ -1,19 +1,23 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] js8call: replace with js8call-improved
-Date: Fri, 13 Feb 2026 01:40:51 +0000
-Message-ID: <489709.c3894350150@nixpkgs.nixlore.dev>
-In-Reply-To: <489709@nixpkgs.nixlore.dev>
-References: <489709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_sif:_fix_updateScript_to_pick_a_0-unstable-?= =?utf-8?q?=E2=80=A6_version?=
+Date: Fri, 13 Feb 2026 01:42:20 +0000
+Message-ID: <489977.c3894354879@nixpkgs.nixlore.dev>
+In-Reply-To: <489977@nixpkgs.nixlore.dev>
+References: <489977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489709#issuecomment-3894350150
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489977#issuecomment-3894354879
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ya I figured 😆 I tried to warn you in my comment in my origin comment:
+> @vmfunc
+>
+> Trying to get this to work with nix-update and not a custom one or unstableGitUpdater because nix-update handles updating the vendorHash _and_ the source hash and it's a pain to do that otherwise.
+>
+> Is it ok if it picks just the latest sha from main? doesn't seem possible to convince nix-update to pick latest tag + unstable date as version string.
 
-Yup, thought I would try just in case.
+yes, seems okay to me. if you look at https://github.com/vmfunc/sif/commit/213fd47077fc19cb7f7b195429fe82da23ed41b3 i just added a fix so that not every commit gets released but only commits mentioning `v*`, which is a step closer to a possible release cycle in the future.
 
-I added that other maintainer change and hopefully I don't have to mess with other packages any more than that!
+if anything we'll have something better than unstable in the future, so that seems like a good fix to me for now. thank you <3
