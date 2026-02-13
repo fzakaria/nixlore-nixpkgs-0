@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] abseil-cpp: update
-Date: Fri, 13 Feb 2026 23:28:30 +0000
-Message-ID: <490258.closed.1771025310@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 23:28:31 +0000
+Message-ID: <490258.reopened.1771025311@nixpkgs.nixlore.dev>
 In-Reply-To: <490258@nixpkgs.nixlore.dev>
 References: <490258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
