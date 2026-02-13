@@ -1,32 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.specfile: 0.38.0 -> 0.39.0
-Date: Fri, 13 Feb 2026 10:44:25 +0000
-Message-ID: <490068.c3896488592@nixpkgs.nixlore.dev>
-In-Reply-To: <490068@nixpkgs.nixlore.dev>
-References: <490068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.9.1 -> 0.10.1
+Date: Fri, 13 Feb 2026 10:46:10 +0000
+Message-ID: <490070.c3896496604@nixpkgs.nixlore.dev>
+In-Reply-To: <490070@nixpkgs.nixlore.dev>
+References: <490070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490068#issuecomment-3896488592
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490070#issuecomment-3896496604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@taranarmo wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: taranarmo is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 490068`
-Commit: `5237df5eba5b41ba7b5ffa785cece14f52e4f493`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- pyprojectize
-- pyprojectize.dist
-- python313Packages.specfile
-- python313Packages.specfile.dist
-- python314Packages.specfile
-- python314Packages.specfile.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
