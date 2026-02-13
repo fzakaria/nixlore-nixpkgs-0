@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/stage: assert no by-name overwrites
-Date: Thu, 12 Feb 2026 02:07:34 +0000
-Message-ID: <483820.c3888261811@nixpkgs.nixlore.dev>
-In-Reply-To: <483820@nixpkgs.nixlore.dev>
-References: <483820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.12.1 -> 0.12.5
+Date: Fri, 13 Feb 2026 01:24:10 +0000
+Message-ID: <483730.c3894304646@nixpkgs.nixlore.dev>
+In-Reply-To: <483730@nixpkgs.nixlore.dev>
+References: <483730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483820#issuecomment-3888261811
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483730#issuecomment-3894304646
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only #485675 left and we need to wait till #485689 hits master :fire:
+cc @wrvsrx
