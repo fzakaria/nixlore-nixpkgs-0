@@ -1,41 +1,15 @@
-From: "Rohit Singh" <Rohit1.Singh@deshaw.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.botocore: replace vendored certs
-Date: Fri, 13 Feb 2026 13:30:47 +0000
-Message-ID: <490115.patch.c110df0ccebe@nixpkgs.nixlore.dev>
-In-Reply-To: <490115@nixpkgs.nixlore.dev>
-References: <490115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linux/hardened/patches/6.12: v6.12.66-hardened1 -> v6.12.69-hardened1
+Date: Fri, 13 Feb 2026 13:34:07 +0000
+Message-ID: <490108.merged.1770989647@nixpkgs.nixlore.dev>
+In-Reply-To: <490108@nixpkgs.nixlore.dev>
+References: <490108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490115/commits/c110df0ccebea65a1e2715ec8974fa0511f25684
-X-GitHub-Login: sinrohit-desco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490108
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 9164bcd76bb9..810b95dfb660 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   awscrt,
-+  cacert,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -29,6 +30,10 @@ buildPythonPackage rec {
-     hash = "sha256-avuv1uXKMeSr3SL+BI9XW8tDCQM/dlXFn590di3S03k=";
-   };
- 
-+  postPatch = ''
-+    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt botocore/cacert.pem
-+  '';
-+
-   build-system = [
-     setuptools
-   ];
+Merged into release-25.11 as ef88b431cf0c3a97673a63f384e1dfc164d9b281.
