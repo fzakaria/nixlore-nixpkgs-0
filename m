@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nox: 2025.11.12 -> 2026.02.09
-Date: Fri, 13 Feb 2026 08:48:30 +0000
-Message-ID: <489593.c3895671978@nixpkgs.nixlore.dev>
-In-Reply-To: <489593@nixpkgs.nixlore.dev>
-References: <489593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-resource-deploymentstacks: 1.0.0b1 -> 1.0.0
+Date: Fri, 13 Feb 2026 08:48:46 +0000
+Message-ID: <490015.r3795819501@nixpkgs.nixlore.dev>
+In-Reply-To: <490015@nixpkgs.nixlore.dev>
+References: <490015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489593#issuecomment-3895671978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490015#pullrequestreview-3795819501
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: doronbehar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
