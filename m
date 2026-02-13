@@ -1,98 +1,51 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocm-runtime: backport CWSR/stack kernel discovery patch
-Date: Fri, 13 Feb 2026 05:24:41 +0000
-Message-ID: <489098.c3894978439@nixpkgs.nixlore.dev>
-In-Reply-To: <489098@nixpkgs.nixlore.dev>
-References: <489098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mani: 0.31.2 -> 0.32.0
+Date: Fri, 13 Feb 2026 06:08:56 +0000
+Message-ID: <489400.c3895104177@nixpkgs.nixlore.dev>
+In-Reply-To: <489400@nixpkgs.nixlore.dev>
+References: <489400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489098#issuecomment-3894978439
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489400#issuecomment-3895104177
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 489098 --skip-package-regex python313Packages.*`
-Commit: `fc83790fa9e879c4dabd1f5a59d64701e916208e`
+Command: `nixpkgs-review pr 489400`
+Commit: [`063c3fc81f5416c2b62c72cb2018b72ba63c1cf0`](https://github.com/NixOS/nixpkgs/commit/063c3fc81f5416c2b62c72cb2018b72ba63c1cf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/063c3fc81f5416c2b62c72cb2018b72ba63c1cf0..pull/489400/head))
+Merge: [`40267dfc2eab95006add07bdfdbc774d0ba5c9a2`](https://github.com/NixOS/nixpkgs/commit/40267dfc2eab95006add07bdfdbc774d0ba5c9a2)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/21976566850
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 72 packages built:
+  :white_check_mark: 1 package built:
 
-- adaptivecpp
-- adaptivecppWithCuda
-- adaptivecppWithRocm
-- llama-cpp-rocm
-- llama-cpp-rocm.dev
-- magma (magma-hip)
-- magma.test (magma-hip.test)
-- ollama-rocm
-- opensplatWithRocm
-- python314Packages.torchWithRocm
-- python314Packages.torchWithRocm.cxxdev
-- python314Packages.torchWithRocm.dev
-- python314Packages.torchWithRocm.dist
-- python314Packages.torchWithRocm.lib
-- rocmPackages.aotriton
-- rocmPackages.aotriton.debug
-- rocmPackages.aqlprofile
-- rocmPackages.clr
-- rocmPackages.clr.debug
-- rocmPackages.clr.icd
-- rocmPackages.composable_kernel
-- rocmPackages.hipblas
-- rocmPackages.hipblaslt
-- rocmPackages.hipblaslt.benchmark
-- rocmPackages.hipcub
-- rocmPackages.hipfft
-- rocmPackages.hiprand
-- rocmPackages.hiprt
-- rocmPackages.hipsolver
-- rocmPackages.hipsparse
-- rocmPackages.hsakmt (rocmPackages.rocm-runtime)
-- rocmPackages.hsakmt.debug (rocmPackages.rocm-runtime.debug)
-- rocmPackages.migraphx
-- rocmPackages.miopen (rocmPackages.miopen-hip)
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mpi (rocmPackages.openmpi)
-- rocmPackages.mpi.dev (rocmPackages.openmpi.dev)
-- rocmPackages.mpi.man (rocmPackages.openmpi.man)
-- rocmPackages.mscclpp
-- rocmPackages.rccl
-- rocmPackages.rdc
-- rocmPackages.rdc.doc
-- rocmPackages.rocalution
-- rocmPackages.rocblas
-- rocmPackages.rocblas.benchmark
-- rocmPackages.rocblas.test
-- rocmPackages.rocdbgapi
-- rocmPackages.rocdbgapi.doc
-- rocmPackages.rocfft
-- rocmPackages.rocgdb
-- rocmPackages.rocm-bandwidth-test
-- rocmPackages.rocm-tests
-- rocmPackages.rocminfo
-- rocmPackages.rocmlir (rocmPackages.rocmlir-rock)
-- rocmPackages.rocprim
-- rocmPackages.rocprofiler
-- rocmPackages.rocprofiler-register
-- rocmPackages.rocr-debug-agent
-- rocmPackages.rocrand
-- rocmPackages.rocsolver
-- rocmPackages.rocsparse
-- rocmPackages.rocthrust
-- rocmPackages.roctracer
-- rocmPackages.rocwmma
-- rocmPackages.rpp (rocmPackages.rpp-hip)
-- rocmPackages.rpp-cpu
-- rocmPackages.tensile
-- rocmPackages.tensile.dist
-- stable-diffusion-cpp-rocm
-- stable-diffusion-cpp-rocm.dev
-- zluda
+- mani
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mani
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mani
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mani
