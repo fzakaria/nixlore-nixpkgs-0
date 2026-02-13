@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add SPIRE NixOS Module
-Date: Thu, 12 Feb 2026 16:22:07 +0000
-Message-ID: <481447.r3792027742@nixpkgs.nixlore.dev>
-In-Reply-To: <481447@nixpkgs.nixlore.dev>
-References: <481447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.831 -> 0.24.1066
+Date: Fri, 13 Feb 2026 12:06:58 +0000
+Message-ID: <481548.r3796904445@nixpkgs.nixlore.dev>
+In-Reply-To: <481548@nixpkgs.nixlore.dev>
+References: <481548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481447#pullrequestreview-3792027742
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481548#pullrequestreview-3796904445
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not trialed it on a NixOS box or in a VM but overall looks good. 🚀
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
