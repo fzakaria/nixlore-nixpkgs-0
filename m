@@ -1,19 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma_6,prisma_7: use `pnpm pack` instead of `npm pack`
-Date: Fri, 13 Feb 2026 10:42:48 +0000
-Message-ID: <489872.r3796569800@nixpkgs.nixlore.dev>
-In-Reply-To: <489872@nixpkgs.nixlore.dev>
-References: <489872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: 3.20.2 -> 3.21.1
+Date: Fri, 13 Feb 2026 10:50:30 +0000
+Message-ID: <489721.rc2803593210@nixpkgs.nixlore.dev>
+In-Reply-To: <489721.patch.6e2f074b050d@nixpkgs.nixlore.dev>
+References: <489721@nixpkgs.nixlore.dev> <489721.patch.6e2f074b050d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489872#pullrequestreview-3796569800
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489721#discussion_r2803593210
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/fs-io/default.nix b/pkgs/development/ocaml-modules/fs-io/default.nix
+> @@ -0,0 +1,11 @@
+> +{ buildDunePackage, dune_3 }:
+> +
+> +buildDunePackage {
+> +  pname = "fs-io";
+> +  inherit (dune_3) version src;
+> +  duneVersion = "3";
 
-No objections against this change, but we will need other changes for prisma/pnpm before we can bump pnpm.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+This line is not needed.
