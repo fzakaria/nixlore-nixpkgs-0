@@ -1,34 +1,30 @@
 From: "DuskyElf" <91879372+DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add DuskyElf
-Date: Fri, 13 Feb 2026 09:27:30 +0000
-Message-ID: <490052.patch.5caa38cf1b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] opencode: add DuskyElf to maintainers
+Date: Fri, 13 Feb 2026 09:27:31 +0000
+Message-ID: <490052.patch.7eb641036599@nixpkgs.nixlore.dev>
 In-Reply-To: <490052@nixpkgs.nixlore.dev>
 References: <490052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052/commits/5caa38cf1b7cc74f31abde1e14728fde6a537192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052/commits/7eb64103659920b5e3c5cb5e2f7e88777a0f51ff
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/op/opencode/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 38c0a30d311a..70c0547afdf0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7240,6 +7240,11 @@
-     name = "Duncan Dean";
-     keys = [ { fingerprint = "9484 44FC E03B 05BA 5AB0  591E C37B 1C1D 44C7 86EE"; } ];
-   };
-+  DuskyElf = {
-+    name = "jan Lemata";
-+    github = "DuskyElf";
-+    githubId = 91879372;
-+  };
-   dustyhorizon = {
-     name = "Kenneth Tan";
-     email = "i.am@kennethtan.xyz";
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 045f2b27e765..8323f6d51177 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -166,6 +166,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       delafthi
+       graham33
++      DuskyElf
+     ];
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+     platforms = [
