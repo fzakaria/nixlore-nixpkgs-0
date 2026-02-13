@@ -1,64 +1,54 @@
-From: "langfingaz" <langfingaz@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: changedetection-io: add SockPuppetBrowser
-Date: Fri, 13 Feb 2026 22:06:30 +0000
-Message-ID: <490236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tshock: 5.2.4 -> 6.0.0-pre1
+Date: Fri, 13 Feb 2026 22:11:08 +0000
+Message-ID: <490237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490236
-X-GitHub-Login: langfingaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490237
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS service `changedetection-io` offers options to run `selenium/standalone-chrome` or `browserless/chrome` as OCI container. However, upstream prefers to use SockPuppetBrowser (https://github.com/dgtlmoon/changedetection.io/pull/2163).
+Update from 5.2.4 to 6.0.0-pre1, which moves TShock from EOL .NET 6 to .NET 9.
 
-**What do you think about adding an option to run `dgtlmoon/sockpuppetbrowser` as OCI container (or replacing `browserless/chrome` with it)?**
+The 5.x line is still on .NET 6 (EOL since November 2024) and upstream has no plans to backport .NET 9 support to it. 6.0.0-pre1 is the only release with .NET 9. It's a pre-release, but the alternative is staying on an EOL runtime indefinitely.
 
-## Background
+Release notes: https://github.com/Pryaxis/TShock/releases/tag/v6.0.0-pre1
 
-I used the NixOS `changedetection-io` service for a few days with the option `playwrightSupport = true` to use the "visual selector". Many thanks to you for creating the module!
+Related: https://github.com/NixOS/nixpkgs/issues/326335
 
-However, some websites could not be fetched. Changedetection showed me the error "Target page, context or browser has been closed". This led me to an issue of the upstream project where they state that "we dont support browserless, please use the newer 'sockpuppetbrowser'".
+## Things done
 
-I replaced the `browserless/chrome` OCI container with `dgtlmoon/sockpuppetbrowser` and the error went away :)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-## Patch
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-If you are interested I can draft a pull request. Here is my config addition so far:
-
-```nix
-  services.changedetection-io = {
-    webDriverSupport = false;
-    playwrightSupport = false;
-  };
-
-  systemd.services.changedetection-io.serviceConfig.Environment = [
-    "PLAYWRIGHT_DRIVER_URL=ws://127.0.0.1:${toString config.services.changedetection-io.chromePort}"
-  ];
-
-  virtualisation = {
-    oci-containers.containers = {
-      changedetection-io-sockpuppet = {
-        image = "dgtlmoon/sockpuppetbrowser";
-        environment = {
-          SCREEN_WIDTH = "1920";
-          SCREEN_HEIGHT = "1024";
-          SCREEN_DEPTH = "16";
-          MAX_CONCURRENT_CHROME_PROCESSES = "4";
-        };
-        ports = [
-          "127.0.0.1:${toString config.services.changedetection-io.chromePort}:3000"
-        ];
-        extraOptions = [ "--network=bridge" ];
-      };
-    };
-  };
-```
-
-## Maintainers
-
-Not sure who to ping to have a look for this service module, but I assume the changedetection package maintainers are fine?
-@MikaelFangel @thanegill
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490236
+GitHub: https://github.com/NixOS/nixpkgs/pull/490237
+base-commit: a9883bd8fba2e21fbe0476726dceb97d232f673a
