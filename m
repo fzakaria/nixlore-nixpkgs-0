@@ -1,13 +1,13 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hyprwhspr-rs: init at 0.3.20
-Date: Fri, 13 Feb 2026 10:15:51 +0000
-Message-ID: <486473.rc2803427978@nixpkgs.nixlore.dev>
-In-Reply-To: <486473.rc2803402400@nixpkgs.nixlore.dev>
-References: <486473@nixpkgs.nixlore.dev> <486473.rc2803402400@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 10:37:19 +0000
+Message-ID: <486473.rc2803537789@nixpkgs.nixlore.dev>
+In-Reply-To: <486473.patch.cd5502f94711@nixpkgs.nixlore.dev>
+References: <486473@nixpkgs.nixlore.dev> <486473.patch.cd5502f94711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486473#discussion_r2803427978
-X-GitHub-Login: CodeF53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486473#discussion_r2803537789
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +      serviceConfig = {
 > +        ExecStart = lib.getExe cfg.package;
 > +        Restart = "on-failure";
-> +        EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+> +        LoadCredential = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
 
-wait I just realized `loadCredential` does support files
+Would it be best to spit up each env as seperate files? Kinda like my vencloud pr.
