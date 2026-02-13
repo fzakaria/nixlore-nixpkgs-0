@@ -1,16 +1,17 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clash-verge: TUN is blocked by nftables by default
-Date: Thu, 12 Feb 2026 03:19:40 +0000
-Message-ID: <477636.c3888451092@nixpkgs.nixlore.dev>
-In-Reply-To: <477636@nixpkgs.nixlore.dev>
-References: <477636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voxtype: init at 0.4.16
+Date: Fri, 13 Feb 2026 12:08:12 +0000
+Message-ID: <478040.r3796908961@nixpkgs.nixlore.dev>
+In-Reply-To: <478040@nixpkgs.nixlore.dev>
+References: <478040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477636#issuecomment-3888451092
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478040#pullrequestreview-3796908961
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a rebuild, I can reproduce the problem now...Switching back to previous generations doesn't work, so I think something on the filesystem changed...
-Would you like to send a PR to fix this problem?
+Approved.
+
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
