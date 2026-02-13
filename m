@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frankenphp: update github owner; add versionCheckHook, adopt
-Date: Thu, 12 Feb 2026 21:30:43 +0000
-Message-ID: <486566.c3893486312@nixpkgs.nixlore.dev>
-In-Reply-To: <486566@nixpkgs.nixlore.dev>
-References: <486566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Fri, 13 Feb 2026 00:39:07 +0000
+Message-ID: <487045.c3894170832@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486566#issuecomment-3893486312
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3894170832
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+@Trivaris I just tested the `steam-millennium` package (using `nixpkgs-review pr 487045`), and after the build completes, when I run `results/steam-millennium-x86_64-linux/bin/steam` I'm getting the following as steam launches, and millennium appears to not load.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-486566-to-release-25.11 origin/release-25.11
-cd .worktree/backport-486566-to-release-25.11
-git switch --create backport-486566-to-release-25.11
-git cherry-pick -x 2da15b58ab4ad908b93bdc972f747cb07d5782f7 626b549aecea280145d3ed52a6508a1b06a9a183 aba0461602c8123d1ac2a3e74c9e525b26defc72 6c7cbd8a3c24c25b8f067e04d5d665b9cc06dedb
+```
+[29:48.018] BOOTSTRAP-INFO Setting up proxy hooks...
+[29:48.018] BOOTSTRAP-INFO Bootstrap library loaded successfully. Using Millennium library at: /usr/lib/millennium/libmillennium_x86.so
+[29:48.018] BOOTSTRAP-ERROR Failed to load Millennium library: /usr/lib/millennium/libmillennium_x86.so: cannot open shared object file: No such file or directory
 ```
