@@ -1,17 +1,27 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terragrunt: 0.97.0 -> 0.99.1
-Date: Fri, 13 Feb 2026 15:55:23 +0000
-Message-ID: <486647.r3798048019@nixpkgs.nixlore.dev>
-In-Reply-To: <486647@nixpkgs.nixlore.dev>
-References: <486647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Fri, 13 Feb 2026 16:30:10 +0000
+Message-ID: <486589.rc2805056531@nixpkgs.nixlore.dev>
+In-Reply-To: <486589.rc2776313965@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev> <486589.rc2776313965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486647#pullrequestreview-3798048019
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2805056531
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    "-X main.Version=${finalAttrs.version}"
+> +  ];
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+> +
 
-Reviewed-by: gabyx <gabyx@users.noreply.github.com>
+Thanks!
