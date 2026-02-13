@@ -1,15 +1,19 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.mpv-sub-select: init at 0-unstable-2025-04-04
-Date: Fri, 13 Feb 2026 09:29:15 +0000
-Message-ID: <489622.c3895969967@nixpkgs.nixlore.dev>
-In-Reply-To: <489622@nixpkgs.nixlore.dev>
-References: <489622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rumno: update to 0-unstable-2026-02-13
+Date: Fri, 13 Feb 2026 09:29:31 +0000
+Message-ID: <490053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489622#issuecomment-3895969967
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490053
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey again, I didn't realize this before, but the version should be `0-unstable-2025-04-04`, see [versioning](https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning). Have a great day!
+Bump rumno to latest upstream commit (2026-02-13).
+
+Also add gtk-layer-shell to buildInputs (new dependency required by upstream).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490053
+base-commit: cad7345a2a2832bc49e898e9480b77adca69f419
