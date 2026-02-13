@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/28] u-root: use buildGoModule
-Date: Fri, 13 Feb 2026 15:48:26 +0000
-Message-ID: <490142.patch.953851b3a44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/28] criticality-score: drop
+Date: Fri, 13 Feb 2026 15:48:27 +0000
+Message-ID: <490142.patch.e137438e2c4c@nixpkgs.nixlore.dev>
 In-Reply-To: <490142@nixpkgs.nixlore.dev>
 References: <490142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/953851b3a44c28bad637ee9913cd0a1752b0e408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/e137438e2c4c544da63ba502b1b9e91bd6df3359
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/u-/u-root-cmds/package.nix |  1 -
- pkgs/by-name/u-/u-root/package.nix      | 21 +++++++++++++--------
- 2 files changed, 13 insertions(+), 9 deletions(-)
+ pkgs/by-name/cr/criticality-score/package.nix | 53 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/cr/criticality-score/package.nix
 
-diff --git a/pkgs/by-name/u-/u-root-cmds/package.nix b/pkgs/by-name/u-/u-root-cmds/package.nix
-index bb6ff312d832..946f0ffe1b6e 100644
---- a/pkgs/by-name/u-/u-root-cmds/package.nix
-+++ b/pkgs/by-name/u-/u-root-cmds/package.nix
-@@ -181,7 +181,6 @@ u-root.overrideAttrs (prevAttrs: {
-     "cmds/exp/watch"
-     "cmds/exp/zbi"
-     "cmds/exp/zimage"
--    "cmds/extra/tsort"
-     "cmds/fwtools/flash"
-     "cmds/fwtools/spidev"
-   ];
-diff --git a/pkgs/by-name/u-/u-root/package.nix b/pkgs/by-name/u-/u-root/package.nix
-index 3526ae04a38d..88558bc4834c 100644
---- a/pkgs/by-name/u-/u-root/package.nix
-+++ b/pkgs/by-name/u-/u-root/package.nix
-@@ -1,30 +1,35 @@
- {
-   lib,
--  # Build fails with Go 1.25, with the following error:
--  # 'vendor/golang.org/x/tools/internal/tokeninternal/tokeninternal.go:64:9: invalid array length -delta * delta (constant -256 of type int64)'
--  # Wait for upstream to update their vendored dependencies before unpinning.
+diff --git a/pkgs/by-name/cr/criticality-score/package.nix b/pkgs/by-name/cr/criticality-score/package.nix
+deleted file mode 100644
+index 274d541b7ffc..000000000000
+--- a/pkgs/by-name/cr/criticality-score/package.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  lib,
 -  buildGo124Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   coreutils,
-   bash,
-   nix-update-script,
-+  fetchpatch,
- 
-   linuxManualConfig,
-   fetchurl,
-   linux_latest,
- }:
- 
--buildGo124Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   pname = "u-root";
--  version = "0.15.0";
-+  version = "0.15.0-unstable-2026-02-12";
- 
-   src = fetchFromGitHub {
-     owner = "u-root";
-     repo = "u-root";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-8B2H3AwGo9friveBk4bijOph9bSSNR7PPKJYEuywgm4=";
-+    rev = "0f23b8374acf4f00b457c69c13c3fe73dd5bab86";
-+    hash = "sha256-RwEegwzBpw0r0fPyNhB35hyaAcqSt8dUmYf2N5WrpQQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/u-root/u-root/commit/aeeb2aafd6a35416d5941b496e44a94594021424.patch";
-+      hash = "sha256-h+b/s9NkreQfFWezEup1DpQjfyiJpHQGTD/RyKmkF8s=";
-+    })
-+  ];
-+
-   vendorHash = null;
- 
-   subPackages = [ "." ];
+-  fetchFromGitHub,
+-  versionCheckHook,
+-}:
+-
+-buildGo124Module rec {
+-  pname = "criticality-score";
+-  version = "2.0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "ossf";
+-    repo = "criticality_score";
+-    tag = "v${version}";
+-    hash = "sha256-p2ZXNpPFwIKPWDKCdEUZQvt/hvLQS9xjZaaquNTaUB0=";
+-  };
+-
+-  proxyVendor = true;
+-
+-  vendorHash = "sha256-mKCwyAE/fI9ateKcrTLDAdULbT6pUpV0cMZ0X5bqT1M=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=main.version=${version}"
+-    "-X=main.commit=${src.tag}"
+-    "-X=main.date=1970-01-01T00:00:00Z"
+-  ];
+-
+-  subPackages = [
+-    "cmd/collect_signals"
+-    "cmd/criticality_score"
+-    "cmd/csv_transfer"
+-    "cmd/enumerate_github"
+-    "cmd/scorer"
+-  ];
+-
+-  doInstallCheck = true;
+-
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
+-  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+-
+-  meta = {
+-    description = "Gives criticality score for an open source project";
+-    homepage = "https://github.com/ossf/criticality_score";
+-    changelog = "https://github.com/ossf/criticality_score/releases/tag/v${version}";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ wamserma ];
+-    mainProgram = "criticality_score";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 98188955326d..997306f4e0d4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -540,6 +540,7 @@ mapAliases {
+   cringify = throw "'cringify' has been removed as it is unmaintained"; # Added 2025-12-16
+   crispyDoom = throw "'crispyDoom' has been renamed to/replaced by 'crispy-doom'"; # Converted to throw 2025-10-27
+   critcl = throw "'critcl' has been renamed to/replaced by 'tclPackages.critcl'"; # Converted to throw 2025-10-27
++  criticality-score = throw "'criticality-score' has been removed, as it is unmaintained upstream"; # Added 2026-02-18
+   cromite = throw "'cromite' has been removed from nixpkgs due to it not being maintained"; # Added 2025-06-12
+   crossLibcStdenv = throw "'crossLibcStdenv' has been renamed to/replaced by 'stdenvNoLibc'"; # Converted to throw 2025-10-27
+   crystal_1_11 = throw "'crystal_1_11' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-09-04
