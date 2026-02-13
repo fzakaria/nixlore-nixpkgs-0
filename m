@@ -1,49 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npmBuildHook: fix logging of the build command
-Date: Fri, 13 Feb 2026 20:08:16 +0000
-Message-ID: <490207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] npmBuildHook: fix logging of the build command
+Date: Fri, 13 Feb 2026 20:08:17 +0000
+Message-ID: <490207.patch.652d2da18224@nixpkgs.nixlore.dev>
+In-Reply-To: <490207@nixpkgs.nixlore.dev>
+References: <490207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490207/commits/652d2da1822415c76c3a27b1993d36a3b1add9d6
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+The command `npm run` is wrongly logged as `npm build`. Fix it. Also,
+the build script can be overridden, so log what is actually used:
 
-The build command can be overridden, so instead of logging hardcoded
-"npm build", log the actual command: "npm run $npmBuildScript [...]".
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  npm run $npmBuildScript [...]
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490207
-base-commit: a266f7de5347cc98287602949a2b54aeff5cb9df
+ .../node/build-npm-package/hooks/npm-build-hook.sh              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+index c341f672363a..0304dc88765a 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+@@ -16,7 +16,7 @@ npmBuildHook() {
+ 
+     if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
+         echo
+-        echo 'ERROR: `npm build` failed'
++        echo "ERROR: \`npm run $npmBuildScript [...]\` failed"
+         echo
+         echo "Here are a few things you can try, depending on the error:"
+         echo "1. Make sure your build script ($npmBuildScript) exists"
