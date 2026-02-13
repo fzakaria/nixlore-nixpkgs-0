@@ -1,51 +1,46 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "sinrohit-desco" <sinrohit-desco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.21.3 -> 0.22.0
-Date: Fri, 13 Feb 2026 13:18:35 +0000
-Message-ID: <490105.c3897201948@nixpkgs.nixlore.dev>
-In-Reply-To: <490105@nixpkgs.nixlore.dev>
-References: <490105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logstash: patch shebangs in vendor/jruby/bin
+Date: Fri, 13 Feb 2026 13:20:10 +0000
+Message-ID: <490113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490105#issuecomment-3897201948
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490113
+X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 490105`
-Commit: [`4a7dc78507114892fe1e5c07aedefdca1762761e`](https://github.com/NixOS/nixpkgs/commit/4a7dc78507114892fe1e5c07aedefdca1762761e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a7dc78507114892fe1e5c07aedefdca1762761e..pull/490105/head))
-Merge: [`5df257cc46af96b1b63770e67ce3fa9a876a308c`](https://github.com/NixOS/nixpkgs/commit/5df257cc46af96b1b63770e67ce3fa9a876a308c)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/21988025877
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- resterm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- resterm
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- resterm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- resterm
+GitHub: https://github.com/NixOS/nixpkgs/pull/490113
+base-commit: 44daa4fa27a558fce1f34cd62f5895a99913f380
