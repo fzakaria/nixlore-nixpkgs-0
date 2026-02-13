@@ -1,39 +1,41 @@
 From: "Rohit Singh" <Rohit1.Singh@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] awscli2: replace vendored certs
-Date: Fri, 13 Feb 2026 13:30:46 +0000
-Message-ID: <490115.patch.222a2527d2dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.botocore: replace vendored certs
+Date: Fri, 13 Feb 2026 13:30:47 +0000
+Message-ID: <490115.patch.c110df0ccebe@nixpkgs.nixlore.dev>
 In-Reply-To: <490115@nixpkgs.nixlore.dev>
 References: <490115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490115/commits/222a2527d2dd16a0a24053cd99bfd96e7dc042c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490115/commits/c110df0ccebea65a1e2715ec8974fa0511f25684
 X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awscli2/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/botocore/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 7557d14a22b6..2a08fc333968 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -12,6 +12,7 @@
-   awscli2,
-   addBinToPathHook,
-   writableTmpDirAsHomeHook,
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 9164bcd76bb9..810b95dfb660 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   awscrt,
 +  cacert,
- }:
+   buildPythonPackage,
+   fetchFromGitHub,
  
- let
-@@ -81,6 +82,8 @@ py.pkgs.buildPythonApplication rec {
-     # with a configure script, but we don't as we provide all of the packages
-     # through PYTHONPATH
-     sed -i '/pip>=/d' requirements/bootstrap.txt
+@@ -29,6 +30,10 @@ buildPythonPackage rec {
+     hash = "sha256-avuv1uXKMeSr3SL+BI9XW8tDCQM/dlXFn590di3S03k=";
+   };
+ 
++  postPatch = ''
++    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt botocore/cacert.pem
++  '';
 +
-+    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt awscli/botocore/cacert.pem
-   '';
- 
-   nativeBuildInputs = [
+   build-system = [
+     setuptools
+   ];
