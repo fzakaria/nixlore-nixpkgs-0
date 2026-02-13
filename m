@@ -1,25 +1,17 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/howdy: incompatible with polkit-127
-Date: Fri, 13 Feb 2026 13:19:59 +0000
-Message-ID: <483867.c3897207420@nixpkgs.nixlore.dev>
-In-Reply-To: <483867@nixpkgs.nixlore.dev>
-References: <483867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 4.9.7-unstable-2025-12-28 -> 4.9.9
+Date: Fri, 13 Feb 2026 16:39:21 +0000
+Message-ID: <483663.r3798266815@nixpkgs.nixlore.dev>
+In-Reply-To: <483663@nixpkgs.nixlore.dev>
+References: <483663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483867#issuecomment-3897207420
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483663#pullrequestreview-3798266815
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also affects `pam_u2f`. The following snippet fixes that for me:
-```nix
-    systemd.services."polkit-agent-helper@".serviceConfig = {
-      PrivateDevices = "no";
-      DeviceAllow = [
-        "char-mem"
-        "char-hidraw"
-      ];
-      ProtectHome = "read-only";
-    };
-```
+Approved.
+
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
