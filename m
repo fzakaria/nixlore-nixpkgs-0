@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.9.1 -> 0.10.1
-Date: Fri, 13 Feb 2026 10:51:28 +0000
-Message-ID: <490070.merged.1770979888@nixpkgs.nixlore.dev>
-In-Reply-To: <490070@nixpkgs.nixlore.dev>
-References: <490070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] electron_{38,39,40}: updates
+Date: Fri, 13 Feb 2026 10:52:08 +0000
+Message-ID: <490078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490078
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fded0cc8d203334d9f8d82d56e56e468bd04a1a.
+Bot-based backport to `release-25.11`, triggered by a label in #489500.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490078
+base-commit: 4e01e03ba5907727cbb3e212373425443f427244
