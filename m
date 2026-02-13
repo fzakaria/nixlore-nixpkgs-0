@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.7.3 -> 2.7.4
-Date: Fri, 13 Feb 2026 16:10:06 +0000
-Message-ID: <490153.patch.b9d979f79f41@nixpkgs.nixlore.dev>
-In-Reply-To: <490153@nixpkgs.nixlore.dev>
-References: <490153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.88.0 -> 7.89.0
+Date: Fri, 13 Feb 2026 16:10:49 +0000
+Message-ID: <490141.c3898025152@nixpkgs.nixlore.dev>
+In-Reply-To: <490141@nixpkgs.nixlore.dev>
+References: <490141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490153/commits/b9d979f79f412c5c65ff3de5312bc99aeb35300f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490141#issuecomment-3898025152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@eclairevoyant wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 2acab21f3851..3a4cf839ef58 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-+DSgLKVvH9yTbUxkMAIzULSPU5ohAXAqFvIZzs7tju0=";
-+    hash = "sha256-Wld0Unf2Rk/6/UXocxHn7vdkFgaNtiBybe4snJF7W2E=";
-   };
- 
--  npmDepsHash = "sha256-5cMok+eS+oFH66wUSZkJsHAxxb8lQw1yBavJS0QaEQI=";
-+  npmDepsHash = "sha256-wSK20nCrAp184iPxlfxUvub8vynPKEQxNLkkN8FuWwA=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eclairevoyant is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eclairevoyant is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
