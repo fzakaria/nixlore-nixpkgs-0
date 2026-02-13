@@ -1,29 +1,29 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] gorm-gentool: 0.0.1 -> 0.0.2, use buildGoModule
-Date: Fri, 13 Feb 2026 15:48:13 +0000
-Message-ID: <490142.patch.8904716dd2f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] mkuimage: mark broken
+Date: Fri, 13 Feb 2026 15:48:14 +0000
+Message-ID: <490142.patch.583d90d5a2d4@nixpkgs.nixlore.dev>
 In-Reply-To: <490142@nixpkgs.nixlore.dev>
 References: <490142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/8904716dd2f1baf50da9c5cb37951c3cdcac5d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/583d90d5a2d43d1515b38387735e5fc57bc2a14a
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previously used Go version is end-of-life.
+The package fails to build with supported Go versions.
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/go/gorm-gentool/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/by-name/mk/mkuimage/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/go/gorm-gentool/package.nix b/pkgs/by-name/go/gorm-gentool/package.nix
-index 3ec1eb2a3936..080cf343690a 100644
---- a/pkgs/by-name/go/gorm-gentool/package.nix
-+++ b/pkgs/by-name/go/gorm-gentool/package.nix
-@@ -1,26 +1,23 @@
+diff --git a/pkgs/by-name/mk/mkuimage/package.nix b/pkgs/by-name/mk/mkuimage/package.nix
+index ceba3f9c6c06..1e7d1dc4140d 100644
+--- a/pkgs/by-name/mk/mkuimage/package.nix
++++ b/pkgs/by-name/mk/mkuimage/package.nix
+@@ -1,16 +1,13 @@
  {
    lib,
 -  # Build fails with Go 1.25, with the following error:
@@ -32,26 +32,20 @@ index 3ec1eb2a3936..080cf343690a 100644
 -  buildGo124Module,
 +  buildGoModule,
    fetchFromGitHub,
+   coreutils,
+   bash,
+   stdenv,
  }:
--buildGo124Module rec {
-+buildGoModule rec {
-   pname = "gorm-gentool";
--  version = "0.0.1";
-+  version = "0.0.2";
  
-   src = fetchFromGitHub {
-     owner = "go-gorm";
-     repo = "gen";
-     rev = "tools/gentool/v${version}";
--    hash = "sha256-JOecNYEIL8vbc7znkKbaSrTkGyAva3ZzKzxducDtTx0=";
-+    hash = "sha256-8xuprFktGflx/5BR3Sbzx/MWerSp57q2Ky2Yn5P6Y28=";
+-buildGo124Module {
++buildGoModule {
+   pname = "mkuimage";
+   version = "0-unstable-2025-09-05";
+ 
+@@ -56,5 +53,6 @@ buildGo124Module {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ katexochen ];
+     mainProgram = "mkuimage";
++    broken = true;
    };
- 
-   modRoot = "tools/gentool";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-8xUJcsZuZ1KpFDM1AMTRggl7A7C/YaXYDzRKNFKE+ww=";
-+  vendorHash = "sha256-0VU+zGQb6Ob9V2zOsUO5+ObUFdQO26236Ei2/TqjTBs=";
- 
-   meta = {
-     homepage = "https://github.com/go-gorm/gen";
+ }
