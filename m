@@ -1,27 +1,15 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprwhspr-rs: init at 0.3.20
-Date: Fri, 13 Feb 2026 10:37:38 +0000
-Message-ID: <486473.rc2803539271@nixpkgs.nixlore.dev>
-In-Reply-To: <486473.rc2803537789@nixpkgs.nixlore.dev>
-References: <486473@nixpkgs.nixlore.dev> <486473.rc2803537789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-client-core-unwrapped: 11.0.16.9890 -> 11.0.16.9925
+Date: Fri, 13 Feb 2026 12:01:14 +0000
+Message-ID: <486351.c3896813656@nixpkgs.nixlore.dev>
+In-Reply-To: <486351@nixpkgs.nixlore.dev>
+References: <486351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486473#discussion_r2803539271
-X-GitHub-Login: CodeF53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486351#issuecomment-3896813656
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/hyprwhspr-rs.nix b/nixos/modules/services/misc/hyprwhspr-rs.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      ];
-> +      wantedBy = [ "graphical-session.target" ];
-> +      partOf = [ "graphical-session.target" ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = lib.getExe cfg.package;
-> +        Restart = "on-failure";
-> +        LoadCredential = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
-
-I prefer it being a single file option because you will never use both Groq and Gemini for transcription at the same time, its one or the other.
+@musjj you can join the nixpkgs maintainers team to merge these yourself, see more info at https://discourse.nixos.org/t/join-the-package-maintainer-team/3751.
