@@ -1,15 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkwarden: 2.13.4 -> 2.13.5
-Date: Fri, 13 Feb 2026 12:49:19 +0000
-Message-ID: <483764.merged.1770986959@nixpkgs.nixlore.dev>
-In-Reply-To: <483764@nixpkgs.nixlore.dev>
-References: <483764@nixpkgs.nixlore.dev>
+Subject: Re: nixos/howdy: incompatible with polkit-127
+Date: Fri, 13 Feb 2026 13:19:59 +0000
+Message-ID: <483867.c3897207420@nixpkgs.nixlore.dev>
+In-Reply-To: <483867@nixpkgs.nixlore.dev>
+References: <483867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483764
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483867#issuecomment-3897207420
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe17e0ab2ef2a3ab5639e91191ddb33d8b68b48c.
+Also affects `pam_u2f`. The following snippet fixes that for me:
+```nix
+    systemd.services."polkit-agent-helper@".serviceConfig = {
+      PrivateDevices = "no";
+      DeviceAllow = [
+        "char-mem"
+        "char-hidraw"
+      ];
+      ProtectHome = "read-only";
+    };
+```
