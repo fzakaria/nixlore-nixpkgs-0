@@ -1,33 +1,49 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] rPackages.fastgeojson: fix build
-Date: Fri, 13 Feb 2026 06:13:22 +0000
-Message-ID: <490019.patch.29a6b40f1eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] rPackages.BigDataStatMeth: fix build
+Date: Fri, 13 Feb 2026 06:13:23 +0000
+Message-ID: <490019.patch.aab80bb1db95@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/29a6b40f1eaf9b94de9d21363138a2793b8c34ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/aab80bb1db9548957ff0512f22b8accb0e53ea2b
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f9d1a61645bf..b4fdff907826 100644
+index b4fdff907826..0d311c5ac7c8 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -443,6 +443,10 @@ let
-       cargo
-       rustc
+@@ -467,6 +467,7 @@ let
+       which
      ];
-+    fastgeojson = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     audio = [ pkgs.portaudio ];
-     BayesChange = [ pkgs.gsl ];
-     BayesSAE = [ pkgs.gsl ];
+     bio3d = [ pkgs.zlib ];
++    BigDataStatMeth = [ pkgs.pkg-config ];
+     BiocCheck = [ pkgs.which ];
+     Biostrings = [ pkgs.zlib ];
+     blosc = [ pkgs.pkg-config ];
+@@ -1549,6 +1550,7 @@ let
+     PROJ = [ pkgs.proj.dev ];
+     RcppAlgos = [ pkgs.gmp.dev ];
+     RcppBigIntAlgos = [ pkgs.gmp.dev ];
++    BigDataStatMeth = [ pkgs.zlib ];
+     spaMM = [ pkgs.gsl ];
+     shrinkTVP = [ pkgs.gsl ];
+     sbrl = with pkgs; [
+@@ -3163,6 +3165,10 @@ let
+       preConfigure = "patchShebangs configure";
+     });
+ 
++    BigDataStatMeth = old.BigDataStatMeth.overrideAttrs (_: {
++      preConfigure = "patchShebangs configure";
++    });
++
+     RPesto = old.RPesto.overrideAttrs (_: {
+       preConfigure = "patchShebangs configure";
+     });
