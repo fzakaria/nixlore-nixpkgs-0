@@ -1,29 +1,28 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] js8call: replace with js8call-improved
-Date: Fri, 13 Feb 2026 01:33:21 +0000
-Message-ID: <489709.r3794589450@nixpkgs.nixlore.dev>
-In-Reply-To: <489709@nixpkgs.nixlore.dev>
-References: <489709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] google-chrome: 145.0.7632.45 -> 145.0.7632.{67 (linux),68 (darwin)}, unmark as vulnerable on darwin
+Date: Fri, 13 Feb 2026 01:35:24 +0000
+Message-ID: <489948.c3894332036@nixpkgs.nixlore.dev>
+In-Reply-To: <489948@nixpkgs.nixlore.dev>
+References: <489948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489709#pullrequestreview-3794589450
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489948#issuecomment-3894332036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@iedame wants to merge this PR.
 
-> Okay, done. That simplified my later cherry-picks, but now package `cloudlog` is left without a maintainer, is that okay or should I also cherry-pick [73197c5](https://github.com/NixOS/nixpkgs/commit/73197c5a15ed91595109fc3e6a12c0112292a4e9)?
-> 
-> [567e8df](https://github.com/NixOS/nixpkgs/commit/567e8dfd8eddc5468e6380fc563ab8a27422ab1d) causes hundreds of conflicts so I skipped that one.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
 
-Looks good! I wouldnt worry about `cloudlog`
-
-> https://github.com/NixOS/nixpkgs/commit/567e8dfd8eddc5468e6380fc563ab8a27422ab1d causes hundreds of conflicts so I skipped that one.
-
-Ya I figured :laughing: I tried to warn you in my comment in my origin comment:
-
-"I believe we can omit the treewide commit: https://github.com/NixOS/nixpkgs/commit/567e8dfd8eddc5468e6380fc563ab8a27422ab1d since it seems to be backported to release-25.11 already https://github.com/NixOS/nixpkgs/commit/cca3b04b44a5c57502fe2440cc3d2114779cc40c (although different according to git which I didnt dig into why)"
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
