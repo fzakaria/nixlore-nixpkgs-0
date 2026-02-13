@@ -1,46 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] xpra: move env variable(s) into env for structuredAttrs
-Date: Fri, 13 Feb 2026 11:02:21 +0000
-Message-ID: <490081.patch.a5d245efca3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] python3Packages.hy: move env variable(s) into env for structuredAttrs
+Date: Fri, 13 Feb 2026 11:02:22 +0000
+Message-ID: <490081.patch.8aea3eef5ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <490081@nixpkgs.nixlore.dev>
 References: <490081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/a5d245efca3c4c9ccb1a075b15be16c0a00c9d0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/8aea3eef5ac006af9d7a2dcf35cd6f90f9ef2850
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xp/xpra/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/hy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
-index ce558c18f38f..07094de10ae1 100644
---- a/pkgs/by-name/xp/xpra/package.nix
-+++ b/pkgs/by-name/xp/xpra/package.nix
-@@ -126,7 +126,12 @@ effectiveBuildPythonApplication rec {
-     patchShebangs --build fs/bin/build_cuda_kernels.py
-   '';
+diff --git a/pkgs/development/python-modules/hy/default.nix b/pkgs/development/python-modules/hy/default.nix
+index 5e994c93ca33..6dc9c316e09c 100644
+--- a/pkgs/development/python-modules/hy/default.nix
++++ b/pkgs/development/python-modules/hy/default.nix
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   };
  
--  INCLUDE_DIRS = "${pam}/include";
-+  env = {
-+    # error: 'import_cairo' defined but not used
-+    NIX_CFLAGS_COMPILE = "-Wno-error=unused-function";
-+
-+    INCLUDE_DIRS = "${pam}/include";
-+  };
+   # https://github.com/hylang/hy/blob/1.0a4/get_version.py#L9-L10
+-  HY_VERSION = version;
++  env.HY_VERSION = version;
  
-   nativeBuildInputs = [
-     clang
-@@ -224,9 +229,6 @@ effectiveBuildPythonApplication rec {
-       ]
-     );
+   build-system = [ setuptools ];
  
--  # error: 'import_cairo' defined but not used
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-function";
--
-   setupPyBuildFlags = [
-     "--with-Xdummy"
-     "--without-Xdummy_wrapper"
