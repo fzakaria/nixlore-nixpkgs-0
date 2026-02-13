@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] abseil-cpp: update
-Date: Fri, 13 Feb 2026 23:28:31 +0000
-Message-ID: <490258.reopened.1771025311@nixpkgs.nixlore.dev>
-In-Reply-To: <490258@nixpkgs.nixlore.dev>
-References: <490258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: fix CJK fonts by default
+Date: Fri, 13 Feb 2026 23:30:12 +0000
+Message-ID: <490243.r3800112084@nixpkgs.nixlore.dev>
+In-Reply-To: <490243@nixpkgs.nixlore.dev>
+References: <490243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490258
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490243#pullrequestreview-3800112084
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM. I've tested various Japanese/korean websites, and CJK fonts are now displaying correctly as expected.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
