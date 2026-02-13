@@ -1,59 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] swift: fix linux build
-Date: Fri, 13 Feb 2026 16:19:07 +0000
-Message-ID: <490056.c3898062317@nixpkgs.nixlore.dev>
-In-Reply-To: <490056@nixpkgs.nixlore.dev>
-References: <490056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify-player: 0.22.0 -> 0.22.1
+Date: Fri, 13 Feb 2026 16:21:05 +0000
+Message-ID: <490154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490056#issuecomment-3898062317
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490154
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/aome510/spotify-player/compare/v0.22.0...v0.22.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/aome510/spotify-player/releases/tag/v0.22.1
 
-Command: `nixpkgs-review pr 490056`
-Commit: `28456d76de53e28fe2eef8c606f9da57813f652b`
+Resolves https://github.com/NixOS/nixpkgs/issues/490151
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- age-plugin-se
-- deadbeef
-- deadbeef-with-plugins
-- deadbeefPlugins.headerbar-gtk3
-- deadbeefPlugins.lyricbar
-- deadbeefPlugins.mpris2
-- deadbeefPlugins.musical-spectrum
-- deadbeefPlugins.playlist-manager
-- deadbeefPlugins.statusnotifier
-- deadbeefPlugins.waveform-seekbar
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- protoc-gen-swift
-- sourcekit-lsp (swiftPackages.sourcekit-lsp)
-- swift (swiftPackages.swift)
-- swiftPackages.Dispatch (swift-corelibs-libdispatch)
-- swiftPackages.Dispatch.dev (swift-corelibs-libdispatch.dev)
-- swiftPackages.Dispatch.man (swift-corelibs-libdispatch.man)
-- swift-format (swiftPackages.swift-format)
-- swift.man (swiftPackages.swift.man)
-- swiftPackages.Foundation
-- swiftPackages.Foundation.dev
-- swiftPackages.XCTest
-- swiftPackages.swift-docc
-- swiftPackages.swift-driver
-- swiftPackages.swift-unwrapped
-- swiftPackages.swift-unwrapped.dev
-- swiftPackages.swift-unwrapped.doc
-- swiftPackages.swift-unwrapped.lib
-- swiftPackages.swift-unwrapped.man
-- swiftPackages.swiftNoSwiftDriver
-- swiftPackages.swiftNoSwiftDriver.man
-- swiftpm (swiftPackages.swiftpm)
-- swiftformat
+GitHub: https://github.com/NixOS/nixpkgs/pull/490154
+base-commit: cc03ffdfd0cef449d41345d7f1ca862196fdf0f9
