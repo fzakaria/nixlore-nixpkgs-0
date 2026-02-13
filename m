@@ -1,26 +1,17 @@
-From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
+From: "cmspam" <cmspam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cardinal: fails to restore its patch (plugins)
-Date: Fri, 13 Feb 2026 14:43:19 +0000
-Message-ID: <489794.c3897593436@nixpkgs.nixlore.dev>
-In-Reply-To: <489794@nixpkgs.nixlore.dev>
-References: <489794@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Fri, 13 Feb 2026 14:43:57 +0000
+Message-ID: <489947.c3897596413@nixpkgs.nixlore.dev>
+In-Reply-To: <489947@nixpkgs.nixlore.dev>
+References: <489947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489794#issuecomment-3897593436
-X-GitHub-Login: LogicalOverflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3897596413
+X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone only watching this issue, for me this was fixed in https://github.com/DISTRHO/Cardinal/pull/871. Patching Cardinal with that makes it work again:
+> Is the patch supposed to work for non-open drivers as well? If yes, I should update my pr, since it only targets open drivers.
 
-```
-(pkgs.cardinal.overrideAttrs (old: {
-  patches = (old.patches or []) ++ [
-    (pkgs.fetchpatch {
-      url = "https://github.com/DISTRHO/Cardinal/pull/871.patch";
-      hash = "sha256-5e+4m2Z8vWK+pbveDYs/YNDvLiCda1A4xDOG9/RBzGI=";
-    })
-  ];
-}))
-```
+No, I made a mistake and edited the wrong configuration when testing. My apologies. As far as I can tell, it's only for the open driver.
