@@ -1,40 +1,47 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] switch-to-configuration-ng: add switchTest to passthru.tests
-Date: Fri, 13 Feb 2026 18:27:24 +0000
-Message-ID: <490184.patch.b60442013aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <490184@nixpkgs.nixlore.dev>
-References: <490184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-eval-jobs: 2.33.0 -> 2.33.1
+Date: Fri, 13 Feb 2026 18:36:20 +0000
+Message-ID: <490185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490184/commits/b60442013aa525b3652118272e57423657eb7f9c
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490185
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes ofborg more helpful in CI.
----
- pkgs/by-name/sw/switch-to-configuration-ng/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/package.nix b/pkgs/by-name/sw/switch-to-configuration-ng/package.nix
-index 0102d0d57cc0..e398f86e79a5 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/package.nix
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/package.nix
-@@ -3,6 +3,7 @@
-   clippy,
-   dbus,
-   lib,
-+  nixosTests,
-   pkg-config,
-   rustPlatform,
- }:
-@@ -29,6 +30,8 @@ rustPlatform.buildRustPackage {
-     cargo clippy -- -Dwarnings
-   '';
- 
-+  passthru.tests = { inherit (nixosTests) switchTest; };
-+
-   meta = {
-     description = "NixOS switch-to-configuration program";
-     mainProgram = "switch-to-configuration";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490185
+base-commit: cf4275788245cdc5328987589abf8f62d97b2332
