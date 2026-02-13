@@ -1,15 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.15.1 -> 1.15.3
-Date: Fri, 13 Feb 2026 09:52:09 +0000
-Message-ID: <489867.c3896152862@nixpkgs.nixlore.dev>
-In-Reply-To: <489867@nixpkgs.nixlore.dev>
-References: <489867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: 9.0.23 -> 9.0.24
+Date: Fri, 13 Feb 2026 09:52:12 +0000
+Message-ID: <489980.merged.1770976332@nixpkgs.nixlore.dev>
+In-Reply-To: <489980@nixpkgs.nixlore.dev>
+References: <489980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489867#issuecomment-3896152862
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489980
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks good, testing now!
+Merged into master as 802054a49b4452a46c72dc08c1016e35c362c561.
