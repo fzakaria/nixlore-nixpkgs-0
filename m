@@ -1,60 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] python3Packages.triton: fix libcublas dlopen, python3Packages.triton.gpuCheck: skip failing tests
-Date: Fri, 13 Feb 2026 18:14:54 +0000
-Message-ID: <490181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.triton: add GaetanLepage to maintainers
+Date: Fri, 13 Feb 2026 18:14:55 +0000
+Message-ID: <490181.patch.dad4432dabae@nixpkgs.nixlore.dev>
+In-Reply-To: <490181@nixpkgs.nixlore.dev>
+References: <490181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490181/commits/dad4432dabae97b675ebce54fcef1c7bf5df8156
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This is a manual backport of the following two PRs:
-- https://github.com/NixOS/nixpkgs/pull/488887
-- https://github.com/NixOS/nixpkgs/pull/489387
-
-It includes the following commits:
-- **python3Packages.triton: add GaetanLepage to maintainers**
-- **python3Packages.triton: fix libcublas dlopen**
-- **python3Packages.triton.gpuCheck: skip failing tests**
-- **python3Packages.triton.gpuCheck: skip flaky tests**
-
-Hydra failure: https://hydra.nixos-cuda.org/build/173360
-
-cc @NixOS/cuda-maintainers
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490181
-base-commit: d3f3b4fb9191d24687a9a4bcc2b00dd8fca370bc
+ pkgs/development/python-modules/triton/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 9b904f5b1728..25030bffa1ba 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -317,6 +317,7 @@ buildPythonPackage rec {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
++      GaetanLepage
+       SomeoneSerge
+       derdennisop
+     ];
