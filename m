@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.11.1 -> 1.11.2
-Date: Fri, 13 Feb 2026 10:41:00 +0000
-Message-ID: <489935.merged.1770979260@nixpkgs.nixlore.dev>
-In-Reply-To: <489935@nixpkgs.nixlore.dev>
-References: <489935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma_6,prisma_7: use `pnpm pack` instead of `npm pack`
+Date: Fri, 13 Feb 2026 10:42:48 +0000
+Message-ID: <489872.r3796569800@nixpkgs.nixlore.dev>
+In-Reply-To: <489872@nixpkgs.nixlore.dev>
+References: <489872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489935
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489872#pullrequestreview-3796569800
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4e01e03ba5907727cbb3e212373425443f427244.
+Approved.
+
+No objections against this change, but we will need other changes for prisma/pnpm before we can bump pnpm.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
