@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.9 -> 0.26.26
-Date: Fri, 13 Feb 2026 14:43:23 +0000
-Message-ID: <481879.merged.1770993803@nixpkgs.nixlore.dev>
-In-Reply-To: <481879@nixpkgs.nixlore.dev>
-References: <481879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] watchman: 2025.10.13.00 -> 2026.01.19.00
+Date: Fri, 13 Feb 2026 17:37:17 +0000
+Message-ID: <481833.c3898449493@nixpkgs.nixlore.dev>
+In-Reply-To: <481833@nixpkgs.nixlore.dev>
+References: <481833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481879
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833#issuecomment-3898449493
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c4189d57bdff37ad5160d4b0e05f616ad448531.
+@ptarjan were you able to get this building on `aarch64-linux`? https://hydra.nixos.org/build/321272915
