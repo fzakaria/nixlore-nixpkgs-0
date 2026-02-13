@@ -1,15 +1,20 @@
-From: "Julien-cpsn" <Julien-cpsn@users.noreply.github.com>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atac: install shell completions & manual page
-Date: Thu, 12 Feb 2026 23:34:09 +0000
-Message-ID: <488908.c3893971044@nixpkgs.nixlore.dev>
-In-Reply-To: <488908@nixpkgs.nixlore.dev>
-References: <488908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-01-11 -> automated-release-b36dfd7
+Date: Fri, 13 Feb 2026 00:17:03 +0000
+Message-ID: <488936.c3894108057@nixpkgs.nixlore.dev>
+In-Reply-To: <488936@nixpkgs.nixlore.dev>
+References: <488936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488908#issuecomment-3893971044
-X-GitHub-Login: Julien-cpsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488936#issuecomment-3894108057
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks! @vinnymeller
+> > cc @NickCao could you undraft this pr?
+> > was there a specific concern?
+> 
+> The version number does not match our versioning scheme: -unstable-
+
+see #dev:nixos.org, got info on how to fix it and pushed another PR
