@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dbeley" <dbeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.pyecharts: 2.0.9 -> 2.1.0
+Subject: Re: [PATCH 0/1] libretranslate: 1.8.4 -> 1.9.0
 Date: Fri, 13 Feb 2026 00:17:42 +0000
-Message-ID: <489711.merged.1770941862@nixpkgs.nixlore.dev>
-In-Reply-To: <489711@nixpkgs.nixlore.dev>
-References: <489711@nixpkgs.nixlore.dev>
+Message-ID: <489783.r3794391853@nixpkgs.nixlore.dev>
+In-Reply-To: <489783@nixpkgs.nixlore.dev>
+References: <489783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489711
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489783#pullrequestreview-3794391853
+X-GitHub-Login: dbeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e13d8044de79c0a5b215eed17c6a54b8bc952023.
+Approved.
+
+Reviewed-by: dbeley <dbeley@users.noreply.github.com>
