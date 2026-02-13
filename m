@@ -1,15 +1,21 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] serverpod_cli: init at 3.3.1
-Date: Fri, 13 Feb 2026 13:56:40 +0000
-Message-ID: <487828.c3897383660@nixpkgs.nixlore.dev>
-In-Reply-To: <487828@nixpkgs.nixlore.dev>
-References: <487828@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 14:22:59 +0000
+Message-ID: <487828.rc2804477839@nixpkgs.nixlore.dev>
+In-Reply-To: <487828.patch.edb06beb6ea3@nixpkgs.nixlore.dev>
+References: <487828@nixpkgs.nixlore.dev> <487828.patch.edb06beb6ea3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487828#issuecomment-3897383660
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487828#discussion_r2804477839
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-serverpod_cli: 3.2.3 -> 3.3.1
+> diff --git a/pkgs/by-name/se/serverpod_cli/package.nix b/pkgs/by-name/se/serverpod_cli/package.nix
+
+```suggestion
+buildDartApplication (finalAttrs: {
+```
+
+Please use `finalAttrs` if you can as it's the standard.
