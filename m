@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lazy-imports: 1.1.0 -> 1.2.0
-Date: Fri, 13 Feb 2026 22:48:53 +0000
-Message-ID: <490251.patch.52b19a0ca541@nixpkgs.nixlore.dev>
-In-Reply-To: <490251@nixpkgs.nixlore.dev>
-References: <490251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra: patch to build with .NET 8 (from EOL .NET 6)
+Date: Fri, 13 Feb 2026 22:49:12 +0000
+Message-ID: <490249.c3899981181@nixpkgs.nixlore.dev>
+In-Reply-To: <490249@nixpkgs.nixlore.dev>
+References: <490249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490251/commits/52b19a0ca5411e8ee23bcc9802a6c1fb464825f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490249#issuecomment-3899981181
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lazy-imports/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lazy-imports/default.nix b/pkgs/development/python-modules/lazy-imports/default.nix
-index c5407bd3792f..d839ac69defa 100644
---- a/pkgs/development/python-modules/lazy-imports/default.nix
-+++ b/pkgs/development/python-modules/lazy-imports/default.nix
-@@ -11,13 +11,13 @@
- }:
- let
-   pname = "lazy-imports";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "bachorp";
-     repo = "lazy-imports";
-     tag = version;
--    hash = "sha256-KtKqR/e0ldpsrz3dyY1ehF4cM5k7jDziiB+8uV0HEwc=";
-+    hash = "sha256-3TKhPMtViebdFTR3timf0ulXMdKrpQZ22gj891xQHVI=";
-   };
- in
- buildPythonPackage {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490249`
+Commit: `773dbb3e131acf51ce8c596744b7feac47322c17`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openra
