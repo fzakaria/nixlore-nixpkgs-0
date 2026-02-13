@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ly & nixos/ly: add zacharyarnaise as maintainer
-Date: Fri, 13 Feb 2026 05:48:46 +0000
-Message-ID: <485030.merged.1770961726@nixpkgs.nixlore.dev>
-In-Reply-To: <485030@nixpkgs.nixlore.dev>
-References: <485030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 1.24.0 -> 1.25.0
+Date: Fri, 13 Feb 2026 07:52:12 +0000
+Message-ID: <484804.merged.1770969132@nixpkgs.nixlore.dev>
+In-Reply-To: <484804@nixpkgs.nixlore.dev>
+References: <484804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485030
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484804
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f1fc91f9a5ff45c77e4bc299708db8930e4d1a8.
+Merged into master as f225493c56d8266636c167efa0d1f4fb33cf2b80.
