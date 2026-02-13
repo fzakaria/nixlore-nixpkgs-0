@@ -1,17 +1,15 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplemoji: init at 1.2.4
-Date: Wed, 11 Feb 2026 22:48:18 +0000
-Message-ID: <434311.r3787879019@nixpkgs.nixlore.dev>
-In-Reply-To: <434311@nixpkgs.nixlore.dev>
-References: <434311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretlint: init at 11.0.2
+Date: Fri, 13 Feb 2026 18:59:10 +0000
+Message-ID: <434279.closed.1771009150@nixpkgs.nixlore.dev>
+In-Reply-To: <434279@nixpkgs.nixlore.dev>
+References: <434279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434311#pullrequestreview-3787879019
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434279
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: krovuxdev <krovuxdev@users.noreply.github.com>
+Closed without merging.
