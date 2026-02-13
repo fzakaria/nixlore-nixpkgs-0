@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
-Date: Fri, 13 Feb 2026 02:35:35 +0000
-Message-ID: <489528.c3894487425@nixpkgs.nixlore.dev>
-In-Reply-To: <489528@nixpkgs.nixlore.dev>
-References: <489528@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fixed-point args for derivation builders
+Date: Fri, 13 Feb 2026 03:25:12 +0000
+Message-ID: <489490.c3894600990@nixpkgs.nixlore.dev>
+In-Reply-To: <489490@nixpkgs.nixlore.dev>
+References: <489490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#issuecomment-3894487425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489490#issuecomment-3894600990
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6403
+Note that `mkYarnPackage` is deprecated so will probably never get updated for this, see #324246
