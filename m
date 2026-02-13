@@ -1,59 +1,57 @@
 From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rumno: update to 0-unstable-2026-02-13
-Date: Fri, 13 Feb 2026 21:28:35 +0000
-Message-ID: <490227.patch.60c1b3c76ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rumno: fix NixOS module + pidfile permissions
+Date: Fri, 13 Feb 2026 21:28:36 +0000
+Message-ID: <490227.patch.2412a60603fb@nixpkgs.nixlore.dev>
 In-Reply-To: <490227@nixpkgs.nixlore.dev>
 References: <490227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490227/commits/60c1b3c76ab599bf9de9e174eb8b0a921a3dbb93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490227/commits/2412a60603fb1e4912fb4351d945eb600ca66d7c
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rumno/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/rumno.nix | 9 ++++++---
+ pkgs/by-name/ru/rumno/package.nix     | 7 +++++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
+diff --git a/nixos/modules/services/misc/rumno.nix b/nixos/modules/services/misc/rumno.nix
+index d0c07e460f67..6dc69876bc52 100644
+--- a/nixos/modules/services/misc/rumno.nix
++++ b/nixos/modules/services/misc/rumno.nix
+@@ -38,9 +38,12 @@ in
+       after = [ "graphical-session-pre.target" ];
+ 
+       serviceConfig = {
+-        Type = "dbus";
+-        BusName = "de.rumno.v1";
+-        ExecStart = "${cfg.package}/bin/rumno daemon --foreground ${lib.escapeShellArgs cfg.extraArgs}";
++        Type = "forking";
++        PIDFile = "/tmp/rumno/rumno.pid";
++
++        # rumno-background daemonizes itself; make systemd track the daemon via PIDFile.
++        ExecStartPre = "${pkgs.coreutils}/bin/rm -f /tmp/rumno/rumno.pid";
++        ExecStart = "${cfg.package}/bin/rumno-background ${lib.escapeShellArgs cfg.extraArgs}";
+         Restart = "on-failure";
+         RestartSec = 1;
+ 
 diff --git a/pkgs/by-name/ru/rumno/package.nix b/pkgs/by-name/ru/rumno/package.nix
-index 561627b2bdb8..08809b841b77 100644
+index 08809b841b77..0278c902605d 100644
 --- a/pkgs/by-name/ru/rumno/package.nix
 +++ b/pkgs/by-name/ru/rumno/package.nix
-@@ -7,6 +7,7 @@
-   gdk-pixbuf,
-   glib,
-   gtk3,
-+  gtk-layer-shell,
-   cairo,
-   atk,
-   pango,
-@@ -16,16 +17,16 @@
+@@ -28,6 +28,13 @@ rustPlatform.buildRustPackage {
  
- rustPlatform.buildRustPackage {
-   pname = "rumno";
--  version = "0-unstable-2025-08-13";
-+  version = "0-unstable-2026-02-13";
+   cargoHash = "sha256-1FyDMdOO7m6y2oX/+VH5LxBwimz7fXM59eOeiffBnOI=";
  
-   src = fetchFromGitLab {
-     owner = "ivanmalison";
-     repo = "rumno";
--    rev = "a70bf6f05976b07ae5fdced2ab80d2b9e684fb92";
--    hash = "sha256-reJIYlTR6fI42EcYGwb5BmEPVtls+s1+mFd7/34oXBw=";
-+    rev = "89b3df9f1e1a00418b2bf41f6de392956f1425b5";
-+    hash = "sha256-vR6+dNq0sdVtzdBL6GTzqAhl0fE6ulF6UCqIH1fSte4=";
-   };
- 
--  cargoHash = "sha256-z9nGePcVc+RPSMPb7CAPOfUMoVlP1MKo57aVFkd1DmE=";
-+  cargoHash = "sha256-1FyDMdOO7m6y2oX/+VH5LxBwimz7fXM59eOeiffBnOI=";
- 
++  # rumno-background uses daemonize and sets an overly restrictive umask (0o777),
++  # resulting in an unreadable/unwritable PID file under /tmp/rumno.
++  postPatch = ''
++    substituteInPlace src/common/daemon.rs \
++      --replace-fail "        .umask(0o777)" "        .umask(0o077)"
++  '';
++
    nativeBuildInputs = [
      pkg-config
-@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage {
-     gdk-pixbuf
-     glib
-     gtk3
-+    gtk-layer-shell
-     cairo
-     atk
-     pango
+   ];
