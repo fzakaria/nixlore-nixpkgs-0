@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fixed nv-fabricmanager Build Phases
-Date: Fri, 13 Feb 2026 02:20:18 +0000
-Message-ID: <487858.c3894449440@nixpkgs.nixlore.dev>
-In-Reply-To: <487858@nixpkgs.nixlore.dev>
-References: <487858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.12.0 -> 1.12.1
+Date: Fri, 13 Feb 2026 05:41:47 +0000
+Message-ID: <487578.c3895031459@nixpkgs.nixlore.dev>
+In-Reply-To: <487578@nixpkgs.nixlore.dev>
+References: <487578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487858#issuecomment-3894449440
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487578#issuecomment-3895031459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/129
+Successfully created backport PR for `release-25.11`:
+- #490011
