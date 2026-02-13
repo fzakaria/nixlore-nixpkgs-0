@@ -1,30 +1,27 @@
-From: "samfundev" <samdinner@hotmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: fix duplicate icons
-Date: Fri, 13 Feb 2026 19:24:42 +0000
-Message-ID: <490194.patch.f2c0ee33961f@nixpkgs.nixlore.dev>
-In-Reply-To: <490194@nixpkgs.nixlore.dev>
-References: <490194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] python3Packages.triton: fix libcublas dlopen, python3Packages.triton.gpuCheck: skip failing tests
+Date: Fri, 13 Feb 2026 19:26:06 +0000
+Message-ID: <490181.c3898981677@nixpkgs.nixlore.dev>
+In-Reply-To: <490181@nixpkgs.nixlore.dev>
+References: <490181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490194/commits/f2c0ee33961f1ac5c522f7713ad0a9b1ad52ed62
-X-GitHub-Login: samfundev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490181#issuecomment-3898981677
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 5b318c759ea6..8215bf9e7c05 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -226,7 +226,6 @@ stdenv.mkDerivation (
-         exec = executableName + " --open-url %U";
-         icon = iconName;
-         startupNotify = true;
--        startupWMClass = shortName;
-         categories = [
-           "Utility"
-           "TextEditor"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490181 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.triton-cuda.gpuCheck`
+Commit: `4f580ec95c03fa10982e7c1469a12f9580923a20`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.triton-cuda.gpuCheck
