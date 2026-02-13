@@ -1,54 +1,29 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/36] rPackages.trajeR: fix build
-Date: Fri, 13 Feb 2026 06:12:53 +0000
-Message-ID: <490019.patch.be4de6bbc87d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/36] rPackages: CRAN and BioC update
+Date: Fri, 13 Feb 2026 06:12:54 +0000
+Message-ID: <490019.patch.9deca009e6dd@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/be4de6bbc87d7b61474030e77a11a0c8e4d20e11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/9deca009e6dd5a431374f0b9cca26762b0064572
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix          |  4 ++++
- pkgs/development/r-modules/patches/trajeR.patch | 13 +++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/r-modules/patches/trajeR.patch
+ .../r-modules/bioc-annotation-packages.json   |    27 +-
+ .../r-modules/bioc-experiment-packages.json   |  1478 +-
+ pkgs/development/r-modules/bioc-packages.json |  1218 +-
+ pkgs/development/r-modules/cran-packages.json | 26992 +++++++++-------
+ 4 files changed, 17422 insertions(+), 12293 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f0152970898e..9d361ac16168 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1870,6 +1870,10 @@ let
-       ];
-     });
- 
-+    trajeR = old.trajeR.overrideAttrs (attrs: {
-+      patches = [ ./patches/trajeR.patch ];
-+    });
-+
-     arcpbf = old.arcpbf.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-     });
-diff --git a/pkgs/development/r-modules/patches/trajeR.patch b/pkgs/development/r-modules/patches/trajeR.patch
-new file mode 100644
-index 000000000000..2424090567a9
---- /dev/null
-+++ b/pkgs/development/r-modules/patches/trajeR.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/Makevars b/src/Makevars
-+index d147226..a79380e 100755
-+--- a/src/Makevars
-++++ b/src/Makevars
-+@@ -19,7 +19,7 @@ PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS) $(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS)
-+ 
-+ # strip debug symbols for smaller Linux binaries
-+ strippedLib: $(SHLIB)
-+-		if test -e "/usr/bin/strip" & test -e "/bin/uname" & [[ `uname` == "Linux" ]] ; \
-++		@if [[ -e "/usr/bin/strip" && -e "/bin/uname" && $(shell uname) == "Linux" ]] ; \
-+         then /usr/bin/strip --strip-debug $(SHLIB); fi
-+ .phony: strippedLib
-+ 
+[nixlore: this patch is 2473771 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.json b/pkgs/development/r-modules/bioc-annotation-packages.json
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
+diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
+diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9deca009e6dd5a431374f0b9cca26762b0064572.patch
