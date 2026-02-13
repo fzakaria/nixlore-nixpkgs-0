@@ -1,36 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] timelimit: move env variable(s) into env for structuredAttrs
-Date: Fri, 13 Feb 2026 11:02:18 +0000
-Message-ID: <490081.patch.4ba846cc0fa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] tunefish: move env variable(s) into env for structuredAttrs
+Date: Fri, 13 Feb 2026 11:02:19 +0000
+Message-ID: <490081.patch.9b0c767ef21d@nixpkgs.nixlore.dev>
 In-Reply-To: <490081@nixpkgs.nixlore.dev>
 References: <490081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/4ba846cc0fa83c974ea39cf732192e771bbe0ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/9b0c767ef21dbce0b9ac4d3d658401853460139d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/timelimit/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/tu/tunefish/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ti/timelimit/package.nix b/pkgs/by-name/ti/timelimit/package.nix
-index 5fd1978e41ed..b80ff791acc0 100644
---- a/pkgs/by-name/ti/timelimit/package.nix
-+++ b/pkgs/by-name/ti/timelimit/package.nix
-@@ -20,8 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
+diff --git a/pkgs/by-name/tu/tunefish/package.nix b/pkgs/by-name/tu/tunefish/package.nix
+index f3144615ac35..170dc7d91446 100644
+--- a/pkgs/by-name/tu/tunefish/package.nix
++++ b/pkgs/by-name/tu/tunefish/package.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   installFlags = [ "PREFIX=$(out)" ];
--  INSTALL_PROGRAM = "install -m755";
--  INSTALL_DATA = "install -m644";
-+
-+  env = {
-+    INSTALL_PROGRAM = "install -m755";
-+    INSTALL_DATA = "install -m644";
-+  };
+   # silences build warnings
+-  HOME = "/build";
++  env.HOME = "/build";
  
-   meta = {
-     description = "Execute a command and terminates the spawned process after a given time with a given signal";
+   postPatch = ''
+     patchShebangs src/tunefish4/generate-lv2-ttl.py
