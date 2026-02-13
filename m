@@ -1,32 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: make the default ld interpreter path work like /usr/bin/env already does
-Date: Fri, 13 Feb 2026 03:57:37 +0000
-Message-ID: <490000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sitelen-seli-kiwen: 1.8.1 -> 2.0
+Date: Fri, 13 Feb 2026 03:58:20 +0000
+Message-ID: <489996.c3894721662@nixpkgs.nixlore.dev>
+In-Reply-To: <489996@nixpkgs.nixlore.dev>
+References: <489996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490000
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489996#issuecomment-3894721662
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/usr/bin/env` has a handy symlink to the "current" "active" evironment:
-
-```
-andy@bark ~> ls -l /usr/bin/env
-lrwxrwxrwx 1 root root 65 Feb  7 22:00 /usr/bin/env -> /nix/store/48nhpn1dv5pn74018agdz7qrbiik2sd5-coreutils-9.8/bin/env
-```
-
-Cool. How about let's do the same thing with the standard dynamic linker path?
-
-```
-andy@bark ~> readelf -p .interp $(which env)
-
-String dump of section '.interp':
-  [     0]  /nix/store/vr7ds8vwbl2fz7pr221d5y0f8n9a5wda-glibc-2.40-218/lib/ld-linux-x86-64.so.2
-```
-
-`/lib64/ld-linux-x86-64.so.2` (or equivalent standard path for other arches) should symlink to this file.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/490000
+@NixOS/nixpkgs-merge-bot merge
