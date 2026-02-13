@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 1.24.0 -> 1.25.0
-Date: Fri, 13 Feb 2026 07:52:12 +0000
-Message-ID: <484804.merged.1770969132@nixpkgs.nixlore.dev>
-In-Reply-To: <484804@nixpkgs.nixlore.dev>
-References: <484804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2026-01-20 -> 0-unstable-2026-02-09
+Date: Fri, 13 Feb 2026 09:45:43 +0000
+Message-ID: <484603.c3896103969@nixpkgs.nixlore.dev>
+In-Reply-To: <484603@nixpkgs.nixlore.dev>
+References: <484603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484804
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484603#issuecomment-3896103969
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f225493c56d8266636c167efa0d1f4fb33cf2b80.
+Built on `x86_64-linux` & tested on `aarch64-darwin`, all looking good.
+
+@NixOS/nixpkgs-merge-bot merge
