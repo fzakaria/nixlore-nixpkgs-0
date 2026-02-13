@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 12.8.1 -> 12.10.0
-Date: Fri, 13 Feb 2026 00:56:58 +0000
-Message-ID: <489972.patch.65f926c23cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <489972@nixpkgs.nixlore.dev>
-References: <489972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.185.1 -> 3.187.0
+Date: Fri, 13 Feb 2026 00:59:23 +0000
+Message-ID: <489836.merged.1770944363@nixpkgs.nixlore.dev>
+In-Reply-To: <489836@nixpkgs.nixlore.dev>
+References: <489836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489972/commits/65f926c23cfd4ef21e348aeec1044e8b5075c3af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489836
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyway/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flyway/package.nix b/pkgs/by-name/fl/flyway/package.nix
-index 93b8680095cc..b743bdcb3637 100644
---- a/pkgs/by-name/fl/flyway/package.nix
-+++ b/pkgs/by-name/fl/flyway/package.nix
-@@ -9,10 +9,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flyway";
--  version = "12.8.1";
-+  version = "12.10.0";
-   src = fetchurl {
-     url = "https://github.com/flyway/flyway/releases/download/flyway-${finalAttrs.version}/flyway-commandline-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-cJLyBFM4Q1WsvB7YP0uCt/IjLK7T2b326IvFW7ePVEA=";
-+    sha256 = "sha256-JZ0qKGqaNzND+oKMn/mQc0SBzNUxpIzX4C86Znl/9Fo=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+Merged into master as 9068f7888ec526d9da085809693aa1d0430ed6d9.
