@@ -1,15 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] nextcloud: 31.0.13 -> 31.0.14, 32.0.5 -> 32.0.6, update apps
-Date: Fri, 13 Feb 2026 15:23:30 +0000
-Message-ID: <490129.merged.1770996210@nixpkgs.nixlore.dev>
-In-Reply-To: <490129@nixpkgs.nixlore.dev>
-References: <490129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] n-m3u8dl-re: 0.3.0-beta -> 0.5.1-beta
+Date: Fri, 13 Feb 2026 15:29:01 +0000
+Message-ID: <490136.c3897825225@nixpkgs.nixlore.dev>
+In-Reply-To: <490136@nixpkgs.nixlore.dev>
+References: <490136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490129
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490136#issuecomment-3897825225
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 51040c79242da6c5966ae70bd8a46846ed228990.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490136`
+Commit: [`22d8ac06714111b1c56fa1b251aa76579227b486`](https://github.com/NixOS/nixpkgs/commit/22d8ac06714111b1c56fa1b251aa76579227b486) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22d8ac06714111b1c56fa1b251aa76579227b486..pull/490136/head))
+Merge: [`68739820ff849c9d1cb8c1769dd4f398f62a576e`](https://github.com/NixOS/nixpkgs/commit/68739820ff849c9d1cb8c1769dd4f398f62a576e)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/21992174721
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n-m3u8dl-re
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n-m3u8dl-re
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- n-m3u8dl-re
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- n-m3u8dl-re
