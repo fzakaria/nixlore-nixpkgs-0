@@ -1,69 +1,17 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghidra: 12.0 -> 12.0.2
-Date: Fri, 13 Feb 2026 14:33:29 +0000
-Message-ID: <480772.c3897543615@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 14:34:05 +0000
+Message-ID: <480772.r3797622872@nixpkgs.nixlore.dev>
 In-Reply-To: <480772@nixpkgs.nixlore.dev>
 References: <480772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480772#issuecomment-3897543615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480772#pullrequestreview-3797622872
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480772`
-Commit: `33cda2f10a8bc3e5923121aea36fb174b73814ad`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- ghidra-extensions.gnudisassembler
-
-  :white_check_mark: 13 packages built:
-
-- ghidra
-- ghidra-bin
-- ghidra-extensions.findcrypt
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidra-firmware-utils
-- ghidra-extensions.ghidra-golanganalyzerextension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.kaiju
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
-- ghidra-extensions.wasm
-
----
-
-Error logs: `x86_64-linux`
-
-ghidra-extensions.gnudisassembler
-<pre>
-&gt; Task :buildBinutils_linux_x86_64 FAILED
-
-FAILURE: Build failed with an exception.
-
-* Where:
-Script &#x27;/build/GnuDisassembler/buildGdis.gradle&#x27; line: 131
-
-* What went wrong:
-Execution failed for task &#x27;:buildBinutils_linux_x86_64&#x27;.
-&gt; Process &#x27;command &#x27;make&#x27;&#x27; finished with non-zero exit value 2
-
-* Try:
-&gt; Run with --stacktrace option to get the stack trace.
-&gt; Run with --info or --debug option to get more log output.
-&gt; Run with --scan to get full insights.
-&gt; Get more help at https://help.gradle.org.
-
-BUILD FAILED in 4m 57s
-3 actionable tasks: 3 executed</pre>
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
