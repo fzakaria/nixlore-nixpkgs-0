@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsutils: modernize
-Date: Fri, 13 Feb 2026 02:32:28 +0000
-Message-ID: <489429.merged.1770949948@nixpkgs.nixlore.dev>
-In-Reply-To: <489429@nixpkgs.nixlore.dev>
-References: <489429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
+Date: Fri, 13 Feb 2026 02:35:35 +0000
+Message-ID: <489528.c3894487425@nixpkgs.nixlore.dev>
+In-Reply-To: <489528@nixpkgs.nixlore.dev>
+References: <489528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489429
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#issuecomment-3894487425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aba8e88ff879f1d62cfa59ae6e759d89de0bda23.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6403
