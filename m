@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adminer has an Unauthenticated Persistent DoS via Array Injection in ?script=version Endpoint
-Date: Thu, 12 Feb 2026 22:27:05 +0000
-Message-ID: <489343.closed.1770935225@nixpkgs.nixlore.dev>
-In-Reply-To: <489343@nixpkgs.nixlore.dev>
-References: <489343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upower: 1.91.0 -> 1.91.1
+Date: Fri, 13 Feb 2026 00:06:27 +0000
+Message-ID: <489306.r3794359958@nixpkgs.nixlore.dev>
+In-Reply-To: <489306@nixpkgs.nixlore.dev>
+References: <489306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489343
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489306#pullrequestreview-3794359958
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+[Upstream diff](https://gitlab.freedesktop.org/upower/upower/-/compare/v1.91.0...v1.91.1) looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
