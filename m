@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgrest: 14.2 -> 14.5
-Date: Fri, 13 Feb 2026 14:00:50 +0000
-Message-ID: <490119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgrest: 14.2 -> 14.5
+Date: Fri, 13 Feb 2026 14:00:51 +0000
+Message-ID: <490119.patch.a3da60d31d56@nixpkgs.nixlore.dev>
+In-Reply-To: <490119@nixpkgs.nixlore.dev>
+References: <490119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490119/commits/a3da60d31d569a39b585cefbbdf5443e4446beb6
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,26 @@ Release Notes:
 - https://github.com/PostgREST/postgrest/releases/tag/v14.3
 - https://github.com/PostgREST/postgrest/releases/tag/v14.4
 - https://github.com/PostgREST/postgrest/releases/tag/v14.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490119
-base-commit: 394a1cc6ad67fee7367aca42e3e88cd25fb6d748
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index bcbcf3ba0f12..5464ac65bac5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2870,12 +2870,12 @@ with haskellLib;
+         doJailbreak
+         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
+         (overrideSrc rec {
+-          version = "14.2";
++          version = "14.5";
+           src = pkgs.fetchFromGitHub {
+             owner = "PostgREST";
+             repo = "postgrest";
+             rev = "v${version}";
+-            hash = "sha256-wvE3foz2miOzA3hZ1Ar5XR0FUvP5EqAk010dXp8hiz0=";
++            hash = "sha256-qeFBq+d8AjwXp4YleOa0hLnBppI5+Tm1OEgB1QHWqY8=";
+           };
+         })
+       ];
