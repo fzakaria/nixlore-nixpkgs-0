@@ -1,17 +1,15 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update dotlambda's email and name
-Date: Fri, 13 Feb 2026 21:19:35 +0000
-Message-ID: <489634.r3799595318@nixpkgs.nixlore.dev>
-In-Reply-To: <489634@nixpkgs.nixlore.dev>
-References: <489634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efmt: 0.20.0 -> 0.21.0
+Date: Fri, 13 Feb 2026 21:21:51 +0000
+Message-ID: <489986.merged.1771017711@nixpkgs.nixlore.dev>
+In-Reply-To: <489986@nixpkgs.nixlore.dev>
+References: <489986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489634#pullrequestreview-3799595318
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489986
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shelvacu <shelvacu@users.noreply.github.com>
+Merged into master as 8e97a1e0c0cfae84ecf6f4bd475cbebb3276bfa1.
