@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] gitlab-container-registry: use buildGo125Module
-Date: Fri, 13 Feb 2026 15:48:04 +0000
-Message-ID: <490142.patch.72738526b5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] etcd_3_5: use buildGoModule
+Date: Fri, 13 Feb 2026 15:48:05 +0000
+Message-ID: <490142.patch.f273f745d31b@nixpkgs.nixlore.dev>
 In-Reply-To: <490142@nixpkgs.nixlore.dev>
 References: <490142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/72738526b5e0e1928c4466558c932e6efc2c4efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/f273f745d31b8a3b97976df7c43a75520f828107
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,44 @@ The previously used Go version is end-of-life.
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/gi/gitlab-container-registry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/et/etcd_3_5/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-index e6b81ca551b5..47d4f8e6142f 100644
---- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
-+++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
+index 19da109b3ddf..0ab5d50925f2 100644
+--- a/pkgs/by-name/et/etcd_3_5/package.nix
++++ b/pkgs/by-name/et/etcd_3_5/package.nix
+@@ -1,5 +1,5 @@
  {
-   lib,
 -  buildGo124Module,
-+  buildGo125Module,
-   fetchFromGitLab,
- }:
++  buildGoModule,
+   fetchFromGitHub,
+   k3s,
+   lib,
+@@ -35,7 +35,7 @@ let
+     platforms = lib.platforms.darwin ++ lib.platforms.linux;
+   };
  
--buildGo124Module rec {
-+buildGo125Module rec {
-   pname = "gitlab-container-registry";
-   version = "4.36.0";
-   rev = "v${version}-gitlab";
+-  etcdserver = buildGo124Module {
++  etcdserver = buildGoModule {
+     pname = "etcdserver";
+ 
+     inherit
+@@ -62,7 +62,7 @@ let
+     ldflags = [ "-X go.etcd.io/etcd/api/v3/version.GitSHA=GitNotFound" ];
+   };
+ 
+-  etcdutl = buildGo124Module {
++  etcdutl = buildGoModule {
+     pname = "etcdutl";
+ 
+     inherit
+@@ -77,7 +77,7 @@ let
+     modRoot = "./etcdutl";
+   };
+ 
+-  etcdctl = buildGo124Module {
++  etcdctl = buildGoModule {
+     pname = "etcdctl";
+ 
+     inherit
