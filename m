@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.18 -> 6.19
-Date: Fri, 13 Feb 2026 11:57:14 +0000
-Message-ID: <489546.c3896798389@nixpkgs.nixlore.dev>
-In-Reply-To: <489546@nixpkgs.nixlore.dev>
-References: <489546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.146.0 -> 1.147.1
+Date: Fri, 13 Feb 2026 12:34:38 +0000
+Message-ID: <489140.r3797031748@nixpkgs.nixlore.dev>
+In-Reply-To: <489140@nixpkgs.nixlore.dev>
+References: <489140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489546#issuecomment-3896798389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489140#pullrequestreview-3797031748
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-489546-to-release-25.11 origin/release-25.11
-cd .worktree/backport-489546-to-release-25.11
-git switch --create backport-489546-to-release-25.11
-git cherry-pick -x 030ba3ca5fc683fda1f9db6235a6277a5a8408a7
-```
+Will leave this running for a few hours and then merge 👍
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
