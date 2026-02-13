@@ -1,15 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-mgmt-resource-{deployments,deploymentscripts,deploymentstacks,templatespecs}: incorrect pythonNamespaces deletes leaf module `__init__.py`
-Date: Fri, 13 Feb 2026 11:24:19 +0000
-Message-ID: <490035.c3896667504@nixpkgs.nixlore.dev>
-In-Reply-To: <490035@nixpkgs.nixlore.dev>
-References: <490035@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Fri, 13 Feb 2026 11:25:05 +0000
+Message-ID: <489947.c3896670673@nixpkgs.nixlore.dev>
+In-Reply-To: <489947@nixpkgs.nixlore.dev>
+References: <489947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490035#issuecomment-3896667504
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3896670673
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me know if you need help with something. :) You can also reach me via matrix.
+This patch works with latest NVIDIA driver and I have been using it, so far so good.
+https://github.com/CachyOS/kernel-patches/blob/master/6.19/misc/nvidia/0003-Fix-compile-for-6.19.patch
