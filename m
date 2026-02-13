@@ -1,19 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: howdy & cosmic: cannot disable howdy for cosmic-greeter
-Date: Fri, 13 Feb 2026 01:42:38 +0000
-Message-ID: <484990.c3894355538@nixpkgs.nixlore.dev>
-In-Reply-To: <484990@nixpkgs.nixlore.dev>
-References: <484990@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_transmission_4.0.6_=E2=86=92_4.1.0?=
+Date: Fri, 13 Feb 2026 04:41:27 +0000
+Message-ID: <484703.c3894821533@nixpkgs.nixlore.dev>
+In-Reply-To: <484703@nixpkgs.nixlore.dev>
+References: <484703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484990#issuecomment-3894355538
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484703#issuecomment-3894821533
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the way to do it is 
-```
-security.pam.services.greetd.howdy.enable = false;
-```
-maybe add it to document
+Closed by #457906.
