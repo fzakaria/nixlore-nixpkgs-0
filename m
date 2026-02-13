@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-sonar: 1.3.1 -> 1.5.0
-Date: Fri, 13 Feb 2026 23:27:04 +0000
-Message-ID: <490259.patch.e79ed89ace27@nixpkgs.nixlore.dev>
-In-Reply-To: <490259@nixpkgs.nixlore.dev>
-References: <490259@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] abseil-cpp: 20250814.2 -> 20260107.1
+Date: Fri, 13 Feb 2026 23:27:05 +0000
+Message-ID: <490258.patch.6796a6522369@nixpkgs.nixlore.dev>
+In-Reply-To: <490258@nixpkgs.nixlore.dev>
+References: <490258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490259/commits/e79ed89ace27e67cc21422b2a3ca257d9b6b51fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490258/commits/6796a6522369e6369129799897aa3c1bc915bd79
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-sonar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ab/abseil-cpp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cargo-sonar/package.nix b/pkgs/by-name/ca/cargo-sonar/package.nix
-index 45e9786dfef2..1732402c8734 100644
---- a/pkgs/by-name/ca/cargo-sonar/package.nix
-+++ b/pkgs/by-name/ca/cargo-sonar/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-sonar";
--  version = "1.3.1";
-+  version = "1.5.0";
+diff --git a/pkgs/by-name/ab/abseil-cpp/package.nix b/pkgs/by-name/ab/abseil-cpp/package.nix
+index 8e26cb30a690..37806c0e7ce1 100644
+--- a/pkgs/by-name/ab/abseil-cpp/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp/package.nix
+@@ -5,4 +5,4 @@
+ # library.”  Therefore, we keep packages `abseil-cpp_YYYYMM` for each
+ # required LTS branch, leaving `abseil-cpp` as an alias.
  
-   src = fetchFromGitLab {
-     owner = "woshilapin";
-     repo = "cargo-sonar";
-     tag = finalAttrs.version;
--    hash = "sha256-QK5hri+H1sphk+/0gU5iGrFo6POP/sobq0JL7Q+rJcc=";
-+    hash = "sha256-OcJG4UlxJvk888LKbXOFT/AaORzFrp/2dPR2ix3u2xY=";
-   };
- 
--  cargoHash = "sha256-d6LXzWjt2Esbxje+gc8gRA72uxHE2kTUNKdhDlAP0K0=";
-+  cargoHash = "sha256-zjDJzHRIKa81sHDJMAXhOsW4IeFf2DBfyEAqQJQUjEk=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+-{ abseil-cpp_202508 }: abseil-cpp_202508
++{ abseil-cpp_202601 }: abseil-cpp_202601
