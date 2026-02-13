@@ -1,22 +1,27 @@
 From: "hamidr" <hamidr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ladybugdb, python3Packages.real-ladybug: init at 0.14.1
-Date: Fri, 13 Feb 2026 21:52:18 +0000
-Message-ID: <484447.c3899703738@nixpkgs.nixlore.dev>
-In-Reply-To: <484447@nixpkgs.nixlore.dev>
-References: <484447@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 21:52:35 +0000
+Message-ID: <484447.rc2806259176@nixpkgs.nixlore.dev>
+In-Reply-To: <484447.rc2805725138@nixpkgs.nixlore.dev>
+References: <484447@nixpkgs.nixlore.dev> <484447.rc2805725138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447#issuecomment-3899703738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447#discussion_r2806259176
 X-GitHub-Login: hamidr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mana-byte Addressed all the latest review comments:
+> diff --git a/pkgs/development/python-modules/real-ladybug/default.nix b/pkgs/development/python-modules/real-ladybug/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  '';
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    ninja
+> +  ];
 
-- **Removed `writableTmpDirAsHomeHook`** — it didn't fix any test failures, removed from both inputs and `nativeCheckInputs`.
-- **Switched to `enabledTestPaths`** instead of passing `"test/"` in `pytestFlagsArray`.
-- **Switched to `disabledTests`** instead of `--deselect` flags in `pytestFlagsArray`.
-- **cmake/ninja in `nativeBuildInputs`** — these are needed because the `preBuild` phase runs cmake to compile the C++ engine (the Python API is just bindings around the native library). Added a comment in the nix expression explaining this.
-
-Build passes and all 36 enabled tests pass.
+Yes, cmake and ninja are required — the `preBuild` phase runs `cmake` to compile the C++ graph database engine, and uses Ninja as the build generator. The Python API is just pybind11 bindings around the native library. The pyproject.toml only covers the Python packaging side; the actual compilation happens via cmake before the wheel is built. Added a comment in the code explaining this.
