@@ -1,17 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 145.0.7632.67/68 -> 145.0.7632.75/76
-Date: Fri, 13 Feb 2026 23:50:26 +0000
-Message-ID: <490261.r3800179609@nixpkgs.nixlore.dev>
-In-Reply-To: <490261@nixpkgs.nixlore.dev>
-References: <490261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.3 -> 2.7.4
+Date: Fri, 13 Feb 2026 23:50:36 +0000
+Message-ID: <490153.c3900138753@nixpkgs.nixlore.dev>
+In-Reply-To: <490153@nixpkgs.nixlore.dev>
+References: <490153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490261#pullrequestreview-3800179609
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490153#issuecomment-3900138753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-490153-to-release-25.11 origin/release-25.11
+cd .worktree/backport-490153-to-release-25.11
+git switch --create backport-490153-to-release-25.11
+git cherry-pick -x b9d979f79f412c5c65ff3de5312bc99aeb35300f
+```
