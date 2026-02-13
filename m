@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php: 8.4.17 -> 8.4.18, 8.5.2 -> 8.5.3
-Date: Fri, 13 Feb 2026 12:26:46 +0000
-Message-ID: <489938.merged.1770985606@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 12:27:43 +0000
+Message-ID: <489938.c3896940308@nixpkgs.nixlore.dev>
 In-Reply-To: <489938@nixpkgs.nixlore.dev>
 References: <489938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489938
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489938#issuecomment-3896940308
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 398ef0fd601663e8d40d06947876728eef80b6fc.
+Successfully created backport PR for `release-25.11`:
+- #490097
