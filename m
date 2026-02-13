@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testssl: 3.2.2 -> 3.2.3
-Date: Fri, 13 Feb 2026 21:01:24 +0000
-Message-ID: <489881.merged.1771016484@nixpkgs.nixlore.dev>
-In-Reply-To: <489881@nixpkgs.nixlore.dev>
-References: <489881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.500 -> 3.2.501
+Date: Fri, 13 Feb 2026 21:06:52 +0000
+Message-ID: <490041.r3799529335@nixpkgs.nixlore.dev>
+In-Reply-To: <490041@nixpkgs.nixlore.dev>
+References: <490041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490041#pullrequestreview-3799529335
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95ea0d64055d4571df4faf8f2dee45a5928ca910.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
