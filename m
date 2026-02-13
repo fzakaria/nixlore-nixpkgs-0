@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fava-dashboards: 2.0.0b4 -> 2.0.0b5
-Date: Fri, 13 Feb 2026 06:30:25 +0000
-Message-ID: <490023.patch.a7afca7e487f@nixpkgs.nixlore.dev>
-In-Reply-To: <490023@nixpkgs.nixlore.dev>
-References: <490023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release notes: fix npmDeps attribute names
+Date: Fri, 13 Feb 2026 06:31:57 +0000
+Message-ID: <489766.merged.1770964317@nixpkgs.nixlore.dev>
+In-Reply-To: <489766@nixpkgs.nixlore.dev>
+References: <489766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490023/commits/a7afca7e487fd856ef00010679932ccd2b52840e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489766
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fava-dashboards/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fava-dashboards/default.nix b/pkgs/development/python-modules/fava-dashboards/default.nix
-index 0b45262c2e12..0bc721a045ee 100644
---- a/pkgs/development/python-modules/fava-dashboards/default.nix
-+++ b/pkgs/development/python-modules/fava-dashboards/default.nix
-@@ -11,14 +11,14 @@
- }:
- buildPythonPackage rec {
-   pname = "fava-dashboards";
--  version = "2.0.0b4";
-+  version = "2.0.0b5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "andreasgerstmayr";
-     repo = "fava-dashboards";
-     tag = "v${version}";
--    hash = "sha256-A00zKQ1vOMCrq/7onyKjf3+rj55dEXd0JvZBY2Ee568=";
-+    hash = "sha256-OoXNGj+05qjsgmHQ9c18ZcVE8jESDRZeONK9hzAmAQs=";
-   };
- 
-   build-system = [
+Merged into staging as 8e6f57309d32f0ff7995de563e21e430e475f7e8.
