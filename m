@@ -1,27 +1,51 @@
-From: "argosnothing" <argosnothing@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noogle-search: init at 0.2.0
-Date: Fri, 13 Feb 2026 14:29:24 +0000
-Message-ID: <487263.rc2804506654@nixpkgs.nixlore.dev>
-In-Reply-To: <487263.rc2802564739@nixpkgs.nixlore.dev>
-References: <487263@nixpkgs.nixlore.dev> <487263.rc2802564739@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 14:33:58 +0000
+Message-ID: <487263.c3897545693@nixpkgs.nixlore.dev>
+In-Reply-To: <487263@nixpkgs.nixlore.dev>
+References: <487263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487263#discussion_r2804506654
-X-GitHub-Login: argosnothing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487263#issuecomment-3897545693
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noogle-search/package.nix b/pkgs/by-name/no/noogle-search/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +        lib.makeBinPath [
-> +          bat
-> +          fzf
-> +          xdg-utils
-> +        ]
-> +      }
-> +  '';
-> +
+## `nixpkgs-review` result
 
-Neat! Made that change. Assuming it tracks the tag
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487263`
+Commit: [`0b929af0b2061a1b0fe7b089adc77558a51cc53a`](https://github.com/NixOS/nixpkgs/commit/0b929af0b2061a1b0fe7b089adc77558a51cc53a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b929af0b2061a1b0fe7b089adc77558a51cc53a..pull/487263/head))
+Merge: [`8f2d35bf2037c3035dd62d3e95407a430721e3fe`](https://github.com/NixOS/nixpkgs/commit/8f2d35bf2037c3035dd62d3e95407a430721e3fe)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21968406487
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noogle-search
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noogle-search
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- noogle-search
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- noogle-search
