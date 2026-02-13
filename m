@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: fixed-point args for derivation builders
-Date: Fri, 13 Feb 2026 03:25:12 +0000
-Message-ID: <489490.c3894600990@nixpkgs.nixlore.dev>
-In-Reply-To: <489490@nixpkgs.nixlore.dev>
-References: <489490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: refactor to buildComposerProject2
+Date: Fri, 13 Feb 2026 03:47:56 +0000
+Message-ID: <489105.c3894695396@nixpkgs.nixlore.dev>
+In-Reply-To: <489105@nixpkgs.nixlore.dev>
+References: <489105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489490#issuecomment-3894600990
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489105#issuecomment-3894695396
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that `mkYarnPackage` is deprecated so will probably never get updated for this, see #324246
+My opinion is that this pattern might be useful in multi-lang (php + python + java or some such for example) packages later on, so having at least one example of the same might be useful. What do you think?
+
+fwiw the package will work perfectly when built this way as well, I had tried this when first making the package.
