@@ -1,32 +1,31 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux-kernels: expose kernel manual pages (linux-manual) in packagesFor
-Date: Fri, 13 Feb 2026 10:31:34 +0000
-Message-ID: <490073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: apply fix for CVE-2026-25731 and CVE-2026-25635
+Date: Fri, 13 Feb 2026 10:32:32 +0000
+Message-ID: <490066.c3896410706@nixpkgs.nixlore.dev>
+In-Reply-To: <490066@nixpkgs.nixlore.dev>
+References: <490066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490073
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490066#issuecomment-3896410706
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Is your feature request related to a problem? Please describe.
+## `nixpkgs-review` result
 
-Currently, it is difficult to install the man pages that correspond exactly to the running kernel version.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-While the generic `linux-manual` package is available, it ignores the current configuration, which may not align perfectly with the specific kernel version or headers defined in `boot.kernelPackages`. Users running specific LTS kernels or hardened variants often want documentation that matches their exact build.
-
-### Describe the solution you'd like
-
-I propose adding `linux-manual` (or an equivalent attribute, e.g., `manual`) under the `packagesFor` function in `pkgs/top-level/linux-kernels.nix`.
-
-This would expose the manual as a standard attribute of the kernel package set. Users could then easily add the correct documentation to their system configuration using the existing `boot.kernelPackages` abstraction:
-
-```nix
-environment.systemPackages = [
-  boot.kernelPackages.manual
-];
-```
+Command: `nixpkgs-review pr 490066`
+Commit: `c2b957ed5a04a50dbcb711393eb86ef5402f7eea`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490073
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- calibre
+- calibre-no-speech
+- convertx
+- nixpkgs-manual
+- unbook
