@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linux/hardened/patches/6.12: v6.12.66-hardened1 -> v6.12.69-hardened1
-Date: Fri, 13 Feb 2026 13:34:07 +0000
-Message-ID: <490108.merged.1770989647@nixpkgs.nixlore.dev>
-In-Reply-To: <490108@nixpkgs.nixlore.dev>
-References: <490108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {awscli2, python3Packages.botocore}: replace vendored certs
+Date: Fri, 13 Feb 2026 13:35:43 +0000
+Message-ID: <490115.r3797335655@nixpkgs.nixlore.dev>
+In-Reply-To: <490115@nixpkgs.nixlore.dev>
+References: <490115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490108
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490115#pullrequestreview-3797335655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ef88b431cf0c3a97673a63f384e1dfc164d9b281.
+The PR's base branch is set to `master`, but this PR causes 2619 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
