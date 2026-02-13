@@ -1,38 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python3Packages.dbus-fast: update dependencies
-Date: Fri, 13 Feb 2026 22:47:33 +0000
-Message-ID: <490250.patch.436a43a9fa42@nixpkgs.nixlore.dev>
-In-Reply-To: <490250@nixpkgs.nixlore.dev>
-References: <490250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tshock: 5.2.4 -> 6.0.0-pre1
+Date: Fri, 13 Feb 2026 22:48:16 +0000
+Message-ID: <490237.c3899979022@nixpkgs.nixlore.dev>
+In-Reply-To: <490237@nixpkgs.nixlore.dev>
+References: <490237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490250/commits/436a43a9fa4276fcb9d9615a6bfef61e8a95e3b7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490237#issuecomment-3899979022
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbus-fast/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 0ac6c194c0db..c8c30ab9839d 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  async-timeout,
-   buildPythonPackage,
-   cython,
-   dbus,
-@@ -41,8 +40,6 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
--  dependencies = [ async-timeout ];
--
-   nativeCheckInputs = [
-     dbus
-     pytest
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490237`
+Commit: `2cccf0a88896975467e3b3c2ff0f38e30878465e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tshock
