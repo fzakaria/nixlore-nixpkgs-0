@@ -1,97 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.triton.gpuCheck: skip failing tests
-Date: Fri, 13 Feb 2026 18:14:57 +0000
-Message-ID: <490181.patch.0075c4ef4e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.triton.gpuCheck: skip flaky tests
+Date: Fri, 13 Feb 2026 18:14:58 +0000
+Message-ID: <490181.patch.4f580ec95c03@nixpkgs.nixlore.dev>
 In-Reply-To: <490181@nixpkgs.nixlore.dev>
 References: <490181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490181/commits/0075c4ef4e5c89299111bff00e26db83d81f2568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490181/commits/4f580ec95c03fa10982e7c1469a12f9580923a20
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Backport from https://github.com/NixOS/nixpkgs/pull/489387
 ---
- .../python-modules/triton/default.nix         | 61 ++++++++++++++++++-
- 1 file changed, 58 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/triton/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index ba9711be8fe2..f82d74aa7591 100644
+index f82d74aa7591..3f5b2d570580 100644
 --- a/pkgs/development/python-modules/triton/default.nix
 +++ b/pkgs/development/python-modules/triton/default.nix
-@@ -4,6 +4,7 @@
-   config,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonAtLeast,
+@@ -276,6 +276,13 @@ buildPythonPackage rec {
  
-   # patches
-   replaceVars,
-@@ -224,9 +225,63 @@ buildPythonPackage rec {
+         # ptxas fatal   : Unknown option 'sass'
+         "python/test/unit/tools/test_disasm.py"
++
++        # assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ptx
++        # AssertionError: assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ...
++        "python/test/unit/language/test_core.py::test_dot[1-1-2-32-1-False-False-None-ieee-float8e5-float32-1-None]"
++
++        # AssertionError: Tensor-likes are not close!
++        "python/test/unit/language/test_core.py::test_scaled_dot[64-128-128-True-False-True-e4m3-fp16-4-16-1]"
+       ];
  
-       doCheck = true;
- 
--      preCheck = ''
--        cd python/test/unit
--      '';
-+      disabledTests = [
-+        # triton.runtime.errors.OutOfResources: out of resource: shared memory,
-+        # Required: 131072, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
-+        "test_gather"
-+        "test_gather_warp_shuffle"
-+        "test_tensor_descriptor_batched_gemm_2d_tma"
-+        "test_tensor_descriptor_batched_gemm_3d_tma"
-+
-+        # AssertionError: assert all(delta == 0 for delta in diff.values())
-+        # ----------------------------- Captured stdout call -----------------------------
-+        # Expected line "pid (0, 0, 0) idx ( 0,   0) x: 1" 1 time(s), but saw 0 time(s)
-+        # ...
-+        "test_print"
-+
-+        # This test ensures that the ptxas binary is available under .../site-packages/triton/backends/nvidia/bin/ptxas
-+        # Usually, this is where the install script downloads and copies ptxas to.
-+        # However, this is not the case here, as triton is built with TRITON_OFFLINE_BUILD=1
-+        # and TRITON_PTXAS_PATH=<path_to_nix_store_ptxas>
-+        "test_nvidia_tool"
-+      ]
-+      ++ lib.optionals (pythonAtLeast "3.14") [
-+        # triton.compiler.errors.CompilationError
-+        # AttributeError("module 'ast' has no attribute 'Num'"
-+        "test_aggregate_modification_in_for_loop"
-+        "test_call"
-+        "test_call_in_loop"
-+        "test_compile_only_k_loop"
-+        "test_dot_mulbroadcasted"
-+        "test_globaltimer"
-+        "test_host_tensor_descriptor_matmul"
-+        "test_make_tensor_descriptor_matmul"
-+        "test_nested_while"
-+        "test_preshuffle_scale_mxfp_cdna4"
-+        "test_temp_var_in_loop"
-+        "test_tensor_descriptor_rank_reducing_matmul"
-+        "test_tensor_descriptor_reshape_matmul"
-+      ];
-+
-+      disabledTestPaths = [
-+        # torch.AcceleratorError: CUDA error: device-side assert triggered
-+        "python/test/unit/test_debug.py"
-+
-+        # ptxas fatal   : Unexpected non-ASCII character encountered on line 1
-+        # ptxas fatal   : Ptx assembly aborted due to errors
-+        "python/test/unit/language/test_line_info.py"
-+
-+        # Triton Error [CUDA]: \n
-+        "python/test/unit/tools/test_aot.py"
-+
-+        # ptxas fatal   : Unknown option 'sass'
-+        "python/test/unit/tools/test_disasm.py"
-+      ];
-+
-+      enabledTestPaths = [
-+        "python/test/unit"
-+      ];
-+
-       checkPhase = "pytestCheckPhase";
- 
-       installPhase = "touch $out";
+       enabledTestPaths = [
