@@ -1,53 +1,173 @@
-From: "TheNarratorsFrevor" <TheNarratorsFrevor@users.noreply.github.com>
+From: "Narrator" <dethereal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19_bas?= =?utf-8?q?ed_on_the_CachyOS_=E2=80=A6?=
-Date: Fri, 13 Feb 2026 14:20:04 +0000
-Message-ID: <490123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nvidia-x11: fix nvidia-open build on linux 6.19 based on the CachyOS patch
+Date: Fri, 13 Feb 2026 14:20:05 +0000
+Message-ID: <490123.patch.8ce113fadf52@nixpkgs.nixlore.dev>
+In-Reply-To: <490123@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123/commits/8ce113fadf52528d1b24d7e08604e94b867437ed
 X-GitHub-Login: TheNarratorsFrevor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the CachyOS patch, without this patch the nvidia-x11 package does not build on the 6.19 kernel.
-
-I gated the patch on a conditional for a single kernel version, as I expect this patch to be temporary.
-
-built and tested via
-`nix build -L .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.latest.open`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490123
-base-commit: 7458a87fba21f2974ac6aa6b256feff710a4c7ec
+ pkgs/os-specific/linux/nvidia-x11/generic.nix |   6 +-
+ .../linux/nvidia-x11/kernel-6.19.patch        | 130 ++++++++++++++++++
+ 2 files changed, 135 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/nvidia-x11/kernel-6.19.patch
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index 9f65d0b135dd..2084739545f4 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -283,7 +283,11 @@ stdenv.mkDerivation (finalAttrs: {
+               from = "kernel";
+               to = "kernel-open";
+             }) patches)
+-            ++ patchesOpen;
++            ++ patchesOpen
++            ++ lib.optionals (lib.versionAtLeast kernel.modDirVersion "6.19") [
++              # THIS PATCH SHOULD BE REMOVED IF THIS IS EVER MERGED INTO MAINLINE NVIDIA-OPEN
++              ./kernel-6.19.patch
++            ];
+           broken = brokenOpen;
+         }
+       ) openSha256;
+diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-6.19.patch b/pkgs/os-specific/linux/nvidia-x11/kernel-6.19.patch
+new file mode 100644
+index 000000000000..2bca90ba172a
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidia-x11/kernel-6.19.patch
+@@ -0,0 +1,130 @@
++From c9457ce40a6af2ce74c520564e2d8775f49e3d27 Mon Sep 17 00:00:00 2001
++From: Eric Naim <dnaim@cachyos.org>
++Date: Thu, 18 Dec 2025 12:36:06 +0800
++Subject: [PATCH 3/3] Fix compile for 6.19
++
++Contains:
++- Rename page_free callback -> folio_free callback for 6.19+
++- Adjust zone_device_page_init() call for 6.19; it has one extra argument now
++- 6.19-rc8 introduced yet another argument for zone_device_page_init()
++
++Link: https://github.com/torvalds/linux/commit/12b2285bf3d14372238d36215b73af02ac3bdfc1
++Signed-off-by: Eric Naim <dnaim@cachyos.org>
++---
++ kernel-open/nvidia-uvm/uvm_hmm.c     |  4 ++++
++ kernel-open/nvidia-uvm/uvm_pmm_gpu.c | 34 ++++++++++++++++++++++++++++
++ 2 files changed, 38 insertions(+)
++
++diff --git a/kernel-open/nvidia-uvm/uvm_hmm.c b/kernel-open/nvidia-uvm/uvm_hmm.c
++index 9b676f971385..22db001384a4 100644
++--- a/kernel-open/nvidia-uvm/uvm_hmm.c
+++++ b/kernel-open/nvidia-uvm/uvm_hmm.c
++@@ -2140,7 +2140,11 @@ static void fill_dst_pfn(uvm_va_block_t *va_block,
++ 
++         UVM_ASSERT(!page_count(dpage));
++         UVM_ASSERT(!dpage->zone_device_data);
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++        zone_device_page_init(dpage, page_pgmap(dpage), 0);
+++#else
++         zone_device_page_init(dpage);
+++#endif
++         dpage->zone_device_data = gpu_chunk;
++         atomic64_inc(&va_block->hmm.va_space->hmm.allocated_page_count);
++     }
++diff --git a/kernel-open/nvidia-uvm/uvm_pmm_gpu.c b/kernel-open/nvidia-uvm/uvm_pmm_gpu.c
++index 97ff13dcdd04..98423002776b 100644
++--- a/kernel-open/nvidia-uvm/uvm_pmm_gpu.c
+++++ b/kernel-open/nvidia-uvm/uvm_pmm_gpu.c
++@@ -177,6 +177,8 @@
++ #include "uvm_test.h"
++ #include "uvm_linux.h"
++ 
+++#include <linux/version.h>
+++
++ #if defined(CONFIG_PCI_P2PDMA) && defined(NV_STRUCT_PAGE_HAS_ZONE_DEVICE_DATA)
++ #include <linux/pci-p2pdma.h>
++ #endif
++@@ -2999,8 +3001,14 @@ static bool uvm_pmm_gpu_check_orphan_pages(uvm_pmm_gpu_t *pmm)
++     return ret;
++ }
++ 
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++static void devmem_folio_free(struct folio *folio)
+++{
+++    struct page *page = &folio->page;
+++#else
++ static void devmem_page_free(struct page *page)
++ {
+++#endif
++     uvm_gpu_chunk_t *chunk = uvm_pmm_devmem_page_to_chunk(page);
++     uvm_gpu_t *gpu = uvm_gpu_chunk_get_gpu(chunk);
++ 
++@@ -3060,7 +3068,11 @@ static vm_fault_t devmem_fault_entry(struct vm_fault *vmf)
++ 
++ static const struct dev_pagemap_ops uvm_pmm_devmem_ops =
++ {
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++    .folio_free = devmem_folio_free,
+++#else
++     .page_free = devmem_page_free,
+++#endif
++     .migrate_to_ram = devmem_fault_entry,
++ };
++ 
++@@ -3148,8 +3160,14 @@ static void device_p2p_page_free_wake(struct nv_kref *ref)
++     wake_up(&p2p_mem->waitq);
++ }
++ 
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++static void device_p2p_folio_free(struct folio *folio)
+++{
+++    struct page *page = &folio->page;
+++#else
++ static void device_p2p_page_free(struct page *page)
++ {
+++#endif
++     uvm_device_p2p_mem_t *p2p_mem = page->zone_device_data;
++ 
++     page->zone_device_data = NULL;
++@@ -3158,14 +3176,26 @@ static void device_p2p_page_free(struct page *page)
++ #endif
++ 
++ #if UVM_CDMM_PAGES_SUPPORTED()
+++
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++static void device_coherent_folio_free(struct folio *folio)
+++{
+++    device_p2p_folio_free(folio);
+++}
+++#else
++ static void device_coherent_page_free(struct page *page)
++ {
++     device_p2p_page_free(page);
++ }
+++#endif
++ 
++ static const struct dev_pagemap_ops uvm_device_coherent_pgmap_ops =
++ {
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++    .folio_free = device_coherent_folio_free,
+++#else
++     .page_free = device_coherent_page_free,
+++#endif
++ };
++ 
++ static NV_STATUS uvm_pmm_cdmm_init(uvm_parent_gpu_t *parent_gpu)
++@@ -3302,7 +3332,11 @@ static bool uvm_pmm_gpu_check_orphan_pages(uvm_pmm_gpu_t *pmm)
++ 
++ static const struct dev_pagemap_ops uvm_device_p2p_pgmap_ops =
++ {
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+++    .folio_free = device_p2p_folio_free,
+++#else
++     .page_free = device_p2p_page_free,
+++#endif
++ };
++ 
++ void uvm_pmm_gpu_device_p2p_init(uvm_parent_gpu_t *parent_gpu)
++-- 
++2.52.0
++
