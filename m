@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 1.9.6 -> 2.0.2
-Date: Fri, 13 Feb 2026 10:23:52 +0000
-Message-ID: <489958.c3896347681@nixpkgs.nixlore.dev>
-In-Reply-To: <489958@nixpkgs.nixlore.dev>
-References: <489958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencode: 1.1.59 -> 1.1.65
+Date: Fri, 13 Feb 2026 10:26:12 +0000
+Message-ID: <490052.r3796468505@nixpkgs.nixlore.dev>
+In-Reply-To: <490052@nixpkgs.nixlore.dev>
+References: <490052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489958#issuecomment-3896347681
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052#pullrequestreview-3796468505
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lonerOrz wants to merge this PR.
+## Pull request overview
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+This pull request updates the `opencode` package from version 1.1.59 to 1.1.65 and adds a new maintainer. The update includes all necessary hash updates for the source, node modules (for both Darwin and Linux platforms), and the Rust cargo dependencies for the desktop variant.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+**Changes:**
+- Updated opencode CLI tool from version 1.1.59 to 1.1.65 with corresponding hash updates
+- Updated opencode-desktop cargo dependencies hash
+- Added DuskyElf as a new maintainer for the opencode package
+
+### Reviewed changes
+
+Copilot reviewed 3 out of 3 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/op/opencode/package.nix | Version bump to 1.1.65, updated source hash, node_modules hashes for Darwin and Linux, and added DuskyElf as maintainer |
+| pkgs/by-name/op/opencode-desktop/package.nix | Updated cargoHash to match the new version's Rust dependencies |
+| maintainers/maintainer-list.nix | Added DuskyElf maintainer entry with GitHub handle and ID |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
