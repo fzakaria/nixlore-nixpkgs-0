@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-mfcl2710dw: init at 4.0.0-1
-Date: Fri, 13 Feb 2026 14:57:40 +0000
-Message-ID: <490014.r3797739215@nixpkgs.nixlore.dev>
-In-Reply-To: <490014@nixpkgs.nixlore.dev>
-References: <490014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n-m3u8dl-re: 0.3.0-beta -> 0.5.1-beta
+Date: Fri, 13 Feb 2026 15:12:40 +0000
+Message-ID: <490024.r3797814325@nixpkgs.nixlore.dev>
+In-Reply-To: <490024@nixpkgs.nixlore.dev>
+References: <490024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490014#pullrequestreview-3797739215
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490024#pullrequestreview-3797814325
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
