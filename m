@@ -1,19 +1,20 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Google Chrome: Stopped rendering CJK characters
-Date: Fri, 13 Feb 2026 16:16:00 +0000
-Message-ID: <463615.c3898048482@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 20:05:45 +0000
+Message-ID: <463615.c3899197989@nixpkgs.nixlore.dev>
 In-Reply-To: <463615@nixpkgs.nixlore.dev>
 References: <463615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463615#issuecomment-3898048482
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463615#issuecomment-3899197989
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@iedame](https://github.com/iedame) [@mdaniels5757](https://github.com/mdaniels5757) I see that you two are now the de facto maintainers. Could you please have a look at this issue? I first noticed this on version `142.0.7444.134` and tagged the previous maintainer but they never acknowledged this thread
+> [@BerriJ](https://github.com/BerriJ) have you tried the solution I posted above for at least getting them to work in your local installation? I don't use teams-for-linux or Brave, but I imagine it's the same solution. I installed `noto-fonts-cjk-sans` and `noto-fonts-cjk-serif` and then added the `fonts.fontconfig.enable = true` option to my configuration. I have not had any issues since.
+> 
+> I incorrectly assumed this was an intended change to how Chrome would be maintained moving forward that simply wasn't documented; that's why I closed this. I apologize for that!
 
-Thank you for the heads-up; I wasn't aware of this thread. I have successfully reproduced the issue using latest version. Visiting https://www.sofmap.com/ or performing a Japanese Google search consistently triggers the bug.
-
-Any suggestions, @mdaniels5757?
+Yes the workaround fixes the issue :) Thank you for that. But I think we should not need to fix that in our NixOS configuration.
+I'm not sure if only nixos is affected so we have to adjust the derivations of chrome, brave etc. or if this is a mor general bug that has to fixed upstream.
