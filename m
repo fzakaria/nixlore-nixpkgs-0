@@ -1,77 +1,50 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.6.4 -> 1.6.5
-Date: Fri, 13 Feb 2026 08:12:55 +0000
-Message-ID: <489826.c3895519036@nixpkgs.nixlore.dev>
-In-Reply-To: <489826@nixpkgs.nixlore.dev>
-References: <489826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.iamdata: 0.1.202602121 -> 0.1.202602131
+Date: Fri, 13 Feb 2026 08:13:07 +0000
+Message-ID: <490039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489826#issuecomment-3895519036
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490039
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202602121...v0.1.202602131
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202602131
 
-Command: `nixpkgs-review pr 489826`
-Commit: [`6485483e1bb3e0f5674a78c4a44e8be4e27481ec`](https://github.com/NixOS/nixpkgs/commit/6485483e1bb3e0f5674a78c4a44e8be4e27481ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6485483e1bb3e0f5674a78c4a44e8be4e27481ec..pull/489826/head))
-Merge: [`249d156348ec8e74ccaeb9a49dfa58e2133144a2`](https://github.com/NixOS/nixpkgs/commit/249d156348ec8e74ccaeb9a49dfa58e2133144a2)
+## Things done
 
-Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/21979244637
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- vesktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vesktop
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vesktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vesktop
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `aarch64-darwin`
-
-vesktop
-<pre>
-  • electron-builder  version=26.7.0 os=24.6.0
-  • loaded configuration  file=package.json (&quot;build&quot; field)
-  • writing effective config  file=dist/builder-effective-config.yaml
-  • executing @electron/rebuild  electronVersion=40.1.0 arch=arm64 buildFromSource=false workspaceRoot=/nix/build/nix-4367-2650410973/source projectDir=./ appDir=./
-  • installing native dependencies  arch=arm64
-  • completed installing native dependencies
-  • packaging       platform=darwin arch=arm64 electron=40.1.0 appOutDir=dist/mac-arm64
-  • using custom unpacked Electron distribution  electronDist=
-  • copying unpacked Electron  source=/nix/build/nix-4367-2650410973/source/Electron.app destination=/nix/build/nix-4367-2650410973/source/dist/mac-arm64/Electron.app
-  • searching for node modules  pm=pnpm searchDir=/nix/build/nix-4367-2650410973/source
-(node:7789) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
-(Use `node --trace-deprecation ...` to show where the warning was created)
-  • executing @electron/fuses  electronPath=dist/mac-arm64/vesktop.app
-  • falling back to ad-hoc signature for macOS application code signing
-  • signing         file=dist/mac-arm64/vesktop.app platform=darwin type=distribution identityName=- identityHash=none provisioningProfile=none
-  ⨯ spawn codesign ENOENT  failedTask=build stackTrace=Error: spawn codesign ENOENT
-    at Process.ChildProcess._handle.onexit (node:internal/child_process:286:19)
-    at onErrorNT (node:internal/child_process:484:16)
-    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/490039
+base-commit: 717e6c9c5ea0f0ccc08853202dd58e16e151729d
