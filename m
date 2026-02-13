@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.4.0 -> 3.5.0, python3Packages.dm-control: 1.0.36 -> 1.0.37
-Date: Fri, 13 Feb 2026 20:08:59 +0000
-Message-ID: <490174.r3799292099@nixpkgs.nixlore.dev>
-In-Reply-To: <490174@nixpkgs.nixlore.dev>
-References: <490174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] discord: 0.0.123 -> 0.0.124
+Date: Fri, 13 Feb 2026 20:09:13 +0000
+Message-ID: <490204.merged.1771013353@nixpkgs.nixlore.dev>
+In-Reply-To: <490204@nixpkgs.nixlore.dev>
+References: <490204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490174#pullrequestreview-3799292099
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490204
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm, thanks @GaetanLepage !
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Merged into release-25.11 as 1a261b900fa3a37f5a5fb24b4ae95b1174822421.
