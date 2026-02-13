@@ -1,51 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_33: 2.33.2 -> 2.33.3
-Date: Fri, 13 Feb 2026 18:05:53 +0000
-Message-ID: <490170.c3898579942@nixpkgs.nixlore.dev>
-In-Reply-To: <490170@nixpkgs.nixlore.dev>
-References: <490170@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
+Date: Fri, 13 Feb 2026 18:09:07 +0000
+Message-ID: <490123.c3898594421@nixpkgs.nixlore.dev>
+In-Reply-To: <490123@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490170#issuecomment-3898579942
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#issuecomment-3898594421
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490170 --additional-package nixVersions.latest.tests`
-Commit: `d5eccb04b6e1fd7186a3d0dbb43403e619d402ca`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- nixVersions.latest.tests.nixi686
-- nixVersions.latest.tests.nixi686.dev
-- nixVersions.latest.tests.nixi686.doc
-- nixVersions.latest.tests.nixi686.man
-
-  :white_check_mark: 18 packages built:
-
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
-- nixVersions.latest (nixVersions.nix_2_33)
-- nixVersions.latest.dev (nixVersions.nix_2_33.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_33.doc)
-- nixVersions.latest.man (nixVersions.nix_2_33.man)
-- nixVersions.latest.tests.misc
-- nixVersions.latest.tests.nixpkgs-lib
-- nixVersions.latest.tests.pkg-config
-- nixVersions.latest.tests.simpleUefiSystemdBoot
-- nixVersions.latest.tests.srcVersion
-- nixVersions.latest.tests.upgrade
-- tests.lib-tests
+Resolves #489947
+Mentioned [Patch](https://github.com/CachyOS/kernel-patches/blob/d1149e950f6c3680e27b32c1eeaa24e3d71e1852/6.19/misc/nvidia/0003-Fix-compile-for-6.19.patch)
