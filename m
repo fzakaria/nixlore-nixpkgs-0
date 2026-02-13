@@ -1,69 +1,48 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nono: init at 0.4.1
-Date: Fri, 13 Feb 2026 11:19:06 +0000
-Message-ID: <490084.patch.7c1b60ffe8ce@nixpkgs.nixlore.dev>
-In-Reply-To: <490084@nixpkgs.nixlore.dev>
-References: <490084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xq: unbreak by bumping onig cargo dep
+Date: Fri, 13 Feb 2026 11:19:46 +0000
+Message-ID: <490085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490084/commits/7c1b60ffe8ce0aa5ffa73aa8c8edcfe01d04724e
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490085
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nono/package.nix | 44 ++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/no/nono/package.nix
+fixes https://hydra.nixos.org/build/319845012
 
-diff --git a/pkgs/by-name/no/nono/package.nix b/pkgs/by-name/no/nono/package.nix
-new file mode 100644
-index 000000000000..eb95be89a79b
---- /dev/null
-+++ b/pkgs/by-name/no/nono/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  pkg-config,
-+
-+  dbus,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nono";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "always-further";
-+    repo = "nono";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-siZK9ELU5RsX2Dc1T8LpOFNVR0Qo3xJ2LfIrqb6abSk=";
-+  };
-+
-+  cargoHash = "sha256-3xuZMXX9YTHY4HsFuOdzbykqOVH/PWuFyLhPbl7baqY=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+  ];
-+
-+  meta = {
-+    description = "Secure, kernel-enforced sandbox for AI agents, MCP and LLM workloads";
-+    homepage = "https://github.com/always-further/nono";
-+    changelog = "https://github.com/always-further/nono/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      jk
-+    ];
-+    mainProgram = "nono";
-+    # https://github.com/always-further/nono#platform-support
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490085
+base-commit: a4135fc123d35236218e172b710bf7d82e0e7830
