@@ -1,17 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 8.4.17 -> 8.4.18, 8.5.2 -> 8.5.3
-Date: Fri, 13 Feb 2026 12:21:36 +0000
-Message-ID: <489938.r3796965211@nixpkgs.nixlore.dev>
-In-Reply-To: <489938@nixpkgs.nixlore.dev>
-References: <489938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.19.11 -> 4.19.12
+Date: Fri, 13 Feb 2026 12:26:32 +0000
+Message-ID: <490045.c3896934179@nixpkgs.nixlore.dev>
+In-Reply-To: <490045@nixpkgs.nixlore.dev>
+References: <490045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489938#pullrequestreview-3796965211
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490045#issuecomment-3896934179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@iedame wants to merge this PR.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
