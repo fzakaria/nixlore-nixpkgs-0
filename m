@@ -1,17 +1,62 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jasper-war" <jasper-war@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kapsule: init
-Date: Fri, 13 Feb 2026 16:05:01 +0000
-Message-ID: <490149.r3798091947@nixpkgs.nixlore.dev>
-In-Reply-To: <490149@nixpkgs.nixlore.dev>
-References: <490149@nixpkgs.nixlore.dev>
+Subject: Update Request: spotify-player 0.22.0 -> 0.22.1
+Date: Fri, 13 Feb 2026 16:05:47 +0000
+Message-ID: <490151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490149#pullrequestreview-3798091947
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490151
+X-GitHub-Login: jasper-war
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1236 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+spotify-player
+
+### Upstream version
+
+0.22.1
+
+### Nixpkgs version
+
+26.05
+
+### Changelog
+
+https://github.com/aome510/spotify-player/compare/v0.22.0...v0.22.1
+
+### Additional context
+
+Breaking issue in 0.22.0
+
+Thanks for considering
+
+### Notify maintainers
+@r-ryantm 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490151
