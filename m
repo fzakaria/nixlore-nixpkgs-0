@@ -1,51 +1,54 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nono: init at 0.4.1
-Date: Fri, 13 Feb 2026 11:46:23 +0000
-Message-ID: <490084.c3896754541@nixpkgs.nixlore.dev>
-In-Reply-To: <490084@nixpkgs.nixlore.dev>
-References: <490084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixtamal:_0.3.1-beta_=E2=86=92_1.0.0?=
+Date: Fri, 13 Feb 2026 11:48:31 +0000
+Message-ID: <490090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490084#issuecomment-3896754541
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490090
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://nixtamal.toast.al/changelog/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+1.x + Fossil support
 
-Command: `nixpkgs-review pr 490084`
-Commit: [`7c1b60ffe8ce0aa5ffa73aa8c8edcfe01d04724e`](https://github.com/NixOS/nixpkgs/commit/7c1b60ffe8ce0aa5ffa73aa8c8edcfe01d04724e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c1b60ffe8ce0aa5ffa73aa8c8edcfe01d04724e..pull/490084/head))
-Merge: [`74cbce2c89cc2fed091d07f75464b7dacce1bcfd`](https://github.com/NixOS/nixpkgs/commit/74cbce2c89cc2fed091d07f75464b7dacce1bcfd)
+## Things done
 
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/21985022943
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nono
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nono
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nono
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nono
+GitHub: https://github.com/NixOS/nixpkgs/pull/490090
+base-commit: a4135fc123d35236218e172b710bf7d82e0e7830
