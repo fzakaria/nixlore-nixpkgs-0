@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.3 -> 2.7.4
-Date: Fri, 13 Feb 2026 23:42:27 +0000
-Message-ID: <490153.c3900116527@nixpkgs.nixlore.dev>
-In-Reply-To: <490153@nixpkgs.nixlore.dev>
-References: <490153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.58.0 -> 2.59.0
+Date: Fri, 13 Feb 2026 23:42:41 +0000
+Message-ID: <490161.c3900117166@nixpkgs.nixlore.dev>
+In-Reply-To: <490161@nixpkgs.nixlore.dev>
+References: <490161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490153#issuecomment-3900116527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490161#issuecomment-3900117166
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 490153`
-Commit: `b9d979f79f412c5c65ff3de5312bc99aeb35300f`
+Command: `nixpkgs-review pr 490161`
+Commit: `d9f15300dbab52826a304830cc23682536fabc26`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- teams-for-linux
+- fastfetch
+- fastfetch.man
+- fastfetchMinimal
+- fastfetchMinimal.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- fastfetch
+- fastfetch.man
+- fastfetchMinimal
+- fastfetchMinimal.man
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- teams-for-linux
+- fastfetch
+- fastfetch.man
+- fastfetchMinimal
+- fastfetchMinimal.man
