@@ -1,19 +1,57 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.5.0 -> 1.5.1
-Date: Fri, 13 Feb 2026 19:22:36 +0000
-Message-ID: <490079.r3799069254@nixpkgs.nixlore.dev>
-In-Reply-To: <490079@nixpkgs.nixlore.dev>
-References: <490079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: fix duplicate icons
+Date: Fri, 13 Feb 2026 19:24:41 +0000
+Message-ID: <490194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490079#pullrequestreview-3799069254
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490194
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+VS Code can have duplicate icons on the taskbar due to its URL handler desktop file. This was fixed upstream in microsoft/vscode#63750.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Reproduction steps:
+1. Have VS Code (not its URL handler) pinned to the taskbar
+2. Completely close all VS Code instances
+3. Click on a `vscode://` link.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I was able to reproduce this issue before installing this PR and after this PR, the issue didn't occur.
+
+Thanks to @nelind3 for [originally discovering this](https://github.com/NixOS/nixpkgs/issues/391341#issuecomment-2994290491). Fixes #391341.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490194
+base-commit: c73f633742e8c0746d136ce73075e268b309b3d5
