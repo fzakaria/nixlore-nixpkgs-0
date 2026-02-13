@@ -1,57 +1,30 @@
-From: "samfundev" <samfundev@users.noreply.github.com>
+From: "samfundev" <samdinner@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: fix duplicate icons
-Date: Fri, 13 Feb 2026 19:24:41 +0000
-Message-ID: <490194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: fix duplicate icons
+Date: Fri, 13 Feb 2026 19:24:42 +0000
+Message-ID: <490194.patch.f2c0ee33961f@nixpkgs.nixlore.dev>
+In-Reply-To: <490194@nixpkgs.nixlore.dev>
+References: <490194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490194/commits/f2c0ee33961f1ac5c522f7713ad0a9b1ad52ed62
 X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VS Code can have duplicate icons on the taskbar due to its URL handler desktop file. This was fixed upstream in microsoft/vscode#63750.
-
-Reproduction steps:
-1. Have VS Code (not its URL handler) pinned to the taskbar
-2. Completely close all VS Code instances
-3. Click on a `vscode://` link.
-
-I was able to reproduce this issue before installing this PR and after this PR, the issue didn't occur.
-
-Thanks to @nelind3 for [originally discovering this](https://github.com/NixOS/nixpkgs/issues/391341#issuecomment-2994290491). Fixes #391341.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490194
-base-commit: c73f633742e8c0746d136ce73075e268b309b3d5
+ pkgs/applications/editors/vscode/generic.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 5b318c759ea6..8215bf9e7c05 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -226,7 +226,6 @@ stdenv.mkDerivation (
+         exec = executableName + " --open-url %U";
+         icon = iconName;
+         startupNotify = true;
+-        startupWMClass = shortName;
+         categories = [
+           "Utility"
+           "TextEditor"
