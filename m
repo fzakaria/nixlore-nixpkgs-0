@@ -1,38 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] kubevela: move env variable(s) into env for structuredAttrs
-Date: Fri, 13 Feb 2026 11:02:10 +0000
-Message-ID: <490081.patch.3ac5d0fb39e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] leiningen: move env variable(s) into env for structuredAttrs
+Date: Fri, 13 Feb 2026 11:02:11 +0000
+Message-ID: <490081.patch.afc8ba0c7762@nixpkgs.nixlore.dev>
 In-Reply-To: <490081@nixpkgs.nixlore.dev>
 References: <490081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/3ac5d0fb39e71c9c93542e34a93703c82b057bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081/commits/afc8ba0c7762ee679f1773e5c3c4b3396847fa09
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubevela/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/le/leiningen/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ku/kubevela/package.nix b/pkgs/by-name/ku/kubevela/package.nix
-index e74d1f37bb10..d1fb27efb2bb 100644
---- a/pkgs/by-name/ku/kubevela/package.nix
-+++ b/pkgs/by-name/ku/kubevela/package.nix
-@@ -30,10 +30,11 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/le/leiningen/package.nix b/pkgs/by-name/le/leiningen/package.nix
+index a25997dd8283..01550fdb9768 100644
+--- a/pkgs/by-name/le/leiningen/package.nix
++++ b/pkgs/by-name/le/leiningen/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-tyGlc69jF4TyfMtS5xnm0Sh9nTlRrVbTFtOPfs+oGqI=";
+   };
  
-   subPackages = [ "references/cmd/cli" ];
+-  JARNAME = "leiningen-${finalAttrs.version}-standalone.jar";
++  env.JARNAME = "leiningen-${finalAttrs.version}-standalone.jar";
  
--  env.CGO_ENABLED = 0;
--
--  # Workaround for permission issue in shell completion
--  HOME = "$TMPDIR";
-+  env = {
-+    CGO_ENABLED = 0;
-+    # Workaround for permission issue in shell completion
-+    HOME = "$TMPDIR";
-+  };
+   dontUnpack = true;
  
-   installPhase = ''
-     runHook preInstall
