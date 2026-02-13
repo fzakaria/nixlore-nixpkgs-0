@@ -1,56 +1,72 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openra: patch to build with .NET 8 (from EOL .NET 6)
-Date: Fri, 13 Feb 2026 22:44:22 +0000
-Message-ID: <490249.patch.773dbb3e131a@nixpkgs.nixlore.dev>
-In-Reply-To: <490249@nixpkgs.nixlore.dev>
-References: <490249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.29.1 -> 0.29.2
+Date: Fri, 13 Feb 2026 22:45:21 +0000
+Message-ID: <490179.c3899967409@nixpkgs.nixlore.dev>
+In-Reply-To: <490179@nixpkgs.nixlore.dev>
+References: <490179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490249/commits/773dbb3e131acf51ce8c596744b7feac47322c17
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490179#issuecomment-3899967409
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release-20250330 still targets net6.0, which went EOL in
-November 2024. The bleed engine already uses .NET 8.
+## `nixpkgs-review` result
 
-Patch Directory.Build.props to retarget net6.0 -> net8.0. The code
-uses C# language version 9, which is compatible with .NET 8. Build
-tested on x86_64-linux with no errors (only deprecation warnings
-for SYSLIB0051, which also appear in the bleed build).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Related: https://github.com/NixOS/nixpkgs/issues/326335
+Command: `nixpkgs-review pr 490179`
+Commit: `91517a355bb4a42df989987914f54b2f78436923`
+
 ---
- pkgs/games/openra/build-engine.nix            | 6 ++++++
- pkgs/games/openra/engines/release/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/games/openra/build-engine.nix b/pkgs/games/openra/build-engine.nix
-index a4dc0faf3aa1..7d03e94caa1f 100644
---- a/pkgs/games/openra/build-engine.nix
-+++ b/pkgs/games/openra/build-engine.nix
-@@ -35,6 +35,12 @@ buildDotnetModule {
- 
-   nugetDeps = engine.deps;
- 
-+  # Retarget from net6.0 to net8.0 (net6.0 is EOL)
-+  postPatch = ''
-+    substituteInPlace Directory.Build.props \
-+      --replace-fail ">net6.0<" ">net8.0<"
-+  '';
-+
-   useAppHost = false;
- 
-   dotnetFlags = [ "-p:Version=0.0.0.0" ]; # otherwise dotnet build complains, version is saved in VERSION file anyway
-diff --git a/pkgs/games/openra/engines/release/default.nix b/pkgs/games/openra/engines/release/default.nix
-index 5dfc9b0ad12c..9c30d3d0bba6 100644
---- a/pkgs/games/openra/engines/release/default.nix
-+++ b/pkgs/games/openra/engines/release/default.nix
-@@ -5,5 +5,5 @@ buildOpenRAEngine {
-   version = "20250330";
-   hash = "sha256-chWkzn/NLZh2gOua9kE0ubRGjGCC0LvtZSWHBgXKqHw=";
-   deps = ./deps.json;
--  dotnet-sdk = dotnetCorePackages.sdk_6_0-bin;
-+  dotnet-sdk = dotnetCorePackages.sdk_8_0;
- }
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
