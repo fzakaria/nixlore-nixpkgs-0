@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetchMinimal: 2.58.0 -> 2.59.0
-Date: Fri, 13 Feb 2026 21:05:26 +0000
-Message-ID: <490222.patch.f9fa48b8f024@nixpkgs.nixlore.dev>
-In-Reply-To: <490222@nixpkgs.nixlore.dev>
-References: <490222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven.buildMavenPackage: move JAVA_HOME into env for structuredAttrs
+Date: Fri, 13 Feb 2026 21:05:33 +0000
+Message-ID: <490077.c3899458794@nixpkgs.nixlore.dev>
+In-Reply-To: <490077@nixpkgs.nixlore.dev>
+References: <490077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490222/commits/f9fa48b8f02437224df02e5660f0865790bf54b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490077#issuecomment-3899458794
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 4aa7b79b04e7..ba39767cdc91 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -61,13 +61,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.58.0";
-+  version = "2.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-kWMR2qtwgzpYZmbqkpNkII6MuMFb13jkBtI/1pdgSgE=";
-+    hash = "sha256-XnVSVf9dFWJLmMDsXNclWCnMTwigVORXYhcpxTgEWuY=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490077`
+Commit: `0de20cac2875d7d867149b4551b70e5b64e72fde`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cryptomator-cli
