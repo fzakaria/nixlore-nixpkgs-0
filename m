@@ -1,17 +1,15 @@
-From: "peterc-s" <peterc-s@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Fri, 13 Feb 2026 12:03:11 +0000
-Message-ID: <489947.c3896821309@nixpkgs.nixlore.dev>
-In-Reply-To: <489947@nixpkgs.nixlore.dev>
-References: <489947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pcodec: 1.0.0 -> 1.0.1
+Date: Fri, 13 Feb 2026 12:04:33 +0000
+Message-ID: <490012.merged.1770984273@nixpkgs.nixlore.dev>
+In-Reply-To: <490012@nixpkgs.nixlore.dev>
+References: <490012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3896821309
-X-GitHub-Login: peterc-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490012
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This patch works with latest NVIDIA driver and I have been using it, so far so good. https://github.com/CachyOS/kernel-patches/blob/master/6.19/misc/nvidia/0003-Fix-compile-for-6.19.patch
-
-I'd like to give this a try, not sure how to apply patches to `nixpkgs` though. Do you have an example?
+Merged into master as 0ab087c8fbff9c2a476ed416f56922e4246750c3.
