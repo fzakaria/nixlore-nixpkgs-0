@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scitokens-cpp: 1.2.0 -> 1.3.0
-Date: Fri, 13 Feb 2026 12:14:46 +0000
-Message-ID: <484967.merged.1770984886@nixpkgs.nixlore.dev>
-In-Reply-To: <484967@nixpkgs.nixlore.dev>
-References: <484967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-snoo: 0.10.0 -> 0.11.0
+Date: Fri, 13 Feb 2026 16:41:31 +0000
+Message-ID: <485022.merged.1771000891@nixpkgs.nixlore.dev>
+In-Reply-To: <485022@nixpkgs.nixlore.dev>
+References: <485022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484967
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485022
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8866c3132aca67d855d555fcbd671f53b02c76.
+Merged into master as 2038b6c9ae95ede3a463bc66b7b2b5113a2f8dd3.
