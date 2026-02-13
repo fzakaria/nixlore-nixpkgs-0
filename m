@@ -1,17 +1,28 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make the default ld interpreter path work like /usr/bin/env already does
-Date: Fri, 13 Feb 2026 07:05:47 +0000
-Message-ID: <490000.c3895265848@nixpkgs.nixlore.dev>
-In-Reply-To: <490000@nixpkgs.nixlore.dev>
-References: <490000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mani: 0.31.2 -> 0.32.0
+Date: Fri, 13 Feb 2026 07:11:28 +0000
+Message-ID: <490026.c3895286202@nixpkgs.nixlore.dev>
+In-Reply-To: <490026@nixpkgs.nixlore.dev>
+References: <490026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490000#issuecomment-3895265848
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490026#issuecomment-3895286202
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it offers no benefit and solves no problem, then why does nix-ld exist, and why are you suggesting it as a practical solution?
+@phanirithvij wants to merge this PR.
 
-If it offers benefit and solves a problem, then why is nix-ld third party?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
