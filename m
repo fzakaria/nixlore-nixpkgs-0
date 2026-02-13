@@ -1,19 +1,17 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serverpod_cli: init at 3.3.1
-Date: Fri, 13 Feb 2026 18:30:57 +0000
-Message-ID: <487828.c3898699882@nixpkgs.nixlore.dev>
-In-Reply-To: <487828@nixpkgs.nixlore.dev>
-References: <487828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: harden systemd service
+Date: Fri, 13 Feb 2026 18:36:22 +0000
+Message-ID: <487773.r3798840919@nixpkgs.nixlore.dev>
+In-Reply-To: <487773@nixpkgs.nixlore.dev>
+References: <487773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487828#issuecomment-3898699882
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487773#pullrequestreview-3798840919
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron Thank you so much for the review and merge I'm very glad to join nixpkgs maintainers and hopefully improve the Dart and Flutter package availability in nixpkgs. 
+Approved.
 
-Thank you @Eveeifyeve for the review and I have to say that @Eveeifyeve actually guided me trough the initial submission process and nitpicks were probably for my own education. I'll still go into all of the feedback both form @Eveeifyeve and @SigmaSquadron  corrections as I have other similar packages that I'm about to contribute so I'll strive to make them better.
-
-It's very good that we're all learning and improving while contributing to nixpkgs. I'm very happy to be on board :smiley: :partying_face:
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
