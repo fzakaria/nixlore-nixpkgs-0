@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opengist: 1.12.0 -> 1.12.1
-Date: Fri, 13 Feb 2026 05:41:47 +0000
-Message-ID: <490011.patch.200d5ae45547@nixpkgs.nixlore.dev>
-In-Reply-To: <490011@nixpkgs.nixlore.dev>
-References: <490011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.3.10 -> 1.3.13
+Date: Fri, 13 Feb 2026 05:43:42 +0000
+Message-ID: <489991.c3895037058@nixpkgs.nixlore.dev>
+In-Reply-To: <489991@nixpkgs.nixlore.dev>
+References: <489991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490011/commits/200d5ae45547175b681d7bc4f05cfba620a7fb08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489991#issuecomment-3895037058
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 445b6dccbb686a9dfc01be0a886303c70237e6bb)
----
- pkgs/by-name/op/opengist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nicegamer7 wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
-index 619f32ddba22..d96f4f34f286 100644
---- a/pkgs/by-name/op/opengist/package.nix
-+++ b/pkgs/by-name/op/opengist/package.nix
-@@ -13,13 +13,13 @@
- buildGoModule (finalAttrs: {
-   pname = "opengist";
- 
--  version = "1.12.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "thomiceli";
-     repo = "opengist";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-18anU/D8EvwA8Ind+GGhw9nSdcbo1l5K98cFie8hBCk=";
-+    hash = "sha256-vjNrcT4IaCB+QRvvPo0oeLtFgmYXk5DDs5gYvzk4ddo=";
-   };
- 
-   frontend = buildNpmPackage {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nicegamer7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nicegamer7 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
