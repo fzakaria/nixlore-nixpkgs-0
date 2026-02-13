@@ -1,30 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pixelb" <pixelb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llm-anthropic: 0.20 -> 0.23, adopt
-Date: Fri, 13 Feb 2026 19:00:11 +0000
-Message-ID: <487509.c3898853563@nixpkgs.nixlore.dev>
-In-Reply-To: <487509@nixpkgs.nixlore.dev>
-References: <487509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: 9.9 -> 9.10
+Date: Fri, 13 Feb 2026 19:36:32 +0000
+Message-ID: <487081.c3899040726@nixpkgs.nixlore.dev>
+In-Reply-To: <487081@nixpkgs.nixlore.dev>
+References: <487081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487509#issuecomment-3898853563
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487081#issuecomment-3899040726
+X-GitHub-Login: pixelb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'm also unable to build anything on staging due to this test failure. `stdenv` in particular.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487509`
-Commit: `1b5f7dd8e0396c5474e3783572701576df55974d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
-- python314Packages.llm-anthropic
-- python314Packages.llm-anthropic.dist
+@philiptaron  can you determine which test is hanging?
+If it's very reproducible for you, perhaps you could add the following to the top of `tests/tail/overlay-headers.sh` to see if that's the problematic one.
+```
+skip_ 'avoiding potential hang'
+```
