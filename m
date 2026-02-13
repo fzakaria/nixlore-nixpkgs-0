@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 1.270.0 -> 1.271.0
-Date: Fri, 13 Feb 2026 07:04:31 +0000
-Message-ID: <490027.merged.1770966271@nixpkgs.nixlore.dev>
-In-Reply-To: <490027@nixpkgs.nixlore.dev>
-References: <490027@nixpkgs.nixlore.dev>
+Subject: Re: make the default ld interpreter path work like /usr/bin/env already does
+Date: Fri, 13 Feb 2026 07:05:47 +0000
+Message-ID: <490000.c3895265848@nixpkgs.nixlore.dev>
+In-Reply-To: <490000@nixpkgs.nixlore.dev>
+References: <490000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490027
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490000#issuecomment-3895265848
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5419e33d08a2034ca34104957d977b18ed02cafd.
+If it offers no benefit and solves no problem, then why does nix-ld exist, and why are you suggesting it as a practical solution?
+
+If it offers benefit and solves a problem, then why is nix-ld third party?
