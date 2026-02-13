@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yujonpradhananga" <Yujonpradhananga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebot: 5.2.0 -> 5.2.1
-Date: Fri, 13 Feb 2026 15:01:18 +0000
-Message-ID: <490132.patch.58c26ce6dfc7@nixpkgs.nixlore.dev>
-In-Reply-To: <490132@nixpkgs.nixlore.dev>
-References: <490132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnreader: init at 1.0
+Date: Fri, 13 Feb 2026 15:03:04 +0000
+Message-ID: <490109.c3897685613@nixpkgs.nixlore.dev>
+In-Reply-To: <490109@nixpkgs.nixlore.dev>
+References: <490109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490132/commits/58c26ce6dfc7f89bf59aa203feb7cc3189b00260
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490109#issuecomment-3897685613
+X-GitHub-Login: Yujonpradhananga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filebot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi! I've squashed the commits as requested.
 
-diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
-index c3b464be5852..b452a57095f3 100644
---- a/pkgs/by-name/fi/filebot/package.nix
-+++ b/pkgs/by-name/fi/filebot/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "filebot";
--  version = "5.2.0";
-+  version = "5.2.1";
- 
-   src = fetchurl {
-     url = "https://web.archive.org/web/20230917142929/https://get.filebot.net/filebot/FileBot_${finalAttrs.version}/FileBot_${finalAttrs.version}-portable.tar.xz";
--    hash = "sha256-OcXXKaZcBuP584SJWeQB+aaxO0kih6Oiud0Vm8e9kPo=";
-+    hash = "sha256-1LYFc76wQOnmlkdGjE7ZuRh4FeM2o8ZM4sfDwx8hyBc=";
-   };
- 
-   unpackPhase = "tar xvf $src";
+Regarding the version: The current version is 1.0, not 1.1.19. The only release tag I have is `version` which corresponds to v1.0 (https://github.com/Yujonpradhananga/CLI-PDF-EPUB-reader/releases/tag/version).
+
+I'm not sure where 1.1.19 came from - could you clarify? If you'd prefer I create a new v1.1.19 release, I'm happy to do that.
+
+Also, regarding maintainers: I'd like to maintain this package. Should I add myself to maintainers/maintainer-list.nix in this PR?
+
+Thanks for your help!
