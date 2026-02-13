@@ -1,30 +1,36 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/36] rPackages.pqsfinder: add missing dep
-Date: Fri, 13 Feb 2026 06:12:55 +0000
-Message-ID: <490019.patch.83dc01947377@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/36] rPackages.SAIGEgds: fix build
+Date: Fri, 13 Feb 2026 06:12:56 +0000
+Message-ID: <490019.patch.4b1a847a223c@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/83dc0194737703ac24ffe621fa9353c69266e386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/4b1a847a223cb41e8adfd7838afdfcbf2dab3343
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 928a6fda8aca..719f5d374256 100644
+index 928a6fda8aca..925c81e9a963 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1120,6 +1120,7 @@ let
-     nat = [ pkgs.which ];
-     nat_templatebrains = [ pkgs.which ];
-     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
-+    pqsfinder = [ pkgs.boost ];
-     bigmemory = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libuuid.dev ];
-     bayesWatch = [ pkgs.boost.dev ];
-     clustermq = [ pkgs.pkg-config ];
+@@ -2907,6 +2907,13 @@ let
+       ];
+     });
+ 
++    SAIGEgds = old.SAIGEgds.overrideAttrs (attrs: {
++      env = (attrs.env or { }) // {
++        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -fpermissive";
++      };
++    });
++
++
+     xslt = old.xslt.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -fpermissive";
