@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] applyPatches: to extendMkDerivation, fix meta.position [v2]
-Date: Fri, 13 Feb 2026 19:48:37 +0000
-Message-ID: <489874.rc2805835770@nixpkgs.nixlore.dev>
-In-Reply-To: <489874.rc2805690549@nixpkgs.nixlore.dev>
-References: <489874@nixpkgs.nixlore.dev> <489874.rc2805690549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-documents: 0.7.4 -> 0.8.2
+Date: Fri, 13 Feb 2026 19:53:28 +0000
+Message-ID: <489556.c3899135518@nixpkgs.nixlore.dev>
+In-Reply-To: <489556@nixpkgs.nixlore.dev>
+References: <489556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489874#discussion_r2805835770
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489556#issuecomment-3899135518
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -1019,76 +1019,73 @@ rec {
-> [...]
-> -            src
-> -            patches
-> -            prePatch
-> -            postPatch
-> -            ;
-> -          preferLocalBuild = true;
-> -          allowSubstitutes = false;
-> -          phases = "unpackPhase patchPhase installPhase";
-
-yeah
+looks good, didn't have the time to test yet. I read the changelogs and it's still for Netbox 4.3, which is currently packaged in nixpkgs
