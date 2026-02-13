@@ -1,44 +1,47 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/36] rPackages.caugi: fix build
-Date: Fri, 13 Feb 2026 06:13:14 +0000
-Message-ID: <490019.patch.4bf605a455e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/36] rPackages.roxigraph: fix build
+Date: Fri, 13 Feb 2026 06:13:15 +0000
+Message-ID: <490019.patch.df1c93cc0cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/4bf605a455e72c8d56e306a2712323c3da2784c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/df1c93cc0cb2056cc362a7b0954d99fc4cb5d90d
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/r-modules/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 24d38d6599f0..252fb06276c4 100644
+index 24d38d6599f0..2a89a3d4b7e3 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -839,6 +839,10 @@ let
-       cargo
-       rustc
+@@ -648,6 +648,10 @@ let
+       which
+       curl.dev
      ];
-+    caugi = with pkgs; [
++    roxigraph = with pkgs; [
 +      cargo
 +      rustc
 +    ];
-     sdcTable = with pkgs; [
-       gmp
-       glpk
-@@ -1915,6 +1919,10 @@ let
+     rsbml = [ pkgs.pkg-config ];
+     rvg = [ pkgs.libpng.dev ];
+     MAGEE = [
+@@ -1931,6 +1935,13 @@ let
        postPatch = "patchShebangs configure";
      });
  
-+    caugi = old.caugi.overrideAttrs (attrs: {
++    roxigraph = old.roxigraph.overrideAttrs (attrs: {
++      env = (attrs.env or { }) // {
++        LIBCLANG_PATH = "${lib.getLib pkgs.libclang}/lib";
++      };
 +      postPatch = "patchShebangs configure";
 +    });
 +
-     enderecobr = old.enderecobr.overrideAttrs (attrs: {
+     rshift = old.rshift.overrideAttrs (attrs: {
        postPatch = "patchShebangs configure";
-       nativeBuildInputs = attrs.nativeBuildInputs ++ [
+     });
