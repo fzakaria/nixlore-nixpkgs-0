@@ -1,20 +1,28 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.videoclip: 0-unstable-2026-01-19 -> 0-unstable-2026-01-22
-Date: Fri, 13 Feb 2026 09:34:01 +0000
-Message-ID: <489997.r3796113619@nixpkgs.nixlore.dev>
-In-Reply-To: <489997@nixpkgs.nixlore.dev>
-References: <489997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencode: 1.1.59 -> 1.1.65
+Date: Fri, 13 Feb 2026 09:37:58 +0000
+Message-ID: <490052.c3896039890@nixpkgs.nixlore.dev>
+In-Reply-To: <490052@nixpkgs.nixlore.dev>
+References: <490052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489997#pullrequestreview-3796113619
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052#issuecomment-3896039890
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` results for updating hash for darwin
 
-Shouldn't it be 0.2-unstable-2026-01-22 though?
-Otherwise, the change looks good to me.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Command: `nixpkgs-review pr 490052`
 
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/21981707762
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- opencode
+- opencode-desktop
