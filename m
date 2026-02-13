@@ -1,51 +1,17 @@
-From: "provokateurin" <kate@provokateurin.de>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octodns-providers.ddns: 0.2.1 -> 0.3.0
-Date: Fri, 13 Feb 2026 17:09:58 +0000
-Message-ID: <490163.patch.66c0b79b15e6@nixpkgs.nixlore.dev>
-In-Reply-To: <490163@nixpkgs.nixlore.dev>
-References: <490163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalonia: 11.3.11 -> 11.3.12
+Date: Fri, 13 Feb 2026 17:10:52 +0000
+Message-ID: <490160.r3798430695@nixpkgs.nixlore.dev>
+In-Reply-To: <490160@nixpkgs.nixlore.dev>
+References: <490160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490163/commits/66c0b79b15e6dc5e0a22e55fe489b6feb33edfb5
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490160#pullrequestreview-3798430695
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/octodns/providers/ddns/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/oc/octodns/providers/ddns/package.nix b/pkgs/by-name/oc/octodns/providers/ddns/package.nix
-index 7e85749868dc..73fedba61b34 100644
---- a/pkgs/by-name/oc/octodns/providers/ddns/package.nix
-+++ b/pkgs/by-name/oc/octodns/providers/ddns/package.nix
-@@ -9,14 +9,14 @@
- }:
- buildPythonPackage rec {
-   pname = "octodns-ddns";
--  version = "0.2.1";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "octodns";
-     repo = "octodns-ddns";
-     tag = "v${version}";
--    hash = "sha256-n4dTkJT5UmmEqtN5x2zkJe7NQtjXz3gPwwFnOmMIfIs=";
-+    hash = "sha256-aIXRlQeh8GpbqxvgTSngFGpQt01K61Z7sVdAgIs7bkM=";
-   };
- 
-   build-system = [
-@@ -28,11 +28,6 @@ buildPythonPackage rec {
-     requests
-   ];
- 
--  postPatch = ''
--    substituteInPlace tests/test_octodns_source_ddns.py \
--      --replace-fail "assertEquals" "assertEqual"
--  '';
--
-   env.OCTODNS_RELEASE = 1;
- 
-   pythonImportsCheck = [
+Reviewed-by: corngood <corngood@users.noreply.github.com>
