@@ -1,15 +1,15 @@
-From: "filipencopav" <filipencopav@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onnxruntime: can't link "onnxruntime_providers_dnnl" from flake devShell
-Date: Fri, 13 Feb 2026 17:14:54 +0000
-Message-ID: <485984.closed.1771002894@nixpkgs.nixlore.dev>
-In-Reply-To: <485984@nixpkgs.nixlore.dev>
-References: <485984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: 6.11.0 -> 6.12.0
+Date: Fri, 13 Feb 2026 17:29:37 +0000
+Message-ID: <485959.c3898410456@nixpkgs.nixlore.dev>
+In-Reply-To: <485959@nixpkgs.nixlore.dev>
+References: <485959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485984
-X-GitHub-Login: filipencopav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485959#issuecomment-3898410456
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hate to be the "works on my machine" guy, but it works on my machine (with Niri).
