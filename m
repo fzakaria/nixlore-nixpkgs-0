@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aliyun_alicloud: 1.270.0 -> 1.271.0
-Date: Fri, 13 Feb 2026 06:49:19 +0000
-Message-ID: <490027.patch.8fa75165d157@nixpkgs.nixlore.dev>
-In-Reply-To: <490027@nixpkgs.nixlore.dev>
-References: <490027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mani: 0.31.2 -> 0.32.0
+Date: Fri, 13 Feb 2026 06:52:42 +0000
+Message-ID: <490026.c3895229154@nixpkgs.nixlore.dev>
+In-Reply-To: <490026@nixpkgs.nixlore.dev>
+References: <490026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490027/commits/8fa75165d157af5c2f7dd6fb82aaaf40709e3f93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490026#issuecomment-3895229154
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 485392ea57e7..4b88e3c78ed2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,11 +45,11 @@
-     "vendorHash": "sha256-6sVapd0vqL4xGLqTQS4zQIlnMA8HRmjufDi1lOgldlU="
-   },
-   "aliyun_alicloud": {
--    "hash": "sha256-NL2UmL4wLBbdT5DW7uGYOBQwPN0nQUP54gtFwc2PcB8=",
-+    "hash": "sha256-XSXK7PH5MezbtQfrDh+z7nRUFsgiXwCtNbI4clbtozU=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.270.0",
-+    "rev": "v1.271.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-Hvk2jckla1LcMankcdUTct8Kea0OznyxDxTJ+UrJHy0="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490026`
+Commit: [`b6d36ac7163ea7b707e5229c6044f45e62a4fe4d`](https://github.com/NixOS/nixpkgs/commit/b6d36ac7163ea7b707e5229c6044f45e62a4fe4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6d36ac7163ea7b707e5229c6044f45e62a4fe4d..pull/490026/head))
+Merge: [`20b1e95ded529fccac347db8190f1693e662e5a2`](https://github.com/NixOS/nixpkgs/commit/20b1e95ded529fccac347db8190f1693e662e5a2)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/21977505355
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mani
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mani
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mani
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mani
