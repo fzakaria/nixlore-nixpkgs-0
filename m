@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 12.3.2 -> 12.3.3, fixes CVE-2026-21722, CVE-2025-41117
-Date: Fri, 13 Feb 2026 21:11:55 +0000
-Message-ID: <490096.merged.1771017115@nixpkgs.nixlore.dev>
-In-Reply-To: <490096@nixpkgs.nixlore.dev>
-References: <490096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] grafana: 12.3.2 -> 12.3.3, fixes CVE-2026-21722, CVE-2025-41117
+Date: Fri, 13 Feb 2026 21:12:36 +0000
+Message-ID: <490224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490096
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 879f46c928ef9ccb65c6c33433b5300d92df2fb0.
+Bot-based backport to `release-25.11`, triggered by a label in #490096.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490224
+base-commit: 62b8389bcd6d75e2a1b335053e09c6cdc64ff95b
