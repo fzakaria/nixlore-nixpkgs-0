@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rumlenordstroem" <rumlenordstroem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.66-hardened1 -> v6.12.69-hardened1
-Date: Fri, 13 Feb 2026 13:04:19 +0000
-Message-ID: <489392.c3897144158@nixpkgs.nixlore.dev>
-In-Reply-To: <489392@nixpkgs.nixlore.dev>
-References: <489392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] memos: 0.25.3 -> 0.26.1
+Date: Fri, 13 Feb 2026 14:58:41 +0000
+Message-ID: <489384.c3897665738@nixpkgs.nixlore.dev>
+In-Reply-To: <489384@nixpkgs.nixlore.dev>
+References: <489384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489392#issuecomment-3897144158
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489384#issuecomment-3897665738
+X-GitHub-Login: rumlenordstroem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #490108
+I agree. However I could not get the `checkFlags` option of the `buildGoModule` working, so I disabled all the tests. I tried to work around it but it was very hacky, so I think is was better to leave it like since I think there might be a bug upstream in `buildGoModule`. I saw some other person had a similar [issue](https://github.com/NixOS/nixpkgs/pull/445285#issuecomment-3320426373). I am not sure how to solve it.
+
+I closed the old PR since it would need an update anyway when memos gets updated to 0.26.1.
