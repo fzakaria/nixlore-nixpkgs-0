@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/28] authelia: use buildGo125Module
-Date: Fri, 13 Feb 2026 15:48:03 +0000
-Message-ID: <490142.patch.a0f5ca8d86ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/28] gitlab-container-registry: use buildGo125Module
+Date: Fri, 13 Feb 2026 15:48:04 +0000
+Message-ID: <490142.patch.72738526b5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <490142@nixpkgs.nixlore.dev>
 References: <490142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/a0f5ca8d86ce6cc9592fcb5f3323b7024ea87b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/72738526b5e0e1928c4466558c932e6efc2c4efe
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,23 @@ The previously used Go version is end-of-life.
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/au/authelia/package.nix | 4 ++--
+ pkgs/by-name/gi/gitlab-container-registry/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/authelia/package.nix b/pkgs/by-name/au/authelia/package.nix
-index 57966b1c25c6..1db561604cfa 100644
---- a/pkgs/by-name/au/authelia/package.nix
-+++ b/pkgs/by-name/au/authelia/package.nix
-@@ -6,7 +6,7 @@
-   pnpmConfigHook,
-   pnpm,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+index e6b81ca551b5..47d4f8e6142f 100644
+--- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
++++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+@@ -1,10 +1,10 @@
+ {
+   lib,
 -  buildGo124Module,
 +  buildGo125Module,
-   installShellFiles,
-   callPackage,
-   nixosTests,
-@@ -22,7 +22,7 @@
+   fetchFromGitLab,
  }:
  
- let
--  buildGoModule = buildGo124Module;
-+  buildGoModule = buildGo125Module;
- 
-   inherit (import ./sources.nix { inherit fetchFromGitHub; })
-     pname
+-buildGo124Module rec {
++buildGo125Module rec {
+   pname = "gitlab-container-registry";
+   version = "4.36.0";
+   rev = "v${version}-gitlab";
