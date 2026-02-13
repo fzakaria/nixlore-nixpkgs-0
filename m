@@ -1,46 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.aioimmich: 0.11.1 -> 0.12.0
-Date: Fri, 13 Feb 2026 22:47:22 +0000
-Message-ID: <490250.patch.b72245665e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.onedrive-personal-sdk: 0.1.1 -> 0.1.2
+Date: Fri, 13 Feb 2026 22:47:23 +0000
+Message-ID: <490250.patch.dad336467021@nixpkgs.nixlore.dev>
 In-Reply-To: <490250@nixpkgs.nixlore.dev>
 References: <490250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490250/commits/b72245665e6e4ec3276f5fe6625089ebcc5fecf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490250/commits/dad336467021aa67141ef5a5e468f7cc1d6a9ffa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mib1185/aioimmich/releases/tag/v0.12.0
+https://github.com/zweckj/onedrive-personal-sdk/releases/tag/v0.1.2
 ---
- pkgs/development/python-modules/aioimmich/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/onedrive-personal-sdk/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioimmich/default.nix b/pkgs/development/python-modules/aioimmich/default.nix
-index 4f7cafd03ee8..df535eb7737b 100644
---- a/pkgs/development/python-modules/aioimmich/default.nix
-+++ b/pkgs/development/python-modules/aioimmich/default.nix
-@@ -14,19 +14,19 @@
+diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+index 398937a31846..dcf1b15dae83 100644
+--- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
++++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "aioimmich";
--  version = "0.11.1";
-+  version = "0.12.0";
+   pname = "onedrive-personal-sdk";
+-  version = "0.1.1";
++  version = "0.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mib1185";
-     repo = "aioimmich";
+     owner = "zweckj";
+     repo = "onedrive-personal-sdk";
      tag = "v${version}";
--    hash = "sha256-f/zTgaLqR0WRhi7ea2djfHbI3/qz2p5lArsKNLz/Y1s=";
-+    hash = "sha256-ieGjdccvk97jWKP9bnE+KCkOocNJSWEOqCPxoXv5oOs=";
+-    hash = "sha256-wWFqK3JlwZRQ8l36AWR/QQccn3lEayylOs1CYuuCRro=";
++    hash = "sha256-EiIDxgfYqumHdLskF1LJGelQ2omXbuHZ/+qyVy1SZZU=";
    };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail setuptools==80.9.0 setuptools
-+      --replace-fail setuptools==80.10.2 setuptools
-   '';
  
    build-system = [ setuptools ];
