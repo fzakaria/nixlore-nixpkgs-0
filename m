@@ -1,15 +1,17 @@
-From: "peterc-s" <peterc-s@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Fri, 13 Feb 2026 13:45:16 +0000
-Message-ID: <489947.c3897333319@nixpkgs.nixlore.dev>
-In-Reply-To: <489947@nixpkgs.nixlore.dev>
-References: <489947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: include generated `constants.py` in output
+Date: Fri, 13 Feb 2026 13:47:31 +0000
+Message-ID: <489868.r3797390262@nixpkgs.nixlore.dev>
+In-Reply-To: <489868@nixpkgs.nixlore.dev>
+References: <489868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3897333319
-X-GitHub-Login: peterc-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489868#pullrequestreview-3797390262
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately that method doesn't work for me right now, but I think it's because I have a specialisation to use the proprietary drivers.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
