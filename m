@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] gobusybox: use buildGoModule
-Date: Fri, 13 Feb 2026 15:48:25 +0000
-Message-ID: <490142.patch.664a41c5d343@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] u-root: use buildGoModule
+Date: Fri, 13 Feb 2026 15:48:26 +0000
+Message-ID: <490142.patch.953851b3a44c@nixpkgs.nixlore.dev>
 In-Reply-To: <490142@nixpkgs.nixlore.dev>
 References: <490142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/664a41c5d3432996afe3ad4ca865a4e7c21248df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142/commits/953851b3a44c28bad637ee9913cd0a1752b0e408
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/go/gobusybox/package.nix | 29 +++++++++++++++++----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ pkgs/by-name/u-/u-root-cmds/package.nix |  1 -
+ pkgs/by-name/u-/u-root/package.nix      | 21 +++++++++++++--------
+ 2 files changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/go/gobusybox/package.nix b/pkgs/by-name/go/gobusybox/package.nix
-index de6c636918ba..125115acc5ab 100644
---- a/pkgs/by-name/go/gobusybox/package.nix
-+++ b/pkgs/by-name/go/gobusybox/package.nix
-@@ -1,21 +1,28 @@
+diff --git a/pkgs/by-name/u-/u-root-cmds/package.nix b/pkgs/by-name/u-/u-root-cmds/package.nix
+index bb6ff312d832..946f0ffe1b6e 100644
+--- a/pkgs/by-name/u-/u-root-cmds/package.nix
++++ b/pkgs/by-name/u-/u-root-cmds/package.nix
+@@ -181,7 +181,6 @@ u-root.overrideAttrs (prevAttrs: {
+     "cmds/exp/watch"
+     "cmds/exp/zbi"
+     "cmds/exp/zimage"
+-    "cmds/extra/tsort"
+     "cmds/fwtools/flash"
+     "cmds/fwtools/spidev"
+   ];
+diff --git a/pkgs/by-name/u-/u-root/package.nix b/pkgs/by-name/u-/u-root/package.nix
+index 3526ae04a38d..88558bc4834c 100644
+--- a/pkgs/by-name/u-/u-root/package.nix
++++ b/pkgs/by-name/u-/u-root/package.nix
+@@ -1,30 +1,35 @@
  {
    lib,
 -  # Build fails with Go 1.25, with the following error:
@@ -30,42 +43,38 @@ index de6c636918ba..125115acc5ab 100644
 -  buildGo124Module,
 +  buildGoModule,
    fetchFromGitHub,
+   coreutils,
+   bash,
+   nix-update-script,
 +  fetchpatch,
-+  applyPatches,
+ 
+   linuxManualConfig,
+   fetchurl,
+   linux_latest,
  }:
  
 -buildGo124Module (finalAttrs: {
 +buildGoModule (finalAttrs: {
-   pname = "gobusybox";
-   version = "0.2.0-unstable-2024-03-05";
+   pname = "u-root";
+-  version = "0.15.0";
++  version = "0.15.0-unstable-2026-02-12";
  
--  src = fetchFromGitHub {
--    owner = "u-root";
--    repo = "gobusybox";
--    rev = "d8fbaca23e26beab648c86c8a67335ad65d0d15c";
--    hash = "sha256-hS6YwN6eekyDjp7E6sisW+8HO5WHTEC68XyKZFPihK4=";
-+  src = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "u-root";
-+      repo = "gobusybox";
-+      rev = "d8fbaca23e26beab648c86c8a67335ad65d0d15c";
-+      hash = "sha256-hS6YwN6eekyDjp7E6sisW+8HO5WHTEC68XyKZFPihK4=";
-+    };
-+    patches = [
-+      (fetchpatch {
-+        url = "https://github.com/u-root/gobusybox/commit/4204bda4af46406562e377e23ec6f9c87bfbda84.patch";
-+        hash = "sha256-3AOl/sxBZVLhLnSnqY3H8V6BBEjh+3gW3aPS5Wqob4s=";
-+      })
-+    ];
+   src = fetchFromGitHub {
+     owner = "u-root";
+     repo = "u-root";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-8B2H3AwGo9friveBk4bijOph9bSSNR7PPKJYEuywgm4=";
++    rev = "0f23b8374acf4f00b457c69c13c3fe73dd5bab86";
++    hash = "sha256-RwEegwzBpw0r0fPyNhB35hyaAcqSt8dUmYf2N5WrpQQ=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/src";
-@@ -30,7 +37,7 @@ buildGo124Module (finalAttrs: {
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/u-root/u-root/commit/aeeb2aafd6a35416d5941b496e44a94594021424.patch";
++      hash = "sha256-h+b/s9NkreQfFWezEup1DpQjfyiJpHQGTD/RyKmkF8s=";
++    })
++  ];
++
+   vendorHash = null;
  
-   env.CGO_ENABLED = "0";
- 
--  vendorHash = "sha256-s4bQLXNFhyAk+UNI1xJXQABjBXtPFXiWvmdttV/6Bm8=";
-+  vendorHash = "sha256-xezqzOPTCIdoT2t0rFqYa/1uO1YIIEeXSUV62YLUeOQ=";
- 
-   ldflags = [ "-s" ];
- 
+   subPackages = [ "." ];
