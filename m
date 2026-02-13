@@ -1,15 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwm: init module
-Date: Fri, 13 Feb 2026 13:12:37 +0000
-Message-ID: <470575.r3797200608@nixpkgs.nixlore.dev>
-In-Reply-To: <470575@nixpkgs.nixlore.dev>
-References: <470575@nixpkgs.nixlore.dev>
+Subject: Re: `idmail` uses tailwind packages from `nodePackages`
+Date: Fri, 13 Feb 2026 13:55:08 +0000
+Message-ID: <470855.c3897376824@nixpkgs.nixlore.dev>
+In-Reply-To: <470855@nixpkgs.nixlore.dev>
+References: <470855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470575#pullrequestreview-3797200608
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470855#issuecomment-3897376824
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Will fix later today
