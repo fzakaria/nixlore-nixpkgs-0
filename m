@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-posthocs: 0.11.4 -> 0.12.0
-Date: Fri, 13 Feb 2026 10:38:24 +0000
-Message-ID: <490075.patch.ad06bb0e81d1@nixpkgs.nixlore.dev>
-In-Reply-To: <490075@nixpkgs.nixlore.dev>
-References: <490075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] myman: init at 0.7.0
+Date: Fri, 13 Feb 2026 10:42:08 +0000
+Message-ID: <490057.rc2803558764@nixpkgs.nixlore.dev>
+In-Reply-To: <490057.rc2803451680@nixpkgs.nixlore.dev>
+References: <490057@nixpkgs.nixlore.dev> <490057.rc2803451680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490075/commits/ad06bb0e81d150e8b3188ece79f6a5b7daa7da31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490057#discussion_r2803558764
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-posthocs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/my/myman/package.nix b/pkgs/by-name/my/myman/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "myman";
+> +  version = "0.7.0";
+> +
+> +  src = fetchurl {
+> +    url = "http://xent.com/~bsittler/${pname}-${version}.tar.gz";
 
-diff --git a/pkgs/development/python-modules/scikit-posthocs/default.nix b/pkgs/development/python-modules/scikit-posthocs/default.nix
-index 532ca1cae503..2eeabd560fc2 100644
---- a/pkgs/development/python-modules/scikit-posthocs/default.nix
-+++ b/pkgs/development/python-modules/scikit-posthocs/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-posthocs";
--  version = "0.11.4";
-+  version = "0.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maximtrp";
-     repo = "scikit-posthocs";
-     tag = "v${version}";
--    hash = "sha256-W1jm9mKJCwTPihZhtuCIM3HILT/nXLXbTjR+E2nwsug=";
-+    hash = "sha256-+W4cqScoM9KN4as83G+9fyJuNzOEcM1VpGWhvn/AdFc=";
-   };
- 
-   build-system = [ setuptools ];
+But its being built from source? 7.0 was the last proper tagged release and since 7.1 is wip since a decade and not properly uploaded and probably never will be release I chose the old final release that also existed on the old mirror of the project instead of convoluted sourceforge nested wip folders. However I made a small mistake the 7.0 seems to be BSD and 7.1 wip is now MIT.
+https://sourceforge.net/projects/myman/
+https://xent.com/~bsittler/geocities/#myman
