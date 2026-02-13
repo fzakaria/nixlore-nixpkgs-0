@@ -1,37 +1,24 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clr-loader: 0.2.7.post0 -> 0.2.10
-Date: Fri, 13 Feb 2026 20:39:27 +0000
-Message-ID: <490215.c3899343416@nixpkgs.nixlore.dev>
-In-Reply-To: <490215@nixpkgs.nixlore.dev>
-References: <490215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] octodns-providers.ddns: 0.2.1 -> 0.3.0
+Date: Fri, 13 Feb 2026 20:39:47 +0000
+Message-ID: <490218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490215#issuecomment-3899343416
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #490163.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 490215`
-Commit: `26266250f62684e2f2177d4a79793629c7f0d2db`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python313Packages.pythonnet
-- python313Packages.pythonnet.dist
-- python314Packages.pythonnet
-- python314Packages.pythonnet.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.clr-loader
-- python313Packages.clr-loader.dist
-- python314Packages.clr-loader
-- python314Packages.clr-loader.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/490218
+base-commit: e0cd99d872cb45ac7ee65a88487e719dd4b9dce9
