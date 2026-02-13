@@ -1,46 +1,30 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-doc: fix build for linux >= 6.19
-Date: Fri, 13 Feb 2026 15:17:46 +0000
-Message-ID: <490135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-doc: fix build for linux >= 6.19
+Date: Fri, 13 Feb 2026 15:17:47 +0000
+Message-ID: <490135.patch.e06ca9f7e3fd@nixpkgs.nixlore.dev>
+In-Reply-To: <490135@nixpkgs.nixlore.dev>
+References: <490135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490135/commits/e06ca9f7e3fdf215eae66ebc6e0cc1bfc629a2c7
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490135
-base-commit: e4660f383a4851425e6ec767958b3e88194f0467
+ pkgs/os-specific/linux/kernel/htmldocs.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
+index bfd7de475e17..af43f3162783 100644
+--- a/pkgs/os-specific/linux/kernel/htmldocs.nix
++++ b/pkgs/os-specific/linux/kernel/htmldocs.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation {
+     patchShebangs \
+       Documentation/sphinx/parse-headers.pl \
+       scripts/{get_abi.pl,get_feat.pl,kernel-doc,sphinx-pre-install} \
++      tools/docs/sphinx-pre-install \
+       tools/net/ynl/pyynl/ynl_gen_rst.py
+   '';
+ 
