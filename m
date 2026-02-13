@@ -1,28 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timekpr: avoid using an env variable
-Date: Fri, 13 Feb 2026 13:53:34 +0000
-Message-ID: <488548.c3897370365@nixpkgs.nixlore.dev>
-In-Reply-To: <488548@nixpkgs.nixlore.dev>
-References: <488548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: init at 0.1.8
+Date: Fri, 13 Feb 2026 16:00:59 +0000
+Message-ID: <488197.c3897975487@nixpkgs.nixlore.dev>
+In-Reply-To: <488197@nixpkgs.nixlore.dev>
+References: <488197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488548#issuecomment-3897370365
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488197#issuecomment-3897975487
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Great, this means we can also backport https://github.com/nix-community/home-manager/pull/8737
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488548`
-Commit: `1b5787e281c6fa670cb0d3f4c10551a6b94fea4a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- timekpr
-- timekpr.dist
+This was my first PR to the home-manager project, so I am not so sure about the backporting workflow there
