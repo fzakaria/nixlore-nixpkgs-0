@@ -1,19 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.146.0 -> 1.147.1
-Date: Fri, 13 Feb 2026 12:34:38 +0000
-Message-ID: <489140.r3797031748@nixpkgs.nixlore.dev>
-In-Reply-To: <489140@nixpkgs.nixlore.dev>
-References: <489140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.66-hardened1 -> v6.12.69-hardened1
+Date: Fri, 13 Feb 2026 13:03:41 +0000
+Message-ID: <489392.merged.1770987821@nixpkgs.nixlore.dev>
+In-Reply-To: <489392@nixpkgs.nixlore.dev>
+References: <489392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489140#pullrequestreview-3797031748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489392
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Will leave this running for a few hours and then merge 👍
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 40230d4b0d68249b313e8291c46d15f66e1313f2.
