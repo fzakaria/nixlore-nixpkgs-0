@@ -1,47 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yara-x: 1.12.0 -> 1.13.0
-Date: Fri, 13 Feb 2026 13:51:59 +0000
-Message-ID: <490117.patch.7d5f925a6383@nixpkgs.nixlore.dev>
-In-Reply-To: <490117@nixpkgs.nixlore.dev>
-References: <490117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-python-client: 0.28.1 -> 0.28.2
+Date: Fri, 13 Feb 2026 13:53:01 +0000
+Message-ID: <490071.c3897368222@nixpkgs.nixlore.dev>
+In-Reply-To: <490071@nixpkgs.nixlore.dev>
+References: <490071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490117/commits/7d5f925a63831228e40d23803f571e1c6e9c95dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490071#issuecomment-3897368222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@konradmalik wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index 305336dd4f68..af1ecfcaacc1 100644
---- a/pkgs/development/python-modules/yara-x/default.nix
-+++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,21 +9,21 @@
- 
- buildPythonPackage rec {
-   pname = "yara-x";
--  version = "1.12.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${version}";
--    hash = "sha256-od7RWHhyFQ7l3HZaqpOkUVtiWKDQj/tUsd5lGi6m34I=";
-+    hash = "sha256-EEvy0UtmBlgC3b57SOwr7dI49R7PYeFqsZKyzo0zx9w=";
-   };
- 
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-YW4Yi1gvMjTNAgsAlyX1KMlyQPHCXh/jAoO/Nkrn2Sc=";
-+    hash = "sha256-ihNFGlPhPLCIDvFnMqKA+flD/mv9wcKgQ1txO71xOp4=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
