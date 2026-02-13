@@ -1,75 +1,51 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ha-mcp: init at 6.6.1
-Date: Fri, 13 Feb 2026 17:14:06 +0000
-Message-ID: <490166.patch.ced3089c8478@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.ha_mcp_tools: init at 6.6.1
+Date: Fri, 13 Feb 2026 17:14:07 +0000
+Message-ID: <490166.patch.a117886a8fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <490166@nixpkgs.nixlore.dev>
 References: <490166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490166/commits/ced3089c8478d14e337fc076d91fd1e529bc617a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490166/commits/a117886a8fb0ee363d9c1544eb8e37f61b70108f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/ha-mcp/package.nix | 50 ++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/ha/ha-mcp/package.nix
+ .../ha_mcp_tools/package.nix                  | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
 
-diff --git a/pkgs/by-name/ha/ha-mcp/package.nix b/pkgs/by-name/ha/ha-mcp/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
 new file mode 100644
-index 000000000000..c7a62aee4860
+index 000000000000..675e0fc180e1
 --- /dev/null
-+++ b/pkgs/by-name/ha/ha-mcp/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
+@@ -0,0 +1,26 @@
 +{
 +  lib,
-+  python3Packages,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "ha-mcp";
++buildHomeAssistantComponent rec {
++  owner = "homeassistant-ai";
++  domain = "ha_mcp_tools";
 +  version = "6.6.1";
-+  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "homeassistant-ai";
 +    repo = "ha-mcp";
-+    tag = "v${finalAttrs.version}";
++    tag = "v${version}";
 +    hash = "sha256-yAJbvfIH5ewRTip8whbOKxE479qAihESaiLFTnhpRkY=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      cryptography
-+      fastmcp
-+      httpx
-+      jq
-+      pydantic
-+      python-dotenv
-+      truststore
-+      websockets
-+    ]
-+    ++ httpx.optional-dependencies.socks;
-+
-+  # Tests require a running Home Assistant instance
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "ha_mcp" ];
-+
 +  meta = {
-+    description = "MCP server for controlling Home Assistant via natural language";
++    changelog = "https://github.com/homeassistant-ai/ha-mcp/releases/tag/v${version}";
++    description = "Home Assistant custom component for the MCP (Model Context Protocol) server";
 +    homepage = "https://github.com/homeassistant-ai/ha-mcp";
-+    changelog = "https://github.com/homeassistant-ai/ha-mcp/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.jamiemagee ];
-+    mainProgram = "ha-mcp";
 +  };
-+})
++}
