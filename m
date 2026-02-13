@@ -1,24 +1,17 @@
-From: "hamidr" <hamidr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ladybugdb, python3Packages.real-ladybug: init at 0.14.1
-Date: Fri, 13 Feb 2026 15:40:23 +0000
-Message-ID: <484447.c3897881772@nixpkgs.nixlore.dev>
-In-Reply-To: <484447@nixpkgs.nixlore.dev>
-References: <484447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clipman: init at 3.3.3
+Date: Fri, 13 Feb 2026 16:26:28 +0000
+Message-ID: <484357.rc2805039213@nixpkgs.nixlore.dev>
+In-Reply-To: <484357.patch.a57b91623200@nixpkgs.nixlore.dev>
+References: <484357@nixpkgs.nixlore.dev> <484357.patch.a57b91623200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447#issuecomment-3897881772
-X-GitHub-Login: hamidr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484357#discussion_r2805039213
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mana-byte Addressed both review items:
+> diff --git a/pkgs/development/python-modules/clipman/default.nix b/pkgs/development/python-modules/clipman/default.nix
 
-**Tests enabled** — Replaced `doCheck = false` with `pytestCheckHook`. 36 tests pass across 6 test files (`test_blob_parameter`, `test_database`, `test_dict`, `test_fsm`, `test_iteration`, `test_version`). Disabled test paths that require:
-- Dataset fixtures (`conn_db_readonly`/`conn_db_readwrite`) — `init_demo` path resolution fails in the sandbox
-- Optional dependencies (pandas, polars, pyarrow, torch_geometric)
-- Subprocess spawning with `build_dir`
-
-Also added `writableTmpDirAsHomeHook` per your suggestion.
-
-**Commits squashed** into the 3 requested commits.
+Why do you want to add me as the package maintainer?
