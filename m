@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> master.mint22
-Date: Fri, 13 Feb 2026 09:26:30 +0000
-Message-ID: <490022.closed.1770974790@nixpkgs.nixlore.dev>
-In-Reply-To: <490022@nixpkgs.nixlore.dev>
-References: <490022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.37.4 -> 1.38.0
+Date: Fri, 13 Feb 2026 09:27:17 +0000
+Message-ID: <489992.r3796068138@nixpkgs.nixlore.dev>
+In-Reply-To: <489992@nixpkgs.nixlore.dev>
+References: <489992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490022
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489992#pullrequestreview-3796068138
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>
