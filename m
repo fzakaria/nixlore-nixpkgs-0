@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencode: 1.1.59 -> 1.1.65
-Date: Fri, 13 Feb 2026 17:28:05 +0000
-Message-ID: <490052.merged.1771003685@nixpkgs.nixlore.dev>
-In-Reply-To: <490052@nixpkgs.nixlore.dev>
-References: <490052@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages package set removal
+Date: Fri, 13 Feb 2026 17:30:10 +0000
+Message-ID: <489959.c3898413321@nixpkgs.nixlore.dev>
+In-Reply-To: <489959@nixpkgs.nixlore.dev>
+References: <489959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489959#issuecomment-3898413321
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6729837d81b9ff5276e02793cb81a88a3e5100dc.
+See #490168 for `mpv-cheatsheet`. I still need to test it locally to double check that the plug-in isn't broken with the new packing process.
+
+EDIT: it's not working, see #490264 as an alternative.
