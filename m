@@ -1,19 +1,59 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] various: migrate ocaml packages to finalAttrs #4
-Date: Fri, 13 Feb 2026 15:00:22 +0000
-Message-ID: <482768.r3797752967@nixpkgs.nixlore.dev>
-In-Reply-To: <482768@nixpkgs.nixlore.dev>
-References: <482768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-source: init
+Date: Fri, 13 Feb 2026 18:58:48 +0000
+Message-ID: <482877.c3898846958@nixpkgs.nixlore.dev>
+In-Reply-To: <482877@nixpkgs.nixlore.dev>
+References: <482877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768#pullrequestreview-3797752967
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#issuecomment-3898846958
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Should be no change in output from what I can tell
+## `nixpkgs-review` result
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482877 --package dart-source --package flutter --package dart --package fvm --package flclash`
+Commit: `33c711cb95457ac1bba2acacc7a340bfe3599103`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- dart
+- dart-source
+- flclash
+- flclash.debug (flclash.debug.debug, flclash.debug.pubcache)
+- flclash.pubcache (flclash.pubcache.debug, flclash.pubcache.pubcache)
+- flutter
+- fvm
+- fvm.pubcache (fvm.pubcache.pubcache)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- dart
+- dart-source
+- flclash
+- flclash.debug (flclash.debug.debug, flclash.debug.pubcache)
+- flclash.pubcache (flclash.pubcache.debug, flclash.pubcache.pubcache)
+- flutter
+- fvm
+- fvm.pubcache (fvm.pubcache.pubcache)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- dart
+- flutter
+- fvm
+- fvm.pubcache (fvm.pubcache.pubcache)
