@@ -1,48 +1,60 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_33: 2.33.2 -> 2.33.3
-Date: Fri, 13 Feb 2026 18:11:41 +0000
-Message-ID: <490170.c3898606003@nixpkgs.nixlore.dev>
-In-Reply-To: <490170@nixpkgs.nixlore.dev>
-References: <490170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] python3Packages.triton: fix libcublas dlopen, python3Packages.triton.gpuCheck: skip failing tests
+Date: Fri, 13 Feb 2026 18:14:54 +0000
+Message-ID: <490181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490170#issuecomment-3898606003
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a manual backport of the following two PRs:
+- https://github.com/NixOS/nixpkgs/pull/488887
+- https://github.com/NixOS/nixpkgs/pull/489387
 
-Command: `nixpkgs-review pr 490170 --additional-package nixVersions.latest.tests`
-Commit: `d5eccb04b6e1fd7186a3d0dbb43403e619d402ca`
+It includes the following commits:
+- **python3Packages.triton: add GaetanLepage to maintainers**
+- **python3Packages.triton: fix libcublas dlopen**
+- **python3Packages.triton.gpuCheck: skip failing tests**
+- **python3Packages.triton.gpuCheck: skip flaky tests**
+
+Hydra failure: https://hydra.nixos-cuda.org/build/173360
+
+cc @NixOS/cuda-maintainers
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
-- nixVersions.latest (nixVersions.nix_2_33)
-- nixVersions.latest.dev (nixVersions.nix_2_33.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_33.doc)
-- nixVersions.latest.man (nixVersions.nix_2_33.man)
-- nixVersions.latest.tests.misc
-- nixVersions.latest.tests.nixi686
-- nixVersions.latest.tests.nixi686.dev
-- nixVersions.latest.tests.nixi686.doc
-- nixVersions.latest.tests.nixi686.man
-- nixVersions.latest.tests.nixpkgs-lib
-- nixVersions.latest.tests.pkg-config
-- nixVersions.latest.tests.simpleUefiSystemdBoot
-- nixVersions.latest.tests.srcVersion
-- nixVersions.latest.tests.upgrade
-- tests.lib-tests
+GitHub: https://github.com/NixOS/nixpkgs/pull/490181
+base-commit: d3f3b4fb9191d24687a9a4bcc2b00dd8fca370bc
