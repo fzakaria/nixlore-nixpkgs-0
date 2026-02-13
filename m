@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {awscli2, python3Packages.botocore}: replace vendored certs
-Date: Fri, 13 Feb 2026 13:35:43 +0000
-Message-ID: <490115.r3797335655@nixpkgs.nixlore.dev>
-In-Reply-To: <490115@nixpkgs.nixlore.dev>
-References: <490115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gerrit: 3.13.2 -> 3.13.3
+Date: Fri, 13 Feb 2026 13:37:39 +0000
+Message-ID: <490111.merged.1770989859@nixpkgs.nixlore.dev>
+In-Reply-To: <490111@nixpkgs.nixlore.dev>
+References: <490111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490115#pullrequestreview-3797335655
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490111
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2619 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into release-25.11 as 02afcbe3b65742179bd230565a1999ea2ffa1221.
