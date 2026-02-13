@@ -1,33 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "datosh" <datosh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.banacorn.agda-mode: 0.6.7 -> 0.6.8
-Date: Fri, 13 Feb 2026 11:28:52 +0000
-Message-ID: <490087.patch.36cf37b08f3f@nixpkgs.nixlore.dev>
-In-Reply-To: <490087@nixpkgs.nixlore.dev>
-References: <490087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: init at 0.4.1
+Date: Fri, 13 Feb 2026 11:34:53 +0000
+Message-ID: <490084.c3896709014@nixpkgs.nixlore.dev>
+In-Reply-To: <490084@nixpkgs.nixlore.dev>
+References: <490084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490087/commits/36cf37b08f3f6ba77aeb9a5af5fc29f5ef335b6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490084#issuecomment-3896709014
+X-GitHub-Login: datosh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested it on MacBook Pro M3 - works like charm:
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 33da92ae13aa..f835526452e4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -497,8 +497,8 @@ let
-         mktplcRef = {
-           publisher = "banacorn";
-           name = "agda-mode";
--          version = "0.6.7";
--          hash = "sha256-G8zAFEMM+fsndBjySkQpRlEj9+EGmMNTTI9AUIoMWR0=";
-+          version = "0.6.8";
-+          hash = "sha256-rMRajooaU3W2tHhM3rBsRS0i5Ppp137m9yW9eIqLPos=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/banacorn.agda-mode/changelog";
+```
+fabiankammel at Fabians-MacBook-Pro in ~/Code/nono
+› nono shell --allow-cwd --net-block
+
+  ▄█▄   nono v0.4.1
+ ▀▄^▄▀  - The opposite of yolo
+
+Capabilities:
+  Filesystem:
+    /Users/fabiankammel/Code/nono [read] (dir)
+  Network:
+    outbound: blocked
+
+Exit the shell with Ctrl-D or 'exit'.
+
+Applying Kernel sandbox protections.
+Sandbox active. Restrictions are now in effect.
+
+zsh: locking failed for /Users/fabiankammel/.zsh_history: operation not permitted: reading anyway
+fabiankammel@Fabians-MacBook-Pro nono % ls -la
+total 0
+drwxr-xr-x   2 fabiankammel  staff    64 Feb 13 12:27 .
+drwxr-xr-x@ 62 fabiankammel  staff  1984 Feb 13 12:27 ..
+fabiankammel@Fabians-MacBook-Pro nono % curl google.com
+curl: (6) Could not resolve host: google.com
+fabiankammel@Fabians-MacBook-Pro nono % curl 8.8.8.8
+curl: (7) Failed to connect to 8.8.8.8 port 80 after 2 ms: Couldn't connect to server
+fabiankammel@Fabians-MacBook-Pro nono %
+```
