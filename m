@@ -1,46 +1,45 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libultrahdr: Fix RISCV cross-compile
-Date: Fri, 13 Feb 2026 14:14:50 +0000
-Message-ID: <490122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libultrahdr: Fix RISCV cross-compile
+Date: Fri, 13 Feb 2026 14:14:51 +0000
+Message-ID: <490122.patch.d2e35ec95060@nixpkgs.nixlore.dev>
+In-Reply-To: <490122@nixpkgs.nixlore.dev>
+References: <490122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490122/commits/d2e35ec950601685c7308665ec7da6b835ccdce1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490122
-base-commit: d9e9c716402f018eb1bb4201f38b7a7c6bf1cb65
+ pkgs/by-name/li/libultrahdr/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libultrahdr/package.nix b/pkgs/by-name/li/libultrahdr/package.nix
+index 7097884d9fa8..2416feb1a6ae 100644
+--- a/pkgs/by-name/li/libultrahdr/package.nix
++++ b/pkgs/by-name/li/libultrahdr/package.nix
+@@ -55,14 +55,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "UHDR_BUILD_TESTS" true)
++    # Build disables install target in cross-compilation mode so
++    # cross-compilation would fail on NixOS. Force flag to false.
++    # See https://github.com/google/libultrahdr/blob/8cbc983d2f6c2171af5cbcdb8801102f83fe92ab/CMakeLists.txt#L153
++    (lib.cmakeBool "CMAKE_CROSSCOMPILING" false)
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+     ninja
+     pkg-config
+-    libjpeg
++  ];
++
++  buildInputs = [
+     gtest
++    libjpeg
+   ];
+ 
+   nativeCheckInputs = [
