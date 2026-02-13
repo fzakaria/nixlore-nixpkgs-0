@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opencode: 1.1.59 -> 1.1.65
-Date: Fri, 13 Feb 2026 16:46:13 +0000
-Message-ID: <490052.rc2805130325@nixpkgs.nixlore.dev>
-In-Reply-To: <490052.patch.7eb641036599@nixpkgs.nixlore.dev>
-References: <490052@nixpkgs.nixlore.dev> <490052.patch.7eb641036599@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 16:58:53 +0000
+Message-ID: <490052.rc2805185296@nixpkgs.nixlore.dev>
+In-Reply-To: <490052.rc2805130325@nixpkgs.nixlore.dev>
+References: <490052@nixpkgs.nixlore.dev> <490052.rc2805130325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052#discussion_r2805130325
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490052#discussion_r2805185296
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        graham33
 > +      DuskyElf
 
-Please, move this in a last commit named `opencode: add DuskyElf to maintainers`.
+alright, done. Thanks for informing
