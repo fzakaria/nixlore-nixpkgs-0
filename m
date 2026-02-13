@@ -1,29 +1,30 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] rPackages: CRAN and BioC update
-Date: Fri, 13 Feb 2026 06:12:54 +0000
-Message-ID: <490019.patch.9deca009e6dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] rPackages.pqsfinder: add missing dep
+Date: Fri, 13 Feb 2026 06:12:55 +0000
+Message-ID: <490019.patch.83dc01947377@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/9deca009e6dd5a431374f0b9cca26762b0064572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/83dc0194737703ac24ffe621fa9353c69266e386
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../r-modules/bioc-annotation-packages.json   |    27 +-
- .../r-modules/bioc-experiment-packages.json   |  1478 +-
- pkgs/development/r-modules/bioc-packages.json |  1218 +-
- pkgs/development/r-modules/cran-packages.json | 26992 +++++++++-------
- 4 files changed, 17422 insertions(+), 12293 deletions(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-[nixlore: this patch is 2473771 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.json b/pkgs/development/r-modules/bioc-annotation-packages.json
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
-diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9deca009e6dd5a431374f0b9cca26762b0064572.patch
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 928a6fda8aca..719f5d374256 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1120,6 +1120,7 @@ let
+     nat = [ pkgs.which ];
+     nat_templatebrains = [ pkgs.which ];
+     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
++    pqsfinder = [ pkgs.boost ];
+     bigmemory = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libuuid.dev ];
+     bayesWatch = [ pkgs.boost.dev ];
+     clustermq = [ pkgs.pkg-config ];
