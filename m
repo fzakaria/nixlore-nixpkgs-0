@@ -1,33 +1,30 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] rPackages.TreeDist: 2.11.1 -> 2.12.0
-Date: Fri, 13 Feb 2026 06:13:06 +0000
-Message-ID: <490019.patch.36aeb2b385d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] rPackages.fwtraits: fix build
+Date: Fri, 13 Feb 2026 06:13:07 +0000
+Message-ID: <490019.patch.dbd801decfb7@nixpkgs.nixlore.dev>
 In-Reply-To: <490019@nixpkgs.nixlore.dev>
 References: <490019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/36aeb2b385d90a33c09dbd858837fb4c83fcfd9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490019/commits/dbd801decfb7218ad67cbaa6871c7c4e492f65fc
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/cran-packages.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 8699d78a7f36..bc0122e6efe5 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -39159,8 +39159,8 @@
-     },
-     "TreeDist": {
-       "name": "TreeDist",
--      "version": "2.11.1",
--      "sha256": "1scr3fddgpwkg8x3av3x504kgmr2xcpy31cwi76p99v8rp0a0ik4",
-+      "version": "2.12.0",
-+      "sha256": "sha256-0wsJFWMrl2fJPaq1zqo9Ot8zTuiP+I0fXOOge7vQLWQ=",
-       "depends": ["Rcpp", "Rdpack", "TreeTools", "ape", "cli", "colorspace", "shiny", "shinyjs"]
-     },
-     "TreeMineR": {
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index def9c10c335e..e008932c694e 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1695,6 +1695,7 @@ let
+     "csodata"
+     "DiceView"
+     "facmodTS"
++    "fwtraits"
+     "gasanalyzer"
+     "margaret"
+     "MSnID"
