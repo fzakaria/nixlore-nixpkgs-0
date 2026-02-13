@@ -1,59 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-source: init
-Date: Fri, 13 Feb 2026 18:58:48 +0000
-Message-ID: <482877.c3898846958@nixpkgs.nixlore.dev>
-In-Reply-To: <482877@nixpkgs.nixlore.dev>
-References: <482877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smatch: 1.73 -> 1.74, fix `gcc-15` build
+Date: Fri, 13 Feb 2026 21:26:53 +0000
+Message-ID: <482799.r3799633808@nixpkgs.nixlore.dev>
+In-Reply-To: <482799@nixpkgs.nixlore.dev>
+References: <482799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#issuecomment-3898846958
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482799#pullrequestreview-3799633808
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482877 --package dart-source --package flutter --package dart --package fvm --package flclash`
-Commit: `33c711cb95457ac1bba2acacc7a340bfe3599103`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- dart
-- dart-source
-- flclash
-- flclash.debug (flclash.debug.debug, flclash.debug.pubcache)
-- flclash.pubcache (flclash.pubcache.debug, flclash.pubcache.pubcache)
-- flutter
-- fvm
-- fvm.pubcache (fvm.pubcache.pubcache)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- dart
-- dart-source
-- flclash
-- flclash.debug (flclash.debug.debug, flclash.debug.pubcache)
-- flclash.pubcache (flclash.pubcache.debug, flclash.pubcache.pubcache)
-- flutter
-- fvm
-- fvm.pubcache (fvm.pubcache.pubcache)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- dart
-- flutter
-- fvm
-- fvm.pubcache (fvm.pubcache.pubcache)
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
