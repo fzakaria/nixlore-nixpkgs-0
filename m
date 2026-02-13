@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheNarratorsFrevor" <TheNarratorsFrevor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mymake: 2.4.1 -> 2.4.2
-Date: Fri, 13 Feb 2026 14:19:42 +0000
-Message-ID: <490043.merged.1770992382@nixpkgs.nixlore.dev>
-In-Reply-To: <490043@nixpkgs.nixlore.dev>
-References: <490043@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Fri, 13 Feb 2026 14:22:11 +0000
+Message-ID: <489947.c3897492324@nixpkgs.nixlore.dev>
+In-Reply-To: <489947@nixpkgs.nixlore.dev>
+References: <489947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490043
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3897492324
+X-GitHub-Login: TheNarratorsFrevor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7458a87fba21f2974ac6aa6b256feff710a4c7ec.
+I pushed a pr to apply the patch suggested by @cmspam.
+#490123 
+
+It appears to work, but ideally this should be merged into the mainline nvidia-x11
