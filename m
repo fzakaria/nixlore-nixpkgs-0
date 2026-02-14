@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lm-eval: 0.4.10 -> 0.4.11
-Date: Sat, 14 Feb 2026 09:56:55 +0000
-Message-ID: <490341.patch.25c66b906f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <490341@nixpkgs.nixlore.dev>
-References: <490341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetui: 1.12.0 -> 1.12.1
+Date: Sat, 14 Feb 2026 09:58:40 +0000
+Message-ID: <490338.c3901609683@nixpkgs.nixlore.dev>
+In-Reply-To: <490338@nixpkgs.nixlore.dev>
+References: <490338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490341/commits/25c66b906f4ca9e32ee985185c0e71b809b193e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490338#issuecomment-3901609683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lm-eval/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Bot-wxt1221 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/lm-eval/default.nix b/pkgs/development/python-modules/lm-eval/default.nix
-index c1befc184c8d..fd52b4a2d262 100644
---- a/pkgs/development/python-modules/lm-eval/default.nix
-+++ b/pkgs/development/python-modules/lm-eval/default.nix
-@@ -54,14 +54,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lm-eval";
--  version = "0.4.10";
-+  version = "0.4.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EleutherAI";
-     repo = "lm-evaluation-harness";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+fVLpJ/wzFyQJkdlHTirTNrtWg7Vn26kU0OV4+oDJXA=";
-+    hash = "sha256-+zhZ+I+gzoF7g0xYvlPbZFcFy2PuFOgNTFLvbmdE1R0=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Bot-wxt1221 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Bot-wxt1221 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
