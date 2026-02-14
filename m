@@ -1,15 +1,28 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11 backport] nodejs_24: 24.13.0 -> 24.13.1
-Date: Sat, 14 Feb 2026 14:49:35 +0000
-Message-ID: <490405.merged.1771080575@nixpkgs.nixlore.dev>
-In-Reply-To: <490405@nixpkgs.nixlore.dev>
-References: <490405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.52.0 -> 1.52.1
+Date: Sat, 14 Feb 2026 14:50:25 +0000
+Message-ID: <490386.c3902021853@nixpkgs.nixlore.dev>
+In-Reply-To: <490386@nixpkgs.nixlore.dev>
+References: <490386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490405
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490386#issuecomment-3902021853
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f0de1029baa5be9ba315c74a85831ee051612af8.
+@aduh95 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
