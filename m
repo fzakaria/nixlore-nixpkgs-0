@@ -1,51 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] beamPackages.buildMix: move to fixed point builder and hooks
-Date: Fri, 13 Feb 2026 15:53:26 +0000
-Message-ID: <475224.c3897942090@nixpkgs.nixlore.dev>
+Date: Sat, 14 Feb 2026 01:16:04 +0000
+Message-ID: <475224.r3800391743@nixpkgs.nixlore.dev>
 In-Reply-To: <475224@nixpkgs.nixlore.dev>
 References: <475224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475224#issuecomment-3897942090
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475224#pullrequestreview-3800391743
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nothing to add on my end
 
-Command: `nixpkgs-review pr 475224`
-Commit: `9cbc309fb9fdc60e3773c0417c43600a363ec05e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 25 packages built:
-
-- akkoma
-- beam26Packages.beamCopySourceHook (beam27Packages.beamCopySourceHook, beam28Packages.beamCopySourceHook, beamMinimal26Packages.beamCopySourceHook, beamMinimal27Packages.beamCopySourceHook, beamMinimal28Packages.beamCopySourceHook)
-- beam26Packages.beamModuleInstallHook (beam27Packages.beamModuleInstallHook, beam28Packages.beamModuleInstallHook, beamMinimal26Packages.beamModuleInstallHook, beamMinimal27Packages.beamModuleInstallHook, beamMinimal28Packages.beamModuleInstallHook)
-- beam26Packages.ex_doc
-- beam26Packages.livebook
-- beam26Packages.mixAppConfigPatchHook (beam27Packages.mixAppConfigPatchHook, beam28Packages.mixAppConfigPatchHook, beamMinimal26Packages.mixAppConfigPatchHook, beamMinimal27Packages.mixAppConfigPatchHook, beamMinimal28Packages.mixAppConfigPatchHook)
-- beam26Packages.mixBuildDirHook (beam27Packages.mixBuildDirHook, beam28Packages.mixBuildDirHook, beamMinimal26Packages.mixBuildDirHook, beamMinimal27Packages.mixBuildDirHook, beamMinimal28Packages.mixBuildDirHook)
-- beam26Packages.mixCompileHook (beam27Packages.mixCompileHook, beam28Packages.mixCompileHook, beamMinimal26Packages.mixCompileHook, beamMinimal27Packages.mixCompileHook, beamMinimal28Packages.mixCompileHook)
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.livebook
-- beam28Packages.ex_doc
-- beam28Packages.livebook
-- beamMinimal26Packages.ex_doc
-- beamMinimal26Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- livebook (beamMinimal28Packages.livebook)
-- lexical
-- mobilizon
-- next-ls
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
