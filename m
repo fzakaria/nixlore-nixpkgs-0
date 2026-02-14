@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.37.4 -> 1.38.0
-Date: Sat, 14 Feb 2026 04:58:43 +0000
-Message-ID: <489992.c3900978316@nixpkgs.nixlore.dev>
-In-Reply-To: <489992@nixpkgs.nixlore.dev>
-References: <489992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2026-02-05 -> 11.7-unstable-2026-02-12
+Date: Sat, 14 Feb 2026 05:03:35 +0000
+Message-ID: <489914.merged.1771045415@nixpkgs.nixlore.dev>
+In-Reply-To: <489914@nixpkgs.nixlore.dev>
+References: <489914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489992#issuecomment-3900978316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489914
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MisileLab wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: MisileLab is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MisileLab is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 1584aa78070ab7ba8ce368140bd6e2685912c89e.
