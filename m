@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythia: 8.316 -> 8.317
-Date: Sat, 14 Feb 2026 12:55:50 +0000
-Message-ID: <490381.patch.08b506bf4c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <490381@nixpkgs.nixlore.dev>
-References: <490381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuxbox: init at 3.0.1
+Date: Sat, 14 Feb 2026 13:00:41 +0000
+Message-ID: <490382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490381/commits/08b506bf4c9b65c426291d31a82f9c6acd0057b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/pythia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# TuxBox
 
-diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index dc5a5d109908..88460017f792 100644
---- a/pkgs/development/libraries/physics/pythia/default.nix
-+++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pythia";
--  version = "8.316";
-+  version = "8.317";
- 
-   src = fetchurl {
-     url = "https://pythia.org/download/pythia83/pythia${
-       builtins.replaceStrings [ "." ] [ "" ] version
-     }.tgz";
--    sha256 = "sha256-HZkwGq/WiWtXQ17dc4UOU/No8AIaZHsSzyVYTXcxNIk=";
-+    sha256 = "sha256-GuVR0U2sSV3f5rNEeSA16+QQ/mxgBNRKM14Ozg50Wt8=";
-   };
- 
-   nativeBuildInputs = [ rsync ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+This pull request adds [TuxBox](https://github.com/AndyCappDev/tuxbox) - a Linux driver for TourBox devices - to nixpkgs.
+
+This packages is only manually tested since it requires TourBox hardware for proper testing.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490382
+base-commit: b5366ce7abde1c1b5ada92ab477ff9f2a97993a4
