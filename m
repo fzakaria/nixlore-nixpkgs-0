@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llguidance: 1.5.0 -> 1.5.1
-Date: Sat, 14 Feb 2026 12:13:51 +0000
-Message-ID: <490370.patch.e34b1819bf22@nixpkgs.nixlore.dev>
-In-Reply-To: <490370@nixpkgs.nixlore.dev>
-References: <490370@nixpkgs.nixlore.dev>
+Subject: Re: Forwardport (?!) to unstable: nodejs_24
+Date: Sat, 14 Feb 2026 12:16:00 +0000
+Message-ID: <490361.c3901808120@nixpkgs.nixlore.dev>
+In-Reply-To: <490361@nixpkgs.nixlore.dev>
+References: <490361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490370/commits/e34b1819bf221dcf579c3d1fa46de7717b6d3c86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490361#issuecomment-3901808120
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llguidance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llguidance/default.nix b/pkgs/development/python-modules/llguidance/default.nix
-index 2e230de812f3..1d5b7b4323cd 100644
---- a/pkgs/development/python-modules/llguidance/default.nix
-+++ b/pkgs/development/python-modules/llguidance/default.nix
-@@ -23,19 +23,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llguidance";
--  version = "1.5.0";
-+  version = "1.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "guidance-ai";
-     repo = "llguidance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dLX01+8R6SbirFda10dufhMxARSVIXj2y8xIj95Od7A=";
-+    hash = "sha256-z6idcnLyrjTo6p/Vk7yjk8q0XYn5tCJz4GsNrWb0UYk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-fmQ+A6spWUR0bY5LG+MGW9uTFmYJPQjx8tGxkFXttgc=";
-+    hash = "sha256-R8gX53RWrbo295/wXTZOWBpwSvyR5OqCWZhEf/E6LlE=";
-   };
- 
-   nativeBuildInputs = [
+Yeah I don't know how the web search works, I can't really help there. You should be able to find other issues dealing with the web search – or if not, open a new one. Closing this one as there's nothing to do on my side AFAIK.
