@@ -1,31 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] rke2*: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:27 +0000
-Message-ID: <490354.patch.dfa9f0245aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] tarsum: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:28 +0000
+Message-ID: <490354.patch.8730ce7b0e43@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/dfa9f0245aef416cf13ea325bc6dcb889e12f791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/8730ce7b0e437cd4a582afc5328f6fd6e61fa2e1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/rke2/builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/docker/tarsum.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
-index 68fe28b50075..bb2381c8f9a0 100644
---- a/pkgs/applications/networking/cluster/rke2/builder.nix
-+++ b/pkgs/applications/networking/cluster/rke2/builder.nix
-@@ -75,7 +75,7 @@ buildGoModule (finalAttrs: {
-   ];
+diff --git a/pkgs/build-support/docker/tarsum.nix b/pkgs/build-support/docker/tarsum.nix
+index 9358c571e94b..6c82fb8f4238 100644
+--- a/pkgs/build-support/docker/tarsum.nix
++++ b/pkgs/build-support/docker/tarsum.nix
+@@ -13,9 +13,11 @@ stdenv.mkDerivation {
  
-   # Passing boringcrypto to GOEXPERIMENT variable to build with goboring library
--  GOEXPERIMENT = "boringcrypto";
-+  env.GOEXPERIMENT = "boringcrypto";
+   dontUnpack = true;
  
-   # https://github.com/rancher/rke2/blob/104ddbf3de65ab5490aedff36df2332d503d90fe/scripts/build-binary#L27-L39
-   ldflags =
+-  CGO_ENABLED = 0;
+-  GOFLAGS = "-trimpath";
+-  GO111MODULE = "off";
++  env = {
++    CGO_ENABLED = 0;
++    GOFLAGS = "-trimpath";
++    GO111MODULE = "off";
++  };
+ 
+   buildPhase = ''
+     runHook preBuild
