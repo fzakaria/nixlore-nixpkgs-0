@@ -1,53 +1,34 @@
-From: "basicallygit" <basicallygit@users.noreply.github.com>
+From: "basicallygit" <91993321+basicallygit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nacrypt: init at 1.2.1
-Date: Sat, 14 Feb 2026 03:45:06 +0000
-Message-ID: <490286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add basicallygit
+Date: Sat, 14 Feb 2026 03:45:07 +0000
+Message-ID: <490286.patch.e1b4b085e071@nixpkgs.nixlore.dev>
+In-Reply-To: <490286@nixpkgs.nixlore.dev>
+References: <490286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490286/commits/e1b4b085e0710e4ea93cded976207545f37ec150
 X-GitHub-Login: basicallygit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/basicallygit/nacrypt
-
-Nacrypt is a simple & secure file encryption program intended for long-term confidentiality on potentially untrusted cloud storage or other media
-
-This PR adds nacrypt as a new package and adds myself to the maintainers list
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [X] Verified build and internal test suite (make test) with nix-build -A nacrypt
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490286
-base-commit: b72acc7dff52e381c0678c6e9be2bfa1b089a885
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 134ce9253d4e..b6eece7f84f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3005,6 +3005,11 @@
+     github = "joealsubash";
+     githubId = 98759349;
+   };
++  basicallygit = {
++    name = "basicallygit";
++    github = "basicallygit";
++    githubId = 91993321;
++  };
+   bastaynav = {
+     name = "Ivan Bastrakov";
+     email = "bastaynav@proton.me";
