@@ -1,51 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nnn:_5.1_=E2=86=92_5.2?=
-Date: Sat, 14 Feb 2026 08:46:47 +0000
-Message-ID: <490328.c3901456945@nixpkgs.nixlore.dev>
-In-Reply-To: <490328@nixpkgs.nixlore.dev>
-References: <490328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle: don't use `/tmp` as a temp directory
+Date: Sat, 14 Feb 2026 08:49:09 +0000
+Message-ID: <490281.c3901465374@nixpkgs.nixlore.dev>
+In-Reply-To: <490281@nixpkgs.nixlore.dev>
+References: <490281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490328#issuecomment-3901456945
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490281#issuecomment-3901465374
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > As a side note, what `nixpkgs-review` version are you using to build both `aarch64-darwin` and `x86_64-linux` at the same time? How does that work? Do you just run it on macOS and then cross compile the linux version or something? I'm curious.
+> 
+> x86-64-_darwin_, not x86_64-linux. So it can just run things "natively" through Rosetta. You can do that via. remote builders though, I used to do `nixpkgs-review --systems "aarch64-darwin x86_64-darwin aarch64-linux"` to test Linux with a VM I had running in the background, but eventually I got sick of the VM taking up RAM all the time.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 490328`
-Commit: [`b1f4e80518be5bd2c8d9e5ea045562d2cbd54c87`](https://github.com/NixOS/nixpkgs/commit/b1f4e80518be5bd2c8d9e5ea045562d2cbd54c87) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1f4e80518be5bd2c8d9e5ea045562d2cbd54c87..pull/490328/head))
-Merge: [`4d42c663066366b557af8cfed47b2e28c58b7c38`](https://github.com/NixOS/nixpkgs/commit/4d42c663066366b557af8cfed47b2e28c58b7c38)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22014400619
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nnn
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nnn
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nnn
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nnn
+Ah, oops, that's my mistake. But thank you! This will definitely help, though I reckon I'll avoid the vm on my poor little m2 macbook air...
