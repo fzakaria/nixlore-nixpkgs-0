@@ -1,42 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.torchio: 0.21.1 -> 0.21.2
-Date: Sat, 14 Feb 2026 19:08:24 +0000
-Message-ID: <490477.patch.39b677d6227b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.torchvision: 0.24.1 -> 0.25.0
+Date: Sat, 14 Feb 2026 19:08:25 +0000
+Message-ID: <490477.patch.b1e4d5a364e4@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/39b677d6227b2c1a59c5e96387a335269a7dd1f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/b1e4d5a364e4cecc7c4a25f1c79decedbb10e955
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TorchIO-project/torchio/blob/v0.21.2/CHANGELOG.md
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/torchio/default.nix | 4 ++--
+ pkgs/development/python-modules/torchvision/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
-index c6c1c3d2899a..7060b38a1a88 100644
---- a/pkgs/development/python-modules/torchio/default.nix
-+++ b/pkgs/development/python-modules/torchio/default.nix
-@@ -35,14 +35,14 @@
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index ce38cc74401c..372ac01463a1 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -28,7 +28,7 @@ let
+   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
  
- buildPythonPackage rec {
-   pname = "torchio";
--  version = "0.21.1";
-+  version = "0.21.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TorchIO-project";
-     repo = "torchio";
+   pname = "torchvision";
+-  version = "0.24.1";
++  version = "0.25.0";
+ in
+ buildPythonPackage.override { stdenv = torch.stdenv; } {
+   format = "setuptools";
+@@ -38,7 +38,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } {
+     owner = "pytorch";
+     repo = "vision";
      tag = "v${version}";
--    hash = "sha256-ut1uRak87J5b1bjLkupUB2HZEog8WVFwLMHNtNhmC4s=";
-+    hash = "sha256-HyhoF3F4EsJCOkWmoQkFqNsx8YbBsUFlQC+AggaXLXI=";
+-    hash = "sha256-ddJWD2xjoNAuyZIaZD7ctcuSQZ9lSUGExWCq1W5prI8=";
++    hash = "sha256-oktJHcT6T4f58pUO+HSBpbyS1ISH3zDlTsXQh6PcMy4=";
    };
  
-   build-system = [
+   nativeBuildInputs = [
