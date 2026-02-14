@@ -1,26 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b2sum: migrate to by-name and fix openmp usage
-Date: Fri, 13 Feb 2026 23:41:11 +0000
-Message-ID: <480181.rc2806524885@nixpkgs.nixlore.dev>
-In-Reply-To: <480181.patch.73c072c16807@nixpkgs.nixlore.dev>
-References: <480181@nixpkgs.nixlore.dev> <480181.patch.73c072c16807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.28.0 -> 4.x
+Date: Sat, 14 Feb 2026 18:22:58 +0000
+Message-ID: <480216.c3902316700@nixpkgs.nixlore.dev>
+In-Reply-To: <480216@nixpkgs.nixlore.dev>
+References: <480216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480181#discussion_r2806524885
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480216#issuecomment-3902316700
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/b2/b2sum/package.nix b/pkgs/by-name/b2/b2sum/package.nix
-> @@ -2,7 +2,7 @@
->    lib,
->    stdenv,
->    fetchFromGitHub,
-> -  openmp ? null,
-> +  llvmPackages ? null,
+The server still run but i can't install anything
 
-This is redundant.
-```suggestion
-  llvmPackages,
-```
+I don't know how i could be useful at this point
+
+Can you run the server ?
+
+If yes, can you download some model ?
+
+If yes, can you generate stuff with some downloaded model ?
+
+If yes, how did you do that ? What is your configuration ? What steps did you follow to generate stuff ?
