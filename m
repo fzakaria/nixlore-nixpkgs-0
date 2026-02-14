@@ -1,31 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.86.148 -> 1.87.186
-Date: Sat, 14 Feb 2026 03:29:33 +0000
-Message-ID: <490162.c3900626668@nixpkgs.nixlore.dev>
-In-Reply-To: <490162@nixpkgs.nixlore.dev>
-References: <490162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnreader: init at 1.0
+Date: Sat, 14 Feb 2026 03:30:31 +0000
+Message-ID: <490109.rc2806887575@nixpkgs.nixlore.dev>
+In-Reply-To: <490109.patch.065f20904fee@nixpkgs.nixlore.dev>
+References: <490109@nixpkgs.nixlore.dev> <490109.patch.065f20904fee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490162#issuecomment-3900626668
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490109#discussion_r2806887575
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@buckley310 wants to merge this PR.
+> diff --git a/pkgs/by-name/ln/lnreader/package.nix b/pkgs/by-name/ln/lnreader/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "lnreader";
+> +  version = "1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Yujonpradhananga";
+> +    repo = "CLI-PDF-EPUB-reader";
+> +    rev = "version";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: buckley310 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: buckley310 is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+This is an unversioned tag. As we have no idea what version this is actually meant to map to, this cannot be added to Nixpkgs.
