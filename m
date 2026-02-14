@@ -1,63 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.tt-tools-common: 1.4.28 -> 1.6.0
+Subject: [PATCH 0/3] nodePackages.coc-{go,tsserver}: drop
 Date: Sat, 14 Feb 2026 19:06:38 +0000
-Message-ID: <490474.patch.995663683742@nixpkgs.nixlore.dev>
-In-Reply-To: <490474@nixpkgs.nixlore.dev>
-References: <490474@nixpkgs.nixlore.dev>
+Message-ID: <490476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/9956636837428c6a6f68873f8c214629ab765f39
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490476
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit was automatically generated using update-python-libraries.
----
- .../development/python-modules/tt-tools-common/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Basically the 2nd part of #489984, actually dropping these from the `nodePackages` set.
 
-diff --git a/pkgs/development/python-modules/tt-tools-common/default.nix b/pkgs/development/python-modules/tt-tools-common/default.nix
-index bdff5a7aa6ee..f2f3914e87b5 100644
---- a/pkgs/development/python-modules/tt-tools-common/default.nix
-+++ b/pkgs/development/python-modules/tt-tools-common/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   fetchFromGitHub,
-   setuptools,
-   distro,
-@@ -11,20 +10,21 @@
-   rich,
-   textual,
-   requests,
-+  tomli,
-   tqdm,
-   pydantic,
-   setuptools-scm,
- }:
- buildPythonPackage rec {
-   pname = "tt-tools-common";
--  version = "1.4.28";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "tt-tools-common";
-     tag = "v${version}";
--    hash = "sha256-L7MYrzQXb0LakQCx5CMlgTo0EjBoLLKC8u38eXksvoo=";
-+    hash = "sha256-xy1UxETmuuqDmZYf67+qx8Yr8tWQ6VKmjb3md8IaInE=";
-   };
- 
-   build-system = [
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-     rich
-     textual
-     requests
-+    tomli
-     tqdm
-     pydantic
-   ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490476
+base-commit: 963f784f6d3762a8c2880b7e96e0b1287e88e551
