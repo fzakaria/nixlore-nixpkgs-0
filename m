@@ -1,46 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] treewide: move env variable(s) into env for structuredAttrs (D-E)
-Date: Sat, 14 Feb 2026 12:44:07 +0000
-Message-ID: <490379@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] browserpass: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 12:44:08 +0000
+Message-ID: <490379.patch.5b4c0603b1e7@nixpkgs.nixlore.dev>
+In-Reply-To: <490379@nixpkgs.nixlore.dev>
+References: <490379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/5b4c0603b1e74033cf29607a175fa36a09c844c5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490379
-base-commit: 16353086a8a444ecf521b69e75234e5515f47db5
+ pkgs/by-name/br/browserpass/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/br/browserpass/package.nix b/pkgs/by-name/br/browserpass/package.nix
+index 3e7f17629ed2..24138be165e7 100644
+--- a/pkgs/by-name/br/browserpass/package.nix
++++ b/pkgs/by-name/br/browserpass/package.nix
+@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
+     sed -i -e 's/INSTALL =.*/INSTALL = install/' Makefile
+   '';
+ 
+-  DESTDIR = placeholder "out";
++  env.DESTDIR = placeholder "out";
+ 
+   postConfigure = ''
+     make configure
