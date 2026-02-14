@@ -1,42 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.unstructured-inference: 1.1.4 -> 1.1.7
-Date: Sat, 14 Feb 2026 19:07:03 +0000
-Message-ID: <490474.patch.751b49ae22fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.unstructured: 0.18.27 -> 0.18.28
+Date: Sat, 14 Feb 2026 19:07:04 +0000
+Message-ID: <490474.patch.dd48aa5a9d8f@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/751b49ae22fe98d2c0fa1bb21b043a92b12ae878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/dd48aa5a9d8fe761a112d7685e06a97d92861d2a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Unstructured-IO/unstructured-inference/blob/1.1.7/CHANGELOG.md
+https://github.com/Unstructured-IO/unstructured/blob/0.18.28/CHANGELOG.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/unstructured-inference/default.nix         | 4 ++--
+ pkgs/development/python-modules/unstructured/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unstructured-inference/default.nix b/pkgs/development/python-modules/unstructured-inference/default.nix
-index 443d93f4a95c..dc9162b7732a 100644
---- a/pkgs/development/python-modules/unstructured-inference/default.nix
-+++ b/pkgs/development/python-modules/unstructured-inference/default.nix
-@@ -27,14 +27,14 @@
- 
+diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
+index 9d811ac4b06f..f0c64e7ac4d6 100644
+--- a/pkgs/development/python-modules/unstructured/default.nix
++++ b/pkgs/development/python-modules/unstructured/default.nix
+@@ -116,7 +116,7 @@
+   grpcio,
+ }:
+ let
+-  version = "0.18.27";
++  version = "0.18.28";
+ in
  buildPythonPackage rec {
-   pname = "unstructured-inference";
--  version = "1.1.4";
-+  version = "1.1.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+   pname = "unstructured";
+@@ -127,7 +127,7 @@ buildPythonPackage rec {
      owner = "Unstructured-IO";
-     repo = "unstructured-inference";
+     repo = "unstructured";
      tag = version;
--    hash = "sha256-2yLBP2FNEn3tQV63qtlpz6mMjE4rsDr3JItYnpIU3iM=";
-+    hash = "sha256-RY+acfyAGP2r8axfifQkTSkbwkrZ0u6KvFwds24IkMc=";
+-    hash = "sha256-QPCnMDKk10AeiMRNFMRekvSdqKoAyCJmwMnr9qJIzmg=";
++    hash = "sha256-zs7T52SkC9PDnx0O/XChHMfnRnPwbbOz8/8ea3jyjNA=";
    };
  
    build-system = [ setuptools ];
