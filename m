@@ -1,28 +1,15 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: 1.16.0 -> 1.17.4
-Date: Sat, 14 Feb 2026 13:40:46 +0000
-Message-ID: <490366.c3901932117@nixpkgs.nixlore.dev>
-In-Reply-To: <490366@nixpkgs.nixlore.dev>
-References: <490366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-02-07 -> 0-unstable-2026-02-14
+Date: Sat, 14 Feb 2026 13:43:34 +0000
+Message-ID: <490378.merged.1771076614@nixpkgs.nixlore.dev>
+In-Reply-To: <490378@nixpkgs.nixlore.dev>
+References: <490378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490366#issuecomment-3901932117
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490378
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490366`
-Commit: `98344ffcced4ac4723260aa0751f9d7817e4e9a0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mailspring
-- unigine-superposition
+Merged into master as 828d146299e99355c87482305f77d7f7e2eb5f47.
