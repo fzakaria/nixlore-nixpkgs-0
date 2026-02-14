@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] chatd: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 12:44:13 +0000
-Message-ID: <490379.patch.b28bef2165b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] diffuse: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 12:44:14 +0000
+Message-ID: <490379.patch.6afc86823947@nixpkgs.nixlore.dev>
 In-Reply-To: <490379@nixpkgs.nixlore.dev>
 References: <490379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/b28bef2165b17225170f220cef17e9d805abb29a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/6afc8682394741381bb9d7657f22d08d5aab3ddc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chatd/package.nix | 2 +-
+ pkgs/by-name/di/diffuse/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
-index 70e5ba36afeb..5a7a52e44a68 100644
---- a/pkgs/by-name/ch/chatd/package.nix
-+++ b/pkgs/by-name/ch/chatd/package.nix
-@@ -24,7 +24,7 @@ buildNpmPackage rec {
-   };
+diff --git a/pkgs/by-name/di/diffuse/package.nix b/pkgs/by-name/di/diffuse/package.nix
+index 8b5bf717ac97..d241ed6d1cf0 100644
+--- a/pkgs/by-name/di/diffuse/package.nix
++++ b/pkgs/by-name/di/diffuse/package.nix
+@@ -58,7 +58,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   ];
  
-   makeCacheWritable = true; # sharp tries to build stuff in node_modules
--  ELECTRON_SKIP_BINARY_DOWNLOAD = true;
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+   # to avoid running gtk-update-icon-cache, update-desktop-database and glib-compile-schemas
+-  DESTDIR = "/";
++  env.DESTDIR = "/";
  
-   npmDepsHash = "sha256-jvGvhgNhY+wz/DFS7NDtmzKXbhHbNF3i0qVQoFFeB0M=";
- 
+   makeWrapperArgs = [
+     "--prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share"
