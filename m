@@ -1,2465 +1,357 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] uniscribe: 1.7.0 -> 1.12.0
-Date: Sat, 14 Feb 2026 15:28:01 +0000
-Message-ID: <490421.patch.978626aae82a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] license_finder: migrate to by-name
+Date: Sat, 14 Feb 2026 15:28:02 +0000
+Message-ID: <490421.patch.3fd6b37139a6@nixpkgs.nixlore.dev>
 In-Reply-To: <490421@nixpkgs.nixlore.dev>
 References: <490421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490421/commits/978626aae82a6fa812cdb0c215b6636b8a8edc8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490421/commits/3fd6b37139a61c330c15ea8f4bab1d67bc10486c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/uniscribe/Gemfile.lock |   42 +-
- pkgs/by-name/un/uniscribe/gemset.nix   | 2290 +-----------------------
- 2 files changed, 55 insertions(+), 2277 deletions(-)
+ pkgs/by-name/li/license_finder/Gemfile        |  2 +
+ pkgs/by-name/li/license_finder/Gemfile.lock   | 26 ++++++
+ pkgs/by-name/li/license_finder/gemset.nix     | 80 +++++++++++++++++++
+ pkgs/by-name/li/license_finder/package.nix    | 23 ++++++
+ pkgs/development/tools/license_finder/Gemfile |  2 -
+ .../tools/license_finder/Gemfile.lock         | 26 ------
+ .../tools/license_finder/default.nix          | 23 ------
+ .../tools/license_finder/gemset.nix           | 80 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 9 files changed, 131 insertions(+), 133 deletions(-)
+ create mode 100644 pkgs/by-name/li/license_finder/Gemfile
+ create mode 100644 pkgs/by-name/li/license_finder/Gemfile.lock
+ create mode 100644 pkgs/by-name/li/license_finder/gemset.nix
+ create mode 100644 pkgs/by-name/li/license_finder/package.nix
+ delete mode 100644 pkgs/development/tools/license_finder/Gemfile
+ delete mode 100644 pkgs/development/tools/license_finder/Gemfile.lock
+ delete mode 100644 pkgs/development/tools/license_finder/default.nix
+ delete mode 100644 pkgs/development/tools/license_finder/gemset.nix
 
-diff --git a/pkgs/by-name/un/uniscribe/Gemfile.lock b/pkgs/by-name/un/uniscribe/Gemfile.lock
-index ee6dc316669c..9f1575f5f920 100644
---- a/pkgs/by-name/un/uniscribe/Gemfile.lock
-+++ b/pkgs/by-name/un/uniscribe/Gemfile.lock
-@@ -1,31 +1,31 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    characteristics (1.4.0)
--      unicode-categories (~> 1.7)
--    paint (2.2.1)
-+    characteristics (1.8.0)
-+      unicode-categories (~> 1.11)
-+    paint (2.3.0)
-     rationalist (2.0.1)
--    symbolify (1.4.0)
-+    symbolify (1.4.1)
-       characteristics (>= 0.8, < 2.0)
--    unicode-categories (1.7.0)
--    unicode-display_width (2.1.0)
--    unicode-emoji (2.9.0)
--      unicode-version (~> 1.0)
--    unicode-name (1.10.0)
--      unicode-types (~> 1.7)
--    unicode-sequence_name (1.10.0)
--    unicode-types (1.7.0)
--    unicode-version (1.1.0)
--    uniscribe (1.7.0)
--      characteristics (~> 1.4)
-+    unicode-categories (1.11.0)
-+    unicode-display_width (3.2.0)
-+      unicode-emoji (~> 4.1)
-+    unicode-emoji (4.2.0)
-+    unicode-name (1.14.0)
-+      unicode-types (~> 1.11)
-+    unicode-sequence_name (1.16.0)
-+    unicode-types (1.11.0)
-+    unicode-version (1.6.0)
-+    uniscribe (1.12.0)
-+      characteristics (~> 1.8)
-       paint (>= 0.9, < 3.0)
-       rationalist (~> 2.0, >= 2.0.1)
-       symbolify (~> 1.4)
--      unicode-display_width (~> 2.1)
--      unicode-emoji (~> 2.9)
--      unicode-name (~> 1.10)
--      unicode-sequence_name (~> 1.10)
--      unicode-version (~> 1.1)
-+      unicode-display_width (~> 3.2)
-+      unicode-emoji (~> 4.1)
-+      unicode-name (~> 1.14)
-+      unicode-sequence_name (~> 1.16)
-+      unicode-version (~> 1.4)
- 
- PLATFORMS
-   ruby
-@@ -34,4 +34,4 @@ DEPENDENCIES
-   uniscribe
- 
- BUNDLED WITH
+diff --git a/pkgs/by-name/li/license_finder/Gemfile b/pkgs/by-name/li/license_finder/Gemfile
+new file mode 100644
+index 000000000000..0a936674240b
+--- /dev/null
++++ b/pkgs/by-name/li/license_finder/Gemfile
+@@ -0,0 +1,2 @@
++source 'https://rubygems.org'
++gem 'license_finder'
+diff --git a/pkgs/by-name/li/license_finder/Gemfile.lock b/pkgs/by-name/li/license_finder/Gemfile.lock
+new file mode 100644
+index 000000000000..9adea6fc73ff
+--- /dev/null
++++ b/pkgs/by-name/li/license_finder/Gemfile.lock
+@@ -0,0 +1,26 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    license_finder (7.0.1)
++      bundler
++      rubyzip (>= 1, < 3)
++      thor (~> 1.2)
++      tomlrb (>= 1.3, < 2.1)
++      with_env (= 1.1.0)
++      xml-simple (~> 1.1.9)
++    rexml (3.2.5)
++    rubyzip (2.3.2)
++    thor (1.2.1)
++    tomlrb (2.0.1)
++    with_env (1.1.0)
++    xml-simple (1.1.9)
++      rexml
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  license_finder
++
++BUNDLED WITH
++   2.1.4
+diff --git a/pkgs/by-name/li/license_finder/gemset.nix b/pkgs/by-name/li/license_finder/gemset.nix
+new file mode 100644
+index 000000000000..fad868d54e4a
+--- /dev/null
++++ b/pkgs/by-name/li/license_finder/gemset.nix
+@@ -0,0 +1,80 @@
++{
++  license_finder = {
++    dependencies = [
++      "rubyzip"
++      "thor"
++      "tomlrb"
++      "with_env"
++      "xml-simple"
++    ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0sig4ifxzvcz3fwjnz93dpv61v6sxpmlknj5f8n112ragrbcj8hb";
++      type = "gem";
++    };
++    version = "7.0.1";
++  };
++  rexml = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
++      type = "gem";
++    };
++    version = "3.2.5";
++  };
++  rubyzip = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0grps9197qyxakbpw02pda59v45lfgbgiyw48i0mq9f2bn9y6mrz";
++      type = "gem";
++    };
++    version = "2.3.2";
++  };
++  thor = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0inl77jh4ia03jw3iqm5ipr76ghal3hyjrd6r8zqsswwvi9j2xdi";
++      type = "gem";
++    };
++    version = "1.2.1";
++  };
++  tomlrb = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0a83cb5xpyzlr651d46rk5xgq37s46hs9nfqy9baawzs31hm9k2g";
++      type = "gem";
++    };
++    version = "2.0.1";
++  };
++  with_env = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "1r5ns064mbb99hf1dyxsk9183hznc5i7mn3bi86zka6dlvqf9csh";
++      type = "gem";
++    };
++    version = "1.1.0";
++  };
++  xml-simple = {
++    dependencies = [ "rexml" ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0pb9plyl71mdbjr4kllfy53qx6g68ryxblmnq9dilvy837jk24fj";
++      type = "gem";
++    };
++    version = "1.1.9";
++  };
++}
+diff --git a/pkgs/by-name/li/license_finder/package.nix b/pkgs/by-name/li/license_finder/package.nix
+new file mode 100644
+index 000000000000..2b3247c504df
+--- /dev/null
++++ b/pkgs/by-name/li/license_finder/package.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  bundlerEnv,
++  bundlerUpdateScript,
++  ruby,
++}:
++
++bundlerEnv {
++  pname = "license_finder";
++
++  inherit ruby;
++  gemdir = ./.;
++
++  passthru.updateScript = bundlerUpdateScript "license_finder";
++
++  meta = {
++    description = "Find licenses for your project's dependencies";
++    homepage = "https://github.com/pivotal/licensefinder";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/tools/license_finder/Gemfile b/pkgs/development/tools/license_finder/Gemfile
+deleted file mode 100644
+index 0a936674240b..000000000000
+--- a/pkgs/development/tools/license_finder/Gemfile
++++ /dev/null
+@@ -1,2 +0,0 @@
+-source 'https://rubygems.org'
+-gem 'license_finder'
+diff --git a/pkgs/development/tools/license_finder/Gemfile.lock b/pkgs/development/tools/license_finder/Gemfile.lock
+deleted file mode 100644
+index 9adea6fc73ff..000000000000
+--- a/pkgs/development/tools/license_finder/Gemfile.lock
++++ /dev/null
+@@ -1,26 +0,0 @@
+-GEM
+-  remote: https://rubygems.org/
+-  specs:
+-    license_finder (7.0.1)
+-      bundler
+-      rubyzip (>= 1, < 3)
+-      thor (~> 1.2)
+-      tomlrb (>= 1.3, < 2.1)
+-      with_env (= 1.1.0)
+-      xml-simple (~> 1.1.9)
+-    rexml (3.2.5)
+-    rubyzip (2.3.2)
+-    thor (1.2.1)
+-    tomlrb (2.0.1)
+-    with_env (1.1.0)
+-    xml-simple (1.1.9)
+-      rexml
+-
+-PLATFORMS
+-  ruby
+-
+-DEPENDENCIES
+-  license_finder
+-
+-BUNDLED WITH
 -   2.1.4
-+   2.7.2
-diff --git a/pkgs/by-name/un/uniscribe/gemset.nix b/pkgs/by-name/un/uniscribe/gemset.nix
-index cdd0cb20b083..14d0034e71ce 100644
---- a/pkgs/by-name/un/uniscribe/gemset.nix
-+++ b/pkgs/by-name/un/uniscribe/gemset.nix
-@@ -2,633 +2,27 @@
-   characteristics = {
-     dependencies = [ "unicode-categories" ];
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
+diff --git a/pkgs/development/tools/license_finder/default.nix b/pkgs/development/tools/license_finder/default.nix
+deleted file mode 100644
+index 2b3247c504df..000000000000
+--- a/pkgs/development/tools/license_finder/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  lib,
+-  bundlerEnv,
+-  bundlerUpdateScript,
+-  ruby,
+-}:
+-
+-bundlerEnv {
+-  pname = "license_finder";
+-
+-  inherit ruby;
+-  gemdir = ./.;
+-
+-  passthru.updateScript = bundlerUpdateScript "license_finder";
+-
+-  meta = {
+-    description = "Find licenses for your project's dependencies";
+-    homepage = "https://github.com/pivotal/licensefinder";
+-    license = lib.licenses.mit;
+-    maintainers = [ ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/tools/license_finder/gemset.nix b/pkgs/development/tools/license_finder/gemset.nix
+deleted file mode 100644
+index fad868d54e4a..000000000000
+--- a/pkgs/development/tools/license_finder/gemset.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{
+-  license_finder = {
+-    dependencies = [
+-      "rubyzip"
+-      "thor"
+-      "tomlrb"
+-      "with_env"
+-      "xml-simple"
 -    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1zhgx2h89kfm1xdgfw78vyw6mgwca1nqd67hk13pfz8ffkig2ziq";
-+      sha256 = "1xqqdfpmnsx9q866y4wjf64giz0lr7dm8sqfbdqq3vmjkzlvsgzc";
-       type = "gem";
-     };
--    version = "1.4.0";
-+    version = "1.8.0";
-   };
-   paint = {
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "01fhvxdaqngldqa7r0jgnskr4iv2x2i0n3z28za8j4qszpvlcb7x";
-+      sha256 = "1r9vx3wcx0x2xqlh6zqc81wcsn9qjw3xprcsv5drsq9q80z64z9j";
-       type = "gem";
-     };
--    version = "2.2.1";
-+    version = "2.3.0";
-   };
-   rationalist = {
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
-       sha256 = "1zydr81pc63m7i5f5s51ryksv3g2qya5pd42s09v9ixk3fddpxgi";
-@@ -639,1701 +33,85 @@
-   symbolify = {
-     dependencies = [ "characteristics" ];
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0cjalbjgw50bwna2gyjczx42nszifslijy43bmiahn4dw76jz653";
-+      sha256 = "0l99q8ahdkzc5z6lfn0gfann7s9gqgc8i1bzh371dmg00hbypbk0";
-       type = "gem";
-     };
--    version = "1.4.0";
-+    version = "1.4.1";
-   };
-   unicode-categories = {
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0prakys8s56hh56q2r4gm2iigq9wk4ywwpv9ywcyi4xr9k2pliy3";
-+      sha256 = "134zc7bzxyy26l4pqsvxrmldcazh11ya1q6fjxnlv4rd2r1v8czz";
-       type = "gem";
-     };
--    version = "1.7.0";
-+    version = "1.11.0";
-   };
-   unicode-display_width = {
-+    dependencies = [ "unicode-emoji" ];
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0csjm9shhfik0ci9mgimb7hf3xgh7nx45rkd9rzgdz6vkwr8rzxn";
-+      sha256 = "0hiwhnqpq271xqari6mg996fgjps42sffm9cpk6ljn8sd2srdp8c";
-       type = "gem";
-     };
--    version = "2.1.0";
-+    version = "3.2.0";
-   };
-   unicode-emoji = {
--    dependencies = [ "unicode-version" ];
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0fvm7z6s9nipbwsq4xqqz443g3x5lwkcpg7iwqxs9x43dd9r8h77";
-+      sha256 = "03zqn207zypycbz5m9mn7ym763wgpk7hcqbkpx02wrbm1wank7ji";
-       type = "gem";
-     };
--    version = "2.9.0";
-+    version = "4.2.0";
-   };
-   unicode-name = {
-     dependencies = [ "unicode-types" ];
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "18ly2yy1jbdcvxgfyn2n17c2v54n9llzvr7klbfhy285lz1ylkdd";
-+      sha256 = "1pfvpq5v2pf164sfafx764rby3spg202wisws258qx03npgdql5k";
-       type = "gem";
-     };
--    version = "1.10.0";
-+    version = "1.14.0";
-   };
-   unicode-sequence_name = {
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1fm57j4yplfsdq5pyxdp7pgp5adisdh8hr1dgvr5g1x076bvis16";
-+      sha256 = "1kg1gw4wvp39whkc4p1fbfysljvms4nbyjaspbidyxjcf847x7s1";
-       type = "gem";
-     };
--    version = "1.10.0";
-+    version = "1.16.0";
-   };
-   unicode-types = {
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0qrbvx01v1x931czvrng0hvlhyb1bwa3mnq008lq5w75ldrpyiis";
-+      sha256 = "1ybns4spibnw11am52h7bx7bnl9sp7mpw7j7hndsh3r6fc921lc1";
-       type = "gem";
-     };
--    version = "1.7.0";
-+    version = "1.11.0";
-   };
-   unicode-version = {
-     groups = [ "default" ];
--    platforms = [
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.8";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "1.9";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.0";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.1";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.2";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.3";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.4";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.5";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "maglev";
--        version = "2.6";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--      }
--      {
--        engine = "rbx";
--        version = "1.8";
--      }
--      {
--        engine = "rbx";
--        version = "1.9";
--      }
--      {
--        engine = "rbx";
--        version = "2.0";
--      }
--      {
--        engine = "rbx";
--        version = "2.1";
--      }
--      {
--        engine = "rbx";
--        version = "2.2";
--      }
--      {
--        engine = "rbx";
--        version = "2.3";
--      }
--      {
--        engine = "rbx";
--        version = "2.4";
--      }
--      {
--        engine = "rbx";
--        version = "2.5";
--      }
--      {
--        engine = "rbx";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.8";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "1.9";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.0";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.1";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.2";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.3";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.4";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.5";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--      {
--        engine = "ruby";
--        version = "2.6";
--      }
--    ];
-+    platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0isqdyqix8gh2xkpy9ab7bhwwz4nc7zrv49l0kb0hqd7n3ip9zmg";
-+      sha256 = "0q2dy0vq6gd4x3lg9h09qv0fvafh7n227kiqbv9a74qiwcqiaxr7";
-       type = "gem";
-     };
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0sig4ifxzvcz3fwjnz93dpv61v6sxpmlknj5f8n112ragrbcj8hb";
+-      type = "gem";
+-    };
+-    version = "7.0.1";
+-  };
+-  rexml = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
+-      type = "gem";
+-    };
+-    version = "3.2.5";
+-  };
+-  rubyzip = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0grps9197qyxakbpw02pda59v45lfgbgiyw48i0mq9f2bn9y6mrz";
+-      type = "gem";
+-    };
+-    version = "2.3.2";
+-  };
+-  thor = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0inl77jh4ia03jw3iqm5ipr76ghal3hyjrd6r8zqsswwvi9j2xdi";
+-      type = "gem";
+-    };
+-    version = "1.2.1";
+-  };
+-  tomlrb = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0a83cb5xpyzlr651d46rk5xgq37s46hs9nfqy9baawzs31hm9k2g";
+-      type = "gem";
+-    };
+-    version = "2.0.1";
+-  };
+-  with_env = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "1r5ns064mbb99hf1dyxsk9183hznc5i7mn3bi86zka6dlvqf9csh";
+-      type = "gem";
+-    };
 -    version = "1.1.0";
-+    version = "1.6.0";
-   };
-   uniscribe = {
-     dependencies = [
-@@ -2351,9 +129,9 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0k66h24waqy51yfqkb1iish0kc3ky85h51dikzdhk6i51q2vrx7i";
-+      sha256 = "01w3j7spn5qrwzgfin4vbq6z80zdx78p048z50vhr5zwsgryi18d";
-       type = "gem";
-     };
--    version = "1.7.0";
-+    version = "1.12.0";
-   };
- }
+-  };
+-  xml-simple = {
+-    dependencies = [ "rexml" ];
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0pb9plyl71mdbjr4kllfy53qx6g68ryxblmnq9dilvy837jk24fj";
+-      type = "gem";
+-    };
+-    version = "1.1.9";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9aa1b9aca8b9..7f7c0c80be67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5831,8 +5831,6 @@ with pkgs;
+ 
+   edb = libsForQt5.callPackage ../development/tools/misc/edb { };
+ 
+-  license_finder = callPackage ../development/tools/license_finder { };
+-
+   # NOTE: Override and set useIcon = false to use Awk instead of Icon.
+   fffuu = haskell.lib.compose.justStaticExecutables (
+     haskellPackages.callPackage ../tools/misc/fffuu { }
