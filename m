@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] leptonica: 1.85.0 -> 1.87.0
-Date: Sat, 14 Feb 2026 05:37:32 +0000
-Message-ID: <445211.c3901145324@nixpkgs.nixlore.dev>
+Date: Sat, 14 Feb 2026 05:52:55 +0000
+Message-ID: <445211.c3901179837@nixpkgs.nixlore.dev>
 In-Reply-To: <445211@nixpkgs.nixlore.dev>
 References: <445211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445211#issuecomment-3901145324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445211#issuecomment-3901179837
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,27 +27,14 @@ Commit: `31a42f9c03985b025bbae91a6663d5ac548020ee`
 - gImageReader
 - gImageReader-qt
 
-  :x: 16 packages failed to build:
+  :x: 2 packages failed to build:
 
-- almanah
-- evolution
-- evolution-ews
-- evolution.man
-- evolutionWithPlugins
-- python313Packages.tesserocr
-- python313Packages.tesserocr.dist
-- python314Packages.tesserocr
-- python314Packages.tesserocr.dist
-- spamassassin
-- spamassassin.devdoc
 - termpdfpy
 - termpdfpy.dist
-- weblate
-- weblate.dist
-- weblate.static
 
-  :white_check_mark: 151 packages built:
+  :white_check_mark: 165 packages built:
 
+- almanah
 - apvlv
 - arcan
 - arcan-all-wrapped
@@ -67,6 +54,10 @@ Commit: `31a42f9c03985b025bbae91a6663d5ac548020ee`
 - cosmic-reader
 - crow-translate
 - durden-wrapped
+- evolution
+- evolution-ews
+- evolution.man
+- evolutionWithPlugins
 - gnome-frog
 - gradia
 - gscan2pdf
@@ -146,6 +137,8 @@ Commit: `31a42f9c03985b025bbae91a6663d5ac548020ee`
 - python313Packages.pytikz-allefeld.dist
 - python313Packages.svgdigitizer
 - python313Packages.svgdigitizer.dist
+- python313Packages.tesserocr
+- python313Packages.tesserocr.dist
 - python313Packages.unstructured-inference
 - python313Packages.unstructured-inference.dist
 - python313Packages.videocr
@@ -181,12 +174,16 @@ Commit: `31a42f9c03985b025bbae91a6663d5ac548020ee`
 - python314Packages.pytesseract.dist
 - python314Packages.pytikz-allefeld
 - python314Packages.pytikz-allefeld.dist
+- python314Packages.tesserocr
+- python314Packages.tesserocr.dist
 - python314Packages.unstructured-inference
 - python314Packages.unstructured-inference.dist
 - python314Packages.videocr
 - python314Packages.videocr.dist
 - qt-box-editor
 - rlama
+- spamassassin
+- spamassassin.devdoc
 - subtitleedit
 - tesseract (tesseract5)
 - tesseract3
@@ -196,76 +193,9 @@ Commit: `31a42f9c03985b025bbae91a6663d5ac548020ee`
 - unstructured-api
 - utsushi
 - vobsub2srt
+- weblate
+- weblate.dist
+- weblate.static
 - xarcan
 - zathura (zathuraPkgs.zathuraWrapper)
 - zathuraPkgs.zathura_pdf_mupdf
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.tesserocr
-<pre>Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: tesserocr
-Running phase: unittestCheckPhase
-Executing unittestCheckPhase
-unittest flags: &#x27;&#x27;
-.................F......
-======================================================================
-FAIL: test_recognize (tests.test_api.TestTessBaseApi.test_recognize)
-Test Recognize with and without timeout.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File &quot;/build/tesserocr-2.8.0/tests/test_api.py&quot;, line 337, in test_recognize
-    self.assertTrue(res)
-    ~~~~~~~~~~~~~~~^^^^^
-AssertionError: False is not true
-
-----------------------------------------------------------------------
-Ran 24 tests in 1975.191s
-
-FAILED (failures=1)</pre>
-
-python314Packages.tesserocr
-<pre>Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: tesserocr
-Running phase: unittestCheckPhase
-Executing unittestCheckPhase
-unittest flags: &#x27;&#x27;
-.................F......
-======================================================================
-FAIL: test_recognize (tests.test_api.TestTessBaseApi.test_recognize)
-Test Recognize with and without timeout.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File &quot;/build/tesserocr-2.8.0/tests/test_api.py&quot;, line 337, in test_recognize
-    self.assertTrue(res)
-    ~~~~~~~~~~~~~~~^^^^^
-AssertionError: False is not true
-
-----------------------------------------------------------------------
-Ran 24 tests in 2001.765s
-
-FAILED (failures=1)</pre>
-
-spamassassin
-<pre>t/whitelist_from.t ................ ok
-t/whitelist_to.t .................. ok
-t/whitelist_subject.t ............. ok
-t/spamd_kill_restart.t ............ ok
-t/spamd_kill_restart_rr.t ......... ok
-t/wlbl_uri.t ...................... ok
-t/strip2.t ........................ ok
-t/whitelist_addrs.t ............... ok
-t/timeout.t ....................... ok
-t/debug.t ......................... ok
-
-Test Summary Report
--------------------
-t/spamd_ssl.t                   (Wstat: 1536 (exited 6) Tests: 9 Failed: 6)
-  Failed tests:  2, 4-5, 7-9
-  Non-zero exit status: 6
-Files=216, Tests=3673, 403 wallclock secs ( 1.57 usr  0.31 sys + 255.27 cusr 105.76 csys = 362.91 CPU)
-Result: FAIL
-Failed 1/216 test programs. 6/3673 subtests failed.
-make: *** [Makefile:1521: test_dynamic] Error 255</pre>
