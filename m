@@ -1,87 +1,52 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "rydwhelchel" <rydwhelchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdm: unable to log in
-Date: Sat, 14 Feb 2026 16:13:18 +0000
-Message-ID: <490431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flow-control: 0.6.0 -> 0.7.2
+Date: Sat, 14 Feb 2026 16:14:51 +0000
+Message-ID: <490432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490431
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490432
+X-GitHub-Login: rydwhelchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changelog: https://github.com/neurocyte/flow/releases/tag/v0.7.2
+Diff: https://github.com/neurocyte/flow/compare/v0.6.0...v0.7.2
 
-- Unstable (26.05)
+Switch to --system flag for Zig dependencies to fix an issue with build-time code generation, apparently with uucode.
 
-### Describe the bug
+This flag seems to be the standard for Zig packages in nixpkgs. Ex. [Ghostty](https://github.com/NixOS/nixpkgs/blob/94dedf533c5c80c746268cfdd9909ca52666f489/pkgs/by-name/gh/ghostty/package.nix#L102-L104), [zf](https://github.com/NixOS/nixpkgs/blob/94dedf533c5c80c746268cfdd9909ca52666f489/pkgs/by-name/zf/zf/package.nix#L35-L37), [zig-zlint](https://github.com/NixOS/nixpkgs/blob/94dedf533c5c80c746268cfdd9909ca52666f489/pkgs/by-name/zi/zig-zlint/package.nix#L26-L29)
+## Things done
 
-I updated my flake and suddenly, Gnome session crashes upon login. Latest NixOS Unstable. Gnome Desktop.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Hyprland *works*, but I have to reboot when I log out. Attaching relevant logs from `journalctl -u display-manager.service`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-- Be a GNOME user or install GNOME as per NixOS Wiki
-- Update to the latest NixOS Unstable. Reboot.
-- Observe the chaos.
-
-### Expected behaviour
-
-~~GDM should not be drunk~~ I should be able to log into GNOME as usual.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-лют 14 15:51:22 bpavuk-nixos systemd[1]: Starting Display Manager...
-лют 14 15:51:22 bpavuk-nixos systemd[1]: Started Display Manager.
-лют 14 15:51:28 bpavuk-nixos gdm-password][2363]: gkr-pam: unable to locate daemon control file
-лют 14 15:51:28 bpavuk-nixos gdm-password][2363]: gkr-pam: stashed password to try later in open session
-лют 14 15:51:29 bpavuk-nixos gdm-password][2363]: pam_unix(gdm-password:session): session opened for user bpavuk(uid=1000) by (uid=0)
-лют 14 15:51:29 bpavuk-nixos gdm-password][2363]: gkr-pam: gnome-keyring-daemon started properly and unlocked keyring
-лют 14 15:51:29 bpavuk-nixos gdm-password][2363]: pam_unix(gdm-password:session): session closed for user bpavuk
-лют 14 15:51:29 bpavuk-nixos gdm[1735]: Gdm: GdmDisplay: Session never registered, failing
-```
-
-### Additional context
-
-I have not been updating my flake for 25 days, so this error may hide anywhere in the Git tree from today to 25 days ago, which is huge considering the amount of commits Nixpkgs receives.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.0, NixOS, 26.05 (Yarara), 26.05.20260213.a82ccc3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/4ggd0kb8as38xa0kr730qpnsa89df0x7-source`
-
-### Notify maintainers
-
-@bobby285271 @dasj19 @hedning @jtojnar
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/490431
+GitHub: https://github.com/NixOS/nixpkgs/pull/490432
+base-commit: 29c88d4dea1e56f5628d66430a4f1333520882fa
