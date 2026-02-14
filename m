@@ -1,29 +1,33 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.jj-nvim: reduce install size
-Date: Sat, 14 Feb 2026 19:41:40 +0000
-Message-ID: <490364.rc2807842883@nixpkgs.nixlore.dev>
-In-Reply-To: <490364.patch.870b84a6365b@nixpkgs.nixlore.dev>
-References: <490364@nixpkgs.nixlore.dev> <490364.patch.870b84a6365b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 7898 -> 8054
+Date: Sat, 14 Feb 2026 19:41:46 +0000
+Message-ID: <490482.c3902404156@nixpkgs.nixlore.dev>
+In-Reply-To: <490482@nixpkgs.nixlore.dev>
+References: <490482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490364#discussion_r2807842883
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490482#issuecomment-3902404156
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1617,6 +1617,14 @@ assertNoAdditions {
->      dependencies = [ self.lush-nvim ];
->    };
->  
-> +  jj-nvim = super.jj-nvim.overrideAttrs {
-> +    # Don't install 30 MB of GIFs
-> +    installPhase = ''
-> +      mkdir $out
-> +      cp -r lua $out
+## `nixpkgs-review` result
 
-issue: We should install all directories and exclude the problematic directory. This can be done by removing the problematic directory in a `prePatch` hook.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reason: In the future, the plugin author could add other directories (like `plugin/`) that need to be installed. 
-With this PR, we would miss out on such changes.
+Command: `nixpkgs-review pr 490482`
+Commit: `c59c8978d6c57755aa6888ad8d3c28d4e6a410f9`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- llama-cpp-vulkan.dev
+- llama-cpp.dev
+- ramalama
+- ramalama.dist
+- tabby
