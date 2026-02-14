@@ -1,48 +1,53 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "basicallygit" <basicallygit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
-Date: Sat, 14 Feb 2026 03:42:22 +0000
-Message-ID: <490123.c3900675045@nixpkgs.nixlore.dev>
-In-Reply-To: <490123@nixpkgs.nixlore.dev>
-References: <490123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nacrypt: init at 1.2.1
+Date: Sat, 14 Feb 2026 03:45:06 +0000
+Message-ID: <490286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#issuecomment-3900675045
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490286
+X-GitHub-Login: basicallygit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having done some testing, I think this exact patch can be applied to the non-open driver of the same version as well. At least, setting open = false and rebuilding with this CachyOS patch worked for me in the following configuration, which works with open or non-open.
+https://github.com/basicallygit/nacrypt
 
-```
-  hardware.nvidia = {
-    open = false;
-    nvidiaSettings = true;
+Nacrypt is a simple & secure file encryption program intended for long-term confidentiality on potentially untrusted cloud storage or other media
 
-    # Apply CachyOS kernel 6.19 patch to NVIDIA latest driver
-    package =
-      let
-        base = config.boot.kernelPackages.nvidiaPackages.latest;
-        cachyos-nvidia-patch = pkgs.fetchpatch {
-          url = "https://raw.githubusercontent.com/CachyOS/CachyOS-PKGBUILDS/master/nvidia/nvidia-utils/kernel-6.19.patch";
-          sha256 = "sha256-YuJjSUXE6jYSuZySYGnWSNG5sfVei7vvxDcHx3K+IN4=";
-        };
+This PR adds nacrypt as a new package and adds myself to the maintainers list
 
-        # Patch the appropriate driver based on config.hardware.nvidia.open
-        driverAttr = if config.hardware.nvidia.open then "open" else "bin";
-      in
-      base
-      // {
-        ${driverAttr} = base.${driverAttr}.overrideAttrs (oldAttrs: {
-          patches = (oldAttrs.patches or [ ]) ++ [ cachyos-nvidia-patch ];
-        });
-      };
+## Things done
 
-    powerManagement.enable = true;
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [X] Verified build and internal test suite (make test) with nix-build -A nacrypt
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-    modesetting.enable = true;
-    dynamicBoost.enable = lib.mkForce true;
-  };
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-But I don't entirely trust my intelligence. Someone smarter than I am, please give it a try and see if it should be added to this PR.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490286
+base-commit: b72acc7dff52e381c0678c6e9be2bfa1b089a885
