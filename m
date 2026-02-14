@@ -1,15 +1,17 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papis: 0.14.1 -> 0.15.0
-Date: Sat, 14 Feb 2026 12:01:22 +0000
-Message-ID: <489031.c3901785506@nixpkgs.nixlore.dev>
-In-Reply-To: <489031@nixpkgs.nixlore.dev>
-References: <489031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal, buildCrystalPackage: move env variable(s) into env
+Date: Sat, 14 Feb 2026 12:02:01 +0000
+Message-ID: <488868.r3801705295@nixpkgs.nixlore.dev>
+In-Reply-To: <488868@nixpkgs.nixlore.dev>
+References: <488868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489031#issuecomment-3901785506
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488868#pullrequestreview-3801705295
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case there is no movement here, I created https://github.com/NixOS/nixpkgs/pull/490365 with the suggested changes.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
