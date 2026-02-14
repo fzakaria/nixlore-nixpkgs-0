@@ -1,39 +1,15 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Sat, 14 Feb 2026 03:17:19 +0000
-Message-ID: <489947.c3900576788@nixpkgs.nixlore.dev>
-In-Reply-To: <489947@nixpkgs.nixlore.dev>
-References: <489947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-mfcl2710dw: init at 4.0.0-1
+Date: Sat, 14 Feb 2026 03:27:34 +0000
+Message-ID: <490014.r3800592500@nixpkgs.nixlore.dev>
+In-Reply-To: <490014@nixpkgs.nixlore.dev>
+References: <490014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3900576788
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490014#pullrequestreview-3800592500
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't the non-open stable driver 580.126.09?
-It seems to have built fine for me without any patches. Maybe I'm missing something?
-
-This builds with unstable nixpkgs.
-
-```
-  hardware.nvidia = {
-    open = false;
-    nvidiaSettings = true;
-
-    powerManagement.enable = true;
-    powerManagement.finegrained = true;
-
-    modesetting.enable = true;
-    dynamicBoost.enable = lib.mkForce true;
-  };
-```
-Resulting in
-```
-NVIDIA-SMI 580.126.09             Driver Version: 580.126.09     CUDA Version: 13.0
-```
-```
-uname -r
-6.19.0-cachyos-lto
-```
+Seems good to me. Please squash your final commit (`address review comments`) into your first one. Please also order your maintainer entry addition *before* the package addition.
