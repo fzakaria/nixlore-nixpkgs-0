@@ -1,62 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.sqlite-utils: 3.38 -> 3.39
-Date: Sat, 14 Feb 2026 19:07:38 +0000
-Message-ID: <490477.patch.facd6a8bdde6@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.sqlobject: 3.13.0 -> 3.13.1
+Date: Sat, 14 Feb 2026 19:07:39 +0000
+Message-ID: <490477.patch.897ac6864f50@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/facd6a8bdde6a2690c487a379228f09bfbf90280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/897ac6864f50ef12e517fdc7ac5012c89278aeae
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/simonw/sqlite-utils/releases/tag/3.39
+https://github.com/sqlobject/sqlobject/blob/3.13.1/docs/News.rst
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/sqlite-utils/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sqlobject/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index ca66f824d0de..acc78be8aea7 100644
---- a/pkgs/development/python-modules/sqlite-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -7,6 +7,7 @@
-   python-dateutil,
-   sqlite-fts4,
-   tabulate,
-+  pip,
-   pluggy,
-   pytestCheckHook,
-   hypothesis,
-@@ -16,7 +17,7 @@
- }:
+diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
+index 542f40647f0d..f789b97a0eb2 100644
+--- a/pkgs/development/python-modules/sqlobject/default.nix
++++ b/pkgs/development/python-modules/sqlobject/default.nix
+@@ -12,14 +12,14 @@
+ 
  buildPythonPackage rec {
-   pname = "sqlite-utils";
--  version = "3.38";
-+  version = "3.39";
+   pname = "sqlobject";
+-  version = "3.13.0";
++  version = "3.13.1";
    pyproject = true;
  
-   build-system = [ setuptools ];
-@@ -24,16 +25,17 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "sqlite_utils";
--    hash = "sha256-Gud7kxOEBSIFoVR41ClGT2xno6w7Tq/TxnSskA9iOqs=";
-+    hash = "sha256-v6Lqwps+PrXJZHKDeXUn/rz079Spu7Mdl5oUoR75280=";
+   src = fetchFromGitHub {
+     owner = "sqlobject";
+     repo = "sqlobject";
+     tag = version;
+-    hash = "sha256-KcpbGqNsR77kwbTLKwvwWpyLvF1UowIsKM7Kirs7Zw4=";
++    hash = "sha256-Qbb48z4DrD/M8e26+5NjPcA0b3gxHeAxj1X/jSrTwx0=";
    };
  
-   dependencies = [
-     click
-     click-default-group
-+    pip
-+    pluggy
-     python-dateutil
-     sqlite-fts4
-     tabulate
--    pluggy
-   ];
- 
-   nativeCheckInputs = [
+   build-system = [ setuptools ];
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Object Relational Manager for providing an object interface to your database";
+     homepage = "https://www.sqlobject.org/";
+-    changelog = "https://github.com/sqlobject/sqlobject/blob/${version}/docs/News.rst";
++    changelog = "https://github.com/sqlobject/sqlobject/blob/${src.tag}/docs/News.rst";
+     license = lib.licenses.lgpl21Only;
+     maintainers = [ ];
+   };
