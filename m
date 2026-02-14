@@ -1,15 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] vaultwarden: 1.35.2 -> 1.35.3, vaultwarden.webvault: 2025.12.1.1 -> 2026.1.0+0
-Date: Sat, 14 Feb 2026 14:08:35 +0000
-Message-ID: <489861.merged.1771078115@nixpkgs.nixlore.dev>
-In-Reply-To: <489861@nixpkgs.nixlore.dev>
-References: <489861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausaxs: 1.1.7 -> 1.2.0
+Date: Sat, 14 Feb 2026 14:09:25 +0000
+Message-ID: <489993.merged.1771078165@nixpkgs.nixlore.dev>
+In-Reply-To: <489993@nixpkgs.nixlore.dev>
+References: <489993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489993
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 7a31d52d357dcd9293ada5ef01d47c4469853681.
+Merged into master as db54ccc97398e8036d5da8a31b6c2f346c4277df.
