@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncer: 0.0.12 -> 0.0.13
-Date: Sat, 14 Feb 2026 19:06:12 +0000
-Message-ID: <490475.patch.3ca81373b9b9@nixpkgs.nixlore.dev>
-In-Reply-To: <490475@nixpkgs.nixlore.dev>
-References: <490475@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.terminaltexteffects: 0.12.1 -> 0.14.2
+Date: Sat, 14 Feb 2026 19:06:13 +0000
+Message-ID: <490474.patch.3477ab2a9ae7@nixpkgs.nixlore.dev>
+In-Reply-To: <490474@nixpkgs.nixlore.dev>
+References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490475/commits/3ca81373b9b9729aa8fe63a0786fe697c4a32dbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/3477ab2a9ae7bfb16bd31ae3f78fa097392076e6
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://chrisbuilds.github.io/terminaltexteffects/changeblog/
 
-diff --git a/pkgs/development/python-modules/asyncer/default.nix b/pkgs/development/python-modules/asyncer/default.nix
-index 8f779c1f26b2..caa4c831dac1 100644
---- a/pkgs/development/python-modules/asyncer/default.nix
-+++ b/pkgs/development/python-modules/asyncer/default.nix
-@@ -10,14 +10,14 @@
+This commit was automatically generated using update-python-libraries.
+---
+ .../python-modules/terminaltexteffects/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/terminaltexteffects/default.nix b/pkgs/development/python-modules/terminaltexteffects/default.nix
+index 5c4b1afca3d9..81c51924499d 100644
+--- a/pkgs/development/python-modules/terminaltexteffects/default.nix
++++ b/pkgs/development/python-modules/terminaltexteffects/default.nix
+@@ -2,21 +2,21 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  poetry-core,
++  hatchling,
+ }:
  
  buildPythonPackage rec {
-   pname = "asyncer";
--  version = "0.0.12";
-+  version = "0.0.13";
+   pname = "terminaltexteffects";
+-  version = "0.12.1";
++  version = "0.14.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "fastapi";
-     repo = "asyncer";
-     tag = version;
--    hash = "sha256-ViPCy9N93qcpaAeawuUoSnLiW1jVGFM14K9LC/AQ+Fc=";
-+    hash = "sha256-YSOTYKXmLpXZSTBChqn20KVwLdlaXn1onQDdlQsTKvc=";
+   # no tests on pypi, no tags on github
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-0rBLOPm8A/xDSskyyr/UNEs19Yp+/ZNwpiorsaFi/bg=";
++    hash = "sha256-ITyJnOS492Q9LQVorxROEnThHkST259bBDh70XwhdxQ=";
    };
  
-   build-system = [ pdm-backend ];
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   pythonImportsCheck = [ "terminaltexteffects" ];
+ 
