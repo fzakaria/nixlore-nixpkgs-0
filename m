@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.google-crc32c: 1.7.1 -> 1.8.0
-Date: Sat, 14 Feb 2026 16:18:48 +0000
-Message-ID: <475527.closed.1771085928@nixpkgs.nixlore.dev>
-In-Reply-To: <475527@nixpkgs.nixlore.dev>
-References: <475527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: add update script for r-ryantm
+Date: Sat, 14 Feb 2026 23:11:14 +0000
+Message-ID: <475512.r3802826551@nixpkgs.nixlore.dev>
+In-Reply-To: <475512@nixpkgs.nixlore.dev>
+References: <475512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475527
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512#pullrequestreview-3802826551
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
