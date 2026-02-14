@@ -1,52 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miniflux: 2.2.16 -> 2.2.17, remove apparmor from tests
-Date: Sat, 14 Feb 2026 02:45:46 +0000
-Message-ID: <490278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniflux: 2.2.16 -> 2.2.17
+Date: Sat, 14 Feb 2026 02:45:47 +0000
+Message-ID: <490278.patch.7baef5f326de@nixpkgs.nixlore.dev>
+In-Reply-To: <490278@nixpkgs.nixlore.dev>
+References: <490278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490278/commits/7baef5f326de71a0f825b2893296328982e41414
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://miniflux.app/releases/2.2.17.html
-
-Removed apparmor from tests since they're failing. If others feel strongly we can drop that commit but at the expense of the tests.
-
-Closes #489950
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490278
-base-commit: 6f8f61df9e377f9dc9b0d18c45024ca6a57bb99a
+ pkgs/by-name/mi/miniflux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
+index c4170aab833c..8b082e746322 100644
+--- a/pkgs/by-name/mi/miniflux/package.nix
++++ b/pkgs/by-name/mi/miniflux/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "miniflux";
+-  version = "2.2.16";
++  version = "2.2.17";
+ 
+   src = fetchFromGitHub {
+     owner = "miniflux";
+     repo = "v2";
+     tag = finalAttrs.version;
+-    hash = "sha256-mJ0FgoTm/SzS/T6xcLk232Xs3TgaDQahib4BeWzNfAk=";
++    hash = "sha256-Ru9yhI7EhLEdxmB3umOyub/SjmRY+tYxGsh2tEdZGCQ=";
+   };
+ 
+-  vendorHash = "sha256-XrTmXAUABlTQaA3Z0vU0HQW5Q1e/Yg6yq690oZH8M+A=";
++  vendorHash = "sha256-BRgS58D8G6TGo7+jGjlmHrNUvVLgBE5Mm7/A/PekoI8=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
