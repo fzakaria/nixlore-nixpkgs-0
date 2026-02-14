@@ -1,42 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.telethon: 1.41.1 -> 1.42.0
-Date: Sat, 14 Feb 2026 19:08:05 +0000
-Message-ID: <490477.patch.7a9beec1a9a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.templateflow: 25.0.4 -> 25.1.1
+Date: Sat, 14 Feb 2026 19:08:06 +0000
+Message-ID: <490477.patch.dd895dc2768f@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/7a9beec1a9a6226ca14f02c36e1a386d0774a6b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/dd895dc2768fc55e2b11afbdb651176681b12251
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LonamiWebs/Telethon/blob/v1.42.0/readthedocs/misc/changelog.rst
+https://github.com/templateflow/python-client/releases/tag/25.1.1
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/telethon/default.nix | 4 ++--
+ pkgs/development/python-modules/templateflow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index 1295b1b20e40..56e716ababde 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/templateflow/default.nix b/pkgs/development/python-modules/templateflow/default.nix
+index 63bacf94a65b..46f042389249 100644
+--- a/pkgs/development/python-modules/templateflow/default.nix
++++ b/pkgs/development/python-modules/templateflow/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "telethon";
--  version = "1.41.1";
-+  version = "1.42.0";
+   pname = "templateflow";
+-  version = "25.0.4";
++  version = "25.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "LonamiWebs";
-     repo = "Telethon";
-     tag = "v${version}";
--    hash = "sha256-V38enxg1ZW1zd87xRLr0GHv+t1NK7fwDFxXDqPvCf2U=";
-+    hash = "sha256-NMHJkSTGR3/tck0k97EfVN9f85PAWst+EZ6G7Tgrt5s=";
+     owner = "templateflow";
+     repo = "python-client";
+     tag = version;
+-    hash = "sha256-7N8JJAJwnmesQIoZttcphmUW5HLEi8Rxv70MGNjOO98=";
++    hash = "sha256-QkscrnSURUnZp+42dtVK++EHbHklmWRixpDRhNhHM50=";
    };
  
-   patches = [
+   build-system = [
