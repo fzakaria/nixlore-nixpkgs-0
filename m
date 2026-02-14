@@ -1,90 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.uhi: 0.5.0 -> 1.0.0
-Date: Sat, 14 Feb 2026 19:06:53 +0000
-Message-ID: <490474.patch.a8a172717e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.ujson: 5.10.0 -> 5.11.0
+Date: Sat, 14 Feb 2026 19:06:54 +0000
+Message-ID: <490474.patch.3d82ddf0734d@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/a8a172717e31fa4adbd374e0c435d666bc6f2d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/3d82ddf0734d6ac4ab10b0e9c0fc569982144df1
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
-
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
 ---
- .../python-modules/uhi/default.nix            | 34 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ujson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uhi/default.nix b/pkgs/development/python-modules/uhi/default.nix
-index cea807af4ebc..5c19109236cd 100644
---- a/pkgs/development/python-modules/uhi/default.nix
-+++ b/pkgs/development/python-modules/uhi/default.nix
-@@ -1,22 +1,30 @@
- {
-   lib,
-   fetchPypi,
-+  boost-histogram,
-   buildPythonPackage,
-+  h5py,
-   hatchling,
-   hatch-vcs,
-+  hist,
-   fastjsonschema,
-   numpy,
-+  packaging,
-   pytestCheckHook,
-+  pythonOlder,
-+  tomli,
-+  typing-extensions,
-+  uhi,
- }:
+diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
+index 5795f3c89a1b..79049b56dc9d 100644
+--- a/pkgs/development/python-modules/ujson/default.nix
++++ b/pkgs/development/python-modules/ujson/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "uhi";
--  version = "0.5.0";
-+  version = "1.0.0";
-   pyproject = true;
+   pname = "ujson";
+-  version = "5.10.0";
++  version = "5.11.0";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-lVm78vOPGKL8HY9zE5OWBo+I+JjWqa/IMyB+wP1Zoxw=";
-+    hash = "sha256-MxGIlJsaScjbnvnVC3xNTfRgYRXRR97ZfE8FDagnDnQ=";
+-    hash = "sha256-s82PPF2MdzglfxAYiARE97fZtmIyxkZJ9WLXuoatS8E=";
++    hash = "sha256-4gSub5CfCZumtrlCExzuNZ3dorbk6jnBLri5kf4gEOA=";
    };
  
-   build-system = [
-@@ -25,11 +33,29 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    fastjsonschema
-     numpy
-+  ]
-+  ++ lib.optionals (pythonOlder "3.11") [
-+    typing-extensions
-   ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  optional-dependencies = {
-+    schema = [ fastjsonschema ];
-+    hdf5 = [ h5py ];
-+  };
-+
-+  doCheck = false; # Prevents infinite recursion; use passthru.tests instead
-+
-+  nativeCheckInputs = [
-+    boost-histogram
-+    hist
-+    fastjsonschema
-+    packaging
-+    pytestCheckHook
-+  ]
-+  ++ lib.optionals (pythonOlder "3.11") [ tomli ];
-+
-+  passthru.tests.uhi = uhi.overridePythonAttrs { doCheck = true; };
- 
-   meta = {
-     description = "Universal Histogram Interface";
+   nativeBuildInputs = [ setuptools-scm ];
