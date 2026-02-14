@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.np2kai: 0-unstable-2026-02-01 -> 0-unstable-2026-02-08
-Date: Sat, 14 Feb 2026 11:21:57 +0000
-Message-ID: <490305.merged.1771068117@nixpkgs.nixlore.dev>
-In-Reply-To: <490305@nixpkgs.nixlore.dev>
-References: <490305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.5.0 -> 1.6.0
+Date: Sat, 14 Feb 2026 11:22:52 +0000
+Message-ID: <490353.c3901721508@nixpkgs.nixlore.dev>
+In-Reply-To: <490353@nixpkgs.nixlore.dev>
+References: <490353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490305
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490353#issuecomment-3901721508
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e2fca3a76e4b5545cad561e96c5b2a7dc0e0c72.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490353`
+Commit: `10325f6adf78479f4e0b348621281ec0b4f7b1c8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- feishin
