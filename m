@@ -1,15 +1,15 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uwsm: remove dependency on services.displayManager
-Date: Sat, 14 Feb 2026 13:04:09 +0000
-Message-ID: <489812.c3901880947@nixpkgs.nixlore.dev>
-In-Reply-To: <489812@nixpkgs.nixlore.dev>
-References: <489812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.tailwind: Remove override
+Date: Sat, 14 Feb 2026 13:06:28 +0000
+Message-ID: <489965.c3901885198@nixpkgs.nixlore.dev>
+In-Reply-To: <489965@nixpkgs.nixlore.dev>
+References: <489965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489812#issuecomment-3901880947
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489965#issuecomment-3901885198
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@different-name now I can't make my displayManager to autologin to UWSM session...
+Apparently we have `tailwindcss_3` and `tailwindcss_4` packaged fwiw.
