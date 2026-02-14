@@ -1,30 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cel-go: add hythera as maintanier
-Date: Sat, 14 Feb 2026 22:49:43 +0000
-Message-ID: <490528.patch.31ec694bbfaf@nixpkgs.nixlore.dev>
-In-Reply-To: <490528@nixpkgs.nixlore.dev>
-References: <490528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] wivrn: 25.12 -> 26.2
+Date: Sat, 14 Feb 2026 22:49:54 +0000
+Message-ID: <490529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490528/commits/31ec694bbfaf721af2cc436886fb674e55b319df
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/cel-go/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #488408.
 
-diff --git a/pkgs/by-name/ce/cel-go/package.nix b/pkgs/by-name/ce/cel-go/package.nix
-index 242b261a581f..7561eb642de7 100644
---- a/pkgs/by-name/ce/cel-go/package.nix
-+++ b/pkgs/by-name/ce/cel-go/package.nix
-@@ -68,6 +68,6 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/google/cel-go";
-     license = lib.licenses.asl20;
-     mainProgram = "cel-go";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hythera ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490529
+base-commit: bee17780668f1e8bcf6bd9401c30c629b1bf3433
