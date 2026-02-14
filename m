@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] edk2: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:04 +0000
-Message-ID: <490354.patch.c7b9734f4ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] fig2dev: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:05 +0000
+Message-ID: <490354.patch.74badc54edf7@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/c7b9734f4ae8c2fa8e63ee504548757991ca169f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/74badc54edf7ef382a75ab26a953ad832ecac135
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ed/edk2/package.nix | 2 +-
+ pkgs/by-name/fi/fig2dev/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index 19c0aabd0642..e4ded1dfd220 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
-           ++ attrs.nativeBuildInputs or [ ];
-           strictDeps = true;
+diff --git a/pkgs/by-name/fi/fig2dev/package.nix b/pkgs/by-name/fi/fig2dev/package.nix
+index 73444a95bd14..a42db77a1cda 100644
+--- a/pkgs/by-name/fi/fig2dev/package.nix
++++ b/pkgs/by-name/fi/fig2dev/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ libpng ];
  
--          ${"GCC5_${targetArch}_PREFIX"} = stdenv.cc.targetPrefix;
-+          env.${"GCC5_${targetArch}_PREFIX"} = stdenv.cc.targetPrefix;
+-  GSEXE = "${ghostscript}/bin/gs";
++  env.GSEXE = "${ghostscript}/bin/gs";
  
-           prePatch = ''
-             rm -rf BaseTools
+   configureFlags = [ "--enable-transfig" ];
+ 
