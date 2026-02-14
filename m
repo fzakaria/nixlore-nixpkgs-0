@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] bruno: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 12:44:10 +0000
-Message-ID: <490379.patch.347a55fec0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] bupc: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 12:44:11 +0000
+Message-ID: <490379.patch.2a4985d9d781@nixpkgs.nixlore.dev>
 In-Reply-To: <490379@nixpkgs.nixlore.dev>
 References: <490379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/347a55fec0b1063c624361f54339606ac60b7307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/2a4985d9d78146e2e20e4266702240e4c0165052
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/bruno/package.nix | 2 +-
+ pkgs/by-name/bu/bupc/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 4c7420b311c2..4ab5fee00815 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -84,7 +84,7 @@ buildNpmPackage rec {
-     patchShebangs packages/*/node_modules
+diff --git a/pkgs/by-name/bu/bupc/package.nix b/pkgs/by-name/bu/bupc/package.nix
+index 0077d8ad9730..e25dbf1e111b 100644
+--- a/pkgs/by-name/bu/bupc/package.nix
++++ b/pkgs/by-name/bu/bupc/package.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
--  ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+   # Used during the configure phase
+-  ENVCMD = "${coreutils}/bin/env";
++  env.ENVCMD = "${coreutils}/bin/env";
  
-   # remove giflib dependency
-   npmRebuildFlags = [ "--ignore-scripts" ];
+   buildInputs = [ perl ];
+ 
