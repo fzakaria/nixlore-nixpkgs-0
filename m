@@ -1,17 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] various: refactor and move to pkgs/by-name
-Date: Sat, 14 Feb 2026 06:33:04 +0000
-Message-ID: <486114.rc2807108175@nixpkgs.nixlore.dev>
-In-Reply-To: <486114.rc2806725820@nixpkgs.nixlore.dev>
-References: <486114@nixpkgs.nixlore.dev> <486114.rc2806725820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timekpr: use dynamic GID instead of hardcoded 2000
+Date: Sat, 14 Feb 2026 07:48:12 +0000
+Message-ID: <486209.c3901340950@nixpkgs.nixlore.dev>
+In-Reply-To: <486209@nixpkgs.nixlore.dev>
+References: <486209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114#discussion_r2807108175
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486209#issuecomment-3901340950
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/sks/package.nix b/pkgs/by-name/sk/sks/package.nix
-
-#490310
+How do we know if dynamic GID would break things or not?
