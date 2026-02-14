@@ -1,37 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] CONTRIBUTING: clarify merge bot rules and required status checks
-Date: Sat, 14 Feb 2026 21:05:30 +0000
-Message-ID: <490506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] CONTRIBUTING: clarify merge bot must be used by maintainer on targeted branch
+Date: Sat, 14 Feb 2026 21:05:31 +0000
+Message-ID: <490506.patch.66396918c52a@nixpkgs.nixlore.dev>
+In-Reply-To: <490506@nixpkgs.nixlore.dev>
+References: <490506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490506/commits/66396918c52acb5d5b23223a528e26bf84d5fbfd
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ CONTRIBUTING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/490506
-base-commit: 285966fd0763c0d6c095c0618a064dc83eb08150
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 2e1dfa237ea9..679e4a220bd7 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -329,7 +329,7 @@ You can invoke the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot mer
+ The bot will verify the following conditions, refusing to merge otherwise:
+ 
+ - the PR author should be @r-ryantm or a Nixpkgs committer;
+-- the invoker should be among the package maintainers;
++- the invoker should be among the package maintainers on the targeted branch;
+ - the package should reside in `pkgs/by-name`.
+ 
+ Further, nixpkgs-merge-bot will ensure all CI checks and the ofborg builds for Linux have successfully completed before merging the pull request.
