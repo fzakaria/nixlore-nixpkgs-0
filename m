@@ -1,38 +1,55 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages*.bintools-unwrapped: set pname and version
-Date: Sat, 14 Feb 2026 14:53:54 +0000
-Message-ID: <490414.patch.0bc058e5dc1b@nixpkgs.nixlore.dev>
-In-Reply-To: <490414@nixpkgs.nixlore.dev>
-References: <490414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: remove broken dependency
+Date: Sat, 14 Feb 2026 14:53:55 +0000
+Message-ID: <490406.c3902025565@nixpkgs.nixlore.dev>
+In-Reply-To: <490406@nixpkgs.nixlore.dev>
+References: <490406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490414/commits/0bc058e5dc1bd37e7a4df55f98dbba13e403acb4
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490406#issuecomment-3902025565
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/bintools.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-index fa3228ecff28..64d165a0f21f 100644
---- a/pkgs/development/compilers/llvm/common/bintools.nix
-+++ b/pkgs/development/compilers/llvm/common/bintools.nix
-@@ -9,12 +9,14 @@
- }:
- 
- let
-+  pname = "llvm-binutils";
-   targetPrefix = lib.optionalString (
-     stdenv.hostPlatform != stdenv.targetPlatform
-   ) "${stdenv.targetPlatform.config}-";
- in
--runCommand "llvm-binutils-${version}"
-+runCommand "${pname}-${version}"
-   {
-+    inherit pname version;
-     preferLocalBuild = true;
-     passthru = {
-       isLLVM = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490406`
+Commit: [`dc037e05465bb44936fd428dd532d4a155382963`](https://github.com/NixOS/nixpkgs/commit/dc037e05465bb44936fd428dd532d4a155382963) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc037e05465bb44936fd428dd532d4a155382963..pull/490406/head))
+Merge: [`b1f47b99910c95856fe14436d458b3a3f6dddee2`](https://github.com/NixOS/nixpkgs/commit/b1f47b99910c95856fe14436d458b3a3f6dddee2)
+
+Logs: https://github.com/musjj/nixpkgs-review-gha/actions/runs/22019248570
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hydrus
+- hydrus.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hydrus
+- hydrus.doc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- hydrus
+- hydrus.doc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- hydrus
+- hydrus.doc
