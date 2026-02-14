@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: move environment variables into env for structuredAttrs
-Date: Sat, 14 Feb 2026 09:55:33 +0000
-Message-ID: <489960.c3901605979@nixpkgs.nixlore.dev>
-In-Reply-To: <489960@nixpkgs.nixlore.dev>
-References: <489960@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages package set removal
+Date: Sat, 14 Feb 2026 10:10:30 +0000
+Message-ID: <489959.c3901625961@nixpkgs.nixlore.dev>
+In-Reply-To: <489959@nixpkgs.nixlore.dev>
+References: <489959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489960#issuecomment-3901605979
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489959#issuecomment-3901625961
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+[prettier: Remove references to dead prettier-plugin-toml package](https://github.com/NixOS/nixpkgs/pull/490344)
