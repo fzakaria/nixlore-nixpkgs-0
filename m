@@ -1,15 +1,15 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoat-desktop: build from source, darwin support, 1.1.12 -> 1.2.0
-Date: Sat, 14 Feb 2026 00:58:26 +0000
-Message-ID: <489913.c3900341847@nixpkgs.nixlore.dev>
-In-Reply-To: <489913@nixpkgs.nixlore.dev>
-References: <489913@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Sat, 14 Feb 2026 01:37:40 +0000
+Message-ID: <489947.c3900404755@nixpkgs.nixlore.dev>
+In-Reply-To: <489947@nixpkgs.nixlore.dev>
+References: <489947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489913#issuecomment-3900341847
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3900404755
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth v1.2.0 just released, mind putting the update in as well, maybe as secondary commit?
+That being only for *open* hardware is rather unfortunate, as the same issue effects non-open users.
