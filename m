@@ -1,17 +1,19 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprvoice: init at version 0.1.13
-Date: Sat, 14 Feb 2026 12:59:09 +0000
-Message-ID: <480836.r3801807813@nixpkgs.nixlore.dev>
-In-Reply-To: <480836@nixpkgs.nixlore.dev>
-References: <480836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: 12.0 -> 12.0.2
+Date: Sat, 14 Feb 2026 13:24:59 +0000
+Message-ID: <480772.c3901916601@nixpkgs.nixlore.dev>
+In-Reply-To: <480772@nixpkgs.nixlore.dev>
+References: <480772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480836#pullrequestreview-3801807813
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480772#issuecomment-3901916601
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Should we backport this to 25.11?
 
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+I'm not entirely sure how far the "no incompatible changes" rule reaches, since the changelog for 12.0.2 has the following:
+
+> Debugger:Emulator. (GP-6340) Removed PcodeTraceDataAccess.intersectUnknown in favor of intersectViewKnown with sutract.
