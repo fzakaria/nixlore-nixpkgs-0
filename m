@@ -1,51 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.terminaltexteffects: 0.12.1 -> 0.14.2
-Date: Sat, 14 Feb 2026 19:06:13 +0000
-Message-ID: <490474.patch.3477ab2a9ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.tesla-fleet-api: 1.4.0 -> 1.4.2
+Date: Sat, 14 Feb 2026 19:06:14 +0000
+Message-ID: <490474.patch.321a77f207aa@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/3477ab2a9ae7bfb16bd31ae3f78fa097392076e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/321a77f207aaad73972f229e8f50f5f09b1e3edd
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chrisbuilds.github.io/terminaltexteffects/changeblog/
+https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v1.4.2
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/terminaltexteffects/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/terminaltexteffects/default.nix b/pkgs/development/python-modules/terminaltexteffects/default.nix
-index 5c4b1afca3d9..81c51924499d 100644
---- a/pkgs/development/python-modules/terminaltexteffects/default.nix
-+++ b/pkgs/development/python-modules/terminaltexteffects/default.nix
-@@ -2,21 +2,21 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  poetry-core,
-+  hatchling,
- }:
+diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+index 8943f16d775b..40d20c0cc921 100644
+--- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
++++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "terminaltexteffects";
--  version = "0.12.1";
-+  version = "0.14.2";
+   pname = "tesla-fleet-api";
+-  version = "1.4.0";
++  version = "1.4.2";
    pyproject = true;
  
-   # no tests on pypi, no tags on github
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0rBLOPm8A/xDSskyyr/UNEs19Yp+/ZNwpiorsaFi/bg=";
-+    hash = "sha256-ITyJnOS492Q9LQVorxROEnThHkST259bBDh70XwhdxQ=";
+   src = fetchFromGitHub {
+     owner = "Teslemetry";
+     repo = "python-tesla-fleet-api";
+     tag = "v${version}";
+-    hash = "sha256-ey0HJw1IE6vNmTeUN26Vusz6D+90hSzgvx1hJ7O5QOc=";
++    hash = "sha256-qDYa7GVJokr/0ZmSC5pusc/I5CX9Pras2+dZI2MRXzk=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   pythonImportsCheck = [ "terminaltexteffects" ];
- 
+   build-system = [ setuptools ];
