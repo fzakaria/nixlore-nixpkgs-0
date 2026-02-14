@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.126 -> 0.9.127
-Date: Sat, 14 Feb 2026 08:54:32 +0000
-Message-ID: <490200.c3901487434@nixpkgs.nixlore.dev>
-In-Reply-To: <490200@nixpkgs.nixlore.dev>
-References: <490200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-absorb: 0.8.0 -> 0.9.0
+Date: Sat, 14 Feb 2026 08:55:02 +0000
+Message-ID: <490320.c3901489688@nixpkgs.nixlore.dev>
+In-Reply-To: <490320@nixpkgs.nixlore.dev>
+References: <490320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490200#issuecomment-3901487434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490320#issuecomment-3901489688
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
+  - :white_check_mark: Opened by r-ryantm.
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
