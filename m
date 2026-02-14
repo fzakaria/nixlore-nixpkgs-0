@@ -1,51 +1,123 @@
-From: "ollybeck" <14896256+ollybeck@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] opencode: 1.1.53 -> 1.1.59
-Date: Sat, 14 Feb 2026 11:48:40 +0000
-Message-ID: <490360.patch.9d2c10573368@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] opencode-desktop: init at 1.1.30
+Date: Sat, 14 Feb 2026 11:48:41 +0000
+Message-ID: <490360.patch.cadb4a4361f2@nixpkgs.nixlore.dev>
 In-Reply-To: <490360@nixpkgs.nixlore.dev>
 References: <490360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490360/commits/9d2c1057336860c05c1bbf650f29d0f0d915fdd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490360/commits/cadb4a4361f2c8c485f84a38c734a6870f68ee3b
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anomalyco/opencode/releases/tag/v1.1.59
-(cherry picked from commit 39be2abc4a9b23b7a49d1b82fc232a07d320c2d2)
+(cherry picked from commit b962807d0c2ae00e0513b21dce3933e0263fc912)
 ---
- pkgs/by-name/op/opencode/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/opencode-desktop/package.nix | 97 ++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencode-desktop/package.nix
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index d7cfb7557aec..a3300999e931 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -14,12 +14,12 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.1.53";
-+  version = "1.1.59";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VddWpvtoDJlbbesJL6VlP99/NJqkHbN8Rdv1XccNRZM=";
-+    hash = "sha256-+vvNQzfhuP91mK/BjBufWGdS+2vHJAtB8iDl14z4y48=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -70,9 +70,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     outputHash =
-       if stdenvNoCC.hostPlatform.isDarwin then
--        "sha256-m0vAVv8zS8RgU6YpEVbf6l6vilkU+CP/PtAD6U5g/F8="
-+        "sha256-BMTXCu31OBxHF0hz/NVEs5a7M6CytXwe7fOlDgnECk4="
-       else
--        "sha256-S69x2yRym+h0hbc6wHFOeTxYi9nbBgEJGaZKhUbmdxI=";
-+        "sha256-lPGQxvK8WUqBQs25I+U8V+0y12jCZumEFGHMkEmOR34=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+new file mode 100644
+index 000000000000..085ff3fb8567
+--- /dev/null
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  pkg-config,
++  cargo-tauri,
++  bun,
++  nodejs,
++  cargo,
++  rustc,
++  jq,
++  wrapGAppsHook4,
++  makeWrapper,
++  dbus,
++  glib,
++  gtk3,
++  libsoup_3,
++  librsvg,
++  libappindicator-gtk3,
++  glib-networking,
++  openssl,
++  webkitgtk_4_1,
++  opencode,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "opencode-desktop";
++  inherit (opencode)
++    version
++    src
++    node_modules
++    patches
++    ;
++
++  cargoRoot = "packages/desktop/src-tauri";
++  cargoHash = "sha256-bLM/ZcUaaswFrg+WogY81HnTn5do/7tu+JA/+tJNmMw=";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  nativeBuildInputs = [
++    pkg-config
++    cargo-tauri.hook
++    bun
++    nodejs # for patchShebangs node_modules
++    cargo
++    rustc
++    jq
++    makeWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
++
++  buildInputs = lib.optionals stdenv.isLinux [
++    dbus
++    glib
++    gtk3
++    libsoup_3
++    librsvg
++    libappindicator-gtk3
++    glib-networking
++    openssl
++    webkitgtk_4_1
++  ];
++
++  strictDeps = true;
++
++  tauriBuildFlags = [
++    "--config"
++    "tauri.conf.json"
++    "--config"
++    "tauri.prod.conf.json"
++    "--no-sign"
++  ];
++
++  preBuild = ''
++    cp -a ${finalAttrs.node_modules}/{node_modules,packages} .
++    chmod -R u+w node_modules packages
++    patchShebangs node_modules
++    patchShebangs packages/desktop/node_modules
++
++    mkdir -p packages/desktop/src-tauri/sidecars
++    cp ${opencode}/bin/opencode packages/desktop/src-tauri/sidecars/opencode-cli-${stdenv.hostPlatform.rust.rustcTarget}
++  '';
++
++  meta = with lib; {
++    description = "AI coding agent desktop client";
++    homepage = "https://opencode.ai";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      xiaoxiangmoe
++    ];
++    mainProgram = "OpenCode";
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++  };
++})
