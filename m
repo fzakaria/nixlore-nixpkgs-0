@@ -1,15 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2026.1.2 -> 2026.2.1
-Date: Sat, 14 Feb 2026 20:33:10 +0000
-Message-ID: <490486.merged.1771101190@nixpkgs.nixlore.dev>
-In-Reply-To: <490486@nixpkgs.nixlore.dev>
-References: <490486@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
+Date: Sat, 14 Feb 2026 20:35:49 +0000
+Message-ID: <490123.c3902478260@nixpkgs.nixlore.dev>
+In-Reply-To: <490123@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490486
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#issuecomment-3902478260
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1487cf35045d0b565b67fdfdbc5b4ed4fb1ddfb.
+Ok, yes, just setting : 
+```nix
+package = config.boot.kernelPackages.nvidiaPackages.latest;
+```
+It was enough for me to get your PR working.
