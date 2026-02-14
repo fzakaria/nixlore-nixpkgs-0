@@ -1,35 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] netcdffortran: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:17 +0000
-Message-ID: <490354.patch.6cf147eac9f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] newsboat: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:18 +0000
+Message-ID: <490354.patch.5f89e0dfde1e@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/6cf147eac9f0267e62b41de0a60a2bf9ca377f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/5f89e0dfde1e11cb065cc52e3b1815223c9ba364
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netcdffortran/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/newsboat/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netcdffortran/package.nix b/pkgs/by-name/ne/netcdffortran/package.nix
-index 50c745633639..0891559c5b78 100644
---- a/pkgs/by-name/ne/netcdffortran/package.nix
-+++ b/pkgs/by-name/ne/netcdffortran/package.nix
-@@ -27,8 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ne/newsboat/package.nix b/pkgs/by-name/ne/newsboat/package.nix
+index a2e87e041013..bd821281dcfe 100644
+--- a/pkgs/by-name/ne/newsboat/package.nix
++++ b/pkgs/by-name/ne/newsboat/package.nix
+@@ -66,12 +66,14 @@ stdenv.mkDerivation (finalAttrs: {
+     gettext
+   ];
  
-   doCheck = true;
- 
--  FFLAGS = [ "-std=legacy" ];
--  FCFLAGS = [ "-std=legacy" ];
+-  # https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-703100014 . We set
+-  # these for all platforms, since upstream's gettext crate behavior might
+-  # change in the future.
+-  GETTEXT_LIB_DIR = "${lib.getLib gettext}/lib";
+-  GETTEXT_INCLUDE_DIR = "${lib.getDev gettext}/include";
+-  GETTEXT_BIN_DIR = "${lib.getBin gettext}/bin";
 +  env = {
-+    FFLAGS = toString [ "-std=legacy" ];
-+    FCFLAGS = toString [ "-std=legacy" ];
++    # https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-703100014 . We set
++    # these for all platforms, since upstream's gettext crate behavior might
++    # change in the future.
++    GETTEXT_LIB_DIR = "${lib.getLib gettext}/lib";
++    GETTEXT_INCLUDE_DIR = "${lib.getDev gettext}/include";
++    GETTEXT_BIN_DIR = "${lib.getBin gettext}/bin";
 +  };
  
-   meta = {
-     description = "Fortran API to manipulate netcdf files";
+   makeFlags = [ "prefix=$(out)" ];
+   enableParallelBuilding = true;
