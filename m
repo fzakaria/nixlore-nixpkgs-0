@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: remove broken dependency
-Date: Sat, 14 Feb 2026 15:31:31 +0000
-Message-ID: <490406.c3902066708@nixpkgs.nixlore.dev>
-In-Reply-To: <490406@nixpkgs.nixlore.dev>
-References: <490406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: patched setfile
+Date: Sat, 14 Feb 2026 15:36:58 +0000
+Message-ID: <490155.merged.1771083418@nixpkgs.nixlore.dev>
+In-Reply-To: <490155@nixpkgs.nixlore.dev>
+References: <490155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490406#issuecomment-3902066708
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490155
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT, psd-tools on `master` isn't broken or unmaintained, consider updating your commit message. Otherwise LGTM.
+Merged into master as e598471be7821a4ff817a15d446e4d9feab658be.
