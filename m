@@ -1,27 +1,19 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
-Date: Sat, 14 Feb 2026 14:20:36 +0000
-Message-ID: <489829.rc2807535418@nixpkgs.nixlore.dev>
-In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
-References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uwsm: remove dependency on services.displayManager
+Date: Sat, 14 Feb 2026 14:50:41 +0000
+Message-ID: <489812.c3902022126@nixpkgs.nixlore.dev>
+In-Reply-To: <489812@nixpkgs.nixlore.dev>
+References: <489812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2807535418
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489812#issuecomment-3902022126
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -0,0 +1,303 @@
-> [...]
-> +
-> +let
-> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-> +
-> +  # Pre-fetched dependencies for cmake FetchContent.
-> +  # These are copied into the source tree so cmake finds them locally
-> +  # instead of trying to download them (which fails in the sandbox).
-> +  cache = [
+> @different-name now I can't make my displayManager to autologin to UWSM session...
 
-The https://github.com/k2-fsa/sherpa-onnx/pull/3178 PR was accepted, the patch can be removed during the update to the next `sherpa-onnx` release.
+https://github.com/NixOS/nixpkgs/pull/480050 removed the ability to use `services.displayManager` with UWSM - all this PR does is restore the functionality of the UWSM module
+
+I'm not an expert on this topic, you'd be best off talking to @K900 or making a comment on that PR or https://github.com/NixOS/nixpkgs/pull/484015
