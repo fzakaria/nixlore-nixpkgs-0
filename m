@@ -1,50 +1,64 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-webui: 0.7.2-> 0.8.1
-Date: Sat, 14 Feb 2026 14:47:43 +0000
-Message-ID: <490410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.7.2-> 0.8.1 Diff: https://github.com/open-webui/open-webui/compare/v0.7.2...v0.8.1
+Date: Sat, 14 Feb 2026 14:47:44 +0000
+Message-ID: <490410.patch.462faa51af7e@nixpkgs.nixlore.dev>
+In-Reply-To: <490410@nixpkgs.nixlore.dev>
+References: <490410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490410/commits/462faa51af7eb904a441134b09d70adb147b5c7a
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.7.2...v0.8.1
-
 Changelog: https://github.com/open-webui/open-webui/blob/v0.8.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490410
-base-commit: 5ecf880eef26d63c93a7ae76697a2c9a2397491c
+ pkgs/by-name/op/open-webui/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 9860c99c89a3..d7737bc0d174 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.7.2";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-BS/EB64y/ytHqfKdAmTV0ahT6HQPo96cs+O1CYwd8Rs=";
++    hash = "sha256-eUkP5fLXzcoVz8HPnPr0qQOXN2iTYS/ZJ73c9PgjCiU=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-OH0TuHN324Ef7ZX2JpWVi5q0ycgf1E+UXJj2b3ubMd4=";
++    npmDepsHash = "sha256-FifLj2Aj0cfUmGHm39N7HIpAUmTBgGH2cjwTH+ChlgA=";
+ 
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
+@@ -106,6 +106,7 @@ python3Packages.buildPythonApplication rec {
+       beautifulsoup4
+       black
+       boto3
++      brotli
+       chardet
+       chromadb
+       cryptography
+@@ -174,6 +175,7 @@ python3Packages.buildPythonApplication rec {
+       python-pptx
+       python-socketio
+       pytube
++      pytz
+       pyxlsb
+       rank-bm25
+       rapidocr-onnxruntime
