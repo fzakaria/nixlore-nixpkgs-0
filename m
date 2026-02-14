@@ -1,47 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] gitlab: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:08 +0000
-Message-ID: <490354.patch.62c398ef5b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] global-platform-pro: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:09 +0000
+Message-ID: <490354.patch.503199c60902@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/62c398ef5b6af518f3f616505d9a8909a0f414e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/503199c6090277a001c4efae1db7c9a4567d55aa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitlab/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/by-name/gl/global-platform-pro/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
-index a244ea5474d0..2e0616ee636b 100644
---- a/pkgs/by-name/gi/gitlab/package.nix
-+++ b/pkgs/by-name/gi/gitlab/package.nix
-@@ -228,14 +228,16 @@ let
-       chmod 777 ee/frontend_islands/yarn.lock
-     '';
+diff --git a/pkgs/by-name/gl/global-platform-pro/package.nix b/pkgs/by-name/gl/global-platform-pro/package.nix
+index 1bc0cc605163..a89e1057c104 100644
+--- a/pkgs/by-name/gl/global-platform-pro/package.nix
++++ b/pkgs/by-name/gl/global-platform-pro/package.nix
+@@ -26,7 +26,7 @@ in
+ maven.buildMavenPackage rec {
+   pname = "global-platform-pro";
+   version = "25.10.20";
+-  GPPRO_VERSION = "v25.10.20-0-g72f85b9"; # git describe --tags --always --long --dirty
++  env.GPPRO_VERSION = "v25.10.20-0-g72f85b9"; # git describe --tags --always --long --dirty
  
--    # One of the patches uses this variable - if it's unset, execution
--    # of rake tasks fails.
--    GITLAB_LOG_PATH = "log";
--    FOSS_ONLY = !gitlabEnterprise;
--    SKIP_FRONTEND_ISLANDS_BUILD = lib.optionalString (!gitlabEnterprise) "true";
--
--    SKIP_YARN_INSTALL = 1;
--    NODE_OPTIONS = "--max-old-space-size=8192";
-+    env = {
-+      # One of the patches uses this variable - if it's unset, execution
-+      # of rake tasks fails.
-+      GITLAB_LOG_PATH = "log";
-+      FOSS_ONLY = !gitlabEnterprise;
-+      SKIP_FRONTEND_ISLANDS_BUILD = lib.optionalString (!gitlabEnterprise) "true";
-+
-+      SKIP_YARN_INSTALL = 1;
-+      NODE_OPTIONS = "--max-old-space-size=8192";
-+    };
- 
-     postConfigure = ''
-       # Some rake tasks try to run yarn automatically, which won't work
+   src = fetchFromGitHub {
+     owner = "martinpaljak";
