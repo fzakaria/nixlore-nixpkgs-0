@@ -1,39 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.unidata-blocks: 0.0.18 -> 0.0.24
-Date: Sat, 14 Feb 2026 19:08:55 +0000
-Message-ID: <490477.patch.f1b310b59599@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.unittest-xml-reporting: 3.2.0 -> 4.0.0
+Date: Sat, 14 Feb 2026 19:08:56 +0000
+Message-ID: <490477.patch.57a30593a6fa@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/f1b310b595995d517c98771618e479844573317f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/57a30593a6fab2e0d540c2662a3db4f2192d2e04
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/xmlrunner/unittest-xml-reporting/releases/tag/4.0.0
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/unidata-blocks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../unittest-xml-reporting/default.nix               | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
-index a10fcc7794fd..fe2b5e3a8807 100644
---- a/pkgs/development/python-modules/unidata-blocks/default.nix
-+++ b/pkgs/development/python-modules/unidata-blocks/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/unittest-xml-reporting/default.nix b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
+index 5f7aea1a8143..c991f1b6cf5f 100644
+--- a/pkgs/development/python-modules/unittest-xml-reporting/default.nix
++++ b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
+@@ -6,21 +6,25 @@
+   pytestCheckHook,
+   pythonAtLeast,
+   setuptools,
++  setuptools-scm,
+ }:
  
  buildPythonPackage rec {
-   pname = "unidata-blocks";
--  version = "0.0.18";
-+  version = "0.0.24";
+   pname = "unittest-xml-reporting";
+-  version = "3.2.0";
++  version = "4.0.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "unidata_blocks";
-     inherit version;
--    hash = "sha256-ptmkFJKRXXPE+EE5sXR562rChzQr/WOWZoQno6EFQ8U=";
-+    hash = "sha256-yQJW4u0v9TrYNPOeEqhOnCcuyrgpj4Qy1ayLBeCgp2E=";
+   src = fetchFromGitHub {
+     owner = "xmlrunner";
+     repo = "unittest-xml-reporting";
+     tag = version;
+-    hash = "sha256-lOJ/+8CVJUXdIaZLLF5PpPkG0DzlNgo46kRZ1Xy7Ju0=";
++    hash = "sha256-9gV/DX/G12bthonBJlMDKaS6Iwt9nF5DrNG33KK7KbU=";
    };
  
-   build-system = [ hatchling ];
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [ lxml ];
+ 
+@@ -39,7 +43,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Unittest-based test runner with Ant/JUnit like XML reporting";
+     homepage = "https://github.com/xmlrunner/unittest-xml-reporting";
+-    changelog = "https://github.com/xmlrunner/unittest-xml-reporting/releases/tag/${version}";
++    changelog = "https://github.com/xmlrunner/unittest-xml-reporting/releases/tag/${src.tag}";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ rprospero ];
+   };
