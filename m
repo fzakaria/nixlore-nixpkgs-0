@@ -1,17 +1,17 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent hardening changes to `wpa_supplicant` affecting private wifi connections
-Date: Sat, 14 Feb 2026 01:06:22 +0000
-Message-ID: <488770.c3900357484@nixpkgs.nixlore.dev>
-In-Reply-To: <488770@nixpkgs.nixlore.dev>
-References: <488770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tesserocr: drop superfluous patch
+Date: Sat, 14 Feb 2026 04:13:15 +0000
+Message-ID: <488827.c3900795848@nixpkgs.nixlore.dev>
+In-Reply-To: <488827@nixpkgs.nixlore.dev>
+References: <488827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488770#issuecomment-3900357484
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488827#issuecomment-3900795848
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The certificate is meant to be public, what's the problem with publishing it as part of you configuration?
+> So it's blocked by this PR: #445211
 
-My university had mentioned that it should never be shared, and although I found it a weird rule, I didn't really want to get into random trouble for it.
+Cherry-picking that commit onto this branch doesn't fix tesserocr.
