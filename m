@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.2.1 -> 0.2.3
-Date: Sat, 14 Feb 2026 11:41:17 +0000
-Message-ID: <490351.merged.1771069277@nixpkgs.nixlore.dev>
-In-Reply-To: <490351@nixpkgs.nixlore.dev>
-References: <490351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.222.0 -> 0.223.0
+Date: Sat, 14 Feb 2026 11:44:25 +0000
+Message-ID: <490334.merged.1771069465@nixpkgs.nixlore.dev>
+In-Reply-To: <490334@nixpkgs.nixlore.dev>
+References: <490334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490334
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 603db4b085b86169955d3a75287165a2136256cb.
+Merged into master as 44b6c1665526dbb013c798e18946abf847971eac.
