@@ -1,52 +1,45 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop pleshevskiy
-Date: Sat, 14 Feb 2026 20:20:42 +0000
-Message-ID: <490497.patch.c86d7abc9ba7@nixpkgs.nixlore.dev>
-In-Reply-To: <490497@nixpkgs.nixlore.dev>
-References: <490497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wheelwizard: build single project only
+Date: Sat, 14 Feb 2026 20:21:29 +0000
+Message-ID: <490495.c3902456628@nixpkgs.nixlore.dev>
+In-Reply-To: <490495@nixpkgs.nixlore.dev>
+References: <490495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490497/commits/c86d7abc9ba72b208c612141014b18feb8b4fa8f
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490495#issuecomment-3902456628
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-User is not active anymore on nixpkgs since 2022.
----
- maintainers/maintainer-list.nix          | 6 ------
- pkgs/by-name/so/sonic-server/package.nix | 5 +----
- 2 files changed, 1 insertion(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ddd4fd41604f..3c5a80f03e1d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21060,12 +21060,6 @@
-     github = "plebhash";
-     githubId = 147345153;
-   };
--  pleshevskiy = {
--    email = "dmitriy@pleshevski.ru";
--    github = "pleshevskiy";
--    githubId = 7839004;
--    name = "Dmitriy Pleshevskiy";
--  };
-   pluiedev = {
-     email = "hi@pluie.me";
-     github = "pluiedev";
-diff --git a/pkgs/by-name/so/sonic-server/package.nix b/pkgs/by-name/so/sonic-server/package.nix
-index 033a0c8a393a..aee34026507f 100644
---- a/pkgs/by-name/so/sonic-server/package.nix
-+++ b/pkgs/by-name/so/sonic-server/package.nix
-@@ -61,9 +61,6 @@ rustPlatform.buildRustPackage rec {
-     license = lib.licenses.mpl20;
-     platforms = lib.platforms.unix;
-     mainProgram = "sonic";
--    maintainers = with lib.maintainers; [
--      pleshevskiy
--      anthonyroussel
--    ];
-+    maintainers = with lib.maintainers; [ anthonyroussel ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490495`
+Commit: [`7f57cc7626667ebf534dfd38c613f9a9c3a69426`](https://github.com/NixOS/nixpkgs/commit/7f57cc7626667ebf534dfd38c613f9a9c3a69426) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f57cc7626667ebf534dfd38c613f9a9c3a69426..pull/490495/head))
+Merge: [`fe4f05e4a2dcf13723b1998ce3562ef00b389320`](https://github.com/NixOS/nixpkgs/commit/fe4f05e4a2dcf13723b1998ce3562ef00b389320)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/22023542763
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wheelwizard
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wheelwizard
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
