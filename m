@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 145.0.7632.45-1 -> 145.0.7632.75-1
-Date: Sat, 14 Feb 2026 17:05:02 +0000
-Message-ID: <490434.r3802151306@nixpkgs.nixlore.dev>
-In-Reply-To: <490434@nixpkgs.nixlore.dev>
-References: <490434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slidev-cli: 52.11.5 -> 52.12.0
+Date: Sat, 14 Feb 2026 17:06:32 +0000
+Message-ID: <490437.merged.1771088792@nixpkgs.nixlore.dev>
+In-Reply-To: <490437@nixpkgs.nixlore.dev>
+References: <490437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490434#pullrequestreview-3802151306
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490437
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as 3a4904356c043e44e84139a9a757bb08193aa064.
