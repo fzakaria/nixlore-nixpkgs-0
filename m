@@ -1,41 +1,22 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kluctl: use python3 instead of python310
-Date: Sat, 14 Feb 2026 18:43:16 +0000
-Message-ID: <490467.patch.4feda4632597@nixpkgs.nixlore.dev>
-In-Reply-To: <490467@nixpkgs.nixlore.dev>
-References: <490467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_26: init at 1.26.0
+Date: Sat, 14 Feb 2026 18:44:48 +0000
+Message-ID: <490463.c3902342782@nixpkgs.nixlore.dev>
+In-Reply-To: <490463@nixpkgs.nixlore.dev>
+References: <490463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490467/commits/4feda4632597ae7f91b65105a28305ed6ddb9da3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490463#issuecomment-3902342782
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/488818
----
- pkgs/by-name/kl/kluctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+worked fine on my aarch64-darwin
 
-diff --git a/pkgs/by-name/kl/kluctl/package.nix b/pkgs/by-name/kl/kluctl/package.nix
-index 02562387103f..c18d75d1619a 100644
---- a/pkgs/by-name/kl/kluctl/package.nix
-+++ b/pkgs/by-name/kl/kluctl/package.nix
-@@ -6,7 +6,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   makeWrapper,
--  python310,
-+  python3,
-   versionCheckHook,
- }:
- 
-@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
-       mv $out/bin/{cmd,kluctl}
-       wrapProgram $out/bin/kluctl \
-         --set KLUCTL_USE_SYSTEM_PYTHON 1 \
--        --prefix PATH : '${lib.makeBinPath [ python310 ]}'
-+        --prefix PATH : '${lib.makeBinPath [ python3 ]}'
-       installShellCompletion --cmd kluctl \
-         --bash <(${emulator} $out/bin/kluctl completion bash) \
-         --fish <(${emulator} $out/bin/kluctl completion fish) \
+```
+❯ ./result/bin/go version
+go version go1.26.0 darwin/arm64
+```
+
+~~Do we care about the lint failure here @Mic92?~~ I guess not since the pr to master also [failed](https://github.com/NixOS/nixpkgs/actions/runs/20318719742/job/58369151036).
