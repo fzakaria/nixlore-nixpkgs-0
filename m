@@ -1,27 +1,33 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bilibili: build from source
-Date: Sat, 14 Feb 2026 23:51:25 +0000
-Message-ID: <490383.rc2808124165@nixpkgs.nixlore.dev>
-In-Reply-To: <490383.rc2807496789@nixpkgs.nixlore.dev>
-References: <490383@nixpkgs.nixlore.dev> <490383.rc2807496789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 7898 -> 8054
+Date: Sat, 14 Feb 2026 23:53:15 +0000
+Message-ID: <490482.c3902804031@nixpkgs.nixlore.dev>
+In-Reply-To: <490482@nixpkgs.nixlore.dev>
+References: <490482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2808124165
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490482#issuecomment-3902804031
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
-> @@ -1,49 +1,145 @@
-> [...]
-> +    asar extract "$res_dir/app.asar" "$res_dir/app"
-> +
-> +    node tools/app-decrypt.js "$res_dir/app/main/.biliapp" "$res_dir/app/main/app.orgi.js"
-> +    node tools/js-decode.js "$res_dir/app/main/app.orgi.js" "$res_dir/app/main/app.js"
-> +    node tools/bridge-decode.js "$res_dir/app/main/assets/bili-bridge.js" "$res_dir/app/main/assets/bili-bridge.js"
-> +
-> +    sed -i 's#if (!jy)#if(false\&\&!jy)#' "$res_dir/app/main/app.js"
-> +    sed -i 's#// noinspection SuspiciousTypeOfGuard#runtimeOptions.platform="win32";// noinspection SuspiciousTypeOfGuard#' "$res_dir/app/node_modules/electron-updater/out/providerFactory.js"
+## `nixpkgs-review` result
 
-https://github.com/msojocs/bilibili-linux/blob/ac81f90e1b5cf203956276f487a97ccfb6a9a38f/tools/fix-other.sh#L49
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490482`
+Commit: `9f282d268983c8e8d0887a92bb5e14df412b1b3c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- llama-cpp-vulkan.dev
+- llama-cpp.dev
+- ramalama
+- ramalama.dist
+- tabby
