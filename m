@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.17.5-1 -> 1.17.5-2
-Date: Sat, 14 Feb 2026 21:08:38 +0000
-Message-ID: <490428.merged.1771103318@nixpkgs.nixlore.dev>
-In-Reply-To: <490428@nixpkgs.nixlore.dev>
-References: <490428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluesky-pds: 0.4.204 -> 0.4.208; nixos/bluesky-pds: require invites by default
+Date: Sat, 14 Feb 2026 21:09:32 +0000
+Message-ID: <490472.r3802660720@nixpkgs.nixlore.dev>
+In-Reply-To: <490472@nixpkgs.nixlore.dev>
+References: <490472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490428
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490472#pullrequestreview-3802660720
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0ff009606a2ed5dc3caf39978a09c4c394ca1e7.
+Approved.
+
+Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>
