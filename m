@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmlformat: 1.9-unstable-2021-09-15 -> 1.9-unstable-2026-02-12
-Date: Sat, 14 Feb 2026 03:50:42 +0000
-Message-ID: <490287.patch.31306e29153b@nixpkgs.nixlore.dev>
-In-Reply-To: <490287@nixpkgs.nixlore.dev>
-References: <490287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qobuz-player: init at 0.7.1
+Date: Sat, 14 Feb 2026 03:51:43 +0000
+Message-ID: <490265.r3800662463@nixpkgs.nixlore.dev>
+In-Reply-To: <490265@nixpkgs.nixlore.dev>
+References: <490265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490287/commits/31306e29153b4ec7b6ea751b36707aaae03b15ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490265#pullrequestreview-3800662463
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmlformat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/xm/xmlformat/package.nix b/pkgs/by-name/xm/xmlformat/package.nix
-index 52fd2d20623a..df0c292cc1aa 100644
---- a/pkgs/by-name/xm/xmlformat/package.nix
-+++ b/pkgs/by-name/xm/xmlformat/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation {
-   pname = "xmlformat";
--  version = "1.9-unstable-2021-09-15";
-+  version = "1.9-unstable-2026-02-12";
- 
-   src = fetchFromGitHub {
-     owner = "someth2say";
-     repo = "xmlformat";
--    rev = "15a22213b341ab2800806f052a32d29898fecaad";
--    hash = "sha256-XCjvGeMerSqyMaVEu6EvLuwgsOxZ/v6ahgFCbzRqC7w=";
-+    rev = "172a7db1bde6abe91836048a20afe2805a963e76";
-+    hash = "sha256-gtG4PaSqrnRoUWiVtrs8/k3qc8j8++5eJj9pqEo20Bk=";
-   };
- 
-   buildInputs = [ perl ];
+Thanks for the contribution! Looks good. I've tested the TUI and web player on x86_64-linux, which are working great.
+
+## `nixpkgs-review` result for [#490265](https://github.com/NixOS/nixpkgs/pull/490265)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490265`
+Commit: [`28b121a8035874de7e5e100268ae8635c44e4745`](https://github.com/NixOS/nixpkgs/commit/28b121a8035874de7e5e100268ae8635c44e4745) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28b121a8035874de7e5e100268ae8635c44e4745..pull/490265/head))
+Merge: [`498143aa358dce57c954af56bc27b0bfae7990ae`](https://github.com/NixOS/nixpkgs/commit/498143aa358dce57c954af56bc27b0bfae7990ae)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/22010400432
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qobuz-player
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qobuz-player
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
