@@ -1,81 +1,51 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.16.2 -> 1.16.3
-Date: Sat, 14 Feb 2026 20:51:47 +0000
-Message-ID: <490271.c3902502719@nixpkgs.nixlore.dev>
-In-Reply-To: <490271@nixpkgs.nixlore.dev>
-References: <490271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.71.0 -> 1.73.0
+Date: Sat, 14 Feb 2026 20:54:38 +0000
+Message-ID: <490331.c3902507817@nixpkgs.nixlore.dev>
+In-Reply-To: <490331@nixpkgs.nixlore.dev>
+References: <490331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490271#issuecomment-3902502719
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490331#issuecomment-3902507817
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 490271`
-Commit: `719c0c76fdadab54edb5704bbf9b939570cabbfb`
+Command: `nixpkgs-review pr 490331`
+Commit: [`4c2f7b1a2bb02a5f488f1ae154a6cbcbc7e02d16`](https://github.com/NixOS/nixpkgs/commit/4c2f7b1a2bb02a5f488f1ae154a6cbcbc7e02d16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c2f7b1a2bb02a5f488f1ae154a6cbcbc7e02d16..pull/490331/head))
+Merge: [`876f1662226fb98f6ec48226db386ddb5241d58e`](https://github.com/NixOS/nixpkgs/commit/876f1662226fb98f6ec48226db386ddb5241d58e)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22023952927
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 55 packages built:
+  :white_check_mark: 1 package built:
 
-- autenticacao-gov-pt-bin
-- bazaar
-- cosmic-store
-- eloquent
-- field-monitor
-- flatpak
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- flatpak.debug
-- flatpak.dev
-- flatpak.devdoc
-- flatpak.doc
-- flatpak.man
-- fractal
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- kdePackages.flatpak-kcm
-- kdePackages.flatpak-kcm.debug
-- kdePackages.flatpak-kcm.dev
-- kdePackages.flatpak-kcm.devtools
-- malcontent-ui
-- malcontent-ui.dev
-- malcontent-ui.lib
-- pantheon.appcenter
-- pantheon.elementary-greeter
-- pantheon.elementary-monitor
-- pantheon.elementary-onboarding
-- pantheon.sideload
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-plug-parental-controls
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- streamcontroller
-- vala-language-server
-- vscode-extensions.prince781.vala
-- warehouse
-- wemeet
-- xdg-desktop-portal
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- xdg-desktop-portal-luminous
-- xdg-desktop-portal-phosh
-- xdg-desktop-portal-shana
-- xdg-desktop-portal-termfilechooser
-- xdg-desktop-portal-xapp
-- xdg-desktop-portal.debug
-- xdg-desktop-portal.installedTests
+- autobrr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- autobrr
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- autobrr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- autobrr
