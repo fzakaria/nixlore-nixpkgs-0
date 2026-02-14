@@ -1,17 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rqbit: Add versionCheckHook and tests
-Date: Sat, 14 Feb 2026 10:26:24 +0000
-Message-ID: <490240.c3901647799@nixpkgs.nixlore.dev>
-In-Reply-To: <490240@nixpkgs.nixlore.dev>
-References: <490240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.65 -> 1.2.1
+Date: Sat, 14 Feb 2026 10:26:31 +0000
+Message-ID: <490340.c3901647932@nixpkgs.nixlore.dev>
+In-Reply-To: <490340@nixpkgs.nixlore.dev>
+References: <490340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490240#issuecomment-3901647799
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490340#issuecomment-3901647932
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> another thing is that there are 3 commits
-
-This is fine per the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions); I'll also add that from direct experience - logically separating commits like this has saved me on rebasing the constant merge conflicts happening on this repo in particular.
+Please, also update the hashes in `opencode-desktop` since that package inherits the version of `opencode`.
