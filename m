@@ -1,48 +1,38 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages*.bintools-unwrapped: set pname and version
-Date: Sat, 14 Feb 2026 14:53:53 +0000
-Message-ID: <490414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages*.bintools-unwrapped: set pname and version
+Date: Sat, 14 Feb 2026 14:53:54 +0000
+Message-ID: <490414.patch.0bc058e5dc1b@nixpkgs.nixlore.dev>
+In-Reply-To: <490414@nixpkgs.nixlore.dev>
+References: <490414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490414/commits/0bc058e5dc1bd37e7a4df55f98dbba13e403acb4
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopens #488667
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490414
-base-commit: bafb4cffec11a95527613ed1a4dff1205107464c
+ pkgs/development/compilers/llvm/common/bintools.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+index fa3228ecff28..64d165a0f21f 100644
+--- a/pkgs/development/compilers/llvm/common/bintools.nix
++++ b/pkgs/development/compilers/llvm/common/bintools.nix
+@@ -9,12 +9,14 @@
+ }:
+ 
+ let
++  pname = "llvm-binutils";
+   targetPrefix = lib.optionalString (
+     stdenv.hostPlatform != stdenv.targetPlatform
+   ) "${stdenv.targetPlatform.config}-";
+ in
+-runCommand "llvm-binutils-${version}"
++runCommand "${pname}-${version}"
+   {
++    inherit pname version;
+     preferLocalBuild = true;
+     passthru = {
+       isLLVM = true;
