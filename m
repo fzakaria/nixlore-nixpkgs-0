@@ -1,25 +1,24 @@
-From: "TheNarratorsFrevor" <TheNarratorsFrevor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
-Date: Sat, 14 Feb 2026 22:12:07 +0000
-Message-ID: <490123.c3902642816@nixpkgs.nixlore.dev>
-In-Reply-To: <490123@nixpkgs.nixlore.dev>
-References: <490123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] wivrn: allow building only the client library
+Date: Sat, 14 Feb 2026 22:14:22 +0000
+Message-ID: <490523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#issuecomment-3902642816
-X-GitHub-Login: TheNarratorsFrevor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! i pushed a new commit, now EVERYTHING builds.
+Bot-based backport to `release-25.11`, triggered by a label in #480254.
 
-```
-nix build -L \
-  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.production \
-  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.production.open \
-  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.latest \
-  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.latest.open \
-  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.beta \
-  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.beta.open --impure
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490523
+base-commit: d230fda508a15b600543da921f0ff7df0d6adeb1
