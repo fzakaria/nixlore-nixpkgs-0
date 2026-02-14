@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.polaris-mqtt: 1.1.0 -> 1.1.1
-Date: Sat, 14 Feb 2026 17:54:09 +0000
-Message-ID: <490457.patch.ffb9c77a549a@nixpkgs.nixlore.dev>
-In-Reply-To: <490457@nixpkgs.nixlore.dev>
-References: <490457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sat, 14 Feb 2026 18:00:55 +0000
+Message-ID: <490173.c3902272061@nixpkgs.nixlore.dev>
+In-Reply-To: <490173@nixpkgs.nixlore.dev>
+References: <490173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490457/commits/ffb9c77a549ad0db92daaff580328fc2c12d2da2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490173#issuecomment-3902272061
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/polaris-mqtt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/user-attachments/assets/aaa88999-2fcd-4541-ab8f-d3947ec2bf97
 
-diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-index 6d47953cce60..cc051b9c592b 100644
---- a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "samoswall";
-   domain = "polaris";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "samoswall";
-     repo = "polaris-mqtt";
-     tag = "v${version}";
--    hash = "sha256-nT7sLN61XOakYL2kZXQc6qrEAIaf0jEfm4wxZ0viK8c=";
-+    hash = "sha256-/HMR+BZuwAoqFfELkjhT3k5NKMc2ahE/I3DTR1lQ5L0=";
-   };
- 
-   meta = {
+`rocmPackages.hipblaslt` is currently failing on Hydra, maybe that's why all of this is getting rebuilt locally?
+
+https://hydra.nixos.org/build/321816732
+
+So the things to exclude should be the `rocmPackages.mivisionx` packages (`-hip` and `-cpu`) I think.
