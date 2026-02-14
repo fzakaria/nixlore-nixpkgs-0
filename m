@@ -1,50 +1,54 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] expr: 1.17.7 -> 1.17.8, adopt
-Date: Sat, 14 Feb 2026 15:13:06 +0000
-Message-ID: <490419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] expr: 1.17.7 -> 1.17.8
+Date: Sat, 14 Feb 2026 15:13:07 +0000
+Message-ID: <490419.patch.b791579b2b88@nixpkgs.nixlore.dev>
+In-Reply-To: <490419@nixpkgs.nixlore.dev>
+References: <490419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490419/commits/b791579b2b88cb91d9affa29a94d300641b84a1b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/expr-lang/expr/releases/tag/v1.17.8
-Diff: https://github.com/expr-lang/expr/compare/v1.17.7...v1.17.8
-Also part of #458096
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490419
-base-commit: c6dd6bce8963d6c948b378cbb1140f0bab439d06
+ pkgs/by-name/ex/expr/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ex/expr/package.nix b/pkgs/by-name/ex/expr/package.nix
+index df90da0087af..e118495b7e5c 100644
+--- a/pkgs/by-name/ex/expr/package.nix
++++ b/pkgs/by-name/ex/expr/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "expr";
+-  version = "1.17.7";
++  version = "1.17.8";
+ 
+   src = fetchFromGitHub {
+     owner = "expr-lang";
+     repo = "expr";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-OKKbEgJgQWL5jP+E8ZuxdVjZ89QjLy6AAPRepe4jWsk=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MJM7ezZtSdDaUewNGACOKvWc+ZOPVScTuW+d6n1K5jo=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/repl";
+ 
+-  vendorHash = "sha256-NIcHf9P2/1Me+LuWA3BEjA2mOgdSzXFQJPrhAT7uPoo=";
++  vendorHash = "sha256-GH7rn0q/YuGBx0rrfHa2EMCsynQ3Pgtz1yDsD/NIKsU=";
+ 
+   ldflags = [
+     "-s"
+@@ -31,7 +31,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "Expression language and expression evaluation for Go";
+     homepage = "https://github.com/expr-lang/expr";
+-    changelog = "https://github.com/expr-lang/expr/releases/tag/${finalAttrs.src.rev}";
++    changelog = "https://github.com/expr-lang/expr/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+     mainProgram = "expr";
