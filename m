@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igir: 4.2.0 -> 4.3.2
-Date: Sat, 14 Feb 2026 07:36:53 +0000
-Message-ID: <490321.patch.54badeabe65d@nixpkgs.nixlore.dev>
-In-Reply-To: <490321@nixpkgs.nixlore.dev>
-References: <490321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: add shell completion
+Date: Sat, 14 Feb 2026 07:38:29 +0000
+Message-ID: <490312.c3901321644@nixpkgs.nixlore.dev>
+In-Reply-To: <490312@nixpkgs.nixlore.dev>
+References: <490312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490321/commits/54badeabe65debd353cf7ccca6b815400f015ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490312#issuecomment-3901321644
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 872348d984aa..1dfe4d074cc0 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -18,16 +18,16 @@
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "4.2.0";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-t0iGQC3U95707n4iVLbWynh3CadOPFKBEoXPg4rNjVo=";
-+    hash = "sha256-I87Ssynu4kbJs7Ip23fwYTH5NCvoMWxxOU1STbLKVNM=";
-   };
- 
--  npmDepsHash = "sha256-qFgyqh3e2A6D+MaEUoV1jGRp1wJKvB8Dcr5XPrezlSk=";
-+  npmDepsHash = "sha256-uWuuYU9eK8AFnxHeyFjXlgHFmI2TwVNKrM8vU4IBdjw=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490312`
+Commit: `aa74d021e099e8ff108b4cb24b9490d0f2238664`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- git-credential-manager
+- pass
+- pass-nodmenu
+- pass-wayland
+- passExtensions.pass-audit
+- passExtensions.pass-audit.dist
+- passExtensions.pass-audit.man
+- passExtensions.pass-import
+- passExtensions.pass-import.dist
+- passff-host
+- python313Packages.bundlewrap-pass
+- python313Packages.bundlewrap-pass.dist
+- python313Packages.keyring-pass
+- python313Packages.keyring-pass.dist
+- python314Packages.bundlewrap-pass
+- python314Packages.bundlewrap-pass.dist
+- python314Packages.keyring-pass
+- python314Packages.keyring-pass.dist
+- qtpass
+- rofi-pass
+- rofi-pass-wayland
+- tessen
+- tmuxPlugins.pass
+- wofi-pass
