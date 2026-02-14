@@ -1,32 +1,52 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.lomiri-calendar-app: Look for month strings on New Event page
-Date: Sat, 14 Feb 2026 11:30:28 +0000
-Message-ID: <490356.patch.e0c8fe2f70e1@nixpkgs.nixlore.dev>
-In-Reply-To: <490356@nixpkgs.nixlore.dev>
-References: <490356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.71.0 -> 1.73.0
+Date: Sat, 14 Feb 2026 11:31:47 +0000
+Message-ID: <490331.c3901734059@nixpkgs.nixlore.dev>
+In-Reply-To: <490331@nixpkgs.nixlore.dev>
+References: <490331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490356/commits/e0c8fe2f70e14672e75820c69987fb03baf2f87d
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490331#issuecomment-3901734059
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still hunting down issues with OCR being flaky...
----
- nixos/tests/lomiri-calendar-app.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Looks like build is OK with pnpm 10:
+```diff
+diff --git i/pkgs/by-name/au/autobrr/package.nix w/pkgs/by-name/au/autobrr/package.nix
+index d71dc0d7b649..43c240fb528a 100644
+--- i/pkgs/by-name/au/autobrr/package.nix
++++ w/pkgs/by-name/au/autobrr/package.nix
+@@ -6,7 +6,7 @@
+   stdenvNoCC,
+   nix-update-script,
+   nodejs,
+-  pnpm_9,
++  pnpm,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   typescript,
+@@ -30,7 +30,7 @@ let
+     nativeBuildInputs = [
+       nodejs
+       pnpmConfigHook
+-      pnpm_9
++      pnpm
+       typescript
+     ];
 
-diff --git a/nixos/tests/lomiri-calendar-app.nix b/nixos/tests/lomiri-calendar-app.nix
-index 726b09eae2aa..39c60fd4602e 100644
---- a/nixos/tests/lomiri-calendar-app.nix
-+++ b/nixos/tests/lomiri-calendar-app.nix
-@@ -57,7 +57,7 @@
-         # Still on main page
-         machine.succeed("xdotool mousemove 500 740 click 1")
-         machine.sleep(2)
--        machine.wait_for_text(r"(Date|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|All day|Name|Details|More)")
-+        machine.wait_for_text(r"(Date|January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|All day|Name|Details|More)")
-         machine.screenshot("lomiri-calendar_newevent")
- 
-         # On New Event page
+@@ -43,9 +43,8 @@ let
+         src
+         sourceRoot
+         ;
+-      pnpm = pnpm_9;
+-      fetcherVersion = 1;
+-      hash = "sha256-r7FAqB/V7fs+Exbl8iz53sLKpNGR9B/P3mlMnwuQUJo=";
++      fetcherVersion = 3;
++      hash = "sha256-2medzt9mraxB+ZmyHL3cSyFEQh3k2NnMookHqE1S51o=";
+     };
+
+     postBuild = ''
+
+```
