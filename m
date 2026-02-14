@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: refactor meta section, hardcode pname, switch to finalAttrs
-Date: Fri, 13 Feb 2026 23:53:25 +0000
-Message-ID: <442924.r3800183186@nixpkgs.nixlore.dev>
-In-Reply-To: <442924@nixpkgs.nixlore.dev>
-References: <442924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgformatter: auto updating & update 5.6 -> 5.8
+Date: Sat, 14 Feb 2026 18:28:29 +0000
+Message-ID: <442981.c3902323879@nixpkgs.nixlore.dev>
+In-Reply-To: <442981@nixpkgs.nixlore.dev>
+References: <442981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442924#pullrequestreview-3800183186
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442981#issuecomment-3902323879
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks good, thanks!
+Superseded by #474167 and #486885. Thanks nonetheless!
