@@ -1,76 +1,156 @@
-From: "Diego" <diego@strebel.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailspring: 1.16.0 -> 1.17.4
-Date: Sat, 14 Feb 2026 12:05:10 +0000
-Message-ID: <490366.patch.98344ffcced4@nixpkgs.nixlore.dev>
-In-Reply-To: <490366@nixpkgs.nixlore.dev>
-References: <490366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] [Backport release-25.11] opencode,opencode-desktop: 1.1.14 -> 1.2.1
+Date: Sat, 14 Feb 2026 12:05:54 +0000
+Message-ID: <490360.c3901793084@nixpkgs.nixlore.dev>
+In-Reply-To: <490360@nixpkgs.nixlore.dev>
+References: <490360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490366/commits/98344ffcced4ac4723260aa0751f9d7817e4e9a0
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490360#issuecomment-3901793084
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailspring/darwin.nix  | 2 +-
- pkgs/by-name/ma/mailspring/linux.nix   | 5 ++++-
- pkgs/by-name/ma/mailspring/package.nix | 2 +-
- 3 files changed, 6 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailspring/darwin.nix b/pkgs/by-name/ma/mailspring/darwin.nix
-index 8f332893ac7c..b6e1528355cd 100644
---- a/pkgs/by-name/ma/mailspring/darwin.nix
-+++ b/pkgs/by-name/ma/mailspring/darwin.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/Mailspring-AppleSilicon.zip";
--    hash = "sha256-jbsU8pSvhPFKFjIr+2ZHETOihKKoqQiZmKQ6eGtAIKk=";
-+    hash = "sha256-AwP5gVyqO3pjIXom5VQjxSZWu4IsG5O9zulqmC24lk0=";
-   };
-   dontUnpack = true;
- 
-diff --git a/pkgs/by-name/ma/mailspring/linux.nix b/pkgs/by-name/ma/mailspring/linux.nix
-index 2164a10122fd..50bc8f6d38a4 100644
---- a/pkgs/by-name/ma/mailspring/linux.nix
-+++ b/pkgs/by-name/ma/mailspring/linux.nix
-@@ -8,6 +8,7 @@
-   autoPatchelfHook,
-   alsa-lib,
-   coreutils,
-+  curl,
-   db,
-   dpkg,
-   glib,
-@@ -33,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/mailspring-${finalAttrs.version}-amd64.deb";
--    hash = "sha256-iJ6VzwvNTIRqUq9OWNOWOSuLbqhx+Lqx584kuyIslyA=";
-+    hash = "sha256-PHxe44yzX9Zz+fQu30kX9epLEeG3wqqVL3p5+ZHMmos=";
-   };
- 
-   nativeBuildInputs = [
-@@ -57,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libxshmfence
-     libgbm
-     libdrm
-+    openssl
-+    curl
-   ];
- 
-   runtimeDependencies = [
-diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
-index 7d3f796e52a9..ab7cb12006e3 100644
---- a/pkgs/by-name/ma/mailspring/package.nix
-+++ b/pkgs/by-name/ma/mailspring/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "mailspring";
--  version = "1.16.0";
-+  version = "1.17.4";
- 
-   meta = {
-     description = "Beautiful, fast and maintained fork of Nylas Mail by one of the original authors";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490360`
+Commit: [`89778a7b557eb2b7351b7f0cad7d275bb51a6347`](https://github.com/NixOS/nixpkgs/commit/89778a7b557eb2b7351b7f0cad7d275bb51a6347) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89778a7b557eb2b7351b7f0cad7d275bb51a6347..pull/490360/head))
+Merge: [`8439948ef8ae31d7f3b3e83c1a80c62a27d521d4`](https://github.com/NixOS/nixpkgs/commit/8439948ef8ae31d7f3b3e83c1a80c62a27d521d4)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/22016807547
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- opencode-desktop
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+
+Error logs: `x86_64-linux`
+
+opencode-desktop
+<pre>    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `export_types` is never used
+   --&gt; src/lib.rs:528:4
+    |
+528 | fn export_types(builder: &amp;tauri_specta::Builder&lt;tauri::Wry&gt;) {
+    |    ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `opencode-desktop` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 10m 32s
+       Built application at: /build/source/target/x86_64-unknown-linux-gnu/release/OpenCode
+        Info Patching binary &quot;/build/source/target/x86_64-unknown-linux-gnu/release/OpenCode&quot; for type deb
+    Bundling OpenCode_1.2.1_amd64.deb (/build/source/target/x86_64-unknown-linux-gnu/release/bundle/deb/OpenCode_1.2.1_amd64.deb)
+    Finished 1 bundle at:
+        /build/source/target/x86_64-unknown-linux-gnu/release/bundle/deb/OpenCode_1.2.1_amd64.deb
+
+       Error A public key has been found, but no private key. Make sure to set `TAURI_SIGNING_PRIVATE_KEY` environment variable.</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- opencode-desktop
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+
+Error logs: `aarch64-linux`
+
+opencode-desktop
+<pre>    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `export_types` is never used
+   --&gt; src/lib.rs:528:4
+    |
+528 | fn export_types(builder: &amp;tauri_specta::Builder&lt;tauri::Wry&gt;) {
+    |    ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `opencode-desktop` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 6m 39s
+       Built application at: /build/source/target/aarch64-unknown-linux-gnu/release/OpenCode
+        Info Patching binary &quot;/build/source/target/aarch64-unknown-linux-gnu/release/OpenCode&quot; for type deb
+    Bundling OpenCode_1.2.1_arm64.deb (/build/source/target/aarch64-unknown-linux-gnu/release/bundle/deb/OpenCode_1.2.1_arm64.deb)
+    Finished 1 bundle at:
+        /build/source/target/aarch64-unknown-linux-gnu/release/bundle/deb/OpenCode_1.2.1_arm64.deb
+
+       Error A public key has been found, but no private key. Make sure to set `TAURI_SIGNING_PRIVATE_KEY` environment variable.</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- opencode
+- opencode-desktop
+
+---
+
+Error logs: `x86_64-darwin`
+
+opencode
+<pre>    &quot;thdxr&quot;,
+    &quot;kommander&quot;,
+    &quot;jayair&quot;,
+    &quot;fwang&quot;,
+    &quot;adamdotdevin&quot;,
+    &quot;iamdavidhill&quot;,
+    &quot;opencode-agent[bot]&quot;,
+    &quot;R44VC0RP&quot;
+  ]
+}
+Generated models-snapshot.ts
+Loaded 3 migrations
+building opencode-darwin-x64
+warn: CPU lacks AVX support, strange crashes may occur. Reinstall Bun or use *-baseline build:
+  https://github.com/oven-sh/bun/releases/download/bun-v1.3.3/bun-darwin-x64-baseline.zip
+schema.json
+ERROR 2026-02-14T11:57:18 +305ms service=models.dev error=Unable to connect. Is the computer able to access the url? Failed to fetch models.dev
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/bs9zsmj9ghnybwkkznrvvkxjzzd6q0f6-opencode-1.2.1/share/bash-completion/completions/opencode.bash&#x27; does not exist or has zero size</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- opencode
+- opencode-desktop
+
+---
+
+Error logs: `aarch64-darwin`
+
+opencode
+<pre>Using versionCheckHook
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/bhg0fhnjcq2v49a7xgfpj0hz32j2rj5j-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }</pre>
