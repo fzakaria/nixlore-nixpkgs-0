@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.17.5-1 -> 1.17.5-2
-Date: Sat, 14 Feb 2026 20:49:47 +0000
-Message-ID: <490428.c3902499072@nixpkgs.nixlore.dev>
-In-Reply-To: <490428@nixpkgs.nixlore.dev>
-References: <490428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.agent-client-protocol: 0.8.0 -> 0.8.1
+Date: Sat, 14 Feb 2026 20:50:30 +0000
+Message-ID: <490438.merged.1771102230@nixpkgs.nixlore.dev>
+In-Reply-To: <490438@nixpkgs.nixlore.dev>
+References: <490438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490428#issuecomment-3902499072
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490438
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8d59d792cce114b2e008f2d2e031e458b1b25bd4.
