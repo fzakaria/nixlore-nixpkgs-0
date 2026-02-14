@@ -1,18 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qtmultimedia: patch for pipewire and other
-Date: Sat, 14 Feb 2026 07:04:54 +0000
-Message-ID: <490318.r3801164064@nixpkgs.nixlore.dev>
-In-Reply-To: <490318@nixpkgs.nixlore.dev>
-References: <490318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pkgs/applications/audio: move more to pkgs/by-name
+Date: Sat, 14 Feb 2026 07:06:26 +0000
+Message-ID: <490317.c3901288716@nixpkgs.nixlore.dev>
+In-Reply-To: <490317@nixpkgs.nixlore.dev>
+References: <490317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490318#pullrequestreview-3801164064
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490317#issuecomment-3901288716
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 694 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+no rebuilds!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490317`
+Commit: `03c85120493cbfeff3ec2d347f644da64c5f8c76`
