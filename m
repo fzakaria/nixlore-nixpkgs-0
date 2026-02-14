@@ -1,42 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.trino-python-client: 0.334.0 -> 0.336.0
-Date: Sat, 14 Feb 2026 19:08:29 +0000
-Message-ID: <490477.patch.1983ad0c14ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.trl: 0.25.1 -> 0.27.0
+Date: Sat, 14 Feb 2026 19:08:30 +0000
+Message-ID: <490477.patch.4b009d4dcfd2@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/1983ad0c14ee728949fa7319d8467b6033f79a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/4b009d4dcfd2a3dacf36ea1b23f310c6be6238a5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trinodb/trino-python-client/blob/0.336.0/CHANGES.md
+https://github.com/huggingface/trl/releases/tag/v0.27.0
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/trino-python-client/default.nix            | 4 ++--
+ pkgs/development/python-modules/trl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trino-python-client/default.nix b/pkgs/development/python-modules/trino-python-client/default.nix
-index a068a7bf33d2..61899625be11 100644
---- a/pkgs/development/python-modules/trino-python-client/default.nix
-+++ b/pkgs/development/python-modules/trino-python-client/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/trl/default.nix b/pkgs/development/python-modules/trl/default.nix
+index 63672d76bbab..3a9e73c30233 100644
+--- a/pkgs/development/python-modules/trl/default.nix
++++ b/pkgs/development/python-modules/trl/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "trino-python-client";
--  version = "0.334.0";
-+  version = "0.336.0";
+   pname = "trl";
+-  version = "0.25.1";
++  version = "0.27.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     repo = "trino-python-client";
-     owner = "trinodb";
-     tag = version;
--    hash = "sha256-cSwMmzIUFYX8VgSwobth8EsARUff3hhfBf+IrhuFSYM=";
-+    hash = "sha256-Vii9WMcOQZy93Dlc6d0qzswQTdcYyHoRVuCqcbWUF4s=";
+     owner = "huggingface";
+     repo = "trl";
+     tag = "v${version}";
+-    hash = "sha256-f7XCrARel9DEJPe+oiGFyoaKY7jSvHo9YtQS0OWQ76s=";
++    hash = "sha256-NEvIWrirHqcLJpyA894NgNFPn/Svg+ND/xDMIRHW8d0=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
