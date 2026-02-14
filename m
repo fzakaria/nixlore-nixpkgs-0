@@ -1,17 +1,46 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardinal: fix carla-based modules
-Date: Sat, 14 Feb 2026 21:27:42 +0000
-Message-ID: <490080.c3902552845@nixpkgs.nixlore.dev>
-In-Reply-To: <490080@nixpkgs.nixlore.dev>
-References: <490080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages: update on 2026-02-14
+Date: Sat, 14 Feb 2026 21:28:11 +0000
+Message-ID: <490509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490080#issuecomment-3902552845
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490509
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would something like this fix the standard Carla package too? I'm not on NixOS, so I can't test this, but I remember Carla wouldn't work at all when I was on NixOS. Plugins wouldn't work and the graph view wouldn't show. I don't remember if this was just for the the desktop application or if it was the plugins too (or maybe just plugins).
+## Things done
 
-There are [quite a few](https://github.com/search?q=repo%3AfalkTX%2FCarla%20%2F%5C%2Fusr%2F%20path%3A*.cpp&type=code) results if you search in carla's .cpp files for `/usr`. (only 9 results with github search, but there are 34 with `rg '/usr' -g '*.c{,pp}' | wc -l` if you clone the repo).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490509
+base-commit: 27e064dec24ee9e4574f03031d6f677e20a432b6
