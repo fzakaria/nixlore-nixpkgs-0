@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papis: 0.14.1 -> 0.15.0
-Date: Sat, 14 Feb 2026 15:31:24 +0000
-Message-ID: <490365.merged.1771083084@nixpkgs.nixlore.dev>
-In-Reply-To: <490365@nixpkgs.nixlore.dev>
-References: <490365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: remove broken dependency
+Date: Sat, 14 Feb 2026 15:31:31 +0000
+Message-ID: <490406.c3902066708@nixpkgs.nixlore.dev>
+In-Reply-To: <490406@nixpkgs.nixlore.dev>
+References: <490406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490365
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490406#issuecomment-3902066708
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2834529146cab36ef24eb9424aba2f29c392d151.
+AFAICT, psd-tools on `master` isn't broken or unmaintained, consider updating your commit message. Otherwise LGTM.
