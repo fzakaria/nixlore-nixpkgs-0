@@ -1,93 +1,24 @@
-From: "bandithedoge" <bandithedoge@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dorion: use shelter from nixpkgs
-Date: Sat, 14 Feb 2026 06:21:00 +0000
-Message-ID: <490308.patch.82c1517ecf9d@nixpkgs.nixlore.dev>
-In-Reply-To: <490308@nixpkgs.nixlore.dev>
-References: <490308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-next-25.11] python3Packages.exceptiongroup: fix build on staging
+Date: Sat, 14 Feb 2026 06:30:23 +0000
+Message-ID: <490309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490308/commits/82c1517ecf9d2bbbf14a18b73e7cdc19ca0ba605
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dorion/package.nix | 23 ++++++-----------------
- 1 file changed, 6 insertions(+), 17 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #487915.
 
-diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
-index c184d89ca1fc..8c6292e26396 100644
---- a/pkgs/by-name/do/dorion/package.nix
-+++ b/pkgs/by-name/do/dorion/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchurl,
-   rustPlatform,
-   cmake,
-   ninja,
-@@ -25,22 +24,14 @@
-   pipewire,
-   apple-sdk_15,
-   darwin,
-+  shelter,
-+  nix-update-script,
- }:
- 
- let
-   webkitgtk_4_1' = webkitgtk_4_1.override {
-     enableExperimental = true;
-   };
--
--  shelter = fetchurl {
--    url = "https://raw.githubusercontent.com/uwu/shelter-builds/7a1beaff4bb4ec5e8590d069549686fda4200e82/shelter.js";
--    hash = "sha256-LeZTxrGRQb0rl3BMP34UFHIEFnil4k3Fet3MTujvVB8=";
--    meta = {
--      homepage = "https://github.com/uwu/shelter";
--      sourceProvenance = [ lib.sourceTypes.binaryBytecode ]; # actually, minified JS
--      license = lib.licenses.cc0;
--    };
--  };
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dorion";
-@@ -124,7 +115,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ' src-tauri/tauri.conf.json
- 
-     # link shelter injection
--    ln -s "${shelter}" src-tauri/injection/shelter.js
-+    ln -s ${shelter}/shelter.js src-tauri/injection/shelter.js
- 
-     # link html/frontend data
-     ln -s "$(pwd)/src" src-tauri/html
-@@ -192,6 +183,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     TAURI_RESOURCE_DIR = "${placeholder "out"}/lib";
-   };
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://spikehd.github.io/projects/dorion/";
-     description = "Tiny alternative Discord client";
-@@ -201,10 +194,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-     changelog = "https://github.com/SpikeHD/Dorion/releases/tag/v${finalAttrs.version}";
-     downloadPage = "https://github.com/SpikeHD/Dorion/releases/tag/v${finalAttrs.version}";
--    license = [
--      lib.licenses.gpl3Only
--      shelter.meta.license
--    ];
-+    license = lib.licenses.gpl3Only;
-     mainProgram = "Dorion";
-     maintainers = with lib.maintainers; [
-       nyabinary
-@@ -214,7 +204,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ];
-     platforms = lib.platforms.unix;
-     sourceProvenance = [
--      lib.sourceTypes.binaryBytecode # actually, minified JS
-       lib.sourceTypes.fromSource
-     ];
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490309
+base-commit: 386128c7c1ff9cdbfb88107ae6709370fde8b9ae
