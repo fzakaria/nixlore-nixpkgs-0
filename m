@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrra: init at 0.9.3
-Date: Sat, 14 Feb 2026 19:04:47 +0000
-Message-ID: <485430.rc2807806376@nixpkgs.nixlore.dev>
-In-Reply-To: <485430.patch.8a69d72e6c2c@nixpkgs.nixlore.dev>
-References: <485430@nixpkgs.nixlore.dev> <485430.patch.8a69d72e6c2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plant-it(-frontend): remove
+Date: Sat, 14 Feb 2026 23:31:16 +0000
+Message-ID: <485396.merged.1771111876@nixpkgs.nixlore.dev>
+In-Reply-To: <485396@nixpkgs.nixlore.dev>
+References: <485396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485430#discussion_r2807806376
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485396
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyrra/package.nix b/pkgs/by-name/py/pyrra/package.nix
-
-Perhaps we can use `buildNpmPackage` instead?
+Merged into master as eb7bed020aab35d5ccddc42c7c6a984fa6ab94a3.
