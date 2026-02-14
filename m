@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavelib: init at 0-unstable-2025-12-12
-Date: Fri, 13 Feb 2026 16:04:15 +0000
-Message-ID: <444811.c3897990480@nixpkgs.nixlore.dev>
-In-Reply-To: <444811@nixpkgs.nixlore.dev>
-References: <444811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hydroxide: init module
+Date: Sat, 14 Feb 2026 16:22:46 +0000
+Message-ID: <444924.c3902127609@nixpkgs.nixlore.dev>
+In-Reply-To: <444924@nixpkgs.nixlore.dev>
+References: <444924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444811#issuecomment-3897990480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444924#issuecomment-3902127609
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2804
+could use some testing, but i incorporated the suggested improvements and rebased it
