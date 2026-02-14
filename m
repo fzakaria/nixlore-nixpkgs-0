@@ -1,38 +1,26 @@
-From: "winston" <hey@winston.sh>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bleachbit: 5.0.0 -> 5.0.2
-Date: Sat, 14 Feb 2026 15:39:13 +0000
-Message-ID: <490422.patch.731cf84a22f2@nixpkgs.nixlore.dev>
-In-Reply-To: <490422@nixpkgs.nixlore.dev>
-References: <490422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.mpv-cheatsheet-ng: init at 0.1.0
+Date: Sat, 14 Feb 2026 15:39:44 +0000
+Message-ID: <490264.c3902075552@nixpkgs.nixlore.dev>
+In-Reply-To: <490264@nixpkgs.nixlore.dev>
+References: <490264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490422/commits/731cf84a22f278087b7185c46e1cfd3c54780e7a
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490264#issuecomment-3902075552
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bleachbit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hey, I'm not sure if this would be the right way.
+> Replacing a kinda niche script with a 30 minute old repo without any users and reviewers...
 
-diff --git a/pkgs/by-name/bl/bleachbit/package.nix b/pkgs/by-name/bl/bleachbit/package.nix
-index f5a15dcf2dad..c22b04f02d16 100644
---- a/pkgs/by-name/bl/bleachbit/package.nix
-+++ b/pkgs/by-name/bl/bleachbit/package.nix
-@@ -12,13 +12,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "bleachbit";
--  version = "5.0.0";
-+  version = "5.0.2";
- 
-   pyproject = false;
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/bleachbit/bleachbit-${finalAttrs.version}.tar.bz2";
--    sha256 = "sha256-CU5IW8NVWuPl4PHu6mYpD5mOpRiDq6oZk9pDmuz8PjA=";
-+    sha256 = "sha256-q3iRdrqsR7U+O2LUaf5qDv4DVNsTOcnf9Po+pewzwMs=";
-   };
- 
-   nativeBuildInputs = [
+I don't disagree. I created the Lua version to scratch my own itch. If we can fix the build for the original one I would also be fine with that.
+
+> I created some suggestions, I don't know why the preview looks off and doesn't show any content in the removed sections.
+
+:shrug:, it is weird...
+
+> Why did you use `stdenvNoCC` instead of the provided `buildLua` script? Is there a reason for it?
+
+No reason, I used the same structure as the original version, which was JavaScript and therefore didn't use `buildLua`. I've now updated the package to use it.
