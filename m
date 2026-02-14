@@ -1,81 +1,74 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wineasio: fix build with wine in new wow64 mode
-Date: Sat, 14 Feb 2026 19:26:09 +0000
-Message-ID: <490483.patch.1f8d65d6be15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wineasio: use finalAttrs
+Date: Sat, 14 Feb 2026 19:26:10 +0000
+Message-ID: <490483.patch.5f18e7366b86@nixpkgs.nixlore.dev>
 In-Reply-To: <490483@nixpkgs.nixlore.dev>
 References: <490483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490483/commits/1f8d65d6be15397dcefacf79981fc16d7135334f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490483/commits/5f18e7366b863f5f9ca0f1e49fb56277d07c2648
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wineWowPackages` was deprecated in favor of `wineWow64Packages`
-(new WoW64 mode) [1]. In the new WoW64 mode, it's not possible to
-build 32-bit Unix libraries anymore [2].
-
-[1] https://github.com/NixOS/nixpkgs/pull/484145
-[2] https://bugs.winehq.org/show_bug.cgi?id=58377
 ---
- pkgs/by-name/wi/wineasio/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/by-name/wi/wineasio/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/wi/wineasio/package.nix b/pkgs/by-name/wi/wineasio/package.nix
-index cbf080ac7106..6d390c0fcce0 100644
+index 6d390c0fcce0..717f6bff4e84 100644
 --- a/pkgs/by-name/wi/wineasio/package.nix
 +++ b/pkgs/by-name/wi/wineasio/package.nix
-@@ -1,17 +1,16 @@
- {
--  multiStdenv,
-+  stdenv,
-   lib,
-   fetchFromGitHub,
-   libjack2,
-   pkg-config,
-   wineWow64Packages,
--  pkgsi686Linux,
-   python3,
-   python3Packages,
+@@ -10,24 +10,24 @@
    qt6,
  }:
  
--multiStdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "wineasio";
    version = "1.3.0";
  
-@@ -57,7 +56,6 @@ multiStdenv.mkDerivation rec {
-   ];
+   src = fetchFromGitHub {
+     owner = "wineasio";
+     repo = "wineasio";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Yw07XBzllbZ7l1XZcCvEaxZieaHLVxM5cmBM+HAjtQ4=";
+     fetchSubmodules = true;
+   };
  
-   buildInputs = [
--    pkgsi686Linux.libjack2
-     libjack2
-   ];
+   wineasio-settings = python3Packages.buildPythonApplication {
+-    inherit src version;
++    inherit (finalAttrs) src version;
+     pname = "wineasio-settings";
+     pyproject = false;
  
-@@ -67,7 +65,6 @@ multiStdenv.mkDerivation rec {
+-    sourceRoot = "${src.name}/gui";
++    sourceRoot = "${finalAttrs.src.name}/gui";
  
-   buildPhase = ''
-     runHook preBuild
--    make "''${makeFlags[@]}" 32
-     make "''${makeFlags[@]}" 64
-     runHook postBuild
-   '';
-@@ -75,8 +72,6 @@ multiStdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -D build32/wineasio32.dll    $out/lib/wine/i386-windows/wineasio32.dll
--    install -D build32/wineasio32.dll.so $out/lib/wine/i386-unix/wineasio32.dll.so
-     install -D build64/wineasio64.dll    $out/lib/wine/x86_64-windows/wineasio64.dll
+     postPatch = ''
+       patchShebangs wineasio-settings
+@@ -76,14 +76,14 @@ stdenv.mkDerivation rec {
      install -D build64/wineasio64.dll.so $out/lib/wine/x86_64-unix/wineasio64.dll.so
  
-@@ -95,6 +90,6 @@ multiStdenv.mkDerivation rec {
-       lgpl21
-     ];
+     mkdir -p $out/bin
+-    ln -s ${wineasio-settings}/bin/wineasio-settings $out/bin/wineasio-settings
++    ln -s ${finalAttrs.wineasio-settings}/bin/wineasio-settings $out/bin/wineasio-settings
+ 
+     runHook postInstall
+   '';
+ 
+   meta = {
+     homepage = "https://github.com/wineasio/wineasio";
+-    changelog = "https://github.com/wineasio/wineasio/releases/tag/${src.tag}";
++    changelog = "https://github.com/wineasio/wineasio/releases/tag/${finalAttrs.src.tag}";
+     description = "ASIO to JACK driver for WINE";
+     license = with lib.licenses; [
+       gpl2
+@@ -92,4 +92,4 @@ stdenv.mkDerivation rec {
      maintainers = with lib.maintainers; [ lovesegfault ];
--    platforms = lib.platforms.linux;
-+    platforms = [ "x86_64-linux" ];
+     platforms = [ "x86_64-linux" ];
    };
- }
+-}
++})
