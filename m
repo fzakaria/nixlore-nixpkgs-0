@@ -1,43 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.unstructured: 0.18.27 -> 0.18.28
-Date: Sat, 14 Feb 2026 19:07:04 +0000
-Message-ID: <490474.patch.dd48aa5a9d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.uplc: 1.0.10 -> 1.3.2
+Date: Sat, 14 Feb 2026 19:07:05 +0000
+Message-ID: <490474.patch.b86730ec7e46@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/dd48aa5a9d8fe761a112d7685e06a97d92861d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/b86730ec7e467885db85d1d448e3a123744c9808
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Unstructured-IO/unstructured/blob/0.18.28/CHANGELOG.md
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
+ pkgs/development/python-modules/uplc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 9d811ac4b06f..f0c64e7ac4d6 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -116,7 +116,7 @@
-   grpcio,
- }:
- let
--  version = "0.18.27";
-+  version = "0.18.28";
- in
+diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
+index 127f75b41ec2..31a18e3c13fc 100644
+--- a/pkgs/development/python-modules/uplc/default.nix
++++ b/pkgs/development/python-modules/uplc/default.nix
+@@ -17,7 +17,7 @@
+ 
  buildPythonPackage rec {
-   pname = "unstructured";
-@@ -127,7 +127,7 @@ buildPythonPackage rec {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
+   pname = "uplc";
+-  version = "1.0.10";
++  version = "1.3.2";
+ 
+   pyproject = true;
+ 
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "OpShin";
+     repo = "uplc";
      tag = version;
--    hash = "sha256-QPCnMDKk10AeiMRNFMRekvSdqKoAyCJmwMnr9qJIzmg=";
-+    hash = "sha256-zs7T52SkC9PDnx0O/XChHMfnRnPwbbOz8/8ea3jyjNA=";
+-    hash = "sha256-Owo4W4jChrdYnz11BbWQdm2SiwFwOJlqjYutuRyjpxs=";
++    hash = "sha256-E9uCt1SW8nlhvsgALd24aD5QWjTyM2aO1d7+GZ+IHrA=";
    };
  
-   build-system = [ setuptools ];
+   propagatedBuildInputs = [
