@@ -1,57 +1,50 @@
-From: "Peter H. Hoeg" <peter@hoeg.com>
+From: "adamgrav" <adamgrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray: use cmake helpers
-Date: Sat, 14 Feb 2026 09:55:28 +0000
-Message-ID: <490339.patch.77d568e85e58@nixpkgs.nixlore.dev>
-In-Reply-To: <490339@nixpkgs.nixlore.dev>
-References: <490339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 1.1.65 -> 1.2.1
+Date: Sat, 14 Feb 2026 09:55:52 +0000
+Message-ID: <490340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490339/commits/77d568e85e5847f5bc0994fed1a902f031eda165
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490340
+X-GitHub-Login: adamgrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have helpers available for cmake options that make things much easier
-to read and more ergonomic to use. So let's use them.
----
- pkgs/by-name/sy/syncthingtray/package.nix | 24 +++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v1.2.1
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index cfaa3d5723c3..a26cdcb4f2f9 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -83,20 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
- 
-   cmakeFlags = [
--    "-DQT_PACKAGE_PREFIX=Qt${lib.versions.major kdePackages.qtbase.version}"
--    "-DKF_PACKAGE_PREFIX=KF${lib.versions.major kdePackages.qtbase.version}"
--    "-DBUILD_TESTING=ON"
-+    (lib.cmakeFeature "QT_PACKAGE_PREFIX" "Qt${lib.versions.major kdePackages.qtbase.version}")
-+    (lib.cmakeFeature "KF_PACKAGE_PREFIX" "KF${lib.versions.major kdePackages.qtbase.version}")
-+    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
-     # See https://github.com/Martchus/syncthingtray/issues/208
--    "-DEXCLUDE_TESTS_FROM_ALL=OFF"
--    "-DAUTOSTART_EXEC_PATH=${autostartExecPath}"
-+    (lib.cmakeBool "EXCLUDE_TESTS_FROM_ALL" false)
-+    (lib.cmakeFeature "AUTOSTART_EXEC_PATH" autostartExecPath)
-     # See https://github.com/Martchus/syncthingtray/issues/42
--    "-DQT_PLUGIN_DIR:STRING=${placeholder "out"}/${kdePackages.qtbase.qtPluginPrefix}"
--    "-DBUILD_SHARED_LIBS=ON"
--  ]
--  ++ lib.optionals (!plasmoidSupport) [ "-DNO_PLASMOID=ON" ]
--  ++ lib.optionals (!kioPluginSupport) [ "-DNO_FILE_ITEM_ACTION_PLUGIN=ON" ]
--  ++ lib.optionals systemdSupport [ "-DSYSTEMD_SUPPORT=ON" ]
--  ++ lib.optionals (!webviewSupport) [ "-DWEBVIEW_PROVIDER:STRING=none" ];
-+    (lib.cmakeFeature "QT_PLUGIN_DIR" "${placeholder "out"}/${kdePackages.qtbase.qtPluginPrefix}")
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-+    (lib.cmakeBool "NO_PLASMOID" (!plasmoidSupport))
-+    (lib.cmakeBool "NO_FILE_ITEM_ACTION_PLUGIN" (!kioPluginSupport))
-+    (lib.cmakeBool "SYSTEMD_SUPPORT" systemdSupport)
-+    (lib.cmakeFeature "WEBVIEW_PROVIDER" (if webviewSupport then "webengine" else "none"))
-+  ];
- 
-   qtWrapperArgs = [
-     "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}"
+Diff: https://github.com/anomalyco/opencode/compare/v1.1.65...v1.2.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490340
+base-commit: 144391594fd51e545824ccd06eb086fe8f1c3ec7
