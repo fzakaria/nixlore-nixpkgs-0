@@ -1,47 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/8]_libglycin:_2.0.7_=E2=86=92_2.0.8?=
-Date: Sat, 14 Feb 2026 09:25:16 +0000
-Message-ID: <490335.patch.709508ca6e65@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/8]_mutter:_49.3_=E2=86=92_49.4?=
+Date: Sat, 14 Feb 2026 09:25:17 +0000
+Message-ID: <490335.patch.a17fff3e1e54@nixpkgs.nixlore.dev>
 In-Reply-To: <490335@nixpkgs.nixlore.dev>
 References: <490335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490335/commits/709508ca6e6581a3066fdbd6e0ca6e78fd686a5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490335/commits/a17fff3e1e54053e338846cf34c0d83026f82c51
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/2.0.7...2.0.8
+https://gitlab.gnome.org/GNOME/mutter/-/compare/49.3...49.4
 ---
- pkgs/by-name/li/libglycin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/mutter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index 15ea7bb02d7b..90513e65ddb2 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -33,7 +33,7 @@
- }:
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index d5c70318d9b5..4ed4d51a81d7 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -71,7 +71,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "2.0.7";
-+  version = "2.0.8";
+   pname = "mutter";
+-  version = "49.3";
++  version = "49.4";
  
    outputs = [
      "out"
-@@ -45,12 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-xBasKbbT7NxnuQwVU3uhKTzrevlvoQHK5nt9HTflCrA=";
-+    hash = "sha256-a5rvT2Jr+Wnf0EtWO4PVIScaMMPW32pqhGP9VUkIkd8=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-nvH2HW/kAcyj/L5tmjsqT5tCY4y/hENzVmamGWSo8MM=";
++    hash = "sha256-wWZuxQVhUwviXLiNk5wrzCrzTwHGO4sWuCuJLuM9eFU=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-UVVVjMt4vWkLob0H/MxIaW6rkBSFImu+5dezaCnc3Q8=";
-+    hash = "sha256-k3eHWdEUPjKuWqNaEAYjAQKvYFgCnZ+5laYujqgGrpQ=";
-   };
- 
-   nativeBuildInputs = [
+   mesonFlags = [
