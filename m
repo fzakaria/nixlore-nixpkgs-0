@@ -1,60 +1,51 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stestrCheckHook: init
-Date: Sat, 14 Feb 2026 09:10:22 +0000
-Message-ID: <489221.c3901539029@nixpkgs.nixlore.dev>
-In-Reply-To: <489221@nixpkgs.nixlore.dev>
-References: <489221@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vulkanscenegraph:_1.1.12_=E2=86=92_1.1.13?=
+Date: Sat, 14 Feb 2026 09:12:57 +0000
+Message-ID: <489147.c3901542693@nixpkgs.nixlore.dev>
+In-Reply-To: <489147@nixpkgs.nixlore.dev>
+References: <489147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489221#issuecomment-3901539029
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489147#issuecomment-3901542693
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 489221`
-Commit: `4eee3c9345c3a98599be09457935a02a586b662f`
+Command: `nixpkgs-review pr 489147`
+Commit: [`66feb3ab37855e3b776757ebd6b388e340616706`](https://github.com/NixOS/nixpkgs/commit/66feb3ab37855e3b776757ebd6b388e340616706) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66feb3ab37855e3b776757ebd6b388e340616706..pull/489147/head))
+Merge: [`7dee6dcd6f79c15e0e66b39fa5b7b20659efb1ab`](https://github.com/NixOS/nixpkgs/commit/7dee6dcd6f79c15e0e66b39fa5b7b20659efb1ab)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22014607320
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- vulkanscenegraph
 
-  :white_check_mark: 29 packages built:
+---
+### `aarch64-linux`
 
-- heatclient (python313Packages.python-heatclient)
-- heatclient.dist (python313Packages.python-heatclient.dist)
-- magnumclient (python313Packages.python-magnumclient)
-- magnumclient.dist (python313Packages.python-magnumclient.dist)
-- neutronclient (python313Packages.python-neutronclient)
-- neutronclient.dist (python313Packages.python-neutronclient.dist)
-- nixpkgs-manual
-- openstackclient (python313Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python313Packages.python-openstackclient.dist)
-- python313Packages.python-octaviaclient
-- python313Packages.python-octaviaclient.dist
-- troveclient (python313Packages.python-troveclient)
-- troveclient.dist (python313Packages.python-troveclient.dist)
-- python313Packages.stestrCheckHook
-- python314Packages.python-heatclient
-- python314Packages.python-heatclient.dist
-- python314Packages.python-magnumclient
-- python314Packages.python-magnumclient.dist
-- python314Packages.python-neutronclient
-- python314Packages.python-neutronclient.dist
-- python314Packages.python-octaviaclient
-- python314Packages.python-octaviaclient.dist
-- python314Packages.python-openstackclient
-- python314Packages.python-openstackclient.dist
-- python314Packages.python-troveclient
-- python314Packages.python-troveclient.dist
-- python314Packages.stestrCheckHook
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
