@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/29] fig2dev: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:05 +0000
-Message-ID: <490354.patch.74badc54edf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/29] firefoxpwa: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:06 +0000
+Message-ID: <490354.patch.c4fc41b0be3c@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/74badc54edf7ef382a75ab26a953ad832ecac135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/c4fc41b0be3cffeacdb498d84a3acbffa79bb005
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fig2dev/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fi/firefoxpwa/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fi/fig2dev/package.nix b/pkgs/by-name/fi/fig2dev/package.nix
-index 73444a95bd14..a42db77a1cda 100644
---- a/pkgs/by-name/fi/fig2dev/package.nix
-+++ b/pkgs/by-name/fi/fig2dev/package.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ libpng ];
+diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
+index 57f7b0a7fc5c..3f6c43bc42e4 100644
+--- a/pkgs/by-name/fi/firefoxpwa/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa/package.nix
+@@ -56,8 +56,10 @@ rustPlatform.buildRustPackage rec {
+   ];
+   buildInputs = [ openssl ];
  
--  GSEXE = "${ghostscript}/bin/gs";
-+  env.GSEXE = "${ghostscript}/bin/gs";
+-  FFPWA_EXECUTABLES = ""; # .desktop entries generated without any store path references
+-  FFPWA_SYSDATA = "${placeholder "out"}/share/firefoxpwa";
++  env = {
++    FFPWA_EXECUTABLES = ""; # .desktop entries generated without any store path references
++    FFPWA_SYSDATA = "${placeholder "out"}/share/firefoxpwa";
++  };
+   completions = "target/${stdenv.targetPlatform.config}/release/completions";
  
-   configureFlags = [ "--enable-transfig" ];
- 
+   gtk_modules = map (x: x + x.gtkModule) [ libcanberra-gtk3 ];
