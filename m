@@ -1,29 +1,27 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.connector-x: init at 0.4.5
-Date: Sat, 14 Feb 2026 14:01:24 +0000
-Message-ID: <478929.rc2807522490@nixpkgs.nixlore.dev>
-In-Reply-To: <478929.patch.e39ebcf984a6@nixpkgs.nixlore.dev>
-References: <478929@nixpkgs.nixlore.dev> <478929.patch.e39ebcf984a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray-exporter: init at 0.1.9
+Date: Sat, 14 Feb 2026 14:23:58 +0000
+Message-ID: <478936.rc2807538041@nixpkgs.nixlore.dev>
+In-Reply-To: <478936.patch.f6d0e691e5b6@nixpkgs.nixlore.dev>
+References: <478936@nixpkgs.nixlore.dev> <478936.patch.f6d0e691e5b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#discussion_r2807522490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478936#discussion_r2807538041
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/connector-x/default.nix b/pkgs/development/python-modules/connector-x/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
+> diff --git a/pkgs/by-name/pr/prometheus-xray-exporter/package.nix b/pkgs/by-name/pr/prometheus-xray-exporter/package.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
 > +
-> +  meta = {
-> +    description = "Fastest library to load data from DB to DataFrames in Rust and Python";
-> +    homepage = "https://github.com/sfu-db/connector-x";
-> +    changelog = "https://github.com/sfu-db/connector-x/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ deimelias ];
-> +    mainProgram = "connector-x";
+> +buildGoModule rec {
 
-I couldn't find a CLI called `connector-x`, so is this necessary?
 ```suggestion
+buildGoModule (finalAttrs: {
 ```
