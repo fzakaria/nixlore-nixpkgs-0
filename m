@@ -1,50 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.uritools: 5.0.0 -> 6.0.1
-Date: Sat, 14 Feb 2026 19:07:06 +0000
-Message-ID: <490474.patch.1c4c13f1b8cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.urwid: 3.0.3 -> 3.0.4
+Date: Sat, 14 Feb 2026 19:07:07 +0000
+Message-ID: <490474.patch.dcd814a0eb4f@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/1c4c13f1b8cda12271af4856fc8c1ff972f5506a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/dcd814a0eb4f57f2d2d0e30f2a361d594716daaa
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tkem/uritools/blob/v6.0.1/CHANGELOG.rst
+https://github.com/urwid/urwid/releases/tag/3.0.4
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/uritools/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/urwid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uritools/default.nix b/pkgs/development/python-modules/uritools/default.nix
-index d4e326bb40ef..fe37b4ad0c47 100644
---- a/pkgs/development/python-modules/uritools/default.nix
-+++ b/pkgs/development/python-modules/uritools/default.nix
-@@ -2,18 +2,21 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+index 03a9dbaab902..81f6bf4b83b3 100644
+--- a/pkgs/development/python-modules/urwid/default.nix
++++ b/pkgs/development/python-modules/urwid/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "uritools";
--  version = "5.0.0";
--  format = "setuptools";
-+  version = "6.0.1";
-+  pyproject = true;
+   pname = "urwid";
+-  version = "3.0.3";
++  version = "3.0.4";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-aBgMrRVAYr1bXZ/83UZPjeaTRBSyVGKugHsAuN+TRd4=";
-+    hash = "sha256-L56cuVTnh3Iysshj9ySkSgbrmNnH691pkUh26Uh7lPg=";
+   src = fetchFromGitHub {
+     owner = "urwid";
+     repo = "urwid";
+     tag = version;
+-    hash = "sha256-+bvtIjSKWhu1JzyIgM60YZtrzNEaAvVqJrhq8PnkXk0=";
++    hash = "sha256-mKBLAoEBiqr//1Gl8DAmpUJ9woq6Zf2HhbYEirAoi2M=";
    };
  
-+  build-system = [ setuptools ];
-+
-   pythonImportsCheck = [ "uritools" ];
- 
-   meta = {
+   postPatch = ''
