@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lib50: 3.1.4 -> 3.2.0
-Date: Sat, 14 Feb 2026 00:17:57 +0000
-Message-ID: <477242.merged.1771028277@nixpkgs.nixlore.dev>
-In-Reply-To: <477242@nixpkgs.nixlore.dev>
-References: <477242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2025.10.13.00 -> 2026.01.05.00
+Date: Sat, 14 Feb 2026 18:16:08 +0000
+Message-ID: <477363.c3902308383@nixpkgs.nixlore.dev>
+In-Reply-To: <477363@nixpkgs.nixlore.dev>
+References: <477363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477242
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477363#issuecomment-3902308383
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab665220fc3d9d2326cc02877c3ca419d4bc7170.
+Folly is on 2026.01.19.00 now.
