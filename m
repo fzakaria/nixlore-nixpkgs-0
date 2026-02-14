@@ -1,42 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 144.0.3719.115 -> 145.0.3800.58
-Date: Sat, 14 Feb 2026 13:33:14 +0000
-Message-ID: <490349.c3901925137@nixpkgs.nixlore.dev>
-In-Reply-To: <490349@nixpkgs.nixlore.dev>
-References: <490349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.102 -> 0.0.104
+Date: Sat, 14 Feb 2026 13:35:50 +0000
+Message-ID: <490348.c3901927682@nixpkgs.nixlore.dev>
+In-Reply-To: <490348@nixpkgs.nixlore.dev>
+References: <490348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490349#issuecomment-3901925137
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490348#issuecomment-3901927682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@haruki7049 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: haruki7049 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: haruki7049 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 490349`
-Commit: [`f2201e7418a40f64ea16458cdaa93f9416bd3bae`](https://github.com/NixOS/nixpkgs/commit/f2201e7418a40f64ea16458cdaa93f9416bd3bae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2201e7418a40f64ea16458cdaa93f9416bd3bae..pull/490349/head))
-Merge: [`acb1ac8ab491de4c1936ea039175f997ac9036b5`](https://github.com/NixOS/nixpkgs/commit/acb1ac8ab491de4c1936ea039175f997ac9036b5)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/22018254035
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-edge
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
