@@ -1,52 +1,39 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-index-unwrapped: 0.1.9 -> 0.1.9-unstable-2026-02-05
-Date: Sat, 14 Feb 2026 17:04:07 +0000
-Message-ID: <490443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-index-unwrapped: 0.1.9 -> 0.1.9-unstable-2026-02-05
+Date: Sat, 14 Feb 2026 17:04:08 +0000
+Message-ID: <490443.patch.83b160882e61@nixpkgs.nixlore.dev>
+In-Reply-To: <490443@nixpkgs.nixlore.dev>
+References: <490443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490443/commits/83b160882e61e43f92ac0c58170a47ad45c8852c
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updates `nix-index-unwrapped` to the latest commit because it seems like `nix-community/nix-index` doesn't want to/doesn't have time to make a new release that includes an important bugfix for nushell (https://github.com/nix-community/nix-index/commit/0fc38040a22a08052103d0fbbafd67ac54165f2b).
-
-There were attempts to bring attention of the maintainers to this but they were ignored:
-- https://github.com/nix-community/nix-index/pull/276#issuecomment-3612067137
-- https://github.com/nix-community/nix-index/pull/293
-- I reached out to @RaitoBezarius personally on matrix (January 18) and mentioned @bennofs in a similar message in the `Nix / NixOS` chat.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490443
-base-commit: a892591e26cc5b32c7fe41a5c6d85d7ae0c67cca
+ pkgs/by-name/ni/nix-index-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+index 5ac4b98cea72..3c952f49dc2f 100644
+--- a/pkgs/by-name/ni/nix-index-unwrapped/package.nix
++++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+@@ -10,13 +10,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nix-index";
+-  version = "0.1.9";
++  version = "0.1.9-unstable-2026-02-05";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nix-index";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-kOVmgST/D3zNOcGVu1ReuPuVrUx41iRK4rs59lqYX74=";
++    rev = "8c84f67a33c4c26ec12f166cb5f63a77fafebe21";
++    hash = "sha256-8ZMKtBbsBPbccEWH1XHCYsxXX4hckHXwQNr5OzGrU0Q=";
+   };
+ 
+   cargoHash = "sha256-0yrTPrxN/4TOALqpQ5GW7LXKisc8msx3DvEpg8uO+IQ=";
