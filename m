@@ -1,51 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.sqlobject: 3.13.0 -> 3.13.1
-Date: Sat, 14 Feb 2026 19:07:39 +0000
-Message-ID: <490477.patch.897ac6864f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.sqlparse: 0.5.3 -> 0.5.5
+Date: Sat, 14 Feb 2026 19:07:40 +0000
+Message-ID: <490477.patch.bc3fb3d65ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/897ac6864f50ef12e517fdc7ac5012c89278aeae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/bc3fb3d65ab8c0fc1d95228e617b8e380ef74d8d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlobject/sqlobject/blob/3.13.1/docs/News.rst
+https://github.com/andialbrecht/sqlparse/blob/0.5.5/CHANGELOG
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/sqlobject/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
-index 542f40647f0d..f789b97a0eb2 100644
---- a/pkgs/development/python-modules/sqlobject/default.nix
-+++ b/pkgs/development/python-modules/sqlobject/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index af0da3c3dbd5..652813e38ae4 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "sqlobject";
--  version = "3.13.0";
-+  version = "3.13.1";
+   pname = "sqlparse";
+-  version = "0.5.3";
++  version = "0.5.5";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "sqlobject";
-     repo = "sqlobject";
-     tag = version;
--    hash = "sha256-KcpbGqNsR77kwbTLKwvwWpyLvF1UowIsKM7Kirs7Zw4=";
-+    hash = "sha256-Qbb48z4DrD/M8e26+5NjPcA0b3gxHeAxj1X/jSrTwx0=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-CfZ3h/VqCxbs294b/H9dnDNxymg8/qqOb/YLSAfsknI=";
++    hash = "sha256-4g1KmwuFhf32OxDTAGbHyUxden7EfIiaLYOjyqk/8o4=";
    };
  
-   build-system = [ setuptools ];
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Object Relational Manager for providing an object interface to your database";
-     homepage = "https://www.sqlobject.org/";
--    changelog = "https://github.com/sqlobject/sqlobject/blob/${version}/docs/News.rst";
-+    changelog = "https://github.com/sqlobject/sqlobject/blob/${src.tag}/docs/News.rst";
-     license = lib.licenses.lgpl21Only;
-     maintainers = [ ];
-   };
+   build-system = [ hatchling ];
