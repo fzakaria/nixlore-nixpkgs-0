@@ -1,69 +1,118 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@lelgenio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lessc: 4.2.2 -> 4.6.3
-Date: Sat, 14 Feb 2026 16:50:08 +0000
-Message-ID: <490440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lessc: 4.2.2 -> 4.6.3
+Date: Sat, 14 Feb 2026 16:50:09 +0000
+Message-ID: <490440.patch.fd419db8f863@nixpkgs.nixlore.dev>
+In-Reply-To: <490440@nixpkgs.nixlore.dev>
+References: <490440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490440/commits/fd419db8f863f934d9746cc2975f033d30cbb15e
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 4.3.0, less.js uses pnpm as its package manager.
-
-Could not find an appropriate build and install hook to use, so it's a manual implementation based on other packages.
-
-nix-update is also fixed now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490440`
-Commit: `4447a8eb1dc7360255213a5e005e6d831abe0056`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/le/lessc/package.nix | 63 ++++++++++++++++++++++++-------
+ 1 file changed, 50 insertions(+), 13 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- lessc
-- styx
-- styx.lib
-- styx.themes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/490440
-base-commit: bd7d1b03e7694e91cb2159c16afa97799628f7ce
+diff --git a/pkgs/by-name/le/lessc/package.nix b/pkgs/by-name/le/lessc/package.nix
+index ae8dd4d91fc1..494657523c3d 100644
+--- a/pkgs/by-name/le/lessc/package.nix
++++ b/pkgs/by-name/le/lessc/package.nix
+@@ -1,7 +1,11 @@
+ {
+   lib,
+-  buildNpmPackage,
++  stdenv,
+   fetchFromGitHub,
++  fetchPnpmDeps,
++  nodejs,
++  pnpm_9,
++  pnpmConfigHook,
+   callPackage,
+   testers,
+   runCommand,
+@@ -10,27 +14,59 @@
+   lessc,
+ }:
+ 
+-buildNpmPackage rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "lessc";
+-  version = "4.2.2";
++  version = "4.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "less";
+     repo = "less.js";
+-    rev = "v${version}";
+-    hash = "sha256-vO/1laFb1yC+OESXTx9KuGdwSNC9Iv49F3V7kfXnyJU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-udfqfjdIhQ6UGAeXCT5FbI+iXNqfkbQMqZnnIDUrQaQ=";
+   };
+-  sourceRoot = "${src.name}/packages/less";
+ 
+-  npmDepsHash = "sha256-3GlngmaxcUGXSv+ZwN2aovwEqcek6FJ1ZaL5KpjwNn4=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
++    pnpm = pnpm_9;
++    fetcherVersion = 3;
++    hash = "sha256-ZdADm6WKPP48DK+ezk/jdzXVEBX161SqgYgU5fsCW2k=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pnpmConfigHook
++    pnpm_9
++    nodejs
++  ];
++
++  buildInputs = [ nodejs ];
++
++  pnpmWorkspaces = [ "less..." ];
+ 
+-  postPatch = ''
+-    sed -i ./package.json \
+-      -e '/@less\/test-data/d' \
+-      -e '/@less\/test-import-module/d'
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm --filter "less" run build
++
++    runHook postBuild
+   '';
+ 
+-  env.PUPPETEER_SKIP_DOWNLOAD = 1;
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib/lessc}
++    cp -r {packages,node_modules} $out/lib/lessc
++    chmod +x $out/lib/lessc/packages/less/bin/lessc
++    ln -s $out/lib/lessc/packages/less/bin/lessc $out/bin/lessc
++
++    runHook postInstall
++  '';
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -69,9 +105,10 @@ buildNpmPackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/less/less.js";
++    changelog = "https://github.com/less/less.js/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Dynamic stylesheet language";
+     mainProgram = "lessc";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ lelgenio ];
+   };
+-}
++})
