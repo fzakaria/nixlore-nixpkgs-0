@@ -1,47 +1,57 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] verible: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:24 +0000
-Message-ID: <490354.patch.ee95484c64ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] weblate: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:25 +0000
+Message-ID: <490354.patch.b2ede7e2e8df@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/ee95484c64ad81b19aaff770d6c32bbe2a1b37f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/b2ede7e2e8df2c156fc81bc99ad41a83d23bdbf9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/verible/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/we/weblate/package.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ve/verible/package.nix b/pkgs/by-name/ve/verible/package.nix
-index ae5a1c37bec8..fc7ea87868e1 100644
---- a/pkgs/by-name/ve/verible/package.nix
-+++ b/pkgs/by-name/ve/verible/package.nix
-@@ -19,15 +19,18 @@ let
-     rev = "3f863a3f35f31b61982d813835d8637b3d93d87a";
-     hash = "sha256-BsxP3GrS98ubIAkFx/c4pB1i97ZZL2TijS+2ORnooww=";
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index 04749c37a459..f18891ea3379 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -21,6 +21,15 @@ let
+       django = prev.django_5;
+     };
    };
-+  GIT_DATE = "2025-08-29";
-+  GIT_VERSION = "v0.0-4023-gc1271a00";
++
++  GI_TYPELIB_PATH = lib.makeSearchPathOutput "out" "lib/girepository-1.0" [
++    pango
++    harfbuzz
++    librsvg
++    gdk-pixbuf
++    glib
++    gobject-introspection
++  ];
  in
--buildBazelPackage rec {
-+buildBazelPackage {
-   pname = "verible";
+ python.pkgs.buildPythonApplication rec {
+   pname = "weblate";
+@@ -157,14 +166,10 @@ python.pkgs.buildPythonApplication rec {
+   };
  
--  # These environment variables are read in bazel/build-version.py to create
--  # a build string shown in the tools --version output.
--  # If env variables not set, it would attempt to extract it from .git/.
--  GIT_DATE = "2025-08-29";
--  GIT_VERSION = "v0.0-4023-gc1271a00";
+   # We don't just use wrapGAppsNoGuiHook because we need to expose GI_TYPELIB_PATH
+-  GI_TYPELIB_PATH = lib.makeSearchPathOutput "out" "lib/girepository-1.0" [
+-    pango
+-    harfbuzz
+-    librsvg
+-    gdk-pixbuf
+-    glib
+-    gobject-introspection
+-  ];
 +  env = {
-+    # These environment variables are read in bazel/build-version.py to create
-+    # a build string shown in the tools --version output.
-+    # If env variables not set, it would attempt to extract it from .git/.
-+    inherit GIT_DATE GIT_VERSION;
++    inherit GI_TYPELIB_PATH;
 +  };
++
+   makeWrapperArgs = [ "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\"" ];
  
-   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
-   version = builtins.concatStringsSep "." (
+   passthru = {
