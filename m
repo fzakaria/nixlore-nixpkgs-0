@@ -1,50 +1,31 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydrus: remove broken dependency
-Date: Sat, 14 Feb 2026 14:42:31 +0000
-Message-ID: <490406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrus: remove broken dependency
+Date: Sat, 14 Feb 2026 14:42:32 +0000
+Message-ID: <490406.patch.7bf4335599a2@nixpkgs.nixlore.dev>
+In-Reply-To: <490406@nixpkgs.nixlore.dev>
+References: <490406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490406/commits/7bf4335599a2633041a19c2bf5339cf70cc80878
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydrus no longer requires this dependency and the package is unmaintained and broken.
-
-See: https://github.com/NixOS/nixpkgs/issues/464244#issuecomment-3580759040
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Hydrus no longer requires this dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490406
-base-commit: c386eeffbb03ceb855cc0ab4368fbc5b02bf84f6
+ pkgs/by-name/hy/hydrus/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
+index 1289707d6f2d..4870215dff1d 100644
+--- a/pkgs/by-name/hy/hydrus/package.nix
++++ b/pkgs/by-name/hy/hydrus/package.nix
+@@ -68,7 +68,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pillow
+     pillow-heif
+     psutil
+-    psd-tools
+     pympler
+     pyopenssl
+     pyqt6
