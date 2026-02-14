@@ -1,17 +1,15 @@
-From: "mk3z" <mk3z@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update cross-seed 6.13.5 -> 6.13.6
-Date: Sat, 14 Feb 2026 10:15:59 +0000
-Message-ID: <489850.r3801474818@nixpkgs.nixlore.dev>
-In-Reply-To: <489850@nixpkgs.nixlore.dev>
-References: <489850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: move environment variables into env for structuredAttrs
+Date: Sat, 14 Feb 2026 10:18:21 +0000
+Message-ID: <489960.merged.1771064301@nixpkgs.nixlore.dev>
+In-Reply-To: <489960@nixpkgs.nixlore.dev>
+References: <489960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489850#pullrequestreview-3801474818
-X-GitHub-Login: mk3z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mk3z <mk3z@users.noreply.github.com>
+Merged into master as 54ef51b4bac690e186a3e101e46ab6eb7a948a7a.
