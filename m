@@ -1,27 +1,15 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stestrCheckHook: init
-Date: Sat, 14 Feb 2026 08:51:41 +0000
-Message-ID: <489221.rc2807248290@nixpkgs.nixlore.dev>
-In-Reply-To: <489221.rc2805952659@nixpkgs.nixlore.dev>
-References: <489221@nixpkgs.nixlore.dev> <489221.rc2805952659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_grype_0.105.0=E2=86=92_0.108.0?=
+Date: Sat, 14 Feb 2026 09:03:06 +0000
+Message-ID: <489275.closed.1771059786@nixpkgs.nixlore.dev>
+In-Reply-To: <489275@nixpkgs.nixlore.dev>
+References: <489275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489221#discussion_r2807248290
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/stestr-check-hook.sh b/pkgs/development/interpreters/python/hooks/stestr-check-hook.sh
-> @@ -0,0 +1,29 @@
-> [...]
-> +    runHook preCheck
-> +
-> +    # Compose arguments
-> +    local -a flagsArray=()
-> +
-> +    if [[ -n "${disabledTests[*]-}" ]]; then
-> +        echo 'test' "${disabledTests[@]}"
-> +        echo "$(concatStringsSep "|" disabledTests)"
-
-Nop ! That is a big fail !
+Closed.
