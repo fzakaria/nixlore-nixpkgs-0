@@ -1,51 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.tinyio: 0.2.0 -> 0.3.0
-Date: Sat, 14 Feb 2026 19:06:22 +0000
-Message-ID: <490474.patch.ad02bab8933a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.todoist-api-python: 2.1.7 -> 3.2.0
+Date: Sat, 14 Feb 2026 19:06:23 +0000
+Message-ID: <490474.patch.e8bb02eb8ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/ad02bab8933a46053f4089fa107ab48bf9a4ab34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/e8bb02eb8ae756783b890ab6a87da32a219a5ae6
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patrick-kidger/tinyio/releases/tag/v0.3.0
+https://github.com/Doist/todoist-api-python/blob/v3.2.0/CHANGELOG.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tinyio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../todoist-api-python/default.nix             | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinyio/default.nix b/pkgs/development/python-modules/tinyio/default.nix
-index eff689b2d5ea..d969137dc5f0 100644
---- a/pkgs/development/python-modules/tinyio/default.nix
-+++ b/pkgs/development/python-modules/tinyio/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/todoist-api-python/default.nix b/pkgs/development/python-modules/todoist-api-python/default.nix
+index c832320646c8..f1434ebd4f9a 100644
+--- a/pkgs/development/python-modules/todoist-api-python/default.nix
++++ b/pkgs/development/python-modules/todoist-api-python/default.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
++  annotated-types,
+   buildPythonPackage,
++  dataclass-wizard,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
+   pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
+@@ -12,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "tinyio";
--  version = "0.2.0";
-+  version = "0.3.0";
+   pname = "todoist-api-python";
+-  version = "2.1.7";
++  version = "3.2.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "patrick-kidger";
-     repo = "tinyio";
+   disabled = pythonOlder "3.11";
+@@ -21,12 +23,16 @@ buildPythonPackage rec {
+     owner = "Doist";
+     repo = "todoist-api-python";
      tag = "v${version}";
--    hash = "sha256-5Fk+/tT6mkyIosRKTFG5XuFtAM5wy3v0npiJjN47WV8=";
-+    hash = "sha256-zAmsUe1fQeTxv0U++lU6abaP8YQMLlF3rkI7eyhTK0I=";
+-    hash = "sha256-qOb9qAwjQ0MqR+mdNEkt7W8SiBhZ8gRf01TsHDkLPS4=";
++    hash = "sha256-rdXYAPCs3PSIFfpBKMfNNRUOJJK5Y/IzY5bmhxTm4zw=";
    };
  
-   build-system = [
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+-  dependencies = [ requests ];
++  dependencies = [
++    annotated-types
++    dataclass-wizard
++    requests
++  ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -39,7 +45,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Dead-simple event loop for Python";
-     homepage = "https://github.com/patrick-kidger/tinyio";
--    changelog = "https://github.com/patrick-kidger/tinyio/releases/tag/v${version}";
-+    changelog = "https://github.com/patrick-kidger/tinyio/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
+     description = "Library for the Todoist REST API";
+     homepage = "https://github.com/Doist/todoist-api-python";
+-    changelog = "https://github.com/Doist/todoist-api-python/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/Doist/todoist-api-python/blob/${src.tag}/CHANGELOG.md";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
    };
