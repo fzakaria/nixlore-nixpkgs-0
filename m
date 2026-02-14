@@ -1,10 +1,10 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: folly (aarch64-linux)
-Date: Sat, 14 Feb 2026 18:13:29 +0000
-Message-ID: <490460@nixpkgs.nixlore.dev>
+Subject: Build failure: folly (x86_64-darwin)
+Date: Sat, 14 Feb 2026 18:13:30 +0000
+Message-ID: <490461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490461
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-At nixpkgs master (dd52ca92b46ba8555bdef53f5e2ff47c55054ba4), on `aarch64-linux`, run `nix-build -A folly`
+At nixpkgs master (dd52ca92b46ba8555bdef53f5e2ff47c55054ba4), on darwin, run `nix-build -A folly --system x86_64-darwin`.
 
 ### Can Hydra reproduce this build failure?
 
@@ -24,48 +24,40 @@ Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/321272915/nixlog/1
+https://hydra.nixos.org/build/321272916/nixlog/2
 
 ### Relevant log output
 ```console
-[1196/1334] Linking CXX executable memcpy_benchmark
-FAILED: [code=1] memcpy_benchmark 
-: && /nix/store/2l6z5aiys7mpsacdm1ikiafijr30g2fg-gcc-wrapper-15.2.0/bin/g++ -O3 -DNDEBUG -g -Wall -Wextra -O3 -Wl,--dependency-file=CMakeFiles/memcpy_benchmark.dir/link.d CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o -o memcpy_benchmark  -Wl,-rpath,/build/source/build  libfolly_test_support.so  folly/libfollybenchmark.a  folly/libfolly_benchmark_util.a  folly/portability/libfolly_portability_gflags.a  folly/detail/libfolly_detail_perf_scoped.a  folly/system/libfolly_system_pid.a  folly/system/libfolly_system_at_fork.a  folly/portability/libfolly_portability_pthread.a  folly/portability/libfolly_portability_sched.a  folly/synchronization/libfolly_synchronization_sanitize_thread.a  folly/testing/libfolly_testing_test_util.a  folly/io/libfolly_io_fs_util.a  folly/ext/libfolly_ext_test_ext.a  folly/libfolly_file.a  folly/libfolly_exception_wrapper.a  folly/libfolly_file_util.a  folly/portability/libfolly_portability_sys_uio.a  folly/portability/libfolly_portability_unistd.a  folly/portability/libfolly_portability_stdlib.a  folly/portability/libfolly_portability_fcntl.a  folly/portability/libfolly_portability_sockets.a  folly/net/libfolly_net_net_ops.a  folly/portability/libfolly_portability_time.a  folly/net/detail/libfolly_net_detail_socket_file_descriptor_map.a  folly/portability/libfolly_portability_sys_file.a  folly/portability/libfolly_portability_sys_stat.a  folly/json/libfolly_json_dynamic.a  folly/container/detail/libfolly_container_detail_f14_hash_detail.a  folly/libfolly_format.a  folly/json/libfolly_json_json_pointer.a  folly/libfolly_unicode.a  folly/libfolly_string.a  folly/libfolly_scope_guard.a  folly/lang/libfolly_lang_uncaught_exceptions.a  folly/libfolly_conv.a  folly/detail/libfolly_detail_simple_simd_string_utils.a  folly/detail/libfolly_detail_range_simd.a  folly/detail/libfolly_detail_range_sse42.a  folly/detail/libfolly_detail_sse.a  folly/external/nvidia/detail/libfolly_external_nvidia_detail_range_sve2.a  folly/detail/libfolly_detail_range_common.a  folly/libfolly_exception_string.a  folly/libfolly_demangle.a  folly/hash/libfolly_hash_spooky_hash_v2.a  folly/lang/libfolly_lang_c_string.a  folly/hash/libfolly_hash_spooky_hash_v1.a  folly/memory/libfolly_memory_malloc.a  folly/lang/libfolly_lang_exception.a  folly/lang/libfolly_lang_safe_assert.a  folly/detail/libfolly_detail_file_util_detail.a  folly/lang/libfolly_lang_to_ascii.a  folly/portability/libfolly_portability_builtins.a  folly/portability/libfolly_portability_malloc.a  folly/memory/detail/libfolly_memory_detail_malloc_impl.a  libfolly.so.0.58.0-dev  /nix/store/25v29drqc2y9r1kh5ks2zvpc4rkiz6d9-fmt-12.1.0/lib/libfmt.so.12.1.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_context.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_filesystem.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_atomic.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_system.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_program_options.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_regex.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_thread.so.1.87.0  /nix/store/f7w733vmkxkih3lryzz8gpidnhw233vq-double-conversion-3.3.1/lib/libdouble-conversion.so  /nix/store/cgqps272sricy64smnd164a0g8ahh26a-gflags-2.2.2/lib/libgflags.so.2.2.2  /nix/store/fsik19n521vj3ha133i73cjn5m21dvy3-glog-0.7.1/lib/libglog.so.0.7.1  /nix/store/cgqps272sricy64smnd164a0g8ahh26a-gflags-2.2.2/lib/libgflags.so.2.2.2  /nix/store/b2cxrvfspb2p65s2hgvxfjqrjvl0sv6s-libevent-2.1.12/lib/libevent.so  /nix/store/dmd0z39kxj3bgp9gppvp8535hd1slajq-zlib-1.3.1/lib/libz.so  /nix/store/hw4x8wh7fpipsqc96icii9s3pvndxc1v-openssl-3.6.0/lib/libssl.so  /nix/store/hw4x8wh7fpipsqc96icii9s3pvndxc1v-openssl-3.6.0/lib/libcrypto.so  /nix/store/210hmbyxa134a1kndsb7g5fvclhsgcvl-xz-5.8.2/lib/liblzma.so  /nix/store/dbfck4z42w11wq06w68bcm47sh6kc0dd-lz4-1.10.0-lib/lib/liblz4.so  /nix/store/4jnrsvmqinp7wj6h4mivypddg74nrr12-zstd-1.5.7/lib/libzstd.so  /nix/store/w4ra9l6hhn0h8dbmk8n01677a2z6j2kj-libiberty-15.2.0/lib/libiberty.a  -ldl  /nix/store/i19mrl5bjnxdkdyrh6gyyyyry7pprjnw-libunwind-1.8.3/lib/libunwind.so  /nix/store/hqxxawq4rj7yxyxsvw6kjvx4mhdbny0k-gtest-1.17.0/lib/libgmock_main.so.1.17.0  /nix/store/hqxxawq4rj7yxyxsvw6kjvx4mhdbny0k-gtest-1.17.0/lib/libgmock.so.1.17.0  /nix/store/hqxxawq4rj7yxyxsvw6kjvx4mhdbny0k-gtest-1.17.0/lib/libgtest.so.1.17.0 && :
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o: in function `std::_Function_handler<folly::detail::TimeIterData (unsigned int), folly::detail::BenchmarkingState<std::chrono::_V2::system_clock>::addBenchmark<follyBenchmarkUnused61::{lambda(unsigned int)#1}&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, follyBenchmarkUnused61::{lambda(unsigned int)#1}&)::{lambda(unsigned int)#1}>::_M_invoke(std::_Any_data const&, unsigned int&&)':
-/build/source/folly/test/MemcpyBenchmark.cpp:154:(.text+0x3328): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o: in function `bench_8192_to_32768_COLD_folly':
-/build/source/folly/test/MemcpyBenchmark.cpp:154:(.text+0x332c): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o: in function `std::_Function_handler<folly::detail::TimeIterData (unsigned int), folly::detail::BenchmarkingState<std::chrono::_V2::system_clock>::addBenchmark<follyBenchmarkUnused59::{lambda(unsigned int)#1}&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, follyBenchmarkUnused59::{lambda(unsigned int)#1}&)::{lambda(unsigned int)#1}>::_M_invoke(std::_Any_data const&, unsigned int&&)':
-/build/source/folly/test/MemcpyBenchmark.cpp:153:(.text+0x34a8): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o: in function `bench_1024_to_8192_COLD_folly':
-/build/source/folly/test/MemcpyBenchmark.cpp:153:(.text+0x34ac): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o: in function `std::_Function_handler<folly::detail::TimeIterData (unsigned int), folly::detail::BenchmarkingState<std::chrono::_V2::system_clock>::addBenchmark<follyBenchmarkUnused57::{lambda(unsigned int)#1}&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, follyBenchmarkUnused57::{lambda(unsigned int)#1}&)::{lambda(unsigned int)#1}>::_M_invoke(std::_Any_data const&, unsigned int&&)':
-/build/source/folly/test/MemcpyBenchmark.cpp:152:(.text+0x3628): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_benchmark.dir/folly/test/MemcpyBenchmark.cpp.o:/build/source/folly/test/MemcpyBenchmark.cpp:152: more undefined references to `__folly_memcpy' follow
-collect2: error: ld returned 1 exit status
-[1197/1334] Linking CXX executable memcpy_test
-FAILED: [code=1] memcpy_test 
-: && /nix/store/2l6z5aiys7mpsacdm1ikiafijr30g2fg-gcc-wrapper-15.2.0/bin/g++ -O3 -DNDEBUG -g -Wall -Wextra -O3 -Wl,--dependency-file=CMakeFiles/memcpy_test.dir/link.d CMakeFiles/memcpy_test.dir/folly/test/MemcpyTest.cpp.o -o memcpy_test  -Wl,-rpath,/build/source/build  libfolly_test_support.so  folly/libfollybenchmark.a  folly/libfolly_benchmark_util.a  folly/portability/libfolly_portability_gflags.a  folly/detail/libfolly_detail_perf_scoped.a  folly/system/libfolly_system_pid.a  folly/system/libfolly_system_at_fork.a  folly/portability/libfolly_portability_pthread.a  folly/portability/libfolly_portability_sched.a  folly/synchronization/libfolly_synchronization_sanitize_thread.a  folly/testing/libfolly_testing_test_util.a  folly/io/libfolly_io_fs_util.a  folly/ext/libfolly_ext_test_ext.a  folly/libfolly_file.a  folly/libfolly_exception_wrapper.a  folly/libfolly_file_util.a  folly/portability/libfolly_portability_sys_uio.a  folly/portability/libfolly_portability_unistd.a  folly/portability/libfolly_portability_stdlib.a  folly/portability/libfolly_portability_fcntl.a  folly/portability/libfolly_portability_sockets.a  folly/net/libfolly_net_net_ops.a  folly/portability/libfolly_portability_time.a  folly/net/detail/libfolly_net_detail_socket_file_descriptor_map.a  folly/portability/libfolly_portability_sys_file.a  folly/portability/libfolly_portability_sys_stat.a  folly/json/libfolly_json_dynamic.a  folly/container/detail/libfolly_container_detail_f14_hash_detail.a  folly/libfolly_format.a  folly/json/libfolly_json_json_pointer.a  folly/libfolly_unicode.a  folly/libfolly_string.a  folly/libfolly_scope_guard.a  folly/lang/libfolly_lang_uncaught_exceptions.a  folly/libfolly_conv.a  folly/detail/libfolly_detail_simple_simd_string_utils.a  folly/detail/libfolly_detail_range_simd.a  folly/detail/libfolly_detail_range_sse42.a  folly/detail/libfolly_detail_sse.a  folly/external/nvidia/detail/libfolly_external_nvidia_detail_range_sve2.a  folly/detail/libfolly_detail_range_common.a  folly/libfolly_exception_string.a  folly/libfolly_demangle.a  folly/hash/libfolly_hash_spooky_hash_v2.a  folly/lang/libfolly_lang_c_string.a  folly/hash/libfolly_hash_spooky_hash_v1.a  folly/memory/libfolly_memory_malloc.a  folly/lang/libfolly_lang_exception.a  folly/lang/libfolly_lang_safe_assert.a  folly/detail/libfolly_detail_file_util_detail.a  folly/lang/libfolly_lang_to_ascii.a  folly/portability/libfolly_portability_builtins.a  folly/portability/libfolly_portability_malloc.a  folly/memory/detail/libfolly_memory_detail_malloc_impl.a  libfolly.so.0.58.0-dev  /nix/store/25v29drqc2y9r1kh5ks2zvpc4rkiz6d9-fmt-12.1.0/lib/libfmt.so.12.1.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_context.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_filesystem.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_atomic.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_system.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_program_options.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_regex.so.1.87.0  /nix/store/3h7qnh3w7lcajz80fprwvp503cmlafh7-boost-1.87.0/lib/libboost_thread.so.1.87.0  /nix/store/f7w733vmkxkih3lryzz8gpidnhw233vq-double-conversion-3.3.1/lib/libdouble-conversion.so  /nix/store/cgqps272sricy64smnd164a0g8ahh26a-gflags-2.2.2/lib/libgflags.so.2.2.2  /nix/store/fsik19n521vj3ha133i73cjn5m21dvy3-glog-0.7.1/lib/libglog.so.0.7.1  /nix/store/cgqps272sricy64smnd164a0g8ahh26a-gflags-2.2.2/lib/libgflags.so.2.2.2  /nix/store/b2cxrvfspb2p65s2hgvxfjqrjvl0sv6s-libevent-2.1.12/lib/libevent.so  /nix/store/dmd0z39kxj3bgp9gppvp8535hd1slajq-zlib-1.3.1/lib/libz.so  /nix/store/hw4x8wh7fpipsqc96icii9s3pvndxc1v-openssl-3.6.0/lib/libssl.so  /nix/store/hw4x8wh7fpipsqc96icii9s3pvndxc1v-openssl-3.6.0/lib/libcrypto.so  /nix/store/210hmbyxa134a1kndsb7g5fvclhsgcvl-xz-5.8.2/lib/liblzma.so  /nix/store/dbfck4z42w11wq06w68bcm47sh6kc0dd-lz4-1.10.0-lib/lib/liblz4.so  /nix/store/4jnrsvmqinp7wj6h4mivypddg74nrr12-zstd-1.5.7/lib/libzstd.so  /nix/store/w4ra9l6hhn0h8dbmk8n01677a2z6j2kj-libiberty-15.2.0/lib/libiberty.a  -ldl  /nix/store/i19mrl5bjnxdkdyrh6gyyyyry7pprjnw-libunwind-1.8.3/lib/libunwind.so  /nix/store/hqxxawq4rj7yxyxsvw6kjvx4mhdbny0k-gtest-1.17.0/lib/libgmock_main.so.1.17.0  /nix/store/hqxxawq4rj7yxyxsvw6kjvx4mhdbny0k-gtest-1.17.0/lib/libgmock.so.1.17.0  /nix/store/hqxxawq4rj7yxyxsvw6kjvx4mhdbny0k-gtest-1.17.0/lib/libgtest.so.1.17.0 && :
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_test.dir/folly/test/MemcpyTest.cpp.o: in function `follyMemcpy_zeroLen_Test::TestBody()':
-/build/source/folly/test/MemcpyTest.cpp:54:(.text+0x18): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_test.dir/folly/test/MemcpyTest.cpp.o: in function `follyMemcpy_overlap_Test::TestBody()':
-/build/source/folly/test/MemcpyTest.cpp:132:(.text+0x160): undefined reference to `__folly_memcpy'
-/nix/store/nki6kv8c7ljlcgvihm7xnwrqi8i49cvn-binutils-2.44/bin/ld: CMakeFiles/memcpy_test.dir/folly/test/MemcpyTest.cpp.o: in function `testLen(unsigned long, unsigned long, unsigned long)':
-/build/source/folly/test/MemcpyTest.cpp:63:(.text+0x838): undefined reference to `__folly_memcpy'
-collect2: error: ld returned 1 exit status
+[806/1314] Building CXX object CMakeFiles/memset_benchmark.dir/folly/test/MemsetBenchmark.cpp.o
+FAILED: [code=1] CMakeFiles/memset_benchmark.dir/folly/test/MemsetBenchmark.cpp.o 
+/nix/store/2g5sj60rd069ibv300i35yn5l4x967rm-clang-wrapper-21.1.8/bin/clang++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_CONTEXT_DYN_LINK -DBOOST_CONTEXT_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_REGEX_DYN_LINK -DBOOST_REGEX_NO_LIB -DBOOST_SYSTEM_DYN_LINK -DBOOST_SYSTEM_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -DFMT_SHARED -DFOLLY_XLOG_STRIP_PREFIXES=\"/nix/var/nix/builds/nix-19088-2455613284/source:/nix/var/nix/builds/nix-19088-2455613284/source/build\" -DGFLAGS_IS_A_DLL=0 -DGLOG_USE_GFLAGS -DGLOG_USE_GLOG_EXPORT -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -D_GNU_SOURCE -D_REENTRANT -I/nix/var/nix/builds/nix-19088-2455613284/source -I/nix/var/nix/builds/nix-19088-2455613284/source/build -I/nix/store/vbngyvlrkmhs9m3z9v2l86zi2igwn97s-libiberty-15.2.0-dev/include/libiberty -O3 -DNDEBUG -g -Wall -Wextra -O3 -std=gnu++20 -arch x86_64 -isysroot /nix/store/0b11sl1s441yhz6fxa6h8nr8h05c8w7p-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -mmacosx-version-min=14.0 -g -finput-charset=UTF-8 -fsigned-char -Wall -Wno-deprecated -Wno-deprecated-declarations -Wno-sign-compare -Wno-unused -Wuninitialized -Wunused-label -Wunused-result -Wno-noexcept-type -Wno-nullability-completeness -Wno-inconsistent-missing-override -faligned-new -fopenmp -MD -MT CMakeFiles/memset_benchmark.dir/folly/test/MemsetBenchmark.cpp.o -MF CMakeFiles/memset_benchmark.dir/folly/test/MemsetBenchmark.cpp.o.d -o CMakeFiles/memset_benchmark.dir/folly/test/MemsetBenchmark.cpp.o -c /nix/var/nix/builds/nix-19088-2455613284/source/folly/test/MemsetBenchmark.cpp
+/nix/var/nix/builds/nix-19088-2455613284/source/folly/test/MemsetBenchmark.cpp:44:20: error: invalid alignment value
+   44 |   __asm__ volatile(".align 64\n");
+      |                    ^
+<inline asm>:1:9: note: instantiated into assembly here
+    1 |         .align 64
+      |                ^
+/nix/var/nix/builds/nix-19088-2455613284/source/folly/test/MemsetBenchmark.cpp:44:20: error: invalid alignment value
+   44 |   __asm__ volatile(".align 64\n");
+      |                    ^
+<inline asm>:1:9: note: instantiated into assembly here
+    1 |         .align 64
+      |                ^
+error: cannot encode offset of relocations; object file too large
+3 errors generated.
 ```
 ### Additional context
 
 Not hydra-exclusive: I can't build on the community builder for the same reason.
 
-Seems different from #490461.
+Seems different from #490460.
 
 ### System metadata
 
- - system: `"aarch64-linux"`
- - host os: `Linux 6.18.10, NixOS, 26.05 (Yarara), 26.05.20260211.d9ca3a4`
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.7.4`
  - multi-user?: `yes`
- - sandbox: `yes`
+ - sandbox: `no`
  - version: `nix-env (Nix) 2.31.3`
  - nixpkgs: `/nix/store/64ba6nl169cishw3gq4s9mkwg27p8560-source`
 
@@ -91,4 +83,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490460
+GitHub: https://github.com/NixOS/nixpkgs/issues/490461
