@@ -1,43 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.tianshou: 1.2.0 -> 2.0.0
-Date: Sat, 14 Feb 2026 19:08:16 +0000
-Message-ID: <490477.patch.9e9fdfa78c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.tifffile: 2025.6.11 -> 2026.1.14
+Date: Sat, 14 Feb 2026 19:08:17 +0000
+Message-ID: <490477.patch.6d884a7b282d@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/9e9fdfa78c9f147a1b88326e46f8afb9f0ec3c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/6d884a7b282df171ab948102a163ab5d00726a8f
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thu-ml/tianshou/releases/tag/v2.0.0
+https://github.com/cgohlke/tifffile/blob/v2026.1.14/CHANGES.rst
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tianshou/default.nix | 4 ++--
+ pkgs/development/python-modules/tifffile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tianshou/default.nix b/pkgs/development/python-modules/tianshou/default.nix
-index a63bb89cd38e..c06e0a943256 100644
---- a/pkgs/development/python-modules/tianshou/default.nix
-+++ b/pkgs/development/python-modules/tianshou/default.nix
-@@ -47,7 +47,7 @@
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index 7a097af95901..ab6f5ceb86ab 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "tianshou";
--  version = "1.2.0";
-+  version = "2.0.0";
+   pname = "tifffile";
+-  version = "2025.6.11";
++  version = "2026.1.14";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-     owner = "thu-ml";
-     repo = "tianshou";
-     tag = "v${version}";
--    hash = "sha256-lJAxjE+GMwssov1r4jOCOTf5Aonu+q6FSz5oWvZpuQQ=";
-+    hash = "sha256-loE2klM989yZbPZ3Uun3xnGsDHrEZhzk1R0/PcH/1nM=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Ds5MLnoQZWlX1Wigk7B1E8ByjTDBvYzBJyWQH//bcUM=";
++    hash = "sha256-pCPFg+HuzZyiVWQtR/Rj76jX8jZaDhEOsBZ1cEk+DIw=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ setuptools ];
