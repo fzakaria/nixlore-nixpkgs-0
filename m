@@ -1,38 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] abseil-cpp: update
-Date: Sat, 14 Feb 2026 09:04:59 +0000
-Message-ID: <490258.c3901531646@nixpkgs.nixlore.dev>
-In-Reply-To: <490258@nixpkgs.nixlore.dev>
-References: <490258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdserve: 0.5.1 -> 1.0.0
+Date: Sat, 14 Feb 2026 09:05:47 +0000
+Message-ID: <490329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490258#issuecomment-3901531646
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490329
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Closes https://github.com/NixOS/nixpkgs/pull/490180
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 490258 --package abseil-cpp_202505 --package abseil-cpp_202508 --package protobuf.tests --package abseil-cpp --package abseil-cpp_202407 --package abseil-cpp_202601 --package protobuf`
-Commit: `6796a6522369e6369129799897aa3c1bc915bd79`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- abseil-cpp
-- abseil-cpp.dev (abseil-cpp.dev.dev)
-- abseil-cpp_202407
-- abseil-cpp_202505
-- abseil-cpp_202508
-- abseil-cpp_202508.dev (abseil-cpp_202508.dev.dev)
-- protobuf
-- protobuf.debug (protobuf.debug.debug)
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
-- protobuf.tests.version
+GitHub: https://github.com/NixOS/nixpkgs/pull/490329
+base-commit: 683f932c8587e7e19d6e7dbab7042cc65dba38d2
