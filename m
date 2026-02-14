@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonivox: 4.0.0 -> 4.0.1
-Date: Sat, 14 Feb 2026 19:01:30 +0000
-Message-ID: <490471.patch.e73b7789d531@nixpkgs.nixlore.dev>
-In-Reply-To: <490471@nixpkgs.nixlore.dev>
-References: <490471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bluesky-pds: 0.4.204 -> 0.4.208; nixos/bluesky-pds: require invites by default
+Date: Sat, 14 Feb 2026 19:01:55 +0000
+Message-ID: <490472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490471/commits/e73b7789d53167c4ae5d9aa616520cbeb0f02506
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490472
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonivox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/so/sonivox/package.nix b/pkgs/by-name/so/sonivox/package.nix
-index 304ff3555675..5f49951e1ddd 100644
---- a/pkgs/by-name/so/sonivox/package.nix
-+++ b/pkgs/by-name/so/sonivox/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sonivox";
--  version = "4.0.0";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "EmbeddedSynth";
-     repo = "sonivox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eOC/7R45X93Q9KKnP+/fyPMESOVyTnzpqnLHnDQwLnQ=";
-+    hash = "sha256-6ybGHlgI/1uyFNzSiIC4l7FQ6gVJw35NrdpooygnnQo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490472
+base-commit: 963f784f6d3762a8c2880b7e96e0b1287e88e551
