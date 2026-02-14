@@ -1,66 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.strawberry-graphql: 0.278.0 -> 0.289.2
-Date: Sat, 14 Feb 2026 19:07:53 +0000
-Message-ID: <490477.patch.482786ebac48@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.stripe: 12.5.1 -> 14.2.0
+Date: Sat, 14 Feb 2026 19:07:54 +0000
+Message-ID: <490477.patch.78362a4179eb@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/482786ebac48b59cbc2d3b7ca8fcf92dce7bf6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/78362a4179eb6ea386d436c7861530e05331ac5a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/strawberry-graphql/strawberry/blob/0.289.2/CHANGELOG.md
+https://github.com/stripe/stripe-python/blob/v14.2.0/CHANGELOG.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/strawberry-graphql/default.nix          | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/stripe/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-index 7fed7047881e..96db30289612 100644
---- a/pkgs/development/python-modules/strawberry-graphql/default.nix
-+++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
+index bf6dbd0e6f36..b8daf548330a 100644
+--- a/pkgs/development/python-modules/stripe/default.nix
++++ b/pkgs/development/python-modules/stripe/default.nix
+@@ -3,21 +3,21 @@
    buildPythonPackage,
-   chalice,
-   channels,
-+  cross-web,
-   daphne,
-   django,
-   email-validator,
-@@ -43,14 +44,14 @@
+   fetchPypi,
+   requests,
+-  setuptools,
++  flit-core,
+   typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "strawberry-graphql";
--  version = "0.278.0";
-+  version = "0.289.2";
+   pname = "stripe";
+-  version = "12.5.1";
++  version = "14.2.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "strawberry-graphql";
-     repo = "strawberry";
-     tag = version;
--    hash = "sha256-GNjjSD40fhbMqfvuYSuP3tU8lfOqBGJIsoGWZCfj6C4=";
-+    hash = "sha256-eiIyAYId5MHKWmn87Cj/TCNN4YU5KkAWMEMhoMIR8xM=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-VAfQksNVwxOT52fS3LLVqMOYDKqaBzrLMtDMs8AbBLU=";
++    hash = "sha256-nHB8sFA+F5wtnxhzHpTxMzcFtc2dyq5pLbCZla0o1BE=";
    };
  
-   postPatch = ''
-@@ -61,6 +62,7 @@ buildPythonPackage rec {
-   build-system = [ poetry-core ];
+-  build-system = [ setuptools ];
++  build-system = [ flit-core ];
  
    dependencies = [
-+    cross-web
-     graphql-core
-     python-dateutil
-     typing-extensions
-@@ -152,7 +154,6 @@ buildPythonPackage rec {
-     "tests/schema/test_lazy/"
-     "tests/sanic/test_file_upload.py"
-     "tests/test_dataloaders.py"
--    "tests/utils/test_pretty_print.py"
-     "tests/websockets/test_graphql_transport_ws.py"
-     "tests/litestar/"
-   ];
+     requests
