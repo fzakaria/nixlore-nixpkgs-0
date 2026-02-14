@@ -1,129 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.cross-web: init at 0.4.1
-Date: Sat, 14 Feb 2026 19:07:52 +0000
-Message-ID: <490477.patch.9d25aa65d337@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.strawberry-graphql: 0.278.0 -> 0.289.2
+Date: Sat, 14 Feb 2026 19:07:53 +0000
+Message-ID: <490477.patch.482786ebac48@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/9d25aa65d337b0a548016ab4a2b962c996d3b587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/482786ebac48b59cbc2d3b7ca8fcf92dce7bf6ab
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for strawberry-graphql.
----
- .../python-modules/cross-web/default.nix      | 89 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/cross-web/default.nix
+https://github.com/strawberry-graphql/strawberry/blob/0.289.2/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/cross-web/default.nix b/pkgs/development/python-modules/cross-web/default.nix
-new file mode 100644
-index 000000000000..738faa760522
---- /dev/null
-+++ b/pkgs/development/python-modules/cross-web/default.nix
-@@ -0,0 +1,89 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  typing-extensions,
-+
-+  # optional-dependencies
-+  fastapi,
-+  httpx,
-+  python-multipart,
-+  starlette,
-+  django,
-+  flask,
-+  werkzeug,
-+  sanic,
-+  aiohttp,
-+  yarl,
-+  quart,
-+  chalice,
-+  litestar,
-+  sanic-testing,
-+
-+  # tests
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "cross-web";
-+  version = "0.4.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "usecross";
-+    repo = "cross-web";
-+    rev = finalAttrs.version;
-+    hash = "sha256-CH7SKePJcBgLPrdb3/qoim0Wzdx78+rNpJFWDHO7JWA=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    integrations = [
-+      fastapi
-+      httpx
-+      python-multipart
-+      starlette
-+      django
-+      flask
-+      werkzeug
-+      sanic
-+      aiohttp
-+      yarl
-+      quart
-+      chalice
-+      litestar
-+      sanic-testing
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  pythonImportsCheck = [
-+    "cross_web"
-+  ];
-+
-+  meta = {
-+    description = "Universal web framework adapter for Python";
-+    homepage = "https://github.com/usecross/cross-web";
-+    changelog = "https://github.com/usecross/cross-web/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f8998f0b395..17af6faadd34 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3266,6 +3266,8 @@ self: super: with self; {
+This commit was automatically generated using update-python-libraries.
+---
+ .../python-modules/strawberry-graphql/default.nix          | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 7fed7047881e..96db30289612 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -5,6 +5,7 @@
+   buildPythonPackage,
+   chalice,
+   channels,
++  cross-web,
+   daphne,
+   django,
+   email-validator,
+@@ -43,14 +44,14 @@
  
-   crontab = callPackage ../development/python-modules/crontab { };
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.278.0";
++  version = "0.289.2";
+   pyproject = true;
  
-+  cross-web = callPackage ../development/python-modules/cross-web { };
-+
-   crossandra = callPackage ../development/python-modules/crossandra { };
+   src = fetchFromGitHub {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     tag = version;
+-    hash = "sha256-GNjjSD40fhbMqfvuYSuP3tU8lfOqBGJIsoGWZCfj6C4=";
++    hash = "sha256-eiIyAYId5MHKWmn87Cj/TCNN4YU5KkAWMEMhoMIR8xM=";
+   };
  
-   crossplane = callPackage ../development/python-modules/crossplane { };
+   postPatch = ''
+@@ -61,6 +62,7 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
++    cross-web
+     graphql-core
+     python-dateutil
+     typing-extensions
+@@ -152,7 +154,6 @@ buildPythonPackage rec {
+     "tests/schema/test_lazy/"
+     "tests/sanic/test_file_upload.py"
+     "tests/test_dataloaders.py"
+-    "tests/utils/test_pretty_print.py"
+     "tests/websockets/test_graphql_transport_ws.py"
+     "tests/litestar/"
+   ];
