@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-axes: 8.2.0 -> 8.3.1
-Date: Sat, 14 Feb 2026 16:10:41 +0000
-Message-ID: <490425.merged.1771085441@nixpkgs.nixlore.dev>
-In-Reply-To: <490425@nixpkgs.nixlore.dev>
-References: <490425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
+Date: Sat, 14 Feb 2026 16:12:41 +0000
+Message-ID: <490123.r3802016046@nixpkgs.nixlore.dev>
+In-Reply-To: <490123@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490425
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#pullrequestreview-3802016046
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e8ea9b881fae0c04240e50f54035250154d737.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
