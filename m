@@ -1,59 +1,25 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "TheNarratorsFrevor" <TheNarratorsFrevor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filezilla: 3.69.5 -> 3.69.6, libfilezilla: 0.52.0 -> 0.54.1
-Date: Sat, 14 Feb 2026 22:10:49 +0000
-Message-ID: <490522.patch.c028b599551c@nixpkgs.nixlore.dev>
-In-Reply-To: <490522@nixpkgs.nixlore.dev>
-References: <490522@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
+Date: Sat, 14 Feb 2026 22:12:07 +0000
+Message-ID: <490123.c3902642816@nixpkgs.nixlore.dev>
+In-Reply-To: <490123@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490522/commits/c028b599551c840aaf6a202fbaa196e442c2b84c
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#issuecomment-3902642816
+X-GitHub-Login: TheNarratorsFrevor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filezilla/package.nix    | 6 +++---
- pkgs/by-name/li/libfilezilla/package.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Hello! i pushed a new commit, now EVERYTHING builds.
 
-diff --git a/pkgs/by-name/fi/filezilla/package.nix b/pkgs/by-name/fi/filezilla/package.nix
-index 45c0920272a2..dc1c6ab2e8df 100644
---- a/pkgs/by-name/fi/filezilla/package.nix
-+++ b/pkgs/by-name/fi/filezilla/package.nix
-@@ -22,12 +22,12 @@
- 
- stdenv.mkDerivation {
-   pname = "filezilla";
--  version = "3.69.5";
-+  version = "3.69.6";
- 
-   src = fetchsvn {
-     url = "https://svn.filezilla-project.org/svn/FileZilla3/trunk";
--    rev = "11338";
--    hash = "sha256-OQZFwowkmiOcIjWoHkIFwsm6nuyMGSaBSn8zwVpCMAs=";
-+    rev = "11365";
-+    hash = "sha256-KJI+UxKiwmZfVG0CiS3lDnjz+YNjTy7IoTcOmlGkluk=";
-   };
- 
-   configureFlags = [
-diff --git a/pkgs/by-name/li/libfilezilla/package.nix b/pkgs/by-name/li/libfilezilla/package.nix
-index e152bd8b2b8f..a33ed1687eee 100644
---- a/pkgs/by-name/li/libfilezilla/package.nix
-+++ b/pkgs/by-name/li/libfilezilla/package.nix
-@@ -13,12 +13,12 @@
- 
- stdenv.mkDerivation {
-   pname = "libfilezilla";
--  version = "0.52.0";
-+  version = "0.54.1";
- 
-   src = fetchsvn {
-     url = "https://svn.filezilla-project.org/svn/libfilezilla/trunk";
--    rev = "11335";
--    hash = "sha256-BjHqPC43UtwlYeKbgIaGU8jmWbg5UUiTN8vl1m2mZpo=";
-+    rev = "11363";
-+    hash = "sha256-m4CfnovtZPvwwjlyWKx/L1OkjiIlKfR7tqg+xB+nqzw=";
-   };
- 
-   nativeBuildInputs = [
+```
+nix build -L \
+  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.production \
+  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.production.open \
+  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.latest \
+  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.latest.open \
+  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.beta \
+  .#legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_19.nvidiaPackages.beta.open --impure
+```
