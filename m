@@ -1,53 +1,38 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "GovanifY" <me@govanify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flood: 4.12.2 -> 4.12.6
-Date: Sat, 14 Feb 2026 17:43:00 +0000
-Message-ID: <490454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flood: 4.12.2 -> 4.12.6
+Date: Sat, 14 Feb 2026 17:43:01 +0000
+Message-ID: <490454.patch.ef1f3386e0a0@nixpkgs.nixlore.dev>
+In-Reply-To: <490454@nixpkgs.nixlore.dev>
+References: <490454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490454/commits/ef1f3386e0a0b7f1e75ef7be5d59bf2837eaa9f7
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flood package update from 4.12.2 to 4.12.6.
-Changelog here: https://github.com/jesec/flood/releases/tag/v4.12.6
-
-This fixes https://github.com/NixOS/nixpkgs/issues/490449 , which prevents flood from starting on current master.
-
-cc @thiagokokada for review as requested
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490454
-base-commit: cfd8eb7545910a3a26dd542e9b287a25746c89e1
+ pkgs/by-name/fl/flood/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
+index c2f5b2792275..17cacf9b5883 100644
+--- a/pkgs/by-name/fl/flood/package.nix
++++ b/pkgs/by-name/fl/flood/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ buildNpmPackage rec {
+   pname = "flood";
+-  version = "4.12.2";
++  version = "4.12.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jesec";
+     repo = "flood";
+     rev = "v${version}";
+-    hash = "sha256-N+6MFxFDfrrp8MLUMjtzdUMDsJGvRPE7SdTedOlrRX4=";
++    hash = "sha256-F1qsUFQG2tWVgKQ4Cet4cRIG37FNLOIfW9bH9dsJeRs=";
+   };
+ 
+   nativeBuildInputs = [ pnpm_9 ];
