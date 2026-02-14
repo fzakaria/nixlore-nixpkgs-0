@@ -1,31 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] gnutar: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:31 +0000
-Message-ID: <490354.patch.5078d7902af4@nixpkgs.nixlore.dev>
-In-Reply-To: <490354@nixpkgs.nixlore.dev>
-References: <490354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.2.1 -> 0.2.3
+Date: Sat, 14 Feb 2026 11:27:09 +0000
+Message-ID: <490351.r3801599807@nixpkgs.nixlore.dev>
+In-Reply-To: <490351@nixpkgs.nixlore.dev>
+References: <490351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/5078d7902af44881094ae0f18e1c7c90bf7b8cca
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490351#pullrequestreview-3801599807
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/gnutar/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
-index 1ddcfb22f04b..c7e65d9ce7f9 100644
---- a/pkgs/tools/archivers/gnutar/default.nix
-+++ b/pkgs/tools/archivers/gnutar/default.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
- 
-   # May have some issues with root compilation because the bootstrap tool
-   # cannot be used as a login shell for now.
--  FORCE_UNSAFE_CONFIGURE = lib.optionalString (
-+  env.FORCE_UNSAFE_CONFIGURE = lib.optionalString (
-     stdenv.hostPlatform.system == "armv7l-linux" || stdenv.hostPlatform.isSunOS
-   ) "1";
- 
+Tested on x86_64-linux
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
