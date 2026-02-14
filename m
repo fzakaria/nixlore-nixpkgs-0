@@ -1,48 +1,92 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shelter: init at 0-unstable-2026-06-05
-Date: Sat, 14 Feb 2026 06:20:58 +0000
-Message-ID: <490308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shelter: init at 0-unstable-2026-06-05
+Date: Sat, 14 Feb 2026 06:20:59 +0000
+Message-ID: <490308.patch.1a52daf3e7f0@nixpkgs.nixlore.dev>
+In-Reply-To: <490308@nixpkgs.nixlore.dev>
+References: <490308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490308/commits/1a52daf3e7f0e2fe14125de11602b5dae7eeaf78
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sort of follow-up to #485959. Also makes Dorion use it instead of fetchurl'ing the prebuilt js. The primary motivation behind this was to allow @r-ryantm to update both independently.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490308
-base-commit: cf7b91aa7cb754daa15adb72137c8a7d1c37e1ef
+ pkgs/by-name/sh/shelter/package.nix | 67 +++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/sh/shelter/package.nix
+
+diff --git a/pkgs/by-name/sh/shelter/package.nix b/pkgs/by-name/sh/shelter/package.nix
+new file mode 100644
+index 000000000000..b2b7ce07b56d
+--- /dev/null
++++ b/pkgs/by-name/sh/shelter/package.nix
+@@ -0,0 +1,67 @@
++{
++  stdenvNoCC,
++  lib,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  nix-update-script,
++  nodejs,
++  pnpmConfigHook,
++  pnpm_9,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "shelter";
++  version = "0-unstable-2026-06-05";
++  src = fetchFromGitHub {
++    owner = "uwu";
++    repo = "shelter";
++    rev = "4c08e2e8ad5d7e8fe741be3c9e2151ec25d20d8d";
++    hash = "sha256-8poWWDuCOrgJYjwRfOPIXTdyVlau5SxG9FxjcN8o/wo=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpmConfigHook
++    pnpm_9
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-tYeV62IZes8O5rN9uvpx0K72B88gftqpL2VXrOUxI8s=";
++    pnpm = pnpm_9;
++    fetcherVersion = 3;
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm --filter=@uwu/shelter-ui prepare
++    pnpm --filter=shelter build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r packages/shelter/dist $out
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version=branch"
++      "--version-regex=(0.*)"
++    ];
++  };
++
++  meta = {
++    description = "New generation Discord client mod built to be essentially bulletproof";
++    homepage = "https://shelter.uwu.network/";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ bandithedoge ];
++  };
++})
