@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 8.19.70 -> 8.20.17
-Date: Sat, 14 Feb 2026 16:10:43 +0000
-Message-ID: <489294.c3902112596@nixpkgs.nixlore.dev>
-In-Reply-To: <489294@nixpkgs.nixlore.dev>
-References: <489294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qcad: 3.32.5.0 -> 3.32.6.0
+Date: Sat, 14 Feb 2026 16:13:58 +0000
+Message-ID: <489318.rc2807644676@nixpkgs.nixlore.dev>
+In-Reply-To: <489318.patch.03b1e9e83df4@nixpkgs.nixlore.dev>
+References: <489318@nixpkgs.nixlore.dev> <489318.patch.03b1e9e83df4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489294#issuecomment-3902112596
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489318#discussion_r2807644676
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keysmashes wants to merge this PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10744,7 +10744,9 @@ with pkgs;
+>  
+>    qbittorrent-enhanced-nox = qbittorrent-enhanced.override { guiSupport = false; };
+>  
+> -  qcad = libsForQt5.callPackage ../applications/misc/qcad { };
+> +  qcad = callPackage ../by-name/qc/qcad/package.nix {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: keysmashes is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+You don't need it any more.
