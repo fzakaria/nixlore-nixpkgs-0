@@ -1,29 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dealii: init at 9.7.1
-Date: Sat, 14 Feb 2026 17:30:42 +0000
-Message-ID: <490423.rc2807709834@nixpkgs.nixlore.dev>
-In-Reply-To: <490423.patch.5554b6d09006@nixpkgs.nixlore.dev>
-References: <490423@nixpkgs.nixlore.dev> <490423.patch.5554b6d09006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sat, 14 Feb 2026 17:31:34 +0000
+Message-ID: <490173.c3902215442@nixpkgs.nixlore.dev>
+In-Reply-To: <490173@nixpkgs.nixlore.dev>
+References: <490173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490423#discussion_r2807709834
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490173#issuecomment-3902215442
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dealii/package.nix b/pkgs/by-name/de/dealii/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    hash = "sha256-hy7Z9DUcSv/k5UU5TOfYzCIEiKXBZZEUrRnJ7jN1gus=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ boost ];
-> +
-> +  enableParallelBuilding = true;
+> Do you know, which packages are the offending ones?
 
-already a default: https://github.com/NixOS/nixpkgs/blob/cfd8eb7545910a3a26dd542e9b287a25746c89e1/pkgs/by-name/cm/cmake/setup-hook.sh#L108-L110
-```suggestion
-```
+Been stuck building this for a good while now:
+
+https://github.com/NixOS/nixpkgs/blob/a23fb8529dae5f1367e18b38b916f7f40e78624b/pkgs/development/rocm-modules/composable_kernel/default.nix#L62-L68
+
+Can't tell what's depending on it (ROCm stuff?) though, the graphs in nix-output-monitor are messed up when using Lix…
