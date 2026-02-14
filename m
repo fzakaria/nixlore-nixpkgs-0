@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.105.0 -> 0.108.0
-Date: Sat, 14 Feb 2026 08:55:17 +0000
-Message-ID: <490195.r3801353205@nixpkgs.nixlore.dev>
-In-Reply-To: <490195@nixpkgs.nixlore.dev>
-References: <490195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-workflows: 2.14.1 -> 2.14.2
+Date: Sat, 14 Feb 2026 08:56:08 +0000
+Message-ID: <490300.r3801355667@nixpkgs.nixlore.dev>
+In-Reply-To: <490300@nixpkgs.nixlore.dev>
+References: <490300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490195#pullrequestreview-3801353205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490300#pullrequestreview-3801355667
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
