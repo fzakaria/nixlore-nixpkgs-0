@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] nostui: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:19 +0000
-Message-ID: <490354.patch.c3b2cd03f310@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] openzwave: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:20 +0000
+Message-ID: <490354.patch.3179cdb2cb40@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/c3b2cd03f310a24c7a973bc0fbeb977299870768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/3179cdb2cb407120a014bc73f7c1431e212a3df4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/nostui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/op/openzwave/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/no/nostui/package.nix b/pkgs/by-name/no/nostui/package.nix
-index ee987669e91e..d7a113a01d9b 100644
---- a/pkgs/by-name/no/nostui/package.nix
-+++ b/pkgs/by-name/no/nostui/package.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-7i76JPg6MAk4/sO8/JI4ody4iYFJPeLkD2SWncFhT4o=";
-   };
+diff --git a/pkgs/by-name/op/openzwave/package.nix b/pkgs/by-name/op/openzwave/package.nix
+index 1d27e9bf8640..a593b6c93ed4 100644
+--- a/pkgs/by-name/op/openzwave/package.nix
++++ b/pkgs/by-name/op/openzwave/package.nix
+@@ -46,8 +46,10 @@ stdenv.mkDerivation {
+     "PREFIX=${placeholder "out"}"
+   ];
  
--  GIT_HASH = "000000000000000000000000000000000000000000000000000";
-+  env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
+-  FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+-  FONTCONFIG_PATH = "${fontconfig.out}/etc/fonts/";
++  env = {
++    FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
++    FONTCONFIG_PATH = "${fontconfig.out}/etc/fonts/";
++  };
  
-   checkFlags = [
-     # skip failing test due to nix build timestamps
+   postPatch = ''
+     substituteInPlace cpp/src/Options.cpp \
