@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "TheNarratorsFrevor" <TheNarratorsFrevor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] althttpd: fix updateScript to strip time from date
-Date: Sat, 14 Feb 2026 19:58:44 +0000
-Message-ID: <490210.merged.1771099124@nixpkgs.nixlore.dev>
-In-Reply-To: <490210@nixpkgs.nixlore.dev>
-References: <490210@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
+Date: Sat, 14 Feb 2026 20:00:42 +0000
+Message-ID: <490123.c3902429854@nixpkgs.nixlore.dev>
+In-Reply-To: <490123@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490210
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#issuecomment-3902429854
+X-GitHub-Login: TheNarratorsFrevor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b37224e98a34f5ef522e6a4697bebaa88794c33.
+Aren't you applying the patch twice?
