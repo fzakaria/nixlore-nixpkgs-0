@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.textstat: 0.7.8 -> 0.7.12
-Date: Sat, 14 Feb 2026 19:08:14 +0000
-Message-ID: <490477.patch.4ae8c5fcb561@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.textualeffects: 0.1.4 -> 0.2.0
+Date: Sat, 14 Feb 2026 19:08:15 +0000
+Message-ID: <490477.patch.08f0c7dec11f@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/4ae8c5fcb5615a6f2f76f78d648e06fbf77b727c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/08f0c7dec11f9e83aea213921f5e30212592fb7e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ggozad/textualeffects/blob/v0.2.0/CHANGES.txt
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/textstat/default.nix | 4 ++--
+ pkgs/development/python-modules/textualeffects/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textstat/default.nix b/pkgs/development/python-modules/textstat/default.nix
-index d124c09f7d09..43ac80efacaa 100644
---- a/pkgs/development/python-modules/textstat/default.nix
-+++ b/pkgs/development/python-modules/textstat/default.nix
-@@ -9,7 +9,7 @@
-   pytest,
- }:
+diff --git a/pkgs/development/python-modules/textualeffects/default.nix b/pkgs/development/python-modules/textualeffects/default.nix
+index 5cb2b61f2f08..3c1b4dcc8cc5 100644
+--- a/pkgs/development/python-modules/textualeffects/default.nix
++++ b/pkgs/development/python-modules/textualeffects/default.nix
+@@ -8,12 +8,12 @@
+ 
  buildPythonPackage rec {
--  version = "0.7.8";
-+  version = "0.7.12";
-   pname = "textstat";
+   pname = "textualeffects";
+-  version = "0.1.4";
++  version = "0.2.0";
    pyproject = true;
  
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "textstat";
-     repo = "textstat";
-     tag = version;
--    hash = "sha256-EEGTmZXTAZ4fsfZk/ictvjQ6lCAi5Ma/Ae83ziGDQXQ=";
-+    hash = "sha256-HOYeWpyWPLUEwnj21WfMNmIg9x+jQUtY1o+Sl5zJRq4=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-hnCTIdSc16v0ftUTeCEwF05vXYXqFplqfDhwnDZGxGM=";
++    hash = "sha256-5C84ZdvcgVgxroFZycOdHdB4my3qK8b4wVxD4kd+XfE=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
