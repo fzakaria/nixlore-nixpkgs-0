@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.teabyii.ayu: 1.1.8 -> 1.1.9
-Date: Sat, 14 Feb 2026 14:52:18 +0000
-Message-ID: <490413.patch.b13cc82c3fec@nixpkgs.nixlore.dev>
-In-Reply-To: <490413@nixpkgs.nixlore.dev>
-References: <490413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Systemd componentization
+Date: Sat, 14 Feb 2026 14:52:50 +0000
+Message-ID: <490412.rc2807557705@nixpkgs.nixlore.dev>
+In-Reply-To: <490412.patch.195e7867921f@nixpkgs.nixlore.dev>
+References: <490412@nixpkgs.nixlore.dev> <490412.patch.195e7867921f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490413/commits/b13cc82c3fec9f6c238597b70957531ae371521b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490412#discussion_r2807557705
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1824,6 +1793,7 @@ mapAliases {
+>    syndicate_utils = throw "'syndicate_utils' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+>    synth = throw "'synth' has been removed because it is unmaintained"; # Added 2025-11-15
+>    system = warnAlias "'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'" stdenv.hostPlatform.system; # Converted to warning 2025-10-28
+> +  systemdLibs = systemd.lib; # Added 2026-MM-DD
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c809930bc583..2b4af2e11958 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4629,8 +4629,8 @@ let
-         mktplcRef = {
-           name = "ayu";
-           publisher = "teabyii";
--          version = "1.1.8";
--          sha256 = "sha256-md6G6Zf9E8oVyBvDQZfu9jTO6ZseNM+xJ/kx9efkuHA=";
-+          version = "1.1.9";
-+          sha256 = "sha256-mxypPqumN9SvgaFLItGmILH7PtRehgnnzkGtG3C07QI=";
-         };
-         meta = {
-           description = "Simple theme with bright colors and comes in three versions — dark, light and mirage for all day long comfortable work";
+Note to self: don't forget to fill in the MM-DD when this passes review.
