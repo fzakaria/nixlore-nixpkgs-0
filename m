@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] caprine: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 12:44:12 +0000
-Message-ID: <490379.patch.b95710f2b6fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] chatd: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 12:44:13 +0000
+Message-ID: <490379.patch.b28bef2165b1@nixpkgs.nixlore.dev>
 In-Reply-To: <490379@nixpkgs.nixlore.dev>
 References: <490379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/b95710f2b6fbb9fe4e5e8f7c6f535bf7cf6509e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379/commits/b28bef2165b17225170f220cef17e9d805abb29a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/caprine/package.nix | 2 +-
+ pkgs/by-name/ch/chatd/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/caprine/package.nix b/pkgs/by-name/ca/caprine/package.nix
-index ad6b054a84b1..18161241ebc4 100644
---- a/pkgs/by-name/ca/caprine/package.nix
-+++ b/pkgs/by-name/ca/caprine/package.nix
-@@ -20,7 +20,7 @@ buildNpmPackage rec {
-     hash = "sha256-hBGsqOqKMHNy2SNw1kHCQq1lPDd2S36L5pdKgD2O8FA=";
+diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
+index 70e5ba36afeb..5a7a52e44a68 100644
+--- a/pkgs/by-name/ch/chatd/package.nix
++++ b/pkgs/by-name/ch/chatd/package.nix
+@@ -24,7 +24,7 @@ buildNpmPackage rec {
    };
  
--  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+   makeCacheWritable = true; # sharp tries to build stuff in node_modules
+-  ELECTRON_SKIP_BINARY_DOWNLOAD = true;
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
  
-   npmDepsHash = "sha256-FgOHuMMUX92VHF6hdznoi7bhO/27t6+l038kmpqjctQ=";
+   npmDepsHash = "sha256-jvGvhgNhY+wz/DFS7NDtmzKXbhHbNF3i0qVQoFFeB0M=";
  
