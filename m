@@ -1,15 +1,28 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages package set removal
-Date: Sat, 14 Feb 2026 10:10:30 +0000
-Message-ID: <489959.c3901625961@nixpkgs.nixlore.dev>
-In-Reply-To: <489959@nixpkgs.nixlore.dev>
-References: <489959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: move environment variables into env for structuredAttrs
+Date: Sat, 14 Feb 2026 10:13:38 +0000
+Message-ID: <489960.c3901630233@nixpkgs.nixlore.dev>
+In-Reply-To: <489960@nixpkgs.nixlore.dev>
+References: <489960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489959#issuecomment-3901625961
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489960#issuecomment-3901630233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[prettier: Remove references to dead prettier-plugin-toml package](https://github.com/NixOS/nixpkgs/pull/490344)
+@tobim wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: tobim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tobim is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
