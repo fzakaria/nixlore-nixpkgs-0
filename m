@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sillytavern: 1.15.0 -> 1.16.0
-Date: Sat, 14 Feb 2026 19:03:21 +0000
-Message-ID: <490473.patch.6bb336b564c3@nixpkgs.nixlore.dev>
-In-Reply-To: <490473@nixpkgs.nixlore.dev>
-References: <490473@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [Do not merge] testing lint-commits change
+Date: Sat, 14 Feb 2026 19:05:40 +0000
+Message-ID: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490473/commits/6bb336b564c3dff06c96b55e70011f85b692eda0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sillytavern/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/si/sillytavern/package.nix b/pkgs/by-name/si/sillytavern/package.nix
-index 342dac2c88ca..43e51882ba54 100644
---- a/pkgs/by-name/si/sillytavern/package.nix
-+++ b/pkgs/by-name/si/sillytavern/package.nix
-@@ -6,15 +6,15 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "sillytavern";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "SillyTavern";
-     repo = "SillyTavern";
-     tag = finalAttrs.version;
--    hash = "sha256-yx1vPnKxhQTRnBDOTR4jEcDaU8DDDOW7P98LI3hOTHc=";
-+    hash = "sha256-v2OAyaKBczo7BdTyA3WUlcIko484YgcgvYmwUk60AeI=";
-   };
--  npmDepsHash = "sha256-fKFt10eg72C5wBeAQ6SQH6mBF1Lf/EADN/wCrHkDf3U=";
-+  npmDepsHash = "sha256-fzKZnJbVXaPFn4l7VGiYBqJUT299fiVuKqfTZd2p53c=";
- 
-   dontNpmBuild = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/490474
+base-commit: 963f784f6d3762a8c2880b7e96e0b1287e88e551
