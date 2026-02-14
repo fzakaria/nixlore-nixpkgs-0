@@ -1,31 +1,51 @@
-From: "musjj" <72612857+musjj@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: remove broken dependency
-Date: Sat, 14 Feb 2026 14:42:32 +0000
-Message-ID: <490406.patch.7bf4335599a2@nixpkgs.nixlore.dev>
-In-Reply-To: <490406@nixpkgs.nixlore.dev>
-References: <490406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 3.1.6 -> 4.0.3
+Date: Sat, 14 Feb 2026 14:42:42 +0000
+Message-ID: <490401.c3902014327@nixpkgs.nixlore.dev>
+In-Reply-To: <490401@nixpkgs.nixlore.dev>
+References: <490401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490406/commits/7bf4335599a2633041a19c2bf5339cf70cc80878
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490401#issuecomment-3902014327
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydrus no longer requires this dependency.
----
- pkgs/by-name/hy/hydrus/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result for [#490401](https://github.com/NixOS/nixpkgs/pull/490401)
 
-diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-index 1289707d6f2d..4870215dff1d 100644
---- a/pkgs/by-name/hy/hydrus/package.nix
-+++ b/pkgs/by-name/hy/hydrus/package.nix
-@@ -68,7 +68,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pillow
-     pillow-heif
-     psutil
--    psd-tools
-     pympler
-     pyopenssl
-     pyqt6
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490401`
+Commit: [`c8a49f42db7e615b443233112311aa36eeea057f`](https://github.com/NixOS/nixpkgs/commit/c8a49f42db7e615b443233112311aa36eeea057f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8a49f42db7e615b443233112311aa36eeea057f..pull/490401/head))
+Merge: [`5634cf3f97948597fae1f3efd0edd90bbf4f09b3`](https://github.com/NixOS/nixpkgs/commit/5634cf3f97948597fae1f3efd0edd90bbf4f09b3)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/22019067542
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bear
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bear
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bear
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bear
