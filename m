@@ -1,17 +1,15 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.10 removal
-Date: Sat, 14 Feb 2026 16:39:34 +0000
-Message-ID: <488818.c3902148416@nixpkgs.nixlore.dev>
-In-Reply-To: <488818@nixpkgs.nixlore.dev>
-References: <488818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarnConfigHook: rewrite git URLs in package.json
+Date: Sat, 14 Feb 2026 16:59:53 +0000
+Message-ID: <489040.c3902176288@nixpkgs.nixlore.dev>
+In-Reply-To: <489040@nixpkgs.nixlore.dev>
+References: <489040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488818#issuecomment-3902148416
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489040#issuecomment-3902176288
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ldmud (@cpu)
-
-This will be resolved by https://github.com/NixOS/nixpkgs/pull/489427 but needs another positive review.
+Thanks @andresliva for fixing the PR after the merge conflict. I read your comments and I'm content with the approach taken by the LLM. The nixpkgs-review report is also reassuring. I think it'd be still nice to get another pair of eyes on this change, and hopefully in https://github.com/NixOS/nixpkgs/issues/483500 users will tell us if they too experience this issue.
