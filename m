@@ -1,19 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashrat: fix `gcc-15` build failure
-Date: Sat, 14 Feb 2026 21:29:24 +0000
-Message-ID: <488360.r3802676616@nixpkgs.nixlore.dev>
-In-Reply-To: <488360@nixpkgs.nixlore.dev>
-References: <488360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: 25.12 -> 26.2
+Date: Sat, 14 Feb 2026 21:45:03 +0000
+Message-ID: <488408.c3902573812@nixpkgs.nixlore.dev>
+In-Reply-To: <488408@nixpkgs.nixlore.dev>
+References: <488408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488360#pullrequestreview-3802676616
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488408#issuecomment-3902573812
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can you fix the typo in the commit message (`fixx`)
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #490514
