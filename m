@@ -1,12 +1,12 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cnijfilter2: clean up, adopt & 6.40 -> 6.90-1
-Date: Sat, 14 Feb 2026 10:46:28 +0000
-Message-ID: <478713.c3901673259@nixpkgs.nixlore.dev>
-In-Reply-To: <478713@nixpkgs.nixlore.dev>
-References: <478713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape-extensions.textext: 1.12.0 -> 1.13.0
+Date: Sat, 14 Feb 2026 10:56:24 +0000
+Message-ID: <478715.c3901686549@nixpkgs.nixlore.dev>
+In-Reply-To: <478715@nixpkgs.nixlore.dev>
+References: <478715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478713#issuecomment-3901673259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478715#issuecomment-3901686549
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 478713`
-Commit: `6036ccce2bf693413c7a4a9ae611bbf163ed2fb6`
+Command: `nixpkgs-review pr 478715`
+Commit: `46682e6e01b0e784522b74f2153a0e8841de54a5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- cnijfilter2
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
