@@ -1,48 +1,42 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: don't use external interpreter by default in ghcjs
-Date: Sat, 14 Feb 2026 04:35:55 +0000
-Message-ID: <490294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: don't use external interpreter by default in ghcjs
+Date: Sat, 14 Feb 2026 04:35:56 +0000
+Message-ID: <490294.patch.1cb5e9f63508@nixpkgs.nixlore.dev>
+In-Reply-To: <490294@nixpkgs.nixlore.dev>
+References: <490294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490294/commits/1cb5e9f635081ce7ef2962c3804a22d3afb5205e
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Takes 54 packages away from the dependency graph
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490294
-base-commit: fd7cd0ed8d84e336105c311adf5683554f7d8205
+ pkgs/development/haskell-modules/generic-builder.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 4e3617e7efab..a0990a1972a3 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -23,6 +23,8 @@ let
+   crossSupport = rec {
+     emulator = stdenv.hostPlatform.emulator buildPackages;
+ 
++    needsExternalInterpreterSetup = !stdenv.hostPlatform.isGhcjs; # JS backend already handles this
++
+     canProxyTH =
+       # iserv-proxy currently does not build on GHC 9.6
+       lib.versionAtLeast ghc.version "9.8" && stdenv.hostPlatform.emulatorAvailable buildPackages;
+@@ -258,8 +260,8 @@ in
+   # of `meta.pkgConfigModules`. This option defaults to false for now, since
+   # this metadata is far from complete in nixpkgs.
+   __onlyPropagateKnownPkgConfigModules ? false,
+-
+-  enableExternalInterpreter ? isCross && crossSupport.canProxyTH,
++  enableExternalInterpreter ?
++    isCross && crossSupport.canProxyTH && crossSupport.needsExternalInterpreterSetup,
+ }@args:
+ 
+ assert editedCabalFile != null -> revision != null;
