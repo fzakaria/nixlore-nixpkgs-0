@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo-rollouts: 1.8.3 -> 1.8.4
-Date: Sat, 14 Feb 2026 00:40:51 +0000
-Message-ID: <490267.patch.4e403ffd4c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <490267@nixpkgs.nixlore.dev>
-References: <490267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] m-cli: 2.0.5 -> 2.0.7
+Date: Sat, 14 Feb 2026 00:43:54 +0000
+Message-ID: <490268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490267/commits/4e403ffd4c0bbd39d75e98c24546fcda652d4dad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argo-rollouts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #487179.
 
-diff --git a/pkgs/by-name/ar/argo-rollouts/package.nix b/pkgs/by-name/ar/argo-rollouts/package.nix
-index 8e2d65c61419..208ac78410c0 100644
---- a/pkgs/by-name/ar/argo-rollouts/package.nix
-+++ b/pkgs/by-name/ar/argo-rollouts/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argo-rollouts";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-rollouts";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-OCFbnBSFSXcbXHT48sS8REAt6CtNFPCNTIfKRBj19DM=";
-+    sha256 = "sha256-LT5RV5dBqcEloKUm9RCDxPncxScYVlYVWWYUld1iO0M=";
-   };
- 
--  vendorHash = "sha256-2zarm9ZvPJ5uwEYvYI60uaN5MONKE8gd+i6TPHdD3PU=";
-+  vendorHash = "sha256-+qdj72kjpctQabalcmjqk5DhptvBOzGErn9cpRkGqlk=";
- 
-   # Disable tests since some test fail because of missing test data
-   doCheck = false;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490268
+base-commit: 248c3008df000e917aab5429e5dc1b6cf85d2551
