@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] miniflux: 2.2.16 -> 2.2.17, remove apparmor from tests
-Date: Sat, 14 Feb 2026 17:26:44 +0000
-Message-ID: <490451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniflux: 2.2.16 -> 2.2.17, remove apparmor from tests
+Date: Sat, 14 Feb 2026 17:26:45 +0000
+Message-ID: <490278.c3902208042@nixpkgs.nixlore.dev>
+In-Reply-To: <490278@nixpkgs.nixlore.dev>
+References: <490278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490278#issuecomment-3902208042
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490278.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/490451
-base-commit: 711f4dd1ac56f756bbb06313aeac4caf872f6d83
+Successfully created backport PR for `release-25.11`:
+- #490451
