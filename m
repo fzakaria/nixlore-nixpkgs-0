@@ -1,21 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pkgs/applications/audio: move more to pkgs/by-name
-Date: Sat, 14 Feb 2026 07:06:26 +0000
-Message-ID: <490317.c3901288716@nixpkgs.nixlore.dev>
-In-Reply-To: <490317@nixpkgs.nixlore.dev>
-References: <490317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qtmultimedia: patch for pipewire and other
+Date: Sat, 14 Feb 2026 07:07:41 +0000
+Message-ID: <490318.rc2807136890@nixpkgs.nixlore.dev>
+In-Reply-To: <490318.patch.c42f9c782f04@nixpkgs.nixlore.dev>
+References: <490318@nixpkgs.nixlore.dev> <490318.patch.c42f9c782f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490317#issuecomment-3901288716
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490318#discussion_r2807136890
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no rebuilds!
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
+> @@ -62,10 +68,21 @@ qtModule {
+> [...]
+> +      (replaceVars ./non-windows-patch-ffmpeg.patch {
+> +        ffmpeg-lib = ffmpeg.dev;
+> +      })
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      (replaceVars ./linux-patch-pipewire.patch {
+> +        pipewire-lib = pipewire;
+> +      })
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490317`
-Commit: `03c85120493cbfeff3ec2d347f644da64c5f8c76`
+This can probably be done with just a patchelf --add-needed/--add-rpath, to avoid having to patch things.
