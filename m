@@ -1,94 +1,27 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prettier: Remove references to dead prettier-plugin-toml package
-Date: Sat, 14 Feb 2026 10:09:33 +0000
-Message-ID: <490344.patch.c365dc08cc56@nixpkgs.nixlore.dev>
-In-Reply-To: <490344@nixpkgs.nixlore.dev>
-References: <490344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlformat: 1.9-unstable-2021-09-15 -> 1.9-unstable-2026-02-12
+Date: Sat, 14 Feb 2026 10:22:04 +0000
+Message-ID: <490287.c3901642294@nixpkgs.nixlore.dev>
+In-Reply-To: <490287@nixpkgs.nixlore.dev>
+References: <490287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490344/commits/c365dc08cc564175ea7384a9705e13f5c1515688
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490287#issuecomment-3901642294
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prettier/package.nix | 54 ----------------------------
- 1 file changed, 54 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
-index 0a6cd4404971..66a29f0c2660 100644
---- a/pkgs/by-name/pr/prettier/package.nix
-+++ b/pkgs/by-name/pr/prettier/package.nix
-@@ -1,17 +1,3 @@
--/**
--  # Example
--
--  Prettier with plugins and Vim Home Manager configuration
--
--  ```nix
--  pkgs.prettier.override {
--    plugins = with pkgs.nodePackages; [
--      prettier-plugin-toml
--      # ...
--    ];
--  }
--  ```
--*/
- {
-   fetchFromGitHub,
-   lib,
-@@ -23,26 +9,6 @@
-   plugins ? [ ],
- }:
- let
--  /**
--    # Example
--
--    ```nix
--    exportRelativePathOf (builtins.fromJSON "./package.json")
--    =>
--    lib/node_modules/prettier-plugin-toml/./lib/index.cjs
--    ```
--
--    # Type
--
--    ```
--    exportRelativePathOf :: AttrSet => String
--    ```
--
--    # Arguments
--
--    packageJsonAttrs
--    : Attribute set with shape similar to `package.json` file
--  */
-   ## Blame NodeJS
-   exportRelativePathOf =
-     let
-@@ -80,26 +46,6 @@ let
-       lib.attrByPath [ "prettier" "plugins" ] [ "null" ] packageJsonAttrs
-     )) packageJsonAttrs;
- 
--  /**
--    # Example
--
--    ```nix
--    nodeEntryPointOf pkgs.nodePackages.prettier-plugin-toml
--    =>
--    /nix/store/<NAR_HASH>-prettier-plugin-toml-<VERSION>/lib/node_modules/prettier-plugin-toml/./lib/index.cjs
--    ```
--
--    # Type
--
--    ```
--    nodeEntryPointOf :: AttrSet => String
--    ```
--
--    # Arguments
--
--    plugin
--    : Attribute set with `.pname` and `.outPath` defined
--  */
-   nodeEntryPointOf =
-     plugin:
-     let
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490287`
+Commit: `31306e29153b4ec7b6ea751b36707aaae03b15ef`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xmlformat
