@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.tablib: 3.8.0 -> 3.9.0
-Date: Sat, 14 Feb 2026 19:06:02 +0000
-Message-ID: <490474.patch.e5938b8f9514@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.tadasets: 0.2.1 -> 0.2.2
+Date: Sat, 14 Feb 2026 19:06:03 +0000
+Message-ID: <490474.patch.f26c068e18aa@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/e5938b8f95147d7eabf3b3e49cb1c236b538a275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/f26c068e18aaa2437d43faf8e25736656d3a74aa
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jazzband/tablib/raw/v3.9.0/HISTORY.md
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tablib/default.nix | 4 ++--
+ pkgs/development/python-modules/tadasets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tablib/default.nix b/pkgs/development/python-modules/tablib/default.nix
-index caa377a97f70..bda4c6ff8178 100644
---- a/pkgs/development/python-modules/tablib/default.nix
-+++ b/pkgs/development/python-modules/tablib/default.nix
-@@ -18,12 +18,12 @@
+diff --git a/pkgs/development/python-modules/tadasets/default.nix b/pkgs/development/python-modules/tadasets/default.nix
+index 50117d34678c..e38bc495a64f 100644
+--- a/pkgs/development/python-modules/tadasets/default.nix
++++ b/pkgs/development/python-modules/tadasets/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "tablib";
--  version = "3.8.0";
-+  version = "3.9.0";
-   pyproject = true;
+   pname = "tadasets";
+-  version = "0.2.1";
++  version = "0.2.2";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-lNi83GWnFaACSm1bcBpfMeRb0VkmnmLHNzHeefBI2ys=";
-+    hash = "sha256-G2q9jtsPNWAeBMYWHXlmD9zeSrtKVPZsyfkFS9VdX+I=";
+-    hash = "sha256-PWbq+dCQ8mGR81lolBDSArxjkTdis1ZpLY0MqZfZ66I=";
++    hash = "sha256-C+l19J0PHjZTlzAhXbojicaOyr/gjN8fuH7cLyb449w=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [
