@@ -1,11 +1,11 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: duckstation
-Date: Sat, 14 Feb 2026 14:29:45 +0000
-Message-ID: <490402@nixpkgs.nixlore.dev>
+Subject: Build failure: waybar with `udevSupport = false`
+Date: Sat, 14 Feb 2026 14:31:32 +0000
+Message-ID: <490403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490402
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490403
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-`NIXPKGS_ALLOW_UNFREE=1 nix build nixpkgs#duckstation --impure`
+Build `pkgs.waybar.override { udevSupport = false; }`
 
 ### Can Hydra reproduce this build failure?
 
@@ -29,36 +29,10 @@ _No response_
 ### Relevant log output
 
 ```console
-error: builder for '/nix/store/1mh9208hwxfr4p06xzpqca5q3r16m25k-shaderc-duckstation-0.1-10413.drv' failed with exit code 2;
-       last 25 log lines:
-       > -- Installing: /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev/include/shaderc/visibility.h
-       > -- Installing: /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev/include/shaderc/shaderc.h
-       > -- Installing: /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev/include/shaderc/shaderc.hpp
-       > -- Installing: /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/libshaderc_ds.so
-       > -- Installing: /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/cmake/Shaderc/ShadercTargets.cmake
-       > -- Installing: /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/cmake/Shaderc/ShadercTargets-release.cmake
-       > -- Installing: /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/cmake/Shaderc/ShadercConfig.cmake
-       > -- Installing: /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/cmake/Shaderc/ShadercConfigVersion.cmake
-       > Running phase: fixupPhase
-       > Moving /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/cmake to /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev/lib/cmake
-       > shrinking RPATHs of ELF executables and libraries in /nix/store/i0dh98qzp4kplqnkvl69q149qzd76i12-shaderc-duckstation-0.1-10413
-       > checking for references to /build/ in /nix/store/i0dh98qzp4kplqnkvl69q149qzd76i12-shaderc-duckstation-0.1-10413...
-       > patching script interpreter paths in /nix/store/i0dh98qzp4kplqnkvl69q149qzd76i12-shaderc-duckstation-0.1-10413
-       > shrinking RPATHs of ELF executables and libraries in /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib
-       > shrinking /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib/libshaderc_ds.so
-       > checking for references to /build/ in /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib...
-       > patching script interpreter paths in /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib
-       > stripping (with command strip and flags -S -p) in  /nix/store/6avsdmjxkig2m1gm6x2cvbxajz7633kx-shaderc-duckstation-0.1-10413-lib/lib
-       > shrinking RPATHs of ELF executables and libraries in /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev
-       > checking for references to /build/ in /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev...
-       > patching script interpreter paths in /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev
-       > stripping (with command strip and flags -S -p) in  /nix/store/wrqnnk9zcr9zcsyzw8bwm2i7h7zwxvyf-shaderc-duckstation-0.1-10413-dev/lib
-       > Running phase: installCheckPhase
-       > Executing versionCheckPhase
-       > versionCheckHook: /nix/store/i0dh98qzp4kplqnkvl69q149qzd76i12-shaderc-duckstation-0.1-10413/bin/glslc was not found, or is not an executable
-       For full logs, run:
-             nix log /nix/store/1mh9208hwxfr4p06xzpqca5q3r16m25k-shaderc-duckstation-0.1-10413.drv
-error: 1 dependencies of derivation '/nix/store/b3b4l4n9iwq58l19gw1ii8hw4icdhgs0-duckstation-0.1-10413.drv' failed to build
+/nix/store/47mn80zqpygykqailwzw8zlag4cgl75q-binutils-2.44/bin/ld: waybar.p/src_modules_battery.cpp.o: undefined reference to symbol 'udev_monitor_unref@@LIBUDEV_183'
+/nix/store/47mn80zqpygykqailwzw8zlag4cgl75q-binutils-2.44/bin/ld: /nix/store/j03k2ixa399jyadfkgcjvsl1sid6yli6-systemd-minimal-libs-258.3/lib/libudev.so.1: error adding symbols: DSO missing from command line
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
 ```
 
 ### Additional context
@@ -68,24 +42,21 @@ _No response_
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.18.7-zen1, NixOS, 26.05 (Yarara), 26.05.20260203.e6eae2e`
+ - host os: `Linux 6.12.68, NixOS, 26.05 (Yarara), 26.05.20260213.2c4dbe7`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/user/.config/nix/nix.conf:/nix/store/66xrw0yirk3zkyaj231j1myalg6mqf3p-plasma-workspace-6.5.5/etc/xdg/nix/nix.conf:/nix/store/iy6ydn582qgi9zqadqlijci1airab53y-kglobalacceld-6.5.5/etc/xdg/nix/nix.conf:/nix/store/sw7v4ls1qln4ybs8xxmcg3yn7zbdvxrq-baloo-6.22.0/etc/xdg/nix/nix.conf:/home/user/.config/kdedefaults/nix/nix.conf:/home/user/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/user/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/user/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/user/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/azm88nn29hmfnrrmh1rv0wp32a7kvwmd-lix-2.94.0/share`
- - nixpkgs: `/nix/store/yspm41avnsc4gr8cjamkv0cf10i3spsi-source`
-
+ - version: `nix-env (Nix) 2.33.2`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/r1za54cc3jinak35009kjlbffc1hdfca-source`
 
 ### Notify maintainers
 
-@matteo-pacini 
+@FlorianFranzen
+@lovesegfault
+@minijackson
+@rodrgz
+@Synthetica9
+@khaneliman
 
 ---
 
@@ -106,4 +77,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490402
+GitHub: https://github.com/NixOS/nixpkgs/issues/490403
