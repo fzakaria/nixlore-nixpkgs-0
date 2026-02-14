@@ -1,31 +1,40 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coc-go,coc-tsserver: add release notes
-Date: Sat, 14 Feb 2026 19:06:41 +0000
-Message-ID: <490476.patch.8586efc2c971@nixpkgs.nixlore.dev>
-In-Reply-To: <490476@nixpkgs.nixlore.dev>
-References: <490476@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.typecode: 30.0.2 -> 30.1.0
+Date: Sat, 14 Feb 2026 19:06:42 +0000
+Message-ID: <490474.patch.a205319fe1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <490474@nixpkgs.nixlore.dev>
+References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490476/commits/8586efc2c97157a2c65c7cc3983fce835de87ea0
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/a205319fe1e3fd59cb75a7f27d75880cd8356a67
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2605.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+https://github.com/aboutcode-org/typecode/releases/tag/v30.1.0
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index 14daa0dafbfa..54ee93e1babb 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -67,6 +67,8 @@
+This commit was automatically generated using update-python-libraries.
+---
+ pkgs/development/python-modules/typecode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
+index 6081949be6e1..68ae5ac23069 100644
+--- a/pkgs/development/python-modules/typecode/default.nix
++++ b/pkgs/development/python-modules/typecode/default.nix
+@@ -16,12 +16,12 @@
  
- - `spoof` has been removed, as there are many issues upstream with it working on modern OS versions, and it appears to be unmaintained.
+ buildPythonPackage rec {
+   pname = "typecode";
+-  version = "30.0.2";
++  version = "30.1.0";
+   pyproject = true;
  
-+- `nodePackages.coc-go` and `nodePackages.coc-tsserver`, along with their vim plugins, have been removed from nixpkgs due to being unmaintained.
-+
- - `nodePackages.wavedrom-cli` has been removed, as it was unmaintained within nixpkgs.
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-F2idIK8K5hFueX7yxd5l8M6AkSjPDmhHmzS9a6S8OJg=";
++    hash = "sha256-/KNhekPDB1eGVtcGNMKHx9oyruP97of7ydzx+9P7dQ8=";
+   };
  
- - `arti` has been updated to major version 2, which removed the long-deprecated `proxy.socks_port` and `proxy.dns_port` and the legacy syntax for specifying directory authorities. For more information, see the [changelog for 2.0.0](https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v2.0.0/CHANGELOG.md).
+   dontConfigure = true;
