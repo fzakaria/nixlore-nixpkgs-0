@@ -1,60 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.tracerite: 1.1.3 -> 2.3.1
-Date: Sat, 14 Feb 2026 19:08:28 +0000
-Message-ID: <490477.patch.3bf7fe006e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.trino-python-client: 0.334.0 -> 0.336.0
+Date: Sat, 14 Feb 2026 19:08:29 +0000
+Message-ID: <490477.patch.1983ad0c14ee@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/3bf7fe006e1038b2369bb6d787da595134965a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/1983ad0c14ee728949fa7319d8467b6033f79a69
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sanic-org/tracerite/releases/tag/v2.3.1
+https://github.com/trinodb/trino-python-client/blob/0.336.0/CHANGES.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/tracerite/default.nix          | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../python-modules/trino-python-client/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tracerite/default.nix b/pkgs/development/python-modules/tracerite/default.nix
-index b7f067dda72e..6133ab920dfe 100644
---- a/pkgs/development/python-modules/tracerite/default.nix
-+++ b/pkgs/development/python-modules/tracerite/default.nix
-@@ -2,25 +2,28 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
-   html5tagger,
--  setuptools,
-   python,
- }:
+diff --git a/pkgs/development/python-modules/trino-python-client/default.nix b/pkgs/development/python-modules/trino-python-client/default.nix
+index a068a7bf33d2..61899625be11 100644
+--- a/pkgs/development/python-modules/trino-python-client/default.nix
++++ b/pkgs/development/python-modules/trino-python-client/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "tracerite";
--  version = "1.1.3";
--  format = "setuptools";
-+  version = "2.3.1";
-+  pyproject = true;
+   pname = "trino-python-client";
+-  version = "0.334.0";
++  version = "0.336.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "sanic-org";
-     repo = "tracerite";
-     tag = "v${version}";
--    hash = "sha256-T210vRXFWlTs5ke13DVvZEVsonXiT+g6xSI63+DxLXc=";
-+    hash = "sha256-UXIQc5rXVaZuZj5xu2X9H38vKWAM+AoKrKfudovUhwA=";
+     repo = "trino-python-client";
+     owner = "trinodb";
+     tag = version;
+-    hash = "sha256-cSwMmzIUFYX8VgSwobth8EsARUff3hhfBf+IrhuFSYM=";
++    hash = "sha256-Vii9WMcOQZy93Dlc6d0qzswQTdcYyHoRVuCqcbWUF4s=";
    };
  
--  build-system = [ setuptools-scm ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
-   dependencies = [
-     html5tagger
+   build-system = [ setuptools ];
