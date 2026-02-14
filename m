@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dorion
-Date: Fri, 13 Feb 2026 18:19:55 +0000
-Message-ID: <478646.closed.1771006795@nixpkgs.nixlore.dev>
-In-Reply-To: <478646@nixpkgs.nixlore.dev>
-References: <478646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: cleanup fetchFromGitLab default value
+Date: Sat, 14 Feb 2026 03:17:23 +0000
+Message-ID: <478670.r3800571421@nixpkgs.nixlore.dev>
+In-Reply-To: <478670@nixpkgs.nixlore.dev>
+References: <478670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478646
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478670#pullrequestreview-3800571421
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+The whole assertions (or warnings) system is pretty unnecessary. Just remove the duplicate code in the treewide and leave the builder as is.
