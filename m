@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.typecode: 30.0.2 -> 30.1.0
-Date: Sat, 14 Feb 2026 19:06:42 +0000
-Message-ID: <490474.patch.a205319fe1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.types-greenlet: 3.2.0.20250915 -> 3.3.0.20251206
+Date: Sat, 14 Feb 2026 19:06:43 +0000
+Message-ID: <490474.patch.174b919e7bbc@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/a205319fe1e3fd59cb75a7f27d75880cd8356a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/174b919e7bbc949c61ee7683a97424d85101efa6
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aboutcode-org/typecode/releases/tag/v30.1.0
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/typecode/default.nix | 4 ++--
+ pkgs/development/python-modules/types-greenlet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
-index 6081949be6e1..68ae5ac23069 100644
---- a/pkgs/development/python-modules/typecode/default.nix
-+++ b/pkgs/development/python-modules/typecode/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/pkgs/development/python-modules/types-greenlet/default.nix b/pkgs/development/python-modules/types-greenlet/default.nix
+index acc25f83a0e4..c571ec00b414 100644
+--- a/pkgs/development/python-modules/types-greenlet/default.nix
++++ b/pkgs/development/python-modules/types-greenlet/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "typecode";
--  version = "30.0.2";
-+  version = "30.1.0";
+   pname = "types-greenlet";
+-  version = "3.2.0.20250915";
++  version = "3.3.0.20251206";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-F2idIK8K5hFueX7yxd5l8M6AkSjPDmhHmzS9a6S8OJg=";
-+    hash = "sha256-/KNhekPDB1eGVtcGNMKHx9oyruP97of7ydzx+9P7dQ8=";
+     pname = "types_greenlet";
+     inherit version;
+-    hash = "sha256-gxo5Cx1HibFzsGesVGpAJPqcQ4JdufZhlJFt0MheOSU=";
++    hash = "sha256-PhqzEqtxVMCO3C6BEPvwDZkgMj7cEUStRZt7AFIGMFU=";
    };
  
-   dontConfigure = true;
+   build-system = [ setuptools ];
