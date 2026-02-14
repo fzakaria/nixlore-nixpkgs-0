@@ -1,30 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "peedrr" <peedrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaml-cpp: 0.8.0 -> 0.9.0
-Date: Sat, 14 Feb 2026 12:07:41 +0000
-Message-ID: <490173.r3801717047@nixpkgs.nixlore.dev>
-In-Reply-To: <490173@nixpkgs.nixlore.dev>
-References: <490173@nixpkgs.nixlore.dev>
+Subject: Re: Forwardport (?!) to unstable: nodejs_24
+Date: Sat, 14 Feb 2026 12:07:44 +0000
+Message-ID: <490361.c3901795851@nixpkgs.nixlore.dev>
+In-Reply-To: <490361@nixpkgs.nixlore.dev>
+References: <490361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490173#pullrequestreview-3801717047
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490361#issuecomment-3901795851
+X-GitHub-Login: peedrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the quick response.
 
-Please adjust the `passthru.updateScript` as well, otherwise update automation will just try to submit a bump back down to 0.8.0.
-
-```diff
--  passthru.updateScript = gitUpdater { };
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "yaml-cpp-";
-+  };
-```
-
-To check that this works correctly, you can run:
-
-```
-nix-shell maintainers/scripts/update.nix --argstr package yaml-cpp
-```
+v24 is not showing up in [search on unstable](https://search.nixos.org/packages?channel=unstable&query=nodejs_24). I assumed it was unavailable. Weirdly though, I just specified it within a flake that only uses unstable for nixpkgs and it installed, so I'm now not sure where the disconnect is. Maybe only a problem with search index?
