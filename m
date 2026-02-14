@@ -1,17 +1,15 @@
-From: "adamgrav" <adamgrav@users.noreply.github.com>
+From: "basicallygit" <basicallygit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.1.65 -> 1.2.1
-Date: Sat, 14 Feb 2026 10:36:10 +0000
-Message-ID: <490340.c3901659406@nixpkgs.nixlore.dev>
-In-Reply-To: <490340@nixpkgs.nixlore.dev>
-References: <490340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nacrypt: init at 1.2.1
+Date: Sat, 14 Feb 2026 10:37:15 +0000
+Message-ID: <490286.closed.1771065435@nixpkgs.nixlore.dev>
+In-Reply-To: <490286@nixpkgs.nixlore.dev>
+References: <490286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490340#issuecomment-3901659406
-X-GitHub-Login: adamgrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490286
+X-GitHub-Login: basicallygit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please, also update the hashes in `opencode-desktop` since that package inherits the version of `opencode`.
-
-No change to the `opencode-desktop` hash this time around, oddly enough
+Closed without merging.
