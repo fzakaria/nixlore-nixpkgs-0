@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.agent-client-protocol: 0.8.0 -> 0.8.1
-Date: Sat, 14 Feb 2026 16:47:05 +0000
-Message-ID: <490438.patch.d9b01945bd1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mistral-vibe: relax agent-client-protocol
+Date: Sat, 14 Feb 2026 16:47:06 +0000
+Message-ID: <490438.patch.3d66745922f9@nixpkgs.nixlore.dev>
 In-Reply-To: <490438@nixpkgs.nixlore.dev>
 References: <490438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490438/commits/d9b01945bd1f87570fbca108e3ccde292088b6a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490438/commits/3d66745922f9fc3d06e8afa8ce0c4d7419970060
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/agent-client-protocol/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mistral-vibe/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
-index f4f50b6ecd9e..e42e73d9ff6d 100644
---- a/pkgs/development/python-modules/agent-client-protocol/default.nix
-+++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index c258d84f9af6..5883d3eba806 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -29,6 +29,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "agent-client-protocol";
--  version = "0.8.0";
-+  version = "0.8.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "agentclientprotocol";
-     repo = "python-sdk";
-     tag = finalAttrs.version;
--    hash = "sha256-MFfHr0bPBSMxb6HMndbrw/Aidd8TXUKwFam6+TroXkI=";
-+    hash = "sha256-pP2exnCiXPw4mPKBQVUWaCE7N132WIGU//whsJGTwgY=";
-   };
- 
-   build-system = [
+   pythonRelaxDeps = [
++    "agent-client-protocol"
+     "gitpython"
+     "mistralai"
+     "pydantic"
