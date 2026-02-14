@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krunkit: 1.0.0 -> 1.1.1
-Date: Fri, 13 Feb 2026 17:35:09 +0000
-Message-ID: <470867.c3898439359@nixpkgs.nixlore.dev>
-In-Reply-To: <470867@nixpkgs.nixlore.dev>
-References: <470867@nixpkgs.nixlore.dev>
+Subject: Re: `idmail` uses tailwind packages from `nodePackages`
+Date: Sat, 14 Feb 2026 11:15:11 +0000
+Message-ID: <470855.c3901711518@nixpkgs.nixlore.dev>
+In-Reply-To: <470855@nixpkgs.nixlore.dev>
+References: <470855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470867#issuecomment-3898439359
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470855#issuecomment-3901711518
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6405
+[idmail: 1.0.1 -> 1.0.2 (remove nodePackages dependency)](https://github.com/NixOS/nixpkgs/pull/490352)
