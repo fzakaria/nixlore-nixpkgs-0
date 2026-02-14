@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxlint: 1.43.0 -> 1.47.0
-Date: Sat, 14 Feb 2026 15:43:33 +0000
-Message-ID: <490343.c3902079405@nixpkgs.nixlore.dev>
-In-Reply-To: <490343@nixpkgs.nixlore.dev>
-References: <490343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages*.bintools-unwrapped: set pname and version
+Date: Sat, 14 Feb 2026 15:46:53 +0000
+Message-ID: <490414.merged.1771084013@nixpkgs.nixlore.dev>
+In-Reply-To: <490414@nixpkgs.nixlore.dev>
+References: <490414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490343#issuecomment-3902079405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490414
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into staging as 67e23f7c950642a91e5f5364cf8cfd0e40de3760.
