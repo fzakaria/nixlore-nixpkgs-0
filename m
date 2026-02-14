@@ -1,31 +1,64 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] kanban: move env variable(s) into env for structuredAttrs
-Date: Sat, 14 Feb 2026 11:26:12 +0000
-Message-ID: <490354.patch.0d0e69961d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] kinect-audio-setup: move env variable(s) into env for structuredAttrs
+Date: Sat, 14 Feb 2026 11:26:13 +0000
+Message-ID: <490354.patch.e84ac091d289@nixpkgs.nixlore.dev>
 In-Reply-To: <490354@nixpkgs.nixlore.dev>
 References: <490354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/0d0e69961d14ea849273b321651989f6319a2b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490354/commits/e84ac091d289575ed8cf65d133ac23be58ab2da4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kanban/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ki/kinect-audio-setup/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kanban/package.nix b/pkgs/by-name/ka/kanban/package.nix
-index f63dfdfe46c5..f0b5c5169f94 100644
---- a/pkgs/by-name/ka/kanban/package.nix
-+++ b/pkgs/by-name/ka/kanban/package.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-w1NoWgaUBny//3t1S5z/juPOYFomwJKtTq/M4qKoNv0=";
+diff --git a/pkgs/by-name/ki/kinect-audio-setup/package.nix b/pkgs/by-name/ki/kinect-audio-setup/package.nix
+index 76cd1370d66b..16c26dfd17a8 100644
+--- a/pkgs/by-name/ki/kinect-audio-setup/package.nix
++++ b/pkgs/by-name/ki/kinect-audio-setup/package.nix
+@@ -17,7 +17,7 @@ let
+   # redirects to the following url:
+   licenseUrl = "https://www.microsoft.com/en-us/legal/terms-of-use";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kinect-audio-setup";
+ 
+   # On update: Make sure that the `firmwareURL` is still in sync with upstream.
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   version = "0.5";
+ 
+   # This is an MSI or CAB file
+-  FIRMWARE = requireFile {
++  env.FIRMWARE = requireFile {
+     name = "UACFirmware";
+     sha256 = "08a2vpgd061cmc6h3h8i6qj3sjvjr1fwcnwccwywqypz3icn8xw1";
+     message = ''
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchgit {
+     url = "git://git.ao2.it/kinect-audio-setup.git";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-bFwmWh822KvFwP/0Gu097nF5K2uCwCLMB1RtP7k+Zt0=";
    };
  
--  GIT_COMMIT_HASH = finalAttrs.src.rev;
-+  env.GIT_COMMIT_HASH = finalAttrs.src.rev;
+@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
+     install -Dm755 kinect_upload_fw/kinect_upload_fw $out/libexec/
  
-   cargoHash = "sha256-N+c2jnJ7a+Nh2UibkaOByh4tKDX52VovYIpeHTpawXo=";
+     # 7z extract "assume yes on all queries" "only extract/keep files/directories matching UACFIRMWARE.* recursively"
+-    7z e -y -r "${FIRMWARE}" "UACFirmware.*" >/dev/null
++    7z e -y -r "${finalAttrs.env.FIRMWARE}" "UACFirmware.*" >/dev/null
+     # The filename is bound to change with the Firmware SDK
+     mv UACFirmware.* $out/lib/firmware/UACFirmware
  
+@@ -93,4 +93,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.unfree;
+   };
+-}
++})
