@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.modernx-zydezu: 0.4.4 -> 0.4.5
-Date: Sat, 14 Feb 2026 00:12:35 +0000
-Message-ID: <482389.merged.1771027955@nixpkgs.nixlore.dev>
-In-Reply-To: <482389@nixpkgs.nixlore.dev>
-References: <482389@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: librewolf-unwrapped-147.0-1
+Date: Sat, 14 Feb 2026 15:22:15 +0000
+Message-ID: <482250.c3902057265@nixpkgs.nixlore.dev>
+In-Reply-To: <482250@nixpkgs.nixlore.dev>
+References: <482250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482389
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250#issuecomment-3902057265
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d574151ab4fe2fd4e905edaca528214edb0d945f.
+The stable darwin branch is still broken, is there something missing to backport there?
+
+https://hydra.nixos.org/build/320743126
+
+https://github.com/NixOS/nixpkgs/commits/nixpkgs-25.11-darwin/pkgs/applications/networking/browsers/librewolf
