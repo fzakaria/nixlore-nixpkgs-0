@@ -1,19 +1,28 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: don't use `/tmp` as a temp directory
-Date: Sat, 14 Feb 2026 08:49:09 +0000
-Message-ID: <490281.c3901465374@nixpkgs.nixlore.dev>
-In-Reply-To: <490281@nixpkgs.nixlore.dev>
-References: <490281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.45.1 -> 1.46.3
+Date: Sat, 14 Feb 2026 08:54:29 +0000
+Message-ID: <490196.c3901487223@nixpkgs.nixlore.dev>
+In-Reply-To: <490196@nixpkgs.nixlore.dev>
+References: <490196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490281#issuecomment-3901465374
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490196#issuecomment-3901487223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > As a side note, what `nixpkgs-review` version are you using to build both `aarch64-darwin` and `x86_64-linux` at the same time? How does that work? Do you just run it on macOS and then cross compile the linux version or something? I'm curious.
-> 
-> x86-64-_darwin_, not x86_64-linux. So it can just run things "natively" through Rosetta. You can do that via. remote builders though, I used to do `nixpkgs-review --systems "aarch64-darwin x86_64-darwin aarch64-linux"` to test Linux with a VM I had running in the background, but eventually I got sick of the VM taking up RAM all the time.
+@matthiasbeyer wants to merge this PR.
 
-Ah, oops, that's my mistake. But thank you! This will definitely help, though I reckon I'll avoid the vm on my poor little m2 macbook air...
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
