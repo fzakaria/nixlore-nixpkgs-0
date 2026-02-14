@@ -1,77 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: add libstdc++ to runtime path
-Date: Sat, 14 Feb 2026 08:31:20 +0000
-Message-ID: <490307.c3901410039@nixpkgs.nixlore.dev>
-In-Reply-To: <490307@nixpkgs.nixlore.dev>
-References: <490307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodbus: 3.1.11 -> 3.1.12
+Date: Sat, 14 Feb 2026 08:32:06 +0000
+Message-ID: <490213.r3801310101@nixpkgs.nixlore.dev>
+In-Reply-To: <490213@nixpkgs.nixlore.dev>
+References: <490213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490307#issuecomment-3901410039
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490213#pullrequestreview-3801310101
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just running the binary output should be enough to reproduce the issue. I was able to reproduce it by simply building the master checkout.
-```
-◄ 23s ◎ git switch master                                                  □ nixpkgs △ fix/missing⋯ 13:03
-Switched to branch 'master'
-Your branch is up to date with 'upstream/master'.
+Approved.
 
-                                                                                                         
-◎ nix build .#equibop                                                                   □ nixpkgs △ 15:25
-
-                                                                                                         
-◎ ./result/bin/equibop                                                                  □ nixpkgs △ 15:26
-[Tray] Failed to load native StatusNotifierItem, falling back to Electron Tray: Error: libstdc++.so.6: cy
-    at process.func [as dlopen] (node:electron/js2c/node_init:2:2617)
-    at Module._extensions..node (node:internal/modules/cjs/loader:1874:18)
-    at Object.func [as .node] (node:electron/js2c/node_init:2:2844)
-    at Module.load (node:internal/modules/cjs/loader:1448:32)
-    at Module._load (node:internal/modules/cjs/loader:1270:12)
-    at c._load (node:electron/js2c/node_init:2:17993)
-    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:244:24)
-    at Module.require (node:internal/modules/cjs/loader:1470:12)
-    at require (node:internal/modules/helpers:147:16) {
-  code: 'ERR_DLOPEN_FAILED'
-}
-Equibop v3.1.8
-Enabled Chromium features: WaylandWindowDecorations
-Disabled Chromium features: WinRetrieveSuggestionsOnlyOnDemand, HardwareMediaKeyHandling, MediaSessionSee
-[arRPC] arRPC-Bun v1.3.4
-[arRPC > bridge] listening on 1337
-[arRPC > websocket] 6463 in use!
-[arRPC > websocket] listening on 6464
-[arRPC > ipc] not available, trying again (attempt 1)
-[arRPC > ipc] listening at /run/user/1000/discord-ipc-1
-[arRPC > process] started
-[arRPC > process] loaded detectable_fixes.json with 4 entries
-[arRPC > process] built executable index with 11169 keys
-[arRPC > process] database loaded with 21304 entries
-[arRPC > bridge] client connected
-Failed to load libvesktop: Error: libstdc++.so.6: cannot open shared object file: No such file or directy
-    at process.func [as dlopen] (node:electron/js2c/node_init:2:2617)
-    at Module._extensions..node (node:internal/modules/cjs/loader:1874:18)
-    at Object.func [as .node] (node:electron/js2c/node_init:2:2844)
-    at Module.load (node:internal/modules/cjs/loader:1448:32)
-    at Module._load (node:internal/modules/cjs/loader:1270:12)
-    at c._load (node:electron/js2c/node_init:2:17993)
-    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:244:24)
-    at Module.require (node:internal/modules/cjs/loader:1470:12)
-    at require (node:internal/modules/helpers:147:16) {
-  code: 'ERR_DLOPEN_FAILED'
-}
-(node:425939) UnhandledPromiseRejectionWarning: TypeError: Object has been destroyed
-    at mc (VesktopMain:10:4836)
-    at Kp (VesktopMain:10:9579)
-    at App.<anonymous> (VesktopMain:104:11406)
-    at App.emit (node:events:519:28)
-    at App.<anonymous> (VesktopMain:102:14451)
-    at App.emit (node:events:531:35)
-(Use `electron --trace-warnings ...` to show where the warning was created)
-(node:425939) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated eithe)
-[arRPC > bridge] client disconnected
-```
-Don't worry about the `UnhandledPromiseRejectionWarning: TypeError: Object has been destroyed`. That happens when I kill Equibop.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
