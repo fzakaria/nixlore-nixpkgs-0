@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m-cli: 2.0.5 -> 2.0.7
-Date: Sat, 14 Feb 2026 00:43:55 +0000
-Message-ID: <487179.c3900315321@nixpkgs.nixlore.dev>
-In-Reply-To: <487179@nixpkgs.nixlore.dev>
-References: <487179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: fix version name
+Date: Sat, 14 Feb 2026 01:07:24 +0000
+Message-ID: <487460.c3900359223@nixpkgs.nixlore.dev>
+In-Reply-To: <487460@nixpkgs.nixlore.dev>
+References: <487460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487179#issuecomment-3900315321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487460#issuecomment-3900359223
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #490268
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487460`
+Commit: `5658b7acec061b8d08bcc8f55d7d107fab41334c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- everest
