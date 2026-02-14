@@ -1,19 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use finalAttrs instead of rec, part 1
-Date: Sat, 14 Feb 2026 11:29:14 +0000
-Message-ID: <489110.r3801603363@nixpkgs.nixlore.dev>
-In-Reply-To: <489110@nixpkgs.nixlore.dev>
-References: <489110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: move NROFF variable into env for structuredAttrs
+Date: Sat, 14 Feb 2026 12:03:32 +0000
+Message-ID: <489375.c3901789139@nixpkgs.nixlore.dev>
+In-Reply-To: <489375@nixpkgs.nixlore.dev>
+References: <489375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489110#pullrequestreview-3801603363
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489375#issuecomment-3901789139
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, diff looks good.
+## `nixpkgs-review` result
 
-(A small inconsistency I noticed is you hardcode the value of `pname` in some places, but leave it as `finalAttrs.pname` in others, but I don't want to broaden the scope.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I wonder if we should target staging instead, or open this PR for both master and staging to not [cause annoying merge conflicts](https://github.com/NixOS/nixpkgs/pull/483962#issuecomment-3853352667). cc @K900 @quantenzitrone
+Command: `nixpkgs-review pr 489375`
+Commit: `c45e849e7d94fa11a6c2b8fa596e74d8c11880e1`
