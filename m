@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `postgresql`: fix overrides being forgotten on `withPackages`
-Date: Sat, 14 Feb 2026 21:38:36 +0000
-Message-ID: <488692.c3902565413@nixpkgs.nixlore.dev>
-In-Reply-To: <488692@nixpkgs.nixlore.dev>
-References: <488692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.6 -> 2.6.8
+Date: Sat, 14 Feb 2026 21:40:55 +0000
+Message-ID: <488632.merged.1771105255@nixpkgs.nixlore.dev>
+In-Reply-To: <488632@nixpkgs.nixlore.dev>
+References: <488632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488692#issuecomment-3902565413
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488632
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert in #490513.
+Merged into master as 75e267d28ea63bda8bc870f1931c8439035495e3.
