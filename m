@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sonarqube-nvim: init at 2026-02-13
-Date: Sat, 14 Feb 2026 18:03:58 +0000
-Message-ID: <490291.r3802275594@nixpkgs.nixlore.dev>
-In-Reply-To: <490291@nixpkgs.nixlore.dev>
-References: <490291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.polaris-mqtt: 1.1.0 -> 1.1.1
+Date: Sat, 14 Feb 2026 18:04:03 +0000
+Message-ID: <490457.merged.1771092243@nixpkgs.nixlore.dev>
+In-Reply-To: <490457@nixpkgs.nixlore.dev>
+References: <490457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490291#pullrequestreview-3802275594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490457
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks @iamkarasik! All good.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 5ba790ef7672732667a09ba79e39fc9ebb5189fb.
