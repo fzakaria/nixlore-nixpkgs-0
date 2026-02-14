@@ -1,51 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.mkdocstrings-python: migrate to finalAttrs
-Date: Sat, 14 Feb 2026 17:14:14 +0000
-Message-ID: <490448.patch.19a86499a33f@nixpkgs.nixlore.dev>
-In-Reply-To: <490448@nixpkgs.nixlore.dev>
-References: <490448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniflux: 2.2.16 -> 2.2.17, remove apparmor from tests
+Date: Sat, 14 Feb 2026 17:20:12 +0000
+Message-ID: <490278.r3802187508@nixpkgs.nixlore.dev>
+In-Reply-To: <490278@nixpkgs.nixlore.dev>
+References: <490278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490448/commits/19a86499a33f3ba81e9f9b62c54a5c5a4ce8e64c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490278#pullrequestreview-3802187508
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mkdocstrings-python/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index f2bd5d44bf40..699a55cd09dd 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -12,7 +12,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mkdocstrings-python";
-   version = "2.0.2";
-   pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mkdocstrings";
-     repo = "python";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-MCR304sOqlS4azZOoNa4klITDdr+bD8N6wEZBuHhZms=";
-   };
- 
-@@ -51,8 +51,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python handler for mkdocstrings";
-     homepage = "https://github.com/mkdocstrings/python";
--    changelog = "https://github.com/mkdocstrings/python/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/mkdocstrings/python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+I am fine with the apparmor removal from `nixos/tests/miniflux` for now. And unless things suddenly improve over the next few months, we may as well just remove apparmor from `nixos/miniflux` too.
+
+Not a huge fan of having stuff in a module that we are unable or unwilling to support.
+
+Thanks!
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
