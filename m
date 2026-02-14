@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.6.6 -> 2.6.8
-Date: Sat, 14 Feb 2026 21:40:55 +0000
-Message-ID: <488632.merged.1771105255@nixpkgs.nixlore.dev>
-In-Reply-To: <488632@nixpkgs.nixlore.dev>
-References: <488632@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.32.0_=E2=86=92_2.33.1?=
+Date: Sat, 14 Feb 2026 22:06:50 +0000
+Message-ID: <488877.c3902630838@nixpkgs.nixlore.dev>
+In-Reply-To: <488877@nixpkgs.nixlore.dev>
+References: <488877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488632
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488877#issuecomment-3902630838
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75e267d28ea63bda8bc870f1931c8439035495e3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6411
