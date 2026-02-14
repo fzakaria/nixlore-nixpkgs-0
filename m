@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-olm: 1.4.1 -> 1.4.2
-Date: Sat, 14 Feb 2026 01:24:34 +0000
-Message-ID: <490274.patch.0f4bdc88c36c@nixpkgs.nixlore.dev>
-In-Reply-To: <490274@nixpkgs.nixlore.dev>
-References: <490274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] libultrahdr: Fix RISCV cross-compile
+Date: Sat, 14 Feb 2026 01:30:09 +0000
+Message-ID: <490193.c3900393675@nixpkgs.nixlore.dev>
+In-Reply-To: <490193@nixpkgs.nixlore.dev>
+References: <490193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490274/commits/0f4bdc88c36caa5a47b161bd28a40e2819149cfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490193#issuecomment-3900393675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-olm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@yzx9 wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-index 8d05ee7739be..9539ee95805d 100644
---- a/pkgs/by-name/fo/fosrl-olm/package.nix
-+++ b/pkgs/by-name/fo/fosrl-olm/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "olm";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "olm";
-     tag = finalAttrs.version;
--    hash = "sha256-yzs+mveiZQ+7+hln3H3C5m7nSDdIIzwzSuuw7QlS9H0=";
-+    hash = "sha256-Tily8Srpr5GpKTYl3Ivm1b/VN2yEzbbHHABeoJvo3wo=";
-   };
- 
-   vendorHash = "sha256-lqH/pMWeDsTJa39uJwHntCAUs0BwJiB0aMyFaI++5ms=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzx9 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
