@@ -1,37 +1,38 @@
-From: "Daniel Kilimnik" <daniel@neodyme.io>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arduino-create-agent: use buildGoModule
-Date: Sat, 14 Feb 2026 19:11:36 +0000
-Message-ID: <490478.patch.cb36ad466903@nixpkgs.nixlore.dev>
-In-Reply-To: <490478@nixpkgs.nixlore.dev>
-References: <490478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 145.0.7632.45-1 -> 145.0.7632.75-1
+Date: Sat, 14 Feb 2026 19:14:17 +0000
+Message-ID: <490446.r3802355146@nixpkgs.nixlore.dev>
+In-Reply-To: <490446@nixpkgs.nixlore.dev>
+References: <490446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490478/commits/cb36ad466903390c4b4b7923b6dad35b37a141d4
-X-GitHub-Login: kilimnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490446#pullrequestreview-3802355146
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arduino-create-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ar/arduino-create-agent/package.nix b/pkgs/by-name/ar/arduino-create-agent/package.nix
-index e491c267835e..b0ead0ca3d5e 100644
---- a/pkgs/by-name/ar/arduino-create-agent/package.nix
-+++ b/pkgs/by-name/ar/arduino-create-agent/package.nix
-@@ -1,12 +1,12 @@
- {
-   lib,
-   stdenv,
--  buildGo124Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   go-task,
- }:
- 
--buildGo124Module rec {
-+buildGoModule rec {
-   pname = "arduino-create-agent";
-   version = "1.7.0";
- 
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/m6m91smhgbcyjkjx2bw3lggv62vc4gbs-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490446`
+Commit: `75845d2c9c312dfb8f32288c6a656c05d38e0f0f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
