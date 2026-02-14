@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.mpv-cheatsheet-ng: init at 0.1.0
-Date: Sat, 14 Feb 2026 15:30:51 +0000
-Message-ID: <490264.rc2807591750@nixpkgs.nixlore.dev>
-In-Reply-To: <490264.rc2806602298@nixpkgs.nixlore.dev>
-References: <490264@nixpkgs.nixlore.dev> <490264.rc2806602298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papis: 0.14.1 -> 0.15.0
+Date: Sat, 14 Feb 2026 15:31:24 +0000
+Message-ID: <490365.merged.1771083084@nixpkgs.nixlore.dev>
+In-Reply-To: <490365@nixpkgs.nixlore.dev>
+References: <490365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490264#discussion_r2807591750
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490365
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv/scripts.nix b/pkgs/by-name/mp/mpv/scripts.nix
-
-Urgh, typo again. Thank you
+Merged into master as 2834529146cab36ef24eb9424aba2f29c392d151.
