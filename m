@@ -1,38 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.tadasets: 0.2.1 -> 0.2.2
-Date: Sat, 14 Feb 2026 19:08:00 +0000
-Message-ID: <490477.patch.f26c068e18aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.taskw-ng: 0.2.7 -> 2.0.0
+Date: Sat, 14 Feb 2026 19:08:01 +0000
+Message-ID: <490477.patch.ef59110c004e@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/f26c068e18aaa2437d43faf8e25736656d3a74aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/ef59110c004eab0ae0abc0efef6d734c41729b7e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/bergercookie/taskw-ng/blob/2.0.0/CHANGELOG.rst
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tadasets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/taskw-ng/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tadasets/default.nix b/pkgs/development/python-modules/tadasets/default.nix
-index 50117d34678c..e38bc495a64f 100644
---- a/pkgs/development/python-modules/tadasets/default.nix
-+++ b/pkgs/development/python-modules/tadasets/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/taskw-ng/default.nix b/pkgs/development/python-modules/taskw-ng/default.nix
+index 118736f94479..03f4d82ab771 100644
+--- a/pkgs/development/python-modules/taskw-ng/default.nix
++++ b/pkgs/development/python-modules/taskw-ng/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "tadasets";
--  version = "0.2.1";
-+  version = "0.2.2";
-   format = "setuptools";
+   pname = "taskw-ng";
+-  version = "0.2.7";
++  version = "2.0.0";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PWbq+dCQ8mGR81lolBDSArxjkTdis1ZpLY0MqZfZ66I=";
-+    hash = "sha256-C+l19J0PHjZTlzAhXbojicaOyr/gjN8fuH7cLyb449w=";
+   src = fetchFromGitHub {
+     owner = "bergercookie";
+     repo = "taskw-ng";
+-    tag = "v${version}";
+-    hash = "sha256-KxXLSDvUclQlNbMR+Zzl6tgBrH2QxqjLVoyBK3OiKVU=";
++    tag = version;
++    hash = "sha256-hTZi6Y3jVlBI+CGQtHZ4PBU5rjEjE2l8o2rusCkEma0=";
    };
  
-   propagatedBuildInputs = [
+   pythonRelaxDeps = [
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to interact with the Taskwarrior API";
+     homepage = "https://github.com/bergercookie/taskw-ng";
+-    changelog = "https://github.com/bergercookie/taskw-ng/blob/${src.rev}/CHANGELOG.rst";
++    changelog = "https://github.com/bergercookie/taskw-ng/blob/${src.tag}/CHANGELOG.rst";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ raitobezarius ];
+   };
