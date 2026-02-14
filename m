@@ -1,43 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.testfixtures: 9.1.0 -> 10.0.0
-Date: Sat, 14 Feb 2026 19:06:16 +0000
-Message-ID: <490474.patch.334ba11e8d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.textstat: 0.7.8 -> 0.7.12
+Date: Sat, 14 Feb 2026 19:06:17 +0000
+Message-ID: <490474.patch.4ae8c5fcb561@nixpkgs.nixlore.dev>
 In-Reply-To: <490474@nixpkgs.nixlore.dev>
 References: <490474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/334ba11e8d542058b30e238404266e86c942470c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490474/commits/4ae8c5fcb5615a6f2f76f78d648e06fbf77b727c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/simplistix/testfixtures/blob/10.0.0/CHANGELOG.rst
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
+ pkgs/development/python-modules/textstat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
-index ea587a10ae12..3447eb826e2a 100644
---- a/pkgs/development/python-modules/testfixtures/default.nix
-+++ b/pkgs/development/python-modules/testfixtures/default.nix
-@@ -11,7 +11,7 @@
- 
+diff --git a/pkgs/development/python-modules/textstat/default.nix b/pkgs/development/python-modules/textstat/default.nix
+index d124c09f7d09..43ac80efacaa 100644
+--- a/pkgs/development/python-modules/textstat/default.nix
++++ b/pkgs/development/python-modules/textstat/default.nix
+@@ -9,7 +9,7 @@
+   pytest,
+ }:
  buildPythonPackage rec {
-   pname = "testfixtures";
--  version = "9.1.0";
-+  version = "10.0.0";
+-  version = "0.7.8";
++  version = "0.7.12";
+   pname = "textstat";
    pyproject = true;
-   # DO NOT CONTACT upstream.
-   # https://github.com/simplistix/ is only concerned with internal CI process.
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UX6c81OUJyNTOuEQDKRd0n/geFw60nZQdfXLHLzgFII=";
-+    hash = "sha256-K5gpv39C8MqGACUHYuZyVXXaWa8Y2af4Kq4sl7FPD2Y=";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "textstat";
+     repo = "textstat";
+     tag = version;
+-    hash = "sha256-EEGTmZXTAZ4fsfZk/ictvjQ6lCAi5Ma/Ae83ziGDQXQ=";
++    hash = "sha256-HOYeWpyWPLUEwnj21WfMNmIg9x+jQUtY1o+Sl5zJRq4=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
