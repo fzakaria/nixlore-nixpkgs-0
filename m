@@ -1,58 +1,52 @@
-From: "MoeLeak" <i@leak.moe>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass: add shell completion
-Date: Sat, 14 Feb 2026 06:44:39 +0000
-Message-ID: <490312.patch.aa74d021e099@nixpkgs.nixlore.dev>
-In-Reply-To: <490312@nixpkgs.nixlore.dev>
-References: <490312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ax25-apps: fix `glibc-2.42` build failure
+Date: Sat, 14 Feb 2026 06:46:04 +0000
+Message-ID: <490313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490312/commits/aa74d021e099e8ff108b4cb24b9490d0f2238664
-X-GitHub-Login: moeleak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490313
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Guanran Wang <guanran928@outlook.com>
----
- pkgs/tools/security/pass/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Without the change the build fails in `master` as https://hydra.nixos.org/build/319882690:
+```
+io.c:22:10: fatal error: termio.h: No such file or directory
+   22 | #include <termio.h>
+      |          ^~~~~~~~~~
+```
+## Things done
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index f38a0445daf9..8698feb1bc7a 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -19,6 +19,7 @@
-   procps,
-   qrencode,
-   makeWrapper,
-+  installShellFiles,
-   pass,
- 
-   xclip ? null,
-@@ -95,7 +96,10 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin ./no-darwin-getopt.patch;
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
- 
-   buildInputs = [ bash ];
- 
-@@ -104,7 +108,13 @@ stdenv.mkDerivation rec {
-     "WITH_ALLCOMP=yes"
-   ];
- 
--  postInstall = lib.optionalString dmenuSupport ''
-+  postInstall = ''
-+    installShellCompletion --cmd pass \
-+      --bash ./src/completion/pass.bash-completion \
-+      --fish ./src/completion/pass.fish-completion \
-+      --zsh  ./src/completion/pass.zsh-completion
-+  ''
-+  + lib.optionalString dmenuSupport ''
-     cp "contrib/dmenu/passmenu" "$out/bin/"
-   '';
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490313
+base-commit: 9a09eea96b44aa7e20c6a6926723659f3eb54c07
