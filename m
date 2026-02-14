@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.uncompyle6: 3.9.2 -> 3.9.3
-Date: Sat, 14 Feb 2026 19:08:53 +0000
-Message-ID: <490477.patch.3a7e13ce3421@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.unearth: 0.17.5 -> 0.18.2
+Date: Sat, 14 Feb 2026 19:08:54 +0000
+Message-ID: <490477.patch.71561b5fdd58@nixpkgs.nixlore.dev>
 In-Reply-To: <490477@nixpkgs.nixlore.dev>
 References: <490477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/3a7e13ce3421cb309bf171be3c0f192f15f5616d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490477/commits/71561b5fdd5840513b5afa81298988a511f12044
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/frostming/unearth/releases/tag/0.18.2
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/uncompyle6/default.nix | 4 ++--
+ pkgs/development/python-modules/unearth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
-index 62e913d57463..d58e1916717b 100644
---- a/pkgs/development/python-modules/uncompyle6/default.nix
-+++ b/pkgs/development/python-modules/uncompyle6/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
+index ef0d2dfea8b4..8ff4f4590a36 100644
+--- a/pkgs/development/python-modules/unearth/default.nix
++++ b/pkgs/development/python-modules/unearth/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "uncompyle6";
--  version = "3.9.2";
-+  version = "3.9.3";
+   pname = "unearth";
+-  version = "0.17.5";
++  version = "0.18.2";
    pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-b3CYD/4IpksRS2hxgy/QLYbJkDX4l2qPH4Eh2tb8pCU=";
-+    hash = "sha256-eLdk1MhDsEVfs5223rQhpI1dPruEZTe6ZESv4QfE68E=";
+-    hash = "sha256-oZ4cAuZLQFGNCIB5x0FvxBtFpki4GkEoqsAllyNO5ro=";
++    hash = "sha256-HlPX9S9G3V+HXnf/HFWxJHfiFaCS5LZsl2SnffSptSA=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ pdm-backend ];
