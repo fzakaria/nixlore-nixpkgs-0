@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unicodedata2: 17.0.0 -> 17.0.1
-Date: Sat, 14 Feb 2026 23:07:33 +0000
-Message-ID: <490530.patch.d0c88d0d72dd@nixpkgs.nixlore.dev>
-In-Reply-To: <490530@nixpkgs.nixlore.dev>
-References: <490530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.20.0 -> 0.20.1
+Date: Sat, 14 Feb 2026 23:09:55 +0000
+Message-ID: <490189.c3902760562@nixpkgs.nixlore.dev>
+In-Reply-To: <490189@nixpkgs.nixlore.dev>
+References: <490189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490530/commits/d0c88d0d72dd9609b3c9a8df39234be1fa22f9d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490189#issuecomment-3902760562
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unicodedata2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
-index eb7473d69187..d4a809922cab 100644
---- a/pkgs/development/python-modules/unicodedata2/default.nix
-+++ b/pkgs/development/python-modules/unicodedata2/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "unicodedata2";
--  version = "17.0.0";
-+  version = "17.0.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "sha256-/6Lw1oNGQv6ZbTVuco2ohyAVM7tUCXSuesl15m7MDjo=";
-+    sha256 = "sha256-15lD0VP19r++P1Wl7GEZhRhL2jf87bPsx1Mi2CrmrTs=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490189`
+Commit: [`e6b159df41ba9b3e3a0f3f479ac659d99ae8ebde`](https://github.com/NixOS/nixpkgs/commit/e6b159df41ba9b3e3a0f3f479ac659d99ae8ebde) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6b159df41ba9b3e3a0f3f479ac659d99ae8ebde..pull/490189/head))
+Merge: [`c54d43b3136ff56b25626f8fc299b8c0dc469d08`](https://github.com/NixOS/nixpkgs/commit/c54d43b3136ff56b25626f8fc299b8c0dc469d08)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22025666375
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lnd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lnd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lnd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lnd
