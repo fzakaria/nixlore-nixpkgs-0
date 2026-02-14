@@ -1,25 +1,47 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.mpv-cheatsheet-ng: init at 0.1.0
-Date: Sat, 14 Feb 2026 00:19:44 +0000
-Message-ID: <490264.r3800239716@nixpkgs.nixlore.dev>
-In-Reply-To: <490264@nixpkgs.nixlore.dev>
-References: <490264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qobuz-player: init at 0.7.1
+Date: Sat, 14 Feb 2026 00:19:53 +0000
+Message-ID: <490265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490264#pullrequestreview-3800239716
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490265
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Add [qobuz-player](https://github.com/SofusA/qobuz-player), a high-resolution audio player for Qobuz. It provides a terminal UI, a web UI, and RFID playback support, with features including up to 24-bit/192kHz audio, MPRIS integration, and gapless playback. Requires a paid Qobuz subscription.
 
-Hey, I'm not sure if this would be the right way.
-Replacing a kinda niche script with a 30 minute old repo without any users and reviewers...
+## Things done
 
-I created some suggestions, I don't know why the preview looks off and doesn't show any content in the removed sections.
-Why did you use stdenvNoCC instead of the provided buildLua script? Is there a reason for it?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Otherwise, I didn't find anything completely wrong, just some suggestions and concerns.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Have a great day!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490265
+base-commit: f22677bc2d4a4646e54c703ca9348f5bdf09a3e5
