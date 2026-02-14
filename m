@@ -1,33 +1,37 @@
 From: "Daniel Kilimnik" <daniel@neodyme.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arduino-create-agent: exclude design package
-Date: Sat, 14 Feb 2026 19:11:35 +0000
-Message-ID: <490478.patch.3682e90ba2f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arduino-create-agent: use buildGoModule
+Date: Sat, 14 Feb 2026 19:11:36 +0000
+Message-ID: <490478.patch.cb36ad466903@nixpkgs.nixlore.dev>
 In-Reply-To: <490478@nixpkgs.nixlore.dev>
 References: <490478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490478/commits/3682e90ba2f98b39808ce6bba4c4038d588834dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490478/commits/cb36ad466903390c4b4b7923b6dad35b37a141d4
 X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arduino-create-agent/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ar/arduino-create-agent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ar/arduino-create-agent/package.nix b/pkgs/by-name/ar/arduino-create-agent/package.nix
-index 4b5883ffc5d6..e491c267835e 100644
+index e491c267835e..b0ead0ca3d5e 100644
 --- a/pkgs/by-name/ar/arduino-create-agent/package.nix
 +++ b/pkgs/by-name/ar/arduino-create-agent/package.nix
-@@ -21,6 +21,10 @@ buildGo124Module rec {
-     ./updater.patch
-   ];
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   stdenv,
+-  buildGo124Module,
++  buildGoModule,
+   fetchFromGitHub,
+   go-task,
+ }:
  
-+  excludedPackages = [
-+    "design"
-+  ];
-+
-   vendorHash = "sha256-Nrw7l3nV1sMVWs1HECQJYohKiD0gPvWQOLD7eohEd1A=";
+-buildGo124Module rec {
++buildGoModule rec {
+   pname = "arduino-create-agent";
+   version = "1.7.0";
  
-   ldflags = [
