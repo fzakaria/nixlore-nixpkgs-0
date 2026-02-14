@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.01.28 -> 2026.02.11
-Date: Sat, 14 Feb 2026 21:59:00 +0000
-Message-ID: <490512.merged.1771106340@nixpkgs.nixlore.dev>
-In-Reply-To: <490512@nixpkgs.nixlore.dev>
-References: <490512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: 1.4.1 -> 1.4.2
+Date: Sat, 14 Feb 2026 21:59:02 +0000
+Message-ID: <490274.merged.1771106342@nixpkgs.nixlore.dev>
+In-Reply-To: <490274@nixpkgs.nixlore.dev>
+References: <490274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490274
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d230fda508a15b600543da921f0ff7df0d6adeb1.
+Merged into master as 36ce33c3627ebe82f5b19cda9b67eba1b6e4f48a.
