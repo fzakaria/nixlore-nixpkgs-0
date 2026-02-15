@@ -1,17 +1,24 @@
-From: "coillteoir" <coillteoir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: fix offlineCache hash
-Date: Sun, 15 Feb 2026 23:14:15 +0000
-Message-ID: <490808.c3905385341@nixpkgs.nixlore.dev>
-In-Reply-To: <490808@nixpkgs.nixlore.dev>
-References: <490808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] flux9s: init at 0.7.2
+Date: Sun, 15 Feb 2026 23:15:30 +0000
+Message-ID: <490857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490808#issuecomment-3905385341
-X-GitHub-Login: coillteoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> thanks for the PR, one little thing, could you re-name your commit message to something like. `argocd: fix offlineCache hash` whats important with the commit messages is that it is better to have the package name first
+Bot-based backport to `release-25.11`, triggered by a label in #488410.
 
-No worries, will do
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490857
+base-commit: 32f43cc12c30a531ecdbb614024fe9239bee482e
