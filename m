@@ -1,64 +1,28 @@
-From: "Aleksey Sidorov" <sauron1987@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guitarix: fix cross compilation
-Date: Sun, 15 Feb 2026 10:32:10 +0000
-Message-ID: <490622.patch.b684d931f5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <490622@nixpkgs.nixlore.dev>
-References: <490622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.19 -> 0.2.20
+Date: Sun, 15 Feb 2026 10:34:17 +0000
+Message-ID: <490594.c3904191753@nixpkgs.nixlore.dev>
+In-Reply-To: <490594@nixpkgs.nixlore.dev>
+References: <490594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490622/commits/b684d931f5e2daa5a952a3d14aeaf2a01b103b20
-X-GitHub-Login: alekseysidorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490594#issuecomment-3904191753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/guitarix/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+@Adda0 wants to merge this PR.
 
-diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
-index 54ff0ff5538c..2ab5af715005 100644
---- a/pkgs/applications/audio/guitarix/default.nix
-+++ b/pkgs/applications/audio/guitarix/default.nix
-@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/trunk";
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     gettext
-     hicolor-icon-theme
-@@ -64,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     wafHook
-     wrapGAppsHook3
-+    faust
-+    sassc
-   ];
- 
-   buildInputs = [
-@@ -72,7 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-     curl
-     eigen
--    faust
-     fftw
-     glib
-     glib-networking.out
-@@ -87,7 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
-     lilv
-     lrdf
-     lv2
--    sassc
-     serd
-     sord
-     sratom
-@@ -102,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-nls"
-     "--install-roboto-font"
-   ]
-+  ++ optional (!stdenv.hostPlatform.isx86) "--disable-sse"
-   ++ optional optimizationSupport "--optimization";
- 
-   env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
