@@ -1,26 +1,27 @@
 From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] space-station-14-launcher: 0.36.1 -> 0.37.1; add coca to maintainers
-Date: Sun, 15 Feb 2026 18:23:34 +0000
-Message-ID: <481724.rc2809789462@nixpkgs.nixlore.dev>
-In-Reply-To: <481724.rc2809784426@nixpkgs.nixlore.dev>
-References: <481724@nixpkgs.nixlore.dev> <481724.rc2809784426@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 18:31:25 +0000
+Message-ID: <481724.rc2809796665@nixpkgs.nixlore.dev>
+In-Reply-To: <481724.rc2809785994@nixpkgs.nixlore.dev>
+References: <481724@nixpkgs.nixlore.dev> <481724.rc2809785994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481724#discussion_r2809789462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481724#discussion_r2809796665
 X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-> @@ -113,9 +114,9 @@ buildDotnetModule rec {
+> @@ -36,19 +36,22 @@
+> [...]
+> +  version = "0.37.1";
+>    pname = "space-station-14-launcher";
+> -  version = "0.36.1";
+> +in
+> +buildDotnetModule rec {
+> +  inherit pname;
 >  
->    desktopItems = [
->      (makeDesktopItem {
-> -      name = "space-station-14-launcher";
-> +      name = pname;
->        exec = meta.mainProgram;
-> -      icon = "space-station-14-launcher";
-> +      icon = pname;
+>    # Workaround to prevent buildDotnetModule from overriding assembly versions.
 
-This is not using `finalAttrs` and so this does not apply
+I don't either
