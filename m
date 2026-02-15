@@ -1,51 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/41] zpaq: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:42 +0000
-Message-ID: <490778.patch.bd4d681f80ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/41] zynaddsubfx*: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:43 +0000
+Message-ID: <490778.patch.709637172f57@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/bd4d681f80ef428a855b1c662364cd5ee86ae41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/709637172f57132e9f7af8c76ac9dd673a77e802
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zp/zpaq/package.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/zynaddsubfx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zp/zpaq/package.nix b/pkgs/by-name/zp/zpaq/package.nix
-index ee9ebd2a53e2..38c1bebead71 100644
---- a/pkgs/by-name/zp/zpaq/package.nix
-+++ b/pkgs/by-name/zp/zpaq/package.nix
-@@ -20,14 +20,20 @@ stdenv.mkDerivation (finalAttrs: {
-     perl # for pod2man
-   ];
+diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+index 1a76c7b2acbc..47f52d27c486 100644
+--- a/pkgs/applications/audio/zynaddsubfx/default.nix
++++ b/pkgs/applications/audio/zynaddsubfx/default.nix
+@@ -139,7 +139,7 @@ stdenv.mkDerivation rec {
+   # Find FLTK without requiring an OpenGL library in buildInputs
+   ++ lib.optional (guiModule == "fltk") "-DFLTK_SKIP_OPENGL=ON";
  
--  CPPFLAGS = [
--    "-Dunix"
--  ]
--  ++ lib.optional (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) "-DNOJIT";
 -  CXXFLAGS = [
--    "-O3"
--    "-DNDEBUG"
--  ];
-+  env = {
-+    CPPFLAGS = toString (
-+      [
-+        "-Dunix"
-+      ]
-+      ++ lib.optionals (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) [
-+        "-DNOJIT"
-+      ]
-+    );
-+    CXXFLAGS = toString [
-+      "-O3"
-+      "-DNDEBUG"
-+    ];
-+  };
- 
-   enableParallelBuilding = true;
- 
++  env.CXXFLAGS = toString [
+     # GCC 13: error: 'uint8_t' does not name a type
+     "-include cstdint"
+   ];
