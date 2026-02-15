@@ -1,32 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bird3: move CPP into env for structuredAttrs
-Date: Sun, 15 Feb 2026 22:34:34 +0000
-Message-ID: <490850.patch.b267b1fc73ac@nixpkgs.nixlore.dev>
-In-Reply-To: <490850@nixpkgs.nixlore.dev>
-References: <490850@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs: Periodic hangs due to cachefile write failures with read-only /etc
+Date: Sun, 15 Feb 2026 22:34:35 +0000
+Message-ID: <490829.c3905306391@nixpkgs.nixlore.dev>
+In-Reply-To: <490829@nixpkgs.nixlore.dev>
+References: <490829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490850/commits/b267b1fc73acde8da94215f3554e7bd60f778baa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490829#issuecomment-3905306391
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 415c07aae9640de0fb8b5961d4719250166e79a4)
----
- pkgs/by-name/bi/bird3/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+You can replace this as needed in your config by directly setting the systemd option using mkForce to override the module's existing import command. There should be no need to patch and build zfs just because the import command doesn't match what you need.
 
-diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
-index 83b65e3ccc35..fda556fcd35e 100644
---- a/pkgs/by-name/bi/bird3/package.nix
-+++ b/pkgs/by-name/bi/bird3/package.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     ./dont-create-sysconfdir-2.patch
-   ];
- 
--  CPP = "${stdenv.cc.targetPrefix}cpp -E";
-+  env.CPP = "${stdenv.cc.targetPrefix}cpp -E";
- 
-   configureFlags = [
-     "--localstatedir=/var"
+If I'd be happy to review a PR but won't be working on this myself given there's a reasonable config level workaround and it is non-standard to have /etc be read only.
