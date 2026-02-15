@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update dotlambda's email and name
-Date: Sun, 15 Feb 2026 03:22:30 +0000
-Message-ID: <489634.merged.1771125750@nixpkgs.nixlore.dev>
-In-Reply-To: <489634@nixpkgs.nixlore.dev>
-References: <489634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: update aarch64-unknown-linux-gnu bootstrap-files
+Date: Sun, 15 Feb 2026 06:29:46 +0000
+Message-ID: <489675.merged.1771136986@nixpkgs.nixlore.dev>
+In-Reply-To: <489675@nixpkgs.nixlore.dev>
+References: <489675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489634
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489675
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de140dbdede98b6f5a205aeb13f66b3844a1a762.
+Merged into staging as 46557a8faafed9f745fb47f3702ab13c27942199.
