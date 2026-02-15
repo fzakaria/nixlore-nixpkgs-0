@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_22.llvm: skip empty environment test on darwin
-Date: Sun, 15 Feb 2026 19:47:22 +0000
-Message-ID: <487407.merged.1771184842@nixpkgs.nixlore.dev>
-In-Reply-To: <487407@nixpkgs.nixlore.dev>
-References: <487407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-01-29 -> 0.99.0-unstable-2026-02-06
+Date: Sun, 15 Feb 2026 20:04:19 +0000
+Message-ID: <487334.c3905091175@nixpkgs.nixlore.dev>
+In-Reply-To: <487334@nixpkgs.nixlore.dev>
+References: <487334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487407
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487334#issuecomment-3905091175
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 44a8d7e83b492775fc30104d7bf0bda77c0ac1a0.
+@NixOS/nixpkgs-merge-bot merge
