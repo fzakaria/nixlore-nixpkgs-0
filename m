@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webdav: 5.10.3 -> 5.11.0
-Date: Sun, 15 Feb 2026 15:07:28 +0000
-Message-ID: <490710.patch.50aaa1eb964e@nixpkgs.nixlore.dev>
-In-Reply-To: <490710@nixpkgs.nixlore.dev>
-References: <490710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.4.1 -> 8.5.1
+Date: Sun, 15 Feb 2026 15:11:15 +0000
+Message-ID: <490568.c3904655656@nixpkgs.nixlore.dev>
+In-Reply-To: <490568@nixpkgs.nixlore.dev>
+References: <490568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490710/commits/50aaa1eb964e8dbdd4ec812bc45399f2e48d6530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490568#issuecomment-3904655656
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webdav/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
-index 1154dc8074ee..3100dd6fcf67 100644
---- a/pkgs/by-name/we/webdav/package.nix
-+++ b/pkgs/by-name/we/webdav/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "webdav";
--  version = "5.10.3";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HARY25aOiDKkx2kZA+tckOx+320+tWxamLzRbXQIIBE=";
-+    hash = "sha256-5EpYmZmCHjqKBKnzY/mb7JT9ROweajH2JpZ78MJWkUo=";
-   };
- 
--  vendorHash = "sha256-yshwX898P9ZXxKkHLguEPV2h9dibIVaFOYWpONHzzY4=";
-+  vendorHash = "sha256-pI4VJQeYz5/6N7wLpwxKw5754DQyINFlu3WGR2aCdAQ=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490568`
+Commit: [`5959f08716588fbd0f8afb8f422a69b9a9dbc1f1`](https://github.com/NixOS/nixpkgs/commit/5959f08716588fbd0f8afb8f422a69b9a9dbc1f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5959f08716588fbd0f8afb8f422a69b9a9dbc1f1..pull/490568/head))
+Merge: [`f563de5e04975e1a291b0d969f7c7002ef704baf`](https://github.com/NixOS/nixpkgs/commit/f563de5e04975e1a291b0d969f7c7002ef704baf)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/22037873190
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nzbhydra2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nzbhydra2
