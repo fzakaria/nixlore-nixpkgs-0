@@ -1,15 +1,17 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metacubexd: 1.240.2 -> 1.241.2
-Date: Sun, 15 Feb 2026 07:19:07 +0000
-Message-ID: <490494.c3903502474@nixpkgs.nixlore.dev>
-In-Reply-To: <490494@nixpkgs.nixlore.dev>
-References: <490494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: 0.2.19 -> 0.2.20
+Date: Sun, 15 Feb 2026 07:21:47 +0000
+Message-ID: <490542.r3803645650@nixpkgs.nixlore.dev>
+In-Reply-To: <490542@nixpkgs.nixlore.dev>
+References: <490542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490494#issuecomment-3903502474
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490542#pullrequestreview-3803645650
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
