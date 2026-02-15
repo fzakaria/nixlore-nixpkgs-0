@@ -1,23 +1,42 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Sun, 15 Feb 2026 10:42:58 +0000
-Message-ID: <463029.c3904201110@nixpkgs.nixlore.dev>
-In-Reply-To: <463029@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev>
+Subject: Re: nixos/envfs: enabling envfs causes systemd boot failure if impermanence is also enabled
+Date: Sun, 15 Feb 2026 17:34:15 +0000
+Message-ID: <462556.c3904883286@nixpkgs.nixlore.dev>
+In-Reply-To: <462556@nixpkgs.nixlore.dev>
+References: <462556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-3904201110
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462556#issuecomment-3904883286
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on nixos-unstable, had to fix the mocks of some unit tests that had been added/changed in the mean time.
+This is reproducible by simply enabling systemd initrd in the NixOS test
 
-`nixosTests.nixos-rebuild-target-host` succeeds without changes.
+```diff
+diff --git a/nixos/tests/envfs.nix b/nixos/tests/envfs.nix
+index 6e8ee7e55aea..01bb068be186 100644
+--- a/nixos/tests/envfs.nix
++++ b/nixos/tests/envfs.nix
+@@ -12,7 +12,11 @@ let
+ in
+ {
+   name = "envfs";
+-  nodes.machine.services.envfs.enable = true;
++  nodes.machine = {
++    boot.initrd.systemd.enable = true;
++    virtualisation.graphics = false; # To see the final message
++    services.envfs.enable = true;
++  };
+ 
+   testScript = ''
+     start_all()
+```
 
-`nixosTests.nixos-rebuild-target-host-interrupted` failed with `systemd-ssh-generator[1387]: Failed to query local AF_VSOCK CID: Cannot assign requested address`, which [appears to be a systemd bug fixed in more recent systemd version](https://patchwork.yoctoproject.org/project/oe-core/patch/20260115132728.3570868-1-adam.duskett@amarulasolutions.com/). Staging had unrelated build errors. Staging-next also already has the required update, but there `nixosTests.nixos-rebuild-target-host` runs out of resources even without the changes in this PR.
+Resulting in:
 
-I suspect the changes in this PR are still in shape, but let's keep it in draft until the problems on the target branches are fixed so we can merge with more confidence.
-
-In other words lets re-test this when https://nixpk.gs/pr-tracker.html?pr=472008 has made it to nixos-unstable (and likely another staging cycle after that)
+```
+vm-test-run-envfs> machine # [!!!!!!] Refusing to run in unsupported envi…ment where /usr/ is not populated.
+vm-test-run-envfs> machine # [    5.385576] systemd[1]: Freezing execution.
+```
