@@ -1,62 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/41] csmith: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:08 +0000
-Message-ID: <490778.patch.46acdafc432f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/41] darling-dmg: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:09 +0000
+Message-ID: <490778.patch.b91fa37d8ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/46acdafc432f71b52ddc9a372b0ca95f3b3f80cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/b91fa37d8ad84404986aa7c04bb034861ffa7a34
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clfft/package.nix    | 2 +-
- pkgs/by-name/cr/cryptopp/package.nix | 5 ++++-
- pkgs/by-name/cs/csmith/package.nix   | 2 +-
- 3 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/da/darling-dmg/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cl/clfft/package.nix b/pkgs/by-name/cl/clfft/package.nix
-index b3d55f41e5c0..be470ec69e6b 100644
---- a/pkgs/by-name/cl/clfft/package.nix
-+++ b/pkgs/by-name/cl/clfft/package.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/da/darling-dmg/package.nix b/pkgs/by-name/da/darling-dmg/package.nix
+index 3a71869edd4b..9f5654adea22 100644
+--- a/pkgs/by-name/da/darling-dmg/package.nix
++++ b/pkgs/by-name/da/darling-dmg/package.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
+-  CXXFLAGS = [
++  env.CXXFLAGS = toString [
+     "-DCOMPILE_WITH_LZFSE=1"
+     "-llzfse"
    ];
- 
-   # https://github.com/clMathLibraries/clFFT/issues/237
--  CXXFLAGS = "-std=c++98";
-+  env.CXXFLAGS = "-std=c++98";
- 
-   meta = {
-     description = "Library containing FFT functions written in OpenCL";
-diff --git a/pkgs/by-name/cr/cryptopp/package.nix b/pkgs/by-name/cr/cryptopp/package.nix
-index a57949bea97c..bcc57aa3972a 100644
---- a/pkgs/by-name/cr/cryptopp/package.nix
-+++ b/pkgs/by-name/cr/cryptopp/package.nix
-@@ -42,7 +42,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
-   hardeningDisable = [ "fortify" ];
--  CXXFLAGS = lib.optionals withOpenMP [ "-fopenmp" ];
-+
-+  env = lib.optionalAttrs withOpenMP {
-+    CXXFLAGS = "-fopenmp";
-+  };
- 
-   doCheck = true;
- 
-diff --git a/pkgs/by-name/cs/csmith/package.nix b/pkgs/by-name/cs/csmith/package.nix
-index 261f5bf1bbf0..80830a36167a 100644
---- a/pkgs/by-name/cs/csmith/package.nix
-+++ b/pkgs/by-name/cs/csmith/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     SysCPU
-   ]);
- 
--  CXXFLAGS = "-std=c++98";
-+  env.CXXFLAGS = "-std=c++98";
- 
-   postInstall = ''
-     substituteInPlace $out/bin/compiler_test.pl \
