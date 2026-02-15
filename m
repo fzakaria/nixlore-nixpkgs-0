@@ -1,53 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/41] freeswitch: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:15 +0000
-Message-ID: <490778.patch.bf9bd3c0fdf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/41] frr: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:16 +0000
+Message-ID: <490778.patch.d404ae2ef9fa@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/bf9bd3c0fdf044fc2dfad87fa45ff4f686eb3308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/d404ae2ef9fa4677cb091b2a29a4fc8b6871bb5c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freeswitch/package.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/by-name/fr/frr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fr/freeswitch/package.nix b/pkgs/by-name/fr/freeswitch/package.nix
-index 1b43feeca048..c80de735f401 100644
---- a/pkgs/by-name/fr/freeswitch/package.nix
-+++ b/pkgs/by-name/fr/freeswitch/package.nix
-@@ -159,17 +159,19 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+index fd0dc3eebf34..ef3a202c00c6 100644
+--- a/pkgs/by-name/fr/frr/package.nix
++++ b/pkgs/by-name/fr/frr/package.nix
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   enableParallelBuilding = true;
+   # Without the std explicitly set, we may run into abseil-cpp
+   # compilation errors.
+-  CXXFLAGS = "-std=gnu++23";
++  env.CXXFLAGS = "-std=gnu++23";
  
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-Wno-error"
--    # https://github.com/signalwire/freeswitch/issues/2495
--    "-Wno-incompatible-pointer-types"
--  ];
--
--  # Using c++14 because of build error
--  # gsm_at.h:94:32: error: ISO C++17 does not allow dynamic exception specifications
--  CXXFLAGS = "-std=c++14";
--
--  CFLAGS = "-D_ANSI_SOURCE";
-+  env = {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error"
-+      # https://github.com/signalwire/freeswitch/issues/2495
-+      "-Wno-incompatible-pointer-types"
-+    ];
-+
-+    # Using c++14 because of build error
-+    # gsm_at.h:94:32: error: ISO C++17 does not allow dynamic exception specifications
-+    CXXFLAGS = "-std=c++14";
-+
-+    CFLAGS = "-D_ANSI_SOURCE";
-+  };
- 
-   hardeningDisable = [ "format" ];
- 
+   nativeBuildInputs = [
+     autoreconfHook
