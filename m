@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.11] bird{2,3}: move CPP into env for structuredAttrs
-Date: Sun, 15 Feb 2026 22:39:04 +0000
-Message-ID: <490850.c3905312242@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 22:39:15 +0000
+Message-ID: <490850.c3905312451@nixpkgs.nixlore.dev>
 In-Reply-To: <490850@nixpkgs.nixlore.dev>
 References: <490850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490850#issuecomment-3905312242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490850#issuecomment-3905312451
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: herbetom is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
