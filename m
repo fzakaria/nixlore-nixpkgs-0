@@ -1,15 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
-Date: Sun, 15 Feb 2026 10:12:29 +0000
-Message-ID: <490618.c3904148411@nixpkgs.nixlore.dev>
-In-Reply-To: <490618@nixpkgs.nixlore.dev>
-References: <490618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: 0.16.0 -> 0.18.0
+Date: Sun, 15 Feb 2026 10:16:07 +0000
+Message-ID: <490602.c3904164902@nixpkgs.nixlore.dev>
+In-Reply-To: <490602@nixpkgs.nixlore.dev>
+References: <490602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618#issuecomment-3904148411
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490602#issuecomment-3904164902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't bump the fetcher version because this version is still in staging/staging-next.
+@vincentbernat wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vincentbernat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vincentbernat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
