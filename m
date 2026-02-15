@@ -1,44 +1,46 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/starship: skip one program invocation on each shell init
-Date: Sun, 15 Feb 2026 16:07:18 +0000
-Message-ID: <490728.patch.696ede1b432f@nixpkgs.nixlore.dev>
-In-Reply-To: <490728@nixpkgs.nixlore.dev>
-References: <490728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pglast: fix build
+Date: Sun, 15 Feb 2026 16:07:25 +0000
+Message-ID: <490729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490728/commits/696ede1b432f77abf54f9c1a79663a3e5cc58cb7
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490729
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code that is being evaled without the `--print-full-init` flag is
-this:
+## Things done
 
-```
-eval -- "$(/nix/store/...-starship-1.24.2/bin/starship init bash --print-full-init)"
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-We can skip one program invocation and directly call `starship init
-bash --print-full-init`.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-This is a replication of my other PR in home-manager:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-- https://github.com/nix-community/home-manager/pull/2862
 ---
- nixos/modules/programs/starship.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-index a8941ce7a18f..1a10b0a8780f 100644
---- a/nixos/modules/programs/starship.nix
-+++ b/nixos/modules/programs/starship.nix
-@@ -118,7 +118,7 @@ in
-         if [[ ! -f "$HOME/.config/starship.toml" ]]; then
-           export STARSHIP_CONFIG=${settingsFile}
-         fi
--        eval "$(${cfg.package}/bin/starship init bash)"
-+        eval "$(${cfg.package}/bin/starship init bash --print-full-init)"
-       fi
-     '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/490729
+base-commit: 09a49461734d84c6acb87b266f7064dc6f01cc53
