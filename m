@@ -1,15 +1,15 @@
-From: "majkrzak" <majkrzak@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: 3.0.1 -> 3.8.3
-Date: Sun, 15 Feb 2026 12:24:28 +0000
-Message-ID: <488435.r3804610465@nixpkgs.nixlore.dev>
-In-Reply-To: <488435@nixpkgs.nixlore.dev>
-References: <488435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qobuz-player: init at 0.7.1
+Date: Sun, 15 Feb 2026 12:24:40 +0000
+Message-ID: <488148.c3904359102@nixpkgs.nixlore.dev>
+In-Reply-To: <488148@nixpkgs.nixlore.dev>
+References: <488148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488435#pullrequestreview-3804610465
-X-GitHub-Login: majkrzak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488148#issuecomment-3904359102
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version is [3.8.1](https://github.com/influxdata/influxdb/tree/v3.8.1)
+Tested and works
