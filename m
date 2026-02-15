@@ -1,46 +1,170 @@
-From: "imsugeno" <imsugeno@users.noreply.github.com>
+From: "imsugeno" <g.tokyo.kazusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kotlin-lsp: init
-Date: Sun, 15 Feb 2026 09:33:19 +0000
-Message-ID: <490612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kotlin-lsp: init at 261.13587.0
+Date: Sun, 15 Feb 2026 09:33:20 +0000
+Message-ID: <490612.patch.1d3855dad6d1@nixpkgs.nixlore.dev>
+In-Reply-To: <490612@nixpkgs.nixlore.dev>
+References: <490612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490612/commits/1d3855dad6d198b5974e0ed947df626746bb29ca
 X-GitHub-Login: imsugeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Standalone Kotlin Language Server from JetBrains, distributed as a
+platform-specific archive containing JARs and native binaries.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+The wrapper script launches the server via openjdk21 with the necessary
+--add-opens flags and classpath configuration.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Supports x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/Kotlin/kotlin-lsp
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490612
-base-commit: d5643dce7d83ac50d5a483566f9b1e6ce65214a9
+ pkgs/by-name/ko/kotlin-lsp/package.nix | 136 +++++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/ko/kotlin-lsp/package.nix
+
+diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+new file mode 100644
+index 000000000000..9fc6427171f5
+--- /dev/null
++++ b/pkgs/by-name/ko/kotlin-lsp/package.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  openjdk21,
++  makeWrapper,
++  autoPatchelfHook,
++}:
++
++let
++  version = "261.13587.0";
++
++  sources = {
++    "x86_64-linux" = {
++      platform = "linux-x64";
++      hash = "sha256-EweSqy30NJuxvlJup78O+e+JOkzvUdb6DshqAy1j9jE=";
++    };
++    "aarch64-linux" = {
++      platform = "linux-aarch64";
++      hash = "sha256-MhHEYHBctaDH9JVkN/guDCG1if9Bip1aP3n+JkvHCvA=";
++    };
++    "x86_64-darwin" = {
++      platform = "mac-x64";
++      hash = "sha256-zMuUcahT1IiCT1NTrMCIzUNM0U6U3zaBkJtbGrzF7I8=";
++    };
++    "aarch64-darwin" = {
++      platform = "mac-aarch64";
++      hash = "sha256-zwlzVt3KYN0OXKr6sI9XSijXSbTImomSTGRGa+3zCK8=";
++    };
++  };
++
++  source =
++    sources.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++stdenv.mkDerivation {
++  pname = "kotlin-lsp";
++  inherit version;
++
++  src = fetchzip {
++    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${version}/kotlin-lsp-${version}-${source.platform}.zip";
++    inherit (source) hash;
++    stripRoot = false;
++  };
++
++  dontBuild = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    stdenv.cc.cc.lib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/kotlin-lsp
++    cp -r lib/* $out/lib/kotlin-lsp/
++    cp -r native $out/lib/kotlin-lsp/
++
++    mkdir -p $out/bin
++    makeWrapper ${openjdk21}/bin/java $out/bin/kotlin-lsp \
++      --add-flags "--add-opens java.base/java.io=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.lang=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.lang.ref=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.lang.reflect=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.net=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.nio=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.nio.charset=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.text=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.time=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.util=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.util.concurrent=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/jdk.internal.vm=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/sun.net.dns=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/sun.nio.ch=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/sun.nio.fs=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/sun.security.ssl=ALL-UNNAMED" \
++      --add-flags "--add-opens java.base/sun.security.util=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/com.apple.eawt=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/com.apple.eawt.event=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/com.apple.laf=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/com.sun.java.swing=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/com.sun.java.swing.plaf.gtk=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/java.awt=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/java.awt.dnd.peer=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/java.awt.event=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/java.awt.font=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/java.awt.image=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/java.awt.peer=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/javax.swing=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/javax.swing.plaf.basic=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/javax.swing.text=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/javax.swing.text.html=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.awt=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.awt.X11=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.awt.datatransfer=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.awt.image=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.awt.windows=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.font=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.java2d=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.lwawt=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.lwawt.macosx=ALL-UNNAMED" \
++      --add-flags "--add-opens java.desktop/sun.swing=ALL-UNNAMED" \
++      --add-flags "--add-opens java.management/sun.management=ALL-UNNAMED" \
++      --add-flags "--add-opens jdk.attach/sun.tools.attach=ALL-UNNAMED" \
++      --add-flags "--add-opens jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" \
++      --add-flags "--add-opens jdk.internal.jvmstat/sun.jvmstat.monitor=ALL-UNNAMED" \
++      --add-flags "--add-opens jdk.jdi/com.sun.tools.jdi=ALL-UNNAMED" \
++      --add-flags "--enable-native-access=ALL-UNNAMED" \
++      --add-flags "-Djdk.lang.Process.launchMechanism=FORK" \
++      --add-flags "-Djava.awt.headless=true" \
++      --add-flags "-Djava.library.path='$out/lib/kotlin-lsp/native'" \
++      --add-flags "-cp '$out/lib/kotlin-lsp/*'" \
++      --add-flags "com.jetbrains.ls.kotlinLsp.KotlinLspServerKt"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Official Kotlin Language Server from JetBrains (pre-alpha)";
++    homepage = "https://github.com/Kotlin/kotlin-lsp";
++    license = lib.licenses.asl20;
++    mainProgram = "kotlin-lsp";
++    sourceProvenance = with lib.sourceTypes; [
++      binaryBytecode
++      binaryNativeCode
++    ];
++    platforms = builtins.attrNames sources;
++    maintainers = [ ];
++  };
++}
