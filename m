@@ -1,57 +1,93 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Sun, 15 Feb 2026 10:38:13 +0000
-Message-ID: <489947.c3904196259@nixpkgs.nixlore.dev>
-In-Reply-To: <489947@nixpkgs.nixlore.dev>
-References: <489947@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: yabridge
+Date: Sun, 15 Feb 2026 11:00:05 +0000
+Message-ID: <490049.c3904218556@nixpkgs.nixlore.dev>
+In-Reply-To: <490049@nixpkgs.nixlore.dev>
+References: <490049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3904196259
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490049#issuecomment-3904218556
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for posting how to apply that patch! Unfortunately I get the following build error now:
-> 
-> ```
-> error: Cannot build '/nix/store/qbpwj6wwmbai1mlbwqqjkrpvjff8pwdg-nvidia-x11-580.119.02-6.19.drv'.
->        Reason: builder failed with exit code 2.
->        Output paths:
->          /nix/store/2kxdn30kj50c69ii32pcs1rjc4nqd4p3-nvidia-x11-580.119.02-6.19
->          /nix/store/7va9rz0lxdqasi5r2licmfab8n9ahx41-nvidia-x11-580.119.02-6.19-bin
->          /nix/store/8xrr0q86p1w0psa780fyr7fzj4ai62hc-nvidia-x11-580.119.02-6.19-firmware
->          /nix/store/nf2325dq2m8jrs39pvhg07jnlhmhs2c8-nvidia-x11-580.119.02-6.19-lib32
->        Last 25 log lines:
->        >       |                         ^~~~~~~~~~
->        > /nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/include/linux/compiler_types.h:95:42: note: in definition of macro 'ACCESS_PRIVATE'
->        >    95 | # define ACCESS_PRIVATE(p, member) ((p)->member)
->        >       |                                          ^~~~~~
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-platform-pm.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-pci.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-procfs.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-p2p.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/os-interface.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-dmabuf.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-vtophys.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-nano-timer.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-bpmp.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-pat.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-acpi.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-vm.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-platform.o] Error 1
->        > make[4]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: nvidia/nv-usermap.o] Error 1
->        > make[3]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/Makefile:2055: .] Error 2
->        > make[2]: *** [/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source/Makefile:248: __sub-make] Error 2
->        > make[2]: Leaving directory '/build/NVIDIA-Linux-x86_64-580.119.02/kernel'
->        > make[1]: *** [Makefile:248: __sub-make] Error 2
->        > make[1]: Leaving directory '/nix/store/361dzzj9ha849vvxlikyzizkica55hyl-linux-6.19-dev/lib/modules/6.19.0/source'
->        > make: *** [Makefile:138: modules] Error 2
-> ```
-> 
-> Does anyone have an idea what I might be doing wrong?
+Just like Thunze said, we must disable bitbridge (which will imply that only 64-bit VSTs work) while using the new WoW64.
 
-Sure. You're using version 580.119.02 but the patch is for 590. Make sure you're using the latest nvidia driver. 
+I've applied this modification that solved the build failure.
 
-base = config.boot.kernelPackages.nvidiaPackages.latest;
+```diff
+diff --git a/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch b/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch
+index beb4766c8561..581780f1cd33 100644
+--- a/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch
++++ b/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch
+@@ -1,16 +1,3 @@
+-diff --git a/meson.build b/meson.build
+-index 9e69128d..8c53ac88 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -226,7 +226,7 @@ if is_64bit_system
+-   xcb_64bit_dep = dependency('xcb')
+- endif
+- if with_bitbridge
+--  xcb_32bit_dep = winegcc.find_library('xcb')
+-+  xcb_32bit_dep = winegcc.find_library('xcb', dirs: ['@libxcb32@/lib'])
+- endif
+- 
+- # These are all headers-only libraries, and thus won't require separate 32-bit
+ diff --git a/src/common/notifications.cpp b/src/common/notifications.cpp
+ index 654b6c83..78ba2fe7 100644
+ --- a/src/common/notifications.cpp
+diff --git a/pkgs/by-name/ya/yabridge/package.nix b/pkgs/by-name/ya/yabridge/package.nix
+index 0735d19ddfc5..e5f0ee796df9 100644
+--- a/pkgs/by-name/ya/yabridge/package.nix
++++ b/pkgs/by-name/ya/yabridge/package.nix
+@@ -1,9 +1,8 @@
+ {
+   lib,
+-  multiStdenv,
++  stdenv,
+   fetchFromGitHub,
+   replaceVars,
+-  pkgsi686Linux,
+   dbus,
+   meson,
+   ninja,
+@@ -73,7 +72,7 @@ let
+     hash = "sha256-LsPHPoAL21XOKmF1Wl/tvLJGzjaCLjaDAcUtDvXdXSU=";
+   };
+ in
+-multiStdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "yabridge";
+   version = "5.1.1";
+ 
+@@ -105,7 +104,6 @@ multiStdenv.mkDerivation (finalAttrs: {
+     # Hard code bitbridge & runtime dependencies
+     (replaceVars ./hardcode-dependencies.patch {
+       libdbus = dbus.lib;
+-      libxcb32 = pkgsi686Linux.libxcb;
+       inherit wine;
+     })
+ 
+@@ -140,7 +138,7 @@ multiStdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "--cross-file"
+     "cross-wine.conf"
+-    "-Dbitbridge=true"
++    "-Dbitbridge=false"
+ 
+     # Requires CMake and is unnecessary
+     "-Dtomlplusplus:generate_cmake_config=false"
+@@ -149,7 +147,7 @@ multiStdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+     mkdir -p "$out/bin" "$out/lib"
+-    cp yabridge-host{,-32}.exe{,.so} "$out/bin"
++    cp yabridge-host.exe{,.so} "$out/bin"
+     cp libyabridge{,-chainloader}-{vst2,vst3,clap}.so "$out/lib"
+     runHook postInstall
+   '';
+```
+
+I can open a PR with these changes if they are deemed correct and the sole solution at the moment.
