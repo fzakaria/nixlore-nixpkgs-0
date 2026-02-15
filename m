@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-shell: 2.0.0 -> 2.1.0
-Date: Sun, 15 Feb 2026 19:30:56 +0000
-Message-ID: <490800.patch.2b3d314eaad0@nixpkgs.nixlore.dev>
-In-Reply-To: <490800@nixpkgs.nixlore.dev>
-References: <490800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper: 2.7 -> 2.7-unstable-2026-01-13
+Date: Sun, 15 Feb 2026 19:31:02 +0000
+Message-ID: <490654.c3905050811@nixpkgs.nixlore.dev>
+In-Reply-To: <490654@nixpkgs.nixlore.dev>
+References: <490654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490800/commits/2b3d314eaad0537faa7d9293ae4d9412adb0c1a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490654#issuecomment-3905050811
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-shell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It appears that upstream have merged a similar [fix](https://github.com/anufrievroman/waypaper/pull/229) into the main branch.
 
-diff --git a/pkgs/by-name/ni/nixos-shell/package.nix b/pkgs/by-name/ni/nixos-shell/package.nix
-index 9d42bb2b05d0..daf22648cdaf 100644
---- a/pkgs/by-name/ni/nixos-shell/package.nix
-+++ b/pkgs/by-name/ni/nixos-shell/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixos-shell";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixos-shell";
-     rev = finalAttrs.version;
--    sha256 = "sha256-plRKXQqww7easx0wgGKAkOJH1TW/PeeB20dq9XUN8J4=";
-+    sha256 = "sha256-+HhXol9rBn4j/kcYh90iwvO32zgn+yGnEZa+BfnSuC4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+It might be better to just bump the version to the latest unstable head instead of patching directly in `nixpkgs`.
