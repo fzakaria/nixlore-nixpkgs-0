@@ -1,43 +1,46 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncps: 0.8.4 -> 0.8.5
-Date: Sun, 15 Feb 2026 18:41:47 +0000
-Message-ID: <490671.c3904976334@nixpkgs.nixlore.dev>
-In-Reply-To: <490671@nixpkgs.nixlore.dev>
-References: <490671@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] treewide: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:07 +0000
+Message-ID: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490671#issuecomment-3904976334
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On aarch64-darwin it's failing
+## Things done
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-490671/nixpkgs]$ nix build .#ncps -L
-warning: unknown setting 'eval-cores'
-warning: unknown setting 'lazy-trees'
-source> structuredAttrs is enabled
-source>
-source> trying https://github.com/kalbasit/ncps/archive/refs/tags/v0.8.5.tar.gz
-source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-source>                                  Dload  Upload   Total   Spent    Left  Speed
-source>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-source> 100 392178   0 392178   0     0 568460     0  --:--:-- --:--:-- --:--:-- 935985
-source> unpacking source archive /nix/var/nix/builds/nix-7827-3263432578/download.tar.gz
-error: fixed-output derivations must not reference store paths: '/nix/store/lbiyp0xwwyvz3an2aqg32di94r92frk3-source.drv' references 1 distinct paths, e.g. '/nix/store/7h6icyvqv6lqd0bcx41c8h3615rjcqb2-libiconv-109.100.2'
-error: Cannot build '/nix/store/6mwx0pjdpjnxxzcvwkmahjsdk7vypbkk-ncps-0.8.5-go-modules.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/qz3fx7lyyha6mwwcrwl6fifsi54k29j5-ncps-0.8.5-go-modules
-error: Cannot build '/nix/store/q202j4sk4sf9fxw3d2kw6zvr65f0avmj-ncps-0.8.5.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/c9di78n2bwh5j7z0lqvshwjmcwsdgan7-ncps-0.8.5
-error: Cannot build '/nix/store/6qfgxr1gc5mqc1795mi9j9hs5807vhlw-ncps-dbmate-wrapper-0.8.5.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/m3d76q9hbc4bm9yqk1l1hczznmqbdpd0-ncps-dbmate-wrapper-0.8.5
-error: Build failed due to failed dependency
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490778
+base-commit: 29c88d4dea1e56f5628d66430a4f1333520882fa
