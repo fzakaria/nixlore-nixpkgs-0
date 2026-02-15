@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.18.1 -> 0.18.3
-Date: Sun, 15 Feb 2026 16:01:53 +0000
-Message-ID: <490559.c3904734316@nixpkgs.nixlore.dev>
-In-Reply-To: <490559@nixpkgs.nixlore.dev>
-References: <490559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.0 -> 8.12.2
+Date: Sun, 15 Feb 2026 16:02:20 +0000
+Message-ID: <490721.c3904734901@nixpkgs.nixlore.dev>
+In-Reply-To: <490721@nixpkgs.nixlore.dev>
+References: <490721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490559#issuecomment-3904734316
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490721#issuecomment-3904734901
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-490559-to-release-25.11 origin/release-25.11
-cd .worktree/backport-490559-to-release-25.11
-git switch --create backport-490559-to-release-25.11
-git cherry-pick -x 6ce5b9040da15cc74871d8a18559b48874d60587
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490721`
+Commit: `0953f55780d1bbf296b0a49c8aa42271eac143db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
