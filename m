@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.19 -> 0.2.20
-Date: Sun, 15 Feb 2026 10:26:34 +0000
-Message-ID: <490594.c3904183207@nixpkgs.nixlore.dev>
-In-Reply-To: <490594@nixpkgs.nixlore.dev>
-References: <490594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
+Date: Sun, 15 Feb 2026 10:28:52 +0000
+Message-ID: <490618.c3904185615@nixpkgs.nixlore.dev>
+In-Reply-To: <490618@nixpkgs.nixlore.dev>
+References: <490618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490594#issuecomment-3904183207
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618#issuecomment-3904185615
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I was able to compute the hash by apply the pending patches in master.
