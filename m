@@ -1,17 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: fix offlineCache hash
-Date: Sun, 15 Feb 2026 23:09:16 +0000
-Message-ID: <490808.c3905365164@nixpkgs.nixlore.dev>
-In-Reply-To: <490808@nixpkgs.nixlore.dev>
-References: <490808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-enterprise: 0.15.4 -> 0.15.5
+Date: Sun, 15 Feb 2026 23:09:45 +0000
+Message-ID: <490569.merged.1771196985@nixpkgs.nixlore.dev>
+In-Reply-To: <490569@nixpkgs.nixlore.dev>
+References: <490569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490808#issuecomment-3905365164
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490569
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the PR, one little thing, could you re-name your commit message to something like.
-`argocd: fix offlineCache hash`
-whats important with the commit messages is that it is better to have the package name first
+Merged into master as f8ecc5f64585e4d3dbb83a86aa23d126f8742590.
