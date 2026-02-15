@@ -1,53 +1,24 @@
-From: "Librist-org" <Librist-org@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: I can't launch XSane from Gimp
-Date: Sun, 15 Feb 2026 18:59:34 +0000
-Message-ID: <490786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] firefox-beta-unwrapped: 148.0b14 -> 148.0b15
+Date: Sun, 15 Feb 2026 18:59:39 +0000
+Message-ID: <490787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490786
-X-GitHub-Login: Librist-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490787
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using NixOS 25.11 latest update / Gnome 49 / Gimp 3.0.4 / XSane 0.999.
+Bot-based backport to `release-25.11`, triggered by a label in #490724.
 
-My scanner works with XSane.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I would like to be able to launch XSane from Gimp (_File -> Create -> XSane_...).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I installed XSane with Gimp support. Here is my method in `configuration.nix`:
-
-```
-{
-...
-  # add a special package for xsane with gimpSupport flag
-  nixpkgs.config.packageOverrides = pkgs: {
-    xsaneGimp = pkgs.xsane.override {
-      gimpSupport = true;
-    };
-  };
-  
-  environment.systemPackages = with pkgs; [
-  xsaneGimp
-  gimp
-  ];
-...
-}
-```
-
-Then I created a symlink by following the instructions on the [Wiki](https://wiki.nixos.org/wiki/Scanners#GIMP_support) but adapting them, i.e. GIMP 3.0 and in a subdirectory (otherwise Gimp returns the following error: "_Skipping potential plug-in '/home/user/.config/GIMP/3.0/plug-ins/xsane': plug-ins must be installed in subdirectories._"). That is:
-
-`ln -s /run/current-system/sw/bin/xsane ~/.config/GIMP/3.0/plug-ins/xsane/xsane`
-
-However, it still doesn't work:
-```
-$ gimp -idf
-/home/user/.config/GIMP/3.0/plug-ins/xsane/xsane: GIMP support missing
-gimp: LibGimpBase-WARNING: gimp: gimp_wire_read(): unexpected EOF
-```
-
-Could you please suggest a solution?
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490786
+GitHub: https://github.com/NixOS/nixpkgs/pull/490787
+base-commit: c512c08ab5053b08962b380a5dbdb4bf8bca2889
