@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.10 removal
-Date: Sun, 15 Feb 2026 14:51:33 +0000
-Message-ID: <488818.closed.1771167093@nixpkgs.nixlore.dev>
-In-Reply-To: <488818@nixpkgs.nixlore.dev>
-References: <488818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orthanc: 1.12.9 -> 1.12.10
+Date: Sun, 15 Feb 2026 15:02:51 +0000
+Message-ID: <488957.r3805041033@nixpkgs.nixlore.dev>
+In-Reply-To: <488957@nixpkgs.nixlore.dev>
+References: <488957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488818
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488957#pullrequestreview-3805041033
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+dummy comment to trigger merge
