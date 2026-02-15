@@ -1,28 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-machine-learning: unpin huggingface-hub
-Date: Sun, 15 Feb 2026 21:36:08 +0000
-Message-ID: <490741.c3905227390@nixpkgs.nixlore.dev>
-In-Reply-To: <490741@nixpkgs.nixlore.dev>
-References: <490741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.18.0_=E2=86=92_1.19.0?=
+Date: Sun, 15 Feb 2026 21:38:03 +0000
+Message-ID: <490764.c3905229906@nixpkgs.nixlore.dev>
+In-Reply-To: <490764@nixpkgs.nixlore.dev>
+References: <490764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490741#issuecomment-3905227390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490764#issuecomment-3905229906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@das-g wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: das-g is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: das-g is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 490741`
-Commit: `477d2eeddc1a1616a2159f6ea303010f7748e6d5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- immich-machine-learning
-- immich-machine-learning.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
