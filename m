@@ -1,8 +1,8 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] niks3: 1.3.0 -> 1.4.0
-Date: Sun, 15 Feb 2026 00:05:23 +0000
-Message-ID: <490220.closed.1771113923@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 00:05:26 +0000
+Message-ID: <490220.reopened.1771113926@nixpkgs.nixlore.dev>
 In-Reply-To: <490220@nixpkgs.nixlore.dev>
 References: <490220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
