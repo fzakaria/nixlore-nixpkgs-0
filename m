@@ -1,51 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.luxer_one: 0-unstable-2023-03-27 -> 0.2.0
-Date: Sun, 15 Feb 2026 12:01:22 +0000
-Message-ID: <490643.patch.672ecdc3f471@nixpkgs.nixlore.dev>
-In-Reply-To: <490643@nixpkgs.nixlore.dev>
-References: <490643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qcad: install darwin bundle
+Date: Sun, 15 Feb 2026 12:01:32 +0000
+Message-ID: <490644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490643/commits/672ecdc3f471e0d794a7695206e035ddd43cecce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490644
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tjhorner/home-assistant-luxer-one/releases/tag/v0.2.0
----
- .../custom-components/luxer_one/package.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-index f36f2283c505..c339419bda25 100644
---- a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-@@ -2,22 +2,22 @@
-   lib,
-   fetchFromGitHub,
-   buildHomeAssistantComponent,
--  ruff,
- }:
- 
--buildHomeAssistantComponent {
-+buildHomeAssistantComponent rec {
-   owner = "tjhorner";
-   domain = "luxer";
--  version = "0-unstable-2023-03-27";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "tjhorner";
-     repo = "home-assistant-luxer-one";
--    rev = "f6a810034ab76e6a8635de755c4a1750e86b1674";
--    hash = "sha256-WmsL0NLe2ICqNGbEQ4vg1EzcZgIGi++G9aDyKjnmJMs=";
-+    tag = "v${version}";
-+    hash = "sha256-D92PhI23iGbSqvc1Myi9+KHYXpeArivXwFS5bGLn8Tk=";
-   };
- 
-   meta = {
-+    changelog = "https://github.com/tjhorner/home-assistant-luxer-one/releases/tag/${src.tag}";
-     description = "Home Assistant integration for Luxer One";
-     homepage = "https://github.com/tjhorner/home-assistant-luxer-one";
-     license = lib.licenses.mit;
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490644
+base-commit: 45fecba9b328877421dc4ea44155e272f636bd64
