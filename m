@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentrack: 2026.1.0-unstable-2026-01-03 -> 2026.1.0-unstable-2026-01-24
-Date: Sun, 15 Feb 2026 15:20:40 +0000
-Message-ID: <487671.merged.1771168840@nixpkgs.nixlore.dev>
-In-Reply-To: <487671@nixpkgs.nixlore.dev>
-References: <487671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.7.2 -> 2.7.3
+Date: Sun, 15 Feb 2026 15:44:30 +0000
+Message-ID: <487646.merged.1771170270@nixpkgs.nixlore.dev>
+In-Reply-To: <487646@nixpkgs.nixlore.dev>
+References: <487646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487671
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487646
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd828f43f56fa6d944f078bd94db88d6c07c1912.
+Merged into release-25.11 as 33bba0be343d611bf9b5111edc162ff594c6a534.
