@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-next: 3.7.3 -> 3.8.1
-Date: Sun, 15 Feb 2026 07:04:04 +0000
-Message-ID: <484448.r3803598244@nixpkgs.nixlore.dev>
-In-Reply-To: <484448@nixpkgs.nixlore.dev>
-References: <484448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garnet: 1.0.89 -> 1.0.99, adopt
+Date: Sun, 15 Feb 2026 10:37:02 +0000
+Message-ID: <484115.c3904195089@nixpkgs.nixlore.dev>
+In-Reply-To: <484115@nixpkgs.nixlore.dev>
+References: <484115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484448#pullrequestreview-3803598244
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484115#issuecomment-3904195089
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tyvm, we should try and get this in ASAP. The for expression bug is also one I've experienced and I feel many would experience
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+I think it's also good if I adopt the package since getchoo doesn't seem to be that active right now...
