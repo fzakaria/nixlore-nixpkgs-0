@@ -1,47 +1,37 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlx: disable flaky test affected by racy cpu backend
-Date: Sun, 15 Feb 2026 05:28:25 +0000
-Message-ID: <490575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlx: disable flaky test affected by racy cpu backend
+Date: Sun, 15 Feb 2026 05:28:26 +0000
+Message-ID: <490575.patch.50cdfab5aaa4@nixpkgs.nixlore.dev>
+In-Reply-To: <490575@nixpkgs.nixlore.dev>
+References: <490575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490575/commits/50cdfab5aaa458addecced9bafd200d09a20d867
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490575
-base-commit: 626a1db9776eb9db61b1e1f394d928505162cf69
+ pkgs/development/python-modules/mlx/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+index 3e72fc401a41..c1404df3d27a 100644
+--- a/pkgs/development/python-modules/mlx/default.nix
++++ b/pkgs/development/python-modules/mlx/default.nix
+@@ -127,8 +127,13 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTests = [
+-    # brittle memory leak test, see: https://github.com/ml-explore/mlx/pull/3088
++    # brittle memory leak test, see:
++    # https://github.com/ml-explore/mlx/pull/3088
+     "test_siblings_without_eval"
++
++    # affected by racy cpu implementation, see:
++    # https://github.com/ml-explore/mlx/pull/3131
++    "test_gather_qmm_sorted"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
+     # Segmentation fault
