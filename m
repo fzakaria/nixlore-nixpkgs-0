@@ -1,48 +1,81 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "Gus" <58223632+thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seanime: 3.4.3 -> 3.5.0
-Date: Sun, 15 Feb 2026 19:29:45 +0000
-Message-ID: <490799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seanime: 3.4.3 -> 3.5.0
+Date: Sun, 15 Feb 2026 19:29:46 +0000
+Message-ID: <490799.patch.dc99824fd251@nixpkgs.nixlore.dev>
+In-Reply-To: <490799@nixpkgs.nixlore.dev>
+References: <490799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490799/commits/dc99824fd251577fd23c15c9f8821ae9682b76a3
 X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/5rahim/seanime/releases/tag/v3.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490799
-base-commit: 531cbe0545f0f45db486d4776e2c5817f0c14430
+ pkgs/by-name/se/seanime/package.nix | 26 ++++++--------------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/se/seanime/package.nix b/pkgs/by-name/se/seanime/package.nix
+index 0a42d1490413..584aff3d7d66 100644
+--- a/pkgs/by-name/se/seanime/package.nix
++++ b/pkgs/by-name/se/seanime/package.nix
+@@ -1,18 +1,17 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  buildGoModule,
++  buildGo126Module,
+   buildNpmPackage,
+-  inter,
+   ffmpeg,
+ }:
+ let
+-  version = "3.4.3";
++  version = "3.5.0";
+   src = fetchFromGitHub {
+     owner = "5rahim";
+     repo = "seanime";
+     rev = "v${version}";
+-    hash = "sha256-MrO8SuS6d1v3SKmnGBDXGHmxhYdPxr11FdKKZrGU9Hc=";
++    hash = "sha256-5A2gg0ZFy9JP42I6fh9dcVUkS7P+0aH7arT4gdjAYHM=";
+   };
+ 
+   seanime-web = buildNpmPackage {
+@@ -24,20 +23,7 @@ let
+ 
+     patches = [ ./default-disable-update-check.patch ];
+ 
+-    npmDepsHash = "sha256-rRgp8nXuRvCSOLo040i4ZL+0GCYkEEnkxpgwqDBt/EY=";
+-
+-    # nextjs seems to require relative paths
+-    postPatch = ''
+-      cp "${inter}/share/fonts/truetype/InterVariable.ttf" src/app/Inter.ttf
+-
+-      substituteInPlace ./src/app/layout.tsx \
+-        --replace-fail 'import { Inter } from "next/font/google"' 'import localFont from "next/font/local"' \
+-        --replace-fail 'const inter = Inter({ subsets: ["latin"] })' 'const inter = localFont({ src: "./Inter.ttf" })'
+-
+-      substituteInPlace './src/app/(main)/entry/_containers/torrent-stream/torrent-stream-overlay.tsx' \
+-        --replace-fail 'import { Inter } from "next/font/google"' 'import localFont from "next/font/local"' \
+-        --replace-fail 'const inter = Inter({ subsets: ["latin"] })' 'const inter = localFont({ src: "../../../../Inter.ttf" })'
+-    '';
++    npmDepsHash = "sha256-kO5k4B5mKoIfhhujNM0jw+/ErVwxm9/nZ5eBTWnA7HQ=";
+ 
+     installPhase = ''
+       runHook preInstall
+@@ -49,12 +35,12 @@ let
+     '';
+   };
+ in
+-buildGoModule {
++buildGo126Module {
+   pname = "seanime";
+ 
+   inherit src version;
+ 
+-  vendorHash = "sha256-LFilsAAuPbNg2KI4aPUbNYjufPk1P3VLcAv1qfMu0p0=";
++  vendorHash = "sha256-jdGkrU4WGgqkWN0FIaxVhtYfFnS+/ZnAY6dWB+gOmNQ=";
+ 
+   preBuild = ''
+     cp -r ${seanime-web}/web .
