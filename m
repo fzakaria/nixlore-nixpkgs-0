@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "niklas2810" <niklas2810@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Sun, 15 Feb 2026 16:50:12 +0000
-Message-ID: <488750.c3904804924@nixpkgs.nixlore.dev>
-In-Reply-To: <488750@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev>
+Subject: Re: firefly-iii: Wrong language
+Date: Sun, 15 Feb 2026 19:03:08 +0000
+Message-ID: <489039.c3905012195@nixpkgs.nixlore.dev>
+In-Reply-To: <489039@nixpkgs.nixlore.dev>
+References: <489039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#issuecomment-3904804924
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489039#issuecomment-3905012195
+X-GitHub-Login: niklas2810
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi @Peronia ,
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6414
+I've faced the same issue in the past. I resolved it by building the package locally, pulling the tarball from GitHub instead (as savyajha described above). Would be great to have this directly in nixpkgs! 😄
