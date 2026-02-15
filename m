@@ -1,23 +1,40 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zlib: simplify arguments & explain --shared & --static
-Date: Sun, 15 Feb 2026 14:27:22 +0000
-Message-ID: <490608.rc2809380274@nixpkgs.nixlore.dev>
-In-Reply-To: <490608@nixpkgs.nixlore.dev>
-References: <490608@nixpkgs.nixlore.dev>
+Subject: Net-SNMP snmptrapd crash
+Date: Sun, 15 Feb 2026 14:29:12 +0000
+Message-ID: <490687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490608#discussion_r2809380274
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490687
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-> @@ -129,7 +132,7 @@ let
->  
->        propagatedBuildInputs = [
->          setJavaClassPath
-> -        zlib
-> +        zlib'
+- [CVE-2025-68615](https://nvd.nist.gov/vuln/detail/CVE-2025-68615)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0241)
 
-Can we use the regular `zlib` here?
+## Description
+
+net-snmp is a SNMP application library, tools and daemon. Prior to versions 5.9.5 and 5.10.pre2, a specially crafted packet to an net-snmp snmptrapd daemon can cause a buffer overflow and the daemon to crash. This issue has been patched in versions 5.9.5 and 5.10.pre2.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `net-snmp` (5.9.5.2@nixos-25.11, 5.9.5.2@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/net-snmp/net-snmp/security/advisories/GHSA-4389-rwqf-q9gq
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490687
