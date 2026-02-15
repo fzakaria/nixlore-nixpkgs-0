@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DerHalbGrieche" <DerHalbGrieche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-02-14
-Date: Sun, 15 Feb 2026 09:04:28 +0000
-Message-ID: <490505.merged.1771146268@nixpkgs.nixlore.dev>
-In-Reply-To: <490505@nixpkgs.nixlore.dev>
-References: <490505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wheelwizard: build single project only
+Date: Sun, 15 Feb 2026 09:04:37 +0000
+Message-ID: <490495.r3804013286@nixpkgs.nixlore.dev>
+In-Reply-To: <490495@nixpkgs.nixlore.dev>
+References: <490495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490495#pullrequestreview-3804013286
+X-GitHub-Login: DerHalbGrieche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8452a6b4ceb3a727dd832489e1dc8629ca233e54.
+Approved.
+
+Reviewed-by: DerHalbGrieche <DerHalbGrieche@users.noreply.github.com>
