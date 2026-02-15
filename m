@@ -1,15 +1,17 @@
-From: "areofyl" <areofyl@users.noreply.github.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file-preview-daemon: init at 0.1.0
-Date: Sun, 15 Feb 2026 23:34:27 +0000
-Message-ID: <490579.c3905470732@nixpkgs.nixlore.dev>
-In-Reply-To: <490579@nixpkgs.nixlore.dev>
-References: <490579@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs: Periodic hangs due to cachefile write failures with read-only /etc
+Date: Sun, 15 Feb 2026 23:37:55 +0000
+Message-ID: <490829.c3905482131@nixpkgs.nixlore.dev>
+In-Reply-To: <490829@nixpkgs.nixlore.dev>
+References: <490829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490579#issuecomment-3905470732
-X-GitHub-Login: areofyl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490829#issuecomment-3905482131
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, just a heads up — i renamed the repo from `file-preview-daemon` to `glance` (https://github.com/areofyl/glance). the binary is `glance` now too. github redirects the old url but the package name here would need updating. thanks for packaging this!
+Do you mean to override `systemd.services.zfs-import-$POOL.script` entirely? If I understand correctly, this would require reproducing much of `zfs.nix` in my local configuration to generate a similar script.
+
+I will send a PR. I didn't originally because I wasn't sure what the option should look like. Specifically, would it be acceptable to add something like `boot.zfs.importOptions` that applies to all pools, or would there need to be separate options like `forceImportRoot` and `forceImportAll`?
