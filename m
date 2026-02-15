@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2sfd: 1.1.9 -> 1.2.0
-Date: Sun, 15 Feb 2026 17:14:37 +0000
-Message-ID: <490754.patch.4536a81a046d@nixpkgs.nixlore.dev>
-In-Reply-To: <490754@nixpkgs.nixlore.dev>
-References: <490754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc9123: apply patch for incorrect subword division
+Date: Sun, 15 Feb 2026 17:14:56 +0000
+Message-ID: <490755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490754/commits/4536a81a046d7ce645b43c5e5a4ec0aa84fc0c3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490755
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bd/bdf2sfd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a simple revert, so easy to apply. Unfortunately, it seems like it'll be some time until 9.12.4 is released…
 
-diff --git a/pkgs/by-name/bd/bdf2sfd/package.nix b/pkgs/by-name/bd/bdf2sfd/package.nix
-index ef29121a083d..5f9a3404f1e5 100644
---- a/pkgs/by-name/bd/bdf2sfd/package.nix
-+++ b/pkgs/by-name/bd/bdf2sfd/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bdf2sfd";
--  version = "1.1.9";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "fcambus";
-     repo = "bdf2sfd";
-     tag = finalAttrs.version;
--    sha256 = "sha256-L1fIPZdVP4px73VbnEA6sb28WrmsNUJ2tqLeGPpwDbA=";
-+    sha256 = "sha256-Kif+SG/Cq+HYNMwil2256Bst0Z7qzaImycSWdMhDk4E=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Debian and Fedora seem to have opted for patching this issue, too.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490755
+base-commit: 3ef0ac930777daf9d637d0cb564d38cf331c05ea
