@@ -1,34 +1,17 @@
 From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mole-cleaner: init at 1.21.0
-Date: Sun, 15 Feb 2026 07:17:16 +0000
-Message-ID: <480523.rc2808697850@nixpkgs.nixlore.dev>
-In-Reply-To: <480523.patch.2783179290cf@nixpkgs.nixlore.dev>
-References: <480523@nixpkgs.nixlore.dev> <480523.patch.2783179290cf@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 07:39:18 +0000
+Message-ID: <480523.c3903564783@nixpkgs.nixlore.dev>
+In-Reply-To: <480523@nixpkgs.nixlore.dev>
+References: <480523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480523#discussion_r2808697850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480523#issuecomment-3903564783
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mole-cleaner/package.nix b/pkgs/by-name/mo/mole-cleaner/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +    writableTmpDirAsHomeHook
-> +  ];
-> +  doInstallCheck = true;
-> +  versionCheckKeepEnvironment = [ "HOME" ];
-> +  versionCheckProgramArg = "--version";
-> +
+https://github.com/user-attachments/assets/d30039ca-271c-4fee-92a8-b16c9c8889c9
 
-Make it possible to run `nix-shell maintainers/scripts/update.nix --argstr package mole-cleaner` by adding:
-
-```suggestion
-
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version-regex=^V(\\d+\\.\\d+\\.\\d+)$" ];
-  };
-```
+clean doesn't work for me. Exit code 1.
