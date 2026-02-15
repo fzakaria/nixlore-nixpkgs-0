@@ -1,32 +1,23 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] expr: add hythera as maintainer
-Date: Sun, 15 Feb 2026 16:59:43 +0000
-Message-ID: <490747.patch.016b4718bae2@nixpkgs.nixlore.dev>
-In-Reply-To: <490747@nixpkgs.nixlore.dev>
-References: <490747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray: 26.1.13 -> 26.2.6
+Date: Sun, 15 Feb 2026 16:59:59 +0000
+Message-ID: <490676.rc2809705145@nixpkgs.nixlore.dev>
+In-Reply-To: <490676.rc2809470545@nixpkgs.nixlore.dev>
+References: <490676@nixpkgs.nixlore.dev> <490676.rc2809470545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490747/commits/016b4718bae27e61f2b7d1d93bef54875948cd71
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490676#discussion_r2809705145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffd30ea893c9892b75229415dd5519e09eda60da)
----
- pkgs/by-name/ex/expr/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/xr/xray/package.nix b/pkgs/by-name/xr/xray/package.nix
+> @@ -13,18 +13,18 @@
+>    ],
+>  }:
+>  
+> -buildGoModule (finalAttrs: {
+> +buildGo126Module (finalAttrs: {
 
-diff --git a/pkgs/by-name/ex/expr/package.nix b/pkgs/by-name/ex/expr/package.nix
-index e118495b7e5c..d5946f09c988 100644
---- a/pkgs/by-name/ex/expr/package.nix
-+++ b/pkgs/by-name/ex/expr/package.nix
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/expr-lang/expr";
-     changelog = "https://github.com/expr-lang/expr/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hythera ];
-     mainProgram = "expr";
-   };
- })
+This is fine.
