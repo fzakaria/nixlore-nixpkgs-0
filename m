@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylacus: 1.21.2 -> 1.21.3
-Date: Sun, 15 Feb 2026 19:18:00 +0000
-Message-ID: <490793.patch.8a6f5a6e8d68@nixpkgs.nixlore.dev>
-In-Reply-To: <490793@nixpkgs.nixlore.dev>
-References: <490793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 19:18:36 +0000
+Message-ID: <490782.r3805399609@nixpkgs.nixlore.dev>
+In-Reply-To: <490782@nixpkgs.nixlore.dev>
+References: <490782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490793/commits/8a6f5a6e8d688bec3c1b89ef0bac961dca014522
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490782#pullrequestreview-3805399609
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylacus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pylacus/default.nix b/pkgs/development/python-modules/pylacus/default.nix
-index 9c71ee4cece1..ada67fdb2fcc 100644
---- a/pkgs/development/python-modules/pylacus/default.nix
-+++ b/pkgs/development/python-modules/pylacus/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pylacus";
--  version = "1.21.2";
-+  version = "1.21.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "PyLacus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EqsQGcZjmP0dGOLuv2AFMsmUlL4ERDpBM1ivsNVNmCU=";
-+    hash = "sha256-cQsrrifoDnNrliRoDoJtTgFMu8FjgSmm3Td4HXrLjwQ=";
-   };
- 
-   build-system = [ poetry-core ];
+The bot says that it causes 0 rebuilds so I suppose that confirms this change is safe; I haven’t tried building it myself.
+
+Reviewed-by: ruuda <ruuda@users.noreply.github.com>
