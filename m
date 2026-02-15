@@ -1,32 +1,31 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: init at 0.7.2
-Date: Sun, 15 Feb 2026 21:17:43 +0000
-Message-ID: <488410.rc2809972378@nixpkgs.nixlore.dev>
-In-Reply-To: <488410.patch.bb61703a4ce8@nixpkgs.nixlore.dev>
-References: <488410@nixpkgs.nixlore.dev> <488410.patch.bb61703a4ce8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Sun, 15 Feb 2026 21:19:57 +0000
+Message-ID: <488158.rc2809974133@nixpkgs.nixlore.dev>
+In-Reply-To: <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
+References: <488158@nixpkgs.nixlore.dev> <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488410#discussion_r2809972378
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#discussion_r2809974133
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flux9s/package.nix b/pkgs/by-name/fl/flux9s/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +  buildInputs = [ openssl ];
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +  versionCheckProgramArg = "version";
 > +
 > +  meta = {
-> +    description = "A K9s-inspired terminal UI for monitoring Flux GitOps resources in real-time.";
-
-Please see docs on `meta.description`: https://github.com/NixOS/nixpkgs/blob/7f042bb2c10be30ec2b3f096bdc5fa47f3127f00/pkgs/README.md#meta-attributes
-
+> +    description = "A mod manager for the game Balatro";
+> +    homepage = "https://balatro-mod-manager.dasguney.com/";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ mhdask ];
+> +    mainProgram = "balatro-mod-manager";
 
 ```suggestion
-    description = "K9s-inspired terminal UI for monitoring Flux GitOps resources in real-time";
+    mainProgram = "BMM";
 ```
+
+The binary name is wrong.
