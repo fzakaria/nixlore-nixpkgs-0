@@ -1,34 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.containerapp: 1.3.0b1 -> 1.3.0b2
-Date: Sun, 15 Feb 2026 21:52:41 +0000
-Message-ID: <490839.patch.b39d126c75cd@nixpkgs.nixlore.dev>
-In-Reply-To: <490839@nixpkgs.nixlore.dev>
-References: <490839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lorarf: init at 1.4.0
+Date: Sun, 15 Feb 2026 21:53:45 +0000
+Message-ID: <490840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490839/commits/b39d126c75cdb7ac7141acf68be3f75fdb3130a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490840
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LoRa-RF Python is a library for basic transmitting and receiving data using LoRa module with Semtech SX126x series or LLCC68. The library works by interfacing SPI port and some GPIO pins under linux kernel.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index faaf8d7ee14a..d1d7010b021f 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -213,9 +213,9 @@
- 
-   containerapp = mkAzExtension rec {
-     pname = "containerapp";
--    version = "1.3.0b1";
-+    version = "1.3.0b2";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/containerapp-${version}-py2.py3-none-any.whl";
--    hash = "sha256-gEFo2qBqQ19SSIMx1BWPoc19xv7lCUkuZMSUz9qPqrE=";
-+    hash = "sha256-Br/cfKFTkqcjGRCXAbHqfwTe4g49F3zbj/tzp/O+giI=";
-     description = "Microsoft Azure Command-Line Tools Containerapp Extension";
-     propagatedBuildInputs = with python3Packages; [
-       docker
+homepage: https://github.com/chandrawi/LoRaRF-Python
+documentation: https://github.com/chandrawi/LoRaRF-Python/wiki
+
+note: requires python3Packages.rpi-lgpio - PR #490783
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490840
+base-commit: 712e95274b1be29d56fab4cbbef7453019986cf9
