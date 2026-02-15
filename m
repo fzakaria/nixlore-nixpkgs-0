@@ -1,19 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] space-station-14-launcher: 0.36.1 -> 0.37.1; add coca to maintainers
-Date: Sun, 15 Feb 2026 19:22:53 +0000
-Message-ID: <481724.r3805401848@nixpkgs.nixlore.dev>
-In-Reply-To: <481724@nixpkgs.nixlore.dev>
-References: <481724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] watchman: 2025.10.13.00 -> 2026.01.19.00
+Date: Sun, 15 Feb 2026 22:47:14 +0000
+Message-ID: <481833.c3905322326@nixpkgs.nixlore.dev>
+In-Reply-To: <481833@nixpkgs.nixlore.dev>
+References: <481833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481724#pullrequestreview-3805401848
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833#issuecomment-3905322326
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+>  I tasked Google Gemini with coming up with an attempted fix
 
-Builds and launches on x86_64-linux.
+> That didn't help to fix the problem
 
-Could you merge the two update commits into one `0.36.1 -> 0.37.1`? Splitting out the non-update related changes to a separate `refactor` commit would be also nice but I won't block on it.
+What a time to be alive :melting_face:
