@@ -1,20 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hap-py: remove
-Date: Sun, 15 Feb 2026 16:43:59 +0000
-Message-ID: <490615.c3904790044@nixpkgs.nixlore.dev>
-In-Reply-To: <490615@nixpkgs.nixlore.dev>
-References: <490615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libp11: 0.4.13 -> 0.4.17
+Date: Sun, 15 Feb 2026 16:45:02 +0000
+Message-ID: <490668.merged.1771173902@nixpkgs.nixlore.dev>
+In-Reply-To: <490668@nixpkgs.nixlore.dev>
+References: <490668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490615#issuecomment-3904790044
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490668
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
-
-Could you give me a bit more time to make sure it builds properly ?
-I haven’t had the time to update the derivation yet. In genomics, it’s the de facto standard to benchmark pipelines. 
-
-Thanks,
+Merged into master as 18b6840d31aacba5ac5099041e284cbc6ab08251.
