@@ -1,27 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: use cmake helpers
-Date: Sun, 15 Feb 2026 08:15:59 +0000
-Message-ID: <490339.rc2808784149@nixpkgs.nixlore.dev>
-In-Reply-To: <490339.rc2807667410@nixpkgs.nixlore.dev>
-References: <490339@nixpkgs.nixlore.dev> <490339.rc2807667410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.99 -> 0.9.100
+Date: Sun, 15 Feb 2026 08:16:27 +0000
+Message-ID: <490367.r3803758484@nixpkgs.nixlore.dev>
+In-Reply-To: <490367@nixpkgs.nixlore.dev>
+References: <490367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490339#discussion_r2808784149
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490367#pullrequestreview-3803758484
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-> @@ -83,20 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    cmakeFlags = [
-> -    "-DQT_PACKAGE_PREFIX=Qt${lib.versions.major kdePackages.qtbase.version}"
-> -    "-DKF_PACKAGE_PREFIX=KF${lib.versions.major kdePackages.qtbase.version}"
-> -    "-DBUILD_TESTING=ON"
-> +    (lib.cmakeFeature "QT_PACKAGE_PREFIX" "Qt${lib.versions.major kdePackages.qtbase.version}")
-> +    (lib.cmakeFeature "KF_PACKAGE_PREFIX" "KF${lib.versions.major kdePackages.qtbase.version}")
-> +    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
+Approved.
 
-An alternative solution is to do `(finalAttrs.doCheck or true)`. This way when tests are explicitly disabled, they will not be built either.
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
