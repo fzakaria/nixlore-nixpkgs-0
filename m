@@ -1,23 +1,28 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.ukiyo: 0-unstable-2026-01-29 -> 0-unstable-2026-02-02
-Date: Sun, 15 Feb 2026 18:25:50 +0000
-Message-ID: <490118.rc2809791631@nixpkgs.nixlore.dev>
-In-Reply-To: <490118.rc2804353089@nixpkgs.nixlore.dev>
-References: <490118@nixpkgs.nixlore.dev> <490118.rc2804353089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 658 -> 659
+Date: Sun, 15 Feb 2026 18:29:00 +0000
+Message-ID: <490531.c3904956662@nixpkgs.nixlore.dev>
+In-Reply-To: <490531@nixpkgs.nixlore.dev>
+References: <490531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490118#discussion_r2809791631
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490531#issuecomment-3904956662
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -425,12 +425,12 @@ in
->  
->    ukiyo = mkTmuxPlugin {
->      pluginName = "ukiyo";
-> -    version = "0-unstable-2026-01-30";
-> +    version = "0-unstable-2026-02-02";
+@KunyaKud wants to merge this PR.
 
-Sorry, its me, having "copilot code review" feature enabled. I mostly use it only for my personal repos, but it also triggers for other repos too when I create PRs.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: KunyaKud is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: KunyaKud is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
