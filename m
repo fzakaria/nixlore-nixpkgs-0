@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.13 -> 0.11.14
-Date: Sun, 15 Feb 2026 22:05:49 +0000
-Message-ID: <490833.c3905268599@nixpkgs.nixlore.dev>
-In-Reply-To: <490833@nixpkgs.nixlore.dev>
-References: <490833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.8.3925.62 -> 7.8.3925.66
+Date: Sun, 15 Feb 2026 22:05:50 +0000
+Message-ID: <490818.c3905268628@nixpkgs.nixlore.dev>
+In-Reply-To: <490818@nixpkgs.nixlore.dev>
+References: <490818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490833#issuecomment-3905268599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490818#issuecomment-3905268628
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+@max06 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
