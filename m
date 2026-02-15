@@ -1,107 +1,21 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.colcon-cmake: init at 0.2.29
-Date: Sun, 15 Feb 2026 19:59:56 +0000
-Message-ID: <490812.patch.61216c57dbcd@nixpkgs.nixlore.dev>
-In-Reply-To: <490812@nixpkgs.nixlore.dev>
-References: <490812@nixpkgs.nixlore.dev>
+Subject: modular services: offer semantic interfaces to handle NixOS-specific parts
+Date: Sun, 15 Feb 2026 20:04:36 +0000
+Message-ID: <490813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490812/commits/61216c57dbcdc62b59b60825d036f93a64fe2910
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490813
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/colcon-cmake/default.nix   | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-cmake/default.nix
+splitting out from https://github.com/NixOS/nixpkgs/pull/475372#pullrequestreview-3620863694, our compatibility layer PR ran into an existing option `services.redlib.openFirewall` that turned out non-trivial to port over to its modular service, in the sense that it [set a NixOS configuration option](https://github.com/NixOS/nixpkgs/pull/475372/changes#diff-7ecf0f8885e716e6265e543813b9d5088492fe793c83dba9f6616b9f02ef75ddL159-L161) rather than simply being part of the (in NixOS: systemd) service.
 
-diff --git a/pkgs/development/python-modules/colcon-cmake/default.nix b/pkgs/development/python-modules/colcon-cmake/default.nix
-new file mode 100644
-index 000000000000..1696bf7fb3be
---- /dev/null
-+++ b/pkgs/development/python-modules/colcon-cmake/default.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  # build-system
-+  setuptools,
-+  # dependencies
-+  colcon,
-+  colcon-devtools,
-+  packaging,
-+  colcon-library-path,
-+  colcon-test-result,
-+  # tests
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  scspell,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "colcon-cmake";
-+  version = "0.2.29";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "colcon";
-+    repo = "colcon-cmake";
-+    tag = version;
-+    hash = "sha256-v91UREVifYnwbMcM819B5CsXl8FbAH61Ydzu0vXBPX8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    colcon
-+    colcon-devtools
-+    packaging
-+    colcon-library-path
-+  ];
-+
-+  nativeCheckInputs = [
-+    colcon-test-result
-+    pytestCheckHook
-+    pytest-cov-stub
-+    scspell
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Skip the linter tests that require additional dependencies
-+    "test/test_flake8.py"
-+  ];
-+
-+  pythonImportsCheck = [ "colcon_devtools" ];
-+
-+  pythonRemoveDeps = [
-+    # We use pytest-cov-stub instead (and it is not a runtime dependency anyways)
-+    "pytest-cov"
-+  ];
-+
-+  meta = {
-+    description = "Extension for colcon to support CMake packages";
-+    homepage = "https://colcon.readthedocs.io/en/released/";
-+    downloadPage = "https://github.com/colcon/colcon-cmake";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ guelakais ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 241d2864c726..9fdc124076a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2936,6 +2936,8 @@ self: super: with self; {
- 
-   colcon-cd = callPackage ../development/python-modules/colcon-cd { };
- 
-+  colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
-+
-   colcon-coveragepy-result = callPackage ../development/python-modules/colcon-coveragepy-result { };
- 
-   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
+given that we could not just invoke this in other (non-NixOS) contexts, we should look into what cases we might run into there, and perhaps consider offering options on the modular services interface (maybe not unlike the existing `process.argv`) for such existing NixOS-specific bits, so that different execution contexts could then handle these appropriately, not unlike how systemd configuration is only set conditionally when they actually apply.
+given we couldn't so much wrap all NixOS options, we'll have to figure out the scope of the problem to get a sense of what we can do here.
+
+~~note that `openFirewall` option specifically should also need info on ports (see #490640)~~ - services probably expose port info thru an option already
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490813
