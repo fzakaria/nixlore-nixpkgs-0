@@ -1,36 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/41] proj: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:34 +0000
-Message-ID: <490778.patch.f2d92cc9bab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/41] rapidfuzz-cpp: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:35 +0000
+Message-ID: <490778.patch.a94ae169518f@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/f2d92cc9bab5bfffd7170332faebc274cae1cb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/a94ae169518f71d87befbad09b44765292243b73
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proj/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/rapidfuzz-cpp/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proj/package.nix b/pkgs/by-name/pr/proj/package.nix
-index 610fcb26d9bf..7c2529f008fe 100644
---- a/pkgs/by-name/pr/proj/package.nix
-+++ b/pkgs/by-name/pr/proj/package.nix
-@@ -59,9 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DNLOHMANN_JSON_ORIGIN=external"
-     "-DEXE_SQLITE3=${buildPackages.sqlite}/bin/sqlite3"
-   ];
--  CXXFLAGS = [
-+
-+  env.CXXFLAGS = toString [
-     # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
--    "-include cstdint"
-+    "-include"
-+    "cstdint"
+diff --git a/pkgs/by-name/ra/rapidfuzz-cpp/package.nix b/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
+index 3df57342a13e..348a309d47a3 100644
+--- a/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
++++ b/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
+@@ -26,10 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DRAPIDFUZZ_BUILD_TESTING=ON"
    ];
  
-   preCheck =
+-  CXXFLAGS = lib.optionals stdenv.cc.isClang [
+-    # error: no member named 'fill' in namespace 'std'
+-    "-include algorithm"
+-  ];
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    CXXFLAGS = toString [
++      # error: no member named 'fill' in namespace 'std'
++      "-include"
++      "algorithm"
++    ];
++  };
+ 
+   nativeCheckInputs = [
+     catch2_3
