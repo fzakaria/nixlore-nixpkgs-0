@@ -1,15 +1,45 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python313Packages.types-python-dateutil:_2.9.0.?= =?utf-8?q?20250708_->_2.9.0.2025=E2=80=A6?=
-Date: Sat, 14 Feb 2026 16:17:11 +0000
-Message-ID: <471982.closed.1771085831@nixpkgs.nixlore.dev>
-In-Reply-To: <471982@nixpkgs.nixlore.dev>
-References: <471982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proton-pass: enable on darwin
+Date: Sun, 15 Feb 2026 06:07:50 +0000
+Message-ID: <472021.c3903390954@nixpkgs.nixlore.dev>
+In-Reply-To: <472021@nixpkgs.nixlore.dev>
+References: <472021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471982
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472021#issuecomment-3903390954
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result for [#472021](https://github.com/NixOS/nixpkgs/pull/472021)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472021`
+Commit: [`ca5cc8379ccfe0a90db93f9bdcb0ad6cb119db8a`](https://github.com/NixOS/nixpkgs/commit/ca5cc8379ccfe0a90db93f9bdcb0ad6cb119db8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca5cc8379ccfe0a90db93f9bdcb0ad6cb119db8a..pull/472021/head))
+Merge: [`ab8d605b3412ac872b38cccaf71a98b48f8b1617`](https://github.com/NixOS/nixpkgs/commit/ab8d605b3412ac872b38cccaf71a98b48f8b1617)
+
+Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/22030634850
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass
