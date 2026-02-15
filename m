@@ -1,55 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windsurf: 1.9544.35 -> 1.9552.21
-Date: Sun, 15 Feb 2026 22:58:12 +0000
-Message-ID: <490854.patch.7d27015a0d68@nixpkgs.nixlore.dev>
-In-Reply-To: <490854@nixpkgs.nixlore.dev>
-References: <490854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] autosuspend: 9.0.1 -> 10.0.0
+Date: Sun, 15 Feb 2026 22:58:19 +0000
+Message-ID: <490855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490854/commits/7d27015a0d68eb9c22cb09c298f494ec70b31876
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490855
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windsurf/info.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+* Upgrade autosuspend to 10.0.0
+  * Notable upstream change: presuspend SystemD unit has been removed
+  * Diff: https://github.com/languitar/autosuspend/compare/v9.0.1...v10.0.0
+  * Changelog: https://github.com/languitar/autosuspend/releases/tag/v10.0.0
+* Generate doc and manpages
+* Add autosuspend NixOS test
+* NixOS module: Add missing iputils dependency with Ping check
+* NixOS module: Assert at least one check has been configured
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index 456b7e375b34..aa19c85857b4 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "1.9544.35",
--    "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/cb270b70c3a55fd43530de48988912a8d9cccb20/Windsurf-darwin-arm64-1.9544.35.zip",
--    "sha256": "84a0e84b5270e5f258ce968aa6bef1de649d90e35085109adb6aa30173dd74bd"
-+    "version": "1.9552.21",
-+    "vscodeVersion": "1.107.0",
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/16cc024632923bc387171d59cf5638057d4c8918/Windsurf-darwin-arm64-1.9552.21.zip",
-+    "sha256": "fdc5486c08a2885a5eb1ba7b633c8e95b415af469e1d674cde54b61a377ddee3"
-   },
-   "x86_64-darwin": {
--    "version": "1.9544.35",
--    "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/cb270b70c3a55fd43530de48988912a8d9cccb20/Windsurf-darwin-x64-1.9544.35.zip",
--    "sha256": "72d94091ea83b0c97ff7d8d372d096e4323c9fdadbd9276b6fc4b3f43d43fc96"
-+    "version": "1.9552.21",
-+    "vscodeVersion": "1.107.0",
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/16cc024632923bc387171d59cf5638057d4c8918/Windsurf-darwin-x64-1.9552.21.zip",
-+    "sha256": "eb59e754d4e8889b03011734485937e188eefe8fc231f1c8c5fc6403dc9a67b9"
-   },
-   "x86_64-linux": {
--    "version": "1.9544.35",
--    "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/cb270b70c3a55fd43530de48988912a8d9cccb20/Windsurf-linux-x64-1.9544.35.tar.gz",
--    "sha256": "8e5a0e41e5caca80072db812b170ad3918923c10c0bdbce1fa851ae403034aa8"
-+    "version": "1.9552.21",
-+    "vscodeVersion": "1.107.0",
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/16cc024632923bc387171d59cf5638057d4c8918/Windsurf-linux-x64-1.9552.21.tar.gz",
-+    "sha256": "7aba685f16433b205d3cf11a2b548907c1666d4acbbbedd640dd3a3c77a3520b"
-   }
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490855
+base-commit: e68d6a61521f604e937e5fe290f15e25fc3dc824
