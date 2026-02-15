@@ -1,59 +1,15 @@
-From: "Alexander Ivanov" <saiv46.dev@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Create services.lprint
-Date: Sun, 15 Feb 2026 16:31:47 +0000
-Message-ID: <490740.patch.382358f17ca4@nixpkgs.nixlore.dev>
-In-Reply-To: <490740@nixpkgs.nixlore.dev>
-References: <490740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanboard: 1.2.49 -> 1.2.50
+Date: Sun, 15 Feb 2026 16:34:38 +0000
+Message-ID: <490726.merged.1771173278@nixpkgs.nixlore.dev>
+In-Reply-To: <490726@nixpkgs.nixlore.dev>
+References: <490726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490740/commits/382358f17ca418bc8dc78a913265b302e6334ce6
-X-GitHub-Login: Saiv46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/lprint.nix | 34 ++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 nixos/modules/services/misc/lprint.nix
-
-diff --git a/nixos/modules/services/misc/lprint.nix b/nixos/modules/services/misc/lprint.nix
-new file mode 100644
-index 000000000000..67ebcbe9364b
---- /dev/null
-+++ b/nixos/modules/services/misc/lprint.nix
-@@ -0,0 +1,34 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+{
-+  options.services.lprint = {
-+    enable = lib.mkOption {
-+      default = false;
-+      example = true;
-+      description = ''
-+        Enable support for label printers using LPrint server.
-+      '';
-+      type = lib.types.bool;
-+    };
-+  };
-+
-+  config = lib.mkIf config.services.lprint.enable {
-+    systemd.services.lprint = {
-+      description = "LPrint Service";
-+      after = [ "network.target" "nss-lookup.target" ];
-+      requires = [ "avahi-daemon.socket" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart = "${pkgs.lprint}/bin/lprint server -o log-file=- -o log-level=info";
-+        Restart = "on-failure";
-+      };
-+    };
-+    services.avahi.enable = lib.mkDefault true;
-+    services.avahi.publish.enable = lib.mkDefault true;
-+    services.avahi.publish.userServices = lib.mkDefault true;
-+  };
-+}
+Merged into release-25.11 as b204b1c583d4ff7755e6ba616ecb8492c04a5155.
