@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop laurent-f1z1
-Date: Sun, 15 Feb 2026 15:54:22 +0000
-Message-ID: <490695.c3904724037@nixpkgs.nixlore.dev>
-In-Reply-To: <490695@nixpkgs.nixlore.dev>
-References: <490695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.7.3 -> 2.7.4
+Date: Sun, 15 Feb 2026 15:55:07 +0000
+Message-ID: <490719.merged.1771170907@nixpkgs.nixlore.dev>
+In-Reply-To: <490719@nixpkgs.nixlore.dev>
+References: <490719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490695#issuecomment-3904724037
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490719
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to fixing the treefmt failures, if you don't intend on maintaining other packages soon, please also remove your entry in `maintainers/maintainer-list.nix`.
+Merged into release-25.11 as 18e50998bb654b2df0f90133382b65732913ddc7.
