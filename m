@@ -1,45 +1,33 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "zitongcharliedeng" <zitongcharliedeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl*: move CXX and CXXCPP into env for structuredAttrs
-Date: Sun, 15 Feb 2026 19:18:42 +0000
-Message-ID: <490794.patch.7a5c5b109a30@nixpkgs.nixlore.dev>
-In-Reply-To: <490794@nixpkgs.nixlore.dev>
-References: <490794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] surge-xt: install desktop files and icons
+Date: Sun, 15 Feb 2026 19:20:27 +0000
+Message-ID: <490795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490794/commits/7a5c5b109a30aea989f3b88301b09fd8b5feaeba
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490795
+X-GitHub-Login: zitongcharliedeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curlMinimal/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index f41dec189091..978c494b6eea 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -119,7 +119,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  env = lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic) {
-+  env = {
-+    CXX = "${stdenv.cc.targetPrefix}c++";
-+    CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
-+  }
-+  // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic) {
-     # Not having this causes curl’s `configure` script to fail with static builds on Darwin because
-     # some of curl’s propagated inputs need libiconv.
-     NIX_LDFLAGS = "-liconv";
-@@ -209,9 +213,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-ca-path=/etc/ssl/certs"
-   ];
- 
--  CXX = "${stdenv.cc.targetPrefix}c++";
--  CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
--
-   # takes 14 minutes on a 24 core and because many other packages depend on curl
-   # they cannot be run concurrently and are a bottleneck
-   # tests are available in passthru.tests.withCheck
+The upstream source tree ships `.desktop` files and SVG icons in `scripts/installer_linux/assets/` but they were never installed by the derivation. This means the standalone application doesn't appear in application launchers.
+
+This adds a `postInstall` phase (gated on `buildStandalone`) that:
+- Installs `Surge-XT.desktop` and `Surge-XT-FX.desktop` from the source tree
+- Patches their `Exec` paths from `/usr/bin` to the nix store path
+- Installs scalable SVG icons (`surge-xt.svg`, `surge-xt-fx.svg`) into the hicolor icon theme
+
+## Things done
+
+- [x] Built on my machine and tested
+- [x] Tested with `buildStandalone = false` (postInstall is skipped)
+- [x] Checked formatting with `nixfmt`
+- [x] This is a non-breaking addition (no rebuild of dependent packages)
+
+cc @magnetophon @mrtnvgr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490795
+base-commit: 38f36dd24fe8bc36f0b0aefd103c4a730538a6fc
