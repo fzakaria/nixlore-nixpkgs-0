@@ -1,43 +1,64 @@
 From: "Bart Oostveen" <bart.oos.2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-continuwuity: 0.5.4 -> 0.5.5
-Date: Sun, 15 Feb 2026 21:17:31 +0000
-Message-ID: <490830.patch.b22b6e573ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/matrix-continuwuity: adapt to new oobe
+Date: Sun, 15 Feb 2026 21:17:32 +0000
+Message-ID: <490830.patch.1c2761e1dec8@nixpkgs.nixlore.dev>
 In-Reply-To: <490830@nixpkgs.nixlore.dev>
 References: <490830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490830/commits/b22b6e573ef40766c2bf2d891618881123422a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490830/commits/1c2761e1dec8f02be1b64c3237511265824def3a
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The new out-of-box experience in continuwuity is such that you have to either
+create a first (admin) user manually using `conduit --execute "users create
+<name>"`, or using the temporary registration token that appears in the logs.
+This needs to happen regardless of whether the server is open to registration
+or if there is a pre-shared registration token. This commit makes it so that
+the initial `alice` user is created in advance by the server itself. This
+does not influence the quality of the nixos test in my opinion.
 ---
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/matrix/continuwuity.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index b690feadbf80..2f4802e8ecc7 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -72,17 +72,17 @@ let
+diff --git a/nixos/tests/matrix/continuwuity.nix b/nixos/tests/matrix/continuwuity.nix
+index 308560421c79..cf07293b1ab0 100644
+--- a/nixos/tests/matrix/continuwuity.nix
++++ b/nixos/tests/matrix/continuwuity.nix
+@@ -1,6 +1,8 @@
+ { lib, ... }:
+ let
+   name = "continuwuity";
++  user = "alice";
++  pass = "my-secret-password";
  in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "0.5.4";
-+  version = "0.5.5";
+ {
+   inherit name;
+@@ -12,8 +14,7 @@ in
+         settings.global = {
+           server_name = name;
+           address = [ "0.0.0.0" ];
+-          allow_registration = true;
+-          yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse = true;
++          admin_execute = [ "users create ${user} ${pass}" ];
+         };
+         extraEnvironment.RUST_BACKTRACE = "yes";
+       };
+@@ -30,13 +31,10 @@ in
  
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E2BJh0ynzUm3gHJXM0qKIgTyEEMD02PG+uPPdr/MKaQ=";
-+    hash = "sha256-mEdhnyzuW2fTP/dBpJE6EnvTH2fbQXOOwZgjJ1trQmU=";
-   };
+             async def main() -> None:
+                 # Connect to continuwuity
+-                client = nio.AsyncClient("http://continuwuity:6167", "alice")
+-
+-                # Register as user alice
+-                response = await client.register("alice", "my-secret-password")
++                client = nio.AsyncClient("http://continuwuity:6167", "${user}")
  
--  cargoHash = "sha256-yPQxEZwMQv7HqlQzQxwGrUzZOL21cfNymkNdkOA4GIk=";
-+  cargoHash = "sha256-giG4SZNh7uV7PIeHv0npfkgYi6lWn55YktKHOF7HGyM=";
+                 # Log in as user alice
+-                response = await client.login("my-secret-password")
++                response = await client.login("${pass}")
  
-   nativeBuildInputs = [
-     pkg-config
+                 # Create a new room
+                 response = await client.room_create(federate=False)
