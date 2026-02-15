@@ -1,105 +1,68 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gridlock: drop
-Date: Sun, 15 Feb 2026 21:22:40 +0000
-Message-ID: <490832.patch.263add78feee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] highlight-assertions: drop
+Date: Sun, 15 Feb 2026 21:22:41 +0000
+Message-ID: <490832.patch.d9fa1daee396@nixpkgs.nixlore.dev>
 In-Reply-To: <490832@nixpkgs.nixlore.dev>
 References: <490832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832/commits/263add78feeeff8d96f2bdb089aff854c0b33113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832/commits/d9fa1daee39622356a4a2ad7edd186fcdee31062
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/gridlock/package.nix | 45 ----------------------------
- pkgs/top-level/aliases.nix           |  2 ++
- pkgs/top-level/all-packages.nix      |  2 --
- 3 files changed, 2 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/by-name/gr/gridlock/package.nix
+ .../hi/highlight-assertions/package.nix       | 30 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/hi/highlight-assertions/package.nix
 
-diff --git a/pkgs/by-name/gr/gridlock/package.nix b/pkgs/by-name/gr/gridlock/package.nix
+diff --git a/pkgs/by-name/hi/highlight-assertions/package.nix b/pkgs/by-name/hi/highlight-assertions/package.nix
 deleted file mode 100644
-index e3a9bc1937a1..000000000000
---- a/pkgs/by-name/gr/gridlock/package.nix
+index 903ec69d6243..000000000000
+--- a/pkgs/by-name/hi/highlight-assertions/package.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
 -  lib,
 -  rustPlatform,
 -  fetchFromGitHub,
--  pkg-config,
--  openssl,
 -}:
 -
--rustPlatform.buildRustPackage {
--  pname = "gridlock";
--  version = "0-unstable-2023-08-29";
--
--  outputs = [
--    "out"
--    "nyarr"
--  ];
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "highlight-assertions";
+-  version = "0.1.7";
 -
 -  src = fetchFromGitHub {
--    owner = "lf-";
--    repo = "gridlock";
--    rev = "a98abfa554e5f8e2b7242662c0c714b7f1d7ec29";
--    hash = "sha256-I4NGfgNX79ZhWXDeUDJyDzP2GxcNhHhazVmmmPlz5js=";
+-    owner = "thehamsta";
+-    repo = "highlight-assertions";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-7r8tBJ6JFGUGUsTivzlO23hHiXISajjn2WF12mmbmMg=";
 -  };
 -
--  cargoHash = "sha256-CflDi1sjPBX+FOj74DWYKcg0O8Q7bnCFhzEnCrRi0g8=";
+-  cargoHash = "sha256-egrxcnDVKKgk1sL5WNMIR2FPwQbjjMy20VWizcTBEtM=";
 -
--  nativeBuildInputs = [
--    pkg-config
--  ];
--
--  buildInputs = [
--    openssl
--  ];
--
--  postInstall = ''
--    moveToOutput bin/nyarr $nyarr
--  '';
+-  # requires nightly features
+-  env.RUSTC_BOOTSTRAP = 1;
 -
 -  meta = {
--    description = "Nix compatible lockfile manager, without Nix";
--    homepage = "https://github.com/lf-/gridlock";
--    license = lib.licenses.mit;
+-    description = "Tool for unit testing tree sitter highlights for nvim-treesitter";
+-    mainProgram = "highlight-assertions";
+-    homepage = "https://github.com/thehamsta/highlight-assertions";
+-    license = lib.licenses.asl20;
 -    maintainers = [ ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d050c611e58f..b61e484d5466 100644
+index b61e484d5466..366201636d45 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -943,6 +943,7 @@ mapAliases {
-   grafana_reporter = throw "'grafana_reporter' has been renamed to/replaced by 'grafana-reporter'"; # Converted to throw 2025-10-27
-   graphia = throw "'graphia' has been removed due to being unmaintained and broken"; # Added 2026-05-05
-   graphite-kde-theme = throw "'graphite-kde-theme' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-+  gridlock = throw "'gridlock' has been removed as it has been unmaintained upstream since August 2023"; # Added 2026-02-15
-   gringo = throw "'gringo' has been renamed to/replaced by 'clingo'"; # Converted to throw 2025-10-27
-   grub2_full = throw "'grub2_full' has been renamed to/replaced by 'grub2'"; # Converted to throw 2025-10-27
-   grub4dos = throw "'grub4dos' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-@@ -1614,6 +1615,7 @@ mapAliases {
-   nuget-to-nix = throw "nuget-to-nix has been removed as it was deprecated in favor of nuget-to-json. Please use nuget-to-json instead"; # Added 2025-08-28
-   nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
-   nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
-+  nyarr = throw "'nyarr' has been removed as it has been unmaintained upstream since August 2023"; # Added 2026-02-15
-   o = throw "'o' has been renamed to/replaced by 'orbiton'"; # Converted to throw 2025-10-27
-   oam-tools = throw "'oam-tools' has been become part of amass"; # Added 2025-12-21
-   oathToolkit = throw "'oathToolkit' has been renamed to/replaced by 'oath-toolkit'"; # Converted to throw 2025-10-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6030ccf0a383..cbe39244ae61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -409,8 +409,6 @@ with pkgs;
- 
-   enochecker-test = with python3Packages; callPackage ../development/tools/enochecker-test { };
- 
--  inherit (gridlock) nyarr;
--
-   lshw-gui = lshw.override { withGUI = true; };
- 
-   kdePackages = callPackage ../kde { };
+@@ -968,6 +968,7 @@ mapAliases {
+   hiawatha = throw "hiawatha has been removed, since it is no longer actively supported upstream, nor well maintained in nixpkgs"; # Added 2025-09-10
+   hibernate = throw "hibernate has been removed due to lack of maintenance"; # Added 2025-09-10
+   hiddify-app = throw "hiddify-app has been removed, since it is unmaintained"; # Added 2025-08-20
++  highlight-assertions = throw "'highlight-assertions' has been removed as it has been unmaintained upstream since March 2023"; # Added 2026-02-15
+   himitsu-firefox = throw "himitsu-firefox has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
+   hiPrio = warnAlias "'hiPrio' has been removed from pkgs, use `lib.hiPrio` instead" lib.hiPrio; # Added 2025-10-30
+   hobbes = throw "hobbes has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-20
