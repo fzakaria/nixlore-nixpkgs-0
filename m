@@ -1,13 +1,13 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bilibili: build from source
-Date: Sun, 15 Feb 2026 03:19:42 +0000
-Message-ID: <490383.rc2808441895@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 03:20:51 +0000
+Message-ID: <490383.rc2808444528@nixpkgs.nixlore.dev>
 In-Reply-To: <490383.rc2807496789@nixpkgs.nixlore.dev>
 References: <490383@nixpkgs.nixlore.dev> <490383.rc2807496789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2808441895
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2808444528
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sed -i 's#if (!jy)#if(false\&\&!jy)#' "$res_dir/app/main/app.js"
 > +    sed -i 's#// noinspection SuspiciousTypeOfGuard#runtimeOptions.platform="win32";// noinspection SuspiciousTypeOfGuard#' "$res_dir/app/node_modules/electron-updater/out/providerFactory.js"
 
-there are already comments about them:
-```
-  # Upstream build flow reference:
-  # https://github.com/msojocs/bilibili-linux/tree/master/tools
-  # We mirror the logic from setup-bilibili + update-bilibili + fix-other.sh + extension.sh
-  # here instead of invoking them directly.
-  # Reason: those scripts call `wget` at build time
-```
+OK
