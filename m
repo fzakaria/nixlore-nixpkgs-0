@@ -1,15 +1,24 @@
 From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.18.0_=E2=86=92_1.19.0?=
-Date: Sun, 15 Feb 2026 17:57:28 +0000
-Message-ID: <490764.c3904915717@nixpkgs.nixlore.dev>
-In-Reply-To: <490764@nixpkgs.nixlore.dev>
-References: <490764@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 18:02:44 +0000
+Message-ID: <490764.rc2809770132@nixpkgs.nixlore.dev>
+In-Reply-To: <490764.patch.aea0a8b93aad@nixpkgs.nixlore.dev>
+References: <490764@nixpkgs.nixlore.dev> <490764.patch.aea0a8b93aad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490764#issuecomment-3904915717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490764#discussion_r2809770132
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/osmcode/osmium-tool/blob/e2afb9420e489fa5c300b7e4b25b03f235602b93/CHANGELOG.md#1190---2026-01-18
+> diff --git a/pkgs/by-name/os/osmium-tool/package.nix b/pkgs/by-name/os/osmium-tool/package.nix
+> @@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    doCheck = true;
+>  
+> +  preCheck = ''
+> +    export OSMIUM_PAGER=cat
+> +  '';
+
+What makes this necessary? Something upstream changed or added in this version?
