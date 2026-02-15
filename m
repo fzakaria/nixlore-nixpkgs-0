@@ -1,85 +1,91 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] icebreaker: drop
-Date: Sun, 15 Feb 2026 21:22:43 +0000
-Message-ID: <490832.patch.09ebf1f38d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] image-roll: drop
+Date: Sun, 15 Feb 2026 21:22:44 +0000
+Message-ID: <490832.patch.ec9b07951839@nixpkgs.nixlore.dev>
 In-Reply-To: <490832@nixpkgs.nixlore.dev>
 References: <490832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832/commits/09ebf1f38d4aeea4432515d347c8337fc2bf7f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832/commits/ec9b079518390c978984901aad8164e851291cc0
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/icebreaker/package.nix | 47 --------------------------
+ pkgs/by-name/im/image-roll/package.nix | 53 --------------------------
  pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 47 deletions(-)
- delete mode 100644 pkgs/by-name/ic/icebreaker/package.nix
+ 2 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/im/image-roll/package.nix
 
-diff --git a/pkgs/by-name/ic/icebreaker/package.nix b/pkgs/by-name/ic/icebreaker/package.nix
+diff --git a/pkgs/by-name/im/image-roll/package.nix b/pkgs/by-name/im/image-roll/package.nix
 deleted file mode 100644
-index 2db2493c0b15..000000000000
---- a/pkgs/by-name/ic/icebreaker/package.nix
+index f04c8cd4b4e0..000000000000
+--- a/pkgs/by-name/im/image-roll/package.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
 -  lib,
--  buildGoModule,
+-  rustPlatform,
 -  fetchFromGitHub,
--  makeBinaryWrapper,
+-  glib,
+-  pkg-config,
+-  wrapGAppsHook4,
+-  gtk4,
 -}:
 -
--buildGoModule {
--  pname = "icebreaker";
--  version = "0-unstable-2023-08-13";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "image-roll";
+-  version = "2.1.0";
 -
 -  src = fetchFromGitHub {
--    owner = "jonhoo";
--    repo = "icebreaker";
--    rev = "71fe0679fcf82ccf458b47585cda09f3ef213155";
--    hash = "sha256-d8x4Q4ZT0qrKWEIRbYVOUjhnkJWOgY0ct/+cjaSh7SU=";
+-    owner = "weclaw1";
+-    repo = "image-roll";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-CC40TU38bJFnbJl2EHqeB9RBvbVUrBmRdZVS2GxqGu4=";
 -  };
 -
--  proxyVendor = true;
--  vendorHash = "sha256-A0jNy8cUKpfAqocgjdYU7LB4EgIr9tiOCyEaXGQl8TM=";
+-  cargoHash = "sha256-oKJknLKkoutPU85gbgi+369fczLghDuvT+t7R0nHwOI=";
 -
 -  nativeBuildInputs = [
--    makeBinaryWrapper
+-    glib
+-    pkg-config
+-    wrapGAppsHook4
 -  ];
 -
--  ldflags = [
--    "-s"
--    "-w"
+-  buildInputs = [ gtk4 ];
+-
+-  checkFlags = [
+-    # fails in the sandbox
+-    "--skip=file_list::tests"
+-
+-    # sometimes fails on darwin
+-    "--skip=image_list::tests::save_current_image_overwrites_image_at_current_image_path_when_filename_is_set_to_none"
 -  ];
 -
 -  postInstall = ''
--    mkdir -p $out/share
--    cp -r static templates $out/share
--
--    wrapProgram $out/bin/icebreaker \
--      --chdir $out/share \
--      --set-default GIN_MODE release
+-    install -Dm444 src/resources/com.github.weclaw1.ImageRoll.desktop -t $out/share/applications/
+-    install -Dm444 src/resources/com.github.weclaw1.ImageRoll.svg -t $out/share/icons/hicolor/scalable/apps/
+-    install -Dm444 src/resources/com.github.weclaw1.ImageRoll.metainfo.xml -t $out/share/metainfo/
 -  '';
 -
 -  meta = {
--    description = "Web app that allows students to ask real-time, anonymous questions during class";
--    homepage = "https://github.com/jonhoo/icebreaker";
+-    description = "Simple and fast GTK image viewer with basic image manipulation tools";
+-    mainProgram = "image-roll";
+-    homepage = "https://github.com/weclaw1/image-roll";
 -    license = lib.licenses.mit;
 -    maintainers = [ ];
--    mainProgram = "icebreaker";
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c979e7345779..e089aa5940da 100644
+index e089aa5940da..5c727407c4db 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -990,6 +990,7 @@ mapAliases {
-   i3-gaps = throw "'i3-gaps' has been renamed to/replaced by 'i3'"; # Converted to throw 2025-10-27
-   i3lock-pixeled = throw "'i3lock-pixeled' has been unmaintained for several years now."; # Converted to throw 2026-01-24
-   ibm-sw-tpm2 = throw "ibm-sw-tpm2 has been removed, as it was broken"; # Added 2025-08-25
-+  icebreaker = throw "'icebreaker' has been removed as it has been unmaintained upstream since August 2023"; # Added 2026-02-15
+@@ -994,6 +994,7 @@ mapAliases {
    icu69 = throw "ICU 69 has been removed as it is obsolete and no longer used by anything in Nixpkgs"; # Added 2026-04-20
    igvm-tooling = throw "'igvm-tooling' has been removed as it is poorly maintained upstream and a dependency has been marked insecure."; # Added 2025-09-03
    ikos = throw "ikos has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
++  image-roll = throw "'image-roll' has been removed as it has been unmaintained upstream since July 2022"; # Added 2026-02-15
+   imagemagick6 = throw "'imagemagick6' was removed because it is outdated. Use 'imagemagick' instead."; # added 2026-02-27
+   imagemagick6_light = throw "'imagemagick6_light' was removed because it is outdated. Use 'imagemagick_light' instead."; # added 2026-02-27
+   imagemagick6Big = throw "'imagemagick6Big' was removed because it is outdated. Use 'imagemagickBig' instead."; # added 2026-02-27
