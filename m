@@ -1,27 +1,15 @@
-From: "GustawXYZ" <GustawXYZ@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brush-splat: Crashes on launch
-Date: Sun, 15 Feb 2026 01:25:55 +0000
-Message-ID: <490540.c3902982972@nixpkgs.nixlore.dev>
-In-Reply-To: <490540@nixpkgs.nixlore.dev>
-References: <490540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: fix CJK fonts by default
+Date: Sun, 15 Feb 2026 01:28:23 +0000
+Message-ID: <490243.merged.1771118903@nixpkgs.nixlore.dev>
+In-Reply-To: <490243@nixpkgs.nixlore.dev>
+References: <490243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490540#issuecomment-3902982972
-X-GitHub-Login: GustawXYZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490243
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This override looks to mitigate this issue:
-```
-(brush-splat.overrideAttrs (oldAttrs: {
-      buildInputs =
-        oldAttrs.buildInputs
-        ++ (with xorg; [
-          libX11
-          libXcursor
-          libXi
-          libXrandr
-        ]);
-    }))
-```
+Merged into master as 5cf29262c2b136fb43ad769e4341b142e44a0c03.
