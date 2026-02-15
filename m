@@ -1,63 +1,49 @@
-From: "diffy" <hello@different-name.dev>
+From: "figuld" <figuld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/uwsm: add desktop entries to displayManager again
-Date: Sun, 15 Feb 2026 16:17:37 +0000
-Message-ID: <490733.patch.2c2802861452@nixpkgs.nixlore.dev>
-In-Reply-To: <490733@nixpkgs.nixlore.dev>
-References: <490733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.5.5-qt6 -> 1.6.4-qt6
+Date: Sun, 15 Feb 2026 16:19:34 +0000
+Message-ID: <490734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490733/commits/2c28028614522765f5e9f62655623e455bce19a2
-X-GitHub-Login: different-name
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490734
+X-GitHub-Login: figuld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/wayland/uwsm.nix | 27 ++++++++++++++-----------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+Package(s) update.Changelog:
+https://github.com/minecraft-linux/mcpelauncher-manifest/releases/tag/v1.6.4-qt6
 
-diff --git a/nixos/modules/programs/wayland/uwsm.nix b/nixos/modules/programs/wayland/uwsm.nix
-index 6216ba2345a1..2ed6a643f39a 100644
---- a/nixos/modules/programs/wayland/uwsm.nix
-+++ b/nixos/modules/programs/wayland/uwsm.nix
-@@ -24,6 +24,19 @@ let
-         passthru.providedSessions = [ "${opts.name}-uwsm" ];
-       };
-     });
-+
-+  desktopEntries = lib.mapAttrsToList (
-+    name: value:
-+    mk_uwsm_desktop_entry {
-+      inherit name;
-+      inherit (value)
-+        prettyName
-+        comment
-+        binPath
-+        extraArgs
-+        ;
-+    }
-+  ) cfg.waylandCompositors;
- in
- {
-   options.programs.uwsm = {
-@@ -126,18 +139,8 @@ in
-       }
- 
-       (lib.mkIf (cfg.waylandCompositors != { }) {
--        environment.systemPackages = lib.mapAttrsToList (
--          name: value:
--          mk_uwsm_desktop_entry {
--            inherit name;
--            inherit (value)
--              prettyName
--              comment
--              binPath
--              extraArgs
--              ;
--          }
--        ) cfg.waylandCompositors;
-+        environment.systemPackages = desktopEntries;
-+        services.displayManager.sessionPackages = desktopEntries;
-       })
-     ]
-   );
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490734
+base-commit: b51ab90b69f7c822a499c09c22db9788b2dcee3f
