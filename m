@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add rtl8852cu driver
-Date: Sun, 15 Feb 2026 14:35:47 +0000
-Message-ID: <489524.c3904563125@nixpkgs.nixlore.dev>
-In-Reply-To: <489524@nixpkgs.nixlore.dev>
-References: <489524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: move NROFF variable into env for structuredAttrs
+Date: Sun, 15 Feb 2026 14:50:42 +0000
+Message-ID: <489375.merged.1771167042@nixpkgs.nixlore.dev>
+In-Reply-To: <489375@nixpkgs.nixlore.dev>
+References: <489375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489524#issuecomment-3904563125
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489375
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unstable also defaults to 6.18 now.
+Merged into master as 91e18d3c384a4c5998e720324425b88f53bbe6e4.
