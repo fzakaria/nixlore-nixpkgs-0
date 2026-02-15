@@ -1,49 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivictpp: 1.3.2 -> 1.3.3-pre2
-Date: Sun, 15 Feb 2026 08:40:41 +0000
-Message-ID: <490600.patch.89e9f6e18152@nixpkgs.nixlore.dev>
-In-Reply-To: <490600@nixpkgs.nixlore.dev>
-References: <490600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openttd: remove redundant zlib.override
+Date: Sun, 15 Feb 2026 08:41:49 +0000
+Message-ID: <490601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490600/commits/89e9f6e18152ac1eebabf048f67418b30d641cd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490601
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivictpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vivictpp/package.nix b/pkgs/by-name/vi/vivictpp/package.nix
-index 8a77dc8faf11..367e916781f4 100644
---- a/pkgs/by-name/vi/vivictpp/package.nix
-+++ b/pkgs/by-name/vi/vivictpp/package.nix
-@@ -21,7 +21,7 @@
- }:
- 
- let
--  version = "1.3.2";
-+  version = "1.3.3-pre2";
-   withSubprojects = stdenv.mkDerivation {
-     pname = "sources-with-subprojects";
-     inherit version;
-@@ -31,7 +31,7 @@ let
-       repo = "vivictpp";
-       tag = "v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-s93tqsXiU7NESI594tmHE/2ymaE68lcaGSOM2GDHPLU=";
-+      hash = "sha256-wVTTpJwDwglqODjW4RygMa+ZiVUJxoorkHMhiBHvDBw=";
-     };
- 
-     nativeBuildInputs = [
-@@ -49,7 +49,7 @@ let
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-RQRlH+wByWRfVyVR/kjjUm9/fLXUupd2yRK80FogzRM=";
-+    outputHash = "sha256-irWdDsZ8K1dg4Y4L3KIqmdi+kYTEjtaelcjN5oVi3aA=";
-   };
- in
- stdenv.mkDerivation {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490601
+base-commit: 11b5b57104baf5a9c6d67e9d2fa89a247e22058d
