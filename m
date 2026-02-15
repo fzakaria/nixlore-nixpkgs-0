@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furtherance: 26.1.1 -> 26.7.0
-Date: Sun, 15 Feb 2026 08:55:00 +0000
-Message-ID: <490603.patch.a46c5ac951e0@nixpkgs.nixlore.dev>
-In-Reply-To: <490603@nixpkgs.nixlore.dev>
-References: <490603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buku: 5.1 -> 5.1.1
+Date: Sun, 15 Feb 2026 08:59:24 +0000
+Message-ID: <490572.c3903824555@nixpkgs.nixlore.dev>
+In-Reply-To: <490572@nixpkgs.nixlore.dev>
+References: <490572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490603/commits/a46c5ac951e0deb6fc2f813c353185d9b690f824
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490572#issuecomment-3903824555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/furtherance/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/fu/furtherance/package.nix b/pkgs/by-name/fu/furtherance/package.nix
-index fc370f63110a..88d16f3e5f46 100644
---- a/pkgs/by-name/fu/furtherance/package.nix
-+++ b/pkgs/by-name/fu/furtherance/package.nix
-@@ -16,16 +16,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "furtherance";
--  version = "26.1.1";
-+  version = "26.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "unobserved-io";
-     repo = "Furtherance";
-     rev = finalAttrs.version;
--    hash = "sha256-VG1Ghhi74tkPU9bgauV98Gp5kVoZJ1cJUqWLWnrUAOU=";
-+    hash = "sha256-UMkFEbLdwZsSJviO29FNmLYLL5/HofhriMptpjSAYuY=";
-   };
- 
--  cargoHash = "sha256-6S0L8FHI5eCTzhxlew35pK7TewMplKKJDaqJdtoYRnM=";
-+  cargoHash = "sha256-fdslQutVEGq1EG+Q8QAYKf9XfoostvHKWZrr4YwEowQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
