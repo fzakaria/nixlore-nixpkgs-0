@@ -1,27 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bilibili: build from source
-Date: Sun, 15 Feb 2026 14:03:40 +0000
-Message-ID: <490383.rc2809337824@nixpkgs.nixlore.dev>
-In-Reply-To: <490383.rc2807914246@nixpkgs.nixlore.dev>
-References: <490383@nixpkgs.nixlore.dev> <490383.rc2807914246@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 14:21:58 +0000
+Message-ID: <490383.r3804908944@nixpkgs.nixlore.dev>
+In-Reply-To: <490383@nixpkgs.nixlore.dev>
+References: <490383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2809337824
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#pullrequestreview-3804908944
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
-> @@ -1,49 +1,145 @@
-> [...]
-> -    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-> -in
-> -stdenv.mkDerivation {
-> +
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "bilibili";
-> -  inherit src version;
-> +  version = "1.17.5-unstable-20260208";
+Diff LGTM. ~~But I still wonder if build that kind of package from source meet nix's guideline.(It's too complex to maintain and meaningless(for me)).~~
 
-1.17.5-3
+UPD: Concerning K900 and dram's opinion in matrix nixpkgs contribution group. This is acceptable if you have enough time maintain it.(so add yourself as maintainer)
