@@ -1,44 +1,59 @@
 From: "imsugeno" <g.tokyo.kazusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kotlin-lsp: init at 261.13587.0
-Date: Sun, 15 Feb 2026 09:33:20 +0000
-Message-ID: <490612.patch.1d3855dad6d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode-extensions.jetbrains.kotlin: init at 261.13587.0
+Date: Sun, 15 Feb 2026 09:33:21 +0000
+Message-ID: <490612.patch.00b101b576b7@nixpkgs.nixlore.dev>
 In-Reply-To: <490612@nixpkgs.nixlore.dev>
 References: <490612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490612/commits/1d3855dad6d198b5974e0ed947df626746bb29ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490612/commits/00b101b576b7decd39d4ed8d6eb847a169efde8c
 X-GitHub-Login: imsugeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Standalone Kotlin Language Server from JetBrains, distributed as a
-platform-specific archive containing JARs and native binaries.
+Official Kotlin Language Server extension for VSCode from JetBrains.
 
-The wrapper script launches the server via openjdk21 with the necessary
---add-opens flags and classpath configuration.
+The extension is downloaded as a platform-specific VSIX from JetBrains'
+CDN. The bundled JRE is removed and replaced with nixpkgs openjdk21 via
+the kotlinLSP.jrePathToRunLsp setting. The server JARs and native
+binaries from the VSIX are kept as-is, matching the classpath layout
+expected by extension.js (server/lib/*).
 
 Supports x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
-
-https://github.com/Kotlin/kotlin-lsp
 ---
- pkgs/by-name/ko/kotlin-lsp/package.nix | 136 +++++++++++++++++++++++++
- 1 file changed, 136 insertions(+)
- create mode 100644 pkgs/by-name/ko/kotlin-lsp/package.nix
+ .../editors/vscode/extensions/default.nix     |  2 +
+ .../extensions/jetbrains.kotlin/default.nix   | 76 +++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
 
-diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c809930bc583..466db6d8914e 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2499,6 +2499,8 @@ let
+         };
+       };
+ 
++      jetbrains.kotlin = callPackage ./jetbrains.kotlin { };
++
+       jetmartin.bats = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "bats";
+diff --git a/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
 new file mode 100644
-index 000000000000..9fc6427171f5
+index 000000000000..077d0a623f23
 --- /dev/null
-+++ b/pkgs/by-name/ko/kotlin-lsp/package.nix
-@@ -0,0 +1,136 @@
++++ b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchzip,
++  fetchurl,
++  vscode-utils,
++  jq,
++  moreutils,
 +  openjdk21,
-+  makeWrapper,
-+  autoPatchelfHook,
 +}:
 +
 +let
@@ -47,19 +62,19 @@ index 000000000000..9fc6427171f5
 +  sources = {
 +    "x86_64-linux" = {
 +      platform = "linux-x64";
-+      hash = "sha256-EweSqy30NJuxvlJup78O+e+JOkzvUdb6DshqAy1j9jE=";
++      hash = "sha256-awQsgq1njVvdaF4RX4tEMa+LXi4MRd3MWlc424ePX7w=";
 +    };
 +    "aarch64-linux" = {
 +      platform = "linux-aarch64";
-+      hash = "sha256-MhHEYHBctaDH9JVkN/guDCG1if9Bip1aP3n+JkvHCvA=";
++      hash = "sha256-3b1ewCH3rCkAH2hqJKwcUgJ3VPQzoVBNKl9Br6PiChA=";
 +    };
 +    "x86_64-darwin" = {
 +      platform = "mac-x64";
-+      hash = "sha256-zMuUcahT1IiCT1NTrMCIzUNM0U6U3zaBkJtbGrzF7I8=";
++      hash = "sha256-Ziwu7roFZmWMXIJX5fGP4eMsRYhJ6AnchCZZ/zpZaPY=";
 +    };
 +    "aarch64-darwin" = {
 +      platform = "mac-aarch64";
-+      hash = "sha256-zwlzVt3KYN0OXKr6sI9XSijXSbTImomSTGRGa+3zCK8=";
++      hash = "sha256-PheDfIJ9Eya5BQck84x43VDImi7yRleW84Eebcsfma0=";
 +    };
 +  };
 +
@@ -67,99 +82,38 @@ index 000000000000..9fc6427171f5
 +    sources.${stdenv.hostPlatform.system}
 +      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 +in
-+stdenv.mkDerivation {
-+  pname = "kotlin-lsp";
++vscode-utils.buildVscodeExtension {
++  pname = "kotlin";
 +  inherit version;
-+
-+  src = fetchzip {
-+    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${version}/kotlin-lsp-${version}-${source.platform}.zip";
++  src = fetchurl {
++    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${version}/kotlin-lsp-${version}-${source.platform}.vsix";
 +    inherit (source) hash;
-+    stripRoot = false;
 +  };
-+
-+  dontBuild = true;
++  vscodeExtPublisher = "JetBrains";
++  vscodeExtName = "kotlin";
++  vscodeExtUniqueId = "JetBrains.kotlin";
 +
 +  nativeBuildInputs = [
-+    makeWrapper
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    stdenv.cc.cc.lib
++    jq
++    moreutils
 +  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  postInstall = ''
++    cd "$out/$installPrefix"
++    jq '.contributes.configuration |= map(
++      if .properties."kotlinLSP.jrePathToRunLsp" then
++        .properties."kotlinLSP.jrePathToRunLsp".default = "${openjdk21}"
++      else . end
++    )' package.json | sponge package.json
 +
-+    mkdir -p $out/lib/kotlin-lsp
-+    cp -r lib/* $out/lib/kotlin-lsp/
-+    cp -r native $out/lib/kotlin-lsp/
-+
-+    mkdir -p $out/bin
-+    makeWrapper ${openjdk21}/bin/java $out/bin/kotlin-lsp \
-+      --add-flags "--add-opens java.base/java.io=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.lang=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.lang.ref=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.lang.reflect=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.net=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.nio=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.nio.charset=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.text=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.time=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.util=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.util.concurrent=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/jdk.internal.vm=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/sun.net.dns=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/sun.nio.ch=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/sun.nio.fs=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/sun.security.ssl=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.base/sun.security.util=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/com.apple.eawt=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/com.apple.eawt.event=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/com.apple.laf=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/com.sun.java.swing=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/com.sun.java.swing.plaf.gtk=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/java.awt=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/java.awt.dnd.peer=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/java.awt.event=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/java.awt.font=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/java.awt.image=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/java.awt.peer=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/javax.swing=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/javax.swing.plaf.basic=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/javax.swing.text=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/javax.swing.text.html=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.awt=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.awt.X11=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.awt.datatransfer=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.awt.image=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.awt.windows=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.font=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.java2d=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.lwawt=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.lwawt.macosx=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.desktop/sun.swing=ALL-UNNAMED" \
-+      --add-flags "--add-opens java.management/sun.management=ALL-UNNAMED" \
-+      --add-flags "--add-opens jdk.attach/sun.tools.attach=ALL-UNNAMED" \
-+      --add-flags "--add-opens jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" \
-+      --add-flags "--add-opens jdk.internal.jvmstat/sun.jvmstat.monitor=ALL-UNNAMED" \
-+      --add-flags "--add-opens jdk.jdi/com.sun.tools.jdi=ALL-UNNAMED" \
-+      --add-flags "--enable-native-access=ALL-UNNAMED" \
-+      --add-flags "-Djdk.lang.Process.launchMechanism=FORK" \
-+      --add-flags "-Djava.awt.headless=true" \
-+      --add-flags "-Djava.library.path='$out/lib/kotlin-lsp/native'" \
-+      --add-flags "-cp '$out/lib/kotlin-lsp/*'" \
-+      --add-flags "com.jetbrains.ls.kotlinLsp.KotlinLspServerKt"
-+
-+    runHook postInstall
++    # Remove bundled JRE (using nixpkgs openjdk21 instead)
++    rm -rf server/jre
 +  '';
 +
 +  meta = {
-+    description = "Official Kotlin Language Server from JetBrains (pre-alpha)";
++    description = "Official Kotlin Language Server extension for VSCode from JetBrains";
 +    homepage = "https://github.com/Kotlin/kotlin-lsp";
 +    license = lib.licenses.asl20;
-+    mainProgram = "kotlin-lsp";
 +    sourceProvenance = with lib.sourceTypes; [
 +      binaryBytecode
 +      binaryNativeCode
