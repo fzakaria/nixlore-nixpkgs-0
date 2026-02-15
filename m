@@ -1,84 +1,92 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] autosuspend: generate doc and man
-Date: Sun, 15 Feb 2026 22:58:21 +0000
-Message-ID: <490855.patch.3b636d180f30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.autosuspend: init
+Date: Sun, 15 Feb 2026 22:58:22 +0000
+Message-ID: <490855.patch.33befa88a13a@nixpkgs.nixlore.dev>
 In-Reply-To: <490855@nixpkgs.nixlore.dev>
 References: <490855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490855/commits/3b636d180f30008b969a18cea38461aff1fc6b27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490855/commits/33befa88a13a7529f5cf75addd2b255bd7482103
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autosuspend/package.nix | 34 +++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ nixos/tests/all-tests.nix               |  1 +
+ nixos/tests/autosuspend.nix             | 30 +++++++++++++++++++++++++
+ pkgs/by-name/au/autosuspend/package.nix |  5 +++++
+ 3 files changed, 36 insertions(+)
+ create mode 100644 nixos/tests/autosuspend.nix
 
-diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
-index f6dd6ed15447..f03d0d0e9de0 100644
---- a/pkgs/by-name/au/autosuspend/package.nix
-+++ b/pkgs/by-name/au/autosuspend/package.nix
-@@ -3,6 +3,9 @@
-   dbus,
-   fetchFromGitHub,
-   python3,
-+  sphinxHook,
-+  withDocs ? true,
-+  withMan ? true,
- }:
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-@@ -10,6 +13,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   version = "10.0.0";
-   pyproject = true;
- 
-+  outputs = [
-+    "out"
-+  ]
-+  ++ lib.optionals withDocs [ "doc" ]
-+  ++ lib.optionals withMan [ "man" ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0ad508dd87ec..3432558f8afd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -257,6 +257,7 @@ in
+   authelia = runTest ./authelia.nix;
+   auto-cpufreq = runTest ./auto-cpufreq.nix;
+   autobrr = runTest ./autobrr.nix;
++  autosuspend = runTest ./autosuspend.nix;
+   avahi = runTest {
+     imports = [ ./avahi.nix ];
+     _module.args.networkd = false;
+diff --git a/nixos/tests/autosuspend.nix b/nixos/tests/autosuspend.nix
+new file mode 100644
+index 000000000000..ef78e3215dc8
+--- /dev/null
++++ b/nixos/tests/autosuspend.nix
+@@ -0,0 +1,30 @@
++{ lib, pkgs, ... }:
 +
-   src = fetchFromGitHub {
-     owner = "languitar";
-     repo = "autosuspend";
-@@ -17,6 +26,21 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-o9Jpb4i2/SJ3s3h5sclNjpaN/UFk1YbpPf7b3rGXLRg=";
-   };
- 
-+  postPatch = ''
-+    # This mapping triggers network access on docs generation
-+    substituteInPlace doc/source/conf.py \
-+      --replace-fail 'intersphinx_mapping' '# intersphinx_mapping'
-+  '';
++{
++  name = "autosuspend";
++  meta.maintainers = [ lib.maintainers.anthonyroussel ];
 +
-+  nativeBuildInputs = lib.optionals (withDocs || withMan) (
-+    [
-+      sphinxHook
-+    ]
-+    ++ finalAttrs.passthru.optional-dependencies.docs
-+  );
++  nodes = {
++    machine = {
++      services.autosuspend = {
++        enable = true;
 +
-+  sphinxBuilders = lib.optionals withDocs [ "html" ] ++ lib.optionals withMan [ "man" ];
++        settings = {
++          interval = 5;
++          idle_time = 5;
++          suspend_cmd = "${pkgs.coreutils}/bin/touch /tmp/suspended";
++        };
 +
-   build-system = with python3.pkgs; [
-     setuptools
-   ];
-@@ -36,6 +60,16 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     tzlocal
-   ];
- 
-+  optional-dependencies = {
-+    docs = with python3.pkgs; [
-+      furo
-+      recommonmark
-+      sphinx-autodoc-typehints
-+      sphinx-issues
-+      sphinxcontrib-plantuml
-+    ];
++        # Return exit code 1 to trigger suspend
++        checks.ExternalCommand.command = "exit 1";
++      };
++    };
 +  };
 +
-   nativeCheckInputs = with python3.pkgs; [
-     dbus
-     freezegun
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("autosuspend.service")
++    machine.wait_for_file("/tmp/suspended")
++  '';
++}
+diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
+index f03d0d0e9de0..bc8dfbc8a694 100644
+--- a/pkgs/by-name/au/autosuspend/package.nix
++++ b/pkgs/by-name/au/autosuspend/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   dbus,
+   fetchFromGitHub,
++  nixosTests,
+   python3,
+   sphinxHook,
+   withDocs ? true,
+@@ -87,6 +88,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "test_multiple_sessions"
+   ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) autosuspend;
++  };
++
+   meta = {
+     description = "Daemon to automatically suspend and wake up a system";
+     homepage = "https://autosuspend.readthedocs.io";
