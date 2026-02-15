@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthingtray: use cmake helpers
-Date: Sun, 15 Feb 2026 07:56:15 +0000
-Message-ID: <490339.rc2808750756@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 08:15:59 +0000
+Message-ID: <490339.rc2808784149@nixpkgs.nixlore.dev>
 In-Reply-To: <490339.rc2807667410@nixpkgs.nixlore.dev>
 References: <490339@nixpkgs.nixlore.dev> <490339.rc2807667410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490339#discussion_r2808750756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490339#discussion_r2808784149
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.cmakeFeature "KF_PACKAGE_PREFIX" "KF${lib.versions.major kdePackages.qtbase.version}")
 > +    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
 
-What would be the point of building the tests but not running them?
+An alternative solution is to do `(finalAttrs.doCheck or true)`. This way when tests are explicitly disabled, they will not be built either.
