@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Roundcube_Webmail_before_1.5.13_and_1.6_before_1.6.13_allow?= =?utf-8?q?s_Cascading_=E2=80=A6?=
-Date: Sun, 15 Feb 2026 14:10:59 +0000
-Message-ID: <490679.closed.1771164659@nixpkgs.nixlore.dev>
-In-Reply-To: <490679@nixpkgs.nixlore.dev>
-References: <490679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furtherance: 26.1.1 -> 26.7.0
+Date: Sun, 15 Feb 2026 14:11:22 +0000
+Message-ID: <490603.r3804890744@nixpkgs.nixlore.dev>
+In-Reply-To: <490603@nixpkgs.nixlore.dev>
+References: <490603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490679
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490603#pullrequestreview-3804890744
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: locnide <locnide@users.noreply.github.com>
