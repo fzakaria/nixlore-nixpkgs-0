@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl*: move CXX and CXXCPP into env for structuredAttrs
-Date: Sun, 15 Feb 2026 19:53:03 +0000
-Message-ID: <490794.r3805423673@nixpkgs.nixlore.dev>
-In-Reply-To: <490794@nixpkgs.nixlore.dev>
-References: <490794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1297 -> 1.0.1316
+Date: Sun, 15 Feb 2026 19:55:23 +0000
+Message-ID: <490809.r3805426544@nixpkgs.nixlore.dev>
+In-Reply-To: <490809@nixpkgs.nixlore.dev>
+References: <490809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490794#pullrequestreview-3805423673
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490809#pullrequestreview-3805426544
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
