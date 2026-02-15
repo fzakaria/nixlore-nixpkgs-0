@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.brax: 0.14.0 -> 0.14.1
-Date: Sun, 15 Feb 2026 21:31:20 +0000
-Message-ID: <490835.patch.8f834562d808@nixpkgs.nixlore.dev>
-In-Reply-To: <490835@nixpkgs.nixlore.dev>
-References: <490835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: drop packages unmaintained upstream
+Date: Sun, 15 Feb 2026 21:31:40 +0000
+Message-ID: <490832.c3905221512@nixpkgs.nixlore.dev>
+In-Reply-To: <490832@nixpkgs.nixlore.dev>
+References: <490832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490835/commits/8f834562d808c06d892b2b9adbc107453918d933
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832#issuecomment-3905221512
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/brax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/brax/default.nix b/pkgs/development/python-modules/brax/default.nix
-index f5089aa16ece..ceb98d36be79 100644
---- a/pkgs/development/python-modules/brax/default.nix
-+++ b/pkgs/development/python-modules/brax/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage rec {
-   pname = "brax";
--  version = "0.14.0";
-+  version = "0.14.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "brax";
-     tag = "v${version}";
--    hash = "sha256-CkRXEYtlP8IhEZ7lVnpxlwiyLdICAfILwHfRUfuub08=";
-+    hash = "sha256-08t5hYG9aAY1Adp2QO9vmkcH0fH09Dr213pfvdhAaGY=";
-   };
- 
-   build-system = [
+Hm... Most of them are not very used much and security could be a concern here :shrug: 
+There is no real policy for removing old packages but I don't think we got much out of keeping packages that aren't maintained in `nixpkgs` + `upstream` and aren't getting used.
