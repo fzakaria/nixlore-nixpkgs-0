@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.exoscale_exoscale: 0.67.2 -> 0.68.0
+Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.39.0 -> 1.39.1
 Date: Sun, 15 Feb 2026 22:48:09 +0000
-Message-ID: <490683.merged.1771195689@nixpkgs.nixlore.dev>
-In-Reply-To: <490683@nixpkgs.nixlore.dev>
-References: <490683@nixpkgs.nixlore.dev>
+Message-ID: <490760.merged.1771195689@nixpkgs.nixlore.dev>
+In-Reply-To: <490760@nixpkgs.nixlore.dev>
+References: <490760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490760
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ae629ca0669c6131409f7df53958bd8c819de54.
+Merged into master as ba707b07a6cd72ef4d5f94285f8fe08cfd97d91d.
