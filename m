@@ -1,49 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare-signal: 0.18.1 -> 0.18.3
-Date: Sun, 15 Feb 2026 17:51:30 +0000
-Message-ID: <490766.patch.7d49ee1c1a81@nixpkgs.nixlore.dev>
-In-Reply-To: <490766@nixpkgs.nixlore.dev>
-References: <490766@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.18.0_=E2=86=92_1.19.0?=
+Date: Sun, 15 Feb 2026 17:53:54 +0000
+Message-ID: <490764.c3904911518@nixpkgs.nixlore.dev>
+In-Reply-To: <490764@nixpkgs.nixlore.dev>
+References: <490764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490766/commits/7d49ee1c1a810bec6c7c6ad202ee9e9a1d5f8ffe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490764#issuecomment-3904911518
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.18.1...0.18.3
+## `nixpkgs-review` result
 
-Changelog: https://gitlab.com/schmiddi-on-mobile/flare/-/blob/0.18.3/CHANGELOG.md
-(cherry picked from commit 6ce5b9040da15cc74871d8a18559b48874d60587)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490764`
+Commit: [`aea0a8b93aad309bb86319b921f1335dab86228c`](https://github.com/NixOS/nixpkgs/commit/aea0a8b93aad309bb86319b921f1335dab86228c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aea0a8b93aad309bb86319b921f1335dab86228c..pull/490764/head))
+Merge: [`d37e3688b164b8df84478633baf1b3bc05776195`](https://github.com/NixOS/nixpkgs/commit/d37e3688b164b8df84478633baf1b3bc05776195)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22040169999
+
 ---
- pkgs/by-name/fl/flare-signal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fl/flare-signal/package.nix b/pkgs/by-name/fl/flare-signal/package.nix
-index d0af3557304e..e7237fb2869e 100644
---- a/pkgs/by-name/fl/flare-signal/package.nix
-+++ b/pkgs/by-name/fl/flare-signal/package.nix
-@@ -23,19 +23,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare";
--  version = "0.18.1";
-+  version = "0.18.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.com";
-     owner = "schmiddi-on-mobile";
-     repo = "flare";
-     tag = finalAttrs.version;
--    hash = "sha256-BJAmIdkJhyfZRQLUZp34c5reuBleXWpmFJhNMFYTEXw=";
-+    hash = "sha256-+25nDG/xw82Iv6gGYWmGHUBf4CbTLBTzrOqKdrCFIMQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-MD7YPO3q2WlFgAacvPHtj6UTnFogbC6T62mNic5955w=";
-+    hash = "sha256-nY+rxWzZJoQRB+Pn4yjof+fCcI2GU2+QFCN73kgRLZ0=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- osmium-tool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmium-tool
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osmium-tool
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osmium-tool
