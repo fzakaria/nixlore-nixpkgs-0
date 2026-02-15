@@ -1,33 +1,54 @@
 From: "zitongcharliedeng" <zitongcharliedeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surge-xt: install desktop files and icons
-Date: Sun, 15 Feb 2026 19:20:27 +0000
-Message-ID: <490795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surge-xt: install desktop files and icons
+Date: Sun, 15 Feb 2026 19:20:28 +0000
+Message-ID: <490795.patch.4a50a2d0242d@nixpkgs.nixlore.dev>
+In-Reply-To: <490795@nixpkgs.nixlore.dev>
+References: <490795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490795/commits/4a50a2d0242dd4fe981da3c8ffdc20262fe9a459
 X-GitHub-Login: zitongcharliedeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+The upstream source tree ships .desktop files and SVG icons in
+scripts/installer_linux/assets/ but they were never installed.
 
-The upstream source tree ships `.desktop` files and SVG icons in `scripts/installer_linux/assets/` but they were never installed by the derivation. This means the standalone application doesn't appear in application launchers.
+This adds a postInstall phase (gated on buildStandalone) that:
+- Installs Surge-XT.desktop and Surge-XT-FX.desktop
+- Patches their Exec paths from /usr/bin to the store path
+- Installs scalable SVG icons for both applications
 
-This adds a `postInstall` phase (gated on `buildStandalone`) that:
-- Installs `Surge-XT.desktop` and `Surge-XT-FX.desktop` from the source tree
-- Patches their `Exec` paths from `/usr/bin` to the nix store path
-- Installs scalable SVG icons (`surge-xt.svg`, `surge-xt-fx.svg`) into the hicolor icon theme
-
-## Things done
-
-- [x] Built on my machine and tested
-- [x] Tested with `buildStandalone = false` (postInstall is skipped)
-- [x] Checked formatting with `nixfmt`
-- [x] This is a non-breaking addition (no rebuild of dependent packages)
-
-cc @magnetophon @mrtnvgr
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490795
-base-commit: 38f36dd24fe8bc36f0b0aefd103c4a730538a6fc
+ pkgs/by-name/su/surge-xt/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/su/surge-xt/package.nix b/pkgs/by-name/su/surge-xt/package.nix
+index 3a2e22cb5574..b00f3d86ca19 100644
+--- a/pkgs/by-name/su/surge-xt/package.nix
++++ b/pkgs/by-name/su/surge-xt/package.nix
+@@ -85,6 +85,22 @@ stdenv.mkDerivation (finalAttrs: {
+     "-lXrandr"
+   ];
+ 
++  postInstall = lib.optionalString buildStandalone ''
++    install -Dm644 -t $out/share/applications \
++      $src/scripts/installer_linux/assets/applications/Surge-XT.desktop \
++      $src/scripts/installer_linux/assets/applications/Surge-XT-FX.desktop
++
++    substituteInPlace $out/share/applications/Surge-XT.desktop \
++      --replace-fail '"/usr/bin/Surge XT"' "\"$out/bin/Surge XT\""
++    substituteInPlace $out/share/applications/Surge-XT-FX.desktop \
++      --replace-fail '"/usr/bin/Surge XT Effects"' "\"$out/bin/Surge XT Effects\""
++
++    install -Dm644 $src/scripts/installer_linux/assets/icons/scalable/apps/surge-xt.svg \
++      $out/share/icons/hicolor/scalable/apps/surge-xt.svg
++    install -Dm644 $src/scripts/installer_linux/assets/icons/scalable/apps/surge-xt-fx.svg \
++      $out/share/icons/hicolor/scalable/apps/surge-xt-fx.svg
++  '';
++
+   passthru = {
+     rev-prefix = "release_xt_";
+     updateScript = gitUpdater {
