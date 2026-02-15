@@ -1,88 +1,63 @@
-From: "Anthony J Mirabella" <a9@aneurysm9.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dtk: init at 0-unstable-2020-05-28
-Date: Sun, 15 Feb 2026 08:06:02 +0000
-Message-ID: <490598.patch.3603f124fcd0@nixpkgs.nixlore.dev>
-In-Reply-To: <490598@nixpkgs.nixlore.dev>
-References: <490598@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ente-auth_4.4.12_=E2=86=92_4.4.17?=
+Date: Sun, 15 Feb 2026 08:10:31 +0000
+Message-ID: <490599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490598/commits/3603f124fcd0934fa30848788241d8e42abe6fc1
-X-GitHub-Login: Aneurysm9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490599
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anthony J Mirabella <a9@aneurysm9.com>
----
- pkgs/by-name/dt/dtk/package.nix | 62 +++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/dt/dtk/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/dt/dtk/package.nix b/pkgs/by-name/dt/dtk/package.nix
-new file mode 100644
-index 000000000000..54e1ca7c0de4
---- /dev/null
-+++ b/pkgs/by-name/dt/dtk/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  perl,
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "dtk";
-+  version = "0-unstable-2020-05-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "synacor";
-+    repo = "dtk";
-+    rev = "8d0e8707762bf36181db506da383cf4b44fa074a";
-+    hash = "sha256-pzYsz2oJRZMA+81h8j+poBkTmkTVVFanwLG3Ll0RcVQ=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [
-+    (perl.withPackages (ps: [ ps.TimeDate ]))
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 dtk $out/bin/dtk
-+
-+    mkdir -p $out/libexec/dtk-modules/parse-formats
-+    for f in modules/*; do
-+      [ -f "$f" ] && install -m755 "$f" $out/libexec/dtk-modules/
-+    done
-+    for f in modules/parse-formats/*; do
-+      [ -f "$f" ] && install -m755 "$f" $out/libexec/dtk-modules/parse-formats/
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/dtk \
-+      --prefix DTK_MODPATH : $out/libexec/dtk-modules
-+    for f in $out/libexec/dtk-modules/*; do
-+      [ -f "$f" ] && wrapProgram "$f"
-+    done
-+    for f in $out/libexec/dtk-modules/parse-formats/*; do
-+      [ -f "$f" ] && wrapProgram "$f"
-+    done
-+  '';
-+
-+  meta = {
-+    description = "Suite of command-line tools for parsing, analyzing, and visualizing logs and datasets";
-+    homepage = "https://github.com/synacor/dtk";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+    mainProgram = "dtk";
-+    maintainers = with lib.maintainers; [ Aneurysm9 ];
-+  };
-+}
+- Unstable (26.05)
+
+### Package name
+
+ente-auth
+
+### Upstream version
+
+4.4.17
+
+### Nixpkgs version
+
+4.4.12
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@niklaskorz 
+@schnow265 
+@zi3m5f 
+@gepbird 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490599
