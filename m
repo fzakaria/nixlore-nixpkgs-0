@@ -1,98 +1,85 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] hmm: drop
-Date: Sun, 15 Feb 2026 21:22:42 +0000
-Message-ID: <490832.patch.89500e8a15df@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] icebreaker: drop
+Date: Sun, 15 Feb 2026 21:22:43 +0000
+Message-ID: <490832.patch.09ebf1f38d4a@nixpkgs.nixlore.dev>
 In-Reply-To: <490832@nixpkgs.nixlore.dev>
 References: <490832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832/commits/89500e8a15dfaa733dc976987d0e423f13127dbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832/commits/09ebf1f38d4aeea4432515d347c8337fc2bf7f69
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hm/hmm/package.nix               | 36 -------------------
- pkgs/by-name/hm/hmm/rustc-serialize-fix.patch | 16 ---------
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 pkgs/by-name/hm/hmm/package.nix
- delete mode 100644 pkgs/by-name/hm/hmm/rustc-serialize-fix.patch
+ pkgs/by-name/ic/icebreaker/package.nix | 47 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/ic/icebreaker/package.nix
 
-diff --git a/pkgs/by-name/hm/hmm/package.nix b/pkgs/by-name/hm/hmm/package.nix
+diff --git a/pkgs/by-name/ic/icebreaker/package.nix b/pkgs/by-name/ic/icebreaker/package.nix
 deleted file mode 100644
-index 72e1ed0e5bb9..000000000000
---- a/pkgs/by-name/hm/hmm/package.nix
+index 2db2493c0b15..000000000000
+--- a/pkgs/by-name/ic/icebreaker/package.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,47 +0,0 @@
 -{
 -  lib,
--  rustPlatform,
--  fetchCrate,
--  perl,
--  writableTmpDirAsHomeHook,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  makeBinaryWrapper,
 -}:
 -
--rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "hmm";
--  version = "0.6.0";
+-buildGoModule {
+-  pname = "icebreaker";
+-  version = "0-unstable-2023-08-13";
 -
--  src = fetchCrate {
--    pname = "hmmcli";
--    inherit (finalAttrs) version;
--    hash = "sha256-WPePzqZ2iGeJ7kzTj8eg7q1JEjw91WY7gViJJ46SLRY=";
+-  src = fetchFromGitHub {
+-    owner = "jonhoo";
+-    repo = "icebreaker";
+-    rev = "71fe0679fcf82ccf458b47585cda09f3ef213155";
+-    hash = "sha256-d8x4Q4ZT0qrKWEIRbYVOUjhnkJWOgY0ct/+cjaSh7SU=";
 -  };
 -
--  cargoHash = "sha256-wyuV+jWY7w4VDn314yRkqmeqgRijPb+XgmUiy73U3Zc=";
+-  proxyVendor = true;
+-  vendorHash = "sha256-A0jNy8cUKpfAqocgjdYU7LB4EgIr9tiOCyEaXGQl8TM=";
 -
--  nativeCheckInputs = [
--    perl
--    writableTmpDirAsHomeHook
+-  nativeBuildInputs = [
+-    makeBinaryWrapper
 -  ];
--  # FIXME: remove patch when upstream version of rustc-serialize is updated
--  # https://github.com/NixOS/nixpkgs/pull/310673
--  cargoPatches = [ ./rustc-serialize-fix.patch ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/share
+-    cp -r static templates $out/share
+-
+-    wrapProgram $out/bin/icebreaker \
+-      --chdir $out/share \
+-      --set-default GIN_MODE release
+-  '';
 -
 -  meta = {
--    description = "Small command-line note-taking app";
--    homepage = "https://github.com/samwho/hmm";
--    changelog = "https://github.com/samwho/hmm/releases/tag/v${finalAttrs.version}";
+-    description = "Web app that allows students to ask real-time, anonymous questions during class";
+-    homepage = "https://github.com/jonhoo/icebreaker";
 -    license = lib.licenses.mit;
 -    maintainers = [ ];
+-    mainProgram = "icebreaker";
 -  };
--})
-diff --git a/pkgs/by-name/hm/hmm/rustc-serialize-fix.patch b/pkgs/by-name/hm/hmm/rustc-serialize-fix.patch
-deleted file mode 100644
-index 8d0327e8a457..000000000000
---- a/pkgs/by-name/hm/hmm/rustc-serialize-fix.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/Cargo.lock b/Cargo.lock
--index b1cc23695b30..ffdeb1c90618 100644
----- a/Cargo.lock
--+++ b/Cargo.lock
--@@ -996,9 +996,9 @@ dependencies = [
-- 
-- [[package]]
-- name = "rustc-serialize"
---version = "0.3.24"
--+version = "0.3.25"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
---checksum = "dcf128d1287d2ea9d80910b5f1120d0b8eede3fbf1abe91c40d39ea7d51e6fda"
--+checksum = "fe834bc780604f4674073badbad26d7219cadfb4a2275802db12cbae17498401"
-- 
-- [[package]]
-- name = "rustix"
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 366201636d45..c979e7345779 100644
+index c979e7345779..e089aa5940da 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -971,6 +971,7 @@ mapAliases {
-   highlight-assertions = throw "'highlight-assertions' has been removed as it has been unmaintained upstream since March 2023"; # Added 2026-02-15
-   himitsu-firefox = throw "himitsu-firefox has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
-   hiPrio = warnAlias "'hiPrio' has been removed from pkgs, use `lib.hiPrio` instead" lib.hiPrio; # Added 2025-10-30
-+  hmm = throw "'hmm' has been removed as it has been unmaintained upstream since June 2023"; # Added 2026-02-15
-   hobbes = throw "hobbes has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-20
-   hop = throw "'hop' has been removed due to lack of maintenance"; # Added 2025-11-08
-   hors = throw "'hors' has been removed due to being unmaintained upstream"; # Added 2026-05-04
+@@ -990,6 +990,7 @@ mapAliases {
+   i3-gaps = throw "'i3-gaps' has been renamed to/replaced by 'i3'"; # Converted to throw 2025-10-27
+   i3lock-pixeled = throw "'i3lock-pixeled' has been unmaintained for several years now."; # Converted to throw 2026-01-24
+   ibm-sw-tpm2 = throw "ibm-sw-tpm2 has been removed, as it was broken"; # Added 2025-08-25
++  icebreaker = throw "'icebreaker' has been removed as it has been unmaintained upstream since August 2023"; # Added 2026-02-15
+   icu69 = throw "ICU 69 has been removed as it is obsolete and no longer used by anything in Nixpkgs"; # Added 2026-04-20
+   igvm-tooling = throw "'igvm-tooling' has been removed as it is poorly maintained upstream and a dependency has been marked insecure."; # Added 2025-09-03
+   ikos = throw "ikos has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
