@@ -1,48 +1,36 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvpx: patch includedir in pkg-config module
-Date: Sun, 15 Feb 2026 18:07:08 +0000
-Message-ID: <490770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvpx: patch includedir in pkg-config module
+Date: Sun, 15 Feb 2026 18:07:09 +0000
+Message-ID: <490770.patch.5df593d64c92@nixpkgs.nixlore.dev>
+In-Reply-To: <490770@nixpkgs.nixlore.dev>
+References: <490770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490770/commits/5df593d64c92bcf58e2d5415d679d282134e1d44
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make no difference at the moment because it's done in the fixup phase by the global hook which I'm intending to remove.
+This should make no difference at the moment because it's done in the
+fixup phase by the global hook which I'm intending to remove.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490770
-base-commit: 0388684a71ede1217ad2956cbc607cb72165fd49
+ pkgs/by-name/li/libvpx/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
+index 68f4dba31644..68c9fddac671 100644
+--- a/pkgs/by-name/li/libvpx/package.nix
++++ b/pkgs/by-name/li/libvpx/package.nix
+@@ -159,6 +159,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace "check_add_cflags -Wparentheses-equality" "" \
+       --replace "check_add_cflags -Wunreachable-code-loop-increment" "" \
+       --replace "check_cflags -Wshorten-64-to-32 && add_cflags_only -Wshorten-64-to-32" ""
++
++    substituteInPlace libs.mk \
++      --replace-fail 'includedir=$''${prefix}' 'includedir=${placeholder "dev"}'
+   '';
+ 
+   outputs = [
