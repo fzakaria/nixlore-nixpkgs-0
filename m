@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csso-cli: 4.0.2 -> 5.0.5
-Date: Sun, 15 Feb 2026 13:16:50 +0000
-Message-ID: <490658.patch.9939b5f53241@nixpkgs.nixlore.dev>
-In-Reply-To: <490658@nixpkgs.nixlore.dev>
-References: <490658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: 4.4.1 -> 4.4.2
+Date: Sun, 15 Feb 2026 13:18:49 +0000
+Message-ID: <490657.c3904434831@nixpkgs.nixlore.dev>
+In-Reply-To: <490657@nixpkgs.nixlore.dev>
+References: <490657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490658/commits/9939b5f5324188477083c4b4474bba5b20fa874c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490657#issuecomment-3904434831
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csso-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cs/csso-cli/package.nix b/pkgs/by-name/cs/csso-cli/package.nix
-index 45ef023cbe9c..0127b57bde2d 100644
---- a/pkgs/by-name/cs/csso-cli/package.nix
-+++ b/pkgs/by-name/cs/csso-cli/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "csso-cli";
--  version = "4.0.2";
-+  version = "5.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "css";
-     repo = "csso";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uPjRSBOFEl55gyObKEZMXGQ6eaQ3tBB48k5JgLGrbTw=";
-+    hash = "sha256-EXdPgmqq35+8HWX0WcZsZF/XCDjFEAEStr36kwoWnWY=";
-   };
- 
--  npmDepsHash = "sha256-rGqj1vCswUfAQwM1Lk1qCWgUfzeefBONHeEn0NusOoc=";
-+  npmDepsHash = "sha256-TMwQjk/LN1jlP9Mh5UsO0X19f4wEBhz6Wnha6NdqyNA=";
- 
-   dontNpmBuild = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490657 -a zipline.tests`
+Commit: [`ce95f3aea90f593b679d4729a08a9260e727fc89`](https://github.com/NixOS/nixpkgs/commit/ce95f3aea90f593b679d4729a08a9260e727fc89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce95f3aea90f593b679d4729a08a9260e727fc89..pull/490657/head))
+Merge: [`ca74009a2f9a48663b16a1af7401ddfeb4f69feb`](https://github.com/NixOS/nixpkgs/commit/ca74009a2f9a48663b16a1af7401ddfeb4f69feb)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/22036250866
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-490657-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/6vab19759kpan4ah0p7i6lr5bk61crn8-zipline-4.4.2 \
+  /nix/store/crppkdkrh4144fznw48ca36nmgnksp04-vm-test-run-zipline
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-490657-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/s1d2w2989aghvmvycyn55316i9d0c2il-zipline-4.4.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zipline
+- zipline.tests.zipline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zipline
+
+  :grey_question: 1 package not supported by the current system:
+
+- zipline.tests.zipline
