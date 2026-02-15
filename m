@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "weegs710" <weegs710@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copyparty: 1.20.6 -> 1.20.7
-Date: Sun, 15 Feb 2026 16:12:58 +0000
-Message-ID: <490731.patch.bd1f58adb91b@nixpkgs.nixlore.dev>
-In-Reply-To: <490731@nixpkgs.nixlore.dev>
-References: <490731@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_flow-control_0.6.0_=E2=86=92_0.7.2?=
+Date: Sun, 15 Feb 2026 16:15:13 +0000
+Message-ID: <490732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490731/commits/bd1f58adb91bf8939bf2aa9525eb31af5c74b36a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490732
+X-GitHub-Login: weegs710
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copyparty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/copyparty/package.nix b/pkgs/by-name/co/copyparty/package.nix
-index 1aabd4802e6d..63d9f3a4f872 100644
---- a/pkgs/by-name/co/copyparty/package.nix
-+++ b/pkgs/by-name/co/copyparty/package.nix
-@@ -71,11 +71,11 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "copyparty${nameSuffix}";
--  version = "1.20.6";
-+  version = "1.20.7";
- 
-   src = fetchurl {
-     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
--    hash = "sha256-wWVuB6D9SZg7scqpPF1elRmooItdheZb7z7qdhrQbTA=";
-+    hash = "sha256-oFrgImxhcVUdCvDo27u/bWwy+hnsBkRrX1ZybczhuMQ=";
-   };
- 
-   pyproject = true;
+- Unstable (26.05)
+
+### Package name
+
+flow-control
+
+### Upstream version
+
+0.7.2
+
+### Nixpkgs version
+
+0.6.0
+
+### Changelog
+
+https://github.com/neurocyte/flow/releases/tag/v0.7.2
+
+### Additional context
+
+@genga898 the 0.7.2 release adds a lot of new functionality such as in-line suggestions and vertical splits. It was released Feb 14, 2026. It would be really nice to have these available on nixpkgs. Thanks in advance!!
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490732
