@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages.coc-{go,tsserver}: drop
-Date: Sun, 15 Feb 2026 22:42:51 +0000
-Message-ID: <490476.merged.1771195371@nixpkgs.nixlore.dev>
-In-Reply-To: <490476@nixpkgs.nixlore.dev>
-References: <490476@nixpkgs.nixlore.dev>
+Subject: Re: goverlay: fails to detect vkbasalt and vkcube on NixOS
+Date: Sun, 15 Feb 2026 22:43:28 +0000
+Message-ID: <490524.closed.1771195408@nixpkgs.nixlore.dev>
+In-Reply-To: <490524@nixpkgs.nixlore.dev>
+References: <490524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490476
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490524
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8abfa7ac0b1c38caddfe372e50c3112c41142c0a.
+Closed.
