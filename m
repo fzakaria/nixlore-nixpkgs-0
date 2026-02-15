@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-you-should-use: 1.10.1 -> 1.11.0
-Date: Sun, 15 Feb 2026 05:09:52 +0000
-Message-ID: <490574.patch.cbcd2653285c@nixpkgs.nixlore.dev>
-In-Reply-To: <490574@nixpkgs.nixlore.dev>
-References: <490574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 1.25.0 -> 1.26.0
+Date: Sun, 15 Feb 2026 05:15:11 +0000
+Message-ID: <490571.r3803446695@nixpkgs.nixlore.dev>
+In-Reply-To: <490571@nixpkgs.nixlore.dev>
+References: <490571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490574/commits/cbcd2653285c918fcce9a02418d6df93a12f5b5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490571#pullrequestreview-3803446695
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-you-should-use/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/zs/zsh-you-should-use/package.nix b/pkgs/by-name/zs/zsh-you-should-use/package.nix
-index 5a95dbf66104..b619abb536c4 100644
---- a/pkgs/by-name/zs/zsh-you-should-use/package.nix
-+++ b/pkgs/by-name/zs/zsh-you-should-use/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-you-should-use";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "MichaelAquilina";
-     repo = "zsh-you-should-use";
-     tag = finalAttrs.version;
--    hash = "sha256-u3abhv9ewq3m4QsnsxT017xdlPm3dYq5dqHNmQhhcpI=";
-+    hash = "sha256-5dl6NJD0DWSDlWE1Ua8EviQWmWDW7kWBH0OB5A5UOZQ=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>
