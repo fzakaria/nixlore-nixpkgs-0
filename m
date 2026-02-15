@@ -1,74 +1,50 @@
-From: "Ifiok Jr." <ifiokotung@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knope: init at 0.22.2
-Date: Sun, 15 Feb 2026 07:18:52 +0000
-Message-ID: <490592.patch.625cf01861fb@nixpkgs.nixlore.dev>
-In-Reply-To: <490592@nixpkgs.nixlore.dev>
-References: <490592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen: rollback minimum supported version to 4.17
+Date: Sun, 15 Feb 2026 07:31:40 +0000
+Message-ID: <490593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490592/commits/625cf01861fb85acd95ddeb138f2987cb91655c3
-X-GitHub-Login: ifiokjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490593
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knope/package.nix | 49 +++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/kn/knope/package.nix
+The Xen Project has decided to support verison 4.17 of the hypervisor once more, as all Xen versions will now be supported for five years after release.
 
-diff --git a/pkgs/by-name/kn/knope/package.nix b/pkgs/by-name/kn/knope/package.nix
-new file mode 100644
-index 000000000000..bb7ede9c8fba
---- /dev/null
-+++ b/pkgs/by-name/kn/knope/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "knope";
-+  version = "0.22.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "knope-dev";
-+    repo = "knope";
-+    tag = "knope/v${finalAttrs.version}";
-+    hash = "sha256-8vR1kNx1UFwROCRm1LtrTcBmiZoKZ9sXP5MdAvYWLRI=";
-+  };
-+
-+  cargoHash = "sha256-69x6tErSmH3QcQGIu9jc77JlWkm+Z+2Yae5CjzsfiQk=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  # Integration tests require git and network access
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^knope/v(.*)$"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "A command line tool for automating common development tasks";
-+    homepage = "https://knope.tech";
-+    changelog = "https://github.com/knope-dev/knope/blob/knope/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ifiokjr ];
-+    mainProgram = "knope";
-+  };
-+})
+https://lists.xenproject.org/archives/html/xen-devel/2026-02/msg00630.html
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490593
+base-commit: 41f9b6df311bd09ca3f711fe73a5185d25e3028a
