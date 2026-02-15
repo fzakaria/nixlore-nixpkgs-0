@@ -1,52 +1,82 @@
-From: "ronnychevalier" <ronnychevalier@users.noreply.github.com>
+From: "Ronny Chevalier" <ronny@chevalier.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/go2rtc: harden systemd service
-Date: Sun, 15 Feb 2026 11:58:34 +0000
-Message-ID: <490641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/go2rtc: harden systemd service
+Date: Sun, 15 Feb 2026 11:58:35 +0000
+Message-ID: <490641.patch.8727d88c0e24@nixpkgs.nixlore.dev>
+In-Reply-To: <490641@nixpkgs.nixlore.dev>
+References: <490641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490641/commits/8727d88c0e245ac1b583dcb1ffabd3b28aa25203
 X-GitHub-Login: ronnychevalier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 To follow the principle of least privilege, let's
-remove privileges it does not require by configuring systemd service settings.
+remove privileges it does not require by configuring
+systemd service settings.
 
 See #377827
-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490641
-base-commit: f1e53b5d79ae0e1bb3852d400fe0c7ffd2210a1c
+ .../modules/services/video/go2rtc/default.nix | 34 +++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/video/go2rtc/default.nix b/nixos/modules/services/video/go2rtc/default.nix
+index 5f90943fdc2b..65f0a6805b79 100644
+--- a/nixos/modules/services/video/go2rtc/default.nix
++++ b/nixos/modules/services/video/go2rtc/default.nix
+@@ -5,7 +5,6 @@
+   pkgs,
+   ...
+ }:
+-
+ let
+   inherit (lib)
+     literalExpression
+@@ -21,7 +20,6 @@ let
+   format = pkgs.formats.yaml { };
+   configFile = format.generate "go2rtc.yaml" cfg.settings;
+ in
+-
+ {
+   meta.buildDocsInSandbox = false;
+ 
+@@ -110,6 +108,38 @@ in
+         ];
+         StateDirectory = "go2rtc";
+         ExecStart = "${cfg.package}/bin/go2rtc -config ${configFile}";
++        RemoveIPC = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_NETLINK"
++        ]
++        ++ lib.optionals (cfg.settings.api.unix_listen != "") [ "AF_UNIX" ];
++        SystemCallFilter = [
++          "@system-service"
++          "@resources"
++          "~@privileged"
++        ];
++        SystemCallArchitectures = "native";
++        CapabilityBoundingSet = "";
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateTmp = true;
++        PrivateMounts = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        ProtectSystem = "strict";
++        UMask = "0017";
+       };
+     };
+   };
