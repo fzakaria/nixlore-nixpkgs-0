@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashrat: fix `gcc-15` build failure
-Date: Sun, 15 Feb 2026 22:10:06 +0000
-Message-ID: <488360.merged.1771193406@nixpkgs.nixlore.dev>
-In-Reply-To: <488360@nixpkgs.nixlore.dev>
-References: <488360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flux9s: init at 0.7.2
+Date: Sun, 15 Feb 2026 22:58:40 +0000
+Message-ID: <488410.rc2810066858@nixpkgs.nixlore.dev>
+In-Reply-To: <488410.rc2809972378@nixpkgs.nixlore.dev>
+References: <488410@nixpkgs.nixlore.dev> <488410.rc2809972378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488360
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488410#discussion_r2810066858
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ded81a656f60b56cab6c35c44769a8a7ef5c7d9f.
+> diff --git a/pkgs/by-name/fl/flux9s/package.nix b/pkgs/by-name/fl/flux9s/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  buildInputs = [ openssl ];
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
+> +  versionCheckProgramArg = "version";
+> +
+> +  meta = {
+> +    description = "A K9s-inspired terminal UI for monitoring Flux GitOps resources in real-time.";
+
+Thanks, updated.
