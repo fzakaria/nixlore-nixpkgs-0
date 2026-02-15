@@ -1,31 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/41] ucommon: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:41 +0000
-Message-ID: <490778.patch.9e4fa4d3f98e@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/41] zpaq: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:42 +0000
+Message-ID: <490778.patch.bd4d681f80ef@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/9e4fa4d3f98ecb8fbaedd37dc5fc7141f90f9083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/bd4d681f80ef428a855b1c662364cd5ee86ae41c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uc/ucommon/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/zp/zpaq/package.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/uc/ucommon/package.nix b/pkgs/by-name/uc/ucommon/package.nix
-index a4e623a24d81..1e5830224512 100644
---- a/pkgs/by-name/uc/ucommon/package.nix
-+++ b/pkgs/by-name/uc/ucommon/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/by-name/zp/zpaq/package.nix b/pkgs/by-name/zp/zpaq/package.nix
+index ee9ebd2a53e2..38c1bebead71 100644
+--- a/pkgs/by-name/zp/zpaq/package.nix
++++ b/pkgs/by-name/zp/zpaq/package.nix
+@@ -20,14 +20,20 @@ stdenv.mkDerivation (finalAttrs: {
+     perl # for pod2man
+   ];
  
-   # use C++14 Standard until error handling code gets updated upstream
--  CXXFLAGS = [ "-std=c++14" ];
-+  env.CXXFLAGS = toString [ "-std=c++14" ];
+-  CPPFLAGS = [
+-    "-Dunix"
+-  ]
+-  ++ lib.optional (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) "-DNOJIT";
+-  CXXFLAGS = [
+-    "-O3"
+-    "-DNDEBUG"
+-  ];
++  env = {
++    CPPFLAGS = toString (
++      [
++        "-Dunix"
++      ]
++      ++ lib.optionals (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) [
++        "-DNOJIT"
++      ]
++    );
++    CXXFLAGS = toString [
++      "-O3"
++      "-DNDEBUG"
++    ];
++  };
  
-   # disable flaky networking test
-   postPatch = ''
+   enableParallelBuilding = true;
+ 
