@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-02-07 -> 0-unstable-2026-02-15
-Date: Sun, 15 Feb 2026 10:26:17 +0000
-Message-ID: <490589.merged.1771151177@nixpkgs.nixlore.dev>
-In-Reply-To: <490589@nixpkgs.nixlore.dev>
-References: <490589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.19 -> 0.2.20
+Date: Sun, 15 Feb 2026 10:26:34 +0000
+Message-ID: <490594.c3904183207@nixpkgs.nixlore.dev>
+In-Reply-To: <490594@nixpkgs.nixlore.dev>
+References: <490594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490589
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490594#issuecomment-3904183207
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3757702c97d8491949aa1657a8ea895e15da4fa6.
+@NixOS/nixpkgs-merge-bot merge
