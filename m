@@ -1,34 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] exo: update npmDepsHash for packument dist normalization
-Date: Sun, 15 Feb 2026 10:10:46 +0000
-Message-ID: <490618.patch.4414a9c1c1fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
+Date: Sun, 15 Feb 2026 10:11:59 +0000
+Message-ID: <490618.c3904146246@nixpkgs.nixlore.dev>
 In-Reply-To: <490618@nixpkgs.nixlore.dev>
 References: <490618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618/commits/4414a9c1c1fd7eb239b555600e6ae288ba7061bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618#issuecomment-3904146246
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The prefetch-npm-deps change to strip volatile dist fields from
-packuments changes the hash of cached npm dependencies. Update
-exo's npmDepsHash accordingly.
----
- pkgs/by-name/ex/exo/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
-index 7a63cd3e0d92..ebb8d6cd55e1 100644
---- a/pkgs/by-name/ex/exo/package.nix
-+++ b/pkgs/by-name/ex/exo/package.nix
-@@ -75,7 +75,7 @@ let
-         sourceRoot
-         ;
-       fetcherVersion = 2;
--      hash = "sha256-3ZgE1ysb1OeB4BNszvlrnYcc7gOo7coPfOEQmMHC6E0=";
-+      hash = "sha256-ok1Yl8CIPwViioH5HOM4VWilRU3HsSa8IAsBFl/QgG0=";
-     };
-   });
- 
+I found one package that is affected by this `pkgs/by-name/ex/exo`, but it will take a bit for me to get it's checksum because of a mass-rebuild.
