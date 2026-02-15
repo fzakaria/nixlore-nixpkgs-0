@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py-aosmith: 1.0.16 -> 1.0.17
-Date: Sun, 15 Feb 2026 22:15:30 +0000
-Message-ID: <490844.patch.e9f1d6c35897@nixpkgs.nixlore.dev>
-In-Reply-To: <490844@nixpkgs.nixlore.dev>
-References: <490844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING: clarify release note conventions
+Date: Sun, 15 Feb 2026 22:23:47 +0000
+Message-ID: <490845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490844/commits/e9f1d6c3589756cc0c801e98e5eed177025b83f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490845
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-aosmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This matches current practice, as far as I'm aware.
 
-diff --git a/pkgs/development/python-modules/py-aosmith/default.nix b/pkgs/development/python-modules/py-aosmith/default.nix
-index 7f76a65e1813..58e72275d643 100644
---- a/pkgs/development/python-modules/py-aosmith/default.nix
-+++ b/pkgs/development/python-modules/py-aosmith/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "py-aosmith";
--  version = "1.0.16";
-+  version = "1.0.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bdr99";
-     repo = "py-aosmith";
-     tag = version;
--    hash = "sha256-ESdTEzT9JYtGTus2VUIOF72BwuuUr4rMv/ID7Nr8FR0=";
-+    hash = "sha256-qBnHe4w59QW18osEf+9Y46eEx/W/GzARkwJlJ+9wPr0=";
-   };
- 
-   build-system = [ poetry-core ];
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490845
+base-commit: 50fb8cf46ee3ea422f94c5ec2861e5c6568f68ae
