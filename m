@@ -1,27 +1,15 @@
-From: "terrorbyte" <terrorbyte@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-jsonstruct: init at 3.4.0
-Date: Sun, 15 Feb 2026 18:58:51 +0000
-Message-ID: <478498.rc2809828087@nixpkgs.nixlore.dev>
-In-Reply-To: <478498.rc2798962140@nixpkgs.nixlore.dev>
-References: <478498@nixpkgs.nixlore.dev> <478498.rc2798962140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] six-sines: init at 1.1.0
+Date: Sun, 15 Feb 2026 20:52:55 +0000
+Message-ID: <478389.c3905170018@nixpkgs.nixlore.dev>
+In-Reply-To: <478389@nixpkgs.nixlore.dev>
+References: <478389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478498#discussion_r2809828087
-X-GitHub-Login: terrorbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478389#issuecomment-3905170018
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-jsonstruct/package.nix b/pkgs/by-name/go/go-jsonstruct/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "Go struct generator from JSON or YAML";
-> +    homepage = "https://github.com/twpayne/go-jsonstruct";
-> +    changelog = "https://github.com/twpayne/go-jsonstruct/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.bsd2;
-> +    maintainers = with lib.maintainers; [ poptart ];
-
-Done.
+Any news on this?
