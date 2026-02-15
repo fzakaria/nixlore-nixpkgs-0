@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] calibre: apply fix for CVE-2026-25731 and CVE-2026-25635
-Date: Sun, 15 Feb 2026 17:04:17 +0000
-Message-ID: <490749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calibre: apply fix for CVE-2026-25635
+Date: Sun, 15 Feb 2026 17:04:18 +0000
+Message-ID: <490749.patch.c2210450a5fb@nixpkgs.nixlore.dev>
+In-Reply-To: <490749@nixpkgs.nixlore.dev>
+References: <490749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490749/commits/c2210450a5fb59304dac44ce55b4a2abdc6b24c5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490066.
+CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-25635
+Upstream advisory: GHSA-32vh-whvh-9fxr
+Nix security tracking issue: https://tracker.security.nixos.org/issues/NIXPKGS-2026-0156
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes #488046
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 57804578fb80eb5d8cc4c7d235458164a0f4629c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490749
-base-commit: 2de2f4332ac71a60017081fdffce170e7f4a0154
+ pkgs/by-name/ca/calibre/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
+index 9fde18aae416..c4385683a880 100644
+--- a/pkgs/by-name/ca/calibre/package.nix
++++ b/pkgs/by-name/ca/calibre/package.nix
+@@ -61,6 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${finalAttrs.version}+${debian-source}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
+         hash = "sha256-lKp/omNicSBiQUIK+6OOc8ysM6LImn5GxWhpXr4iX+U=";
+       })
++      # Fix CVE-2026-25635
++      # http://tracker.security.nixos.org/issues/NIXPKGS-2026-0156
++      # https://github.com/NixOS/nixpkgs/issues/488046
++      # Fixed upstream in 9.2.0.
++      (fetchpatch {
++        name = "CVE-2026-25635.patch";
++        url = "https://github.com/kovidgoyal/calibre/commit/9739232fcb029ac15dfe52ccd4fdb4a07ebb6ce9.patch";
++        hash = "sha256-fzotxhfMF/DCMvpIfMSOGY8iVOybsYymRQvhXf7jQyc=";
++      })
+       # Fix CVE-2026-25636
+       # http://tracker.security.nixos.org/issues/NIXPKGS-2026-0160
+       # https://github.com/NixOS/nixpkgs/issues/488052
