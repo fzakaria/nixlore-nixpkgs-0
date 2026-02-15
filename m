@@ -1,17 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] myman: init at 0.7.0
-Date: Sun, 15 Feb 2026 16:22:00 +0000
-Message-ID: <490057.r3805164599@nixpkgs.nixlore.dev>
-In-Reply-To: <490057@nixpkgs.nixlore.dev>
-References: <490057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-guest-oslogin: 20250821.00 -> 20260214.00
+Date: Sun, 15 Feb 2026 16:27:37 +0000
+Message-ID: <490517.c3904767826@nixpkgs.nixlore.dev>
+In-Reply-To: <490517@nixpkgs.nixlore.dev>
+References: <490517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490057#pullrequestreview-3805164599
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490517#issuecomment-3904767826
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+Thanks. Can you please run a nixpkgs-review with --post-result flag?
