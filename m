@@ -1,27 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: init at 0.7.2
-Date: Sun, 15 Feb 2026 22:58:40 +0000
-Message-ID: <488410.rc2810066858@nixpkgs.nixlore.dev>
-In-Reply-To: <488410.rc2809972378@nixpkgs.nixlore.dev>
-References: <488410@nixpkgs.nixlore.dev> <488410.rc2809972378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-snippets: refactor and rename from bashSnippets
+Date: Sun, 15 Feb 2026 23:03:55 +0000
+Message-ID: <488349.r3805690276@nixpkgs.nixlore.dev>
+In-Reply-To: <488349@nixpkgs.nixlore.dev>
+References: <488349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488410#discussion_r2810066858
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488349#pullrequestreview-3805690276
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flux9s/package.nix b/pkgs/by-name/fl/flux9s/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  buildInputs = [ openssl ];
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +  versionCheckProgramArg = "version";
-> +
-> +  meta = {
-> +    description = "A K9s-inspired terminal UI for monitoring Flux GitOps resources in real-time.";
+Approved.
 
-Thanks, updated.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
