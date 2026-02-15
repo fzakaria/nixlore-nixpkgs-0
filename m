@@ -1,70 +1,49 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "toXel" <toXel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.4 -> 0.5.5
-Date: Sun, 15 Feb 2026 22:26:17 +0000
-Message-ID: <490830.c3905295399@nixpkgs.nixlore.dev>
-In-Reply-To: <490830@nixpkgs.nixlore.dev>
-References: <490830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add toXel
+Date: Sun, 15 Feb 2026 22:27:26 +0000
+Message-ID: <490847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490830#issuecomment-3905295399
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490847
+X-GitHub-Login: toXel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(forgot to add, but this would prolly resolve this after 0.5.5 gets bumped):
+## Things done
 
- (patch)
-```patch
-From befe4e5cc4e459f822dfd6c0d39331e27ef54634 Mon Sep 17 00:00:00 2001
-From: Bart Oostveen <bart.oos.2006@gmail.com>
-Date: Sun, 15 Feb 2026 23:24:48 +0100
-Subject: [PATCH] nixos/tests: adapt matrix-continuwuity to new oobe
+- Added myself to `maintainer-list.nix`
+- Added myself to davinci-resolve maintainers. Since I've been using the PRs to update directly to the latest version of davinci-resolve anyway, I might as well sign up as a maintainer and help with testing :)
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- nixos/tests/matrix/continuwuity.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/tests/matrix/continuwuity.nix b/nixos/tests/matrix/continuwuity.nix
-index 308560421c79..cf07293b1ab0 100644
---- a/nixos/tests/matrix/continuwuity.nix
-+++ b/nixos/tests/matrix/continuwuity.nix
-@@ -1,6 +1,8 @@
- { lib, ... }:
- let
-   name = "continuwuity";
-+  user = "alice";
-+  pass = "my-secret-password";
- in
- {
-   inherit name;
-@@ -12,8 +14,7 @@ in
-         settings.global = {
-           server_name = name;
-           address = [ "0.0.0.0" ];
--          allow_registration = true;
--          yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse = true;
-+          admin_execute = [ "users create ${user} ${pass}" ];
-         };
-         extraEnvironment.RUST_BACKTRACE = "yes";
-       };
-@@ -30,13 +31,10 @@ in
- 
-             async def main() -> None:
-                 # Connect to continuwuity
--                client = nio.AsyncClient("http://continuwuity:6167", "alice")
--
--                # Register as user alice
--                response = await client.register("alice", "my-secret-password")
-+                client = nio.AsyncClient("http://continuwuity:6167", "${user}")
- 
-                 # Log in as user alice
--                response = await client.login("my-secret-password")
-+                response = await client.login("${pass}")
- 
-                 # Create a new room
-                 response = await client.room_create(federate=False)
--- 
-2.52.0
-```
-Is this acceptable?
+GitHub: https://github.com/NixOS/nixpkgs/pull/490847
+base-commit: c73fcf96d27915353ad73c8a384ba3a12cffded4
