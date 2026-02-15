@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb*: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 23:08:15 +0000
-Message-ID: <490780.c3905361800@nixpkgs.nixlore.dev>
-In-Reply-To: <490780@nixpkgs.nixlore.dev>
-References: <490780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: fix offlineCache hash
+Date: Sun, 15 Feb 2026 23:09:16 +0000
+Message-ID: <490808.c3905365164@nixpkgs.nixlore.dev>
+In-Reply-To: <490808@nixpkgs.nixlore.dev>
+References: <490808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490780#issuecomment-3905361800
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490808#issuecomment-3905365164
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed package couldn't download the source, package is also broken on hydra.
+thanks for the PR, one little thing, could you re-name your commit message to something like.
+`argocd: fix offlineCache hash`
+whats important with the commit messages is that it is better to have the package name first
