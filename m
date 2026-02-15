@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.boschshcpy: 0.2.109 -> 0.2.111
-Date: Sun, 15 Feb 2026 10:15:12 +0000
-Message-ID: <490316.r3804315060@nixpkgs.nixlore.dev>
-In-Reply-To: <490316@nixpkgs.nixlore.dev>
-References: <490316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mkdocstrings-python: 2.0.1 -> 2.0.2
+Date: Sun, 15 Feb 2026 10:15:43 +0000
+Message-ID: <490448.r3804316780@nixpkgs.nixlore.dev>
+In-Reply-To: <490448@nixpkgs.nixlore.dev>
+References: <490448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490316#pullrequestreview-3804315060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490448#pullrequestreview-3804316780
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
