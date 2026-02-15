@@ -1,36 +1,24 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xen: rollback minimum supported version to 4.17
-Date: Sun, 15 Feb 2026 07:31:41 +0000
-Message-ID: <490593.patch.36d0736c908d@nixpkgs.nixlore.dev>
-In-Reply-To: <490593@nixpkgs.nixlore.dev>
-References: <490593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.19 -> 0.2.20
+Date: Sun, 15 Feb 2026 07:33:47 +0000
+Message-ID: <490594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490593/commits/36d0736c908d8d33e32375faebc8bcf5c3676cf1
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Xen Project has decided to support verison 4.17 of the hypervisor once more, as all Xen versions will now be supported for five years after release.
+Bot-based backport to `release-25.11`, triggered by a label in #490542.
 
-https://lists.xenproject.org/archives/html/xen-devel/2026-02/msg00630.html
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/xe/xen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 934a9af7caa7..08e60651d81c 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -89,7 +89,7 @@ let
-     ;
- 
-   # Mark versions older than minSupportedVersion as EOL.
--  minSupportedVersion = "4.18";
-+  minSupportedVersion = "4.17";
- 
-   scriptDeps =
-     let
+GitHub: https://github.com/NixOS/nixpkgs/pull/490594
+base-commit: 5225070d41b4be8ed48a2ba1bf823b1d57bb2677
