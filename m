@@ -1,15 +1,16 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uiua{,-unstable}: 0.18.0 -> 0.18.1
-Date: Sun, 15 Feb 2026 13:28:54 +0000
-Message-ID: <490576.merged.1771162134@nixpkgs.nixlore.dev>
-In-Reply-To: <490576@nixpkgs.nixlore.dev>
-References: <490576@nixpkgs.nixlore.dev>
+Subject: Re: vaultwarden has Full Cipher Enumeration Ignoring Organization Collection Permissions
+Date: Sun, 15 Feb 2026 13:28:57 +0000
+Message-ID: <490663.c3904453771@nixpkgs.nixlore.dev>
+In-Reply-To: <490663@nixpkgs.nixlore.dev>
+References: <490663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490576
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490663#issuecomment-3904453771
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8452a838a50f1d2b787f119af5db80e44d53f7d.
+Unstable: https://github.com/NixOS/nixpkgs/pull/489225
+25.11: https://github.com/NixOS/nixpkgs/pull/489861
