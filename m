@@ -1,47 +1,49 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_osmium-tool:_1.18.0_=E2=86=92_1.19.0?=
-Date: Sun, 15 Feb 2026 17:41:34 +0000
-Message-ID: <490764@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_osmium-tool:_1.18.0_=E2=86=92_1.19.0?=
+Date: Sun, 15 Feb 2026 17:41:35 +0000
+Message-ID: <490764.patch.aea0a8b93aad@nixpkgs.nixlore.dev>
+In-Reply-To: <490764@nixpkgs.nixlore.dev>
+References: <490764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490764/commits/aea0a8b93aad309bb86319b921f1335dab86228c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/osmcode/osmium-tool/releases/tag/v1.19.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490764
-base-commit: 5b8134af6e30b731bd8ab7db4be39e9bb64ff2e0
+ pkgs/by-name/os/osmium-tool/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/os/osmium-tool/package.nix b/pkgs/by-name/os/osmium-tool/package.nix
+index bca502b5ebd6..2d812e1b956c 100644
+--- a/pkgs/by-name/os/osmium-tool/package.nix
++++ b/pkgs/by-name/os/osmium-tool/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "osmium-tool";
+-  version = "1.18.0";
++  version = "1.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "osmcode";
+     repo = "osmium-tool";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6CT5vhzZtGZDr3mCgtpI8AGXn+Iiasf9SxUV6qN9+I8=";
++    hash = "sha256-x5qEW4DqOw/vA+IuZA7VC5WRn+uDOZ6dJhyJoi7UKOA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  preCheck = ''
++    export OSMIUM_PAGER=cat
++  '';
++
+   postInstall = ''
+     installShellCompletion --zsh ../zsh_completion/_osmium
+   '';
