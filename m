@@ -1,15 +1,30 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "AxiteYT" <AxiteYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: init at unstable-2025-01-21
-Date: Sun, 15 Feb 2026 01:02:06 +0000
-Message-ID: <483141.merged.1771117326@nixpkgs.nixlore.dev>
-In-Reply-To: <483141@nixpkgs.nixlore.dev>
-References: <483141@nixpkgs.nixlore.dev>
+Subject: Re: Replace deprecated obs-studio-plugins.obs-vertical-canvas and obs-studio-plugins.obs-aitum-multistream with aitum-stream-suite
+Date: Sun, 15 Feb 2026 11:27:38 +0000
+Message-ID: <483468.c3904255548@nixpkgs.nixlore.dev>
+In-Reply-To: <483468@nixpkgs.nixlore.dev>
+References: <483468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483468#issuecomment-3904255548
+X-GitHub-Login: AxiteYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac9e7ceab9ad2d8a322ef3e810c807271b067bd5.
+@ToRRent1812 I've made my own package that can be found here: https://github.com/AxiteYT/nix-config/blob/main/pkgs/obs-aitum-stream-suite/default.nix
+
+Whilst it _works_ I found that I had to start launching OBS with xwayland otherwise I would crash completely (see example below), I believe from memory it was QT related and I can see that the developers have made a [commit](https://github.com/Aitum/obs-aitum-stream-suite/commit/b971fb77e2511e2e87d08d721bbfd9a6648ee132) related to QT fixes (Seems to be more on the compilation side)
+
+```nix
+  programs.obs-studio = {
+    enable = true;
+    package = pkgs.symlinkJoin {
+      name = "obs-studio-xwayland";
+      paths = [ pkgs.obs-studio ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/obs --set QT_QPA_PLATFORM xcb
+      '';
+    };
+```
