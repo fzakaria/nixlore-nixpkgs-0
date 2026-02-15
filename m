@@ -1,17 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bilibili: build from source
-Date: Sun, 15 Feb 2026 14:21:58 +0000
-Message-ID: <490383.r3804908944@nixpkgs.nixlore.dev>
-In-Reply-To: <490383@nixpkgs.nixlore.dev>
-References: <490383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven.buildMavenPackage: move JAVA_HOME into env for structuredAttrs
+Date: Sun, 15 Feb 2026 14:22:48 +0000
+Message-ID: <490077.r3804911050@nixpkgs.nixlore.dev>
+In-Reply-To: <490077@nixpkgs.nixlore.dev>
+References: <490077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#pullrequestreview-3804908944
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490077#pullrequestreview-3804911050
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM. ~~But I still wonder if build that kind of package from source meet nix's guideline.(It's too complex to maintain and meaningless(for me)).~~
+Approved.
 
-UPD: Concerning K900 and dram's opinion in matrix nixpkgs contribution group. This is acceptable if you have enough time maintain it.(so add yourself as maintainer)
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
