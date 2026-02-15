@@ -1,43 +1,49 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.7.4 -> 2.7.5
-Date: Sun, 15 Feb 2026 15:56:58 +0000
-Message-ID: <490722.patch.1c230efba7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <490722@nixpkgs.nixlore.dev>
-References: <490722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] animeko: 5.2.0 -> 5.3.2
+Date: Sun, 15 Feb 2026 15:57:09 +0000
+Message-ID: <490723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490722/commits/1c230efba7ff8bf2fa0e0c01cff1e44bdd148cec
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490723
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50614d94b29fa3ea94ed3cebc009b503292e2bed)
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+- Update `animeko` to `5.3.2`
+- Remove `CefLog` workaround as it is no longer needed
+- Disable built-in updater as it will never work on NixOS
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 02505b258ee2..f19974be035c 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.7.4";
-+  version = "2.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-Wld0Unf2Rk/6/UXocxHn7vdkFgaNtiBybe4snJF7W2E=";
-+    hash = "sha256-TOoaH5F1Ji5UvonqFu/26OMckZ+l71UF0lQf7jEoStg=";
-   };
- 
--  npmDepsHash = "sha256-wSK20nCrAp184iPxlfxUvub8vynPKEQxNLkkN8FuWwA=";
-+  npmDepsHash = "sha256-apw2Dg7MmcC+eOrYS+FpHuNIBH564BAUWefNBs/frU0=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490723
+base-commit: cf59864ef8aa2e178cccedbe2c178185b0365705
