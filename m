@@ -1,22 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Modular services tracking
-Date: Sun, 15 Feb 2026 14:32:32 +0000
-Message-ID: <428084.c3904556062@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 16:20:11 +0000
+Message-ID: <428084.c3904757932@nixpkgs.nixlore.dev>
 In-Reply-To: <428084@nixpkgs.nixlore.dev>
 References: <428084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-3904556062
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-3904757932
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-more follow-up directions:
+For
 
-- [ ] #490688
-- [ ] #490640
-- [ ] #490813
-- ~~[ ] #490662~~
+> 4. Use modular service to implement traditional service and distill instructions
 
-note that, while each may be relevant in their own right, the first two here should further help facilitate first-class support for micro-service set-ups in modular services.
+One module that could probably be easily converted to modular services is the Authelia module. I’m basing that off the fact that it is already equipped to handle multiple instances https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/security/authelia.nix#L278
