@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncps: 0.8.4 -> 0.8.5
-Date: Sun, 15 Feb 2026 18:46:48 +0000
-Message-ID: <490671.closed.1771181208@nixpkgs.nixlore.dev>
-In-Reply-To: <490671@nixpkgs.nixlore.dev>
-References: <490671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pglast: fix build
+Date: Sun, 15 Feb 2026 18:46:58 +0000
+Message-ID: <490729.merged.1771181218@nixpkgs.nixlore.dev>
+In-Reply-To: <490729@nixpkgs.nixlore.dev>
+References: <490729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490671
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490729
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-next as 97b2e48de00a9a3c65328f7b977ed69373e4a88b.
