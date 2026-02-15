@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.25.10_=E2=86=92_0.26.3?=
-Date: Sun, 15 Feb 2026 13:04:01 +0000
-Message-ID: <482787.merged.1771160641@nixpkgs.nixlore.dev>
-In-Reply-To: <482787@nixpkgs.nixlore.dev>
-References: <482787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mender-artifact: init at 4.2.0
+Date: Sun, 15 Feb 2026 15:37:47 +0000
+Message-ID: <482741.rc2809596879@nixpkgs.nixlore.dev>
+In-Reply-To: <482741.rc2807338689@nixpkgs.nixlore.dev>
+References: <482741@nixpkgs.nixlore.dev> <482741.rc2807338689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482787
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482741#discussion_r2809596879
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ac05545cace3d1d605567b1438acac8bd5c942dc.
+> diff --git a/pkgs/by-name/me/mender-artifact/package.nix b/pkgs/by-name/me/mender-artifact/package.nix
+
+Can you explain the problem this ldflags is trying to fix?
