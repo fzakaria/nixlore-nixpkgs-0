@@ -1,23 +1,22 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] markitdown-mcp: init at 0.1.5b1
-Date: Sun, 15 Feb 2026 18:02:59 +0000
-Message-ID: <488333.c3904922228@nixpkgs.nixlore.dev>
-In-Reply-To: <488333@nixpkgs.nixlore.dev>
-References: <488333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] alist: 3.45.0 -> 3.57.0
+Date: Sun, 15 Feb 2026 21:01:03 +0000
+Message-ID: <488163.r3805557527@nixpkgs.nixlore.dev>
+In-Reply-To: <488163@nixpkgs.nixlore.dev>
+References: <488163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488333#issuecomment-3904922228
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488163#pullrequestreview-3805557527
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ❌ 2 packages failed to build:
-> > 
-> > * markitdown-mcp
-> > * markitdown-mcp.dist
-> 
-> Looks like I need to exclude this platform. Can I read the logs somewhere? Maybe I can resolve it or tell upstream
+Changes requested.
 
-Yes you can read them here : https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/22037867904/job/63673730782
-Yes I think you can just exclude x86_64-darwin
+For backports it is expected to backport all the changes, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+
+https://github.com/NixOS/nixpkgs/commit/ebfd569e4345f43b8ac8df406b280d56d1da9bf7
+https://github.com/NixOS/nixpkgs/commit/ab355865214c9ad50f0935ae8b9a48d816344cb3
+https://github.com/NixOS/nixpkgs/commit/8067c22ec144f558ce623835492568faacee7559
+https://github.com/NixOS/nixpkgs/commit/18e88d07b06b245df54816de825a5f241ed75960
