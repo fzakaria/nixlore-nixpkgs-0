@@ -1,19 +1,17 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesserocr: drop superfluous patch
-Date: Sun, 15 Feb 2026 00:15:09 +0000
-Message-ID: <488827.c3902835689@nixpkgs.nixlore.dev>
-In-Reply-To: <488827@nixpkgs.nixlore.dev>
-References: <488827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavif: init at 1.6.0
+Date: Sun, 15 Feb 2026 00:52:44 +0000
+Message-ID: <488987.r3802977884@nixpkgs.nixlore.dev>
+In-Reply-To: <488987@nixpkgs.nixlore.dev>
+References: <488987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488827#issuecomment-3902835689
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488987#pullrequestreview-3802977884
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So it's blocked by this PR: #445211
-> 
-> Cherry-picking that commit onto this branch doesn't fix tesserocr.
+Approved.
 
-Ok, I'll try to modify your PR tomorrow and see if I can make this build somehow.
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
