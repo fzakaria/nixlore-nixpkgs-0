@@ -1,79 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pglast: fix build
-Date: Sun, 15 Feb 2026 16:07:26 +0000
-Message-ID: <490729.patch.41cbafe0e9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <490729@nixpkgs.nixlore.dev>
-References: <490729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanboard: 1.2.49 -> 1.2.50
+Date: Sun, 15 Feb 2026 16:08:13 +0000
+Message-ID: <490726.c3904742655@nixpkgs.nixlore.dev>
+In-Reply-To: <490726@nixpkgs.nixlore.dev>
+References: <490726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490729/commits/41cbafe0e9bb7781a2dab7f0c70f8c1ff510d2dc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490726#issuecomment-3904742655
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pglast/default.nix         | 34 ++++++++++++-------
- 1 file changed, 22 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pglast/default.nix b/pkgs/development/python-modules/pglast/default.nix
-index 1b523a71e4ab..d1048ca94524 100644
---- a/pkgs/development/python-modules/pglast/default.nix
-+++ b/pkgs/development/python-modules/pglast/default.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  cython,
-+  fetchFromGitHub,
-   pytest-cov-stub,
--  pytest,
-+  pytestCheckHook,
-   setuptools,
- }:
- 
-@@ -12,24 +13,33 @@ buildPythonPackage rec {
-   version = "7.11";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-d67Xi7eMDlbxaaQYM/b9x85jqjgwuMdx/CYxBaiDR0U=";
-+  src = fetchFromGitHub {
-+    owner = "lelit";
-+    repo = "pglast";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-b8NrgfPhneERu3kXrrLmhGUSmcnz44SUuv3tBvZ55rE=";
-   };
- 
--  build-system = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail cython==3.2.3 cython \
-+      --replace-fail setuptools==80.9.0 setuptools
-+  '';
- 
--  dependencies = [ setuptools ];
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
- 
-   nativeCheckInputs = [
--    pytest
-+    pytestCheckHook
-     pytest-cov-stub
-   ];
- 
--  # pytestCheckHook doesn't work
--  # ImportError: cannot import name 'parse_sql' from 'pglast'
--  checkPhase = ''
--    pytest
-+  preCheck = ''
-+    # import from $out
-+    rm -r pglast
-   '';
- 
-   pythonImportsCheck = [
+success: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/22038735504/job/63675933926
