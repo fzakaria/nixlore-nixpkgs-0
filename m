@@ -1,23 +1,19 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] space-station-14-launcher: 0.36.1 -> 0.37.1; add coca to maintainers
-Date: Sun, 15 Feb 2026 18:59:09 +0000
-Message-ID: <481724.rc2809828474@nixpkgs.nixlore.dev>
-In-Reply-To: <481724.rc2809785684@nixpkgs.nixlore.dev>
-References: <481724@nixpkgs.nixlore.dev> <481724.rc2809785684@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 19:22:53 +0000
+Message-ID: <481724.r3805401848@nixpkgs.nixlore.dev>
+In-Reply-To: <481724@nixpkgs.nixlore.dev>
+References: <481724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481724#discussion_r2809828474
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481724#pullrequestreview-3805401848
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-> @@ -36,19 +36,22 @@
->    # Path to set ROBUST_SOUNDFONT_OVERRIDE to, essentially the default soundfont used.
->    soundfont-path ? "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2",
->  }:
-> -buildDotnetModule rec {
-> +let
+Changes requested.
 
-Done, I assume whatever comment that set name manually has been resolved now since `name` is evaling fine for me
+Builds and launches on x86_64-linux.
+
+Could you merge the two update commits into one `0.36.1 -> 0.37.1`? Splitting out the non-update related changes to a separate `refactor` commit would be also nice but I won't block on it.
