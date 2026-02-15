@@ -1,27 +1,27 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bird2: move CPP into env for structuredAttrs
-Date: Sun, 15 Feb 2026 22:34:33 +0000
-Message-ID: <490850.patch.7e44b8e6ffd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bird3: move CPP into env for structuredAttrs
+Date: Sun, 15 Feb 2026 22:34:34 +0000
+Message-ID: <490850.patch.b267b1fc73ac@nixpkgs.nixlore.dev>
 In-Reply-To: <490850@nixpkgs.nixlore.dev>
 References: <490850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490850/commits/7e44b8e6ffd458178293f4f1dfdd579c785eabdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490850/commits/b267b1fc73acde8da94215f3554e7bd60f778baa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 809270fb74fab6b9e65188574d2bc1ea80c6e96b)
+(cherry picked from commit 415c07aae9640de0fb8b5961d4719250166e79a4)
 ---
- pkgs/by-name/bi/bird2/package.nix | 2 +-
+ pkgs/by-name/bi/bird3/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
-index a86924f8d47e..61e5c7b30057 100644
---- a/pkgs/by-name/bi/bird2/package.nix
-+++ b/pkgs/by-name/bi/bird2/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
+index 83b65e3ccc35..fda556fcd35e 100644
+--- a/pkgs/by-name/bi/bird3/package.nix
++++ b/pkgs/by-name/bi/bird3/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
      ./dont-create-sysconfdir-2.patch
    ];
  
