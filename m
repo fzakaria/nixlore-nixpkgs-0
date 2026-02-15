@@ -1,34 +1,52 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ronnychevalier" <ronnychevalier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: modular services: expose metadata about ports
-Date: Sun, 15 Feb 2026 11:52:15 +0000
-Message-ID: <490640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/go2rtc: harden systemd service
+Date: Sun, 15 Feb 2026 11:58:34 +0000
+Message-ID: <490641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490640
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490641
+X-GitHub-Login: ronnychevalier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so far, [modular services](https://nixos.org/manual/nixos/stable/#modular-services)' `process` metadata consists of [`argv`](https://github.com/NixOS/nixpkgs/blob/release-25.11/nixos/modules/system/service/portable/service.nix#L42-L53).
+To follow the principle of least privilege, let's
+remove privileges it does not require by configuring systemd service settings.
 
-to facilitate use of modular services in micro-service like setups, where services run on separate nodes expected to communicate over the network, we could further add metadata on ports.
-such info could be used to determine relevant ports to advertise, expose or forward, in run-time environments such as:
+See #377827
 
-- [qemu](https://wiki.qemu.org/Documentation/Networking#Advanced_user_networking_options) - potentially including for our QEMU-based test driver
-- [containers](https://docs.docker.com/reference/dockerfile/#expose) - where info on ports might make for a missing link to [generate containers](https://github.com/DeterminateSystems/nix-to-kubernetes/blob/da68e8c0274e1eea7ce66b64ffed1b1bf3e7c5c1/flake.nix#L79) from modular services
-- [nomad](https://developer.hashicorp.com/nomad/docs/job-specification/service#port) / [openwonton](https://openwonton.org/docs/job-specification/service)
-- [k8s](https://kubernetes.io/docs/concepts/workloads/pods/#using-pods)
 
-relevant considerations here include:
+## Things done
 
-- given services make ports configurable, a way to incorporate that information here
-- whether ports use TCP or UDP
-- support for multiple ports
-    - support for port [ranges](https://search.nixos.org/options?channel=unstable&query=ports&show=nix.firewall.allowedTCPPorts) ([example application](https://docs.bigbluebutton.org/administration/firewall-configuration/#configure-your-firewall) needing that)
-    - if service use ports by function, a way to distinguish/annotate those as such ('used' in say nomad)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-[PoC not meeting all those considerations yet](https://github.com/NixOS/nixpkgs/commit/7e7a2cfc90d82acc060e09bb49fc1c7e518b9489)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490640
+GitHub: https://github.com/NixOS/nixpkgs/pull/490641
+base-commit: f1e53b5d79ae0e1bb3852d400fe0c7ffd2210a1c
