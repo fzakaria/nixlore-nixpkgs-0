@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immich-machine-learning: unpin huggingface-hub
-Date: Sun, 15 Feb 2026 20:49:50 +0000
-Message-ID: <490741.c3905166159@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 20:49:55 +0000
+Message-ID: <490741.c3905166283@nixpkgs.nixlore.dev>
 In-Reply-To: <490741@nixpkgs.nixlore.dev>
 References: <490741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490741#issuecomment-3905166159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490741#issuecomment-3905166283
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
