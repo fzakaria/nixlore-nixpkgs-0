@@ -1,22 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixieditor: add darwin support
-Date: Sat, 14 Feb 2026 16:33:58 +0000
-Message-ID: <469953.rc2807661823@nixpkgs.nixlore.dev>
-In-Reply-To: <469953.patch.78d8b624b558@nixpkgs.nixlore.dev>
-References: <469953@nixpkgs.nixlore.dev> <469953.patch.78d8b624b558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
+Date: Sun, 15 Feb 2026 15:14:58 +0000
+Message-ID: <469996.merged.1771168498@nixpkgs.nixlore.dev>
+In-Reply-To: <469996@nixpkgs.nixlore.dev>
+References: <469996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469953#discussion_r2807661823
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixieditor/package.nix b/pkgs/by-name/pi/pixieditor/package.nix
-> @@ -78,22 +83,28 @@ buildDotnetModule (finalAttrs: {
->        version = "3.2.52";
->        hash = "sha256-sKVCXtd5qD86D2FOgjMXh37P6IrcmqmaoJregAhLFGY=";
->      })
-> +
-
-(empty line here :p)
+Merged into staging as b690392011c19fafc0be8ea71b285ccc28abdd3a.
