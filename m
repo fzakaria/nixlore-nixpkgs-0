@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: fix fetcher with latest zlib-ng
-Date: Sun, 15 Feb 2026 15:31:44 +0000
-Message-ID: <490634.c3904685383@nixpkgs.nixlore.dev>
-In-Reply-To: <490634@nixpkgs.nixlore.dev>
-References: <490634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.4 -> 2.7.5
+Date: Sun, 15 Feb 2026 15:31:50 +0000
+Message-ID: <490660.c3904685543@nixpkgs.nixlore.dev>
+In-Reply-To: <490660@nixpkgs.nixlore.dev>
+References: <490660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490634#issuecomment-3904685383
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490660#issuecomment-3904685543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wow this is terrible. thanks JS ecosystem, very cool</sarc>
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-490660-to-release-25.11 origin/release-25.11
+cd .worktree/backport-490660-to-release-25.11
+git switch --create backport-490660-to-release-25.11
+git cherry-pick -x 50614d94b29fa3ea94ed3cebc009b503292e2bed
+```
