@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: 14.6.10 -> 14.7.0
-Date: Sun, 15 Feb 2026 16:50:30 +0000
-Message-ID: <490744.patch.6161a2eedb86@nixpkgs.nixlore.dev>
-In-Reply-To: <490744@nixpkgs.nixlore.dev>
-References: <490744@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] [Backport release-25.11] various package adoptions
+Date: Sun, 15 Feb 2026 16:53:35 +0000
+Message-ID: <490745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490744/commits/6161a2eedb8607df74101d4901ca6bf2887c634d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490745
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of #483464, #474084, #480315, #489217 to `release-25.11`.
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index 35329e4bc680..83edc8289ba8 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
--  version = "14.6.10";
-+  version = "14.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "amzxyz";
-     repo = "rime_wanxiang";
-     tag = "v" + finalAttrs.version;
--    hash = "sha256-GpR5G1vLExRIFcHYMgjmvO/6ZZrFr8EbWtaQIBrveA0=";
-+    hash = "sha256-c4Wx0TJPNTMN6wqJCc9Nk76rc/0Tul/Hu6Kj8cZ75BI=";
-   };
- 
-   installPhase = ''
+## Things done
+
+- [x] 0 rebuilds
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490745
+base-commit: b204b1c583d4ff7755e6ba616ecb8492c04a5155
