@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: fix fetcher with latest zlib-ng
-Date: Sun, 15 Feb 2026 15:42:31 +0000
-Message-ID: <490634.merged.1771170151@nixpkgs.nixlore.dev>
-In-Reply-To: <490634@nixpkgs.nixlore.dev>
-References: <490634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.7.3 -> 2.7.4
+Date: Sun, 15 Feb 2026 15:46:11 +0000
+Message-ID: <490719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490634
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 09a49461734d84c6acb87b266f7064dc6f01cc53.
+Bot-based backport to `release-25.11`, triggered by a label in #490153.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490719
+base-commit: 33bba0be343d611bf9b5111edc162ff594c6a534
