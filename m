@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] flux9s: init at 0.7.2
-Date: Sun, 15 Feb 2026 23:15:30 +0000
-Message-ID: <490857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flux9s: init at 0.7.2
+Date: Sun, 15 Feb 2026 23:15:31 +0000
+Message-ID: <490857.patch.b5b9b24804d5@nixpkgs.nixlore.dev>
+In-Reply-To: <490857@nixpkgs.nixlore.dev>
+References: <490857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490857/commits/b5b9b24804d5c28e57866a637646b6a8afecf676
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #488410.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bb61703a4ce8b32596db32af4cc9c95b32f65365)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490857
-base-commit: 32f43cc12c30a531ecdbb614024fe9239bee482e
+ pkgs/by-name/fl/flux9s/package.nix | 35 ++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flux9s/package.nix
+
+diff --git a/pkgs/by-name/fl/flux9s/package.nix b/pkgs/by-name/fl/flux9s/package.nix
+new file mode 100644
+index 000000000000..e56f7b898ece
+--- /dev/null
++++ b/pkgs/by-name/fl/flux9s/package.nix
+@@ -0,0 +1,35 @@
++{
++  fetchCrate,
++  lib,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "flux9s";
++  version = "0.7.2";
++
++  src = fetchCrate {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-B1BZuR+ieW4/ykYl0kltM7hou7oBT9qky9MY5V43r9g=";
++  };
++
++  cargoHash = "sha256-Re+vX59uJQyQsPBJTWjj8QphxqyN/KpbcS+jzRBlyEw=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "version";
++
++  meta = {
++    description = "K9s-inspired terminal UI for monitoring Flux GitOps resources in real-time";
++    mainProgram = "flux9s";
++    homepage = "https://flux9s.ca/";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.skyesoss ];
++  };
++})
