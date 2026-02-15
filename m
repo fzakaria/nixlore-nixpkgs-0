@@ -1,42 +1,42 @@
 From: "imsugeno" <g.tokyo.kazusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kotlin-lsp: add updateScript
-Date: Sun, 15 Feb 2026 09:33:22 +0000
-Message-ID: <490612.patch.cf6e30721bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vscode-extensions.jetbrains.kotlin: add updateScript
+Date: Sun, 15 Feb 2026 09:33:23 +0000
+Message-ID: <490612.patch.5f5a7becd4c4@nixpkgs.nixlore.dev>
 In-Reply-To: <490612@nixpkgs.nixlore.dev>
 References: <490612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490612/commits/cf6e30721befb572400d65ce35ea69af7b16cca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490612/commits/5f5a7becd4c4d13c7662205c9b82a69deb34bdc8
 X-GitHub-Login: imsugeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/kotlin-lsp/package.nix |  2 ++
- pkgs/by-name/ko/kotlin-lsp/update.sh   | 27 ++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100755 pkgs/by-name/ko/kotlin-lsp/update.sh
+ .../extensions/jetbrains.kotlin/default.nix   |  2 ++
+ .../extensions/jetbrains.kotlin/update.sh     | 29 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100755 pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/update.sh
 
-diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
-index 9fc6427171f5..a00a9b16b65f 100644
---- a/pkgs/by-name/ko/kotlin-lsp/package.nix
-+++ b/pkgs/by-name/ko/kotlin-lsp/package.nix
-@@ -121,6 +121,8 @@ stdenv.mkDerivation {
-     runHook postInstall
+diff --git a/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
+index 077d0a623f23..73d47a7c41a5 100644
+--- a/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
+@@ -62,6 +62,8 @@ vscode-utils.buildVscodeExtension {
+     rm -rf server/jre
    '';
  
 +  passthru.updateScript = ./update.sh;
 +
    meta = {
-     description = "Official Kotlin Language Server from JetBrains (pre-alpha)";
+     description = "Official Kotlin Language Server extension for VSCode from JetBrains";
      homepage = "https://github.com/Kotlin/kotlin-lsp";
-diff --git a/pkgs/by-name/ko/kotlin-lsp/update.sh b/pkgs/by-name/ko/kotlin-lsp/update.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/update.sh b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/update.sh
 new file mode 100755
-index 000000000000..2f9eb2144960
+index 000000000000..b1e8590e9949
 --- /dev/null
-+++ b/pkgs/by-name/ko/kotlin-lsp/update.sh
-@@ -0,0 +1,27 @@
++++ b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/update.sh
+@@ -0,0 +1,29 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p bash nix curl coreutils jq common-updater-scripts
 +
@@ -45,7 +45,8 @@ index 000000000000..2f9eb2144960
 +latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL \
 +  https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest \
 +  | jq -r '.tag_name | ltrimstr("kotlin-lsp/v")')
-+currentVersion=$(nix-instantiate --eval -E "with import ./. {}; kotlin-lsp.version" | tr -d '"')
++currentVersion=$(nix-instantiate --eval -E \
++  "with import ./. {}; vscode-extensions.jetbrains.kotlin.version" | tr -d '"')
 +
 +echo "latest  version: $latestVersion"
 +echo "current version: $currentVersion"
@@ -55,12 +56,13 @@ index 000000000000..2f9eb2144960
 +    exit 0
 +fi
 +
-+update-source-version kotlin-lsp "$latestVersion" || true
++update-source-version vscode-extensions.jetbrains.kotlin "$latestVersion" || true
 +
 +for system in x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin; do
 +    hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 \
-+      $(nix-prefetch-url --unpack $(nix-instantiate --eval -E \
-+        "with import ./. {}; kotlin-lsp.src.url" --system "$system" | tr -d '"')))
-+    update-source-version kotlin-lsp "$latestVersion" "$hash" \
++      $(nix-prefetch-url $(nix-instantiate --eval -E \
++        "with import ./. {}; vscode-extensions.jetbrains.kotlin.src.url" \
++        --system "$system" | tr -d '"')))
++    update-source-version vscode-extensions.jetbrains.kotlin "$latestVersion" "$hash" \
 +      --system="$system" --ignore-same-version
 +done
