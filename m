@@ -1,15 +1,17 @@
-From: "Lemm1" <Lemm1@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Sat, 14 Feb 2026 11:36:35 +0000
-Message-ID: <449939.c3901744097@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgpg-error: 1.55 -> 1.58
+Date: Sun, 15 Feb 2026 13:45:44 +0000
+Message-ID: <449731.c3904488812@nixpkgs.nixlore.dev>
+In-Reply-To: <449731@nixpkgs.nixlore.dev>
+References: <449731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3901744097
-X-GitHub-Login: Lemm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449731#issuecomment-3904488812
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest unstable, and now I can also boot with 6.19.0 kernel (haven't tested 6.18 tho). Seems like issue been resolved
+@SuperSandro2000 
+I see this currently has merge conflicts. Is there a plan to resolve these?
+For #435641 gnupg 2.5.16 needs  `libgpg-error >= 1.5.6`, so I could test that better.
