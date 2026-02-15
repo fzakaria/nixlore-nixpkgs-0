@@ -1,58 +1,73 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
-Date: Sun, 15 Feb 2026 10:10:44 +0000
-Message-ID: <490618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
+Date: Sun, 15 Feb 2026 10:10:45 +0000
+Message-ID: <490618.patch.203662a570ee@nixpkgs.nixlore.dev>
+In-Reply-To: <490618@nixpkgs.nixlore.dev>
+References: <490618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618/commits/203662a570ee30e512f34f52d089bbf364a40bc4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dist object in npm packuments contains fields that can change after a package is published, causing hash mismatches in fixed-output derivations:
+The dist object in npm packuments contains fields that can change
+after a package is published, causing hash mismatches in
+fixed-output derivations:
 
-  - signatures: changes when npm rotates registry signing keys (old key SHA256:jl3bwswu80Pjj... expired 2025-01-29)
+  - signatures: changes when npm rotates registry signing keys
+    (old key SHA256:jl3bwswu80Pjj... expired 2025-01-29)
   - npm-signature: legacy format being progressively removed
   - attestations: provenance metadata added post-publication
 
-Only keep the three fields npm actually needs during install: tarball, integrity, and shasum. Also strip the informational-only fileCount and unpackedSize fields.
+Only keep the three fields npm actually needs during install:
+tarball, integrity, and shasum. Also strip the informational-only
+fileCount and unpackedSize fields.
 
-This is the same approach already used for top-level and version-level field whitelisting.
+This is the same approach already used for top-level and
+version-level field whitelisting.
 
 Ref: https://github.com/numtide/llm-agents.nix/issues/2459
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490618
-base-commit: 09a49461734d84c6acb87b266f7064dc6f01cc53
+ .../node/prefetch-npm-deps/src/main.rs        | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
+index 5ab0413cdcad..2882aee9ec20 100644
+--- a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
++++ b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
+@@ -67,6 +67,20 @@ const ALLOWED_VERSION_FIELDS: &[&str] = &[
+     "scripts",
+ ];
+ 
++/// Allowed fields in `dist` sub-objects.
++///
++/// Only fields that npm reads during `npm install` are included.
++/// Excluded volatile fields:
++///   - `signatures`: changes when npm rotates registry signing keys
++///   - `npm-signature`: legacy signature format, also mutable
++///   - `attestations`: provenance attestations, can be added/updated post-publish
++///   - `fileCount`, `unpackedSize`: informational only, not used during install
++const ALLOWED_DIST_FIELDS: &[&str] = &[
++    "tarball",   // URL to download the package tarball
++    "integrity", // SRI hash for verification (e.g., sha512-...)
++    "shasum",    // SHA-1 fallback hash for older lockfiles
++];
++
+ fn normalize_packument(
+     package_name: &str,
+     data: &[u8],
+@@ -91,6 +105,12 @@ fn normalize_packument(
+         for version_val in versions.values_mut() {
+             if let Some(version_obj) = version_val.as_object_mut() {
+                 version_obj.retain(|key, _| ALLOWED_VERSION_FIELDS.contains(&key.as_str()));
++
++                // Normalize the dist sub-object to strip volatile fields
++                // (signatures, npm-signature, attestations, fileCount, unpackedSize)
++                if let Some(Value::Object(dist_obj)) = version_obj.get_mut("dist") {
++                    dist_obj.retain(|key, _| ALLOWED_DIST_FIELDS.contains(&key.as_str()));
++                }
+             }
+         }
+     }
