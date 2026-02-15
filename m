@@ -1,34 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] fishPlugins.async-prompt: add figsoda to maintainers
+Subject: =?utf-8?q?[PATCH_1/1]_nixtamal:_1.0.0_=E2=86=92_1.1.0?=
 Date: Sun, 15 Feb 2026 16:53:38 +0000
-Message-ID: <490745.patch.6ff22244c669@nixpkgs.nixlore.dev>
-In-Reply-To: <490745@nixpkgs.nixlore.dev>
-References: <490745@nixpkgs.nixlore.dev>
+Message-ID: <490746.patch.1215d4705afa@nixpkgs.nixlore.dev>
+In-Reply-To: <490746@nixpkgs.nixlore.dev>
+References: <490746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490745/commits/6ff22244c6691d314fa1d0f3e38d34257f0a735b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490746/commits/1215d4705afa639a7ca9fab48117472005ede9e9
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86e1dacc070e4252ba2ae4f265fd737af183a1cc)
 ---
- pkgs/shells/fish/plugins/async-prompt.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/fish/plugins/async-prompt.nix b/pkgs/shells/fish/plugins/async-prompt.nix
-index a548550ee6d0..4751ffdf5456 100644
---- a/pkgs/shells/fish/plugins/async-prompt.nix
-+++ b/pkgs/shells/fish/plugins/async-prompt.nix
-@@ -19,6 +19,9 @@ buildFishPlugin rec {
-     description = "Make your prompt asynchronous to improve the reactivity";
-     homepage = "https://github.com/acomagu/fish-async-prompt";
-     license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.samasaur ];
-+    maintainers = with lib.maintainers; [
-+      figsoda
-+      samasaur
-+    ];
+diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+index c358e2aa6cfc..2ad87f300a7d 100644
+--- a/pkgs/by-name/ni/nixtamal/package.nix
++++ b/pkgs/by-name/ni/nixtamal/package.nix
+@@ -17,7 +17,7 @@
+ 
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "nixtamal";
+-  version = "1.0.0";
++  version = "1.1.0";
+   release_year = 2026;
+ 
+   minimalOCamlVersion = "5.3";
+@@ -26,7 +26,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     url = "https://darcs.toastal.in.th/nixtamal/stable/";
+     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
+     rev = finalAttrs.version;
+-    hash = "sha256-PJ03psJhRHq0ud/mXuUZSzpQ9RhO3p4s+lrGcHek3Rc=";
++    hash = "sha256-Q8EZ8kOyujMxoRU+G0SpTUhT9xi/5MtWnZmQffZzV7s=";
    };
- }
+ 
+   nativeBuildInputs = [
