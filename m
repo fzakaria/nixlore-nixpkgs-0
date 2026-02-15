@@ -1,27 +1,36 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: fix fetcher with latest zlib-ng
-Date: Sun, 15 Feb 2026 12:50:36 +0000
-Message-ID: <490634.rc2809233809@nixpkgs.nixlore.dev>
-In-Reply-To: <490634.rc2809217253@nixpkgs.nixlore.dev>
-References: <490634@nixpkgs.nixlore.dev> <490634.rc2809217253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202602141 -> 0.1.202602151
+Date: Sun, 15 Feb 2026 12:52:22 +0000
+Message-ID: <490651.c3904402411@nixpkgs.nixlore.dev>
+In-Reply-To: <490651@nixpkgs.nixlore.dev>
+References: <490651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490634#discussion_r2809233809
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490651#issuecomment-3904402411
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/default.nix b/pkgs/by-name/ya/yarn-berry/fetcher/default.nix
-> @@ -46,9 +47,22 @@ let
-> [...]
-> +          zlib =
-> +            (zlib-ng.overrideAttrs (old: {
-> +              patches = old.patches or [ ] ++ [
-> +                # Yarn hashes the output of libzip(untar(tarball)), so the output of libzip
-> +                # needs to be an exact match across versions, and this commit changes the
-> +                # exact output. This is ridiculous, but such is life.
-> +                (fetchpatch {
-> +                  url = "https://github.com/zlib-ng/zlib-ng/commit/be819413be8a284b1827437006c0859644d0c367.patch";
+## `nixpkgs-review` result
 
-Never mind, I thought it was a dangling commit
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490651`
+Commit: `d645ce61c9262291bd2ace2aae128f1827443552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
