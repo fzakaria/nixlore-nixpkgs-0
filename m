@@ -1,78 +1,50 @@
-From: "PassiveLemon" <lemonl3mn@protonmail.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/wivrn: remove systemd flag
-Date: Sun, 15 Feb 2026 00:40:31 +0000
-Message-ID: <490543.patch.75b29c247d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] wivrn: 26.2 -> 26.2.1
+Date: Sun, 15 Feb 2026 00:40:32 +0000
+Message-ID: <490543.patch.f06e12c84a21@nixpkgs.nixlore.dev>
 In-Reply-To: <490543@nixpkgs.nixlore.dev>
 References: <490543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490543/commits/75b29c247d9fbf506b25708b8bf0b257bff5a2ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490543/commits/f06e12c84a21d427e696f4be689222c5c21852d3
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a2b56160f376bea4f22c3c94f1e217a5131132f5)
+(cherry picked from commit 2868cdcdbc171074ecf2bcf5b1af4c44e25cbeb9)
 ---
- nixos/modules/services/video/wivrn.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/by-name/wi/wivrn/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/video/wivrn.nix b/nixos/modules/services/video/wivrn.nix
-index 5508a51137c3..1f67c871eb0e 100644
---- a/nixos/modules/services/video/wivrn.nix
-+++ b/nixos/modules/services/video/wivrn.nix
-@@ -66,7 +66,6 @@ let
-   serverExec = concatStringsSep " " (
-     [
-       serverPackageExe
--      "--systemd"
-       enabledConfig
-     ]
-     ++ cfg.extraServerFlags
-@@ -126,24 +125,29 @@ in
-             Like upstream, the application option is a list including the application and it's flags. In the case of the NixOS module however, the first element of the list must be a package. The module will assert otherwise.
-             The application can be set to a single package because it gets passed to lib.toList, though this will not allow for flags to be passed.
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index 3c4695818a61..bc0e8dbadfeb 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -53,13 +53,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wivrn";
+-  version = "26.2";
++  version = "26.2.1";
  
-+            WiVRn has good default configurations and most options can be configured at runtime so it is recommended to leave this empty and try the defaults before attempting manual configuration.
-+
-             See <https://github.com/WiVRn/WiVRn/blob/master/docs/configuration.md>
-           '';
-           default = { };
-           example = literalExpression ''
-             {
--              scale = 0.5;
--              bitrate = 100000000;
--              encoders = [
-+              # left eye, hardware; right eye, software; transparency, hardware
-+              encoder = [
-+                {
-+                  encoder = "vulkan";
-+                  codec = "h265";
-+                }
-                 {
--                  encoder = "nvenc";
-+                  encoder = "x264";
-                   codec = "h264";
--                  width = 1.0;
--                  height = 1.0;
--                  offset_x = 0.0;
--                  offset_y = 0.0;
-+                }
-+                {
-+                  encoder = "vulkan";
-+                  codec = "h265";
-                 }
-               ];
--              application = [ pkgs.wlx-overlay-s ];
-+              application = [ pkgs.wayvr ];
-             }
-           '';
-         };
-@@ -206,6 +210,7 @@ in
-                 RestrictSUIDSGID = true;
-               }
-           );
-+          # Needs Steam in the PATH to allow launching games from the headset
-           path = [ cfg.steam.package ];
-           wantedBy = mkIf cfg.autoStart [ "default.target" ];
-           restartTriggers = [
+   src = fetchFromGitHub {
+     owner = "wivrn";
+     repo = "wivrn";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wVFC8VDtALHI6e0655Ytc4gNOPnJP65XWNzlhzH2eoc=";
++    hash = "sha256-s5SQcQ1giU1boO2W6GdzInmTD669oApLthBc3lwnHbY=";
+   };
+ 
+   monado = applyPatches {
+@@ -67,8 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+       domain = "gitlab.freedesktop.org";
+       owner = "monado";
+       repo = "monado";
+-      rev = "9dcc3e1de2f7449d9757f5db332c867b4d794fb3";
+-      hash = "sha256-ueg/GDnKP4nRVepdNE3sgK8sYckZc0aaC0CQc3tuxik=";
++      rev = "723652b545a79609f9f04cb89fcbf807d9d6451a";
++      hash = "sha256-wGqvTI/X22apc8XCN3GCGQClHfBW5xk73mZnwWvHtyI=";
+     };
+ 
+     postPatch = ''
