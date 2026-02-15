@@ -1,42 +1,26 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.keras: 3.12.0 -> 3.12.1
-Date: Sun, 15 Feb 2026 14:30:25 +0000
-Message-ID: <490689.patch.8fc3c08c2870@nixpkgs.nixlore.dev>
-In-Reply-To: <490689@nixpkgs.nixlore.dev>
-References: <490689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zlib: simplify arguments & explain --shared & --static
+Date: Sun, 15 Feb 2026 14:30:47 +0000
+Message-ID: <490608.rc2809393155@nixpkgs.nixlore.dev>
+In-Reply-To: <490608.rc2809362043@nixpkgs.nixlore.dev>
+References: <490608@nixpkgs.nixlore.dev> <490608.rc2809362043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490689/commits/8fc3c08c28704747cb071f660eb7029bc09808c4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490608#discussion_r2809393155
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keras-team/keras/compare/v3.12.0...v3.12.1
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -107,9 +86,13 @@ stdenv.mkDerivation (finalAttrs: {
+>          ${stdenv.cc.bintools.targetPrefix}install_name_tool -id "$file" $file
+>        done
+>      ''
+> +    # See comment at configureFlags
+> +    + lib.optionalString removeStaticLib ''
+> +      rm $out/lib/libz${stdenv.hostPlatform.extensions.staticLibrary}
 
-Changelog: https://github.com/keras-team/keras/releases/tag/v3.12.1
----
- pkgs/development/python-modules/keras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This will leave `libz.dll.a` when cross-compiling to windows. Probably not a big deal since this was also the case when we moved `.a` manually to `static` output but it's a bit ugly.
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index e7543e101649..a1481ed10016 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage rec {
-   pname = "keras";
--  version = "3.12.0";
-+  version = "3.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "keras-team";
-     repo = "keras";
-     tag = "v${version}";
--    hash = "sha256-xuCxeQD8NAn7zlqCG+GyFjL6NlnIkGie+4GxzLGsyUg=";
-+    hash = "sha256-Nd7v3Xa4ceYygpMetDbDm0/efzF9HZCtAmRpi2szZZs=";
-   };
- 
-   # Use a raw string to prevent LaTeX codes from being interpreted as escape sequences.
+I too thought about this. I think I'm fine with it too, but do you think a comment would help here?
