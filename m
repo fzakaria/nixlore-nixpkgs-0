@@ -1,85 +1,24 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.requests-hardened: init at 1.2.0
-Date: Sun, 15 Feb 2026 09:08:55 +0000
-Message-ID: <490605.patch.b10e3bac24af@nixpkgs.nixlore.dev>
-In-Reply-To: <490605@nixpkgs.nixlore.dev>
-References: <490605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] unzip: vendor CVE-2021-2417.patch
+Date: Sun, 15 Feb 2026 09:11:13 +0000
+Message-ID: <490606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490605/commits/b10e3bac24af1bf6b1a12b748c4d406297da52c3
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490606
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../requests-hardened/default.nix             | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests-hardened/default.nix
+Bot-based backport to `staging-25.11`, triggered by a label in #490226.
 
-diff --git a/pkgs/development/python-modules/requests-hardened/default.nix b/pkgs/development/python-modules/requests-hardened/default.nix
-new file mode 100644
-index 000000000000..d1078070bfc3
---- /dev/null
-+++ b/pkgs/development/python-modules/requests-hardened/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  poetry-core,
-+  requests,
-+
-+  pproxy,
-+  pytest-socket,
-+  pysocks,
-+  trustme,
-+  pytestCheckHook,
-+}:
-+buildPythonPackage rec {
-+  pname = "requests-hardened";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "saleor";
-+    repo = "requests-hardened";
-+    tag = "v${version}";
-+    hash = "sha256-J4xQY2W5upJQ3hrA2hjkw8voLpxNPpekNwmyMKKAVAo=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+  dependencies = [ requests ];
-+
-+  nativeCheckInputs = [
-+    pproxy
-+    pytest-socket
-+    pysocks
-+    trustme
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "requests_hardened" ];
-+
-+  meta = {
-+    description = "Library that adds hardened behavior to python requests";
-+    homepage = "https://github.com/saleor/requests-hardened";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.ryand56 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9dfbe1dff97..5ced06fe0dc7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16488,6 +16488,8 @@ self: super: with self; {
- 
-   requests-gssapi = callPackage ../development/python-modules/requests-gssapi { };
- 
-+  requests-hardened = callPackage ../development/python-modules/requests-hardened { };
-+
-   requests-hawk = callPackage ../development/python-modules/requests-hawk { };
- 
-   requests-http-message-signatures =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490606
+base-commit: 76b7e939dd9a73b2c737596cbfff2b5742b735a8
