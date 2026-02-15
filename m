@@ -1,63 +1,62 @@
-From: "adamgrav" <adamgrav@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine: build from source (v1.1.4)
-Date: Sun, 15 Feb 2026 14:40:32 +0000
-Message-ID: <490685.c3904574483@nixpkgs.nixlore.dev>
-In-Reply-To: <490685@nixpkgs.nixlore.dev>
-References: <490685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.4
+Date: Sun, 15 Feb 2026 14:43:10 +0000
+Message-ID: <490694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490685#issuecomment-3904574483
-X-GitHub-Login: adamgrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490694
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Because the shipped `schema.yml` might not match the released API Go/TypeScript bindings (see https://github.com/goauthentik/authentik/issues/19878#issuecomment-3836884640), we now build the bindings our self.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The TypeScript bindings (`client-ts`) are only used internally, so they are just copied into the build process.
 
-Command: `nixpkgs-review pr 490685`
-Commit: [`c3d2b25058668d9f08aa35c515a587015ebe9aae`](https://github.com/NixOS/nixpkgs/commit/c3d2b25058668d9f08aa35c515a587015ebe9aae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3d2b25058668d9f08aa35c515a587015ebe9aae..pull/490685/head))
-Merge: [`f6f9c6a66301f9281d229783bc60d2eefcac8153`](https://github.com/NixOS/nixpkgs/commit/f6f9c6a66301f9281d229783bc60d2eefcac8153)
+Because the Go bindings are also used in the outposts builds, I added a `apiGoVendorHook` hook, which patches the vendor folder with newly build bindings. The bindings aren't added to the `goModules` of `proxy`, because we can't guarantee the output of `client-go` doesn't change, which would invalidate the hash. This could happen for example, when the `openapi-generator-cli` version changes.
 
-Logs: https://github.com/ollybeck/nixpkgs-review-gha/actions/runs/22037431138
+I also added a small patch, which removes the "only allow upload if the data directory is a mountpoint" check. This check is fine when the program is running in a Docker container, but prohibits uploads if run as a Systemd service.
+
+With version `2025.12`, the default media storage location has changed (https://docs.goauthentik.io/releases/2025.12/#storage-mount-changes). This path was previously patched to be `/var/lib/authentik/media` in the default configuration. We could patch the new data location to `/var/lib/authentik`, which would be compatible with the previous behavior, but we would need to patch this in three location at the moment and locations could change with any update. It's probably best to remove this patch (as others also noted in #485210) and keep the upstream default of `./data`. This will be a breaking change for users who, but it only affects image loading and nothing functional (the same effect as the upstream update).
+
+If users want to keep using the `/var/lib/authentik/media` directory, the would need to set
+`AUTHENTIK_STORAGE__MEDIA__FILE__PATH = "/var/lib/authentik";` (because `<basedir>/media` is the base for media files).
+
+Superseeds #485210
+
+## Things done
+
+- Tested service startup with `nix run git+https://gist.github.com/615c73b304b0a20c91deeba22445e778.git`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- caffeine
-
----
-
-Error logs: `x86_64-darwin`
-
-caffeine
-<pre>      | ^
-LCMenuIconView.m:96:11: warning: &#x27;setNeedsDisplay&#x27; is deprecated: first deprecated in macOS 10.14 - Set the needsDisplay property to YES instead [-Wdeprecated-declarations]
-   96 |     [self setNeedsDisplay];
-      |           ^
-/nix/store/cf6xbxhnbpp8wxv41p8zgfsj3abbcsv3-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSControl.h:134:1: note: &#x27;setNeedsDisplay&#x27; has been explicitly marked deprecated here
-  134 | - (void)setNeedsDisplay API_DEPRECATED(&quot;Set the needsDisplay property to YES instead&quot;, macos(10.0,10.14));
-      | ^
-LCMenuIconView.m:109:45: warning: &#x27;view&#x27; is deprecated: first deprecated in macOS 10.14 - Use the standard button property instead [-Wdeprecated-declarations]
-  109 |             NSAppearance *appearance = item.view.effectiveAppearance;
-      |                                             ^
-/nix/store/cf6xbxhnbpp8wxv41p8zgfsj3abbcsv3-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStatusItem.h:87:38: note: &#x27;view&#x27; has been explicitly marked deprecated here
-   87 | @property (nullable, strong) NSView *view API_DEPRECATED(&quot;Use the standard button property instead&quot;, macos(10.0,10.14));
-      |                                      ^
-LCMenuIconView.m:124:11: warning: &#x27;setNeedsDisplay&#x27; is deprecated: first deprecated in macOS 10.14 - Set the needsDisplay property to YES instead [-Wdeprecated-declarations]
-  124 |     [self setNeedsDisplay];
-      |           ^
-/nix/store/cf6xbxhnbpp8wxv41p8zgfsj3abbcsv3-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSControl.h:134:1: note: &#x27;setNeedsDisplay&#x27; has been explicitly marked deprecated here
-  134 | - (void)setNeedsDisplay API_DEPRECATED(&quot;Set the needsDisplay property to YES instead&quot;, macos(10.0,10.14));
-      | ^
-12 warnings generated.</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- caffeine
+GitHub: https://github.com/NixOS/nixpkgs/pull/490694
+base-commit: 7b7c174d40e9b493efca98b8495daef01e83e424
