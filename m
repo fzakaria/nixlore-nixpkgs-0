@@ -1,31 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ntpd-rs affected by excessive CPU load from malformed packets
-Date: Sun, 15 Feb 2026 14:09:38 +0000
-Message-ID: <490678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Roundcube_Webmail_before_1.5.13_and_1.6_before_1.6.13_allows_Ca?= =?utf-8?q?scading_=E2=80=A6?=
+Date: Sun, 15 Feb 2026 14:10:05 +0000
+Message-ID: <490679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490679
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-26076](https://nvd.nist.gov/vuln/detail/CVE-2026-26076)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0238)
-- affected package maintainers: cc @getchoo, @fpletz
+- [CVE-2026-26079](https://nvd.nist.gov/vuln/detail/CVE-2026-26079)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0239)
 
 ## Description
 
-ntpd-rs is a full-featured implementation of the Network Time Protocol. Prior to 1.7.1, an attacker can remotely induce moderate increases (2-4 times above normal) in cpu usage. When having NTS enabled on an ntpd-rs server, an attacker can create malformed NTS packets that take significantly more effort for the server to respond to by requesting a large number of cookies. This can lead to degraded server performance even when a server could otherwise handle the load. This vulnerability is fixed in 1.7.1.
+Roundcube Webmail before 1.5.13 and 1.6 before 1.6.13 allows Cascading Style Sheets (CSS) injection, e.g., because comments are mishandled.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `ntpd-rs` (1.6.2@nixos-25.11, 1.6.2@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/pendulum-project/ntpd-rs/security/advisories/GHSA-c7j7-rmvr-fjmv
-Upstream patch: https://github.com/pendulum-project/ntpd-rs/commit/fa73af14d17b666b1142b9fee3ba22c18a841d24
+Upstream advisory: https://roundcube.net/news/2026/02/08/security-updates-1.6.13-and-1.5.13
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490678
+GitHub: https://github.com/NixOS/nixpkgs/issues/490679
