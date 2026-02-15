@@ -1,39 +1,28 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: remove redundant zlib.override
-Date: Sun, 15 Feb 2026 08:41:50 +0000
-Message-ID: <490601.patch.25f1c83fdeb4@nixpkgs.nixlore.dev>
-In-Reply-To: <490601@nixpkgs.nixlore.dev>
-References: <490601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buku: 5.1 -> 5.1.1
+Date: Sun, 15 Feb 2026 08:48:45 +0000
+Message-ID: <490572.c3903787261@nixpkgs.nixlore.dev>
+In-Reply-To: <490572@nixpkgs.nixlore.dev>
+References: <490572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490601/commits/25f1c83fdeb47d7a021a684700aa965a6831ac27
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490572#issuecomment-3903787261
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openttd/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-index 02d2d813973d..37b38d982678 100644
---- a/pkgs/by-name/op/openttd/package.nix
-+++ b/pkgs/by-name/op/openttd/package.nix
-@@ -8,7 +8,6 @@
-   SDL2,
-   libpng,
-   zlib,
--  zlib' ? zlib.override { static = true; },
-   xz,
-   freetype,
-   fontconfig,
-@@ -89,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SDL2
-     libpng
-     xz
--    zlib'
-+    zlib
-     freetype
-     fontconfig
-     curl
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490572`
+Commit: `81090dd4145439278d3735cbfff899c433cf18ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- buku
+- buku.dist
