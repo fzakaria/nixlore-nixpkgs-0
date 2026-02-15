@@ -1,124 +1,66 @@
 From: "imsugeno" <g.tokyo.kazusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vscode-extensions.jetbrains.kotlin: init at 261.13587.0
-Date: Sun, 15 Feb 2026 09:39:23 +0000
-Message-ID: <490614.patch.6303bf107522@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] kotlin-lsp: add updateScript
+Date: Sun, 15 Feb 2026 09:39:24 +0000
+Message-ID: <490614.patch.a2d231af6148@nixpkgs.nixlore.dev>
 In-Reply-To: <490614@nixpkgs.nixlore.dev>
 References: <490614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490614/commits/6303bf1075227a906f13c3f35441db94db43f502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490614/commits/a2d231af614851cb4534ba01d697c174f5f07570
 X-GitHub-Login: imsugeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Official Kotlin Language Server extension for VSCode from JetBrains.
-
-The extension is downloaded as a platform-specific VSIX from JetBrains'
-CDN. The bundled JRE is removed and replaced with nixpkgs openjdk21 via
-the kotlinLSP.jrePathToRunLsp setting. The server JARs and native
-binaries from the VSIX are kept as-is, matching the classpath layout
-expected by extension.js (server/lib/*).
-
-Supports x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
 ---
- .../editors/vscode/extensions/default.nix     |  2 +
- .../extensions/jetbrains.kotlin/default.nix   | 76 +++++++++++++++++++
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
+ pkgs/by-name/ko/kotlin-lsp/package.nix |  2 ++
+ pkgs/by-name/ko/kotlin-lsp/update.sh   | 27 ++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100755 pkgs/by-name/ko/kotlin-lsp/update.sh
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c809930bc583..466db6d8914e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2499,6 +2499,8 @@ let
-         };
-       };
+diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+index bcf4ec962cf3..dd57a08d22ca 100644
+--- a/pkgs/by-name/ko/kotlin-lsp/package.nix
++++ b/pkgs/by-name/ko/kotlin-lsp/package.nix
+@@ -122,6 +122,8 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
  
-+      jetbrains.kotlin = callPackage ./jetbrains.kotlin { };
++  passthru.updateScript = ./update.sh;
 +
-       jetmartin.bats = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "bats";
-diff --git a/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
-new file mode 100644
-index 000000000000..f88c310df9f4
+   meta = {
+     description = "Official Kotlin Language Server from JetBrains (pre-alpha)";
+     homepage = "https://github.com/Kotlin/kotlin-lsp";
+diff --git a/pkgs/by-name/ko/kotlin-lsp/update.sh b/pkgs/by-name/ko/kotlin-lsp/update.sh
+new file mode 100755
+index 000000000000..2f9eb2144960
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/jetbrains.kotlin/default.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  vscode-utils,
-+  jq,
-+  moreutils,
-+  openjdk21,
-+}:
++++ b/pkgs/by-name/ko/kotlin-lsp/update.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash nix curl coreutils jq common-updater-scripts
 +
-+let
-+  version = "261.13587.0";
++set -eou pipefail
 +
-+  sources = {
-+    "x86_64-linux" = {
-+      platform = "linux-x64";
-+      hash = "sha256-awQsgq1njVvdaF4RX4tEMa+LXi4MRd3MWlc424ePX7w=";
-+    };
-+    "aarch64-linux" = {
-+      platform = "linux-aarch64";
-+      hash = "sha256-3b1ewCH3rCkAH2hqJKwcUgJ3VPQzoVBNKl9Br6PiChA=";
-+    };
-+    "x86_64-darwin" = {
-+      platform = "mac-x64";
-+      hash = "sha256-Ziwu7roFZmWMXIJX5fGP4eMsRYhJ6AnchCZZ/zpZaPY=";
-+    };
-+    "aarch64-darwin" = {
-+      platform = "mac-aarch64";
-+      hash = "sha256-PheDfIJ9Eya5BQck84x43VDImi7yRleW84Eebcsfma0=";
-+    };
-+  };
++latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL \
++  https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest \
++  | jq -r '.tag_name | ltrimstr("kotlin-lsp/v")')
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; kotlin-lsp.version" | tr -d '"')
 +
-+  source =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+vscode-utils.buildVscodeExtension {
-+  pname = "kotlin";
-+  inherit version;
-+  src = fetchurl {
-+    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${version}/kotlin-lsp-${version}-${source.platform}.vsix";
-+    inherit (source) hash;
-+  };
-+  vscodeExtPublisher = "JetBrains";
-+  vscodeExtName = "kotlin";
-+  vscodeExtUniqueId = "JetBrains.kotlin";
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
 +
-+  nativeBuildInputs = [
-+    jq
-+    moreutils
-+  ];
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
 +
-+  postInstall = ''
-+    cd "$out/$installPrefix"
-+    jq '.contributes.configuration |= map(
-+      if .properties."kotlinLSP.jrePathToRunLsp" then
-+        .properties."kotlinLSP.jrePathToRunLsp".default = "${openjdk21}"
-+      else . end
-+    )' package.json | sponge package.json
++update-source-version kotlin-lsp "$latestVersion" || true
 +
-+    # Remove bundled JRE (using nixpkgs openjdk21 instead)
-+    rm -rf server/jre
-+  '';
-+
-+  meta = {
-+    description = "Official Kotlin Language Server extension for VSCode from JetBrains";
-+    homepage = "https://github.com/Kotlin/kotlin-lsp";
-+    license = lib.licenses.asl20;
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
-+    ];
-+    platforms = builtins.attrNames sources;
-+    maintainers = with lib.maintainers; [ imsugeno ];
-+  };
-+}
++for system in x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin; do
++    hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 \
++      $(nix-prefetch-url --unpack $(nix-instantiate --eval -E \
++        "with import ./. {}; kotlin-lsp.src.url" --system "$system" | tr -d '"')))
++    update-source-version kotlin-lsp "$latestVersion" "$hash" \
++      --system="$system" --ignore-same-version
++done
