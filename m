@@ -1,15 +1,15 @@
-From: "istudyatuni" <istudyatuni@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet: fix detection of available sessions
-Date: Sun, 15 Feb 2026 16:11:18 +0000
-Message-ID: <490452.closed.1771171878@nixpkgs.nixlore.dev>
-In-Reply-To: <490452@nixpkgs.nixlore.dev>
-References: <490452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tshock: 5.2.4 -> 6.0.0-pre1
+Date: Sun, 15 Feb 2026 16:15:38 +0000
+Message-ID: <490237.c3904752204@nixpkgs.nixlore.dev>
+In-Reply-To: <490237@nixpkgs.nixlore.dev>
+References: <490237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490452
-X-GitHub-Login: istudyatuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490237#issuecomment-3904752204
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've waited for this for so long...
