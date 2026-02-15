@@ -1,31 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/41] libfolia: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:24 +0000
-Message-ID: <490778.patch.ac07ac7f4e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/41] libpar2: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:25 +0000
+Message-ID: <490778.patch.362229f0957c@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/ac07ac7f4e39fbe8fedf799db9c229166965bc9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/362229f0957c807c281535f75e8f3922b64dd1e1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libfolia/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libpar2/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libfolia/package.nix b/pkgs/by-name/li/libfolia/package.nix
-index 75612f075e9f..5269e5c5a101 100644
---- a/pkgs/by-name/li/libfolia/package.nix
-+++ b/pkgs/by-name/li/libfolia/package.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/li/libpar2/package.nix b/pkgs/by-name/li/libpar2/package.nix
+index 2b1a3b69ebcf..2d29d4d81eb7 100644
+--- a/pkgs/by-name/li/libpar2/package.nix
++++ b/pkgs/by-name/li/libpar2/package.nix
+@@ -20,7 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # compat with icu61+ https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
--  CXXFLAGS = [ "-DU_USING_ICU_NAMESPACE=1" ];
-+  env.CXXFLAGS = toString [ "-DU_USING_ICU_NAMESPACE=1" ];
+   patches = [ ./libpar2-0.4-external-verification.patch ];
  
-   passthru = {
-     updateScript = gitUpdater { rev-prefix = "v"; };
+-  CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    CXXFLAGS = "-std=c++11";
++  };
+ 
+   meta = {
+     homepage = "https://parchive.sourceforge.net/";
