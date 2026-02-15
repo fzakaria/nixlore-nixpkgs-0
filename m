@@ -1,17 +1,30 @@
-From: "rydwhelchel" <rydwhelchel@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-control: 0.6.0 -> 0.7.2
-Date: Sun, 15 Feb 2026 19:02:37 +0000
-Message-ID: <490432.c3905011305@nixpkgs.nixlore.dev>
-In-Reply-To: <490432@nixpkgs.nixlore.dev>
-References: <490432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fluxer-bin: init at 0.0.8
+Date: Sun, 15 Feb 2026 19:02:42 +0000
+Message-ID: <490554.rc2809832659@nixpkgs.nixlore.dev>
+In-Reply-To: <490554.patch.5453fd164695@nixpkgs.nixlore.dev>
+References: <490554@nixpkgs.nixlore.dev> <490554.patch.5453fd164695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490432#issuecomment-3905011305
-X-GitHub-Login: rydwhelchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490554#discussion_r2809832659
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a side note. Upstream flow has switched to distributing ReleaseFast builds. This package apparently builds a ReleaseSafe build. There is likely not much of a difference, but I just though it's worth mentioning here that it's different.
+> diff --git a/pkgs/by-name/fl/fluxer-bin/package.nix b/pkgs/by-name/fl/fluxer-bin/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +appimageTools.wrapType2 {
+> +  inherit pname version src;
+> +
+> +  meta = with lib; {
+> +    description = "Fluxer desktop client";
+> +    homepage = "https://fluxer.app";
+> +    license = licenses.agpl3Only;
+> +    platforms = platforms.linux;
 
-Updated! Might as well address it now
+```diff
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+```
