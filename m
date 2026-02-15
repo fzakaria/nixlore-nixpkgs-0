@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: fix fetcher with latest zlib-ng
-Date: Sun, 15 Feb 2026 12:44:13 +0000
-Message-ID: <490634.rc2809227924@nixpkgs.nixlore.dev>
-In-Reply-To: <490634.rc2809217253@nixpkgs.nixlore.dev>
-References: <490634@nixpkgs.nixlore.dev> <490634.rc2809217253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 147.0.2-1 -> 147.0.3-2
+Date: Sun, 15 Feb 2026 12:44:45 +0000
+Message-ID: <490638.r3804765423@nixpkgs.nixlore.dev>
+In-Reply-To: <490638@nixpkgs.nixlore.dev>
+References: <490638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490634#discussion_r2809227924
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490638#pullrequestreview-3804765423
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/default.nix b/pkgs/by-name/ya/yarn-berry/fetcher/default.nix
-> @@ -46,9 +47,22 @@ let
-> [...]
-> +          zlib =
-> +            (zlib-ng.overrideAttrs (old: {
-> +              patches = old.patches or [ ] ++ [
-> +                # Yarn hashes the output of libzip(untar(tarball)), so the output of libzip
-> +                # needs to be an exact match across versions, and this commit changes the
-> +                # exact output. This is ridiculous, but such is life.
-> +                (fetchpatch {
-> +                  url = "https://github.com/zlib-ng/zlib-ng/commit/be819413be8a284b1827437006c0859644d0c367.patch";
+Approved.
 
-Why?
+Browsed a few pages, no issue.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
