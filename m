@@ -1,46 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjxl: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:57:12 +0000
-Message-ID: <490784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjxl: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:57:13 +0000
+Message-ID: <490784.patch.1ab8c29a2e89@nixpkgs.nixlore.dev>
+In-Reply-To: <490784@nixpkgs.nixlore.dev>
+References: <490784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490784/commits/1ab8c29a2e893a3b2a3df111564576b7aa029f95
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490784
-base-commit: 5bbb1b1e97b239ce9dde49584a23fd2735c4162e
+ pkgs/by-name/li/libjxl/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libjxl/package.nix b/pkgs/by-name/li/libjxl/package.nix
+index baafab3033bf..20d5349b356d 100644
+--- a/pkgs/by-name/li/libjxl/package.nix
++++ b/pkgs/by-name/li/libjxl/package.nix
+@@ -175,7 +175,9 @@ stdenv.mkDerivation rec {
+         --set GDK_PIXBUF_MODULE_FILE "$out/${loadersPath}"
+     '';
+ 
+-  CXXFLAGS = lib.optionalString stdenv.hostPlatform.isAarch32 "-mfp16-format=ieee";
++  env = lib.optionalAttrs stdenv.hostPlatform.isAarch32 {
++    CXXFLAGS = "-mfp16-format=ieee";
++  };
+ 
+   # FIXME x86_64-darwin:
+   # https://github.com/NixOS/nixpkgs/pull/204030#issuecomment-1352768690
