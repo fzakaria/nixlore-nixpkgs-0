@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aneurysm9" <Aneurysm9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua51Packages.image-nvim: 1.4.0 -> 1.5.0
-Date: Sun, 15 Feb 2026 07:50:50 +0000
-Message-ID: <490597.patch.5286d4d91d25@nixpkgs.nixlore.dev>
-In-Reply-To: <490597@nixpkgs.nixlore.dev>
-References: <490597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dtk: init at 0-unstable-2020-05-28
+Date: Sun, 15 Feb 2026 08:06:00 +0000
+Message-ID: <490598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490597/commits/5286d4d91d253514036e022cdf2463ec82a0aa7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490598
+X-GitHub-Login: Aneurysm9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/image-nvim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+new package `dtk`: https://github.com/synacor/dtk
 
-diff --git a/pkgs/development/lua-modules/image-nvim/default.nix b/pkgs/development/lua-modules/image-nvim/default.nix
-index 4f5b0839cef1..2a2ba5b746cb 100644
---- a/pkgs/development/lua-modules/image-nvim/default.nix
-+++ b/pkgs/development/lua-modules/image-nvim/default.nix
-@@ -8,7 +8,7 @@
- }:
- buildLuarocksPackage rec {
-   pname = "image.nvim";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   disabled = luaOlder "5.1";
-   knownRockspec = "image.nvim-scm-1.rockspec";
-@@ -18,7 +18,7 @@ buildLuarocksPackage rec {
-     owner = "3rd";
-     repo = "image.nvim";
-     tag = "v${version}";
--    hash = "sha256-EaDeY8aP41xHTw5epqYjaBqPYs6Z2DABzSaVOnG6D6I=";
-+    hash = "sha256-ihd7MEAP+v4FV3vb3c7l+VUd9PNcmNevnL9MjLrE+Sg=";
-   };
- 
-   propagatedBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490598
+base-commit: 11b5b57104baf5a9c6d67e9d2fa89a247e22058d
