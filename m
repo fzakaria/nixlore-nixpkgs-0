@@ -1,48 +1,83 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-guppy: unstable-2023-10-04 -> 0.17.25, adopt
-Date: Sun, 15 Feb 2026 16:30:00 +0000
-Message-ID: <490738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-guppy: unstable-2023-10-04 -> 0.17.25
+Date: Sun, 15 Feb 2026 16:30:01 +0000
+Message-ID: <490738.patch.2ad497f75b37@nixpkgs.nixlore.dev>
+In-Reply-To: <490738@nixpkgs.nixlore.dev>
+References: <490738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490738/commits/2ad497f75b37ef80ddcdc8d8696270bbd8a7d84c
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #458096
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490738
-base-commit: 49e41dc2168c6bb3c06b08526f8a001f20dc1cda
+ pkgs/by-name/ca/cargo-guppy/package.nix | 27 ++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-guppy/package.nix b/pkgs/by-name/ca/cargo-guppy/package.nix
+index 32de7e285a4d..d899b7329d9c 100644
+--- a/pkgs/by-name/ca/cargo-guppy/package.nix
++++ b/pkgs/by-name/ca/cargo-guppy/package.nix
+@@ -1,23 +1,24 @@
+ {
+-  lib,
+-  rustPlatform,
+   fetchFromGitHub,
+-  pkg-config,
++  lib,
++  nix-update-script,
+   openssl,
++  pkg-config,
++  rustPlatform,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-guppy";
+-  version = "unstable-2023-10-04";
++  version = "0.17.25";
+ 
+   src = fetchFromGitHub {
+     owner = "guppy-rs";
+     repo = "guppy";
+-    rev = "837d0ae762b9ae79cc8ca5d629842e5ca34293b4";
+-    sha256 = "sha256-LWU1yAD/f9w5m522vcKP9D2JusGkwzvfGSGstvFGUpk=";
++    tag = "guppy-${finalAttrs.version}";
++    hash = "sha256-wH14RCNjqbuJsyJdV3Vthulyd5GbLdfpoojK3F2muwM=";
+   };
+ 
+-  cargoHash = "sha256-nNbCQ/++gm2S+xFbE5t9U9gQR8E2fVWE4kh73wgbAwQ=";
++  cargoHash = "sha256-fNbuVXFCqrQPT0q00VkOVXm1H7/7HjuK9JYZ0TRxMJk=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -27,19 +28,25 @@ rustPlatform.buildRustPackage {
+     "-p"
+     "cargo-guppy"
+   ];
++
+   cargoTestFlags = [
+     "-p"
+     "cargo-guppy"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=guppy-(.*)" ];
++  };
++
+   meta = {
++    changelog = "https://github.com/guppy-rs/guppy/releases/tag/${finalAttrs.src.tag}";
+     description = "Command-line frontend for guppy";
+-    mainProgram = "cargo-guppy";
+     homepage = "https://github.com/guppy-rs/guppy/tree/main/cargo-guppy";
+     license = with lib.licenses; [
+       mit # or
+       asl20
+     ];
++    mainProgram = "cargo-guppy";
+     maintainers = [ ];
+   };
+-}
++})
