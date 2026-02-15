@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Saiv46" <Saiv46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roave-backward-compatibility-check: 8.17.0 -> 8.19.0
-Date: Sun, 15 Feb 2026 16:31:34 +0000
-Message-ID: <490739.patch.d1579787d218@nixpkgs.nixlore.dev>
-In-Reply-To: <490739@nixpkgs.nixlore.dev>
-References: <490739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Implement services.lprint (MVP)
+Date: Sun, 15 Feb 2026 16:31:46 +0000
+Message-ID: <490740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490739/commits/d1579787d218424eef0e009398f6d87de843064a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490740
+X-GitHub-Login: Saiv46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ro/roave-backward-compatibility-check/package.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There's been package `lprint` for a while, but that software is requires a running daemon to function.
 
-diff --git a/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix b/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix
-index 43208ea79eb2..fd39c5c590da 100644
---- a/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix
-+++ b/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix
-@@ -7,16 +7,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "roave-backward-compatibility-check";
--  version = "8.17.0";
-+  version = "8.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "Roave";
-     repo = "BackwardCompatibilityCheck";
-     tag = finalAttrs.version;
--    hash = "sha256-+LoAR7pViUnzIICRUUWa7Z5DvSBXo+lr4bjFrTSwq0g=";
-+    hash = "sha256-lqOxEhZlx9rFLvWbjoRXd2dqYtaYqarXx5woQZXntAI=";
-   };
- 
--  vendorHash = "sha256-q3n3VIxGlIz+xI5h/JNq40CvXFbShXeVoQ5VoIjk21I=";
-+  vendorHash = "sha256-xsa87iBiUa0jFV0+Myee3Ddo1ICLh3C89Unj9QN0OF4=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+## Things done
+
+Written NixOS service from `lprint.service` of software repository.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490740
+base-commit: b09f5ca376ded2fd88ad9bb2209824f31a97f8d4
