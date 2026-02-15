@@ -1,22 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
+Subject: Re: [PATCH 0/1] xray: 26.1.13 -> 26.2.6
 Date: Sun, 15 Feb 2026 17:06:04 +0000
-Message-ID: <490618.r3805219412@nixpkgs.nixlore.dev>
-In-Reply-To: <490618@nixpkgs.nixlore.dev>
-References: <490618@nixpkgs.nixlore.dev>
+Message-ID: <490676.c3904831604@nixpkgs.nixlore.dev>
+In-Reply-To: <490676@nixpkgs.nixlore.dev>
+References: <490676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618#pullrequestreview-3805219412
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490676#issuecomment-3904831604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-next`, but 140 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 8bd44f904f9949619122990daf2a8cfd4aabd0ff ee2b06e3deb6786bf3daa3d4f7992e2e8d5cb972
-  git push --force-with-lease
-  ```
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-490676-to-release-25.11 origin/release-25.11
+cd .worktree/backport-490676-to-release-25.11
+git switch --create backport-490676-to-release-25.11
+git cherry-pick -x 5f2aeeea1e491996c3950df8eaf7232b1e05a429
+```
