@@ -1,50 +1,59 @@
-From: "Saiv46" <Saiv46@users.noreply.github.com>
+From: "Alexander Ivanov" <saiv46.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Implement services.lprint (MVP)
-Date: Sun, 15 Feb 2026 16:31:46 +0000
-Message-ID: <490740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Create services.lprint
+Date: Sun, 15 Feb 2026 16:31:47 +0000
+Message-ID: <490740.patch.382358f17ca4@nixpkgs.nixlore.dev>
+In-Reply-To: <490740@nixpkgs.nixlore.dev>
+References: <490740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490740/commits/382358f17ca418bc8dc78a913265b302e6334ce6
 X-GitHub-Login: Saiv46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been package `lprint` for a while, but that software is requires a running daemon to function.
-
-## Things done
-
-Written NixOS service from `lprint.service` of software repository.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490740
-base-commit: b09f5ca376ded2fd88ad9bb2209824f31a97f8d4
+ nixos/modules/services/misc/lprint.nix | 34 ++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 nixos/modules/services/misc/lprint.nix
+
+diff --git a/nixos/modules/services/misc/lprint.nix b/nixos/modules/services/misc/lprint.nix
+new file mode 100644
+index 000000000000..67ebcbe9364b
+--- /dev/null
++++ b/nixos/modules/services/misc/lprint.nix
+@@ -0,0 +1,34 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++{
++  options.services.lprint = {
++    enable = lib.mkOption {
++      default = false;
++      example = true;
++      description = ''
++        Enable support for label printers using LPrint server.
++      '';
++      type = lib.types.bool;
++    };
++  };
++
++  config = lib.mkIf config.services.lprint.enable {
++    systemd.services.lprint = {
++      description = "LPrint Service";
++      after = [ "network.target" "nss-lookup.target" ];
++      requires = [ "avahi-daemon.socket" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.lprint}/bin/lprint server -o log-file=- -o log-level=info";
++        Restart = "on-failure";
++      };
++    };
++    services.avahi.enable = lib.mkDefault true;
++    services.avahi.publish.enable = lib.mkDefault true;
++    services.avahi.publish.userServices = lib.mkDefault true;
++  };
++}
