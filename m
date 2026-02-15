@@ -1,128 +1,58 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goaway: init at 0.63.7
-Date: Sun, 15 Feb 2026 12:13:37 +0000
-Message-ID: <490648.patch.591a9694eab1@nixpkgs.nixlore.dev>
-In-Reply-To: <490648@nixpkgs.nixlore.dev>
-References: <490648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.31.5 -> 1.31.6
+Date: Sun, 15 Feb 2026 12:17:49 +0000
+Message-ID: <490642.c3904344732@nixpkgs.nixlore.dev>
+In-Reply-To: <490642@nixpkgs.nixlore.dev>
+References: <490642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490648/commits/591a9694eab10d30d77c585fb5e699f17034572c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490642#issuecomment-3904344732
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lightweight DNS sinkhole written in Go with a modern dashboard
-client
+## `nixpkgs-review` result
 
-https://github.com/pommee/goaway
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490642`
+Commit: [`065346035ba44e5161a0f000f16f2a54b80155dc`](https://github.com/NixOS/nixpkgs/commit/065346035ba44e5161a0f000f16f2a54b80155dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/065346035ba44e5161a0f000f16f2a54b80155dc..pull/490642/head))
+Merge: [`f76a525b48ebb59748e630acaabd2e3028b1d79b`](https://github.com/NixOS/nixpkgs/commit/f76a525b48ebb59748e630acaabd2e3028b1d79b)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/22035425219
+
 ---
- pkgs/by-name/go/goaway/package.nix | 99 ++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/go/goaway/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/go/goaway/package.nix b/pkgs/by-name/go/goaway/package.nix
-new file mode 100644
-index 000000000000..edbbd99ac19b
---- /dev/null
-+++ b/pkgs/by-name/go/goaway/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  buildGo126Module,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  makeWrapper,
-+  net-tools,
-+  nodejs,
-+  pnpm,
-+  pnpmConfigHook,
-+  stdenvNoCC,
-+}:
-+
-+let
-+  version = "0.63.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "pommee";
-+    repo = "goaway";
-+    tag = "v${version}";
-+    hash = "sha256-XNjp9fSMu5AdLnFNsh7Lrf1J06sPZPjvlNFkDa1QDJQ=";
-+  };
-+
-+  goaway-web = stdenvNoCC.mkDerivation (finalAttrs: {
-+    pname = "goaway-web";
-+    inherit version src;
-+
-+    pnpmDeps = fetchPnpmDeps {
-+      inherit (finalAttrs) pname version src;
-+      sourceRoot = "${finalAttrs.src.name}/client";
-+      fetcherVersion = 1;
-+      hash = "sha256-cJLJMJNDPr73w5IiB1/zIloIdsUhqI+o/JqoKNwNweI=";
-+    };
-+
-+    pnpmRoot = "client";
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpmConfigHook
-+      pnpm
-+    ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      pnpm -C client build
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      cp -r client/dist $out
-+
-+      runHook postInstall
-+    '';
-+
-+  });
-+in
-+buildGo126Module (finalAttrs: {
-+  pname = "goaway";
-+  inherit
-+    version
-+    src
-+    goaway-web
-+    ;
-+
-+  vendorHash = "sha256-QgacBw+kpGdv8fAPQyndrHTxY1JrxFRf2qCS7etjNfw=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${finalAttrs.src.tag}"
-+    "-X=main.commit=${finalAttrs.src.tag}"
-+    "-X=main.date=1970-01-01T00:00:00Z"
-+  ];
-+
-+  preBuild = ''
-+    rm -rf client/dist
-+    cp -r ${goaway-web} client/dist
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/goaway \
-+     --prefix PATH : $out/bin:${lib.makeBinPath [ net-tools ]}
-+  '';
-+
-+  meta = {
-+    description = "Lightweight DNS sinkhole written in Go with a modern dashboard client";
-+    homepage = "https://github.com/pommee/goaway";
-+    changelog = "https://github.com/pommee/goaway/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "goaway";
-+  };
-+})
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+
+(GitHub's fault? https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/22035425219/job/63667393991#step:6:509)
+
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
