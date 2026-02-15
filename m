@@ -1,33 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.87.186 -> 1.87.188
-Date: Sun, 15 Feb 2026 12:50:15 +0000
-Message-ID: <490639.r3804774907@nixpkgs.nixlore.dev>
-In-Reply-To: <490639@nixpkgs.nixlore.dev>
-References: <490639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: fix fetcher with latest zlib-ng
+Date: Sun, 15 Feb 2026 12:50:36 +0000
+Message-ID: <490634.rc2809233809@nixpkgs.nixlore.dev>
+In-Reply-To: <490634.rc2809217253@nixpkgs.nixlore.dev>
+References: <490634@nixpkgs.nixlore.dev> <490634.rc2809217253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490639#pullrequestreview-3804774907
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490634#discussion_r2809233809
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/default.nix b/pkgs/by-name/ya/yarn-berry/fetcher/default.nix
+> @@ -46,9 +47,22 @@ let
+> [...]
+> +          zlib =
+> +            (zlib-ng.overrideAttrs (old: {
+> +              patches = old.patches or [ ] ++ [
+> +                # Yarn hashes the output of libzip(untar(tarball)), so the output of libzip
+> +                # needs to be an exact match across versions, and this commit changes the
+> +                # exact output. This is ridiculous, but such is life.
+> +                (fetchpatch {
+> +                  url = "https://github.com/zlib-ng/zlib-ng/commit/be819413be8a284b1827437006c0859644d0c367.patch";
 
-Browsed a few pages without issues.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490639`
-Commit: `98dcc3bfc220b7efe5f841564bec054b551f66b4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Never mind, I thought it was a dangling commit
