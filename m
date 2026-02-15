@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.8.3925.62 -> 7.8.3925.66
-Date: Sun, 15 Feb 2026 22:05:50 +0000
-Message-ID: <490818.c3905268628@nixpkgs.nixlore.dev>
-In-Reply-To: <490818@nixpkgs.nixlore.dev>
-References: <490818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: drop packages unmaintained upstream
+Date: Sun, 15 Feb 2026 22:06:37 +0000
+Message-ID: <490832.c3905269789@nixpkgs.nixlore.dev>
+In-Reply-To: <490832@nixpkgs.nixlore.dev>
+References: <490832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490818#issuecomment-3905268628
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490832#issuecomment-3905269789
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@max06 wants to merge this PR.
+> We already have a policy for removing maintainers, so it's probably good to have something similar for packages :)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: max06 is a maintainer of all touched packages.
+The maintainer removal is motivated by keeping accurate data on package maintenance, e.g., to make the `needs: reviewer` label useful. Organization members also have some additional rights in the repo, like requesting reviews or closing PRs, so there are some security implications for it as well. Unmaintained packages don't pose many problems.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> You could use the GitHub search and search for the package. It's not too representative, but it can give an idea of the usage.
+
+I don't think having something like "has fewer than X hits on GitHub" is a sensible rule for assessing package usage. For one thing, it probably discriminates against packages primarily used by other forge users.
