@@ -1,15 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Trivaris" <Trivaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyvest: 5.2.0 -> 5.2.1
-Date: Sun, 15 Feb 2026 10:32:03 +0000
-Message-ID: <486729.merged.1771151523@nixpkgs.nixlore.dev>
-In-Reply-To: <486729@nixpkgs.nixlore.dev>
-References: <486729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Sun, 15 Feb 2026 11:01:32 +0000
+Message-ID: <487045.c3904220178@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3904220178
+X-GitHub-Login: Trivaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d49bb5e623100a61625953469d6ed81f4cfffdb4.
+That Error used to happen, but with the latest two commits, the diffs should build the libraries with the millennium path baked in.
+
+```log
+[58:02.037] BOOTSTRAP-INFO Setting up proxy hooks...
+[58:02.037] BOOTSTRAP-INFO Bootstrap library loaded successfully. Using Millennium library at: /nix/store/rnv9p2d1pqd58x0sn302x9hnijknn562-millennium-2.34.0/lib/libmillennium_x86.so
+[58:02.391] INFO [Millennium] Setting up environment for Steam process: /home/trivaris/.local/share/Steam/ubuntu12_32/steam
+```
+
+After running
+
+
+```
+nixpkgs-millennium on  add-millennium-package took 4m31s 
+❯ nix run .#nixpkgs-review -- pr 487045
+
+...
+
+.cache/nixpkgs-review/pr-487045-1 via  impure (review-shell) 
+❯ results/steam-millennium-x86_64-linux/bin/steam 
+
+```
