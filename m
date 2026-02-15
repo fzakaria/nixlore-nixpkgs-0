@@ -1,33 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.87.186 -> 1.87.188
-Date: Sun, 15 Feb 2026 11:44:52 +0000
-Message-ID: <490584.r3804540661@nixpkgs.nixlore.dev>
-In-Reply-To: <490584@nixpkgs.nixlore.dev>
-References: <490584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 147.0.2-1 -> 147.0.3-2
+Date: Sun, 15 Feb 2026 11:44:56 +0000
+Message-ID: <490638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490584#pullrequestreview-3804540661
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #487051.
 
-Looks good.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490584`
-Commit: `5a4835fc107429ac2b488a95e2eedf00fd6077da`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/490638
+base-commit: 2f055e607daafc9e07af2b5d4b5af477ec620bad
