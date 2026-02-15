@@ -1,24 +1,24 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ncps: 0.8.4 -> 0.8.5
-Date: Sun, 15 Feb 2026 23:20:54 +0000
-Message-ID: <490669.c3905414766@nixpkgs.nixlore.dev>
-In-Reply-To: <490669@nixpkgs.nixlore.dev>
-References: <490669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kicad-small: 9.0.5 -> 9.0.6
+Date: Sun, 15 Feb 2026 23:22:20 +0000
+Message-ID: <490860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490669#issuecomment-3905414766
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490860
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh 🤦🏼 
+Bot-based backport to `release-25.11`, triggered by a label in #473055.
 
-```
-❯ grep -r "libiconv" .
-./testdata/nar7.go:References: 7h6icyvqv6lqd0bcx41c8h3615rjcqb2-libiconv-109.100.2
-./testdata/nar8.go:References: 6ib8qg0filxrwsghdpm04f6i7hlvp482-libiconv-109
-./pkg/server/server_test.go:References: 7h6icyvqv6lqd0bcx41c8h3615rjcqb2-libiconv-109.100.2
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-https://github.com/kalbasit/ncps/blob/48f060efae8976a154c0a3cba13c55da615bcb90/testdata/nar7.go#L21
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490860
+base-commit: 32f43cc12c30a531ecdbb614024fe9239bee482e
