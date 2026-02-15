@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] treewide: move env variable(s) into env for structuredAttrs (H-J)
-Date: Sun, 15 Feb 2026 20:10:52 +0000
-Message-ID: <490081.r3805442488@nixpkgs.nixlore.dev>
-In-Reply-To: <490081@nixpkgs.nixlore.dev>
-References: <490081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.coc-{go,tsserver}: drop
+Date: Sun, 15 Feb 2026 20:54:23 +0000
+Message-ID: <490476.r3805552966@nixpkgs.nixlore.dev>
+In-Reply-To: <490476@nixpkgs.nixlore.dev>
+References: <490476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081#pullrequestreview-3805442488
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490476#pullrequestreview-3805552966
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `writableTmpDirAsHomeHook`
+Changes requested.
+
+Could you add a changelog entry? Otherwise lgtm
