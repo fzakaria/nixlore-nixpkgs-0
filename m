@@ -1,58 +1,59 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Sun, 15 Feb 2026 18:45:36 +0000
-Message-ID: <489947.c3904984277@nixpkgs.nixlore.dev>
-In-Reply-To: <489947@nixpkgs.nixlore.dev>
-References: <489947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qcs-api-client-common: 0.11.8 -> 0.15.0
+Date: Sun, 15 Feb 2026 18:48:02 +0000
+Message-ID: <489639.c3904988134@nixpkgs.nixlore.dev>
+In-Reply-To: <489639@nixpkgs.nixlore.dev>
+References: <489639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3904984277
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489639#issuecomment-3904988134
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for your quick answer!
-> 
-> Hmm do I have to add it somewhere apart from the let before the patching?
-> 
-> ```
-> # Graphics cards
->   hardware.nvidia = {
->     open = true;
->     nvidiaSettings = true;
->     # START Patch for kernel 6.19 2026-02-15
->     package =
->       let
->         base = config.boot.kernelPackages.nvidiaPackages.latest;
->         cachyos-nvidia-patch = pkgs.fetchpatch {
->           url = "https://raw.githubusercontent.com/CachyOS/CachyOS-PKGBUILDS/master/nvidia/nvidia-utils/kernel-6.19.patch";
->           sha256 = "sha256-YuJjSUXE6jYSuZySYGnWSNG5sfVei7vvxDcHx3K+IN4=";
->         };
->         driverAttr = if config.hardware.nvidia.open then "open" else "bin";
->       in
->       base
->       // {
->         ${driverAttr} = base.${driverAttr}.overrideAttrs (oldAttrs: {
->           patches = (oldAttrs.patches or [ ]) ++ [ cachyos-nvidia-patch ];
->         });
->       };
->     # END Patch for kernel 6.19
->     powerManagement = {
->       enable = true;
->     };
->     modesetting.enable = true;
->     prime = {
->       sync.enable = true;
->       amdgpuBusId = "PCI:196:0:0";
->       nvidiaBusId = "PCI:197:0:0";
->     };
->   };
-> 
->   services.xserver.videoDrivers = [
->     "nvidia"
->     "amdgpu"
->   ];
-> ```
+## `nixpkgs-review` result
 
-Try using the nvidia driver from nixpkgs-unstable for this patch to work.  I didn't notice this until I just checked, but for 25.11, latest is 580.119.02 while with unstable it's 590.48.01. The cachyos patch is for 590.48.01.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489639`
+Commit: `754bffa5be6faa28110295f26db3e6cc39e617e4`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.qcs-api-client-common
+- python314Packages.qcs-api-client-common.dist
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.qcs-api-client-common
+- python313Packages.qcs-api-client-common.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python314Packages.qcs-api-client-common
+<pre>_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;asyncio.unix_events._UnixDefaultEventLoopPolicy object at 0x7ffff371c440&gt;
+
+    def get_event_loop(self):
+        &quot;&quot;&quot;Get the event loop for the current context.
+
+        Returns an instance of EventLoop or raises an exception.
+        &quot;&quot;&quot;
+        if self._local._loop is None:
+&gt;           raise RuntimeError(&#x27;There is no current event loop in thread %r.&#x27;
+                               % threading.current_thread().name)
+E           RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+
+/nix/store/hd3h6gjpy7pf5himwf8sfqb3108pz5ld-python3-3.14.2/lib/python3.14/asyncio/events.py:715: RuntimeError
+--------------------------- snapshot report summary ----------------------------
+3 snapshots passed.
+=========================== short test summary info ============================
+ERROR tests_py/test_grpc.py::test_refresh_interceptor - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+========================= 11 passed, 1 error in 0.50s ==========================</pre>
