@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/41] superTuxKart: move CXXFLAGS into env for structuredAttrs
-Date: Sun, 15 Feb 2026 18:43:40 +0000
-Message-ID: <490778.patch.45ec9aaeff4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/41] ucommon: move CXXFLAGS into env for structuredAttrs
+Date: Sun, 15 Feb 2026 18:43:41 +0000
+Message-ID: <490778.patch.9e4fa4d3f98e@nixpkgs.nixlore.dev>
 In-Reply-To: <490778@nixpkgs.nixlore.dev>
 References: <490778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/45ec9aaeff4ec6c463130d41c8f2ed1d4cbb8a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490778/commits/9e4fa4d3f98ecb8fbaedd37dc5fc7141f90f9083
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/superTuxKart/package.nix | 2 +-
+ pkgs/by-name/uc/ucommon/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/su/superTuxKart/package.nix b/pkgs/by-name/su/superTuxKart/package.nix
-index 8ece4444bad2..b6fae7be863e 100644
---- a/pkgs/by-name/su/superTuxKart/package.nix
-+++ b/pkgs/by-name/su/superTuxKart/package.nix
-@@ -125,7 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DOpenGL_GL_PREFERENCE=GLVND"
-   ];
+diff --git a/pkgs/by-name/uc/ucommon/package.nix b/pkgs/by-name/uc/ucommon/package.nix
+index a4e623a24d81..1e5830224512 100644
+--- a/pkgs/by-name/uc/ucommon/package.nix
++++ b/pkgs/by-name/uc/ucommon/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ];
  
--  CXXFLAGS = [
-+  env.CXXFLAGS = toString [
-     # GCC 13: error: 'snprintf' was not declared in this scope
-     "-include cstdio"
-     # GCC 13: error: 'runtime_error' is not a member of 'std'
+   # use C++14 Standard until error handling code gets updated upstream
+-  CXXFLAGS = [ "-std=c++14" ];
++  env.CXXFLAGS = toString [ "-std=c++14" ];
+ 
+   # disable flaky networking test
+   postPatch = ''
