@@ -1,54 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiny-rdm: 1.2.5 -> 1.2.6
-Date: Sun, 15 Feb 2026 16:29:43 +0000
-Message-ID: <490737.patch.874ca7fb475b@nixpkgs.nixlore.dev>
-In-Reply-To: <490737@nixpkgs.nixlore.dev>
-References: <490737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanboard: 1.2.49 -> 1.2.50
+Date: Sun, 15 Feb 2026 16:29:55 +0000
+Message-ID: <490726.c3904770743@nixpkgs.nixlore.dev>
+In-Reply-To: <490726@nixpkgs.nixlore.dev>
+References: <490726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490737/commits/874ca7fb475b781fd99fecffcef3f195d3c2e67a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490726#issuecomment-3904770743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tiny-rdm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@yzx9 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ti/tiny-rdm/package.nix b/pkgs/by-name/ti/tiny-rdm/package.nix
-index 81d7978ab4bc..19b2a16717f8 100644
---- a/pkgs/by-name/ti/tiny-rdm/package.nix
-+++ b/pkgs/by-name/ti/tiny-rdm/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tiny-rdm";
--  version = "1.2.5";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "tiny-craft";
-     repo = "tiny-rdm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LzZsnO14cyYzmEas23Mrf0I+ZZa7y4ZfLg/gPBLcNc8=";
-+    hash = "sha256-t/dAhcMUT7p7MTlrEm/TRdHLRA5IvK9eeSB2+cWtCoY=";
-   };
- 
-   postPatch = ''
-@@ -30,13 +30,13 @@ buildGoModule (finalAttrs: {
-       --replace-fail "prefStore.autoCheckUpdate" "false"
-   '';
- 
--  vendorHash = "sha256-dv+1yRl0UUo6lkLjfYAgRDR8pMfuh4lM6JapIXNQG9Q=";
-+  vendorHash = "sha256-G1pnEMTxGM3YjHDtSosj5GB6Zhc9PZcbcrjGB1omQvg=";
- 
-   env = {
-     CGO_ENABLED = 1;
-     npmDeps = fetchNpmDeps {
-       src = "${finalAttrs.src}/frontend";
--      hash = "sha256-0QMakUr2QBDYb/BRMALOACsfknrzimgaNkdFMjg73og=";
-+      hash = "sha256-DaRuxIRNXkafqzIJaJuttVeGXDrjjjpF2FtB1yFWPZw=";
-     };
-     npmRoot = "frontend";
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzx9 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
