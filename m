@@ -1,12 +1,12 @@
 From: "x10an14-nav" <x10an14-nav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] azure-mcp: init at 2.0.0-beta.14
-Date: Sun, 15 Feb 2026 16:47:36 +0000
-Message-ID: <485128.c3904795823@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 16:47:59 +0000
+Message-ID: <485128.c3904797011@nixpkgs.nixlore.dev>
 In-Reply-To: <485128@nixpkgs.nixlore.dev>
 References: <485128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485128#issuecomment-3904795823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485128#issuecomment-3904797011
 X-GitHub-Login: x10an14-nav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
