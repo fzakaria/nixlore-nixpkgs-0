@@ -1,15 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] baikal: 0.10.1 -> 0.11.1
-Date: Sun, 15 Feb 2026 09:59:53 +0000
-Message-ID: <467907.c3904086380@nixpkgs.nixlore.dev>
-In-Reply-To: <467907@nixpkgs.nixlore.dev>
-References: <467907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nix: Fix splicing
+Date: Sun, 15 Feb 2026 14:38:13 +0000
+Message-ID: <467599.merged.1771166293@nixpkgs.nixlore.dev>
+In-Reply-To: <467599@nixpkgs.nixlore.dev>
+References: <467599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467907#issuecomment-3904086380
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467599
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Can you merge this PR?
+Merged into release-25.11 as eb8d337fb22c678b799472d2ccdd6064b02fdc1b.
