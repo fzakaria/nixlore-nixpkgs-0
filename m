@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FrankenPHP affected by Path Confusion via Unicode casing in CGI path splitting allows execution of arbitrary files
-Date: Sun, 15 Feb 2026 13:25:40 +0000
-Message-ID: <490659.c3904444420@nixpkgs.nixlore.dev>
-In-Reply-To: <490659@nixpkgs.nixlore.dev>
-References: <490659@nixpkgs.nixlore.dev>
+Subject: Re: FrankenPHP leaks session data between requests in worker mode
+Date: Sun, 15 Feb 2026 13:25:48 +0000
+Message-ID: <490661.c3904444754@nixpkgs.nixlore.dev>
+In-Reply-To: <490661@nixpkgs.nixlore.dev>
+References: <490661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490659#issuecomment-3904444420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490661#issuecomment-3904444754
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
