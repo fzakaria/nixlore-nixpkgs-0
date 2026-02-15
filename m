@@ -1,23 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Django 4 EOL
-Date: Sun, 15 Feb 2026 23:55:04 +0000
-Message-ID: <490868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdsmi: expose as python module
+Date: Sun, 15 Feb 2026 23:56:00 +0000
+Message-ID: <490590.c3905564565@nixpkgs.nixlore.dev>
+In-Reply-To: <490590@nixpkgs.nixlore.dev>
+References: <490590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490868
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490590#issuecomment-3905564565
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Django 4.2.x release track will reach its end of life on April 30th 2026 and as such cannot be part of NixOS 26.05.
+## `nixpkgs-review` result
 
-The following packages are still consuming `django_4` and should look into migrating off of it asap;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] mailman @alyssais 
-  - https://gitlab.com/mailman/django-mailman3/-/merge_requests/331
-- [x] pretix @mweinelt 
-  - https://github.com/pretix/pretix/pull/5709
+Command: `nixpkgs-review pr 490590`
+Commit: `e229fe7d08993a82c5068aac8c79439f36898bcd`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490868
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- rocmPackages.amdsmi (python313Packages.amdsmi)
+- python314Packages.amdsmi
+- rocmPackages.rdc
+- rocmPackages.rdc.doc
