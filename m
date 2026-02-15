@@ -1,15 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "LeFaucheur0769" <LeFaucheur0769@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-machine-learning: unpin huggingface-hub
-Date: Sun, 15 Feb 2026 17:18:30 +0000
-Message-ID: <490741.c3904855531@nixpkgs.nixlore.dev>
-In-Reply-To: <490741@nixpkgs.nixlore.dev>
-References: <490741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rustfetch : init at 0.2.0
+Date: Sun, 15 Feb 2026 17:18:38 +0000
+Message-ID: <490756.closed.1771175918@nixpkgs.nixlore.dev>
+In-Reply-To: <490756@nixpkgs.nixlore.dev>
+References: <490756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490741#issuecomment-3904855531
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490756
+X-GitHub-Login: LeFaucheur0769
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason for this change?
+Closed without merging.
