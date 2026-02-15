@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: 1.33.3 -> 1.34.1
-Date: Sun, 15 Feb 2026 21:06:41 +0000
-Message-ID: <490777.merged.1771189601@nixpkgs.nixlore.dev>
-In-Reply-To: <490777@nixpkgs.nixlore.dev>
-References: <490777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsearch: 0.1.1 -> 0.1.2
+Date: Sun, 15 Feb 2026 21:07:23 +0000
+Message-ID: <490621.merged.1771189643@nixpkgs.nixlore.dev>
+In-Reply-To: <490621@nixpkgs.nixlore.dev>
+References: <490621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490777
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19b49b3cc47639538eac92ce8cdd2b769a7e53f6.
+Merged into master as f039d1a83b813909b0ceef9f29f86ad576aa76cf.
