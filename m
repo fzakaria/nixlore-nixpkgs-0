@@ -1,59 +1,39 @@
-From: "adeci" <adeci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.39 -> 2.1.42
-Date: Sun, 15 Feb 2026 02:02:52 +0000
-Message-ID: <490550.c3903021007@nixpkgs.nixlore.dev>
-In-Reply-To: <490550@nixpkgs.nixlore.dev>
-References: <490550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] travis: drop
+Date: Sun, 15 Feb 2026 02:27:13 +0000
+Message-ID: <490551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490550#issuecomment-3903021007
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490551
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Unmaintained upstream (last commit 2 years ago).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Dependencies have security vulnerabilities, but they can't be updated because travis relies on json_pure, which screws things up due to ruby/json#752.
 
-Command: `nixpkgs-review pr 490550`
-Commit: [`5a99d430e21be223da3411e441d7fffb6107e9b9`](https://github.com/NixOS/nixpkgs/commit/5a99d430e21be223da3411e441d7fffb6107e9b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a99d430e21be223da3411e441d7fffb6107e9b9..pull/490550/head))
-Merge: [`3130967e12a0637305d714d217d2327ac508b57e`](https://github.com/NixOS/nixpkgs/commit/3130967e12a0637305d714d217d2327ac508b57e)
+Also not compatible with ruby 3.4+: travis-ci/travis.rb#873.
 
-Logs: https://github.com/adeci/nixpkgs-review-gha/actions/runs/22027798694
+Closes: #467319
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 3 packages built:
+- [x] 0 rebuilds
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/490551
+base-commit: cd2664195c274d53ba5430006533f3d15ebe1f1f
