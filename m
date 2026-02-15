@@ -1,44 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchPnpmDeps: to extendMkDerivation, structuredAttrs, pname & version
-Date: Sun, 15 Feb 2026 12:35:19 +0000
-Message-ID: <487443.rc2809213357@nixpkgs.nixlore.dev>
-In-Reply-To: <487443.rc2777314892@nixpkgs.nixlore.dev>
-References: <487443@nixpkgs.nixlore.dev> <487443.rc2777314892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: set provider configuration to initrc
+Date: Sun, 15 Feb 2026 14:51:38 +0000
+Message-ID: <487390.c3904601980@nixpkgs.nixlore.dev>
+In-Reply-To: <487390@nixpkgs.nixlore.dev>
+References: <487390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443#discussion_r2809213357
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487390#issuecomment-3904601980
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -1,199 +1,11 @@
-> [...]
-> -          dontBuild = true;
-> -          outputHashMode = "recursive";
-> -        }
-> -        // hash'
-> -      )
-> -    )
-> -  );
-> +  fetchPnpmDeps = callPackage ./pnpm-fetch-deps.nix { };
+> Ok, I will mark this PR as draft in the meantime.
 
-> What umami is doing is not recommended and prone to future breakage regardless.
+ty I should have done so. Putting it out of draft since I've fixed the issues in the HM PR. It took me more time than I wanted but it's an iterative progress as we try not to break configs.
+I would like to merge this,
 
-How so? If you look at basically all other fetchers, overriding inputs is the default.
-
-There is also a use case in overriding attrs in overlays. See example below:
-
-```nix
-umami.overrideAttrs (prevAttrs: {
-  version = "1.3.3.7-custom";
-  src = prevAttrs.src.override {
-    hash = "...";
-  };
-
-  pnpmDeps = prevAttrs.pnpmDeps.override {
-    hash = "...";
-  };
-})
-```
+I've suffered from (my) poor naming choice in the wrapper variables, so some notes for possible naming improvements:
+- why do I need precise "neovim" in `neovimRcContent'` when we are in the neovim wrapper
+- we have `luaRcContent = rcContent` different from the passed wrapper `luaRcContent` (which might be voluntary because I wanted users to be able to chain their config via `neovim.overrideAttrs(oa: { plugins = .. }).overrideAttrs(oa: { plugins = oa.plugins ++ [ .. ]}).overrideAttrs({ withRuby = false;})`such that you dont need to know your full config in advance.
+- in my experience, what I am interested in the exposed variables is: "user" or "generated", "lua" or "viml" so naming should reflect that.
