@@ -2,33 +2,29 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cfait: init at 0.4.9
 Date: Sun, 15 Feb 2026 03:19:09 +0000
-Message-ID: <490556.r3803300767@nixpkgs.nixlore.dev>
-In-Reply-To: <490556@nixpkgs.nixlore.dev>
-References: <490556@nixpkgs.nixlore.dev>
+Message-ID: <490556.rc2808440681@nixpkgs.nixlore.dev>
+In-Reply-To: <490556.r3803300767@nixpkgs.nixlore.dev>
+References: <490556@nixpkgs.nixlore.dev> <490556.r3803300767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490556#pullrequestreview-3803300767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490556#discussion_r2808440681
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/pa/pake/package.nix b/pkgs/by-name/pa/pake/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    cd src-tauri
+> +  '';
+> +
+> +  # Wrap the binary with required environment variables
+> +  postInstall = ''
+> +    wrapProgram $out/bin/pake \
+> +      --prefix GIO_MODULE_DIR : "${glib.out}/lib/gio/modules" \
+> +      --prefix GDK_PIXBUF_MODULE_FILE : "${gdk-pixbuf.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
 
-Adds new Nix expressions to package `cfait` (v0.4.9) and `pake` (v3.2.16), providing Rust-based applications with their required runtime wrappers.
-
-**Changes:**
-- Introduce `pkgs/by-name/cf/cfait` Rust package with GUI feature enabled and a renamed `cfait-gui` binary.
-- Add `pkgs/by-name/pa/pake` Rust+Node build that runs `npm ci` and wraps the resulting binary with required env vars.
-
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated 5 comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/pa/pake/package.nix | New package definition for `pake`, including Node-based asset build and wrapper env vars. |
-| pkgs/by-name/cf/cfait/package.nix | New package definition for `cfait` with GUI build feature and wrapper for GUI runtime libs. |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+`GDK_PIXBUF_MODULE_FILE` is expected to be a single file path, not a colon-separated search list. Using `--prefix` can produce an invalid value (e.g., `old:.../loaders.cache`). Prefer setting it explicitly (e.g., `--set` / `--set-default`) rather than prefixing.
+```suggestion
+      --set GDK_PIXBUF_MODULE_FILE "${gdk-pixbuf.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
+```
