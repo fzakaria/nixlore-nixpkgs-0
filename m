@@ -1,50 +1,31 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "robert jakub" <rj@project2.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lgpio: fix build
-Date: Sun, 15 Feb 2026 12:06:50 +0000
-Message-ID: <490646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lgpio: fix build
+Date: Sun, 15 Feb 2026 12:06:51 +0000
+Message-ID: <490646.patch.cadce7741ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <490646@nixpkgs.nixlore.dev>
+References: <490646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490646/commits/cadce7741ba8d88e71ba7aede87e7288643d7191
 X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force use gnu17 C language dialect to fix compatibility with new gcc.
-
-notify: @doronbehar
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490646
-base-commit: 45fecba9b328877421dc4ea44155e272f636bd64
+ pkgs/by-name/lg/lgpio/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/lg/lgpio/package.nix b/pkgs/by-name/lg/lgpio/package.nix
+index 21051bcfa660..c3fb1caf639d 100644
+--- a/pkgs/by-name/lg/lgpio/package.nix
++++ b/pkgs/by-name/lg/lgpio/package.nix
+@@ -36,6 +36,8 @@ mkDerivation rec {
+     swig
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
++
+   preConfigure = lib.optionalString (pyProject != "") ''
+     cd ${pyProject}
+   '';
