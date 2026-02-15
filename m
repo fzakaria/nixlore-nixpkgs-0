@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.2.22 -> 1.2.23
-Date: Sun, 15 Feb 2026 10:04:51 +0000
-Message-ID: <490588.merged.1771149891@nixpkgs.nixlore.dev>
-In-Reply-To: <490588@nixpkgs.nixlore.dev>
-References: <490588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: 0.16.0 -> 0.18.0
+Date: Sun, 15 Feb 2026 10:08:35 +0000
+Message-ID: <490602.c3904129406@nixpkgs.nixlore.dev>
+In-Reply-To: <490602@nixpkgs.nixlore.dev>
+References: <490602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490602#issuecomment-3904129406
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2ac5d1e680c4db65c1baf1187273cd4c7072c4e.
+@NixOS/nixpkgs-merge-bot merge
