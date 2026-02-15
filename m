@@ -1,77 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "TheNarratorsFrevor" <TheNarratorsFrevor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pygments-better-html: 0.1.5 -> 0.1.6
-Date: Sun, 15 Feb 2026 00:03:07 +0000
-Message-ID: <490536.patch.19973e53011e@nixpkgs.nixlore.dev>
-In-Reply-To: <490536@nixpkgs.nixlore.dev>
-References: <490536@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nvidia-x11:_fix_nvidia-open_build_on_linux_6.19?= =?utf-8?q?_based_on_the_CachyOS_=E2=80=A6?=
+Date: Sun, 15 Feb 2026 00:04:30 +0000
+Message-ID: <490123.rc2808136923@nixpkgs.nixlore.dev>
+In-Reply-To: <490123.rc2808133601@nixpkgs.nixlore.dev>
+References: <490123@nixpkgs.nixlore.dev> <490123.rc2808133601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490536/commits/19973e53011e16180ef036f576277b45efdf9b2a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490123#discussion_r2808136923
+X-GitHub-Login: TheNarratorsFrevor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kwpolska/pygments_better_html/blob/v0.1.6/CHANGELOG.md
----
- .../pygments-better-html/default.nix          | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -1,68 +1,67 @@
+> [...]
+> +, patchFlags ? null
+> +, patches ? [ ]
+> +, patchesOpen ? [ ]
+> +, preInstall ? null
+> +, postInstall ? null
+> +, broken ? false
+> +, brokenOpen ? broken
+> +,
 
-diff --git a/pkgs/development/python-modules/pygments-better-html/default.nix b/pkgs/development/python-modules/pygments-better-html/default.nix
-index d58dabf269a1..4656b8a28168 100644
---- a/pkgs/development/python-modules/pygments-better-html/default.nix
-+++ b/pkgs/development/python-modules/pygments-better-html/default.nix
-@@ -1,35 +1,41 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  setuptools,
-+  fetchFromGitHub,
-+  flit-core,
-   pygments,
-+  python,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pygments-better-html";
--  version = "0.1.5";
-+  version = "0.1.6";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "pygments_better_html";
--    inherit version;
--    hash = "sha256-SLAe5ubIGEchUNoHCct6CWisBja3WNEfpE48v9CTzPQ=";
-+  src = fetchFromGitHub {
-+    owner = "Kwpolska";
-+    repo = "pygments_better_html";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7vX/xm1lb89YLuDJmgdDCg+/UHinQAchi8OaF9TXRJA=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [ flit-core ];
- 
-   dependencies = [ pygments ];
- 
--  # has no tests
--  doCheck = false;
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} demo.py
-+    runHook postCheck
-+  '';
- 
-   pythonImportsCheck = [ "pygments_better_html" ];
- 
-   meta = {
-+    changelog = "https://github.com/Kwpolska/pygments_better_html/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     homepage = "https://github.com/Kwpolska/pygments_better_html";
-     description = "Improved line numbering for Pygments’ HTML formatter";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+Ah ffs. My editor probably ran nix fmt on it. I'm sorry, I didn't notice.
+I'll fix it as soon as possible.
