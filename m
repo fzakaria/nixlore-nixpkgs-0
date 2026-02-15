@@ -1,49 +1,54 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "mana-byte" <manaikilaut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xray: 26.1.13 -> 26.2.6
-Date: Sun, 15 Feb 2026 14:07:17 +0000
-Message-ID: <490676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xray: 25.10.15 -> 26.2.6
+Date: Sun, 15 Feb 2026 14:07:18 +0000
+Message-ID: <490676.patch.5f2aeeea1e49@nixpkgs.nixlore.dev>
+In-Reply-To: <490676@nixpkgs.nixlore.dev>
+References: <490676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490676/commits/5f2aeeea1e491996c3950df8eaf7232b1e05a429
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-diff: https://github.com/XTLS/Xray-core/compare/v26.1.13...v26.2.6
-changes: https://github.com/XTLS/Xray-core/releases/tag/v26.2.6
-Resolves: https://github.com/NixOS/nixpkgs/issues/489750
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490676
-base-commit: 1aff546565fc77d100d97de1a739875b79cc23f9
+ pkgs/by-name/xr/xray/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/xr/xray/package.nix b/pkgs/by-name/xr/xray/package.nix
+index d8624f5e5be7..ea06d72f6ba7 100644
+--- a/pkgs/by-name/xr/xray/package.nix
++++ b/pkgs/by-name/xr/xray/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   symlinkJoin,
+-  buildGoModule,
++  buildGo126Module,
+   makeWrapper,
+   nix-update-script,
+   v2ray-geoip,
+@@ -13,18 +13,18 @@
+   ],
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "xray";
+-  version = "26.1.13";
++  version = "26.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "XTLS";
+     repo = "Xray-core";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Sb9Q+HUDdvyDIMpKaNWvc4BipAxmITeGkOl09dPLs9k=";
++    hash = "sha256-WTCehvvk/f2/IemzGDq3Y0dM/n0iKAH8CeVyoTimFqQ=";
+   };
+ 
+-  vendorHash = "sha256-mWZwzuEYbmNcrpRGvvZVJ7be7nRQLo7m2MM1OM3Lqzs=";
++  vendorHash = "sha256-JOstg2Q7UTFn904MMjqk+BCRd7opfNDj+WI0sCSHbDA=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
