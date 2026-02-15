@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefetch-npm-deps: strip volatile fields from dist objects in packuments
-Date: Sun, 15 Feb 2026 17:22:10 +0000
-Message-ID: <490618.merged.1771176130@nixpkgs.nixlore.dev>
-In-Reply-To: <490618@nixpkgs.nixlore.dev>
-References: <490618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roave-backward-compatibility-check: 8.17.0 -> 8.19.0
+Date: Sun, 15 Feb 2026 17:25:20 +0000
+Message-ID: <490739.merged.1771176320@nixpkgs.nixlore.dev>
+In-Reply-To: <490739@nixpkgs.nixlore.dev>
+References: <490739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490618
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e6ee662ddd31731a81a42524c396be06c0d9cca0.
+Merged into master as 049dc2533f95fef20789a4951d141be8c6a67ef0.
