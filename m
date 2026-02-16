@@ -1,59 +1,35 @@
 From: "Elec3137" <elec3137@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/56] nixos-rebuild-ng: print out diffed closures
-Date: Mon, 16 Feb 2026 10:23:03 +0000
-Message-ID: <490990.patch.6ac558781e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/56] nixos-rebuild-ng: fix test failures due to early readlink()
+Date: Mon, 16 Feb 2026 10:23:04 +0000
+Message-ID: <490990.patch.e3a7e3dcf536@nixpkgs.nixlore.dev>
 In-Reply-To: <490990@nixpkgs.nixlore.dev>
 References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/6ac558781e71c75d65c0f19f9501eebcfbcd60ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/e3a7e3dcf53699e8b13f7e6007f51ce736ae376e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py   | 6 ++++++
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/services.py       | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ .../by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 5726853dd8ba..b42af896d3c1 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -1,3 +1,4 @@
-+import sys
- import json
- import logging
- import os
-@@ -538,6 +539,11 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
-         )
- 
- def diff_closures(current_config: Path, new_config: Path, target_host: Remote | None = None):
-+    print(
-+        f"<<< {current_config}"
-+        f">>> {new_config}",
-+        file=sys.stderr
-+    )
-     run_wrapper(
-         [
-             "nix",
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index 2a49084c6f85..ba8effa134a1 100644
+index ba8effa134a1..933c2f8de10e 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -321,12 +321,12 @@ def build_and_activate_system(
+@@ -321,10 +321,10 @@ def build_and_activate_system(
              grouped_nix_args=grouped_nix_args,
          )
  
--    current_config = Path("/run/current-system")
-+    current_config = Path("/run/current-system").readlink()
+-    current_config = Path("/run/current-system").readlink()
++    current_config = Path("/run/current-system")
      if args.diff:
          if current_config.exists():
-             nix.diff_closures(current_config=current_config, new_config=path_to_config, target_host=target_host)
+-            nix.diff_closures(current_config=current_config, new_config=path_to_config, target_host=target_host)
++            nix.diff_closures(current_config=current_config.readlink(), new_config=path_to_config, target_host=target_host)
          else:
--            logger.warn(f"missing '{str(current_config)}', skipping configuration diff...")
-+            logger.warning(f"missing '{str(current_config)}', skipping configuration diff...")
+             logger.warning(f"missing '{str(current_config)}', skipping configuration diff...")
  
-     _activate_system(
-         path_to_config=path_to_config,
