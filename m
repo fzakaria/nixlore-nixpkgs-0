@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopac: 23.2.2 -> 23.2.3
-Date: Mon, 16 Feb 2026 19:48:58 +0000
-Message-ID: <491129.patch.aca637ac64d6@nixpkgs.nixlore.dev>
-In-Reply-To: <491129@nixpkgs.nixlore.dev>
-References: <491129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.openai: 2.18.0 -> 2.21.0
+Date: Mon, 16 Feb 2026 19:49:10 +0000
+Message-ID: <491130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491129/commits/aca637ac64d6de8a0c497c18af5a80ae080e5197
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491130
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mopac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to latest version. No chaneges that effect build.
 
-diff --git a/pkgs/by-name/mo/mopac/package.nix b/pkgs/by-name/mo/mopac/package.nix
-index 5882e41ee8d9..f11e0117546b 100644
---- a/pkgs/by-name/mo/mopac/package.nix
-+++ b/pkgs/by-name/mo/mopac/package.nix
-@@ -13,13 +13,13 @@ assert blas.isILP64 == lapack.isILP64;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mopac";
--  version = "23.2.2";
-+  version = "23.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "openmopac";
-     repo = "mopac";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VBbW0N67ZbTymYfLrT625rkWeeYbFrEdTxPOCanFT0c=";
-+    hash = "sha256-wQinzdy0zPe9ZMZuxwkDIb0vjIkW9fcSwrkAZzM4iv8=";
-   };
- 
-   nativeBuildInputs = [
+Diff: https://github.com/openai/openai-python/compare/v2.18.0...v2.21.0
+
+Changelog: https://github.com/openai/openai-python/blob/v2.21.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491130
+base-commit: ae20412acf19b7b3909511e010ea3bbf3f34bed8
