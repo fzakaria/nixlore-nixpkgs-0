@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cagent: 1.20.0 -> 1.20.6
-Date: Sun, 15 Feb 2026 23:51:53 +0000
-Message-ID: <488589.merged.1771199513@nixpkgs.nixlore.dev>
-In-Reply-To: <488589@nixpkgs.nixlore.dev>
-References: <488589@nixpkgs.nixlore.dev>
+Subject: Re: bombsquad: no icon
+Date: Mon, 16 Feb 2026 03:34:44 +0000
+Message-ID: <488709.c3906260644@nixpkgs.nixlore.dev>
+In-Reply-To: <488709@nixpkgs.nixlore.dev>
+References: <488709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488589
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488709#issuecomment-3906260644
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f1567c84899021b09e7925fd6c0c6a19f1617e.
+workaround: 
+```
+mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+cp /run/current-system/sw/share/icons/hicolor/1024x1024/apps/bombsquad.png \
+   ~/.local/share/icons/hicolor/256x256/apps/bombsquad.png
+```
+
+with home-manager:
+```
+  home.activation.iconWorkaround = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -f /run/current-system/sw/share/icons/hicolor/1024x1024/apps/bombsquad.png ]; then
+      mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+      rm -f ~/.local/share/icons/hicolor/256x256/apps/bombsquad.png
+      cp /run/current-system/sw/share/icons/hicolor/1024x1024/apps/bombsquad.png ~/.local/share/icons/hicolor/256x256/apps/bombsquad.png
+    fi
+  '';
+```
