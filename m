@@ -1,15 +1,51 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Elec3137" <elec3137@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/56] Merge master into staging-nixos
-Date: Mon, 16 Feb 2026 10:23:05 +0000
-Message-ID: <490990.patch.975552cc85ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/56] nixos-rebuild-ng: add unit test for diff_closures
+Date: Mon, 16 Feb 2026 10:23:06 +0000
+Message-ID: <490990.patch.5d230871220a@nixpkgs.nixlore.dev>
 In-Reply-To: <490990@nixpkgs.nixlore.dev>
 References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/975552cc85ede49f0a04b60764d55ca03fe7e161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/5d230871220a27b8ee7c5b18d9a285c4d0789779
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 975552cc85ede49f0a04b60764d55ca03fe7e161 is a merge and has no patch of its own.]
+---
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index c4b37bf0c32f..bcdefee20f77 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -550,6 +550,28 @@ def test_list_generations(mock_get_generations: Mock, tmp_path: Path) -> None:
+     ]
+ 
+ 
++@patch(get_qualified_name(n.run_wrapper, n), autospec=True)
++def test_diff_closures(mock_run: Mock) -> None:
++
++    assert n.diff_closures(
++        Path("/run/current-system"),
++        Path("/nix/var/nix/profiles/system"),
++        None
++    ) == None
++    mock_run.assert_called_with(
++        [
++            "nix",
++            "--extra-experimental-features",
++            "nix-command flakes",
++            "store",
++            "diff-closures",
++            Path("/run/current-system"),
++            Path("/nix/var/nix/profiles/system"),
++        ],
++        remote=None
++    )
++
++
+ @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
+ def test_repl(mock_run: Mock) -> None:
+     n.repl(m.BuildAttr("<nixpkgs/nixos>", None), {"nix_flag": True})
