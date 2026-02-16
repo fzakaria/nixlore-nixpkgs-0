@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] smfh: adopt by upstream team
-Date: Mon, 16 Feb 2026 12:35:57 +0000
-Message-ID: <491022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] team/feel-co: init
+Date: Mon, 16 Feb 2026 12:35:58 +0000
+Message-ID: <491022.patch.ddbffcde25f2@nixpkgs.nixlore.dev>
+In-Reply-To: <491022@nixpkgs.nixlore.dev>
+References: <491022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022/commits/ddbffcde25f283aee02c83ee774599b8b06669f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468360.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 93d8755df38e255401c91050e04fe46d183c913d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491022
-base-commit: 1a88576fbb25a5157dc0ab00d3c024e453cf1fa3
+ maintainers/team-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 290bf07f5dd3..c79a55689cce 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -343,6 +343,10 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
+   };
+ 
++  feel-co = {
++    github = "feel-co";
++  };
++
+   flutter = {
+     enableFeatureFreezePing = false;
+     github = "flutter";
