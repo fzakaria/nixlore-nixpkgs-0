@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnx-asr: init at 0.10.2
-Date: Mon, 16 Feb 2026 15:07:34 +0000
-Message-ID: <490362.rc2812878708@nixpkgs.nixlore.dev>
-In-Reply-To: <490362.rc2812872756@nixpkgs.nixlore.dev>
-References: <490362@nixpkgs.nixlore.dev> <490362.rc2812872756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.146.0 -> 1.147.1
+Date: Mon, 16 Feb 2026 15:10:11 +0000
+Message-ID: <490139.merged.1771254611@nixpkgs.nixlore.dev>
+In-Reply-To: <490139@nixpkgs.nixlore.dev>
+References: <490139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490362#discussion_r2812878708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490139
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx-asr/default.nix b/pkgs/development/python-modules/onnx-asr/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    numpy
-> +    onnxruntime
-> +  ]
-> +  ++ lib.optionals (pythonOlder "3.11") [
-> +    typing-extensions
-
-It's already gone.
+Merged into release-25.11 as 0de8e3710f09f1a6579f4668a27eee082276c4d1.
