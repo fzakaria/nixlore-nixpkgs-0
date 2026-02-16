@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actionlint: 1.7.10 -> 1.7.11
-Date: Mon, 16 Feb 2026 22:20:26 +0000
-Message-ID: <490508.merged.1771280426@nixpkgs.nixlore.dev>
-In-Reply-To: <490508@nixpkgs.nixlore.dev>
-References: <490508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: 1.4.13 -> 1.4.15
+Date: Mon, 16 Feb 2026 22:21:00 +0000
+Message-ID: <490430.r3810718504@nixpkgs.nixlore.dev>
+In-Reply-To: <490430@nixpkgs.nixlore.dev>
+References: <490430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490430#pullrequestreview-3810718504
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb9b41b7d286c43ce592f3052a18236870689f8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
