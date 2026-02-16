@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.9544.35 -> 1.9552.21
-Date: Mon, 16 Feb 2026 02:26:04 +0000
-Message-ID: <490854.r3806314872@nixpkgs.nixlore.dev>
-In-Reply-To: <490854@nixpkgs.nixlore.dev>
-References: <490854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] ci/github-script: update dependencies; workflows/{bot,check,teams}: pin bottleneck version
+Date: Mon, 16 Feb 2026 02:26:29 +0000
+Message-ID: <490870.merged.1771208789@nixpkgs.nixlore.dev>
+In-Reply-To: <490870@nixpkgs.nixlore.dev>
+References: <490870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490854#pullrequestreview-3806314872
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490870
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into release-25.11 as fa56d7d6de78f5a7f997b0ea2bc6efd5868ad9e8.
