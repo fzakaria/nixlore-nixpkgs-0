@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-guppy: unstable-2023-10-04 -> 0.17.25, adopt
-Date: Mon, 16 Feb 2026 01:34:40 +0000
-Message-ID: <490738.r3806194685@nixpkgs.nixlore.dev>
-In-Reply-To: <490738@nixpkgs.nixlore.dev>
-References: <490738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncps: 0.8.5 -> 0.8.6
+Date: Mon, 16 Feb 2026 01:36:51 +0000
+Message-ID: <490902.c3906010590@nixpkgs.nixlore.dev>
+In-Reply-To: <490902@nixpkgs.nixlore.dev>
+References: <490902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490738#pullrequestreview-3806194685
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490902#issuecomment-3906010590
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490902`
+Commit: `68459927e972f4a712395e8abe34980a7a4cd0b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ncps
