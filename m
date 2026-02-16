@@ -1,44 +1,42 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-slack: 26.02 -> 26.03
-Date: Mon, 16 Feb 2026 20:47:47 +0000
-Message-ID: <491153.patch.5d04a54d07e8@nixpkgs.nixlore.dev>
-In-Reply-To: <491153@nixpkgs.nixlore.dev>
-References: <491153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
+Date: Mon, 16 Feb 2026 20:48:20 +0000
+Message-ID: <491148.c3910452970@nixpkgs.nixlore.dev>
+In-Reply-To: <491148@nixpkgs.nixlore.dev>
+References: <491148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491153/commits/5d04a54d07e84bd46fdd8376b4677987d782fbf1
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#issuecomment-3910452970
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-slack/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result for [#491148](https://github.com/NixOS/nixpkgs/pull/491148)
 
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index ca091cf8bbcc..a70b3a7910eb 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -14,17 +14,17 @@
- }:
- buildGoModule rec {
-   pname = "mautrix-slack";
--  version = "26.02";
--  tag = "v0.2602.0";
-+  version = "26.03";
-+  tag = "v0.2603.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "slack";
-     inherit tag;
--    hash = "sha256-Xb3Jfw/hvIKeKUsYDOjxcNXTgLkItuGFV8jAfMT+Ai8=";
-+    hash = "sha256-YR8t8UNKkMS8cn5rJa2NaRRkJlzwb45O+dWOyDp8qi8=";
-   };
- 
--  vendorHash = "sha256-XpR2AbYRbMRQSn/NrNMH/ik2gAYbxhUZb8jWJdUoEjY=";
-+  vendorHash = "sha256-qkEoG4J+dS9jkgmgF3Ztm5Q68YB2uSUMCPcKYuU5PWc=";
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491148`
+Commit: [`7484acebe6fb603d8dcf421b71cb6d5597f0b634`](https://github.com/NixOS/nixpkgs/commit/7484acebe6fb603d8dcf421b71cb6d5597f0b634) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7484acebe6fb603d8dcf421b71cb6d5597f0b634..pull/491148/head))
+Merge: [`d696e6b661a16da39fbd6c80369a0cda9f1ffccb`](https://github.com/NixOS/nixpkgs/commit/d696e6b661a16da39fbd6c80369a0cda9f1ffccb)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/22076950458
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- llr
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
