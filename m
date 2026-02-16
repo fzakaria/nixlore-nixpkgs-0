@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove exec bit from files that don't need it
-Date: Mon, 16 Feb 2026 15:02:24 +0000
-Message-ID: <461314.merged.1771254144@nixpkgs.nixlore.dev>
-In-Reply-To: <461314@nixpkgs.nixlore.dev>
-References: <461314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extension-manager: 0.6.3 -> 0.6.5
+Date: Mon, 16 Feb 2026 15:56:09 +0000
+Message-ID: <461137.c3909242109@nixpkgs.nixlore.dev>
+In-Reply-To: <461137@nixpkgs.nixlore.dev>
+References: <461137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461137#issuecomment-3909242109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6c6495bd50997cfe81f6ad8e6eb25c5f83834082.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-461137-to-release-25.11 origin/release-25.11
+cd .worktree/backport-461137-to-release-25.11
+git switch --create backport-461137-to-release-25.11
+git cherry-pick -x 58a652a55f52e30d39fbe54a18125973fdb66e17
+```
