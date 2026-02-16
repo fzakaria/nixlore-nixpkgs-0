@@ -1,17 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add update.sh script
-Date: Mon, 16 Feb 2026 18:06:18 +0000
-Message-ID: <491061.c3909854281@nixpkgs.nixlore.dev>
-In-Reply-To: <491061@nixpkgs.nixlore.dev>
-References: <491061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] staging-nixos merge for 2026-02-16 (round two)
+Date: Mon, 16 Feb 2026 18:06:24 +0000
+Message-ID: <491107.merged.1771265184@nixpkgs.nixlore.dev>
+In-Reply-To: <491107@nixpkgs.nixlore.dev>
+References: <491107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491061#issuecomment-3909854281
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491107
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> another advantage is that this script runs much faster than nix-shell maintainers/scripts/update.nix since is built for it.
-
-I don't think that matters. Also, less things to maintain is generally better
+Merged into master as b3044ee380d6fd7b4ac7e40054cb964b704bf91a.
