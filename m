@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] letsdns: 1.2.1 -> 1.2.2
-Date: Mon, 16 Feb 2026 00:34:26 +0000
-Message-ID: <490878.patch.9644e8c62105@nixpkgs.nixlore.dev>
-In-Reply-To: <490878@nixpkgs.nixlore.dev>
-References: <490878@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs: Periodic hangs due to cachefile write failures with read-only /etc
+Date: Mon, 16 Feb 2026 00:37:53 +0000
+Message-ID: <490829.c3905811507@nixpkgs.nixlore.dev>
+In-Reply-To: <490829@nixpkgs.nixlore.dev>
+References: <490829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490878/commits/9644e8c621051f2b57851cb676e5828d2e0a6d2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490829#issuecomment-3905811507
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/letsdns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, sorry I’m wrong and you’re right. That’s definitely non-trivial to just apply in config. 
 
-diff --git a/pkgs/by-name/le/letsdns/package.nix b/pkgs/by-name/le/letsdns/package.nix
-index 0c49b01d1150..502b291ed63c 100644
---- a/pkgs/by-name/le/letsdns/package.nix
-+++ b/pkgs/by-name/le/letsdns/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
- }:
- let
--  version = "1.2.1";
-+  version = "1.2.2";
- in
- python3Packages.buildPythonApplication {
-   pname = "letsdns";
-@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication {
-     owner = "LetsDNS";
-     repo = "letsdns";
-     tag = version;
--    hash = "sha256-TwGVm7sEOPvUqtvaAuIU/X5W3H4VAC8dskNunt8UO0I=";
-+    hash = "sha256-tSr1cjgDq7h9pCP2NXG0MegRYsdvTiG8lSedoTRvp6g=";
-   };
- 
-   build-system = [
+I suspect it may be difficult to detect RO /etc at eval/build time. Though I agree some automatic detection would be nice. If there’s a good way to do so, would it make more sense to still persist this file but in a different writable directory? 
+
+I’ve never worked with this flag but if we want a simple global option maybe `boot.zfs.import.cachefile` ? I know this doesn’t match the current options but we’re to the point where structure would be nice, and we can rename them. I could also see adding this to `pools` for per pool calls. Thoughts?
