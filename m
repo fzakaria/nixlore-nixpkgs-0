@@ -1,34 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-140-unwrapped: 140.7.0esr -> 140.7.1esr
-Date: Mon, 16 Feb 2026 10:52:41 +0000
-Message-ID: <490995.patch.75e342bc47dd@nixpkgs.nixlore.dev>
-In-Reply-To: <490995@nixpkgs.nixlore.dev>
-References: <490995@nixpkgs.nixlore.dev>
+Subject: minio: package abandoned by upstream
+Date: Mon, 16 Feb 2026 10:53:50 +0000
+Message-ID: <490996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490995/commits/75e342bc47dd905f18cfe9307f34496b8753e24a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b32aa5455aacbb6bf967f4aeb9a73c96ac1126bb)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The upstream repository has been archived on 2026-02-13 and will no longer be maintained: https://github.com/minio/minio. The plan is to cut dependencies now, mark it insecure after and ideally not ship it in 26.05.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 93433662a62a..68004fa0dd3d 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -79,8 +79,8 @@ rec {
-   thunderbird-140 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "140.7.0esr";
--    sha512 = "92746d87ca2d5a59082c25aa3c3a816e5bf24ae3e095f8ec478a60c5cd890faea392ff98b5b510cc9a89b155240dce9d06c7ddd0f17f564722acc65105fb6cd2";
-+    version = "140.7.1esr";
-+    sha512 = "2d0f61758b0428eb4eb8294c58d914e03842c9ad7685cd2eec26c723cc1491634f90fc9fcf5ad6d3f13738e141e96c692cd8ff1599869346e3247a0cae2349f4";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-140";
+## TODOs
+
+Reduce downstream package consumers:
+* [x] Skip S3 tests in `arrow-cpp` `pkgs/by-name/ar/arrow-cpp/package.nix` @tobim, @veprbl, @cpcloud #492170
+* [x] https://github.com/NixOS/nixpkgs/pull/494583
+
+NixOS Tests to update:
+
+* [x] `nixos/tests/atticd.nix` @zhaofengli, @aciceri, @Defelo #492528
+* [x] `nixos/tests/clickhouse/s3.nix` @jpds https://github.com/NixOS/nixpkgs/pull/509505
+* [x] `nixos/tests/ente/default.nix` @oddlama https://github.com/NixOS/nixpkgs/pull/509708
+* [x] `nixos/tests/nextcloud/with-objectstore.nix` @onny, @Ma27, @provokateurin (https://github.com/NixOS/nixpkgs/pull/492794)
+* [x] `nixos/tests/thanos.nix` @jpds https://github.com/NixOS/nixpkgs/pull/509503
+* [x] `nixos/tests/web-apps/lasuite-docs.nix` @soyouzpanda  #509251 
+
+NixOS modules depending on minIO:
+
+* [x] `nixos/modules/services/development/athens.nix` cc @katexochen @malt3 - https://github.com/NixOS/nixpkgs/pull/493931
+* [ ] `nixos/modules/services/misc/gitea.nix` cc @techknowlogick @SuperSandro2000 - In option name only (but that matches upstream)
+* [x] `nixos/modules/services/web-apps/ente.md` (documentation update) cc @oddlama @pinpox @nicegamer7 https://github.com/NixOS/nixpkgs/pull/509708
+* [x] `nixos/modules/services/web-apps/hedgedoc.nix` (documentation update) cc @SuperSandro2000 https://github.com/NixOS/nixpkgs/pull/509424
+* [x] `nixos/modules/services/web-apps/outline.nix` (documentation update) cc @e1mo @xanderio @cab404 @yrd https://github.com/NixOS/nixpkgs/pull/494633
+* [x] `nixos/modules/virtualisation/incus.nix` cc @NixOS/lxc upstream issue https://github.com/lxc/incus/issues/2956 (scheduled for 7.0), PR to remove minio https://github.com/NixOS/nixpkgs/pull/515853
+
+
+Other tasks:
+
+* [x] Tag `minio` as insecure https://github.com/NixOS/nixpkgs/pull/491337
+* [x] Add section to 26.05 release notes https://github.com/NixOS/nixpkgs/pull/516173
+* [ ] Update references in https://wiki.nixos.org
+  * [ ] https://wiki.nixos.org/wiki/Nextcloud#Object_store @onny, @Ma27, @provokateurin
+* Investigate what to do with `minio-client`
+  * #594622
+
+Later:
+
+* [ ] Remove `minio` package and NixOS module #572974
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490996
