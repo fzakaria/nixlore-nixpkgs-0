@@ -1,48 +1,44 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.cabal-install: fix build when cross compiling
-Date: Mon, 16 Feb 2026 04:52:39 +0000
-Message-ID: <490936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.cabal-install: fix build when cross compiling
+Date: Mon, 16 Feb 2026 04:52:40 +0000
+Message-ID: <490936.patch.04349a7338b7@nixpkgs.nixlore.dev>
+In-Reply-To: <490936@nixpkgs.nixlore.dev>
+References: <490936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490936/commits/04349a7338b7e2c96a063c689283acf7206c51c7
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `nix-build -A pkgsCross.aarch64-multiplatform.haskellPackages.cabal-install`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490936
-base-commit: 3d700bd6b80298bad6609d7d80c4260d2f6fff63
+ pkgs/development/haskell-modules/configuration-nix.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 2e0aee58aa7b..ac3a997eb524 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -29,6 +29,7 @@
+ 
+ let
+   inherit (pkgs) lib;
++  canExecute = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
+ in
+ 
+ with haskellLib;
+@@ -1941,9 +1942,10 @@ builtins.intersectAttrs super {
+     ]
+     ++ old.buildTools or [ ];
+     postInstall = old.postInstall + ''
+-      mkdir -p "$out/share/man/man1"
+-      "$out/bin/cabal" man --raw > "$out/share/man/man1/cabal.1"
+-
++      ${lib.optionalString canExecute ''
++        mkdir -p "$out/share/man/man1"
++        "$out/bin/cabal" man --raw > "$out/share/man/man1/cabal.1"
++      ''}
+       wrapProgram "$out/bin/cabal" \
+         --prefix PATH : "${pkgs.lib.makeBinPath [ pkgs.groff ]}"
+     '';
