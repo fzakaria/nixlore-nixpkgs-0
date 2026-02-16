@@ -1,15 +1,17 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyseerr: rename jellyseerr to seerr
-Date: Sun, 15 Feb 2026 20:06:08 +0000
-Message-ID: <450093.c3905093633@nixpkgs.nixlore.dev>
-In-Reply-To: <450093@nixpkgs.nixlore.dev>
-References: <450093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: add updateScript
+Date: Mon, 16 Feb 2026 18:50:16 +0000
+Message-ID: <450105.c3910034865@nixpkgs.nixlore.dev>
+In-Reply-To: <450105@nixpkgs.nixlore.dev>
+References: <450105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-3905093633
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105#issuecomment-3910034865
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the PR should also include at least a deprecation notice of `jellyseerr`. Otherwise people might have a bad surprise when their `jellyseer` options do not work anymore and it results in it being removed from the system.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2811
