@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/qui: init service
-Date: Mon, 16 Feb 2026 14:45:33 +0000
-Message-ID: <483956.rc2812776172@nixpkgs.nixlore.dev>
-In-Reply-To: <483956.patch.4c30a04f8c1e@nixpkgs.nixlore.dev>
-References: <483956@nixpkgs.nixlore.dev> <483956.patch.4c30a04f8c1e@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 15:24:20 +0000
+Message-ID: <483956.rc2812953306@nixpkgs.nixlore.dev>
+In-Reply-To: <483956.rc2812776172@nixpkgs.nixlore.dev>
+References: <483956@nixpkgs.nixlore.dev> <483956.rc2812776172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483956#discussion_r2812776172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483956#discussion_r2812953306
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStartPre = ''
 > +          ${pkgs.coreutils}/bin/install -m 600 '${configFile}' '%S/qui/config.toml'
 
-This should really use tmpfiles
+Thanks for the feedback. This is something that should be fixed on `master`. As this is a backport, I prefer to leave a change like this be for now.
