@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libvalkey: init at 4.0.1
-Date: Mon, 16 Feb 2026 23:10:29 +0000
-Message-ID: <490905.merged.1771283429@nixpkgs.nixlore.dev>
-In-Reply-To: <490905@nixpkgs.nixlore.dev>
-References: <490905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggml: 0.9.6 -> 0.9.7
+Date: Mon, 16 Feb 2026 23:13:37 +0000
+Message-ID: <490900.r3810866933@nixpkgs.nixlore.dev>
+In-Reply-To: <490900@nixpkgs.nixlore.dev>
+References: <490900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490905
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490900#pullrequestreview-3810866933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86c8682344113ee02ed385a7296eef91bcf6fa48.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
