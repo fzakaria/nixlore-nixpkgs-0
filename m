@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace `lib.trivial.version` with `lib.trivial.release`
-Date: Mon, 16 Feb 2026 12:40:40 +0000
-Message-ID: <490978.r3808429101@nixpkgs.nixlore.dev>
-In-Reply-To: <490978@nixpkgs.nixlore.dev>
-References: <490978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tlds: 2026020700 -> 2026021400
+Date: Mon, 16 Feb 2026 12:40:45 +0000
+Message-ID: <491017.merged.1771245645@nixpkgs.nixlore.dev>
+In-Reply-To: <491017@nixpkgs.nixlore.dev>
+References: <491017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490978#pullrequestreview-3808429101
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491017
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as 8ebe5ba5dbc7648f0f460448e4ee00929117b483.
