@@ -1,93 +1,17 @@
-From: "sgomezsal" <sgomezsalazar7@gmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.tcia-utils: init at 3.2.1
-Date: Mon, 16 Feb 2026 14:48:20 +0000
-Message-ID: <491065.patch.9727939258f4@nixpkgs.nixlore.dev>
-In-Reply-To: <491065@nixpkgs.nixlore.dev>
-References: <491065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cinny-unwrapped: use nodejs-22
+Date: Mon, 16 Feb 2026 14:49:34 +0000
+Message-ID: <491062.r3809038738@nixpkgs.nixlore.dev>
+In-Reply-To: <491062@nixpkgs.nixlore.dev>
+References: <491062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491065/commits/9727939258f4912d64e0c50a579c2721a07435d9
-X-GitHub-Login: sgomezsal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491062#pullrequestreview-3809038738
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tcia-utils/default.nix     | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/tcia-utils/default.nix
+Approved.
 
-diff --git a/pkgs/development/python-modules/tcia-utils/default.nix b/pkgs/development/python-modules/tcia-utils/default.nix
-new file mode 100644
-index 000000000000..71ee5c7821de
---- /dev/null
-+++ b/pkgs/development/python-modules/tcia-utils/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  beautifulsoup4,
-+  ipython,
-+  pandas,
-+  plotly,
-+  requests,
-+  tqdm,
-+  unidecode,
-+  hatchling,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "tcia-utils";
-+  version = "3.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kirbyju";
-+    repo = "tcia_utils";
-+    rev = "9ff8a409df9daaa3f9bc28f0a951d7f6fcb90160"; # Corresponds to v3.2.1
-+    hash = "sha256-IW6rxlmRj7RW3hM7aZR+BuqboDzp+2R2ObGwAhOxMPM=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    beautifulsoup4
-+    ipython
-+    pandas
-+    plotly
-+    requests
-+    tqdm
-+    unidecode
-+  ];
-+
-+  pythonRemoveDeps = [ "bs4" ];
-+
-+  # Tests require network access to TCIA API and specific credentials
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "tcia_utils" ];
-+
-+  meta = {
-+    description = "Python utilities for interacting with The Cancer Imaging Archive (TCIA)";
-+    homepage = "https://github.com/kirbyju/tcia_utils";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ sgomezsal ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a84b34e2e7a..82735b19d6f5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18697,6 +18697,8 @@ self: super: with self; {
- 
-   tccbox = callPackage ../development/python-modules/tccbox { };
- 
-+  tcia-utils = callPackage ../development/python-modules/tcia-utils { };
-+
-   tcolorpy = callPackage ../development/python-modules/tcolorpy { };
- 
-   tcxfile = callPackage ../development/python-modules/tcxfile { };
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
