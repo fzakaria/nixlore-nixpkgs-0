@@ -1,63 +1,27 @@
-From: =?utf-8?q?Ramon_R=C3=BCttimann?= <me@ramonr.ch>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: fish docs building
-Date: Mon, 16 Feb 2026 21:16:28 +0000
-Message-ID: <491162.patch.887352f919a7@nixpkgs.nixlore.dev>
-In-Reply-To: <491162@nixpkgs.nixlore.dev>
-References: <491162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdev: init at 3.8.1
+Date: Mon, 16 Feb 2026 21:18:08 +0000
+Message-ID: <491088.rc2814068497@nixpkgs.nixlore.dev>
+In-Reply-To: <491088.rc2813721708@nixpkgs.nixlore.dev>
+References: <491088@nixpkgs.nixlore.dev> <491088.rc2813721708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491162/commits/887352f919a79f1930a9f2a09d428663196ecc29
-X-GitHub-Login: tommyknows
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491088#discussion_r2814068497
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds `python3Packages.sphinx` to the build inputs for `fish`, as
-that package is used to generate the man / help pages for fish builtins.
+> diff --git a/pkgs/by-name/we/webdev/package.nix b/pkgs/by-name/we/webdev/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  pname = "webdev";
+> +  version = "3.8.0";
+> +
+> +  # Fetch the whole monorepo
+> +  src = fetchFromGitHub {
+> +    owner = "dart-lang";
+> +    repo = "webdev";
+> +    rev = "webdev-v${version}";
 
-Before this, the fish build did not actually build documentation, since the
-`sphinx` package is a required dependency for that.
-
-There's been a bit of a back and forth about man-page building in the fish repo,
-so I don't really follow why it's broken for Nix builds. From what I can tell,
-there's been some changes to Sphinx in 4.2.0 that prompted a (temporary) fix in
-4.2.1 fix (fish-shell/fish-shell@b9af3eca9f73297e0faab88c7587a08ac0ced64cto) to
-add them back to the release tarball, before being completely removed in 4.3.0
-(fish-shell/fish-shell#12088). The temporary fix in 4.2.1 might not actually fix
-the problem fully (?) since the Nix release of 4.2.1 is broken as well.
-
-I haven't tested 4.2.0 to see check whether that has man pages.
-
-Either way, `fish` *needs* `sphinx` to generate the documentation, and we only
-add it to the `nativeCheckInputs`, not the `nativeBuildInputs`.
-
-I was able to fix this in my flake
-(tommyknows/nixfiles@3896633989e8b36f547f5706d1215a5c14e328d6) by adding an
-overlay that adds `python3Packages.sphinx` to the `nativeBuildInputs`.
-
-So this commit implements the same fix by moving `sphinx` from a
-`nativeCheckInput` to a `nativeBuildInput`.
----
- pkgs/by-name/fi/fish/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
-index 97b1630bfe10..a227534a9218 100644
---- a/pkgs/by-name/fi/fish/package.nix
-+++ b/pkgs/by-name/fi/fish/package.nix
-@@ -298,6 +298,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     rustc
-     rustPlatform.cargoSetupHook
-+    sphinx
-     # Avoid warnings when building the manpages about HOME not being writable
-     writableTmpDirAsHomeHook
-   ];
-@@ -350,7 +351,6 @@ stdenv.mkDerivation (finalAttrs: {
-     glibcLocales
-     (python3.withPackages (ps: [ ps.pexpect ]))
-     procps
--    sphinx
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # For the getconf command, used in default-setup-path.fish
+Hello! Thank you for the review and linking the docs. I've applied the change across all PRs.
