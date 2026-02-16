@@ -1,90 +1,45 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] beats 7.x: refactor
-Date: Mon, 16 Feb 2026 21:15:57 +0000
-Message-ID: <491160.patch.ae276351ab53@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] hadoop: replace recursiveUpdate with // for meta
+Date: Mon, 16 Feb 2026 21:15:58 +0000
+Message-ID: <491160.patch.f42d6c1cd469@nixpkgs.nixlore.dev>
 In-Reply-To: <491160@nixpkgs.nixlore.dev>
 References: <491160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491160/commits/ae276351ab530f337b3b21eed6bf514b161e9ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491160/commits/f42d6c1cd46913bb0948adb7c52c863a45533e5d
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace `recursiveUpdate` with `//` and explicit `meta`/`passthru`
-merging so that `builtins.unsafeGetAttrPos` can find `meta.description`
-at each call site, making the `pos = __curPos` workaround unnecessary.
-
-Also adopt the `finalAttrs` pattern and use `tag` instead of `rev` in
-`fetchFromGitHub`.
+Replace `lib.recursiveUpdate` with `//` so that
+`builtins.unsafeGetAttrPos` can find `meta.description` at its
+definition site, making the `pos = __curPos` workaround unnecessary.
 ---
- pkgs/misc/logging/beats/7.x.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/applications/networking/cluster/hadoop/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
-index dc214f05e617..dcfc51edb400 100644
---- a/pkgs/misc/logging/beats/7.x.nix
-+++ b/pkgs/misc/logging/beats/7.x.nix
-@@ -13,14 +13,15 @@ let
-   beat =
-     package: extraArgs:
-     buildGoModule (
--      lib.attrsets.recursiveUpdate rec {
-+      finalAttrs:
-+      {
-         pname = package;
-         version = elk7Version;
+diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+index e8ad1bb31291..e592740d8129 100644
+--- a/pkgs/applications/networking/cluster/hadoop/default.nix
++++ b/pkgs/applications/networking/cluster/hadoop/default.nix
+@@ -144,9 +144,7 @@ let
  
-         src = fetchFromGitHub {
-           owner = "elastic";
-           repo = "beats";
--          rev = "v${version}";
-+          tag = "v${finalAttrs.version}";
-           hash = "sha256-TzcKB1hIHe1LNZ59GcvR527yvYqPKNXPIhpWH2vyMTY=";
-         };
+       passthru = { inherit tests; };
  
-@@ -36,17 +37,19 @@ let
-             dfithian
-           ];
-           platforms = lib.platforms.linux;
--        };
--      } extraArgs
-+        }
-+        // (extraArgs.meta or { });
-+      }
-+      // removeAttrs extraArgs [
-+        "meta"
-+      ]
-     );
+-      # The recursiveUpdate below breaks default meta.position, so manually override it.
+-      pos = __curPos;
+-      meta = lib.recursiveUpdate {
++      meta = {
+         homepage = "https://hadoop.apache.org/";
+         description = "Framework for distributed processing of large data sets across clusters of computers";
+         license = lib.licenses.asl20;
+@@ -165,7 +163,7 @@ let
+         '';
+         maintainers = with lib.maintainers; [ illustris ];
+         platforms = lib.attrNames platformAttrs;
+-      } (lib.attrByPath [ stdenv.system "meta" ] { } platformAttrs);
++      };
+     });
  in
- rec {
-   auditbeat7 = beat "auditbeat" {
--    pos = __curPos;
-     meta.description = "Lightweight shipper for audit data";
-   };
-   filebeat7 = beat "filebeat" {
--    pos = __curPos;
-     meta.description = "Lightweight shipper for logfiles";
-     buildInputs = [ systemd ];
-     tags = [ "withjournald" ];
-@@ -55,11 +58,9 @@ rec {
-     '';
-   };
-   heartbeat7 = beat "heartbeat" {
--    pos = __curPos;
-     meta.description = "Lightweight shipper for uptime monitoring";
-   };
-   metricbeat7 = beat "metricbeat" {
--    pos = __curPos;
-     meta.description = "Lightweight shipper for metrics";
-     passthru.tests = lib.optionalAttrs config.allowUnfree (
-       assert metricbeat7.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.metricbeat.drvPath;
-@@ -70,7 +71,6 @@ rec {
-   };
-   packetbeat7 = beat "packetbeat" {
-     buildInputs = [ libpcap ];
--    pos = __curPos;
-     meta.description = "Network packet analyzer that ships data to Elasticsearch";
-     meta.longDescription = ''
-       Packetbeat is an open source network packet analyzer that ships the
+ {
