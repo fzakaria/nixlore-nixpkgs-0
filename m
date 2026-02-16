@@ -1,28 +1,15 @@
-From: "Sveske-Juice" <Sveske-Juice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: config.system.build stucked at random: crng init done
-Date: Mon, 16 Feb 2026 17:28:20 +0000
-Message-ID: <479591.c3909703559@nixpkgs.nixlore.dev>
-In-Reply-To: <479591@nixpkgs.nixlore.dev>
-References: <479591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpp: fix build with GCC 15
+Date: Mon, 16 Feb 2026 20:20:24 +0000
+Message-ID: <479794.merged.1771273224@nixpkgs.nixlore.dev>
+In-Reply-To: <479794@nixpkgs.nixlore.dev>
+References: <479794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479591#issuecomment-3909703559
-X-GitHub-Login: Sveske-Juice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479794
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem. I fixed it by adding:
-```nix
-imports = [
-  (modulesPath + "/virtualisation/qemu-vm.nix")
-];
-virtualisation.qemu.options = [
-  "-device virtio-rng-pci"
-];
-```
-
-To my VM configuration
-
-EDIT: It seems this fix only works for small disks
-EDIT 2: It does eventually complete the cptofs command, but takes about 30min for just 32GB disk...
+Merged into master as cd66596e16508961a1ec266304837c24c5c5bfc2.
