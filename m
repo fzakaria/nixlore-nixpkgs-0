@@ -1,17 +1,21 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: drop email requirement
-Date: Mon, 16 Feb 2026 18:15:43 +0000
-Message-ID: <489983.r3809945046@nixpkgs.nixlore.dev>
-In-Reply-To: <489983@nixpkgs.nixlore.dev>
-References: <489983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.37.4 -> 0.37.6
+Date: Mon, 16 Feb 2026 19:09:30 +0000
+Message-ID: <489906.c3910143718@nixpkgs.nixlore.dev>
+In-Reply-To: <489906@nixpkgs.nixlore.dev>
+References: <489906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489983#pullrequestreview-3809945046
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489906#issuecomment-3910143718
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It is strange, but with VS Code and extensions from current nixpkgs-unstable, I get the following incompatibility error:
 
-Found the reason your example test failed. Also the number of account directories will correctly be 2 instead of 3 now.
+> This extension is using the API proposals 'chatHooks' and 'chatParticipantPrivate' that are not compatible with the current version of VS Code.
+
+even though this version of copilot-chat is not marked as a pre-release.
+
+Have you had success using it?
