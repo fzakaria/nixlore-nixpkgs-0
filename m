@@ -1,15 +1,22 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Mon, 16 Feb 2026 02:45:42 +0000
-Message-ID: <482512.c3906163402@nixpkgs.nixlore.dev>
-In-Reply-To: <482512@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.15.0 -> 0.17.1
+Date: Mon, 16 Feb 2026 11:11:44 +0000
+Message-ID: <482154.rc2811886717@nixpkgs.nixlore.dev>
+In-Reply-To: <482154.patch.d7430edb3d04@nixpkgs.nixlore.dev>
+References: <482154@nixpkgs.nixlore.dev> <482154.patch.d7430edb3d04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#issuecomment-3906163402
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482154#discussion_r2811886717
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you believe that this hasn't been reviewed enough, I think it is best to revert this for now and try again later. The blast radius is thankfully limited to unstable.
+> diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
+> @@ -7,21 +7,22 @@
+>    llama-cpp-vulkan,
+>    podman,
+>    withPodman ? true,
+> +  writableTmpDirAsHomeHook,
+
+TIL :)
