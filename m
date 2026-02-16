@@ -1,91 +1,159 @@
-From: "Lennart Oldenburg" <hello@lennartoldenburg.de>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyrra: init at 0.9.3
-Date: Mon, 16 Feb 2026 17:05:29 +0000
-Message-ID: <491097.patch.8a0e94b09cd6@nixpkgs.nixlore.dev>
-In-Reply-To: <491097@nixpkgs.nixlore.dev>
-References: <491097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sbclPackages.*: fix various build breaks from SBCL 2.6.0
+Date: Mon, 16 Feb 2026 17:11:28 +0000
+Message-ID: <491068.c3909624560@nixpkgs.nixlore.dev>
+In-Reply-To: <491068@nixpkgs.nixlore.dev>
+References: <491068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491097/commits/8a0e94b09cd68902e082089ad9a28cd41b7372c6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491068#issuecomment-3909624560
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matthias Loibl <mail@matthiasloibl.com>
-Co-authored-by: Lennart Oldenburg <hello@lennartoldenburg.de>
-Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 8a69d72e6c2c9f518fc27b2eec0b3fff722c0d44)
----
- pkgs/by-name/py/pyrra/package.nix | 62 +++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/py/pyrra/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyrra/package.nix b/pkgs/by-name/py/pyrra/package.nix
-new file mode 100644
-index 000000000000..c51a47a16e3b
---- /dev/null
-+++ b/pkgs/by-name/py/pyrra/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "pyrra";
-+  version = "0.9.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "pyrra-dev";
-+    repo = "pyrra";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3eEnwS3nnDuIYfZCDUrWFeNmAHEGWtpxtSVoI+XIMVM=";
-+  };
-+
-+  vendorHash = "sha256-E2/OrAC2Wkv7OYPjs9ROE1RL4UUXYTByJZRY1qZB3gE=";
-+
-+  ui = buildNpmPackage {
-+    inherit (finalAttrs) version;
-+
-+    pname = "${finalAttrs.pname}-ui";
-+    src = "${finalAttrs.src}/ui";
-+
-+    npmDepsHash = "sha256-1KSkYUIJy6uci+Cy2q4dXO2PGpnwKcXQmWaWmpjPneA=";
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/share/pyrra
-+      mv build $out/share/pyrra/ui
-+      runHook postInstall
-+    '';
-+  };
-+
-+  preBuild = ''
-+    mkdir -p ui/build
-+    cp -r ${finalAttrs.ui}/share/pyrra/ui/* ui/build
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--subpackage"
-+      "ui"
-+    ];
-+  };
-+
-+  meta = {
-+    mainProgram = "pyrra";
-+    description = "Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!";
-+    homepage = "https://github.com/pyrra-dev/pyrra";
-+    changelog = "https://github.com/pyrra-dev/pyrra/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      metalmatze
-+      numbleroot
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491068`
+Commit: [`bdd4fb50007147cd359b99da0d908b4d39f53e80`](https://github.com/NixOS/nixpkgs/commit/bdd4fb50007147cd359b99da0d908b4d39f53e80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdd4fb50007147cd359b99da0d908b4d39f53e80..pull/491068/head))
+Merge: [`3c643f8a39e196cb8714d6addbf59699cd15ab73`](https://github.com/NixOS/nixpkgs/commit/3c643f8a39e196cb8714d6addbf59699cd15ab73)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22070784052
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 38 packages built:
+
+- sbclPackages.buildnode
+- sbclPackages.buildnode-xhtml
+- sbclPackages.cl-ana
+- sbclPackages.cl-csv
+- sbclPackages.cl-cuda
+- sbclPackages.cl-interpol
+- sbclPackages.cl-locale
+- sbclPackages.cl-pattern
+- sbclPackages.cl-smt-lib
+- sbclPackages.cl-syntax
+- sbclPackages.cl-syntax-annot
+- sbclPackages.cl-syntax-anonfun
+- sbclPackages.cl-syntax-markup
+- sbclPackages.coalton (sbclPackages.quil-coalton, sbclPackages.thih-coalton)
+- sbclPackages.css-lite
+- sbclPackages.css-selectors
+- sbclPackages.css-selectors-simple-tree
+- sbclPackages.css-selectors-stp
+- sbclPackages.data-table
+- sbclPackages.djula
+- sbclPackages.fare-quasiquote-extras
+- sbclPackages.fare-quasiquote-optima
+- sbclPackages.fare-quasiquote-readtable
+- sbclPackages.fn
+- sbclPackages.fset
+- sbclPackages.gsll
+- sbclPackages.inferior-shell
+- sbclPackages.jonathan
+- sbclPackages.lisp-unit2
+- sbclPackages.mgl
+- sbclPackages.mgl-mat
+- sbclPackages.mgl-pax
+- sbclPackages.named-readtables
+- sbclPackages.parenscript
+- sbclPackages.pythonic-string-reader
+- sbclPackages.spinneret
+- sbclPackages.trivia_dot_quasiquote
+- sbclPackages.varjo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 38 packages built:
+
+- sbclPackages.buildnode
+- sbclPackages.buildnode-xhtml
+- sbclPackages.cl-ana
+- sbclPackages.cl-csv
+- sbclPackages.cl-cuda
+- sbclPackages.cl-interpol
+- sbclPackages.cl-locale
+- sbclPackages.cl-pattern
+- sbclPackages.cl-smt-lib
+- sbclPackages.cl-syntax
+- sbclPackages.cl-syntax-annot
+- sbclPackages.cl-syntax-anonfun
+- sbclPackages.cl-syntax-markup
+- sbclPackages.coalton (sbclPackages.quil-coalton, sbclPackages.thih-coalton)
+- sbclPackages.css-lite
+- sbclPackages.css-selectors
+- sbclPackages.css-selectors-simple-tree
+- sbclPackages.css-selectors-stp
+- sbclPackages.data-table
+- sbclPackages.djula
+- sbclPackages.fare-quasiquote-extras
+- sbclPackages.fare-quasiquote-optima
+- sbclPackages.fare-quasiquote-readtable
+- sbclPackages.fn
+- sbclPackages.fset
+- sbclPackages.gsll
+- sbclPackages.inferior-shell
+- sbclPackages.jonathan
+- sbclPackages.lisp-unit2
+- sbclPackages.mgl
+- sbclPackages.mgl-mat
+- sbclPackages.mgl-pax
+- sbclPackages.named-readtables
+- sbclPackages.parenscript
+- sbclPackages.pythonic-string-reader
+- sbclPackages.spinneret
+- sbclPackages.trivia_dot_quasiquote
+- sbclPackages.varjo
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 38 packages built:
+
+- sbclPackages.buildnode
+- sbclPackages.buildnode-xhtml
+- sbclPackages.cl-ana
+- sbclPackages.cl-csv
+- sbclPackages.cl-cuda
+- sbclPackages.cl-interpol
+- sbclPackages.cl-locale
+- sbclPackages.cl-pattern
+- sbclPackages.cl-smt-lib
+- sbclPackages.cl-syntax
+- sbclPackages.cl-syntax-annot
+- sbclPackages.cl-syntax-anonfun
+- sbclPackages.cl-syntax-markup
+- sbclPackages.coalton (sbclPackages.quil-coalton, sbclPackages.thih-coalton)
+- sbclPackages.css-lite
+- sbclPackages.css-selectors
+- sbclPackages.css-selectors-simple-tree
+- sbclPackages.css-selectors-stp
+- sbclPackages.data-table
+- sbclPackages.djula
+- sbclPackages.fare-quasiquote-extras
+- sbclPackages.fare-quasiquote-optima
+- sbclPackages.fare-quasiquote-readtable
+- sbclPackages.fn
+- sbclPackages.fset
+- sbclPackages.gsll
+- sbclPackages.inferior-shell
+- sbclPackages.jonathan
+- sbclPackages.lisp-unit2
+- sbclPackages.mgl
+- sbclPackages.mgl-mat
+- sbclPackages.mgl-pax
+- sbclPackages.named-readtables
+- sbclPackages.parenscript
+- sbclPackages.pythonic-string-reader
+- sbclPackages.spinneret
+- sbclPackages.trivia_dot_quasiquote
+- sbclPackages.varjo
