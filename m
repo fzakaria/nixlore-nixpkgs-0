@@ -1,38 +1,68 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] corretto: remove unnecessary pos = __curPos
-Date: Mon, 16 Feb 2026 21:16:00 +0000
-Message-ID: <491160.patch.637e7d8b51ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nixos/nix-builder-vm: use writeTextFile directly
+Date: Mon, 16 Feb 2026 21:16:01 +0000
+Message-ID: <491160.patch.615f7910c298@nixpkgs.nixlore.dev>
 In-Reply-To: <491160@nixpkgs.nixlore.dev>
 References: <491160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491160/commits/637e7d8b51ed06c2e07187b1c9f84cf08472a620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491160/commits/615f7910c298a17e8b32b06c9ca9055403131284
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment said "Some of the OpenJDK derivation set their `pos` by
-hand" but this is no longer true since the OpenJDK deduplication into
-generic.nix. Since OpenJDK no longer sets `pos`, mkDerivation's
-fallback finds `meta.description` via `builtins.unsafeGetAttrPos` in
-the `oldAttrs.meta // { ... }` merge, which already points to
-mk-corretto.nix.
+Replace `writeShellScriptBin` + `overrideAttrs` with a direct
+`writeTextFile` call, which accepts `meta` and `passthru` natively.
+This removes the need for both `overrideAttrs` and `pos = __curPos`.
 ---
- pkgs/development/compilers/corretto/mk-corretto.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/modules/profiles/nix-builder-vm.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
-index 4a90c0741d83..327f586fe381 100644
---- a/pkgs/development/compilers/corretto/mk-corretto.nix
-+++ b/pkgs/development/compilers/corretto/mk-corretto.nix
-@@ -137,9 +137,6 @@ jdk.overrideAttrs (
-         };
-       };
+diff --git a/nixos/modules/profiles/nix-builder-vm.nix b/nixos/modules/profiles/nix-builder-vm.nix
+index 3bb9953cf28c..e34360f7f339 100644
+--- a/nixos/modules/profiles/nix-builder-vm.nix
++++ b/nixos/modules/profiles/nix-builder-vm.nix
+@@ -218,27 +218,34 @@ in
+           KEYS="$(${hostPkgs.nix}/bin/nix-store --add "$KEYS")" ${lib.getExe config.system.build.vm}
+         '';
  
--    # Some of the OpenJDK derivation set their `pos` by hand. We need to
--    # overwrite this in order to point to Corretto, not OpenJDK.
--    pos = __curPos;
-     meta = oldAttrs.meta // {
-       homepage = "https://aws.amazon.com/corretto";
-       license = lib.licenses.gpl2Only;
+-        script = hostPkgs.writeShellScriptBin "create-builder" ''
++      in
++      hostPkgs.writeTextFile {
++        name = "create-builder";
++        executable = true;
++        destination = "/bin/create-builder";
++        text = ''
++          #!${hostPkgs.runtimeShell}
+           set -euo pipefail
+           export KEYS="''${KEYS:-./keys}"
+           ${lib.getExe add-keys}
+           ${lib.getExe run-builder}
+         '';
+-
+-      in
+-      script.overrideAttrs (old: {
+-        pos = __curPos; # sets meta.position to point here; see script binding above for package definition
+-        meta = (old.meta or { }) // {
++        checkPhase = ''
++          ${hostPkgs.stdenv.shellDryRun} "$target"
++        '';
++        meta = {
++          mainProgram = "create-builder";
++          description = "Create a Linux builder VM for macOS";
+           platforms = lib.platforms.darwin;
+         };
+-        passthru = (old.passthru or { }) // {
++        passthru = {
+           # Let users in the repl inspect the config
+           nixosConfig = config;
+           nixosOptions = options;
+ 
+           inherit add-keys run-builder;
+         };
+-      });
++      };
+ 
+     system = {
+       # To prevent gratuitous rebuilds on each change to Nixpkgs
