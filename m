@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.31.5 -> 1.31.6
-Date: Mon, 16 Feb 2026 22:39:01 +0000
-Message-ID: <490642.r3810782897@nixpkgs.nixlore.dev>
-In-Reply-To: <490642@nixpkgs.nixlore.dev>
-References: <490642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.2.4 -> 2026.2.11
+Date: Mon, 16 Feb 2026 22:39:31 +0000
+Message-ID: <490647.r3810784263@nixpkgs.nixlore.dev>
+In-Reply-To: <490647@nixpkgs.nixlore.dev>
+References: <490647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490642#pullrequestreview-3810782897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490647#pullrequestreview-3810784263
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
