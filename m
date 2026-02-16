@@ -1,13 +1,13 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-post-build-hook-queue: init at 1.1.0
-Date: Mon, 16 Feb 2026 06:01:25 +0000
-Message-ID: <490792.rc2810802686@nixpkgs.nixlore.dev>
-In-Reply-To: <490792.rc2810760608@nixpkgs.nixlore.dev>
-References: <490792@nixpkgs.nixlore.dev> <490792.rc2810760608@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 06:01:43 +0000
+Message-ID: <490792.rc2810803242@nixpkgs.nixlore.dev>
+In-Reply-To: <490792.rc2810758353@nixpkgs.nixlore.dev>
+References: <490792@nixpkgs.nixlore.dev> <490792.rc2810758353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490792#discussion_r2810802686
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490792#discussion_r2810803242
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/development/nix-post-build-hook-queue.nix b/nixos/modules/services/development/nix-post-build-hook-queue.nix
 > @@ -0,0 +1,196 @@
 > [...]
-> +        Type = "idle";
-> +        KillSignal = "SIGINT";
-> +        ExecStart = "${pkgs.nix-post-build-hook-queue}/bin/post-build-hook-queue";
+> +        Group = cfg.group;
 > +
-> +        # disable rate limiting
-> +        StartLimitBurst = 0;
+> +        StandardInput = "socket";
 > +
-> +        User = cfg.user;
+> +        RuntimeDirectory = "nix-post-build-hook-queue";
+> +
+> +        # hardening
+> +        DevicePolicy = "closed";
 
-To allow passing secrets as files belonging to this user.
+ok, thanks for testing :D
