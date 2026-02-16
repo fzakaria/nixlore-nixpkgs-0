@@ -1,32 +1,42 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.jupysql: add required dependencies from pyspark
-Date: Mon, 16 Feb 2026 20:46:26 +0000
-Message-ID: <491152.patch.3a90caecf126@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python314Packages.ploomber-core: disable tests that depend on pre-3.14 attributes
+Date: Mon, 16 Feb 2026 20:46:27 +0000
+Message-ID: <491152.patch.386033debcdd@nixpkgs.nixlore.dev>
 In-Reply-To: <491152@nixpkgs.nixlore.dev>
 References: <491152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152/commits/3a90caecf12633ea2b5e08e70096a0d91492d064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152/commits/386033debcdd4b31a54444813a4807bcaa1ae32a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupysql/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ploomber-core/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
-index 3d42f01324b8..c9e255aba086 100644
---- a/pkgs/development/python-modules/jupysql/default.nix
-+++ b/pkgs/development/python-modules/jupysql/default.nix
-@@ -62,7 +62,8 @@ buildPythonPackage rec {
-     sqlalchemy
-     sqlglot
-     sqlparse
--  ];
-+  ]
-+  ++ pyspark.optional-dependencies.connect;
+diff --git a/pkgs/development/python-modules/ploomber-core/default.nix b/pkgs/development/python-modules/ploomber-core/default.nix
+index 52907f3127d1..3d6ac8dfbfd9 100644
+--- a/pkgs/development/python-modules/ploomber-core/default.nix
++++ b/pkgs/development/python-modules/ploomber-core/default.nix
+@@ -6,6 +6,7 @@
+   pyyaml,
+   posthog,
+   pytestCheckHook,
++  pythonAtLeast,
+   typing-extensions,
+ }:
  
-   optional-dependencies.dev = [
-     duckdb
+@@ -36,6 +37,11 @@ buildPythonPackage rec {
+     "exceptions" # requires stderr capture
+   ];
+ 
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
++    # Depends on pre-3.14 attribute access
++    "tests/test_config.py"
++  ];
++
+   pythonImportsCheck = [ "ploomber_core" ];
+ 
+   meta = {
