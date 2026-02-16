@@ -1,75 +1,15 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] nixos-rebuild-ng: add missing FLAKE_FLAGS in `nix eval` calls
-Date: Mon, 16 Feb 2026 17:47:41 +0000
-Message-ID: <491107.patch.dc0f2638f396@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] Merge master into staging-nixos
+Date: Mon, 16 Feb 2026 17:47:42 +0000
+Message-ID: <491107.patch.893602d43733@nixpkgs.nixlore.dev>
 In-Reply-To: <491107@nixpkgs.nixlore.dev>
 References: <491107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491107/commits/dc0f2638f396f0d676347c149f159dc184ecc6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491107/commits/893602d437335da399711a159a76fa59cc03b31e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 2 ++
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py   | 4 ++++
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py    | 2 ++
- 3 files changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 2804ea94a7b2..9544a393fb61 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -314,6 +314,7 @@ def get_build_image_name_flake(
-     r = run_wrapper(
-         [
-             "nix",
-+            *FLAKE_FLAGS,
-             "eval",
-             "--json",
-             flake.to_attr(
-@@ -365,6 +366,7 @@ def get_build_image_variants_flake(
-     r = run_wrapper(
-         [
-             "nix",
-+            *FLAKE_FLAGS,
-             "eval",
-             "--json",
-             flake.to_attr("config.system.build.images"),
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-index 8d922809b05d..5a9f61be1f25 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-@@ -386,6 +386,8 @@ def test_execute_nix_build_image_flake(mock_run: Mock, tmp_path: Path) -> None:
-             call(
-                 [
-                     "nix",
-+                    "--extra-experimental-features",
-+                    "nix-command flakes",
-                     "eval",
-                     "--json",
-                     '/path/to/config#nixosConfigurations."hostname".config.system.build.images',
-@@ -412,6 +414,8 @@ def test_execute_nix_build_image_flake(mock_run: Mock, tmp_path: Path) -> None:
-             call(
-                 [
-                     "nix",
-+                    "--extra-experimental-features",
-+                    "nix-command flakes",
-                     "eval",
-                     "--json",
-                     '/path/to/config#nixosConfigurations."hostname".config.system.build.images.azure.passthru.filePath',
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-index 69d29422337a..de70cd7723fe 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-@@ -394,6 +394,8 @@ def test_get_build_image_variants_flake(mock_run: Mock) -> None:
-     mock_run.assert_called_with(
-         [
-             "nix",
-+            "--extra-experimental-features",
-+            "nix-command flakes",
-             "eval",
-             "--json",
-             "/flake.nix#myAttr.config.system.build.images",
+[nixlore: commit 893602d437335da399711a159a76fa59cc03b31e is a merge and has no patch of its own.]
