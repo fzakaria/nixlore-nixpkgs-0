@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 153 -> 154.3
-Date: Mon, 16 Feb 2026 21:28:34 +0000
-Message-ID: <488275.c3910586748@nixpkgs.nixlore.dev>
-In-Reply-To: <488275@nixpkgs.nixlore.dev>
-References: <488275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] alist: 3.45.0 -> 3.57.0
+Date: Mon, 16 Feb 2026 21:29:11 +0000
+Message-ID: <488163.merged.1771277351@nixpkgs.nixlore.dev>
+In-Reply-To: <488163@nixpkgs.nixlore.dev>
+References: <488163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488275#issuecomment-3910586748
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488163
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark just a friendly reminder that the gradle daemon doesn't work when darwin is sandboxed at all
+Merged into release-25.11 as fa134e1389542750d9f575ceb98fef38c930b999.
