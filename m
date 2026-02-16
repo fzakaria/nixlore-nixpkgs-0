@@ -1,30 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Mon, 16 Feb 2026 20:22:35 +0000
-Message-ID: <491124.c3910383047@nixpkgs.nixlore.dev>
-In-Reply-To: <491124@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mastodon-py: patch to use graphemeu
+Date: Mon, 16 Feb 2026 20:22:37 +0000
+Message-ID: <491118.c3910383136@nixpkgs.nixlore.dev>
+In-Reply-To: <491118@nixpkgs.nixlore.dev>
+References: <491118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3910383047
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491118#issuecomment-3910383136
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491124`
-Commit: `90ca35a06d361e27cac07d8562d9517e7bc4bea3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- voxtype (voxtype-cpu)
-- voxtype-vulkan
-
----
+Actually, let's just apply https://github.com/halcy/Mastodon.py/commit/939c7508414e950922c518260a9ba5a5853aeef2 using `fetchpatch`.
