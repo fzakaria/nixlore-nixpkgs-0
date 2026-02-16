@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] zlib: 1.3.1 -> 1.3.1.2
-Date: Mon, 16 Feb 2026 13:29:13 +0000
-Message-ID: <491033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib: 1.3.1.2
+Date: Mon, 16 Feb 2026 13:29:14 +0000
+Message-ID: <491033.patch.c5af23334710@nixpkgs.nixlore.dev>
+In-Reply-To: <491033@nixpkgs.nixlore.dev>
+References: <491033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491033/commits/c5af233347106263351cdbd8e9a3e61f13238e5f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #480369.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6613b0c517b58489a507c9ca5285f4d7cee4ad83)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491033
-base-commit: e348a42f358aadadb1ef6ff7e5b557ab3a39d82a
+ pkgs/development/libraries/zlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index cf8664c78e4f..96f407779bd4 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -27,7 +27,7 @@ assert splitStaticOutput -> static;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zlib";
+-  version = "1.3.1";
++  version = "1.3.1.2";
+ 
+   src =
+     let
+@@ -36,11 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchurl {
+       urls = [
+         # This URL works for 1.2.13 only; hopefully also for future releases.
+-        "https://github.com/madler/zlib/releases/download/v${version}/zlib-${version}.tar.gz"
++        "https://github.com/madler/zlib/archive/refs/tags/v${version}.tar.gz"
+         # Stable archive path, but captcha can be encountered, causing hash mismatch.
+         "https://www.zlib.net/fossils/zlib-${version}.tar.gz"
+       ];
+-      hash = "sha256-mpOyt9/ax3zrpaVYpYDnRmfdb+3kWFuR7vtg8Dty3yM=";
++      hash = "sha256-+/HIR2E2aT5sPx+ibm2MTyyLWlxENAwE3zSdrQLu0J4=";
+     };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
