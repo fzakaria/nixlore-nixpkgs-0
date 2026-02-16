@@ -1,28 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.8.3925.62 -> 7.8.3925.66
-Date: Mon, 16 Feb 2026 09:57:36 +0000
-Message-ID: <490842.c3907516598@nixpkgs.nixlore.dev>
-In-Reply-To: <490842@nixpkgs.nixlore.dev>
-References: <490842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 2.11.0 -> 2.16.2
+Date: Mon, 16 Feb 2026 09:59:44 +0000
+Message-ID: <490924.c3907528598@nixpkgs.nixlore.dev>
+In-Reply-To: <490924@nixpkgs.nixlore.dev>
+References: <490924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490842#issuecomment-3907516598
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490924#issuecomment-3907528598
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@max06 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: max06 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 490924`
+Commit: [`dcdc7f713968cd945f5b91b3f24f32387d350416`](https://github.com/NixOS/nixpkgs/commit/dcdc7f713968cd945f5b91b3f24f32387d350416) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcdc7f713968cd945f5b91b3f24f32387d350416..pull/490924/head))
+Merge: [`d2e627c89c9704856f149cd17e5b71658aadec48`](https://github.com/NixOS/nixpkgs/commit/d2e627c89c9704856f149cd17e5b71658aadec48)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/22055700904
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
