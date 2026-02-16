@@ -1,48 +1,38 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbom-tool: fix build on x86_64-darwin
-Date: Mon, 16 Feb 2026 14:03:32 +0000
-Message-ID: <491050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.m17n: 1.4.37 -> 1.4.40
+Date: Mon, 16 Feb 2026 14:03:33 +0000
+Message-ID: <491049.patch.41a579293d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <491049@nixpkgs.nixlore.dev>
+References: <491049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491050
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491049/commits/41a579293d2fb1e989a0c2aa1edc0f9259c25ce1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently breaking x86_64-darwin, but will also breaks other platforms after the next SDK update.  x86_64-darwin falls back to the binary SDK, which likely explains the difference, but I don't really understand why it would have different diagnostics...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491050
-base-commit: fe8c935d2f946e26d11082a52f1ce21d7add51f6
+ pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
+index 9aa8fba3a442..01a8afa42e4e 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus-m17n";
+-  version = "1.4.37";
++  version = "1.4.40";
+ 
+   src = fetchFromGitHub {
+     owner = "ibus";
+     repo = "ibus-m17n";
+     rev = version;
+-    sha256 = "sha256-cJ5kRz1qu7lmCBjJBS8fBE5YdQMZiISWoK1a2KHZ4cQ=";
++    sha256 = "sha256-9ypwD/d6mHHbD3PjOH94Y+dlkccmQCo1wdmKyQ+Ed1c=";
+   };
+ 
+   nativeBuildInputs = [
