@@ -1,17 +1,17 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rpi-lgpio: init at 0.6
-Date: Mon, 16 Feb 2026 16:49:50 +0000
-Message-ID: <490783.c3909536475@nixpkgs.nixlore.dev>
-In-Reply-To: <490783@nixpkgs.nixlore.dev>
-References: <490783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.6.4 -> 2.8.2
+Date: Mon, 16 Feb 2026 16:50:46 +0000
+Message-ID: <490983.c3909540242@nixpkgs.nixlore.dev>
+In-Reply-To: <490983@nixpkgs.nixlore.dev>
+References: <490983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490783#issuecomment-3909536475
-X-GitHub-Login: robertjakub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490983#issuecomment-3909540242
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The typo is my error actually :). You are `robert` and not `rovert`...
+> The update script unfortunately didn't pick up on either 2.8.x or 2.7.x because if there is a patch release for an older minor version branch with a newer date, this is considered "latest" and the higher version numbers are ignored.
 
-rovert, rober - I saw many variations ((-; I think, now the commit is correct.
+I see and didn't know about it. Instead of getting the "latest" version, can we filter for the highest version number that is not a pre-release in the update script? Otherwise we'd get downgrade PRs from the update bot.
