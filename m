@@ -1,35 +1,15 @@
-From: "Elec3137" <elec3137@proton.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/56] nixos-rebuild-ng: fix test failures due to early readlink()
-Date: Mon, 16 Feb 2026 10:23:04 +0000
-Message-ID: <490990.patch.e3a7e3dcf536@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/56] Merge master into staging-nixos
+Date: Mon, 16 Feb 2026 10:23:05 +0000
+Message-ID: <490990.patch.975552cc85ed@nixpkgs.nixlore.dev>
 In-Reply-To: <490990@nixpkgs.nixlore.dev>
 References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/e3a7e3dcf53699e8b13f7e6007f51ce736ae376e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/975552cc85ede49f0a04b60764d55ca03fe7e161
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index ba8effa134a1..933c2f8de10e 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -321,10 +321,10 @@ def build_and_activate_system(
-             grouped_nix_args=grouped_nix_args,
-         )
- 
--    current_config = Path("/run/current-system").readlink()
-+    current_config = Path("/run/current-system")
-     if args.diff:
-         if current_config.exists():
--            nix.diff_closures(current_config=current_config, new_config=path_to_config, target_host=target_host)
-+            nix.diff_closures(current_config=current_config.readlink(), new_config=path_to_config, target_host=target_host)
-         else:
-             logger.warning(f"missing '{str(current_config)}', skipping configuration diff...")
- 
+[nixlore: commit 975552cc85ede49f0a04b60764d55ca03fe7e161 is a merge and has no patch of its own.]
