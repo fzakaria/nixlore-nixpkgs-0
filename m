@@ -1,46 +1,48 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] meowlnir: 26.04 -> 26.05
-Date: Mon, 16 Feb 2026 20:54:52 +0000
-Message-ID: <491155.patch.ae46c235305f@nixpkgs.nixlore.dev>
-In-Reply-To: <491155@nixpkgs.nixlore.dev>
-References: <491155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jellyfin: add options for downmixing audio to stereo
+Date: Mon, 16 Feb 2026 20:54:54 +0000
+Message-ID: <491156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491155/commits/ae46c235305faaa75eba8309ae3df419344002d7
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491156
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meowlnir/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Adds more options in the transcoding category for downmixing transcoded audio to stereo.
 
-diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
-index 9f614d35330a..c5a7236bcaf0 100644
---- a/pkgs/by-name/me/meowlnir/package.nix
-+++ b/pkgs/by-name/me/meowlnir/package.nix
-@@ -9,19 +9,19 @@
- 
- buildGoModule rec {
-   pname = "meowlnir";
--  version = "26.04";
--  tag = "v0.2604.0";
-+  version = "26.05";
-+  tag = "v0.2605.0";
- 
-   src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "meowlnir";
-     inherit tag;
--    hash = "sha256-zLPRsEbusci9FoI0Pwb4CsQo5GB4QlXdCH+oGQUdx8E=";
-+    hash = "sha256-f2SgDFswjBDFQq9KvFo6A02vghMfYRkV26uWN8yxOz0=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-ev0UjRuJpxruemz9DxHxi43SuLQ28a1NOSuM3td1s6Q=";
-+  vendorHash = "sha256-rHBGTOqBfbu9EN0rWCui03aW2Co6Y4yxOvpuznjQ4qc=";
- 
-   doCheck = true;
-   doInstallCheck = true;
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491156
+base-commit: 5851afd2442c2c1000d7984a9a1b0cc81804acb7
