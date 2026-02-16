@@ -1,17 +1,28 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdrop: 0.7.8 -> 0.7.9
-Date: Mon, 16 Feb 2026 11:46:05 +0000
-Message-ID: <490736.r3808162777@nixpkgs.nixlore.dev>
-In-Reply-To: <490736@nixpkgs.nixlore.dev>
-References: <490736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.21.0 -> 0.21.1
+Date: Mon, 16 Feb 2026 11:46:48 +0000
+Message-ID: <491001.c3908037960@nixpkgs.nixlore.dev>
+In-Reply-To: <491001@nixpkgs.nixlore.dev>
+References: <491001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490736#pullrequestreview-3808162777
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491001#issuecomment-3908037960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@rski wants to merge this PR.
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: rski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rski is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
