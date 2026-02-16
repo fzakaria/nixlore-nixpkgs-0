@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbclPackages.*: fix various build breaks from SBCL 2.6.0
-Date: Mon, 16 Feb 2026 22:04:03 +0000
-Message-ID: <491068.c3910687971@nixpkgs.nixlore.dev>
-In-Reply-To: <491068@nixpkgs.nixlore.dev>
-References: <491068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.cl-ana_dot_makeres: remove override for package deleted in Quicklisp update
+Date: Mon, 16 Feb 2026 22:04:45 +0000
+Message-ID: <491165.c3910690144@nixpkgs.nixlore.dev>
+In-Reply-To: <491165@nixpkgs.nixlore.dev>
+References: <491165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491068#issuecomment-3910687971
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491165#issuecomment-3910690144
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch sorry
+Thanks, I was getting wrapped around the axle with why CI was failing here.
