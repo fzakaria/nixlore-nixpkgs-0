@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-rdm: 1.2.5 -> 1.2.6
-Date: Mon, 16 Feb 2026 22:36:18 +0000
-Message-ID: <490737.r3810776242@nixpkgs.nixlore.dev>
-In-Reply-To: <490737@nixpkgs.nixlore.dev>
-References: <490737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.2.1 -> 1.2.5
+Date: Mon, 16 Feb 2026 22:36:20 +0000
+Message-ID: <490964.r3810776429@nixpkgs.nixlore.dev>
+In-Reply-To: <490964@nixpkgs.nixlore.dev>
+References: <490964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490737#pullrequestreview-3810776242
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490964#pullrequestreview-3810776429
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
