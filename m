@@ -1,15 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 8054 -> 8069
-Date: Mon, 16 Feb 2026 15:24:35 +0000
-Message-ID: <491059.c3909068155@nixpkgs.nixlore.dev>
-In-Reply-To: <491059@nixpkgs.nixlore.dev>
-References: <491059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.8.1 -> 0.8.2
+Date: Mon, 16 Feb 2026 15:24:42 +0000
+Message-ID: <491066.c3909068739@nixpkgs.nixlore.dev>
+In-Reply-To: <491066@nixpkgs.nixlore.dev>
+References: <491066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491059#issuecomment-3909068155
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491066#issuecomment-3909068739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also curious why you're bumping llama-cpp so aggressively. Upstream essentially does a release on every revision, so we end up getting a very recent version regularly, compared to other packages which do releases much less frequently. Are you building on top of some feature which is under development upstream?
+@codgician wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
