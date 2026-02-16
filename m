@@ -1,52 +1,42 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.openai: 2.18.0 -> 2.21.0
-Date: Mon, 16 Feb 2026 19:49:10 +0000
-Message-ID: <491130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.openai: 2.18.0 -> 2.21.0
+Date: Mon, 16 Feb 2026 19:49:11 +0000
+Message-ID: <491130.patch.84bedf00b395@nixpkgs.nixlore.dev>
+In-Reply-To: <491130@nixpkgs.nixlore.dev>
+References: <491130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491130/commits/84bedf00b3959446a4967f179b4cfde84fe65644
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version. No chaneges that effect build.
-
 Diff: https://github.com/openai/openai-python/compare/v2.18.0...v2.21.0
 
 Changelog: https://github.com/openai/openai-python/blob/v2.21.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491130
-base-commit: ae20412acf19b7b3909511e010ea3bbf3f34bed8
+ pkgs/development/python-modules/openai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 2f557ccc8d1f..b4ffbdd52c10 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -51,14 +51,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "2.18.0";
++  version = "2.21.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = "openai-python";
+     tag = "v${version}";
+-    hash = "sha256-38CX7KFhjq8e6Y/65qy24/zi4cI6HjJYwUTaMfiowUg=";
++    hash = "sha256-Pe9Odm/0tHnXigu9Ix2EYrb9ttMjF3itvXFLlpiOM98=";
+   };
+ 
+   postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';
