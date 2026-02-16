@@ -1,17 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.marcusolsson-json-datasource: 1.3.25 -> 1.3.27
-Date: Mon, 16 Feb 2026 13:44:08 +0000
-Message-ID: <490972.r3808717898@nixpkgs.nixlore.dev>
-In-Reply-To: <490972@nixpkgs.nixlore.dev>
-References: <490972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] smfh: adopt by upstream team
+Date: Mon, 16 Feb 2026 13:46:39 +0000
+Message-ID: <491022.c3908587279@nixpkgs.nixlore.dev>
+In-Reply-To: <491022@nixpkgs.nixlore.dev>
+References: <491022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490972#pullrequestreview-3808717898
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022#issuecomment-3908587279
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagisa <nagisa@users.noreply.github.com>
+Oh, this includes the addition of the feel-co team
