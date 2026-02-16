@@ -1,22 +1,51 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.typer: 0.21.2 -> 0.22.0 -> 0.24.0, drop typer-slim
-Date: Mon, 16 Feb 2026 16:40:40 +0000
-Message-ID: <491060.rc2813276655@nixpkgs.nixlore.dev>
-In-Reply-To: <491060.patch.a0e9ccda213d@nixpkgs.nixlore.dev>
-References: <491060@nixpkgs.nixlore.dev> <491060.patch.a0e9ccda213d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.2.0 -> 0.3.3
+Date: Mon, 16 Feb 2026 16:43:25 +0000
+Message-ID: <491090.c3909508506@nixpkgs.nixlore.dev>
+In-Reply-To: <491090@nixpkgs.nixlore.dev>
+References: <491090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491060#discussion_r2813276655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491090#issuecomment-3909508506
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -519,6 +519,7 @@ mapAliases {
->    tvdb_api = throw "'tvdb_api' has been renamed to/replaced by 'tvdb-api'"; # Converted to throw 2025-10-29
->    tweedledum = throw "'tweedledum' has been removed due to lack of upstream maintenance."; # Added 2025-11-22
->    typed-ast = throw "typed-ast was removed because it went end of life in July 2023"; # added 2025-05-24
-> +  typer-slim = typer; # added 2026-02-16
+## `nixpkgs-review` result
 
-Please use warnAlias
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491090`
+Commit: [`45fd6205e6c1a2478d420d77f849cdc141f8c791`](https://github.com/NixOS/nixpkgs/commit/45fd6205e6c1a2478d420d77f849cdc141f8c791) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45fd6205e6c1a2478d420d77f849cdc141f8c791..pull/491090/head))
+Merge: [`b5a7397cad1fe379ba3e4ed00aec635a9de3971e`](https://github.com/NixOS/nixpkgs/commit/b5a7397cad1fe379ba3e4ed00aec635a9de3971e)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22070731526
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
