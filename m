@@ -1,31 +1,50 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] badlion-client: move icon to spec-compliant location
-Date: Mon, 16 Feb 2026 22:09:22 +0000
-Message-ID: <491185.patch.40c6f9c9b6de@nixpkgs.nixlore.dev>
-In-Reply-To: <491185@nixpkgs.nixlore.dev>
-References: <491185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staging-next: sbclPackages.cl-ana: drop patch (cherry-pick)
+Date: Mon, 16 Feb 2026 22:09:56 +0000
+Message-ID: <491186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491185/commits/40c6f9c9b6dee508a72ab0f337a9b6404f03b852
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491186
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/badlion-client/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+#491165 cherry-pick
 
-diff --git a/pkgs/by-name/ba/badlion-client/package.nix b/pkgs/by-name/ba/badlion-client/package.nix
-index adc6ad57e857..aac370315d63 100644
---- a/pkgs/by-name/ba/badlion-client/package.nix
-+++ b/pkgs/by-name/ba/badlion-client/package.nix
-@@ -23,7 +23,7 @@ appimageTools.wrapAppImage rec {
- 
-   extraInstallCommands = ''
-     install -Dm444 ${src}/BadlionClient.desktop $out/share/applications/BadlionClient.desktop
--    install -Dm444 ${src}/BadlionClient.png $out/share/pixmaps/BadlionClient.png
-+    install -Dm444 ${src}/BadlionClient.png -t $out/share/icons/hicolor/1024x1024/apps
-     substituteInPlace $out/share/applications/BadlionClient.desktop \
-       --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=badlion-client"
-     wrapProgram $out/bin/badlion-client \
+Evaluates `sbclPackages` (with allowBroken and without allowAliases)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491186
+base-commit: 48c92b091bd558b1cbe81fbc9cb17e724c8b5281
