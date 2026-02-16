@@ -1,27 +1,15 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdev: init at 3.8.1
-Date: Mon, 16 Feb 2026 21:18:08 +0000
-Message-ID: <491088.rc2814068497@nixpkgs.nixlore.dev>
-In-Reply-To: <491088.rc2813721708@nixpkgs.nixlore.dev>
-References: <491088@nixpkgs.nixlore.dev> <491088.rc2813721708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: eliminate unnecessary `__curPos` usage in nixpkgs
+Date: Mon, 16 Feb 2026 21:18:57 +0000
+Message-ID: <491160.c3910561109@nixpkgs.nixlore.dev>
+In-Reply-To: <491160@nixpkgs.nixlore.dev>
+References: <491160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491088#discussion_r2814068497
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491160#issuecomment-3910561109
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webdev/package.nix b/pkgs/by-name/we/webdev/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  pname = "webdev";
-> +  version = "3.8.0";
-> +
-> +  # Fetch the whole monorepo
-> +  src = fetchFromGitHub {
-> +    owner = "dart-lang";
-> +    repo = "webdev";
-> +    rev = "webdev-v${version}";
-
-Hello! Thank you for the review and linking the docs. I've applied the change across all PRs.
+cc @3timeslazy
