@@ -1,54 +1,54 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue for zlib
-Date: Mon, 16 Feb 2026 11:25:22 +0000
-Message-ID: <490999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixtamal:_1.1.0_=E2=86=92_1.1.1?=
+Date: Mon, 16 Feb 2026 11:25:40 +0000
+Message-ID: <491000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491000
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed all of a sudden that zlib has several issues and open PRs, so I thought I'd list in a new issue all the PRs and issues with it, so we'll all be a bit more coordinated:
+https://nixtamal.toast.al/changelog/
 
-- [x] https://github.com/NixOS/nixpkgs/pull/490608
-- [ ] https://github.com/NixOS/nixpkgs/pull/428871
-- [x] #480369 (reverted in #491075)
-- [ ] https://github.com/NixOS/nixpkgs/pull/366922
-- [ ] https://github.com/NixOS/nixpkgs/issues/66658
-- [x] https://github.com/NixOS/nixpkgs/pull/66490
-- [ ] https://github.com/madler/zlib/pull/394
-- [x] https://github.com/NixOS/nixpkgs/pull/491464
-- [ ] https://github.com/NixOS/nixpkgs/pull/491862
-- [ ] #263750
+1.1.1 fixes manifests generating by default with the old schema… you could run `nixtamal upgrade` & it worked fine, but this was a bug forgetting to bump this part of the code with the schema bump (which luckily is now centralized in a module that only requires changing in once place to sync all 3).
 
-CC:
+## Things done
 
-- @acid-bong
-- @alexfmpe
-- @andrew-d
-- @doronbehar
-- @emilazy
-- @Ericson2314
-- @GaetanLepage
-- @getchoo
-- @greg-hellings
-- @h0nIg
-- @LordGrimmauld
-- @marcin-serwin
-- @matthewbauer
-- @Necoro
-- @nh2
-- @rhelmot
-- @RossSmyth
-- @SuperSandro2000
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Here are the questions I thought of:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- I too think the static/shared topic is a mess, and I think it is upstream's fault. However I did find 1 package in Nixpkgs that relies on the existence of a `libz.so` and `libz.a`, where the existence of the latter in a separate output makes the closure penalty of it to the rest of Nixpkgs as less severe as possible. The details of this package are described here: https://github.com/NixOS/nixpkgs/pull/490632
-- Maybe we should never the less locally include @Ericson2314 's upstream patch  https://github.com/madler/zlib/pull/394 ?
-- Maybe it would be nice to add `passthru.tests` that will test zlib properly cross builds to many host platforms, including windows-alike? This way @greg-hellings @getchoo and @alexfmpe will be less worry of breakages.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490999
+GitHub: https://github.com/NixOS/nixpkgs/pull/491000
+base-commit: 84265ce541237258f028c1a778bd93c514110433
