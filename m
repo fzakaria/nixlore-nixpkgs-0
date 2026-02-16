@@ -1,55 +1,44 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart.oos.2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinny-unwrapped: 4.10.2 -> 4.10.3
-Date: Mon, 16 Feb 2026 12:51:52 +0000
-Message-ID: <491027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny-unwrapped: 4.10.2 -> 4.10.3
+Date: Mon, 16 Feb 2026 12:51:53 +0000
+Message-ID: <491027.patch.af12cd0f37cd@nixpkgs.nixlore.dev>
+In-Reply-To: <491027@nixpkgs.nixlore.dev>
+References: <491027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491027/commits/af12cd0f37cdb3e97d8ac277e07c4fe133e5a8a2
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cinnyapp/cinny/releases/tag/v4.10.3
-This release contains a security vulnerability mitigation and should be backported.
-
-As per the announcement [on Matrix](https://matrix.to/#/#cinny-announcement:matrix.org/$o-A6surDA4Ixmrgva-Qr0mK4_Szli99dhgInL1yCT6Y):
-
-> This release includes a vulnerability fix. Please update to it as soon as possible. Details for the vulnerability will be posted later on. As a safety measure, please logout and login your account from Cinny once.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  x86_64-linux
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  (tested using `nix run .#python314 -- -m http.server`)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491027
-base-commit: 2dc8dd85ddfdffd1488c60cd36e05d17725f079c
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 111fd54dd3ed..4c507ed8b152 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -14,18 +14,18 @@
+ 
+ buildNpmPackage rec {
+   pname = "cinny-unwrapped";
+-  version = "4.10.2";
++  version = "4.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${version}";
+-    hash = "sha256-RPFEquxMRnNW+L6azcDmrIKXG27DAF2PxDmSB3ErOHk=";
++    hash = "sha256-ZztZ/znJUwgYlvv5h9uxNZvQrkUMVbMG6R+HbRtSXHM=";
+   };
+ 
+   nodejs = nodejs_22;
+ 
+-  npmDepsHash = "sha256-h4Ipmmo0Jf6/rzCAKtLLCYrUi1anVKZSgy/kcEKDQJg=";
++  npmDepsHash = "sha256-Spt2+sQcoPwy1tU8ztqJHZS9ITX9avueYDVKE7BFYy4=";
+ 
+   nativeBuildInputs = [
+     python3
