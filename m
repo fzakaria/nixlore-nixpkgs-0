@@ -1,27 +1,18 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "JustScreaMy" <JustScreaMy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnx-asr: init at 0.10.2
-Date: Mon, 16 Feb 2026 16:26:27 +0000
-Message-ID: <490362.rc2813224140@nixpkgs.nixlore.dev>
-In-Reply-To: <490362.rc2812872756@nixpkgs.nixlore.dev>
-References: <490362@nixpkgs.nixlore.dev> <490362.rc2812872756@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: argocd
+Date: Mon, 16 Feb 2026 17:14:34 +0000
+Message-ID: <490442.c3909641850@nixpkgs.nixlore.dev>
+In-Reply-To: <490442@nixpkgs.nixlore.dev>
+References: <490442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490362#discussion_r2813224140
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490442#issuecomment-3909641850
+X-GitHub-Login: JustScreaMy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx-asr/default.nix b/pkgs/development/python-modules/onnx-asr/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    numpy
-> +    onnxruntime
-> +  ]
-> +  ++ lib.optionals (pythonOlder "3.11") [
-> +    typing-extensions
+Thanks for the suggestion!
+I did and it worked, but I already see a fix PR so will just wait for that to get merged
 
-Done
+#490808
