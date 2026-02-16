@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ladybugdb, python3Packages.real-ladybug: init at 0.14.1
-Date: Sun, 15 Feb 2026 18:57:33 +0000
-Message-ID: <484447.merged.1771181853@nixpkgs.nixlore.dev>
-In-Reply-To: <484447@nixpkgs.nixlore.dev>
-References: <484447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swi-prolog: 9.2.9 -> 10.0.2
+Date: Mon, 16 Feb 2026 15:30:37 +0000
+Message-ID: <484079.c3909099070@nixpkgs.nixlore.dev>
+In-Reply-To: <484079@nixpkgs.nixlore.dev>
+References: <484079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484079#issuecomment-3909099070
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b720e4acebb934fe32c6e8ead668ffdd97995c4e.
+The broken dependency was updated in https://github.com/terminusdb/terminusdb/commit/f6319b8960be58b71d3b1a415df7fdcd8be38fb5 so I'm going to wait until `terminusdb` releases a new version.
