@@ -1,49 +1,40 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipenv-poetry-migrate: 0.7.0 -> 0.8.0
-Date: Mon, 16 Feb 2026 08:24:08 +0000
-Message-ID: <490968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipenv-poetry-migrate: 0.7.0 -> 0.8.0
+Date: Mon, 16 Feb 2026 08:24:09 +0000
+Message-ID: <490968.patch.2d99073422d4@nixpkgs.nixlore.dev>
+In-Reply-To: <490968@nixpkgs.nixlore.dev>
+References: <490968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490968/commits/2d99073422d46b53e8f06c66cd26e27008fa0e02
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yhino/pipenv-poetry-migrate/blob/main/CHANGELOG.md
-Diff:  https://github.com/yhino/pipenv-poetry-migrate/compare/v0.7.0...v0.8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/490968
-base-commit: c2446903e86153570b75c06cc9566587f68256c4
+ pkgs/by-name/pi/pipenv-poetry-migrate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix b/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
+index 114ee85946d2..e91edb7f3326 100644
+--- a/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
++++ b/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "pipenv-poetry-migrate";
+-  version = "0.7.0";
++  version = "0.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yhino";
+     repo = "pipenv-poetry-migrate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iSBN8ZcQORxDao1JKX/cOStNAJ9P7tP/JshUeDrMwh4=";
++    hash = "sha256-q+W+UyyL+sanLOYW6wTj4GVx756m0LZf/K2YOFIEyxY=";
+   };
+ 
+   build-system = [ python3Packages.poetry-core ];
