@@ -1,15 +1,44 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Sun, 15 Feb 2026 21:12:26 +0000
-Message-ID: <482512.c3905195310@nixpkgs.nixlore.dev>
-In-Reply-To: <482512@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.15.0 -> 0.17.1
+Date: Mon, 16 Feb 2026 00:39:22 +0000
+Message-ID: <482154.c3905817352@nixpkgs.nixlore.dev>
+In-Reply-To: <482154@nixpkgs.nixlore.dev>
+References: <482154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#issuecomment-3905195310
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482154#issuecomment-3905817352
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup in #490814.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482154`
+Commit: `d7430edb3d04d224a3d2c277b9c88cf08b0cb794`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
