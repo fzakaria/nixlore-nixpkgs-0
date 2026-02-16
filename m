@@ -1,51 +1,50 @@
-From: "Kermina Awad" <kerminaawad@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ente-web: 1.2.22 -> 1.3.10
-Date: Mon, 16 Feb 2026 15:36:25 +0000
-Message-ID: <491080.patch.d528c112e0dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ente-web: 1.3.10 -> 1.3.13
+Date: Mon, 16 Feb 2026 15:36:26 +0000
+Message-ID: <491080.patch.3c4775394f97@nixpkgs.nixlore.dev>
 In-Reply-To: <491080@nixpkgs.nixlore.dev>
 References: <491080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491080/commits/d528c112e0dcc4efc8a36c090118d84a4a2db1e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491080/commits/3c4775394f971dda755bc1106700923ed19b563e
 X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e1b888ad5299001bace6c42edbcf57391f7c856)
+(cherry picked from commit 81972137780bb224af249da6c0e0c4d36bd49fa4)
 ---
- pkgs/by-name/en/ente-web/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/en/ente-web/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-index a5535aec1d7a..d02e60da6858 100644
+index d02e60da6858..cab58f83e42b 100644
 --- a/pkgs/by-name/en/ente-web/package.nix
 +++ b/pkgs/by-name/en/ente-web/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # See: https://github.com/ente-io/ente/blob/main/web/apps/photos/.env
-   env = extraBuildEnv;
+@@ -25,7 +25,7 @@
  
--  postPatch = [
-+  postPatch =
-     # Use our `wasm-pack` binary, rather than the Node version, which is
-     # just a wrapper that tries to download the actual binary
-     ''
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-         --replace-fail "wasm-pack " ${lib.escapeShellArg "${wasm-pack}/bin/wasm-pack "}
-     ''
-     # Replace hardcoded ente.io urls if desired
--    (lib.optionalString (enteMainUrl != null) ''
-+    + lib.optionalString (enteMainUrl != null) ''
-       substituteInPlace \
-         apps/payments/src/services/billing.ts \
-         apps/photos/src/pages/shared-albums.tsx \
-@@ -91,8 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
-       substituteInPlace \
-         apps/accounts/src/pages/index.tsx \
-         --replace-fail "https://web.ente.io" ${lib.escapeShellArg enteMainUrl}
--    '')
--  ];
-+    '';
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ente-web-${enteApp}";
+-  version = "1.3.10";
++  version = "1.3.13";
  
-   yarnBuildScript = "build:${enteApp}";
-   installPhase =
+   src = fetchFromGitHub {
+     owner = "ente-io";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     tag = "photos-v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-2f4A8RQFhXjPpHKvZACUmUcoukJ800yqTTMWBtLyIlI=";
++    hash = "sha256-Bfu4O+kBtXxxVyx2iC/577TPD049ifjg1ItmKN4bx4U=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/web";
+ 
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/web/yarn.lock";
+-    hash = "sha256-H9ZNnbY22BddJl3SDhg+cEN0IaBZtilBFBDUf+zOzV0=";
++    hash = "sha256-OPmO+4VlM4Fy9vjgb2ZxDP6Ber9A+ANwix1dZSuEgUE=";
+   };
+ 
+   nativeBuildInputs = [
