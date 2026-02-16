@@ -1,15 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 4.10.2 -> 4.10.3
-Date: Mon, 16 Feb 2026 17:50:57 +0000
-Message-ID: <491071.closed.1771264257@nixpkgs.nixlore.dev>
-In-Reply-To: <491071@nixpkgs.nixlore.dev>
-References: <491071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] busybox: backport some security fixes
+Date: Mon, 16 Feb 2026 17:55:08 +0000
+Message-ID: <491076.merged.1771264508@nixpkgs.nixlore.dev>
+In-Reply-To: <491076@nixpkgs.nixlore.dev>
+References: <491076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491071
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491076
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 7845bc20c47f10c44253a5c26581321d18799b04.
