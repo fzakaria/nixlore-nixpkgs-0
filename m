@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-oidc-login: init at 1.35.2
-Date: Mon, 16 Feb 2026 21:10:22 +0000
-Message-ID: <487744.r3810538764@nixpkgs.nixlore.dev>
-In-Reply-To: <487744@nixpkgs.nixlore.dev>
-References: <487744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add packages for Nunito and Nunito Sans fonts
+Date: Mon, 16 Feb 2026 22:17:43 +0000
+Message-ID: <488020.c3910734664@nixpkgs.nixlore.dev>
+In-Reply-To: <488020@nixpkgs.nixlore.dev>
+References: <488020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487744#pullrequestreview-3810538764
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488020#issuecomment-3910734664
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Sorry, I think wasn't notified by GitHub for the last force pushes...
