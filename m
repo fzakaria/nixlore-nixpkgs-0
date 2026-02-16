@@ -1,48 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] busybox: backport some security fixes
-Date: Mon, 16 Feb 2026 15:15:07 +0000
-Message-ID: <491076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] busybox: backport disallowing path traversals
+Date: Mon, 16 Feb 2026 15:15:08 +0000
+Message-ID: <491076.patch.d0e21f0fd88c@nixpkgs.nixlore.dev>
+In-Reply-To: <491076@nixpkgs.nixlore.dev>
+References: <491076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491076/commits/d0e21f0fd88c479f08a2280940af126ab2367a97
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For 25.11 I had to backport an additional commit, that only adds comments, to get the second security fix to apply.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2023-39810
+(cherry picked from commit 675a22727f31d0e37a86c1854cfbd163a66d4641)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491076
-base-commit: 7e8d4997c66bb68a40f894cd6b7a8df4ed6fd4a7
+ pkgs/os-specific/linux/busybox/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 60b1154dfe84..e03cda2aad62 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -109,6 +109,12 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/aports/plain/main/busybox/0001-tar-fix-TOCTOU-symlink-race-condition.patch?id=9e42dea5fba84a8afad1f1910b7d3884128a567e";
+       hash = "sha256-GmXQhwB1/IPVjXXpGi5RjRvuGJgIMIb7lQKB63m306g=";
+     })
++    # archival: disallow path traversals (CVE-2023-39810)
++    (fetchpatch {
++      name = "CVE-2023-39810.patch";
++      url = "https://git.busybox.net/busybox/patch/?id=9a8796436b9b0641e13480811902ea2ac57881d3";
++      hash = "sha256-pOARbCwiucrkNITBoOMpLF3GniYvJiyBeBi2/Aw2JY8=";
++    })
+   ]
+   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
+ 
