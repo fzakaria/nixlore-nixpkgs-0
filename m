@@ -1,17 +1,28 @@
-From: "1randomguy" <1randomguy@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: remove 'password=' from secretsFile placeholder
-Date: Mon, 16 Feb 2026 11:33:01 +0000
-Message-ID: <486850.c3907975696@nixpkgs.nixlore.dev>
-In-Reply-To: <486850@nixpkgs.nixlore.dev>
-References: <486850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacu: 1.6.0 -> 1.6.1
+Date: Mon, 16 Feb 2026 11:48:29 +0000
+Message-ID: <486580.c3908045583@nixpkgs.nixlore.dev>
+In-Reply-To: <486580@nixpkgs.nixlore.dev>
+References: <486580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486850#issuecomment-3907975696
-X-GitHub-Login: 1randomguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486580#issuecomment-3908045583
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that was exactly the intended purpose of the secretsFile option. Adding `password=` to the placeholder in #468051 gave it the same behavior as passwordFile, making it useless.
+## `nixpkgs-review` result
 
-Please quickly merge this revert @bjornfor.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486580`
+Commit: `81f9032327f24b29c45ed79de0332a9468c9ee7d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pacu
+- pacu.dist
