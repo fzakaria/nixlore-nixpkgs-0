@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncsleepiq: 1.6.1 -> 1.7.0
-Date: Mon, 16 Feb 2026 22:00:12 +0000
-Message-ID: <491182.patch.87c3c3655ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <491182@nixpkgs.nixlore.dev>
-References: <491182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] docker_29: 29.2.0 -> 29.2.1, docker: add update script
+Date: Mon, 16 Feb 2026 22:00:41 +0000
+Message-ID: <491183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491182/commits/87c3c3655ee86b53d4492f187dbad6cf469e11ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncsleepiq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #489300.
 
-diff --git a/pkgs/development/python-modules/asyncsleepiq/default.nix b/pkgs/development/python-modules/asyncsleepiq/default.nix
-index cf2cc84ac1ed..4f225085efe6 100644
---- a/pkgs/development/python-modules/asyncsleepiq/default.nix
-+++ b/pkgs/development/python-modules/asyncsleepiq/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "asyncsleepiq";
--  version = "1.6.1";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1BQYO8Nr/pvV6fz3J+340nEZhbbfFp5rytdgRAyRr0o=";
-+    hash = "sha256-7lI60Nc5gLIjs5bEG5bQVw3Vhj9Xq6cghVZVHm8WRGg=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491183
+base-commit: 9a239e295d9f14488c5f54d23aa37176abd6890a
