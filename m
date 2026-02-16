@@ -1,36 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] man-pages: 6.16 -> 6.17, split outputs, add passthru test
-Date: Mon, 16 Feb 2026 02:42:11 +0000
-Message-ID: <490910.c3906156924@nixpkgs.nixlore.dev>
-In-Reply-To: <490910@nixpkgs.nixlore.dev>
-References: <490910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfmixtool: 1.2.1 -> 1.2.2
+Date: Mon, 16 Feb 2026 02:42:24 +0000
+Message-ID: <490890.rc2810435681@nixpkgs.nixlore.dev>
+In-Reply-To: <490890.patch.b1abae774489@nixpkgs.nixlore.dev>
+References: <490890@nixpkgs.nixlore.dev> <490890.patch.b1abae774489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490910#issuecomment-3906156924
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490890#discussion_r2810435681
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pd/pdfmixtool/package.nix b/pkgs/by-name/pd/pdfmixtool/package.nix
+> @@ -12,13 +12,13 @@
+> [...]
+>    pname = "pdfmixtool";
+> -  version = "1.2.1";
+> +  version = "1.2.2";
+>  
+>    src = fetchFromGitLab {
+>      owner = "scarpetta";
+>      repo = "pdfmixtool";
+>      rev = "v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490910`
-Commit: `eee046d58d854579f95a82e102037827f78c9340`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- man-pages
-- man-pages.man
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- man-pages
-- man-pages.man
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
