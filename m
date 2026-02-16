@@ -1,89 +1,46 @@
-From: "LeFaucheur0769" <90474269+LeFaucheur0769@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update package.nix
-Date: Mon, 16 Feb 2026 13:51:55 +0000
-Message-ID: <491042.patch.ac810d4eaac7@nixpkgs.nixlore.dev>
-In-Reply-To: <491042@nixpkgs.nixlore.dev>
-References: <491042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.osc-lib: convert hack to patch
+Date: Mon, 16 Feb 2026 13:52:20 +0000
+Message-ID: <491043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491042/commits/ac810d4eaac77d1833b95f0337d6fb2a85359773
-X-GitHub-Login: LeFaucheur0769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustfetch/package.nix | 52 ++++++---------------------
- 1 file changed, 10 insertions(+), 42 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ru/rustfetch/package.nix b/pkgs/by-name/ru/rustfetch/package.nix
-index caf03d613690..eb73c658ffa3 100644
---- a/pkgs/by-name/ru/rustfetch/package.nix
-+++ b/pkgs/by-name/ru/rustfetch/package.nix
-@@ -1,51 +1,19 @@
- {
-   lib,
--  stdenv,
--  fetchzip,
-+  fetchFromGitHub,
-+  rustPlatform,
- }:
--
--let
--  platformMap = {
--    x86_64-linux = "rustfetch-x86_64-unknown-linux-gnu.tar.gz";
--    aarch64-linux = "rustfetch-aarch64-unknown-linux-gnu.tar.gz";
--    x86_64-darwin = "rustfetch-x86_64-apple-darwin.tar.gz";
--    aarch64-darwin = "rustfetch-aarch64-apple-darwin.tar.gz";
--  };
--
--  filename =
--    platformMap.${stdenv.hostPlatform.system}
--      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--
--  hashMap = {
--    x86_64-linux = "sha256-STjjBXKt34ws3m8y38wwNwwiW2mZSufSFf22rQ9ywX4=";
--    aarch64-linux = "sha256-G9v/hdoT2kPKB/AF4gSoSoaO/YLH6hxMxX0v4gohqzU=";
--    x86_64-darwin = "sha256-fM4xJv/qcNS1u4W0u2u0ukr4suA3tEsQe0K70xBGeHk=";
--    aarch64-darwin = "sha256-xMTHvro2YkciR99oTQElH+43dmbPfyYjK3Bw1SZigns=";
--  };
--
--  fileHash =
--    hashMap.${stdenv.hostPlatform.system}
--      or (throw "No hash defined for system: ${stdenv.hostPlatform.system}");
--in
--
--stdenv.mkDerivation rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustfetch";
-   version = "0.2.0";
- 
--  src = fetchzip {
--    url = "https://github.com/lemuray/rustfetch/releases/download/v${version}/${filename}";
--    hash = fileHash;
-+  src = fetchFromGitHub {
-+    owner = "lemuray";
-+    repo = "rustfetch";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gyWnahj1A+iXUQlQ1O1H1u7K5euYQOld9qWm99Vjaeg=";
-   };
--
--  dontBuild = true;
--  dontConfigure = true;
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/bin
--    cp rustfetch $out/bin/
--    runHook postInstall
--  '';
-+  cargoHash = "sha256-9atn5qyBDy4P6iUoHFhg+TV6Ur71fiah4oTJbBMeEy4=";
- 
-   meta = {
-     description = "A CLI tool designed to fetch system information in the fastest and safest way possible";
-@@ -60,4 +28,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ LeFaucheur0769 ];
-     mainProgram = "rustfetch";
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491043
+base-commit: fe8c935d2f946e26d11082a52f1ce21d7add51f6
