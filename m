@@ -1,12 +1,12 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lxgw-fonts: init
-Date: Mon, 16 Feb 2026 02:04:36 +0000
-Message-ID: <471872.rc2810374415@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 02:06:15 +0000
+Message-ID: <471872.rc2810376711@nixpkgs.nixlore.dev>
 In-Reply-To: <471872.patch.52d99df64f3e@nixpkgs.nixlore.dev>
 References: <471872@nixpkgs.nixlore.dev> <471872.patch.52d99df64f3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#discussion_r2810374415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#discussion_r2810376711
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/data/fonts/lxgw-fonts/default.nix b/pkgs/data/fonts/lxgw-fonts/default.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +      format ? "ttf",
-> +      ...
-> +    }:
-> +    stdenvNoCC.mkDerivation (
-> +      {
-> +        pname = "lxgw-${name}";
-> +
-> +        dontUnpack = if format == "ttf" then true else false;
+> +              runHook ppostInstall
+> +            ''
+> +          else
+> +            ''
+> +              runHook preInstall
+> +              find . -name '*.ttf' -exec install -Dt $out/share/fonts/truetype/${fontName} {} \;
+> +              runHook postInstall
+> +            '';
 
-```suggestion
-        dontUnpack = format == "ttf";
-```
+Not sure if `ttf` is a good name as both seems to install ttf files.
+Also, consider extracting the two `runHook` parts.
