@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 6.4.1 -> 6.5.1, _64gram: 1.1.93 -> 1.1.94
-Date: Mon, 16 Feb 2026 18:07:32 +0000
-Message-ID: <488922.merged.1771265252@nixpkgs.nixlore.dev>
-In-Reply-To: <488922@nixpkgs.nixlore.dev>
-References: <488922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai: 2.15.0 -> 2.18.0
+Date: Mon, 16 Feb 2026 19:43:28 +0000
+Message-ID: <488925.c3910267923@nixpkgs.nixlore.dev>
+In-Reply-To: <488925@nixpkgs.nixlore.dev>
+References: <488925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488922
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488925#issuecomment-3910267923
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2859feb957fc4ef8220705fd5524e770b21d7f7d.
+@mdaniels5757, I'd prefer not to, but I was asked to start targeting `staging-next` here: https://github.com/NixOS/nixpkgs/pull/471098
