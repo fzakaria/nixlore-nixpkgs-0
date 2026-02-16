@@ -1,8 +1,8 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Mon, 16 Feb 2026 20:28:50 +0000
-Message-ID: <491124.closed.1771273730@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 20:28:55 +0000
+Message-ID: <491124.reopened.1771273735@nixpkgs.nixlore.dev>
 In-Reply-To: <491124@nixpkgs.nixlore.dev>
 References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
