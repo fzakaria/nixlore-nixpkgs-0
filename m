@@ -1,15 +1,24 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goconvey: fix build with Go 1.25+
-Date: Mon, 16 Feb 2026 13:28:25 +0000
-Message-ID: <490992.c3908508714@nixpkgs.nixlore.dev>
-In-Reply-To: <490992@nixpkgs.nixlore.dev>
-References: <490992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] zlib: 1.3.1 -> 1.3.1.2
+Date: Mon, 16 Feb 2026 13:29:13 +0000
+Message-ID: <491033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490992#issuecomment-3908508714
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, I might not have explained that in enough depth. The idea is instead of modifying the dependencies (they are not vendored by the project, but by the builder and vendorHash!), create a patch by checking out the source, running the required dependency update (`go get -u golang.org/x/tools@latest`) and creating a patch from the resulting change. So the patch should update go.mod/go.sum, not the vendored dependencies. Also, please open that as a PR upstream and fetch the patch via fetchpatch.
+Bot-based backport to `staging-25.11`, triggered by a label in #480369.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491033
+base-commit: e348a42f358aadadb1ef6ff7e5b557ab3a39d82a
