@@ -1,15 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] go,buildGoModule: 1.25 -> 1.26; go_1_24,buildGo124Module: remove
-Date: Mon, 16 Feb 2026 10:42:23 +0000
-Message-ID: <490142.c3907733925@nixpkgs.nixlore.dev>
-In-Reply-To: <490142@nixpkgs.nixlore.dev>
-References: <490142@nixpkgs.nixlore.dev>
+Subject: Re: clevis: clevis-decrypt-tang fails during boot due to "curl: command not found"
+Date: Mon, 16 Feb 2026 10:47:41 +0000
+Message-ID: <490395.c3907757037@nixpkgs.nixlore.dev>
+In-Reply-To: <490395@nixpkgs.nixlore.dev>
+References: <490395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142#issuecomment-3907733925
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490395#issuecomment-3907757037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sent a fix for goconvey. The project is not super well maintained but..
+Please test reverting https://github.com/NixOS/nixpkgs/pull/382585/files#diff-d0cdf38500b129e1d58f9017b1879620681bd379e1c2296816c97c90e2dbfb5aL106
