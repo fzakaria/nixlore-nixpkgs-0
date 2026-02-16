@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ramalama: 0.15.0 -> 0.17.1
-Date: Mon, 16 Feb 2026 11:22:49 +0000
-Message-ID: <482154.merged.1771240969@nixpkgs.nixlore.dev>
-In-Reply-To: <482154@nixpkgs.nixlore.dev>
-References: <482154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Mon, 16 Feb 2026 15:20:20 +0000
+Message-ID: <482512.c3909046555@nixpkgs.nixlore.dev>
+In-Reply-To: <482512@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482154
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#issuecomment-3909046555
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84265ce541237258f028c1a778bd93c514110433.
+Sorry everyone. While I did put this through some of my own tests with my config and things looked ok, I clearly didn't validate enough. And also neglected the tests :disappointed:
