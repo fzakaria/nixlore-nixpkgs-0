@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avbroot: 3.24.1 -> 3.25.0
-Date: Mon, 16 Feb 2026 22:47:59 +0000
-Message-ID: <490946.r3810804171@nixpkgs.nixlore.dev>
-In-Reply-To: <490946@nixpkgs.nixlore.dev>
-References: <490946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.2.4 -> 2026.2.11
+Date: Mon, 16 Feb 2026 22:48:29 +0000
+Message-ID: <490647.c3910822420@nixpkgs.nixlore.dev>
+In-Reply-To: <490647@nixpkgs.nixlore.dev>
+References: <490647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490946#pullrequestreview-3810804171
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490647#issuecomment-3910822420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-490647-to-release-25.11 origin/release-25.11
+cd .worktree/backport-490647-to-release-25.11
+git switch --create backport-490647-to-release-25.11
+git cherry-pick -x 6dd78c6a2e89e5863f12cb111f10feda2c70e8ae
+```
