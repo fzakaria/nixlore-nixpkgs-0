@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.5 -> 1.25.7
-Date: Mon, 16 Feb 2026 18:11:40 +0000
-Message-ID: <490914.reopened.1771265500@nixpkgs.nixlore.dev>
-In-Reply-To: <490914@nixpkgs.nixlore.dev>
-References: <490914@nixpkgs.nixlore.dev>
+Subject: Re: ntpd-rs affected by excessive CPU load from malformed packets
+Date: Mon, 16 Feb 2026 18:13:25 +0000
+Message-ID: <490678.c3909884813@nixpkgs.nixlore.dev>
+In-Reply-To: <490678@nixpkgs.nixlore.dev>
+References: <490678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490914
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490678#issuecomment-3909884813
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Fixed in #490937
