@@ -1,42 +1,29 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pretix: 2026.1.0 -> 2026.1.1
-Date: Mon, 16 Feb 2026 10:47:48 +0000
-Message-ID: <490994.patch.7b276c08d019@nixpkgs.nixlore.dev>
-In-Reply-To: <490994@nixpkgs.nixlore.dev>
-References: <490994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] entire: init at 0.4.4
+Date: Mon, 16 Feb 2026 10:50:35 +0000
+Message-ID: <490977.rc2811800651@nixpkgs.nixlore.dev>
+In-Reply-To: <490977.rc2811388072@nixpkgs.nixlore.dev>
+References: <490977@nixpkgs.nixlore.dev> <490977.rc2811388072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490994/commits/7b276c08d0197205b6ce6b9d00eb4c6f0a9c8a1d
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#discussion_r2811800651
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20260216-release-2026-1-1/
+> diff --git a/pkgs/by-name/en/entire-cli/package.nix b/pkgs/by-name/en/entire-cli/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "entireio";
+> +    repo = "cli";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Vg0ktRsLooLBqixTyWtAwOnt7lO6RMNcnrOAwtE6U78=";
+> +  };
+> +
+> +  vendorHash = lib.fakeHash;
 
-Diff: https://github.com/pretix/pretix/compare/v2026.1.0...v2026.1.1
-Fixes: CVE-2026-2415
----
- pkgs/by-name/pr/pretix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@returntoreality, what is the recommended way to get this vendorHash?
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 38c172057e2a..9f8221217fd4 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -43,13 +43,13 @@ let
-   };
- 
-   pname = "pretix";
--  version = "2026.1.0";
-+  version = "2026.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix";
-     tag = "v${version}";
--    hash = "sha256-XS4Kqgvg3Bu5S3gFJ4fvvezCtQEA26jUa+8pSx2saNw=";
-+    hash = "sha256-iH8S7+2SMw4LJjHjJvHAQgNSWU/zuk0nOUY/YI96T3E=";
-   };
- 
-   npmDeps = buildNpmPackage {
+I think this current version is depending on [go 1.25.6](https://github.com/NixOS/nixpkgs/pull/480465), which is not available in the default branch. How should I handle this PR in such situation?
