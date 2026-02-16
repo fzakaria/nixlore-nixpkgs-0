@@ -1,26 +1,28 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtree: 1.13.3 -> 1.13.5, adopt
-Date: Mon, 16 Feb 2026 09:54:43 +0000
-Message-ID: <490848.rc2811564370@nixpkgs.nixlore.dev>
-In-Reply-To: <490848.rc2810350025@nixpkgs.nixlore.dev>
-References: <490848@nixpkgs.nixlore.dev> <490848.rc2810350025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.8.3925.62 -> 7.8.3925.66
+Date: Mon, 16 Feb 2026 09:57:36 +0000
+Message-ID: <490842.c3907516598@nixpkgs.nixlore.dev>
+In-Reply-To: <490842@nixpkgs.nixlore.dev>
+References: <490842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490848#discussion_r2811564370
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490842#issuecomment-3907516598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-> @@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
->      "-s"
->      "-w"
->      "-X=main.Version=${finalAttrs.version}"
-> -    "-X=main.Revision=${finalAttrs.src.rev}"
-> +    "-X=main.Revision=${finalAttrs.src.tag}"
->    ];
->  
->    passthru.tests = {
+@max06 wants to merge this PR.
 
-The `nix-update` can still mostly update packages without the `updateScript`, unless they have a very special updating logic. Setting it is probably more stable tho :+1:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
