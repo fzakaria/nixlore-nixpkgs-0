@@ -1,34 +1,36 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] team/feel-co: init
-Date: Mon, 16 Feb 2026 12:35:58 +0000
-Message-ID: <491022.patch.ddbffcde25f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] smfh: adopt by upstream team
+Date: Mon, 16 Feb 2026 12:35:59 +0000
+Message-ID: <491022.patch.04536ce3fd06@nixpkgs.nixlore.dev>
 In-Reply-To: <491022@nixpkgs.nixlore.dev>
 References: <491022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022/commits/ddbffcde25f283aee02c83ee774599b8b06669f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022/commits/04536ce3fd0694b95888d52f605bd3d1f239a41e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93d8755df38e255401c91050e04fe46d183c913d)
+(cherry picked from commit 51f8f8496c8aae70ab4a374f5861a3e4baf12f48)
 ---
- maintainers/team-list.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sm/smfh/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 290bf07f5dd3..c79a55689cce 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -343,6 +343,10 @@ with lib.maintainers;
-     enableFeatureFreezePing = true;
+diff --git a/pkgs/by-name/sm/smfh/package.nix b/pkgs/by-name/sm/smfh/package.nix
+index 0ef31c4535b0..053ab07a4531 100644
+--- a/pkgs/by-name/sm/smfh/package.nix
++++ b/pkgs/by-name/sm/smfh/package.nix
+@@ -21,10 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Sleek Manifest File Handler";
+     homepage = "https://github.com/feel-co/smfh";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [
+-      arthsmn
+-      gerg-l
+-    ];
++    maintainers = [ lib.maintainers.arthsmn ];
++    teams = [ lib.teams.feel-co ];
+     mainProgram = "smfh";
    };
- 
-+  feel-co = {
-+    github = "feel-co";
-+  };
-+
-   flutter = {
-     enableFeatureFreezePing = false;
-     github = "flutter";
+ })
