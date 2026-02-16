@@ -1,27 +1,34 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-post-build-hook-queue: init at 1.1.0
-Date: Mon, 16 Feb 2026 06:03:32 +0000
-Message-ID: <490792.rc2810807622@nixpkgs.nixlore.dev>
-In-Reply-To: <490792.rc2810755789@nixpkgs.nixlore.dev>
-References: <490792@nixpkgs.nixlore.dev> <490792.rc2810755789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: fix for Linux 6.19
+Date: Mon, 16 Feb 2026 06:04:37 +0000
+Message-ID: <490939.c3906615799@nixpkgs.nixlore.dev>
+In-Reply-To: <490939@nixpkgs.nixlore.dev>
+References: <490939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490792#discussion_r2810807622
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490939#issuecomment-3906615799
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/nix-post-build-hook-queue.nix b/nixos/modules/services/development/nix-post-build-hook-queue.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +      // lib.optionalAttrs (cfg.uploadTo != null) {
-> +        NPBHQ_UPLOAD_TO = cfg.uploadTo;
-> +      };
-> +
-> +      serviceConfig = {
-> +        Type = "idle";
-> +        KillSignal = "SIGINT";
-> +        ExecStart = "${pkgs.nix-post-build-hook-queue}/bin/post-build-hook-queue";
+## `nixpkgs-review` result
 
-Will discuss/resolve on the other thread about the main package
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490939`
+Commit: `c73b4b72efec470bc1997648624ceb75cee43261`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linux-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linux-manual
