@@ -1,139 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mcfm: modernize derivation
-Date: Mon, 16 Feb 2026 19:48:39 +0000
-Message-ID: <491127.patch.f0500ffd867e@nixpkgs.nixlore.dev>
-In-Reply-To: <491127@nixpkgs.nixlore.dev>
-References: <491127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anytype: 0.53.1 -> 0.54.2
+Date: Mon, 16 Feb 2026 19:48:47 +0000
+Message-ID: <491128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491127/commits/f0500ffd867ea4f285787e4075e4d8b8b558c46f
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491128
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/MCFM/package.nix | 53 --------------------------------
- pkgs/by-name/mc/mcfm/package.nix | 53 ++++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/by-name/mc/MCFM/package.nix
- create mode 100644 pkgs/by-name/mc/mcfm/package.nix
+This PR updates Anytype to 0.54.1. A new major release. [Changelog 0.54.0](https://github.com/anyproto/anytype-ts/releases/tag/v0.54.0), [Changelog 0.54.1](https://github.com/anyproto/anytype-ts/releases/tag/v0.54.1), [Changelog 0.54.2](https://github.com/anyproto/anytype-ts/releases/tag/v0.54.2). [Release announcement](https://community.anytype.io/t/anytype-desktop-0-54-0-focus-flow/30076).
 
-diff --git a/pkgs/by-name/mc/MCFM/package.nix b/pkgs/by-name/mc/MCFM/package.nix
-deleted file mode 100644
-index 4ed8058f37d2..000000000000
---- a/pkgs/by-name/mc/MCFM/package.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{
--  lib,
--  fetchurl,
--  cmake,
--  gfortran,
--  gccStdenv,
--  lhapdf,
--}:
--let
--  stdenv = gccStdenv;
--  lhapdf' = lhapdf.override {
--    stdenv = gccStdenv;
--    python3 = null;
--  };
--in
--stdenv.mkDerivation rec {
--  pname = "MCFM";
--  version = "10.0.1";
--
--  src = fetchurl {
--    url = "https://mcfm.fnal.gov/downloads/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3Dg4KoILb0XhgGkzItDh/1opCtYrrIvtbuALYqPUvE8=";
--  };
--
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail 'target_link_libraries(mcfm lhapdf_lib)' \
--                'target_link_libraries(mcfm ''${lhapdf_lib})'
--
--    substituteInPlace qcdloop-2.0.5/CMakeLists.txt \
--    --replace-fail 'cmake_minimum_required (VERSION 3.0.2)' \
--    'cmake_minimum_required (VERSION 3.15)'
--  '';
--
--  nativeBuildInputs = [
--    cmake
--    gfortran
--  ];
--  buildInputs = [ lhapdf' ];
--
--  cmakeFlags = [
--    "-Duse_external_lhapdf=ON"
--    "-Duse_internal_lhapdf=OFF"
--  ];
--
--  meta = {
--    description = "Monte Carlo for FeMtobarn processes";
--    homepage = "https://mcfm.fnal.gov";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ veprbl ];
--    platforms = lib.platforms.x86_64;
--  };
--}
-diff --git a/pkgs/by-name/mc/mcfm/package.nix b/pkgs/by-name/mc/mcfm/package.nix
-new file mode 100644
-index 000000000000..ef149b53a875
---- /dev/null
-+++ b/pkgs/by-name/mc/mcfm/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  fetchurl,
-+  cmake,
-+  gfortran,
-+  gccStdenv,
-+  lhapdf,
-+}:
-+let
-+  stdenv = gccStdenv;
-+  lhapdf' = lhapdf.override {
-+    stdenv = gccStdenv;
-+    python3 = null;
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "MCFM";
-+  version = "10.0.1";
-+
-+  src = fetchurl {
-+    url = "https://mcfm.fnal.gov/downloads/MCFM-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-3Dg4KoILb0XhgGkzItDh/1opCtYrrIvtbuALYqPUvE8=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'target_link_libraries(mcfm lhapdf_lib)' \
-+                'target_link_libraries(mcfm ''${lhapdf_lib})'
-+
-+    substituteInPlace qcdloop-2.0.5/CMakeLists.txt \
-+    --replace-fail 'cmake_minimum_required (VERSION 3.0.2)' \
-+    'cmake_minimum_required (VERSION 3.15)'
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+  ];
-+  buildInputs = [ lhapdf' ];
-+
-+  cmakeFlags = [
-+    "-Duse_external_lhapdf=ON"
-+    "-Duse_internal_lhapdf=OFF"
-+  ];
-+
-+  meta = {
-+    description = "Monte Carlo for FeMtobarn processes";
-+    homepage = "https://mcfm.fnal.gov";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ veprbl ];
-+    platforms = lib.platforms.x86_64;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491128
+base-commit: 265249493a15a492ca7110daceb0dd3ea20878a1
