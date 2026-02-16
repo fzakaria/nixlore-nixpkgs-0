@@ -1,36 +1,31 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] smfh: adopt by upstream team
-Date: Mon, 16 Feb 2026 12:35:59 +0000
-Message-ID: <491022.patch.04536ce3fd06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] smfh: disown by arthsmn
+Date: Mon, 16 Feb 2026 12:36:00 +0000
+Message-ID: <491022.patch.a4028eda3f4a@nixpkgs.nixlore.dev>
 In-Reply-To: <491022@nixpkgs.nixlore.dev>
 References: <491022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022/commits/04536ce3fd0694b95888d52f605bd3d1f239a41e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022/commits/a4028eda3f4ad0af3f6f973d3281192d27fcbec7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51f8f8496c8aae70ab4a374f5861a3e4baf12f48)
+(cherry picked from commit 650e665abe67effd04a5614e6c5675eced60ae31)
 ---
- pkgs/by-name/sm/smfh/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/sm/smfh/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/sm/smfh/package.nix b/pkgs/by-name/sm/smfh/package.nix
-index 0ef31c4535b0..053ab07a4531 100644
+index 053ab07a4531..fa1838c4c1c3 100644
 --- a/pkgs/by-name/sm/smfh/package.nix
 +++ b/pkgs/by-name/sm/smfh/package.nix
-@@ -21,10 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -21,7 +21,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
      description = "Sleek Manifest File Handler";
      homepage = "https://github.com/feel-co/smfh";
      license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [
--      arthsmn
--      gerg-l
--    ];
-+    maintainers = [ lib.maintainers.arthsmn ];
-+    teams = [ lib.teams.feel-co ];
+-    maintainers = [ lib.maintainers.arthsmn ];
+     teams = [ lib.teams.feel-co ];
      mainProgram = "smfh";
    };
- })
