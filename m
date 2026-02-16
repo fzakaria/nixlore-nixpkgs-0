@@ -1,17 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.menhir:_20250903_=E2=86=92_202602?= =?utf-8?q?03?=
-Date: Mon, 16 Feb 2026 20:29:06 +0000
-Message-ID: <490969.r3810413406@nixpkgs.nixlore.dev>
-In-Reply-To: <490969@nixpkgs.nixlore.dev>
-References: <490969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rpi-lgpio: init at 0.6
+Date: Mon, 16 Feb 2026 20:57:14 +0000
+Message-ID: <490783.c3910482364@nixpkgs.nixlore.dev>
+In-Reply-To: <490783@nixpkgs.nixlore.dev>
+References: <490783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490969#pullrequestreview-3810413406
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490783#issuecomment-3910482364
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: redianthus <redianthus@users.noreply.github.com>
+Now there's only 1 commit in the PR...
