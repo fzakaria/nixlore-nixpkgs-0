@@ -1,15 +1,19 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sphinx: 8.2.3 -> 9.1.0
-Date: Mon, 16 Feb 2026 12:50:55 +0000
-Message-ID: <480374.closed.1771246255@nixpkgs.nixlore.dev>
-In-Reply-To: <480374@nixpkgs.nixlore.dev>
-References: <480374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.3.1 -> 1.3.1.2
+Date: Mon, 16 Feb 2026 13:18:10 +0000
+Message-ID: <480369.r3808598121@nixpkgs.nixlore.dev>
+In-Reply-To: <480369@nixpkgs.nixlore.dev>
+References: <480369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480374
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480369#pullrequestreview-3808598121
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+build locally
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
