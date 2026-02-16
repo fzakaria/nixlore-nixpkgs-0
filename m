@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.approvaltests: 17.0.0 -> 17.1.0
-Date: Mon, 16 Feb 2026 20:09:01 +0000
-Message-ID: <491134.patch.bb1aa2ebe3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <491134@nixpkgs.nixlore.dev>
-References: <491134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: fix overlapping mainProgram with kiro package
+Date: Mon, 16 Feb 2026 20:09:20 +0000
+Message-ID: <491115.rc2813899753@nixpkgs.nixlore.dev>
+In-Reply-To: <491115.patch.0905f4e5475c@nixpkgs.nixlore.dev>
+References: <491115@nixpkgs.nixlore.dev> <491115.patch.0905f4e5475c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491134/commits/bb1aa2ebe3c39db74594527c948ed2f6a6d80965
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491115#discussion_r2813899753
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ki/kiro-cli/package.nix b/pkgs/by-name/ki/kiro-cli/package.nix
+> @@ -68,16 +68,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook preInstall
+>    ''
+>    + lib.optionalString stdenv.hostPlatform.isLinux ''
+> -    install -Dm755 bin/kiro-cli $out/bin/.kiro-wrapped
+> +    install -Dm755 bin/kiro-cli $out/bin/kiro-cli
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index 93dde2cfe1b1..7cb4809d8ce4 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "17.0.0";
-+  version = "17.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     tag = "v${version}";
--    hash = "sha256-mucJ0mMDoxyIRs3aZm3vFQ0Q0hOa2bhZHCc+e8cvvOA=";
-+    hash = "sha256-lMuYRwLBtOXUD8hDIFIaGx3yQW2kNUX3PqhhXXUma8c=";
-   };
- 
-   postPatch = ''
+Nit: to prevent repetitions:
+
+```suggestion
+    install -Dm755 bin/kiro-cli -t $out/bin
+```
