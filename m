@@ -1,13 +1,13 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Mon, 16 Feb 2026 19:40:01 +0000
-Message-ID: <491124.rc2813823191@nixpkgs.nixlore.dev>
-In-Reply-To: <491124.patch.e5a7a5bb4224@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev> <491124.patch.e5a7a5bb4224@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 19:41:25 +0000
+Message-ID: <491124.rc2813826422@nixpkgs.nixlore.dev>
+In-Reply-To: <491124.rc2813823191@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev> <491124.rc2813823191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#discussion_r2813823191
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#discussion_r2813826422
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = with lib.maintainers; [ DuskyElf ];
 
-The maintainer "DuskyElf" is not found in maintainers/maintainer-list.nix. Before this package can be added, the maintainer must be added to the maintainer list following the process described in maintainers/README.md, or an existing maintainer should be used instead.
-```suggestion
-    maintainers = [ ];
-```
+wrong judgement, "DuskyElf" is in the maintainers list
