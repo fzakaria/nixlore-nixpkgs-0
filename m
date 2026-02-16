@@ -1,17 +1,17 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.24.2 -> 1.25.1
-Date: Mon, 16 Feb 2026 09:13:46 +0000
-Message-ID: <490961.r3807451276@nixpkgs.nixlore.dev>
-In-Reply-To: <490961@nixpkgs.nixlore.dev>
-References: <490961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `lib.trivial.version` with `lib.trivial.release`
+Date: Mon, 16 Feb 2026 09:14:57 +0000
+Message-ID: <490976.r3807457615@nixpkgs.nixlore.dev>
+In-Reply-To: <490976@nixpkgs.nixlore.dev>
+References: <490976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490961#pullrequestreview-3807451276
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490976#pullrequestreview-3807457615
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: tembleking <tembleking@users.noreply.github.com>
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
