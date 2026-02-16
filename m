@@ -1,27 +1,32 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] entire: init at 0.4.4
-Date: Mon, 16 Feb 2026 11:15:04 +0000
-Message-ID: <490977.rc2811900393@nixpkgs.nixlore.dev>
-In-Reply-To: <490977.rc2811388072@nixpkgs.nixlore.dev>
-References: <490977@nixpkgs.nixlore.dev> <490977.rc2811388072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-color-output: 2.6.1 -> 3.0.1
+Date: Mon, 16 Feb 2026 11:16:11 +0000
+Message-ID: <490975.c3907892599@nixpkgs.nixlore.dev>
+In-Reply-To: <490975@nixpkgs.nixlore.dev>
+References: <490975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#discussion_r2811900393
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490975#issuecomment-3907892599
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/entire-cli/package.nix b/pkgs/by-name/en/entire-cli/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "entireio";
-> +    repo = "cli";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Vg0ktRsLooLBqixTyWtAwOnt7lO6RMNcnrOAwtE6U78=";
-> +  };
-> +
-> +  vendorHash = lib.fakeHash;
+## `nixpkgs-review` result
 
-Fix with https://github.com/NixOS/nixpkgs/pull/490977/changes/c0fc0ec4a345c1b5fd63dbde5e03d126d6b251a4.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490975`
+Commit: `afcbcd2db7d03ad9cb3ff4627c498984dd63aec7`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- docker-color-output
+- nixpkgs-manual
