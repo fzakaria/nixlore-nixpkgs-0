@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lennart Oldenburg" <hello@lennartoldenburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] pyrra: init at 0.9.3
-Date: Mon, 16 Feb 2026 17:05:27 +0000
-Message-ID: <491097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add numbleroot, update metalmatze
+Date: Mon, 16 Feb 2026 17:05:28 +0000
+Message-ID: <491097.patch.6950de3c80dc@nixpkgs.nixlore.dev>
+In-Reply-To: <491097@nixpkgs.nixlore.dev>
+References: <491097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491097/commits/6950de3c80dcb949140ff309a6c780c6d02e9c7d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485430.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Matthias Loibl <mail@matthiasloibl.com>
+Co-authored-by: Lennart Oldenburg <hello@lennartoldenburg.de>
+(cherry picked from commit db670f8df73cc77c6a5264ef1da1b3358bd2301f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491097
-base-commit: 66907f6081de2dfeaadbdf617db419b1dfec9fa2
+ maintainers/maintainer-list.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 94231132993d..bf48930a8c0a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16902,7 +16902,7 @@
+     githubId = 22659757;
+   };
+   metalmatze = {
+-    email = "matthias.loibl@polarsignals.com";
++    email = "mail@matthiasloibl.com";
+     name = "Matthias Loibl";
+     github = "metalmatze";
+     githubId = 872251;
+@@ -19259,6 +19259,12 @@
+     github = "nullishamy";
+     githubId = 99221043;
+   };
++  numbleroot = {
++    email = "hello@lennartoldenburg.de";
++    name = "Lennart Oldenburg";
++    github = "numbleroot";
++    githubId = 1864826;
++  };
+   numinit = {
+     email = "me+nixpkgs@numin.it";
+     name = "Morgan Jones";
