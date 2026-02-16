@@ -1,35 +1,60 @@
-From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
+From: "gu1u42" <gu1u42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal: fix build
-Date: Mon, 16 Feb 2026 09:34:38 +0000
-Message-ID: <490981.patch.b1a64efa0311@nixpkgs.nixlore.dev>
-In-Reply-To: <490981@nixpkgs.nixlore.dev>
-References: <490981@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zed-editor_0.221.5_=E2=86=92_0.223.3?=
+Date: Mon, 16 Feb 2026 09:35:24 +0000
+Message-ID: <490982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490981/commits/b1a64efa0311db4342864da2c60f4536288d22d8
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490982
+X-GitHub-Login: gu1u42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`env` cannot contain lists, broken in #488868
----
- pkgs/development/compilers/crystal/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index a94eeb9ba20d..a009f657643c 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -202,9 +202,8 @@ let
-       env = {
-         LLVM_CONFIG = "${llvmPackages.llvm.dev}/bin/llvm-config";
- 
--        FLAGS = [
--          "--single-module" # needed for deterministic builds
--        ];
-+        # needed for deterministic builds
-+        FLAGS = "--single-module";
- 
-         # This makes sure we don't keep depending on the previous version of
-         # crystal used to build this one.
+- Unstable (26.05)
+
+### Package name
+
+zed-editor
+
+### Upstream version
+
+0.223.3
+
+### Nixpkgs version
+
+0.221.5
+
+### Changelog
+
+https://github.com/zed-industries/zed/releases/tag/v0.223.3
+
+### Additional context
+
+0.223.3 Adds support for using ollama for edit predictions which has been one of zed's most requested features lately. Would be nice to get that version into nixpkgs to facilitate usage of local llm's in IDE's.
+
+### Notify maintainers
+
+
+@GaetanLepage 
+@niklaskorz 
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490982
