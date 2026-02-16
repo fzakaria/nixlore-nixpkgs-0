@@ -1,28 +1,15 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrus: update dependecies, set mainProgram
-Date: Sat, 14 Feb 2026 19:15:17 +0000
-Message-ID: <462517.rc2807814059@nixpkgs.nixlore.dev>
-In-Reply-To: <462517.rc2573298950@nixpkgs.nixlore.dev>
-References: <462517@nixpkgs.nixlore.dev> <462517.rc2573298950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/umap: init
+Date: Mon, 16 Feb 2026 21:47:06 +0000
+Message-ID: <462231.c3910643250@nixpkgs.nixlore.dev>
+In-Reply-To: <462231@nixpkgs.nixlore.dev>
+References: <462231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462517#discussion_r2807814059
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462231#issuecomment-3910643250
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pillow-jpegxl-plugin/default.nix b/pkgs/development/python-modules/pillow-jpegxl-plugin/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pythonImportsCheckHook
-> +    numpy
-> +    py3exiv2
-> +  ];
-
-It seems to fail `pythonImportsCheck`
-`ModuleNotFoundError: No module named 'pillow_jxl.pillow_jxl'`
+I will probably switch back to running `collectstatic` at service initialisation. See https://github.com/umap-project/umap/issues/2678 and https://docs.umap-project.org/en/stable/config/customize/ Does anyone have a better idea?
