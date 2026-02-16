@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diffnav: 0.9.0 -> 0.10.0
-Date: Mon, 16 Feb 2026 20:09:38 +0000
-Message-ID: <491135.patch.516f328750af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] diffnav: Install shell completion files
+Date: Mon, 16 Feb 2026 20:09:39 +0000
+Message-ID: <491135.patch.94cb2b5ebe79@nixpkgs.nixlore.dev>
 In-Reply-To: <491135@nixpkgs.nixlore.dev>
 References: <491135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491135/commits/516f328750afbf1412b7fa49c0ed2ac73e5f3bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491135/commits/94cb2b5ebe7902c90c8e00c84917963d0b563cf4
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/di/diffnav/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/di/diffnav/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/di/diffnav/package.nix b/pkgs/by-name/di/diffnav/package.nix
-index 7a05d4270241..a230876405d5 100644
+index a230876405d5..f9d2e70276f2 100644
 --- a/pkgs/by-name/di/diffnav/package.nix
 +++ b/pkgs/by-name/di/diffnav/package.nix
-@@ -8,16 +8,16 @@
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   buildGoModule,
+   makeBinaryWrapper,
++  installShellFiles,
+   delta,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "diffnav";
--  version = "0.9.0";
-+  version = "0.10.0";
+@@ -24,10 +25,17 @@ buildGoModule (finalAttrs: {
+     "-w"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "diffnav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EkJim0YCdImlf7cNELMwXMQEJPZxSBbmUH0rnNkCuOM=";
-+    hash = "sha256-hoikRqhVjbd7hH4H+f5OGq0KdIX1etAJhrRL+QsAkx8=";
-   };
+-  nativeBuildInputs = [ makeBinaryWrapper ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    installShellFiles
++  ];
+   postInstall = ''
+     wrapProgram $out/bin/diffnav \
+       --prefix PATH : ${lib.makeBinPath [ delta ]}
++     installShellCompletion --cmd diffnav \
++      --bash <($out/bin/diffnav completion bash) \
++      --fish <($out/bin/diffnav completion fish) \
++      --zsh <($out/bin/diffnav completion zsh)
+   '';
  
--  vendorHash = "sha256-/GwIxSyH7maY2m9CcqUs3aeX/5OX0VsvUoOGWkBzJ9M=";
-+  vendorHash = "sha256-VNpmcniSpeocl9B+aNwLh4XPyPnYC8SXowJPYWHyzWs=";
- 
-   ldflags = [
-     "-s"
+   meta = {
