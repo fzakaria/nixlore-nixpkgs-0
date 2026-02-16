@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go_1_25: 1.25.5 -> 1.25.7
-Date: Mon, 16 Feb 2026 18:11:39 +0000
-Message-ID: <490914.closed.1771265499@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 18:11:40 +0000
+Message-ID: <490914.reopened.1771265500@nixpkgs.nixlore.dev>
 In-Reply-To: <490914@nixpkgs.nixlore.dev>
 References: <490914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
