@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-unwrapped: 4.10.2 -> 4.10.3
-Date: Mon, 16 Feb 2026 14:40:31 +0000
-Message-ID: <491027.c3908850223@nixpkgs.nixlore.dev>
-In-Reply-To: <491027@nixpkgs.nixlore.dev>
-References: <491027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] smfh: adopt by upstream team
+Date: Mon, 16 Feb 2026 14:41:16 +0000
+Message-ID: <491022.merged.1771252876@nixpkgs.nixlore.dev>
+In-Reply-To: <491022@nixpkgs.nixlore.dev>
+References: <491022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491027#issuecomment-3908850223
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-491027-to-release-25.11 origin/release-25.11
-cd .worktree/backport-491027-to-release-25.11
-git switch --create backport-491027-to-release-25.11
-git cherry-pick -x af12cd0f37cdb3e97d8ac277e07c4fe133e5a8a2
-```
+Merged into release-25.11 as 4d5254a4d267c0c30c01c4aa78b64b37615bb875.
