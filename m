@@ -1,27 +1,18 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gnome-extension-manager: 0.6.3 -> 0.6.5
-Date: Mon, 16 Feb 2026 20:39:13 +0000
-Message-ID: <491147.c3910427808@nixpkgs.nixlore.dev>
-In-Reply-To: <491147@nixpkgs.nixlore.dev>
-References: <491147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
+Date: Mon, 16 Feb 2026 20:39:39 +0000
+Message-ID: <491124.c3910429013@nixpkgs.nixlore.dev>
+In-Reply-To: <491124@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491147#issuecomment-3910427808
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3910429013
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> does vulkan stuff depend on hardware (gpus)?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491147`
-Commit: `15e9b76f62775ba7314eda4af1b03f3197f41756`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gnome-extension-manager
+I believe it shouldn't depend at build time ...
+Also the aarch64 package built fine even on Github runners
