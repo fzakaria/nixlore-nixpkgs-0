@@ -1,17 +1,27 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] entire: init at 0.4.4
-Date: Mon, 16 Feb 2026 11:01:36 +0000
-Message-ID: <490977.c3907821726@nixpkgs.nixlore.dev>
-In-Reply-To: <490977@nixpkgs.nixlore.dev>
-References: <490977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: replace postBootCommands by a systemd service
+Date: Mon, 16 Feb 2026 11:02:01 +0000
+Message-ID: <490967.rc2811846715@nixpkgs.nixlore.dev>
+In-Reply-To: <490967.patch.809ba09d623b@nixpkgs.nixlore.dev>
+References: <490967@nixpkgs.nixlore.dev> <490967.patch.809ba09d623b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#issuecomment-3907821726
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490967#discussion_r2811846715
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we please call this package 'entire' and not 'entire-cli'?
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1236,11 +1236,27 @@ in
+> [...]
+> +        "nix-daemon.socket"
+> +      ];
+> +      restartIfChanged = false;
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        RemainAfterExit = true;
+> +      };
+> +      script = ''
 
-@squishykid, yes! I will update it in the next commit.
+We could also make this an ExecStartPre of the daemon service but this is fine for me.
