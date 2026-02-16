@@ -1,51 +1,24 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobtools: fix darwin build
-Date: Mon, 16 Feb 2026 18:22:24 +0000
-Message-ID: <491112.c3909923818@nixpkgs.nixlore.dev>
-In-Reply-To: <491112@nixpkgs.nixlore.dev>
-References: <491112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] flashprog: 1.4 -> 1.5
+Date: Mon, 16 Feb 2026 18:28:32 +0000
+Message-ID: <491114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491112#issuecomment-3909923818
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #489203.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 491112`
-Commit: [`6608a9609f25bb4512078c58ee49e55878f974c3`](https://github.com/NixOS/nixpkgs/commit/6608a9609f25bb4512078c58ee49e55878f974c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6608a9609f25bb4512078c58ee49e55878f974c3..pull/491112/head))
-Merge: [`727e81c5aa3288860527689a6e24c6840ae14de9`](https://github.com/NixOS/nixpkgs/commit/727e81c5aa3288860527689a6e24c6840ae14de9)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/22073462454
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blobtools
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blobtools
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- blobtools
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- blobtools
+GitHub: https://github.com/NixOS/nixpkgs/pull/491114
+base-commit: 7845bc20c47f10c44253a5c26581321d18799b04
