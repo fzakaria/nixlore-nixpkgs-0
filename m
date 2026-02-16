@@ -1,44 +1,38 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ntpd-rs: 1.7.0 -> 1.7.1
-Date: Mon, 16 Feb 2026 21:55:23 +0000
-Message-ID: <491179.patch.30ba2da0b2c4@nixpkgs.nixlore.dev>
-In-Reply-To: <491179@nixpkgs.nixlore.dev>
-References: <491179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.4.1 -> 1.5.0
+Date: Mon, 16 Feb 2026 21:55:53 +0000
+Message-ID: <491172.c3910663837@nixpkgs.nixlore.dev>
+In-Reply-To: <491172@nixpkgs.nixlore.dev>
+References: <491172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491179/commits/30ba2da0b2c445fee2cc1410d15d712658ce2468
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491172#issuecomment-3910663837
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pendulum-project/ntpd-rs/blob/v1.7.1/CHANGELOG.md
-(cherry picked from commit 745b6f0c23c008f45da7dbd5d2e67366cabf954e)
----
- pkgs/by-name/nt/ntpd-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
-index 63248a14e0d3..eb77c2b3fb2a 100644
---- a/pkgs/by-name/nt/ntpd-rs/package.nix
-+++ b/pkgs/by-name/nt/ntpd-rs/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ntpd-rs";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "pendulum-project";
-     repo = "ntpd-rs";
-     tag = "v${version}";
--    hash = "sha256-U6kuE5LdaKlpI48Jhwp5nrE3MSd8ISASufaO8Loz+ok=";
-+    hash = "sha256-gOt2X/tqtFrmxkTO/8UFwmyX0vPKHsTu+qe5AfqDtMk=";
-   };
- 
--  cargoHash = "sha256-eZ0wmi6StTAeuowJoDCNvr9oIHj8WFhC2ytR3ZosMIo=";
-+  cargoHash = "sha256-DXAy/K70sNhVOjDOd6G/juE7JgmewPzGHZDeXAOZ1+s=";
- 
-   nativeBuildInputs = [
-     pandoc
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491172`
+Commit: `92e500db5e3b245333d1f92b2e19f62f19fe3649`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
