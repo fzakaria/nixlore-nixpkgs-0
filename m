@@ -1,51 +1,46 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] entire: init at 0.4.4
-Date: Mon, 16 Feb 2026 13:16:54 +0000
-Message-ID: <490977.c3908453170@nixpkgs.nixlore.dev>
-In-Reply-To: <490977@nixpkgs.nixlore.dev>
-References: <490977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rshim-user-space: 2.5.7 -> 2.6.6
+Date: Mon, 16 Feb 2026 13:17:54 +0000
+Message-ID: <491030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#issuecomment-3908453170
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491030
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 490977`
-Commit: [`6f0383075b9f964a4e57c9973c53f6fe4b23ac45`](https://github.com/NixOS/nixpkgs/commit/6f0383075b9f964a4e57c9973c53f6fe4b23ac45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f0383075b9f964a4e57c9973c53f6fe4b23ac45..pull/490977/head))
-Merge: [`d3b6224bb948e3c5cfaaac55f702cc929b34ac4b`](https://github.com/NixOS/nixpkgs/commit/d3b6224bb948e3c5cfaaac55f702cc929b34ac4b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/returntoreality/nixpkgs-review-gha/actions/runs/22063927076
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- entire
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- entire
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- entire
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- entire
+GitHub: https://github.com/NixOS/nixpkgs/pull/491030
+base-commit: 2dc8dd85ddfdffd1488c60cd36e05d17725f079c
