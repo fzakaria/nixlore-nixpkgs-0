@@ -1,17 +1,29 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_opencode_1.1.14_=E2=86=92_1.1.53?=
-Date: Mon, 16 Feb 2026 13:43:42 +0000
-Message-ID: <490159.c3908575220@nixpkgs.nixlore.dev>
-In-Reply-To: <490159@nixpkgs.nixlore.dev>
-References: <490159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] myman: init at 0.7.0
+Date: Mon, 16 Feb 2026 13:55:19 +0000
+Message-ID: <490057.rc2812555022@nixpkgs.nixlore.dev>
+In-Reply-To: <490057.patch.0b8ac84783e6@nixpkgs.nixlore.dev>
+References: <490057@nixpkgs.nixlore.dev> <490057.patch.0b8ac84783e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490159#issuecomment-3908575220
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490057#discussion_r2812555022
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lostmsu I tried to backport `opencode` to the most recent version. However, the backport isn't trivial, and building on the 25.11 branch fails for `darwin` targets. I had to also backport `cargo-tauri` and probably will also have to backport `bun` to make it work. Currently, I don't have the resources to debug this problem. I'd suggest you change to unstable for `opencode` (a general advise I'd give you for a fast moving package such as `opencode`).
+> diff --git a/pkgs/by-name/my/myman/package.nix b/pkgs/by-name/my/myman/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    sha512 = "7a5268fa9a9275c8d46b57cf714e889c221581a5cbe19b388e6a6023667f9941f764af6be47fbf1f11a430f149fbf6a7a0bb5be2dd92b16c07020f9de8fc98b6";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ ncurses ];
+> +
+> +  configureFlags = [
+> +    "--prefix=${placeholder "out"}"
 
-However, I don't mind if you`d like to proceed when the backport.
+This is already done by default, so it's not needed.
+```suggestion
+```
