@@ -1,29 +1,24 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-color-output: 2.6.1 -> 3.0.1
-Date: Mon, 16 Feb 2026 10:52:24 +0000
-Message-ID: <490975.rc2811807961@nixpkgs.nixlore.dev>
-In-Reply-To: <490975.patch.bc02bf2f21e8@nixpkgs.nixlore.dev>
-References: <490975@nixpkgs.nixlore.dev> <490975.patch.bc02bf2f21e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-140-unwrapped: 140.7.0esr -> 140.7.1esr
+Date: Mon, 16 Feb 2026 10:52:40 +0000
+Message-ID: <490995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490975#discussion_r2811807961
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-color-output/package.nix b/pkgs/by-name/do/docker-color-output/package.nix
-> @@ -7,20 +7,20 @@
-> [...]
->    pname = "docker-color-output";
-> -  version = "2.6.1";
-> +  version = "v3.0.1";
->  
->    src = fetchFromGitHub {
->      owner = "devemio";
->      repo = "docker-color-output";
->      tag = finalAttrs.version;
+Bot-based backport to `release-25.11`, triggered by a label in #490953.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490995
+base-commit: 1a88576fbb25a5157dc0ab00d3c024e453cf1fa3
