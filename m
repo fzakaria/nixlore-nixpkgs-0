@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 0.4.0-unstable-2026-02-06 -> 0.4.0-unstable-2026-02-15
-Date: Mon, 16 Feb 2026 21:32:09 +0000
-Message-ID: <491168.patch.829820ba8a54@nixpkgs.nixlore.dev>
-In-Reply-To: <491168@nixpkgs.nixlore.dev>
-References: <491168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
+Date: Mon, 16 Feb 2026 21:33:12 +0000
+Message-ID: <491148.rc2814104260@nixpkgs.nixlore.dev>
+In-Reply-To: <491148.rc2814089581@nixpkgs.nixlore.dev>
+References: <491148@nixpkgs.nixlore.dev> <491148.rc2814089581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491168/commits/829820ba8a545dfb6dd2304991aacd5803ed7724
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#discussion_r2814104260
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ll/llr/package.nix b/pkgs/by-name/ll/llr/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    description = "LLR is a primality proving program for numbers of the form N = k*b^n +/- 1,
+> +  (k < b^n)";
+> +    homepage = "http://jpenne.free.fr/index2.html";
+> +    maintainers = with lib.maintainers; [ dstremur ];
+> +    license = lib.licenses.unfree;
+> +    # LLR links against gwnum.a which is part of the proprietary gwnum library,
+> +    # making the resulting binary unfree even though the LLR source code itself
+> +    # may have different licensing terms.
 
-diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
-index b05cb3f10465..3a00a79ba3f2 100644
---- a/pkgs/by-name/ch/chirp/package.nix
-+++ b/pkgs/by-name/ch/chirp/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "chirp";
--  version = "0.4.0-unstable-2026-02-06";
-+  version = "0.4.0-unstable-2026-02-15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = "chirp";
--    rev = "450cf8a7a126419400eb3b271e4e22f7a8ada1ec";
--    hash = "sha256-UjLVYLd+OjDPoSBSSQQuh5eXn+7Hq5BFXnoy/PuaUsI=";
-+    rev = "304236906f680ab9d2d951d33f9eabd343448a88";
-+    hash = "sha256-tVwby2gpnfzsKzCUdCZbSbxmbxRmjnm4ek/S5n3Gk5U=";
-   };
- 
-   nativeBuildInputs = [
+If you look at the mprime package, that is the reason why it is unfree. See
+```
+# Unfree, because of a license requirement to share prize money if you find
+# a suitable prime. http://www.mersenne.org/legal/#EULA
+```
