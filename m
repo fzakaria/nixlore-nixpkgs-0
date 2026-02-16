@@ -1,60 +1,36 @@
-From: "gu1u42" <gu1u42@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_zed-editor_0.221.5_=E2=86=92_0.223.3?=
-Date: Mon, 16 Feb 2026 09:35:24 +0000
-Message-ID: <490982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv-poetry-migrate: 0.7.0 -> 0.8.0
+Date: Mon, 16 Feb 2026 09:35:29 +0000
+Message-ID: <490968.c3907400992@nixpkgs.nixlore.dev>
+In-Reply-To: <490968@nixpkgs.nixlore.dev>
+References: <490968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490982
-X-GitHub-Login: gu1u42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490968#issuecomment-3907400992
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-zed-editor
-
-### Upstream version
-
-0.223.3
-
-### Nixpkgs version
-
-0.221.5
-
-### Changelog
-
-https://github.com/zed-industries/zed/releases/tag/v0.223.3
-
-### Additional context
-
-0.223.3 Adds support for using ollama for edit predictions which has been one of zed's most requested features lately. Would be nice to get that version into nixpkgs to facilitate usage of local llm's in IDE's.
-
-### Notify maintainers
-
-
-@GaetanLepage 
-@niklaskorz 
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 490968`
+Commit: `2d99073422d46b53e8f06c66cd26e27008fa0e02`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/490982
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pipenv-poetry-migrate
+- pipenv-poetry-migrate.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- pipenv-poetry-migrate
+- pipenv-poetry-migrate.dist
