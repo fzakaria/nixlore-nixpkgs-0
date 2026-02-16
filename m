@@ -1,48 +1,56 @@
-From: "vargasd" <vargasd@users.noreply.github.com>
+From: "Samuel Varga" <sam@varga.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-next: init at 0-unstable-2024-10-09
-Date: Mon, 16 Feb 2026 15:16:17 +0000
-Message-ID: <491077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-next: init at 0-unstable-2024-10-09
+Date: Mon, 16 Feb 2026 15:16:18 +0000
+Message-ID: <491077.patch.9b25b940cb68@nixpkgs.nixlore.dev>
+In-Reply-To: <491077@nixpkgs.nixlore.dev>
+References: <491077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491077/commits/9b25b940cb680998ba1eb76078984e2eef6ccc39
 X-GitHub-Login: vargasd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding https://github.com/ghostbuster91/nvim-next as a neovim plugin. I won't be terribly upset if this is refused, but it was the only plugin I use which wasn't already here.
-
-## Things done
- 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/ghostbuster91/nvim-next
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491077
-base-commit: 5ed22f27ad56df5b4b9709a9ad11fe823e548c3c
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index a42999112c70..3cf5d3804387 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11717,6 +11717,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  nvim-next = buildVimPlugin {
++    pname = "nvim-next";
++    version = "0-unstable-2024-10-09";
++    src = fetchFromGitHub {
++      owner = "ghostbuster91";
++      repo = "nvim-next";
++      rev = "9c71ab7dd934ed82376cb4a26d3a8baa0048f0e1";
++      hash = "sha256-ACDsnUqTYok+uea9O/vW4qu/GJgV9d6WTdUCRjSALvo=";
++    };
++    meta.homepage = "https://github.com/ghostbuster91/nvim-next/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   nvim-nonicons = buildVimPlugin {
+     pname = "nvim-nonicons";
+     version = "0-unstable-2026-02-12";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c91d7549eb35..b691f01a589d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -900,6 +900,7 @@ https://github.com/gpanders/nvim-moonwalk/,,
+ https://github.com/SmiteshP/nvim-navbuddy/,,
+ https://github.com/smiteshp/nvim-navic/,HEAD,
+ https://github.com/AckslD/nvim-neoclip.lua/,,
++https://github.com/ghostbuster91/nvim-next/,HEAD,
+ https://github.com/ya2s/nvim-nonicons/,,
+ https://github.com/rcarriga/nvim-notify/,,
+ https://github.com/LhKipp/nvim-nu/,HEAD,
