@@ -1,15 +1,15 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.20.6 -> 1.20.7
-Date: Mon, 16 Feb 2026 16:25:50 +0000
-Message-ID: <490731.c3909396747@nixpkgs.nixlore.dev>
-In-Reply-To: <490731@nixpkgs.nixlore.dev>
-References: <490731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: move icon to spec-compliant location
+Date: Mon, 16 Feb 2026 16:27:03 +0000
+Message-ID: <490879.merged.1771259223@nixpkgs.nixlore.dev>
+In-Reply-To: <490879@nixpkgs.nixlore.dev>
+References: <490879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490731#issuecomment-3909396747
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490879
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 402edbf574302621131e2a5a537c4538d3942a4d.
