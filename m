@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bboutayeb" <bboutayeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgpg-error: 1.55 -> 1.58
-Date: Sun, 15 Feb 2026 14:41:07 +0000
-Message-ID: <449731.c3904575719@nixpkgs.nixlore.dev>
-In-Reply-To: <449731@nixpkgs.nixlore.dev>
-References: <449731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sshm: init at 1.8.0
+Date: Mon, 16 Feb 2026 11:45:33 +0000
+Message-ID: <449990.c3908032154@nixpkgs.nixlore.dev>
+In-Reply-To: <449990@nixpkgs.nixlore.dev>
+References: <449990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449731#issuecomment-3904575719
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449990#issuecomment-3908032154
+X-GitHub-Login: bboutayeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you need it in the other PR the fastest and easiest way is if you just cherry pick the commit.
+Hello and thank you for all.
+
+Any hope to see some progress in the future @HeitorAugustoLN and have this package installation possible easily in Nix?
