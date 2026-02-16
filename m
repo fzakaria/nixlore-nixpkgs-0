@@ -1,38 +1,24 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.fingers: 2.6.1 -> 2.6.2
-Date: Mon, 16 Feb 2026 20:18:44 +0000
-Message-ID: <491139.patch.7cd984779b20@nixpkgs.nixlore.dev>
-In-Reply-To: <491139@nixpkgs.nixlore.dev>
-References: <491139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vpp: fix build with GCC 15
+Date: Mon, 16 Feb 2026 20:20:59 +0000
+Message-ID: <491140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491139/commits/7cd984779b20f3a18d80df467f4dc8148d2957d3
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/tmux-fingers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #479794.
 
-diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-index 352ec9b22685..72fae95c6772 100644
---- a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-+++ b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-@@ -7,13 +7,13 @@
- let
-   fingers = crystal.buildCrystalPackage rec {
-     format = "shards";
--    version = "2.6.1";
-+    version = "2.6.2";
-     pname = "fingers";
-     src = fetchFromGitHub {
-       owner = "Morantron";
-       repo = "tmux-fingers";
-       rev = "${version}";
--      sha256 = "sha256-f18y4Jq5Ab/5KZKv8woMTkFGEY2/f5KeRH0sf6R1l1U=";
-+      sha256 = "sha256-6zJq2Utr/TnbNS5WhQKQqU3WMAhToSdEvHqll8JzIBY=";
-     };
- 
-     shardsFile = ./shards.nix;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491140
+base-commit: 199fd0f53586de3746ed02501aa271d0f5dcfa7b
