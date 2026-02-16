@@ -1,69 +1,60 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.victron-ble-ha-parser: init at 0.4.10
-Date: Mon, 16 Feb 2026 18:06:02 +0000
-Message-ID: <491110.patch.ae633233b577@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: add victron-ble-ha-parser to component packages
+Date: Mon, 16 Feb 2026 18:06:03 +0000
+Message-ID: <491110.patch.449cc942f748@nixpkgs.nixlore.dev>
 In-Reply-To: <491110@nixpkgs.nixlore.dev>
 References: <491110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491110/commits/ae633233b5771462ebc43335d35d094ae7808ddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491110/commits/449cc942f7486dbd8bd07b7e3d48b4d0df70230a
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parser for Victron BLE messages suitable for use with Home Assistant.
+Register victron-ble and victron-ble-ha-parser in python-packages.nix
+and regenerate the Home Assistant component packages, enabling the
+victron_ble integration.
 ---
- .../victron-ble-ha-parser/default.nix         | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ pkgs/top-level/python-packages.nix                 | 4 ++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
-new file mode 100644
-index 000000000000..8967675c5135
---- /dev/null
-+++ b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  bluetooth-sensor-state-data,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  sensor-state-data,
-+  setuptools,
-+  victron-ble,
-+}:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index f4fb1132e70c..e5990e48165f 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -6682,8 +6682,9 @@
+         pymicro-vad
+         pyserial
+         pyspeex-noise
++        victron-ble-ha-parser
+         zeroconf
+-      ]; # missing inputs: victron-ble-ha-parser
++      ];
+     "victron_remote_monitoring" =
+       ps: with ps; [
+         victron-vrm
+@@ -8139,6 +8140,7 @@
+     "version"
+     "vesync"
+     "vicare"
++    "victron_ble"
+     "victron_remote_monitoring"
+     "vilfo"
+     "vivotek"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 097e84c7d506..157f74776d89 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20572,6 +20572,10 @@ self: super: with self; {
+ 
+   viaggiatreno-ha = callPackage ../development/python-modules/viaggiatreno-ha { };
+ 
++  victron-ble = callPackage ../development/python-modules/victron-ble { };
 +
-+buildPythonPackage rec {
-+  pname = "victron-ble-ha-parser";
-+  version = "0.4.10";
-+  pyproject = true;
++  victron-ble-ha-parser = callPackage ../development/python-modules/victron-ble-ha-parser { };
 +
-+  src = fetchFromGitHub {
-+    owner = "rajlaud";
-+    repo = "victron-ble-ha-parser";
-+    tag = "v${version}";
-+    hash = "sha256-mvQrY1f3Da621yMgTzxduZQ0pxCJN6j7+6pgFwgl4Rs=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    bluetooth-sensor-state-data
-+    sensor-state-data
-+    victron-ble
-+  ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "victron_ble_ha_parser" ];
-+
-+  meta = {
-+    description = "Parser for Victron BLE messages suitable for use with Home Assistant";
-+    homepage = "https://github.com/rajlaud/victron-ble-ha-parser";
-+    changelog = "https://github.com/rajlaud/victron-ble-ha-parser/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+}
+   victron-mqtt = callPackage ../development/python-modules/victron-mqtt { };
+ 
+   victron-vrm = callPackage ../development/python-modules/victron-vrm { };
