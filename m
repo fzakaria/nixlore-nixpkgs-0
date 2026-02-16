@@ -1,35 +1,47 @@
-From: "sgomezsal" <sgomezsalazar7@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sgomezsal
+Subject: [PATCH 1/1] open-webui: 0.8.1 -> 0.8.2
 Date: Mon, 16 Feb 2026 14:48:19 +0000
-Message-ID: <491065.patch.34ac76d6ea04@nixpkgs.nixlore.dev>
-In-Reply-To: <491065@nixpkgs.nixlore.dev>
-References: <491065@nixpkgs.nixlore.dev>
+Message-ID: <491066.patch.280357551bb4@nixpkgs.nixlore.dev>
+In-Reply-To: <491066@nixpkgs.nixlore.dev>
+References: <491066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491065/commits/34ac76d6ea04d716b628c04356c75c947e919faf
-X-GitHub-Login: sgomezsal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491066/commits/280357551bb440c6ccab1ac496f1be786f8b95b8
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/op/open-webui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 71ca3bf93feb..db9bd70e5279 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24237,6 +24237,12 @@
-     githubId = 75371;
-     name = "Stig Palmquist";
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index d7737bc0d174..9ab7c89b2021 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-eUkP5fLXzcoVz8HPnPr0qQOXN2iTYS/ZJ73c9PgjCiU=";
++    hash = "sha256-2n2JGgnWEGsWVLnkWc+RilTybt3KXah8UzUUPINxzfE=";
    };
-+  sgomezsal = {
-+    email = "contact@sgomezsal.com";
-+    github = "sgomezsal";
-+    githubId = 79657820;
-+    name = "Santiago Gomez";
-+  };
-   sgraf = {
-     email = "sgraf1337@gmail.com";
-     github = "sgraf812";
+ 
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-FifLj2Aj0cfUmGHm39N7HIpAUmTBgGH2cjwTH+ChlgA=";
++    npmDepsHash = "sha256-gaf4+/H3nqgebPtxnEeUw2uw5xVh+FE6UFqD3mRjhv0=";
+ 
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
