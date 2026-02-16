@@ -1,41 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] andi: 0.14 -> 1.15
-Date: Mon, 16 Feb 2026 08:30:18 +0000
-Message-ID: <490758.c3907101955@nixpkgs.nixlore.dev>
-In-Reply-To: <490758@nixpkgs.nixlore.dev>
-References: <490758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanactl: 0.1.8 -> 0.1.9
+Date: Mon, 16 Feb 2026 08:31:40 +0000
+Message-ID: <490928.merged.1771230700@nixpkgs.nixlore.dev>
+In-Reply-To: <490928@nixpkgs.nixlore.dev>
+References: <490928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490758#issuecomment-3907101955
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490758`
-Commit: `91ebb9828e37d342b6af7ce7741ba99dcaeb86de`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- andi
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- andi
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- andi
+Merged into master as 9ee4e3d416cbdf61178af2fa5428d7b5abb8f9f3.
