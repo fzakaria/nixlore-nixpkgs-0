@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox: 4.4.9 -> 4.5.3
-Date: Mon, 16 Feb 2026 02:41:32 +0000
-Message-ID: <490919.patch.bcb448725626@nixpkgs.nixlore.dev>
-In-Reply-To: <490919@nixpkgs.nixlore.dev>
-References: <490919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] man-pages: 6.16 -> 6.17, split outputs, add passthru test
+Date: Mon, 16 Feb 2026 02:42:11 +0000
+Message-ID: <490910.c3906156924@nixpkgs.nixlore.dev>
+In-Reply-To: <490910@nixpkgs.nixlore.dev>
+References: <490910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490919/commits/bcb448725626f97fc619f10feb2bc74b9952cfd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490910#issuecomment-3906156924
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbox_4_4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netbox_4_4/package.nix b/pkgs/by-name/ne/netbox_4_4/package.nix
-index 1a6bea9d66bf..42129b74fb75 100644
---- a/pkgs/by-name/ne/netbox_4_4/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_4/package.nix
-@@ -16,14 +16,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "netbox";
--  version = "4.4.9";
-+  version = "4.5.3";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox";
-     tag = "v${version}";
--    hash = "sha256-NA84Rcs27S68pyVdo+bif8P2sNmGkfuMPrCBn1YXubc=";
-+    hash = "sha256-mBEALlYmp3QCow+dmb0EsfaK6Sx2gd48cxa3QunYmMA=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490910`
+Commit: `eee046d58d854579f95a82e102037827f78c9340`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- man-pages
+- man-pages.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- man-pages
+- man-pages.man
