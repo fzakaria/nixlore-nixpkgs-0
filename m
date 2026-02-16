@@ -1,37 +1,28 @@
-From: "caverav" <camilo@fvv.cl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] igf: make wrapper generation treefmt-safe
-Date: Mon, 16 Feb 2026 14:09:56 +0000
-Message-ID: <491052.patch.c8ffad709782@nixpkgs.nixlore.dev>
-In-Reply-To: <491052@nixpkgs.nixlore.dev>
-References: <491052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krep: 1.5.0 -> 2.0.0
+Date: Mon, 16 Feb 2026 14:10:16 +0000
+Message-ID: <490561.c3908698136@nixpkgs.nixlore.dev>
+In-Reply-To: <490561@nixpkgs.nixlore.dev>
+References: <490561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491052/commits/c8ffad709782eaa33db3cd39af92cf49c5d0981e
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490561#issuecomment-3908698136
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@codebam wants to merge this PR.
 
-diff --git a/pkgs/by-name/ig/igf/package.nix b/pkgs/by-name/ig/igf/package.nix
-index bac26b8e8c6d..f336049e7d25 100644
---- a/pkgs/by-name/ig/igf/package.nix
-+++ b/pkgs/by-name/ig/igf/package.nix
-@@ -106,10 +106,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     cp -r ${fridaNodePrebuilds}/frida16/build "$packageOut/node_modules/frida16/"
- 
-     mkdir -p "$out/bin"
--    cat > "$out/bin/igf" <<EOF
--#!${stdenvNoCC.shell}
--exec ${lib.getExe bun} "$packageOut/dist/index.mjs" "\$@"
--EOF
-+    printf '%s\n' \
-+      "#!${stdenvNoCC.shell}" \
-+      "exec ${lib.getExe bun} \"$packageOut/dist/index.mjs\" \"\$@\"" \
-+      > "$out/bin/igf"
-     chmod +x "$out/bin/igf"
- 
-     runHook postInstall
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: codebam is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codebam is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
