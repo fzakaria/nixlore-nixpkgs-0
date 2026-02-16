@@ -1,55 +1,24 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llmfit: init at 0.1.9
-Date: Mon, 16 Feb 2026 14:55:06 +0000
-Message-ID: <491069.patch.61c41db96e71@nixpkgs.nixlore.dev>
-In-Reply-To: <491069@nixpkgs.nixlore.dev>
-References: <491069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cinny-unwrapped: 4.10.2 -> 4.10.3
+Date: Mon, 16 Feb 2026 14:55:31 +0000
+Message-ID: <491070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491069/commits/61c41db96e711bf572d5dcf34957e3011651d842
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491070
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/ll/llmfit/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ll/llmfit/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #491027.
 
-diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
-new file mode 100644
-index 000000000000..fc414cf95d54
---- /dev/null
-+++ b/pkgs/by-name/ll/llmfit/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "llmfit";
-+  version = "0.1.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "AlexsJones";
-+    repo = "llmfit";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-Pp68JwTwcP1uNJGbLZK9DbmKlpNixjCQvPkIlnx53JE=";
-+  };
-+
-+  cargoHash = "sha256-hgeq2E9APaNdlB2z6QdH1i5jFhclezXj3Ai/Y1QfQFY=";
-+
-+  meta = {
-+    description = "Find what runs on your hardware";
-+    homepage = "https://github.com/AlexsJones/llmfit";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      matthiasbeyer
-+    ];
-+    mainProgram = "llmfit";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491070
+base-commit: fab34c2230503132f9d8cb9a1e53f1d558899f61
