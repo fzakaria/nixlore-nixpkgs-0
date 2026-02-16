@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdev: init at 3.8.1
-Date: Mon, 16 Feb 2026 21:08:02 +0000
-Message-ID: <491088.r3810533155@nixpkgs.nixlore.dev>
-In-Reply-To: <491088@nixpkgs.nixlore.dev>
-References: <491088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sbclPackages.*: fix various build breaks from SBCL 2.6.0
+Date: Mon, 16 Feb 2026 21:12:43 +0000
+Message-ID: <491068.c3910539862@nixpkgs.nixlore.dev>
+In-Reply-To: <491068@nixpkgs.nixlore.dev>
+References: <491068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491088#pullrequestreview-3810533155
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491068#issuecomment-3910539862
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I can just PR a fix to staging, right? I forgot that the staging cycle has not finished since then.
