@@ -1,21 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
-Date: Mon, 16 Feb 2026 17:22:57 +0000
-Message-ID: <488395.c3909678961@nixpkgs.nixlore.dev>
-In-Reply-To: <488395@nixpkgs.nixlore.dev>
-References: <488395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 153 -> 154.3
+Date: Mon, 16 Feb 2026 17:42:01 +0000
+Message-ID: <488275.rc2813482843@nixpkgs.nixlore.dev>
+In-Reply-To: <488275.patch.058e24c9becd@nixpkgs.nixlore.dev>
+References: <488275@nixpkgs.nixlore.dev> <488275.patch.058e24c9becd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#issuecomment-3909678961
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488275#discussion_r2813482843
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work fine, I tested that:
+> diff --git a/pkgs/by-name/mi/mindustry/package.nix b/pkgs/by-name/mi/mindustry/package.nix
 
-- `man` completions in fish and `whatis` work
-- the mandb is updated when a package is added/removed
-- the `mandb.service` does not block the boot.
+We might also want to rebuild `Arc/arc-core/unsafe/unsafe.jar`.
 
-I wouldn't make the option mandb-specific, though. It should be on the same level as `generateCaches`, so the same thing can be implemented for mandoc as well, later.
+Edit 3: removed all of the other edits because they didn't lead to anything
+
+```suggestion
+    gradle recompileUnsafe
+    gradle jnigenBuild -x jnigenBuildAndroid -x jnigenBuildWindows -x jnigenBuildWindows64
+```
