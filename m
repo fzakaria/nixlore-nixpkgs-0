@@ -1,42 +1,48 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlucas: init at 21.0.2
-Date: Mon, 16 Feb 2026 22:08:45 +0000
-Message-ID: <491178.c3910700031@nixpkgs.nixlore.dev>
-In-Reply-To: <491178@nixpkgs.nixlore.dev>
-References: <491178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] badlion-client: move icon to spec-compliant location
+Date: Mon, 16 Feb 2026 22:09:21 +0000
+Message-ID: <491185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491178#issuecomment-3910700031
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491185
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#491178](https://github.com/NixOS/nixpkgs/pull/491178)
+Part of #428824
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 491178`
-Commit: [`8609e68418f8f744d5103efcecb193dbd7899d14`](https://github.com/NixOS/nixpkgs/commit/8609e68418f8f744d5103efcecb193dbd7899d14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8609e68418f8f744d5103efcecb193dbd7899d14..pull/491178/head))
-Merge: [`ee2c0c70ee1aea8a3a8e97a783b4f7f24ad7906f`](https://github.com/NixOS/nixpkgs/commit/ee2c0c70ee1aea8a3a8e97a783b4f7f24ad7906f)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/22078761821
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mlucas
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/491185
+base-commit: ce9b22c5d70bb813caf60a44f7270d06befca3f5
