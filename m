@@ -1,46 +1,92 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.osc-lib: convert hack to patch
-Date: Mon, 16 Feb 2026 13:52:20 +0000
-Message-ID: <491043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.osc-lib: convert hack to patch
+Date: Mon, 16 Feb 2026 13:52:21 +0000
+Message-ID: <491043.patch.31b8e4496616@nixpkgs.nixlore.dev>
+In-Reply-To: <491043@nixpkgs.nixlore.dev>
+References: <491043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491043/commits/31b8e4496616b08facbf8eddba782dcf5bd9ef9c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491043
-base-commit: fe8c935d2f946e26d11082a52f1ce21d7add51f6
+ .../python-modules/osc-lib/default.nix        | 23 +++++++++++++------
+ .../python-modules/osc-lib/fix-pyproject.diff | 18 +++++++++++++++
+ 2 files changed, 34 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/osc-lib/fix-pyproject.diff
+
+diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
+index a0f03b93ba4e..cca52eddec41 100644
+--- a/pkgs/development/python-modules/osc-lib/default.nix
++++ b/pkgs/development/python-modules/osc-lib/default.nix
+@@ -15,7 +15,6 @@
+   stdenv,
+   stestr,
+   stevedore,
+-  writeText,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -30,11 +29,9 @@ buildPythonPackage rec {
+     hash = "sha256-1mMON/aVJon7t/zfYVhFpuB78b+DmOEVhvIFaTBRqfo=";
+   };
+ 
+-  postPatch = ''
+-    # TODO: somehow bring this to upstreams attention
+-    substituteInPlace pyproject.toml \
+-      --replace-fail '"osc_lib"' '"osc_lib", "osc_lib.api", "osc_lib.cli", "osc_lib.command", "osc_lib.test", "osc_lib.tests", "osc_lib.tests.api", "osc_lib.tests.cli", "osc_lib.tests.command", "osc_lib.tests.utils", "osc_lib.utils"'
+-  '';
++  patches = [
++    ./fix-pyproject.diff
++  ];
+ 
+   env.PBR_VERSION = version;
+ 
+@@ -79,7 +76,19 @@ buildPythonPackage rec {
+       runHook postCheck
+     '';
+ 
+-  pythonImportsCheck = [ "osc_lib" ];
++  pythonImportsCheck = [
++    "osc_lib"
++    "osc_lib.api"
++    "osc_lib.cli"
++    "osc_lib.command"
++    "osc_lib.test"
++    "osc_lib.tests"
++    "osc_lib.tests.api"
++    "osc_lib.tests.cli"
++    "osc_lib.tests.command"
++    "osc_lib.tests.utils"
++    "osc_lib.utils"
++  ];
+ 
+   meta = {
+     description = "OpenStackClient Library";
+diff --git a/pkgs/development/python-modules/osc-lib/fix-pyproject.diff b/pkgs/development/python-modules/osc-lib/fix-pyproject.diff
+new file mode 100644
+index 000000000000..3fd734b7c303
+--- /dev/null
++++ b/pkgs/development/python-modules/osc-lib/fix-pyproject.diff
+@@ -0,0 +1,18 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 34680b2..95f573c 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -37,10 +37,9 @@ test = [
++     "testtools>=2.2.0",  # MIT
++ ]
++ 
++-[tool.setuptools]
++-packages = [
++-    "osc_lib"
++-]
+++[tool.setuptools.packages.find]
+++where = ["."]
+++include = ["osc_lib*"]
++ 
++ [tool.mypy]
++ show_column_numbers = true
