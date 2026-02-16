@@ -1,51 +1,48 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nicegamer7" <nicegamer7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.135.0 -> 1.136.0
-Date: Mon, 16 Feb 2026 15:35:44 +0000
-Message-ID: <491079.patch.9c8d4d5d3aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <491079@nixpkgs.nixlore.dev>
-References: <491079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [25.11] ente-web: 1.2.18 -> 1.3.13
+Date: Mon, 16 Feb 2026 15:36:21 +0000
+Message-ID: <491080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491079/commits/9c8d4d5d3aa9904da546ee0109cd7268d5184252
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491080
+X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.136.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.135.0...v1.136.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes are backwards compatible. Museum (Ente backend) has already been backported. Tested with a real instance.
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index cc15b1ca0627..1e70efca54bc 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo126Module,
-   fetchFromGitHub,
-   nixosTests,
-   withServer ? true, # the actual metrics server
-@@ -11,15 +11,15 @@
-   withVmctl ? true, # vmctl is used to migrate time series
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo126Module (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.135.0";
-+  version = "1.136.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sQjha7ZVR/hFllN+vWd58eVjLR70axtKqOYu4SelwQM=";
-+    hash = "sha256-mYFZ2swaRHYfKeL5r4NTmynQ5sOHcHMPJlChKXQsreA=";
-   };
- 
-   vendorHash = null;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491080
+base-commit: 66907f6081de2dfeaadbdf617db419b1dfec9fa2
