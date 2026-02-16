@@ -1,51 +1,60 @@
 From: "Elec3137" <elec3137@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/56] nixos-rebuild-ng: add unit test for diff_closures
-Date: Mon, 16 Feb 2026 10:23:06 +0000
-Message-ID: <490990.patch.5d230871220a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/56] nixos-rebuild-ng: fix printing
+Date: Mon, 16 Feb 2026 10:23:07 +0000
+Message-ID: <490990.patch.5bcffa544789@nixpkgs.nixlore.dev>
 In-Reply-To: <490990@nixpkgs.nixlore.dev>
 References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/5d230871220a27b8ee7c5b18d9a285c4d0789779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/5bcffa5447893666ff2cfe8daecd412e5dbac9d6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+print user info (diffs) into stderr, add back missing newline
 ---
- .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 3 ++-
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py    | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index b42af896d3c1..2804ea94a7b2 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -540,7 +540,7 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
+ 
+ def diff_closures(current_config: Path, new_config: Path, target_host: Remote | None = None):
+     print(
+-        f"<<< {current_config}"
++        f"<<< {current_config}\n"
+         f">>> {new_config}",
+         file=sys.stderr
+     )
+@@ -554,6 +554,7 @@ def diff_closures(current_config: Path, new_config: Path, target_host: Remote |
+             new_config,
+         ],
+         remote=target_host,
++        stdout=sys.stderr
+     )
+ 
+ 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-index c4b37bf0c32f..bcdefee20f77 100644
+index bcdefee20f77..69d29422337a 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-@@ -550,6 +550,28 @@ def test_list_generations(mock_get_generations: Mock, tmp_path: Path) -> None:
-     ]
+@@ -1,3 +1,4 @@
++import sys
+ import textwrap
+ import uuid
+ from pathlib import Path
+@@ -568,7 +569,8 @@ def test_diff_closures(mock_run: Mock) -> None:
+             Path("/run/current-system"),
+             Path("/nix/var/nix/profiles/system"),
+         ],
+-        remote=None
++        remote=None,
++        stdout=sys.stderr
+     )
  
  
-+@patch(get_qualified_name(n.run_wrapper, n), autospec=True)
-+def test_diff_closures(mock_run: Mock) -> None:
-+
-+    assert n.diff_closures(
-+        Path("/run/current-system"),
-+        Path("/nix/var/nix/profiles/system"),
-+        None
-+    ) == None
-+    mock_run.assert_called_with(
-+        [
-+            "nix",
-+            "--extra-experimental-features",
-+            "nix-command flakes",
-+            "store",
-+            "diff-closures",
-+            Path("/run/current-system"),
-+            Path("/nix/var/nix/profiles/system"),
-+        ],
-+        remote=None
-+    )
-+
-+
- @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
- def test_repl(mock_run: Mock) -> None:
-     n.repl(m.BuildAttr("<nixpkgs/nixos>", None), {"nix_flag": True})
