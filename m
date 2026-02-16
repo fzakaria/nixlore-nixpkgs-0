@@ -1,34 +1,47 @@
-From: "K900" <me@0upti.me>
+From: "Electria" <117232210+Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linux_6_19: 6.19 -> 6.19.1
-Date: Mon, 16 Feb 2026 10:22:59 +0000
-Message-ID: <490991.patch.b4c7078603f8@nixpkgs.nixlore.dev>
-In-Reply-To: <490991@nixpkgs.nixlore.dev>
-References: <490991@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/56] nixos-rebuild-ng: generalize diff_closures
+Date: Mon, 16 Feb 2026 10:23:00 +0000
+Message-ID: <490990.patch.aaae02bd2aa4@nixpkgs.nixlore.dev>
+In-Reply-To: <490990@nixpkgs.nixlore.dev>
+References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490991/commits/b4c7078603f87648c504c5a904752ddf44ecb40c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/aaae02bd2aa4c99f6d3224ae099c7d20cac65038
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d94e6683f5df6f1d6b565c989d2dad99b24ef20f)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+also adds support for remote hosts
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 121b8e175905..455c42aa8d0e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
-         "lts": false
-     },
-     "6.19": {
--        "version": "6.19",
--        "hash": "sha256:0mqka8ii7bvmx9hvfjdiyva9ib0j7m390gxhh8gki3qb4nl7jc1h",
-+        "version": "6.19.1",
-+        "hash": "sha256:1vlki73j7m2khjl39hq4fy42qql9als18nmnjg00a8yklhqzb0qb",
-         "lts": false
-     }
- }
+Co-authored-by: Thiago Kenji Okada <thiagokokada@gmail.com>
+---
+ .../by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 9ac72d824ba1..5726853dd8ba 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -537,16 +537,17 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
+             reverse=True,
+         )
+ 
+-def diff_closures(path_to_config: Path):
++def diff_closures(current_config: Path, new_config: Path, target_host: Remote | None = None):
+     run_wrapper(
+         [
+             "nix",
+             *FLAKE_FLAGS,
+             "store",
+             "diff-closures",
+-            "/run/current-system",
+-            path_to_config
+-        ]
++            current_config,
++            new_config,
++        ],
++        remote=target_host,
+     )
+ 
+ 
