@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rust-out-of-tree-module: 0-unstable-2025-03-10 -> 0-unstable-2025-11-12
-Date: Mon, 16 Feb 2026 22:43:47 +0000
-Message-ID: <490625.r3810793122@nixpkgs.nixlore.dev>
-In-Reply-To: <490625@nixpkgs.nixlore.dev>
-References: <490625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: 3.7.0 -> 3.7.1
+Date: Mon, 16 Feb 2026 22:45:36 +0000
+Message-ID: <490926.r3810797375@nixpkgs.nixlore.dev>
+In-Reply-To: <490926@nixpkgs.nixlore.dev>
+References: <490926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490625#pullrequestreview-3810793122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490926#pullrequestreview-3810797375
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
