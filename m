@@ -1,123 +1,204 @@
-From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
+From: "jonasherzfeld" <jonasherzfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anki: SIGSEGV error crash
-Date: Mon, 16 Feb 2026 12:02:53 +0000
-Message-ID: <491010@nixpkgs.nixlore.dev>
+Subject: Build failure: conan
+Date: Mon, 16 Feb 2026 12:04:58 +0000
+Message-ID: <491011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491010
-X-GitHub-Login: egorkonovalov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491011
+X-GitHub-Login: jonasherzfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (26.05)
-
-### Describe the bug
-
-Anki crashes when `ANKI_WAYLAND=0` (default)
+- Stable (25.11)
 
 ### Steps to reproduce
 
-1. Run Anki normally
-2. Open up any card in **edit mode**
-3. Set the **Front** input to hidden state like on the screenshot
-4. Try to open it back again
+conan package is not building under `aarch64-linux` and `x86_64-linux` while `aarch64-darwin` works fine.
 
-### Expected behaviour
+I setup a minimal test for the build failure here https://github.com/jonasherzfeld/nix-conan-test-issue
 
-The **Front** input shows up
+see failed job https://github.com/jonasherzfeld/nix-conan-test-issue/actions/runs/22061228202/job/63741700387
 
-### Screenshots
+### Can Hydra reproduce this build failure?
 
-https://github.com/user-attachments/assets/0b351cab-44b8-4380-8929-a4541dd4a8ba
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/320918253
 
 ### Relevant log output
 ```console
-anki
-Starting Anki 25.09.2...
-Wayland support is disabled by default due to bugs:
-https://github.com/ankitects/anki/issues/1767
-You can force it on with an env var: ANKI_WAYLAND=1
-2026-02-16 12:43:09,953:INFO:aqt.mediasrv: Serving on http://127.0.0.1:46505
-Starting main loop...
-JS warning /_anki/js/vendor/mathjax/tex-chtml-full.js:1 No version information available for component [tex]/noerrors
-JS warning /_anki/js/vendor/mathjax/tex-chtml-full.js:1 No version information available for component [tex]/mathtools
-JS warning /_anki/js/editor.js:439 No version information available for component [tex]/noerrors
-JS warning /_anki/js/editor.js:439 No version information available for component [tex]/mathtools
-Received signal 11 SEGV_MAPERR 000000000000
-#0 0x7f2871691f05 base::debug::CollectStackTrace()
-#1 0x7f2871677bf4 base::debug::StackTrace::StackTrace()
-#2 0x7f287169265a base::debug::(anonymous namespace)::StackDumpSignalHandler()
-#3 0x7f2893442790 (/nix/store/wb6rhpznjfczwlwx23zmdrrw74bayxw4-glibc-2.42-47/lib/libc.so.6+0x4278f)
-#4 0x7f286c2ca773 ui::BrowserAccessibilityManagerQt::FireGeneratedEvent()
-#5 0x7f287343cd83 ui::BrowserAccessibilityManager::OnAccessibilityEvents()
-#6 0x7f286ff01f31 content::RenderFrameHostImpl::SendAccessibilityEventsToManager()
-#7 0x7f286ff02be8 content::RenderFrameHostImpl::HandleAXEvents()
-#8 0x7f286f52f046 base::internal::Invoker<>::RunOnce()
-#9 0x7f2871634e51 base::internal::PostTaskAndReplyRelay::RunTaskAndPostReply()
-#10 0x7f2871634663 base::internal::Invoker<>::RunOnce()
-#11 0x7f2871606b74 base::TaskAnnotator::RunTaskImpl()
-#12 0x7f287162f827 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl()
-#13 0x7f2871630932 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()
-#14 0x7f286c2cf02a std::_Function_handler<>::_M_invoke()
-#15 0x7f288041ed55 QObject::event()
-#16 0x7f28631a628f QApplicationPrivate::notify_helper()
-#17 0x7f2862db2ffe sipQApplication::notify()
-#18 0x7f28803be6a8 QCoreApplication::notifyInternal2()
-#19 0x7f28803c1f19 QCoreApplicationPrivate::sendPostedEvents()
-#20 0x7f28806fc92f postEventSourceDispatch()
-#21 0x7f2880101bab g_main_context_dispatch_unlocked
-#22 0x7f2880105188 g_main_context_iterate_unlocked.isra.0
-#23 0x7f2880105a2f g_main_context_iteration
-#24 0x7f28806fc10d QEventDispatcherGlib::processEvents()
-#25 0x7f28803cc1eb QEventLoop::exec()
-#26 0x7f28803c7599 QCoreApplication::exec()
-#27 0x7f2862db2067 meth_QApplication_exec
-#28 0x7f2893941dc1 cfunction_call
-#29 0x7f2893988402 _PyObject_MakeTpCall.localalias
-#30 0x7f2893bd5f1b _PyEval_EvalFrameDefault.localalias
-#31 0x7f2893be78a3 PyEval_EvalCode.localalias
-#32 0x7f2893bee9cb run_eval_code_obj
-#33 0x7f2893beebe7 run_mod
-#34 0x7f2893bf118e _PyRun_SimpleFileObject
-#35 0x7f2893bf366e Py_RunMain.localalias
-#36 0x7f289342b285 __libc_start_call_main
-#37 0x7f289342b338 __libc_start_main_alias_2
-#38 0x56546b7d5085 _start
-  r8: 0000000000000000  r9: 0000000000000000 r10: 0000000000000000 r11: 0000000000000000
- r12: 0000000000000000 r13: 00005654aa95d790 r14: 00005654aa94fdd0 r15: 00007f2873402500
-  di: 0000000000000000  si: 0000000000000000  bp: 00007ffc330d2ce0  bx: 0000000000000049
-  dx: 0000000000000000  ax: 0000000000000000  cx: 0000000000000000  sp: 00007ffc330d2c60
-  ip: 00007f286c2ca773 efl: 0000000000010246 cgf: 002b000000000033 erf: 0000000000000004
- trp: 000000000000000e msk: 0000000000000000 cr2: 0000000000000000
-[end of stack trace]
-fish: Job 1, 'anki' terminated by signal SIGSEGV (Address boundary error)
+======== Installing packages ========
+
+-------- Installing package pip_hello_test/0.1 (1 of 1) --------
+pip_hello_test/0.1: Building from source
+pip_hello_test/0.1: Package pip_hello_test/0.1:da39a3ee5e6b4b0d3255bfef95601890afd80709
+pip_hello_test/0.1: Copying sources to build folder
+pip_hello_test/0.1: Building your package in /build/tmp_kw_u4plconans/pathwithoutspaces/.conan2/p/b/pip_h40a7049aa1430/b
+pip_hello_test/0.1: Generating aggregated env files
+pip_hello_test/0.1: Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+pip_hello_test/0.1: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' built
+pip_hello_test/0.1: Build folder /build/tmp_kw_u4plconans/pathwithoutspaces/.conan2/p/b/pip_h40a7049aa1430/b/build
+pip_hello_test/0.1: Generating the package
+pip_hello_test/0.1: Packaging in folder /build/tmp_kw_u4plconans/pathwithoutspaces/.conan2/p/b/pip_h40a7049aa1430/p
+pip_hello_test/0.1: package(): WARN: No files in this package!
+pip_hello_test/0.1: Created package revision 0ba8627bd47edc3a501e8f0eb9a79e5e
+pip_hello_test/0.1: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' created
+pip_hello_test/0.1: Full package reference: pip_hello_test/0.1#b1280b23d09958e480f318444053d3ce:da39a3ee5e6b4b0d3255bfef95601890afd80709#0ba8627bd47edc3a501e8f0eb9a79e5e
+pip_hello_test/0.1: Package folder /build/tmp_kw_u4plconans/pathwithoutspaces/.conan2/p/b/pip_h40a7049aa1430/p
+pip_hello_test/0.1: Calling finalize()
+pip_hello_test/0.1: RUN: /build/tmp_kw_u4plconans/pathwithoutspaces/.conan2/p/b/pip_h40a7049aa1430/f/pip_venv_pip_hello_test/bin/python -m pip install --disable-pip-version-check '/build/tmp3v2b6orlconans/path with spaces'
+Processing /build/tmp3v2b6orlconans/path with spaces
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'error'
+WARNING: The directory '/homeless-shelter/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+  error: subprocess-exited-with-error
+  
+  × installing build dependencies did not run successfully.
+  │ exit code: 1
+  ╰─> [8 lines of output]
+      WARNING: The directory '/homeless-shelter/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+      WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xfffff51a1550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/setuptools/
+      WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xfffff53520d0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/setuptools/
+      WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xfffff5352350>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/setuptools/
+      WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xfffff53525d0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/setuptools/
+      WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xfffff5352850>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/setuptools/
+      ERROR: Could not find a version that satisfies the requirement setuptools>=40.8.0 (from versions: none)
+      ERROR: No matching distribution found for setuptools>=40.8.0
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'file:///build/tmp3v2b6orlconans/path%20with%20spaces' when installing build dependencies
+
+ERROR: pip_hello_test/0.1: Error in finalize() method, line 19
+        PipEnv(self, self.package_folder).install(["/build/tmp3v2b6orlconans/path with spaces"])
+        ConanException: Error 1 while executing
+
+
+================================== Traceback: ==================================
+Traceback (most recent call last):
+  File "/build/source/conan/internal/errors.py", line 35, in conanfile_exception_formatter
+    yield
+  File "/build/source/conan/internal/graph/installer.py", line 477, in _call_finalize_method
+    conanfile.finalize()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/build/tmp_kw_u4plconans/pathwithoutspaces/.conan2/p/pip_h9bf782c8f369a/e/conanfile.py", line 19, in finalize
+    PipEnv(self, self.package_folder).install(["/build/tmp3v2b6orlconans/path with spaces"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/conan/tools/system/pip_manager.py", line 43, in install
+    return self._conanfile.run(command)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/build/source/conan/internal/model/conan_file.py", line 396, in run
+    raise ConanException("Error %d while executing" % retcode)
+conan.errors.ConanException: Error 1 while executing
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/build/source/conan/test/utils/tools.py", line 555, in _run_cli
+    command.run(args)
+    ~~~~~~~~~~~^^^^^^
+  File "/build/source/conan/cli/cli.py", line 193, in run
+    command.run(self._conan_api, args[0][1:])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/conan/cli/command.py", line 183, in run
+    info = self._method(conan_api, parser, *args)
+  File "/build/source/conan/cli/commands/create.py", line 101, in create
+    conan_api.install.install_binaries(deps_graph=deps_graph, remotes=remotes)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/conan/api/subapi/install.py", line 30, in install_binaries
+    installer.install(deps_graph, remotes, install_order=install_order)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/conan/internal/graph/installer.py", line 259, in install
+    self._handle_package(package, install_reference, handled_count, package_count)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/conan/internal/graph/installer.py", line 344, in _handle_package
+    self._call_finalize_method(conanfile, package_layout.finalize())
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/conan/internal/graph/installer.py", line 474, in _call_finalize_method
+    with conanfile_exception_formatter(conanfile, "finalize"):
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/jzdlbnr23z8c05w0ss4ck91cwrgs48x0-python3-3.13.11/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/build/source/conan/internal/errors.py", line 45, in conanfile_exception_formatter
+    raise ConanException(m)
+conan.errors.ConanException: pip_hello_test/0.1: Error in finalize() method, line 19
+        PipEnv(self, self.package_folder).install(["/build/tmp3v2b6orlconans/path with spaces"])
+        ConanException: Error 1 while executing
+
+___________ TestToolCopy.test_linked_folder_copy_from_linked_folder ____________
+[gw1] linux -- Python 3.13.11 /nix/store/jzdlbnr23z8c05w0ss4ck91cwrgs48x0-python3-3.13.11/bin/python3.13
+
+self = <test.unittests.tools.files.test_tool_copy.TestToolCopy object at 0xffffee370170>
+
+    @pytest.mark.skipif(platform.system() == "Windows", reason="Requires Symlinks")
+    def test_linked_folder_copy_from_linked_folder(self):
+        # https://github.com/conan-io/conan/issues/5114
+        folder1 = temp_folder(path_with_spaces=False)
+        sub_src = os.path.join(folder1, "sub/src")
+    
+        src = os.path.join(folder1, "src")
+        src_dir = os.path.join(folder1, "src/dir")
+        src_dir_link = os.path.join(folder1, "src/dir_link")
+        src_dir_file = os.path.join(src_dir, "file.txt")
+    
+        dst = os.path.join(folder1, "dst")
+        dst_dir = os.path.join(folder1, "dst/dir")
+        dst_dir_link = os.path.join(folder1, "dst/dir_link")
+        dst_dir_file = os.path.join(dst_dir, "file.txt")
+    
+        os.makedirs(dst)
+        os.makedirs(sub_src)
+        # input src folder should be a symlink
+        os.symlink(sub_src, src)
+        # folder, file and folder link to copy
+        os.mkdir(src_dir)
+        save(src_dir_file, "file")
+        os.symlink(src_dir, src_dir_link)
+    
+        copied = copy(None, "dir/*", src, dst)
+    
+        # The pattern "dir/*" doesn't match to the symlink file "dir_link" so it is not copied
+        assert copied == [dst_dir_file]
+        assert not os.path.exists(dst_dir_link)
+    
+        # This pattern "dir*" match both the symlink "dir_link" and the folder "dir/"
+        copied = copy(None, "dir*", src, dst)
+    
+        assert copied == [dst_dir_file, dst_dir_link]
+>       assert os.listdir(dst) == os.listdir(src)
+E       AssertionError: assert ['dir', 'dir_link'] == ['dir_link', 'dir']
+E         
+E         At index 0 diff: 'dir' != 'dir_link'
+E         Use -v to get more diff
+
+test/unittests/tools/files/test_tool_copy.py:145: AssertionError
+=========================== short test summary info ============================
+FAILED test/functional/tools/system/pip_manager_test.py::test_create_pip_manager - Failed: /build/source/test/functional/tools/system/pip_manager_test.py:111
+FAILED test/unittests/tools/files/test_tool_copy.py::TestToolCopy::test_linked_folder_copy_from_linked_folder - AssertionError: assert ['dir', 'dir_link'] == ['dir_link', 'dir']
+====== 2 failed, 4519 passed, 123 skipped, 1 xpassed in 241.29s (0:04:01) ======
 ```
 ### Additional context
 
-I use GNOME and am logged into a Wayland session.
-```shell
-echo $XDG_SESSION_TYPE
-wayland
-```
+_No response_
+
 ### System metadata
-```shell
-nix-shell -p nix-info --run "nix-info -m"
+
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.68, NixOS, 26.05 (Yarara), 26.05pre945868.a82ccc39b39b`
- - multi-user?: `yes`
+ - host os: `Linux 6.14.0-1017-azure, Ubuntu, 24.04.3 LTS (Noble Numbat), nobuild`
+ - multi-user?: `no`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/an6cmfs39if1l4w2497xfcjgfhjd21jk-nixos/nixos`
-```
+ - version: `nix-env (Nix) 2.33.0`
+ - nixpkgs: `not found`
+
 ### Notify maintainers
 
-@euank
-@JuneStepp
-@oxij
+@HaoZeke
 
 ---
 
@@ -126,7 +207,7 @@ nix-shell -p nix-info --run "nix-info -m"
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -137,4 +218,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/491010
+GitHub: https://github.com/NixOS/nixpkgs/issues/491011
