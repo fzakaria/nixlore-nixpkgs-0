@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbt-protos: 1.0.431 -> 1.0.434
-Date: Mon, 16 Feb 2026 22:21:58 +0000
-Message-ID: <490519.merged.1771280518@nixpkgs.nixlore.dev>
-In-Reply-To: <490519@nixpkgs.nixlore.dev>
-References: <490519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pastel: 0.11.0 -> 0.12.0
+Date: Mon, 16 Feb 2026 22:22:20 +0000
+Message-ID: <490480.r3810722634@nixpkgs.nixlore.dev>
+In-Reply-To: <490480@nixpkgs.nixlore.dev>
+References: <490480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490480#pullrequestreview-3810722634
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a467603956145473cf55da65bbbc562aa689c7e0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
