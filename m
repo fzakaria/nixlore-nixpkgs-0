@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-oncall-app: 1.16.10 -> 1.16.11
-Date: Mon, 16 Feb 2026 22:38:14 +0000
-Message-ID: <490796.merged.1771281494@nixpkgs.nixlore.dev>
-In-Reply-To: <490796@nixpkgs.nixlore.dev>
-References: <490796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcphost: 0.33.3 -> 0.33.4
+Date: Mon, 16 Feb 2026 22:38:49 +0000
+Message-ID: <490804.merged.1771281529@nixpkgs.nixlore.dev>
+In-Reply-To: <490804@nixpkgs.nixlore.dev>
+References: <490804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490804
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bac5b906220ce42880f2eb075f71a90412bc340.
+Merged into master as 68206811f20a9aa7789f450ed22302ed758f3e4e.
