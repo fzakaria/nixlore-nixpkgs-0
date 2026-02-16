@@ -1,34 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "Elec3137" <elec3137@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linux_6_12: 6.12.70 -> 6.12.72
-Date: Mon, 16 Feb 2026 10:23:01 +0000
-Message-ID: <490991.patch.d81bdcbf25f7@nixpkgs.nixlore.dev>
-In-Reply-To: <490991@nixpkgs.nixlore.dev>
-References: <490991@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/56] nixos-rebuild-ng: align condition for no-op warning with relaxed diff_closures call
+Date: Mon, 16 Feb 2026 10:23:02 +0000
+Message-ID: <490990.patch.388d8d23cd7c@nixpkgs.nixlore.dev>
+In-Reply-To: <490990@nixpkgs.nixlore.dev>
+References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490991/commits/d81bdcbf25f73c087153c570584df45aea04224d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/388d8d23cd7ccb08f6b365ca39d806c678281fe2
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ede227389ee870f0b114e32e968c23b9b3967d1)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py     | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 3311b92c569d..17e440704d6f 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.70",
--        "hash": "sha256:1w1flq4phr3i51c85bz8d9a8cg780vn7dr29y4j4izyfv33wwk4v",
-+        "version": "6.12.72",
-+        "hash": "sha256:0ybijkw2zadhlg49r0wvnvy3s2czj5jnb149cz8ybvzvp90qgxdi",
-         "lts": true
-     },
-     "6.18": {
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index 29e05617d60d..814d6c481c2f 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -266,10 +266,16 @@ def parse_args(
+         parser_warn("--no-build-nix is deprecated, we do not build nix anymore")
+ 
+     if args.diff and args.action not in (
++        # case for calling build_and_activate_system
++        # except excluding DRY_BUILD and DRY_ACTIVATE,
++        # in which --diff is uniquely a no-op
+         Action.SWITCH.value,
+         Action.BOOT.value,
++        Action.TEST.value,
+         Action.BUILD.value,
+-        Action.TEST.value
++        Action.BUILD_IMAGE.value,
++        Action.BUILD_VM.value,
++        Action.BUILD_VM_WITH_BOOTLOADER.value,
+     ):
+         parser_warn(f"--diff is a no-op with '{args.action}'")
+ 
