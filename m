@@ -1,19 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.1 -> 1.2.5
-Date: Mon, 16 Feb 2026 13:22:52 +0000
-Message-ID: <490964.r3808623171@nixpkgs.nixlore.dev>
-In-Reply-To: <490964@nixpkgs.nixlore.dev>
-References: <490964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] entire: init at 0.4.4
+Date: Mon, 16 Feb 2026 13:26:01 +0000
+Message-ID: <490977.r3808637794@nixpkgs.nixlore.dev>
+In-Reply-To: <490977@nixpkgs.nixlore.dev>
+References: <490977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490964#pullrequestreview-3808623171
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#pullrequestreview-3808637794
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
