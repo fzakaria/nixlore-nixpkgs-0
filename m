@@ -1,47 +1,71 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python314Packages.msrest: disable failing tests
-Date: Mon, 16 Feb 2026 11:53:43 +0000
-Message-ID: <491007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3.pkgs.msrest: modernize attributes & sort arguments
+Date: Mon, 16 Feb 2026 11:53:44 +0000
+Message-ID: <491007.patch.20ed73038587@nixpkgs.nixlore.dev>
+In-Reply-To: <491007@nixpkgs.nixlore.dev>
+References: <491007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491007/commits/20ed73038587b564747eaee3c5a5f5857e8b5454
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491007
-base-commit: b4ba356401903bf2628a9cac1e3bc2bf9c12494b
+ .../python-modules/msrest/default.nix         | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
+index 228f55b547ad..c7b35f6b7ea6 100644
+--- a/pkgs/development/python-modules/msrest/default.nix
++++ b/pkgs/development/python-modules/msrest/default.nix
+@@ -1,19 +1,25 @@
+ {
+   lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonAtLeast,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   aiodns,
+   aiohttp,
+   azure-core,
+-  buildPythonPackage,
+   certifi,
+-  fetchFromGitHub,
+-  httpretty,
+   isodate,
+-  pytest-aiohttp,
+-  pytestCheckHook,
+-  pythonAtLeast,
+   requests,
+   requests-oauthlib,
+-  setuptools,
++
++  # tests
++  pytestCheckHook,
++  pytest-aiohttp,
++  httpretty,
+   trio,
+ }:
+ 
+@@ -30,12 +36,12 @@ buildPythonPackage {
+     hash = "sha256-1EXXXflhDeU+erdI+NsWxSX76ooDTl3+MyQwRzm2xV0=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    azure-core
++  dependencies = [
+     aiodns
+     aiohttp
++    azure-core
+     certifi
+     isodate
+     requests
