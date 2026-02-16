@@ -1,17 +1,15 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knossosnet: fix intermittent build failure
-Date: Mon, 16 Feb 2026 14:07:45 +0000
-Message-ID: <491045.r3808834218@nixpkgs.nixlore.dev>
-In-Reply-To: <491045@nixpkgs.nixlore.dev>
-References: <491045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: fix build on aarch64-darwin
+Date: Mon, 16 Feb 2026 14:07:50 +0000
+Message-ID: <491044.c3908687726@nixpkgs.nixlore.dev>
+In-Reply-To: <491044@nixpkgs.nixlore.dev>
+References: <491044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491045#pullrequestreview-3808834218
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491044#issuecomment-3908687726
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cdombroski <cdombroski@users.noreply.github.com>
+This has no maintainers, so I'm just going to merge it.
