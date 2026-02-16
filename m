@@ -1,21 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.37.4 -> 0.37.6
-Date: Mon, 16 Feb 2026 19:09:30 +0000
-Message-ID: <489906.c3910143718@nixpkgs.nixlore.dev>
-In-Reply-To: <489906@nixpkgs.nixlore.dev>
-References: <489906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inetutils: fix darwin builds not working due to warning
+Date: Mon, 16 Feb 2026 19:28:01 +0000
+Message-ID: <489909.rc2813792946@nixpkgs.nixlore.dev>
+In-Reply-To: <489909.rc2813312629@nixpkgs.nixlore.dev>
+References: <489909@nixpkgs.nixlore.dev> <489909.rc2813312629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489906#issuecomment-3910143718
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489909#discussion_r2813792946
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is strange, but with VS Code and extensions from current nixpkgs-unstable, I get the following incompatibility error:
+> diff --git a/pkgs/by-name/in/inetutils/tests-libls.sh.patch b/pkgs/by-name/in/inetutils/tests-libls.sh.patch
 
-> This extension is using the API proposals 'chatHooks' and 'chatParticipantPrivate' that are not compatible with the current version of VS Code.
-
-even though this version of copilot-chat is not marked as a pre-release.
-
-Have you had success using it?
+Fixed, thanks.
