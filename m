@@ -1,39 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] pdns-recursor: 5.2.7 -> 5.2.8
-Date: Mon, 16 Feb 2026 12:13:03 +0000
-Message-ID: <491013.patch.6fd1e5324694@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] keycloak: 26.5.2 -> 26.5.3
+Date: Mon, 16 Feb 2026 12:13:04 +0000
+Message-ID: <491013.patch.95b4b93da868@nixpkgs.nixlore.dev>
 In-Reply-To: <491013@nixpkgs.nixlore.dev>
 References: <491013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491013/commits/6fd1e5324694d68206559f996b71545757f3acb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491013/commits/95b4b93da86857fe600197b2dc84a45437f425dd
 X-GitHub-Login: Goldmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #488996
-
-Not-cherry-picked-because: master is already on 5.3
+(cherry picked from commit c784816d879dd07fe3f01d9b35047434507a76b6)
 ---
- pkgs/by-name/pd/pdns-recursor/package.nix | 4 ++--
+ pkgs/by-name/ke/keycloak/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
-index 7ea8528413d4..61b7c77231f2 100644
---- a/pkgs/by-name/pd/pdns-recursor/package.nix
-+++ b/pkgs/by-name/pd/pdns-recursor/package.nix
-@@ -20,11 +20,11 @@
- 
+diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
+index d435dcd1596c..d4abecb7b670 100644
+--- a/pkgs/by-name/ke/keycloak/package.nix
++++ b/pkgs/by-name/ke/keycloak/package.nix
+@@ -24,11 +24,11 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns-recursor";
--  version = "5.2.7";
-+  version = "5.2.8";
+   pname = "keycloak";
+-  version = "26.5.2";
++  version = "26.5.3";
  
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-s7/I2M5uL94I71fMYLKl+JcOPn0TnVn74oaIKnYmObE=";
-+    hash = "sha256-9NMK19JYuUhCG3Z0qeUdGoKyPfrV6u6gTW+lwgF+yT8=";
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
+-    hash = "sha256-SXoHnwk/hepSV5BIsmZvCXOPn5UfVKwbNZ4D9zSlaz0=";
++    hash = "sha256-OMx2E4Q1Pob73iqWo/sfYI14+IMW0cp/22wMUKcqQvg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+   nativeBuildInputs = [
