@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-language-server: 0.17.25 -> 0.17.30
-Date: Mon, 16 Feb 2026 20:26:14 +0000
-Message-ID: <491144.patch.fee5dd8cd9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <491144@nixpkgs.nixlore.dev>
-References: <491144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 26.01 -> 26.02
+Date: Mon, 16 Feb 2026 20:27:18 +0000
+Message-ID: <491145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491144/commits/fee5dd8cd9a2678db92c308b8b6c652b8068be22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491145
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svelte-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://mau.fi/blog/2026-02-mautrix-release/
+https://github.com/mautrix/whatsapp/releases/v0.2602.0
 
-diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-index 416f05b9b1b3..5a872714c66a 100644
---- a/pkgs/by-name/sv/svelte-language-server/package.nix
-+++ b/pkgs/by-name/sv/svelte-language-server/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-language-server";
--  version = "0.17.25";
-+  version = "0.17.30";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-language-server@${finalAttrs.version}";
--    hash = "sha256-N20OAIepguiPZ3EqAB/AUgx7VGrmywbLTXv/M6URbJk=";
-+    hash = "sha256-BuDWp+eC6IIKkZCzvGk62E1Kgecns4fciu3BquJ58zo=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-language-server..." ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pnpmWorkspaces
-       ;
-     fetcherVersion = 2;
--    hash = "sha256-J279yrHRyG6QyUedXmYwv6Kcuz/9pGwvu6dUELIFeu8=";
-+    hash = "sha256-v2X2WOEdrDwGO2q9IEjONpHeDFqVp3jGFYYjZ5uFLSE=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491145
+base-commit: 7acb77d117dc7ecadef95aaee7bd917482a9696c
