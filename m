@@ -1,12 +1,12 @@
-From: "Jack Rosenberg" <github@jackr.eu>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] fosrl-badger: init at 1.2.0
-Date: Mon, 16 Feb 2026 10:01:40 +0000
-Message-ID: <490985.patch.2d8d931c0919@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] nixos/pangolin: use new services.traefik.plugins option
+Date: Mon, 16 Feb 2026 10:01:41 +0000
+Message-ID: <490985.patch.5aa43c8d38fd@nixpkgs.nixlore.dev>
 In-Reply-To: <490985@nixpkgs.nixlore.dev>
 References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985/commits/2d8d931c091990df852ad3301d881a543285d859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985/commits/5aa43c8d38fdec29b42e9eff28a8a0afde20fdca
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/fo/fosrl-badger/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/fo/fosrl-badger/package.nix
+ nixos/modules/services/networking/pangolin.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/fo/fosrl-badger/package.nix b/pkgs/by-name/fo/fosrl-badger/package.nix
-new file mode 100644
-index 000000000000..705d4c949d7b
---- /dev/null
-+++ b/pkgs/by-name/fo/fosrl-badger/package.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  fetchTraefikPlugin,
-+}:
-+
-+fetchTraefikPlugin {
-+  plugin = "badger";
-+  owner = "fosrl";
-+  version = "1.2.0";
-+  hash = "sha256-j6XCWW0Z9ZWoE2CQP4oNoJ/V7jgizwsY629ZiyMxhfY=";
-+
-+  meta = {
-+    description = "Traefik plugin that handles authentication for Pangolin resources";
-+    homepage = "https://plugins.traefik.io/plugins/676da7c6eaa878daeef9c7e9/fossorial-badger";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      jackr
-+    ];
-+  };
-+}
+diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+index 69ca8bf72611..7fe4a95f9a3e 100644
+--- a/nixos/modules/services/networking/pangolin.nix
++++ b/nixos/modules/services/networking/pangolin.nix
+@@ -451,16 +451,12 @@ in
+ 
+     services.traefik = {
+       enable = true;
++      localPlugins = [ pkgs.fosrl-badger ];
+       install.settings = {
+         providers.http = {
+           endpoint = "http://localhost:${toString finalSettings.server.internal_port}/api/v1/traefik-config";
+           pollInterval = "5s";
+         };
+-        # TODO to change this once #437073 is merged.
+-        experimental.plugins.badger = {
+-          moduleName = "github.com/fosrl/badger";
+-          version = "v1.2.0";
+-        };
+         certificatesResolvers.letsencrypt.acme =
+           (
+             if finalSettings.domains.domain1.prefer_wildcard_cert then
