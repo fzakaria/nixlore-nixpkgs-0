@@ -1,15 +1,15 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoat-desktop: build from source, darwin support, 1.1.12 -> 1.2.0
-Date: Mon, 16 Feb 2026 15:27:13 +0000
-Message-ID: <489913.c3909082048@nixpkgs.nixlore.dev>
-In-Reply-To: <489913@nixpkgs.nixlore.dev>
-References: <489913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] applyPatches: to extendMkDerivation, fix meta.position [v2]
+Date: Mon, 16 Feb 2026 15:28:00 +0000
+Message-ID: <489874.merged.1771255680@nixpkgs.nixlore.dev>
+In-Reply-To: <489874@nixpkgs.nixlore.dev>
+References: <489874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489913#issuecomment-3909082048
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489874
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also both @heyimnova and @magistau have been inactive for 3+ months so they can safely be removed.
+Merged into master as c506fe33319d8fee13a723f79644cf1942a626e3.
