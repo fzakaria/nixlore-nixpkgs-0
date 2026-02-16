@@ -1,40 +1,35 @@
-From: "daskladas" <daskladas@users.noreply.github.com>
+From: "daskladas" <xvzrsm@tutanota.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixmate: 0.7.2 -> 0.7.3, add maintainer
-Date: Mon, 16 Feb 2026 17:26:16 +0000
-Message-ID: <491102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add daskladas
+Date: Mon, 16 Feb 2026 17:26:17 +0000
+Message-ID: <491102.patch.d7e5c70d7006@nixpkgs.nixlore.dev>
+In-Reply-To: <491102@nixpkgs.nixlore.dev>
+References: <491102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491102/commits/d7e5c70d700625af6fd532b535bb9d5b5a6f9811
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update nixmate from 0.7.2 to 0.7.3 and add myself as maintainer.
-
-Changes in 0.7.3:
-- Fix rebuild timer not stopping after build completion
-- Cap rebuild history at 100 entries
-- Add flake update toggle in Rebuild Dashboard
-- Add custom NixOS config path setting
-
-Changelog: https://github.com/daskladas/nixmate/blob/main/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests
-  - [ ] Tests in lib/tests or pkgs/test
-- [ ] Ran nixpkgs-review on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [ ] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491102
-base-commit: 380e22c4135c89657c021107c33632c80a45acf9
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 647f9e332860..dabece323ffa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5991,6 +5991,12 @@
+     githubId = 7589338;
+     name = "Daniel Șerbănescu";
+   };
++  daskladas = {
++    email = "xvzrsm@tutanota.de";
++    github = "daskladas";
++    githubId = 155686186;
++    name = "Eric Heinemann";
++  };
+   daspk04 = {
+     email = "dpratyush.k@gmail.com";
+     github = "daspk04";
