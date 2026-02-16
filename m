@@ -1,41 +1,24 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freenet: 01505 -> 01506
-Date: Mon, 16 Feb 2026 07:58:09 +0000
-Message-ID: <490959.patch.b147dd6f3d94@nixpkgs.nixlore.dev>
-In-Reply-To: <490959@nixpkgs.nixlore.dev>
-References: <490959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] llvmPackages_git: 23.0.0-unstable-2026-02-01 -> 23.0.0-unstable-2026-02-15
+Date: Mon, 16 Feb 2026 08:00:33 +0000
+Message-ID: <490960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490959/commits/b147dd6f3d94fee12578e9949f5e87cb2f7f5f23
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hyphanet/fred/releases/tag/build01506
+Bot-based backport to `release-25.11`, triggered by a label in #488577.
 
-Diff: https://github.com/hyphanet/fred/compare/build01505...build01506
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/fr/freenet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freenet/package.nix b/pkgs/by-name/fr/freenet/package.nix
-index 5b09efaafd89..c63e58b7fe6d 100644
---- a/pkgs/by-name/fr/freenet/package.nix
-+++ b/pkgs/by-name/fr/freenet/package.nix
-@@ -36,13 +36,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "freenet";
--  version = "01505";
-+  version = "01506";
- 
-   src = fetchFromGitHub {
-     owner = "hyphanet";
-     repo = "fred";
-     tag = "build${version}";
--    hash = "sha256-0ffYQ+8hZqFLjMk6A2rapKZsz/lZNpbG6K0wDqBSdY8=";
-+    hash = "sha256-MmI/e/Sh4WeSSw2//xpmJtF5/oC9+eauXnTMLuojb2A=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/490960
+base-commit: 332d785a5f9995f3e91e87184136f5b2d6482b5b
