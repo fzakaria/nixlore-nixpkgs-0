@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlogue: 0.7.0 -> 0.8.0
-Date: Mon, 16 Feb 2026 07:48:26 +0000
-Message-ID: <490958.patch.b624485bbcf5@nixpkgs.nixlore.dev>
-In-Reply-To: <490958@nixpkgs.nixlore.dev>
-References: <490958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bigsay: init at 0.1.0
+Date: Mon, 16 Feb 2026 07:48:56 +0000
+Message-ID: <490567.c3906936920@nixpkgs.nixlore.dev>
+In-Reply-To: <490567@nixpkgs.nixlore.dev>
+References: <490567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490958/commits/b624485bbcf560975f60c4793e5857965c375de1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490567#issuecomment-3906936920
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlogue/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitlogue/package.nix b/pkgs/by-name/gi/gitlogue/package.nix
-index 3c615d5082f3..c8ba34d49a80 100644
---- a/pkgs/by-name/gi/gitlogue/package.nix
-+++ b/pkgs/by-name/gi/gitlogue/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitlogue";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "unhappychoice";
-     repo = "gitlogue";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mZ2A6274Ujpo5rTewFaMUslZhLCKJ2iw43J8X3vuBBI=";
-+    hash = "sha256-T9QhPWT6w6Ezdl33mPb24UB38ApZdY/JlFMWYJZw+gA=";
-   };
- 
--  cargoHash = "sha256-MueaRVomOiQsPSOnHpB/k9a8fNpKpFRilAXgIkVxZ94=";
-+  cargoHash = "sha256-7MQOf/BQ5dDR7iIOKjyKah7CJuZN4OZm+CcHso7FecI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490567`
+Commit: [`55c00be4fc7c5dd98991c45b6a2cac9cf73e2124`](https://github.com/NixOS/nixpkgs/commit/55c00be4fc7c5dd98991c45b6a2cac9cf73e2124) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55c00be4fc7c5dd98991c45b6a2cac9cf73e2124..pull/490567/head))
+Merge: [`9d132413b4713a7fc63ffab945e2d965ace90365`](https://github.com/NixOS/nixpkgs/commit/9d132413b4713a7fc63ffab945e2d965ace90365)
+
+Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/22054206295
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bigsay
+- bigsay.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bigsay
+- bigsay.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- bigsay
+- bigsay.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- bigsay
+- bigsay.dist
