@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lomenzel" <lomenzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inetutils: build failure
-Date: Mon, 16 Feb 2026 12:51:38 +0000
-Message-ID: <488689.c3908341032@nixpkgs.nixlore.dev>
-In-Reply-To: <488689@nixpkgs.nixlore.dev>
-References: <488689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbc: 2.1 -> 2.2
+Date: Mon, 16 Feb 2026 13:05:14 +0000
+Message-ID: <488706.c3908400006@nixpkgs.nixlore.dev>
+In-Reply-To: <488706@nixpkgs.nixlore.dev>
+References: <488706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689#issuecomment-3908341032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488706#issuecomment-3908400006
+X-GitHub-Login: lomenzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-stable-branch/75389/1
+upstream changelog: https://git.kernel.org/pub/scm/bluetooth/sbc.git/tree/ChangeLog
+seems that they dont list breaking changes, only compiling issue fixes
