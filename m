@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.2.4 -> 2026.2.11
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-cm-push: 0.11.0 -> 0.11.1
 Date: Mon, 16 Feb 2026 22:48:29 +0000
-Message-ID: <490647.c3910822420@nixpkgs.nixlore.dev>
-In-Reply-To: <490647@nixpkgs.nixlore.dev>
-References: <490647@nixpkgs.nixlore.dev>
+Message-ID: <490952.r3810806167@nixpkgs.nixlore.dev>
+In-Reply-To: <490952@nixpkgs.nixlore.dev>
+References: <490952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490647#issuecomment-3910822420
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490952#pullrequestreview-3810806167
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-490647-to-release-25.11 origin/release-25.11
-cd .worktree/backport-490647-to-release-25.11
-git switch --create backport-490647-to-release-25.11
-git cherry-pick -x 6dd78c6a2e89e5863f12cb111f10feda2c70e8ae
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
