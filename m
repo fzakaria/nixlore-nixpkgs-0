@@ -1,28 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitrise: 2.37.0 -> 2.38.0
-Date: Mon, 16 Feb 2026 11:24:39 +0000
-Message-ID: <490864.c3907935829@nixpkgs.nixlore.dev>
-In-Reply-To: <490864@nixpkgs.nixlore.dev>
-References: <490864@nixpkgs.nixlore.dev>
+Subject: Tracking issue for zlib
+Date: Mon, 16 Feb 2026 11:25:22 +0000
+Message-ID: <490999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490864#issuecomment-3907935829
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofalvai wants to merge this PR.
+I noticed all of a sudden that zlib has several issues and open PRs, so I thought I'd list in a new issue all the PRs and issues with it, so we'll all be a bit more coordinated:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ofalvai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ofalvai is a maintainer of all touched packages.
+- [x] https://github.com/NixOS/nixpkgs/pull/490608
+- [ ] https://github.com/NixOS/nixpkgs/pull/428871
+- [x] #480369 (reverted in #491075)
+- [ ] https://github.com/NixOS/nixpkgs/pull/366922
+- [ ] https://github.com/NixOS/nixpkgs/issues/66658
+- [x] https://github.com/NixOS/nixpkgs/pull/66490
+- [ ] https://github.com/madler/zlib/pull/394
+- [x] https://github.com/NixOS/nixpkgs/pull/491464
+- [ ] https://github.com/NixOS/nixpkgs/pull/491862
+- [ ] #263750
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+CC:
+
+- @acid-bong
+- @alexfmpe
+- @andrew-d
+- @doronbehar
+- @emilazy
+- @Ericson2314
+- @GaetanLepage
+- @getchoo
+- @greg-hellings
+- @h0nIg
+- @LordGrimmauld
+- @marcin-serwin
+- @matthewbauer
+- @Necoro
+- @nh2
+- @rhelmot
+- @RossSmyth
+- @SuperSandro2000
+
+Here are the questions I thought of:
+
+- I too think the static/shared topic is a mess, and I think it is upstream's fault. However I did find 1 package in Nixpkgs that relies on the existence of a `libz.so` and `libz.a`, where the existence of the latter in a separate output makes the closure penalty of it to the rest of Nixpkgs as less severe as possible. The details of this package are described here: https://github.com/NixOS/nixpkgs/pull/490632
+- Maybe we should never the less locally include @Ericson2314 's upstream patch  https://github.com/madler/zlib/pull/394 ?
+- Maybe it would be nice to add `passthru.tests` that will test zlib properly cross builds to many host platforms, including windows-alike? This way @greg-hellings @getchoo and @alexfmpe will be less worry of breakages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490999
