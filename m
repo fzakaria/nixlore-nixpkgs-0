@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: remove 'password=' from secretsFile placeholder
-Date: Mon, 16 Feb 2026 18:06:24 +0000
-Message-ID: <486850.merged.1771265184@nixpkgs.nixlore.dev>
-In-Reply-To: <486850@nixpkgs.nixlore.dev>
-References: <486850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clr-loader: 0.2.7 -> 0.2.10 + it and pythonnet to use .NET SDK 10
+Date: Mon, 16 Feb 2026 18:36:58 +0000
+Message-ID: <486605.c3909979923@nixpkgs.nixlore.dev>
+In-Reply-To: <486605@nixpkgs.nixlore.dev>
+References: <486605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486850
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486605#issuecomment-3909979923
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fdf16f322628840c0de27a6c418a836eeb5e522.
+Was 3.14 added to unstable since the original PR a couple of weeks ago? If so, that might be the cause. Python.NET [does not support 3.14 yet](https://github.com/pythonnet/pythonnet/issues/2610)
