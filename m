@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.19.0 -> 2.25.0
-Date: Mon, 16 Feb 2026 21:43:30 +0000
-Message-ID: <491020.merged.1771278210@nixpkgs.nixlore.dev>
-In-Reply-To: <491020@nixpkgs.nixlore.dev>
-References: <491020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tclPackages_9_0.expect: init at 5.45.4
+Date: Mon, 16 Feb 2026 21:44:47 +0000
+Message-ID: <490930.r3810592380@nixpkgs.nixlore.dev>
+In-Reply-To: <490930@nixpkgs.nixlore.dev>
+References: <490930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491020
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490930#pullrequestreview-3810592380
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c206748d613ebdb18f0de5618036e8592845a56.
+Sorry but I don't think I could review this amount of code any time soon. Is there a reason why we can't use [the BAWT fork](https://www.tcl3d.org/bawt/download.html#packages) as [OpenMandriva does](https://github.com/OpenMandrivaAssociation/expect)? Have you considered collaborating with the BAWT and OpenMandriva people to push for a more official release? [Here's a relevant thread](https://sourceforge.net/p/expect/bugs/107/).
+
+Also was a LLM involved in producing this PR?
