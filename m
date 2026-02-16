@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-02-06 -> 0-unstable-2026-02-16
-Date: Mon, 16 Feb 2026 20:22:39 +0000
-Message-ID: <491057.c3910383212@nixpkgs.nixlore.dev>
-In-Reply-To: <491057@nixpkgs.nixlore.dev>
-References: <491057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
+Date: Mon, 16 Feb 2026 20:23:32 +0000
+Message-ID: <491124.c3910385741@nixpkgs.nixlore.dev>
+In-Reply-To: <491124@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491057#issuecomment-3910383212
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3910385741
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-491057-to-release-25.11 origin/release-25.11
-cd .worktree/backport-491057-to-release-25.11
-git switch --create backport-491057-to-release-25.11
-git cherry-pick -x 342e1fcd6110a17675d0de6fe742caa2cc64bf1e
-```
+How come it builds fine locally but not on github actions via [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha) ?
