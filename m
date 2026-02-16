@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202602151 -> 0.1.202602161
-Date: Mon, 16 Feb 2026 23:22:14 +0000
-Message-ID: <490998.merged.1771284134@nixpkgs.nixlore.dev>
-In-Reply-To: <490998@nixpkgs.nixlore.dev>
-References: <490998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.whisperx: 3.7.6 -> 3.8.1
+Date: Mon, 16 Feb 2026 23:31:22 +0000
+Message-ID: <491025.c3910983020@nixpkgs.nixlore.dev>
+In-Reply-To: <491025@nixpkgs.nixlore.dev>
+References: <491025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490998
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491025#issuecomment-3910983020
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 520ffa8a08d763dab8a2d364551500d6e060e44a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491025`
+Commit: `4ad456f1cfdeff671be7417f6d1f0b02c1f4de71`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
