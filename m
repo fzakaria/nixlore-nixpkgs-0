@@ -1,27 +1,90 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openskills: init at 1.5.0
-Date: Mon, 16 Feb 2026 19:24:23 +0000
-Message-ID: <491121.rc2813783673@nixpkgs.nixlore.dev>
-In-Reply-To: <491121.patch.3c0b886105f4@nixpkgs.nixlore.dev>
-References: <491121@nixpkgs.nixlore.dev> <491121.patch.3c0b886105f4@nixpkgs.nixlore.dev>
+Subject: xcircuit: fails to start TK window properly
+Date: Mon, 16 Feb 2026 19:25:03 +0000
+Message-ID: <491122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491121#discussion_r2813783673
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491122
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openskills/package.nix b/pkgs/by-name/op/openskills/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  meta = {
-> +    description = "A command-line tool for validating and enforcing best practices in Docker Compose files";
-> +    longDescription = ''
-> +      Docker Compose Linter (DCLint) is a utility designed to analyze,
-> +      validate and fix Docker Compose files. It helps identify errors,
-> +      style violations, and potential issues, ensuring your configurations are robust,
-> +      maintainable, and free from common pitfalls.
-> +    '';
+### Nixpkgs version
 
-The description and longDescription fields appear to be incorrect for this package. They describe "Docker Compose Linter (DCLint)" which is a tool for validating Docker Compose files, but the package name is "openskills" and it's sourced from the repository "numman-ali/openskills". The description needs to accurately reflect what the openskills tool actually does, not describe an unrelated Docker Compose linting tool.
+- Stable (25.11)
+
+### Describe the bug
+
+Running xcircuit leads to the following error message in the TK console: 
+```
+error in slave eval:
+value(s) for the -zoom option must be positive
+```
+
+The xcircuit window appears to spawn, but is not responsive to hotkeys.  Trying to click any button results in a SIGSEGV:
+
+```
+fish: Job 1, 'xcircuit' terminated by signal SIGSEGV (Address boundary error)
+```
+
+### Steps to reproduce
+
+```
+nix run github:nixos/nixpkgs/nixos-25.11#xcircuit
+```
+
+### Expected behaviour
+
+xcircuit starts the TK window which can be interacted with normally
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Disabled my custom `.xcircuitrc` (which just loads my libraries).  
+Running on Gnome.  
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.65, NixOS, 25.11 (Xantusia), 25.11.20260128.fa83fd8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/vl17kg85iryyjyf114vkqzskn7s9d5x5-source`
+
+### Notify maintainers
+
+@john-shaffer 
+@spacefrogg 
+@thoughtpolice 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/491122
