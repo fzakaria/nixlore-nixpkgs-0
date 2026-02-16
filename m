@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: 1.3.1 -> 1.3.1.2
-Date: Mon, 16 Feb 2026 15:14:44 +0000
-Message-ID: <480369.c3909017933@nixpkgs.nixlore.dev>
-In-Reply-To: <480369@nixpkgs.nixlore.dev>
-References: <480369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darkice: 1.5 -> 1.6
+Date: Mon, 16 Feb 2026 16:14:34 +0000
+Message-ID: <480307.c3909333124@nixpkgs.nixlore.dev>
+In-Reply-To: <480307@nixpkgs.nixlore.dev>
+References: <480307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480369#issuecomment-3909017933
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480307#issuecomment-3909333124
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert in https://github.com/NixOS/nixpkgs/pull/491075
+Also tested manually again what is needed to merge this?
