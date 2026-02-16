@@ -1,90 +1,38 @@
-From: "N4CH723HR3R" <n4ch7@n3831.net>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/autoLuks: remove unneeded file
-Date: Mon, 16 Feb 2026 10:05:07 +0000
-Message-ID: <490986.patch.9438f6b391df@nixpkgs.nixlore.dev>
-In-Reply-To: <490986@nixpkgs.nixlore.dev>
-References: <490986@nixpkgs.nixlore.dev>
+Subject: Tests fail in sandboxed environments due to DefaultBinaryChecker requiring real binaries in PATH
+Date: Mon, 16 Feb 2026 10:10:15 +0000
+Message-ID: <490987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490986/commits/9438f6b391df45f537c5420748059252c1463762
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490987
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/nixops-autoluks.nix | 52 --------------------------
- nixos/modules/module-list.nix          |  1 -
- 2 files changed, 53 deletions(-)
- delete mode 100644 nixos/modules/misc/nixops-autoluks.nix
+## Problem
 
-diff --git a/nixos/modules/misc/nixops-autoluks.nix b/nixos/modules/misc/nixops-autoluks.nix
-deleted file mode 100644
-index 953fea7f38bc..000000000000
---- a/nixos/modules/misc/nixops-autoluks.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  config,
--  options,
--  lib,
--  ...
--}:
--let
--  path = [
--    "deployment"
--    "autoLuks"
--  ];
--  hasAutoLuksConfig = lib.hasAttrByPath path config && (lib.attrByPath path { } config) != { };
--
--  inherit (config.nixops) enableDeprecatedAutoLuks;
--in
--{
--  options.nixops.enableDeprecatedAutoLuks = lib.mkEnableOption "the deprecated NixOps AutoLuks module";
--
--  config = {
--    assertions = [
--      {
--        assertion = if hasAutoLuksConfig then hasAutoLuksConfig && enableDeprecatedAutoLuks else true;
--        message = ''
--          ⚠️  !!! WARNING !!! ⚠️
--
--            NixOps autoLuks is deprecated. The feature was never widely used and the maintenance did outgrow the benefit.
--            If you still want to use the module:
--              a) Please raise your voice in the issue tracking usage of the module:
--                 https://github.com/NixOS/nixpkgs/issues/62211
--              b) make sure you set the `_netdev` option for each of the file
--                 systems referring to block devices provided by the autoLuks module.
--
--                 ⚠️ If you do not set the option your system will not boot anymore! ⚠️
--
--                  {
--                    fileSystems."/secret" = { options = [ "_netdev" ]; };
--                  }
--
--              b) set the option >nixops.enableDeprecatedAutoLuks = true< to remove this error.
--
--
--            For more details read through the following resources:
--              - https://github.com/NixOS/nixops/pull/1156
--              - https://github.com/NixOS/nixpkgs/issues/47550
--              - https://github.com/NixOS/nixpkgs/issues/62211
--              - https://github.com/NixOS/nixpkgs/pull/61321
--        '';
--      }
--    ];
--  };
--
--}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9d81f8a6b674..928e9bd6eac5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -153,7 +153,6 @@
-   ./misc/man-db.nix
-   ./misc/mandoc.nix
-   ./misc/meta.nix
--  ./misc/nixops-autoluks.nix
-   ./misc/nixpkgs-flake.nix
-   ./misc/nixpkgs.nix
-   ./misc/passthru.nix
+Several tests in `src/lib.rs` fail when run in sandboxed build environments (e.g., Nix build sandbox) because `read_config_from_reader` uses `DefaultBinaryChecker` to verify that binaries referenced in test config fixtures actually exist in `$PATH`.
+
+The affected tests all use `binary: firefox` in their YAML config fixtures:
+
+- `test_read_config_from_reader`
+- `test_addons_config_parsing`
+- `test_config_without_general_section`
+- `test_general_config_parsing`
+- `test_partial_general_config`
+
+Since `firefox` is not available in sandboxed environments, `find_binary("firefox")` returns `false`, `is_valid_config` filters out the entry, and the assertions on `parsed_config.entries.len()` fail (e.g., expect 1, get 0).
+
+## Suggestion
+
+These tests are testing config *parsing* logic, not binary discovery. They could use a `MockBinaryChecker` (which already exists in the test module for other tests) instead of `DefaultBinaryChecker`, so they don't depend on the host system's PATH.
+
+Alternatively, the test fixtures could reference a binary that's guaranteed to exist in any environment (e.g., `sh` or `true`).
+
+## Workaround
+
+In the [nixpkgs package](https://github.com/NixOS/nixpkgs/pull/490134), we work around this by creating a stub `firefox` binary in `$TMPDIR` and adding it to `$PATH` during `preCheck`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/490987
