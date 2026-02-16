@@ -1,46 +1,27 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: replace `lib.trivial.release` with hardcode version
-Date: Mon, 16 Feb 2026 09:17:12 +0000
-Message-ID: <490979.patch.23d4bff98d9d@nixpkgs.nixlore.dev>
-In-Reply-To: <490979@nixpkgs.nixlore.dev>
-References: <490979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] entire: init at 0.4.4
+Date: Mon, 16 Feb 2026 09:19:56 +0000
+Message-ID: <490977.rc2811399141@nixpkgs.nixlore.dev>
+In-Reply-To: <490977.r3807467263@nixpkgs.nixlore.dev>
+References: <490977@nixpkgs.nixlore.dev> <490977.r3807467263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490979/commits/23d4bff98d9d114cac5c9ea6f174f10723a8fbb0
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#discussion_r2811399141
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using `lib.trivial.release` here means we would need to do part of our release cycle in staging we do not want to do that so lets just hardcode it at "0" for now.
----
- pkgs/build-support/trivial-builders/default.nix | 2 +-
- pkgs/stdenv/generic/default.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/en/entire-cli/package.nix b/pkgs/by-name/en/entire-cli/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pname = "entire-cli";
+> +  version = "0.4.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "entireio";
+> +    repo = "cli";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Vg0ktRsLooLBqixTyWtAwOnt7lO6RMNcnrOAwtE6U78=";
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 4c7a35e15bb6..0a437fcb8854 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -714,7 +714,7 @@ rec {
-           # turn off __structuredAttrs to unbreak substituteAll
-           __structuredAttrs = false;
-           pname = name;
--          version = lib.trivial.release + "pre-git";
-+          version = "0";
-           inherit meta;
-           inherit depsTargetTargetPropagated;
-           inherit propagatedBuildInputs;
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 74c64f080c2d..3bb4e1c8db9e 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -5,7 +5,7 @@ let
-     argsStdenv@{
-       name ? "stdenv",
-       pname ? name,
--      version ? lib.trivial.release + "pre-git",
-+      version ? "0",
-       preHook ? "",
-       initialPath,
- 
+This is not the right hash, at least not for version 0.4.4 on github right now.
