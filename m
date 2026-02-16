@@ -1,46 +1,27 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: replace `lib.trivial.version` with `lib.trivial.release`
-Date: Mon, 16 Feb 2026 09:15:31 +0000
-Message-ID: <490978.patch.335f2be3c58c@nixpkgs.nixlore.dev>
-In-Reply-To: <490978@nixpkgs.nixlore.dev>
-References: <490978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] entire: init at 0.4.4
+Date: Mon, 16 Feb 2026 09:17:10 +0000
+Message-ID: <490977.rc2811388072@nixpkgs.nixlore.dev>
+In-Reply-To: <490977.r3807467263@nixpkgs.nixlore.dev>
+References: <490977@nixpkgs.nixlore.dev> <490977.r3807467263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490978/commits/335f2be3c58c3f4fdee380b3a97658c27bcfc9db
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#discussion_r2811388072
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-includes a fix that will be reverted in staging
----
- pkgs/build-support/trivial-builders/default.nix | 2 +-
- pkgs/stdenv/generic/default.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/en/entire-cli/package.nix b/pkgs/by-name/en/entire-cli/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "entireio";
+> +    repo = "cli";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Vg0ktRsLooLBqixTyWtAwOnt7lO6RMNcnrOAwtE6U78=";
+> +  };
+> +
+> +  vendorHash = lib.fakeHash;
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 36da837f31cf..2df2c74c47a9 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -774,7 +774,7 @@ rec {
-           # turn off __structuredAttrs to unbreak substituteAll
-           __structuredAttrs = false;
-           pname = name;
--          inherit (lib.trivial) version;
-+          version = lib.trivial.release + "pre-git";
-           inherit meta;
-           inherit depsTargetTargetPropagated;
-           inherit propagatedBuildInputs;
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 1843c2507c85..74c64f080c2d 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -5,7 +5,7 @@ let
-     argsStdenv@{
-       name ? "stdenv",
-       pname ? name,
--      version ? lib.trivial.version,
-+      version ? lib.trivial.release + "pre-git",
-       preHook ? "",
-       initialPath,
- 
+This needs to be replaced with the actual vendor hash. You should get an error when trying to build this where it will tell you the actual hash.
