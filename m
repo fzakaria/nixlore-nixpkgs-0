@@ -1,48 +1,50 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sizelint: 0.1.3 -> 0.1.4
-Date: Mon, 16 Feb 2026 17:47:53 +0000
-Message-ID: <491108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sizelint: 0.1.3 -> 0.1.4
+Date: Mon, 16 Feb 2026 17:47:54 +0000
+Message-ID: <491108.patch.9b3330bf09d7@nixpkgs.nixlore.dev>
+In-Reply-To: <491108@nixpkgs.nixlore.dev>
+References: <491108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491108/commits/9b3330bf09d708edcb4c8afad7155072918d6cd1
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/a-kenji/sizelint/releases/tag/v0.1.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491108
-base-commit: b8c637e4c4ec28b9f730279a30e406c0127c3ced
+ pkgs/by-name/si/sizelint/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/sizelint/package.nix b/pkgs/by-name/si/sizelint/package.nix
+index a0f0b1152951..f42f6c1c7b21 100644
+--- a/pkgs/by-name/si/sizelint/package.nix
++++ b/pkgs/by-name/si/sizelint/package.nix
+@@ -2,20 +2,23 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  git,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sizelint";
+-  version = "0.1.3";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "a-kenji";
+     repo = "sizelint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-06RJrE0w1Xhj364dUUuYadxleX12mkB8yO+h1QLZhH0=";
++    hash = "sha256-1k1+7fVWhflEKyhOlb7kMn2xqeAM6Y5N9uHtOJvVn4A=";
+   };
+ 
+-  cargoHash = "sha256-1kg1xfgzqrbZvazRavM4aW7oyRei9jKW0a+a6z2HLnc=";
++  nativeCheckInputs = [ git ];
++
++  cargoHash = "sha256-Z+pmlp/0LlKfc4QLosePw7TdLFYe6AnAVOJSw2DzlfI=";
+ 
+   meta = {
+     description = "Lint your file tree based on file sizes";
