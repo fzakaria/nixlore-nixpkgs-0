@@ -1,15 +1,15 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-post-build-hook-queue: init at 1.1.0
-Date: Mon, 16 Feb 2026 05:49:58 +0000
-Message-ID: <490792.c3906576970@nixpkgs.nixlore.dev>
-In-Reply-To: <490792@nixpkgs.nixlore.dev>
-References: <490792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smfh: 1.3 -> 1.4
+Date: Mon, 16 Feb 2026 05:54:24 +0000
+Message-ID: <490933.merged.1771221264@nixpkgs.nixlore.dev>
+In-Reply-To: <490933@nixpkgs.nixlore.dev>
+References: <490933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490792#issuecomment-3906576970
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If DynamicUser = true works, it would allow for the elimination of the entire user and group configuration, as systemd would then dynamically allocate the user and group.
+Merged into master as 622f4ae16329deba6c9606e34151ad10f3941de7.
