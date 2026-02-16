@@ -1,15 +1,27 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] reaction: 2.2.1 -> 2.3.0; reaction-plugins: init
-Date: Mon, 16 Feb 2026 15:52:10 +0000
-Message-ID: <490062.c3909220366@nixpkgs.nixlore.dev>
-In-Reply-To: <490062@nixpkgs.nixlore.dev>
-References: <490062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnx-asr: init at 0.10.2
+Date: Mon, 16 Feb 2026 16:26:27 +0000
+Message-ID: <490362.rc2813224140@nixpkgs.nixlore.dev>
+In-Reply-To: <490362.rc2812872756@nixpkgs.nixlore.dev>
+References: <490362@nixpkgs.nixlore.dev> <490362.rc2812872756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490062#issuecomment-3909220366
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490362#discussion_r2813224140
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! I suggest merging the last 3 commits in one commit and edit the commit message, see the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions).
+> diff --git a/pkgs/development/python-modules/onnx-asr/default.nix b/pkgs/development/python-modules/onnx-asr/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  ];
+> +
+> +  dependencies = [
+> +    numpy
+> +    onnxruntime
+> +  ]
+> +  ++ lib.optionals (pythonOlder "3.11") [
+> +    typing-extensions
+
+Done
