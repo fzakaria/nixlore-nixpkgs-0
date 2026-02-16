@@ -1,23 +1,18 @@
 From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/n8n: package n8n runners and enable them in the module
-Date: Mon, 16 Feb 2026 13:59:49 +0000
-Message-ID: <485285.rc2812574825@nixpkgs.nixlore.dev>
-In-Reply-To: <485285.rc2801570309@nixpkgs.nixlore.dev>
-References: <485285@nixpkgs.nixlore.dev> <485285.rc2801570309@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 14:02:18 +0000
+Message-ID: <485285.c3908660670@nixpkgs.nixlore.dev>
+In-Reply-To: <485285@nixpkgs.nixlore.dev>
+References: <485285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485285#discussion_r2812574825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485285#issuecomment-3908660670
 X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
-> @@ -147,6 +313,10 @@ in
->          // lib.optionalAttrs (cfg.customNodes != [ ]) {
->            N8N_CUSTOM_EXTENSIONS = toString customNodesDir;
->          }
-> +        // lib.optionalAttrs anyRunnerEnabled {
-> +          N8N_RUNNERS_ENABLED = "true";
+@gepbird
+> I'm using your `container.nix`, can you give instructions on how to test this in the app? Possibly it's a user error, but this doesn't work for me, I didn't dive into the actual error:
 
-Hadn't seen that. Removed it.
+You can't just print, you need to return a list of dict for the python node. Here's a code that'll work for both js and python that you can put in your code node: `return [{1:1}]`
