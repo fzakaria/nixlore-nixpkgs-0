@@ -1,15 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ossim: init at 2.12.0
-Date: Mon, 16 Feb 2026 05:49:31 +0000
-Message-ID: <477774.merged.1771220971@nixpkgs.nixlore.dev>
-In-Reply-To: <477774@nixpkgs.nixlore.dev>
-References: <477774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] middledrag: init at 1.4.2.4
+Date: Mon, 16 Feb 2026 18:56:01 +0000
+Message-ID: <477963.rc2813708361@nixpkgs.nixlore.dev>
+In-Reply-To: <477963.patch.520deefe169c@nixpkgs.nixlore.dev>
+References: <477963@nixpkgs.nixlore.dev> <477963.patch.520deefe169c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477774
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477963#discussion_r2813708361
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 847db67e45195273413edaa987b55feeb18e0558.
+> diff --git a/pkgs/by-name/mi/middledrag/package.nix b/pkgs/by-name/mi/middledrag/package.nix
+
+```suggestion
+strictDeps = true;
+```
