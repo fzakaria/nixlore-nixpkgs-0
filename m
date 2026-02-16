@@ -1,42 +1,49 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
-Date: Mon, 16 Feb 2026 20:48:20 +0000
-Message-ID: <491148.c3910452970@nixpkgs.nixlore.dev>
-In-Reply-To: <491148@nixpkgs.nixlore.dev>
-References: <491148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mautrix-meta: 25.12 -> 26.05
+Date: Mon, 16 Feb 2026 20:51:34 +0000
+Message-ID: <491154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#issuecomment-3910452970
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491154
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#491148](https://github.com/NixOS/nixpkgs/pull/491148)
+https://mau.fi/blog/2026-02-mautrix-release/
+https://github.com/mautrix/meta/releases/v0.2602.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 491148`
-Commit: [`7484acebe6fb603d8dcf421b71cb6d5597f0b634`](https://github.com/NixOS/nixpkgs/commit/7484acebe6fb603d8dcf421b71cb6d5597f0b634) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7484acebe6fb603d8dcf421b71cb6d5597f0b634..pull/491148/head))
-Merge: [`d696e6b661a16da39fbd6c80369a0cda9f1ffccb`](https://github.com/NixOS/nixpkgs/commit/d696e6b661a16da39fbd6c80369a0cda9f1ffccb)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/22076950458
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- llr
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/491154
+base-commit: d27b151c585b0fbfe00a36608f5203e0851d73b0
