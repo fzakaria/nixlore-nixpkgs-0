@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] qdrant: apply patch for CVE-2026-25628
-Date: Mon, 16 Feb 2026 22:43:41 +0000
-Message-ID: <490841.r3810792923@nixpkgs.nixlore.dev>
-In-Reply-To: <490841@nixpkgs.nixlore.dev>
-References: <490841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rust-out-of-tree-module: 0-unstable-2025-03-10 -> 0-unstable-2025-11-12
+Date: Mon, 16 Feb 2026 22:43:47 +0000
+Message-ID: <490625.r3810793122@nixpkgs.nixlore.dev>
+In-Reply-To: <490625@nixpkgs.nixlore.dev>
+References: <490625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490841#pullrequestreview-3810792923
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490625#pullrequestreview-3810793122
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, `nixpkgs-reivew` happy, macos 14 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
