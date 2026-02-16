@@ -1,40 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-media-controls: 0.4.1 -> 0.5.0
-Date: Sun, 15 Feb 2026 13:08:33 +0000
-Message-ID: <445693.c3904421678@nixpkgs.nixlore.dev>
-In-Reply-To: <445693@nixpkgs.nixlore.dev>
-References: <445693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
+Date: Mon, 16 Feb 2026 22:25:46 +0000
+Message-ID: <445672.c3910757904@nixpkgs.nixlore.dev>
+In-Reply-To: <445672@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445693#issuecomment-3904421678
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#issuecomment-3910757904
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package fails to build since this was merged:
-```
--- Configuring done (2.5s)
-CMake Error at CMakeLists.txt:37 (target_link_libraries):
-  Target "media-controls" links to:
-
-    Qt::GuiPrivate
-
-  but the target was not found.  Possible reasons include:
-
-    * There is a typo in the target name.
-    * A find_package call is missing for an IMPORTED target.
-    * An ALIAS target is missing.
-
-
-
--- Generating done (0.0s)
-CMake Warning:
-  Manually-specified variables were not used by the project:
-
-    BUILD_TESTING
-    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-
-
-CMake Generate step failed.  Build files cannot be regenerated correctly.
-```
+`pkgsCross.ucrt64.haskell.packages.ghc912.th-orphans` builds as of #479902 
+`pkgsCross.raspberryPi.haskell.packages.ghc912.th-orphans` also builds, though 9.10 and 9.14 output LLVM errors
