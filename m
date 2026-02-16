@@ -1,48 +1,63 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "hensoko" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.waste_collection_schedule: jumomind fix encoding
-Date: Mon, 16 Feb 2026 11:54:16 +0000
-Message-ID: <491008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.waste_collection_schedule: fix jumomind with python3.13
+Date: Mon, 16 Feb 2026 11:54:17 +0000
+Message-ID: <491008.patch.2b0f2dad81ec@nixpkgs.nixlore.dev>
+In-Reply-To: <491008@nixpkgs.nixlore.dev>
+References: <491008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491008/commits/2b0f2dad81ec92bb47abf14354eecbe16d9887d4
 X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apply patch to disable encoding to workaround encoding bug in urllib3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491008
-base-commit: 91dd1b3f2d9c5cee4e82873b0586ed2ddd27db07
+ .../waste_collection_schedule/package.nix             | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+index 496225940afc..7611559caab3 100644
+--- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildHomeAssistantComponent,
++  fetchpatch,
+   fetchFromGitHub,
+   beautifulsoup4,
+   cloudscraper,
+@@ -9,8 +10,15 @@
+   lxml,
+   pycryptodome,
+   pypdf,
++  pymupdf,
+ }:
+ 
++let
++  fixEncodingPatch = fetchpatch {
++    url = "https://github.com/mampfes/hacs_waste_collection_schedule/commit/f5eb6f44ab40a1a14280ceb903f68195afb367d4.patch";
++    hash = "sha256-PmUb5MJpz6TttgUKeMZUmsD6ZQMO8+MVNI5pjQQYOQI=";
++  };
++in
+ buildHomeAssistantComponent rec {
+   owner = "mampfes";
+   domain = "waste_collection_schedule";
+@@ -23,6 +31,8 @@ buildHomeAssistantComponent rec {
+     hash = "sha256-+yt6kjUV+fqbOa7jj603XdGX7XtI8mXnCnmUjYFNA7c=";
+   };
+ 
++  patches = [ fixEncodingPatch ];
++
+   dependencies = [
+     beautifulsoup4
+     cloudscraper
+@@ -31,6 +41,7 @@ buildHomeAssistantComponent rec {
+     lxml
+     pycryptodome
+     pypdf
++    pymupdf
+   ];
+ 
+   meta = {
