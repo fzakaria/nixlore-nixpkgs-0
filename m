@@ -1,43 +1,49 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntpd-rs: 1.7.0 -> 1.7.1
-Date: Mon, 16 Feb 2026 04:53:49 +0000
-Message-ID: <490937.patch.745b6f0c23c0@nixpkgs.nixlore.dev>
-In-Reply-To: <490937@nixpkgs.nixlore.dev>
-References: <490937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] typescript-go: sync buildGoModule in updateScript, 0-unstable-2026-02-11 -> 0-unstable-2026-04-08
+Date: Mon, 16 Feb 2026 04:55:22 +0000
+Message-ID: <490934.c3906432150@nixpkgs.nixlore.dev>
+In-Reply-To: <490934@nixpkgs.nixlore.dev>
+References: <490934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490937/commits/745b6f0c23c008f45da7dbd5d2e67366cabf954e
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490934#issuecomment-3906432150
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pendulum-project/ntpd-rs/blob/v1.7.1/CHANGELOG.md
----
- pkgs/by-name/nt/ntpd-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
-index d902bb06c8bf..080cacb0f99f 100644
---- a/pkgs/by-name/nt/ntpd-rs/package.nix
-+++ b/pkgs/by-name/nt/ntpd-rs/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ntpd-rs";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "pendulum-project";
-     repo = "ntpd-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U6kuE5LdaKlpI48Jhwp5nrE3MSd8ISASufaO8Loz+ok=";
-+    hash = "sha256-gOt2X/tqtFrmxkTO/8UFwmyX0vPKHsTu+qe5AfqDtMk=";
-   };
- 
--  cargoHash = "sha256-eZ0wmi6StTAeuowJoDCNvr9oIHj8WFhC2ytR3ZosMIo=";
-+  cargoHash = "sha256-DXAy/K70sNhVOjDOd6G/juE7JgmewPzGHZDeXAOZ1+s=";
- 
-   nativeBuildInputs = [
-     pandoc
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490934`
+Commit: `b0791779c5a87fabc445c96bdaa71564077710ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
