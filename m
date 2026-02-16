@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inori: 0.2.5 -> 0.2.6
-Date: Mon, 16 Feb 2026 13:44:07 +0000
-Message-ID: <491038.patch.2d6853567c09@nixpkgs.nixlore.dev>
-In-Reply-To: <491038@nixpkgs.nixlore.dev>
-References: <491038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.marcusolsson-json-datasource: 1.3.25 -> 1.3.27
+Date: Mon, 16 Feb 2026 13:44:08 +0000
+Message-ID: <490972.r3808717898@nixpkgs.nixlore.dev>
+In-Reply-To: <490972@nixpkgs.nixlore.dev>
+References: <490972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491038/commits/2d6853567c0912c1776920996a68005d6ec21c18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490972#pullrequestreview-3808717898
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inori/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/in/inori/package.nix b/pkgs/by-name/in/inori/package.nix
-index 9323060780cc..7fb2f357f152 100644
---- a/pkgs/by-name/in/inori/package.nix
-+++ b/pkgs/by-name/in/inori/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "inori";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "eshrh";
-     repo = "inori";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w+UsG4CHdug6TITJLjhHsQeAhHenzDFnZLICDT0Z1UM=";
-+    hash = "sha256-U1fNLqJYtTJK0WZ0sO7DADVDRPSik5vuE78zGnJt15A=";
-   };
- 
--  cargoHash = "sha256-AvYNeWyitoi9hDqiy5hl/VM4LO8J2xmLgl0y8P4xYNA=";
-+  cargoHash = "sha256-EfRSFxu/F+ltkx3uQ353CRlMrZN4PbmFdcw7H9Tm3ss=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
