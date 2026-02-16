@@ -1,10 +1,12 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "zlib: 1.3.1.2"
-Date: Mon, 16 Feb 2026 15:14:11 +0000
-Message-ID: <491075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "zlib: 1.3.1.2"
+Date: Mon, 16 Feb 2026 15:14:12 +0000
+Message-ID: <491075.patch.78524d507463@nixpkgs.nixlore.dev>
+In-Reply-To: <491075@nixpkgs.nixlore.dev>
+References: <491075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491075/commits/78524d5074634662c4ff46ab5ab36980f4bf7276
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 This reverts commit 6613b0c517b58489a507c9ca5285f4d7cee4ad83.
 
-This tag is not meant to be packaged, see <https://github.com/madler/zlib/discussions/1128>.
+This tag is not meant to be packaged, see
+<https://github.com/madler/zlib/discussions/1128>.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491075
-base-commit: 53da6389e46c708c82264f02a1d113c16302d67b
+ pkgs/development/libraries/zlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 3915db7e7884..2329e91c87e7 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -24,7 +24,7 @@ assert splitStaticOutput -> static;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zlib";
+-  version = "1.3.1.2";
++  version = "1.3.1";
+ 
+   src =
+     let
+@@ -33,11 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchurl {
+       urls = [
+         # This URL works for 1.2.13 only; hopefully also for future releases.
+-        "https://github.com/madler/zlib/archive/refs/tags/v${version}.tar.gz"
++        "https://github.com/madler/zlib/releases/download/v${version}/zlib-${version}.tar.gz"
+         # Stable archive path, but captcha can be encountered, causing hash mismatch.
+         "https://www.zlib.net/fossils/zlib-${version}.tar.gz"
+       ];
+-      hash = "sha256-+/HIR2E2aT5sPx+ibm2MTyyLWlxENAwE3zSdrQLu0J4=";
++      hash = "sha256-mpOyt9/ax3zrpaVYpYDnRmfdb+3kWFuR7vtg8Dty3yM=";
+     };
+ 
+   postPatch =
