@@ -1,15 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] smfh: adopt by upstream team
-Date: Mon, 16 Feb 2026 12:59:04 +0000
-Message-ID: <491022.c3908373098@nixpkgs.nixlore.dev>
-In-Reply-To: <491022@nixpkgs.nixlore.dev>
-References: <491022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] build(deps): bump cachix/install-nix-action from 31.9.0 to 31.9.1
+Date: Mon, 16 Feb 2026 13:00:24 +0000
+Message-ID: <491026.r3808520484@nixpkgs.nixlore.dev>
+In-Reply-To: <491026@nixpkgs.nixlore.dev>
+References: <491026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491022#issuecomment-3908373098
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491026#pullrequestreview-3808520484
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
