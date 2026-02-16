@@ -1,40 +1,51 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apk-tools: 3.0.3 -> 3.0.4
-Date: Mon, 16 Feb 2026 18:19:42 +0000
-Message-ID: <491113.patch.6f26f7bd285f@nixpkgs.nixlore.dev>
-In-Reply-To: <491113@nixpkgs.nixlore.dev>
-References: <491113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blobtools: fix darwin build
+Date: Mon, 16 Feb 2026 18:22:24 +0000
+Message-ID: <491112.c3909923818@nixpkgs.nixlore.dev>
+In-Reply-To: <491112@nixpkgs.nixlore.dev>
+References: <491112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491113/commits/6f26f7bd285fa828cb0d9a6220960e23332895a4
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491112#issuecomment-3909923818
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.alpinelinux.org/alpine/apk-tools/-/compare/v3.0.3...v3.0.4
----
- pkgs/by-name/ap/apk-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apk-tools/package.nix b/pkgs/by-name/ap/apk-tools/package.nix
-index 25260a4e9ce7..2a802b5983e4 100644
---- a/pkgs/by-name/ap/apk-tools/package.nix
-+++ b/pkgs/by-name/ap/apk-tools/package.nix
-@@ -17,14 +17,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "apk-tools";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.alpinelinux.org";
-     owner = "alpine";
-     repo = "apk-tools";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-ydqJiLkz80TQGyf9m/l8HSXfoTAvi0av7LHETk1c0GI=";
-+    sha256 = "sha256-51lBWcUSILCJZNP6LaOGyERCosNWTuEne/+xX8xHLf0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491112`
+Commit: [`6608a9609f25bb4512078c58ee49e55878f974c3`](https://github.com/NixOS/nixpkgs/commit/6608a9609f25bb4512078c58ee49e55878f974c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6608a9609f25bb4512078c58ee49e55878f974c3..pull/491112/head))
+Merge: [`727e81c5aa3288860527689a6e24c6840ae14de9`](https://github.com/NixOS/nixpkgs/commit/727e81c5aa3288860527689a6e24c6840ae14de9)
+
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/22073462454
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blobtools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blobtools
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- blobtools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- blobtools
