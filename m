@@ -1,21 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-mgmt-resource-{deployments,deploymentscripts,deploymentstacks,templatespecs}: fix deleting leaf module `__init__.py`
-Date: Mon, 16 Feb 2026 10:48:46 +0000
-Message-ID: <490296.c3907762435@nixpkgs.nixlore.dev>
-In-Reply-To: <490296@nixpkgs.nixlore.dev>
-References: <490296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] treewide: move env variable(s) into env for structuredAttrs (H-J)
+Date: Mon, 16 Feb 2026 10:49:43 +0000
+Message-ID: <490081.r3807919236@nixpkgs.nixlore.dev>
+In-Reply-To: <490081@nixpkgs.nixlore.dev>
+References: <490081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490296#issuecomment-3907762435
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490081#pullrequestreview-3807919236
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is ok?
+Approved.
 
-Yes, but you could use the shell expansion syntax to minimize it a little:
+LGTM ! Thanks for replacing the `HOME = "$TMPDIR";` with a better alternative. I understand that this PR was not to change that, but since you were touching those lines, I believe it was the correct opportunity to fix them the right way.
 
-`azure-mgmt-resource-{deployments,deploymentscripts,deploymentstacks,templatespecs}: ...`
-
-Or just split into 4 commits, which is also fine.
+Reviewed-by: drupol <drupol@users.noreply.github.com>
