@@ -1,50 +1,65 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] staging-next: sbclPackages.cl-ana: drop patch (cherry-pick)
-Date: Mon, 16 Feb 2026 22:09:56 +0000
-Message-ID: <491186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbclPackages.cl-ana_dot_makeres: remove override for package deleted in Quicklisp update
+Date: Mon, 16 Feb 2026 22:09:57 +0000
+Message-ID: <491186.patch.88d32db64ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <491186@nixpkgs.nixlore.dev>
+References: <491186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491186/commits/88d32db64ab03c182f349860403c165f5458fe4c
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#491165 cherry-pick
-
-Evaluates `sbclPackages` (with allowBroken and without allowAliases)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The cl-ana_dot_makeres package was removed from imported.nix in
+131418601897 (lispPackages: update from quickisp-2026-01-01) on staging.
+The override added in bdd4fb5000 on master now references a
+nonexistent package, causing an eval failure on staging-next.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491186
-base-commit: 48c92b091bd558b1cbe81fbc9cb17e724c8b5281
+ .../patches/cl-ana-fix-type-error.patch       | 21 -------------------
+ pkgs/development/lisp-modules/ql.nix          |  3 ---
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/lisp-modules/patches/cl-ana-fix-type-error.patch
+
+diff --git a/pkgs/development/lisp-modules/patches/cl-ana-fix-type-error.patch b/pkgs/development/lisp-modules/patches/cl-ana-fix-type-error.patch
+deleted file mode 100644
+index de31a1255931..000000000000
+--- a/pkgs/development/lisp-modules/patches/cl-ana-fix-type-error.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-Fix type error in fixed-mem-cache for SBCL 2.6.0
+-
+-cache starts as nil and may be emptied by the loop, so (last cache)
+-can return nil. (setf (cdr nil) ...) is undefined behavior that
+-SBCL 2.6.0 now catches as a type conflict during compilation,
+-causing COMPILE-FILE-ERROR.
+-
+-Use nconc instead, which handles the nil case correctly.
+-
+-Upstream issue: https://github.com/ghollisjr/cl-ana/issues/48
+-
+---- a/makeres/makeres.lisp
+-+++ b/makeres/makeres.lisp
+-@@ -936,5 +936,5 @@
+-                    do (unload-target (pop cache))))
+-               (load-target id)
+--              (setf (cdr (last cache))
+--                    (list id)))))))))
+-+              (setf cache
+-+                    (nconc cache (list id))))))))))
+-
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+index 624c7a04cc34..39d41370ed11 100644
+--- a/pkgs/development/lisp-modules/ql.nix
++++ b/pkgs/development/lisp-modules/ql.nix
+@@ -191,9 +191,6 @@ let
+           "iolib/pathnames"
+         ];
+       });
+-      cl-ana_dot_makeres = super.cl-ana_dot_makeres.overrideLispAttrs (o: {
+-        patches = (o.patches or [ ]) ++ [ ./patches/cl-ana-fix-type-error.patch ];
+-      });
+       cl-ana_dot_hdf-cffi = super.cl-ana_dot_hdf-cffi.overrideLispAttrs (o: {
+         nativeBuildInputs = [ pkgs.hdf5 ];
+         nativeLibs = [ pkgs.hdf5 ];
