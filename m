@@ -1,39 +1,33 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] entire: init at 0.4.4
-Date: Mon, 16 Feb 2026 09:40:00 +0000
-Message-ID: <490977.rc2811501227@nixpkgs.nixlore.dev>
-In-Reply-To: <490977.rc2811399141@nixpkgs.nixlore.dev>
-References: <490977@nixpkgs.nixlore.dev> <490977.rc2811399141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rpi-lgpio: init at 0.6
+Date: Mon, 16 Feb 2026 09:40:10 +0000
+Message-ID: <490783.rc2811502044@nixpkgs.nixlore.dev>
+In-Reply-To: <490783.patch.ba50481881b4@nixpkgs.nixlore.dev>
+References: <490783@nixpkgs.nixlore.dev> <490783.patch.ba50481881b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#discussion_r2811501227
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490783#discussion_r2811502044
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/entire-cli/package.nix b/pkgs/by-name/en/entire-cli/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/python-modules/rpi-lgpio/default.nix b/pkgs/development/python-modules/rpi-lgpio/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  pname = "entire-cli";
-> +  version = "0.4.4";
+> +  doCheck = false;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "entireio";
-> +    repo = "cli";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Vg0ktRsLooLBqixTyWtAwOnt7lO6RMNcnrOAwtE6U78=";
+> +  meta = {
+> +    description = "Python module to control the GPIO on a Raspberry Pi";
+> +    homepage = "https://github.com/waveform80/rpi-lgpio";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = [ ];
 
-@returntoreality, thanks! I will fix them.
+You need to add yourself to `maintainers/maintainer-list.nix` right?
 
-```console
-$ nix-prefetch-github entireio cli --rev v0.4.4
-{
-    "owner": "entireio",
-    "repo": "cli",
-    "rev": "2f0ad9abc811e6e137f86ef0520008910151a35b",
-    "hash": "sha256-6/TsSmJ0z72Ta5ZihO06uV4Mik+fFpm8eCa7d5zlq24="
-}
+```suggestion
+    maintainers = with lib.maintainers; [
+      robertjakub
+    ];
 ```
-
-Fixed with [238b522](https://github.com/NixOS/nixpkgs/pull/490977/commits/238b522e1eb2601b45c471a171134b070e451562).
