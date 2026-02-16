@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeFaucheur0769" <LeFaucheur0769@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.qcoro: 0.12.0 -> 0.13.0
-Date: Mon, 16 Feb 2026 13:34:56 +0000
-Message-ID: <491035.patch.d5542bb7a516@nixpkgs.nixlore.dev>
-In-Reply-To: <491035@nixpkgs.nixlore.dev>
-References: <491035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustfetch: init at 0.2.0
+Date: Mon, 16 Feb 2026 13:37:05 +0000
+Message-ID: <491036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491035/commits/d5542bb7a516353bf4ba97b3b1f924b9751b27ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491036
+X-GitHub-Login: LeFaucheur0769
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qcoro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Maintainers
 
-diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
-index f4204439a36f..6cb3c0cfc87d 100644
---- a/pkgs/development/libraries/qcoro/default.nix
-+++ b/pkgs/development/libraries/qcoro/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qcoro";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "danvratil";
-     repo = "qcoro";
-     rev = "v${version}";
--    sha256 = "sha256-NF+va2pS2NJt4OE+yfN/jVnfkueBdjoyg2lQJhMRWe4=";
-+    sha256 = "sha256-+uArJ9wuq/Cu8/P81xktPLAs6GH13RFepqhdqOof0Jo=";
-   };
- 
-   outputs = [
+Added myself as a maintainer 
+
+## Rustfetch
+
+Added Rustfetch which is an alternative to fastfetch or neofetch written in rust to nixpkgs
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x]  Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491036
+base-commit: 8b598154e5785a74d8ad315b643d01fcc7aab965
