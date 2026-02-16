@@ -1,30 +1,19 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smllib: init at 1.7
-Date: Mon, 16 Feb 2026 00:52:39 +0000
-Message-ID: <490880.c3905860339@nixpkgs.nixlore.dev>
-In-Reply-To: <490880@nixpkgs.nixlore.dev>
-References: <490880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2ship2harkinian: move icon to spec-compliant location
+Date: Mon, 16 Feb 2026 00:53:54 +0000
+Message-ID: <490858.r3806058797@nixpkgs.nixlore.dev>
+In-Reply-To: <490858@nixpkgs.nixlore.dev>
+References: <490858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490880#issuecomment-3905860339
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490858#pullrequestreview-3806058797
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thanks
 
-Command: `nixpkgs-review pr 490880`
-Commit: `194276b02f166b3aa64121539cfd4f44ec18328c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.smllib
-- python313Packages.smllib.dist
-- python314Packages.smllib
-- python314Packages.smllib.dist
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
