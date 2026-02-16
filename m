@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "babeuh" <babeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.11.0 -> 1.12.1
-Date: Mon, 16 Feb 2026 15:37:21 +0000
-Message-ID: <489572.c3909134112@nixpkgs.nixlore.dev>
-In-Reply-To: <489572@nixpkgs.nixlore.dev>
-References: <489572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.3.0 -> 2.5.1
+Date: Mon, 16 Feb 2026 16:38:23 +0000
+Message-ID: <489893.r3809566550@nixpkgs.nixlore.dev>
+In-Reply-To: <489893@nixpkgs.nixlore.dev>
+References: <489893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489572#issuecomment-3909134112
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489893#pullrequestreview-3809566550
+X-GitHub-Login: babeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to: https://github.com/NixOS/nixpkgs/pull/410414
+Approved.
+
+Reviewed-by: babeuh <babeuh@users.noreply.github.com>
