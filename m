@@ -1,15 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spotify-player: 0.22.0 -> 0.22.1
-Date: Mon, 16 Feb 2026 12:48:22 +0000
-Message-ID: <490154.c3908326372@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 12:48:52 +0000
+Message-ID: <490154.c3908328602@nixpkgs.nixlore.dev>
 In-Reply-To: <490154@nixpkgs.nixlore.dev>
 References: <490154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490154#issuecomment-3908326372
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490154#issuecomment-3908328602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can of course backport this if you want. The breaking changes seem to be on Spotifys end, not on the players end, so this is completely fine :)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-490154-to-release-25.11 origin/release-25.11
+cd .worktree/backport-490154-to-release-25.11
+git switch --create backport-490154-to-release-25.11
+git cherry-pick -x 94b986eb351f3f2da0e06d0846b9ee7c8cf0eec2
+```
