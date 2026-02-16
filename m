@@ -1,31 +1,37 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-post-build-hook-queue: init at 1.1.0
-Date: Mon, 16 Feb 2026 06:31:25 +0000
-Message-ID: <490792.rc2810872743@nixpkgs.nixlore.dev>
-In-Reply-To: <490792.patch.02801b0c3aa6@nixpkgs.nixlore.dev>
-References: <490792@nixpkgs.nixlore.dev> <490792.patch.02801b0c3aa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.9 -> 3.0.0
+Date: Mon, 16 Feb 2026 06:32:38 +0000
+Message-ID: <490940.c3906701717@nixpkgs.nixlore.dev>
+In-Reply-To: <490940@nixpkgs.nixlore.dev>
+References: <490940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490792#discussion_r2810872743
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490940#issuecomment-3906701717
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/nix-post-build-hook-queue.nix b/nixos/modules/services/development/nix-post-build-hook-queue.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +        shell = pkgs.bashInteractive;
-> +      };
-> +      groups."${cfg.group}" = { };
-> +    };
-> +
-> +    nix.settings = {
-> +      trusted-users = [ cfg.user ];
-> +      post-build-hook = "${pkgs.nix-post-build-hook-queue}/bin/post-build-hook";
+## `nixpkgs-review` result
 
-```suggestion
-      post-build-hook = lib.getExe' pkgs.nix-post-build-hook-queue "post-build-hook";
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-im not sure if this is worth it 😂
+Command: `nixpkgs-review pr 490940`
+Commit: [`070fbbc9778c001f0c352d1bb8608a8cd59aacb9`](https://github.com/NixOS/nixpkgs/commit/070fbbc9778c001f0c352d1bb8608a8cd59aacb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/070fbbc9778c001f0c352d1bb8608a8cd59aacb9..pull/490940/head))
+Merge: [`ba955a7f07a5388716b4fcca976b18051d231193`](https://github.com/NixOS/nixpkgs/commit/ba955a7f07a5388716b4fcca976b18051d231193)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/22052245409
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splayer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splayer
