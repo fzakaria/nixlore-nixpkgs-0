@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visualvm: 2.2 -> 2.2.1
-Date: Mon, 16 Feb 2026 00:47:46 +0000
-Message-ID: <490885.patch.8889baab6923@nixpkgs.nixlore.dev>
-In-Reply-To: <490885@nixpkgs.nixlore.dev>
-References: <490885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smllib: init at 1.7
+Date: Mon, 16 Feb 2026 00:48:09 +0000
+Message-ID: <490880.c3905847020@nixpkgs.nixlore.dev>
+In-Reply-To: <490880@nixpkgs.nixlore.dev>
+References: <490880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490885/commits/8889baab69232e1da5529a00b8c220063acdf92d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490880#issuecomment-3905847020
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/visualvm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/visualvm/package.nix b/pkgs/by-name/vi/visualvm/package.nix
-index 67772e68ed9a..d0a368acf71e 100644
---- a/pkgs/by-name/vi/visualvm/package.nix
-+++ b/pkgs/by-name/vi/visualvm/package.nix
-@@ -8,14 +8,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.2";
-+  version = "2.2.1";
-   pname = "visualvm";
- 
-   src = fetchzip {
-     url = "https://github.com/visualvm/visualvm.src/releases/download/${finalAttrs.version}/visualvm_${
-       builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
-     }.zip";
--    sha256 = "sha256-xEqzSNM5Mkt9SQ+23Edb2NMN/o8koBjhQWTGuyZ/0m4=";
-+    sha256 = "sha256-4Ub14FKOp2toMMuIaWJZ2pvE34UJ4m++Psoh8KdCe2M=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490880`
+Commit: `194276b02f166b3aa64121539cfd4f44ec18328c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.smllib
+- python313Packages.smllib.dist
+- python314Packages.smllib
+- python314Packages.smllib.dist
