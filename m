@@ -1,31 +1,50 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos-containers: remove unnecessary _file using __curPos
-Date: Mon, 16 Feb 2026 21:16:07 +0000
-Message-ID: <491160.patch.04f9003b9807@nixpkgs.nixlore.dev>
-In-Reply-To: <491160@nixpkgs.nixlore.dev>
-References: <491160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-unwrapped: 147.0.3-2 -> 147.0.4-1
+Date: Mon, 16 Feb 2026 21:16:19 +0000
+Message-ID: <491161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491160/commits/04f9003b9807f88b8df3d3c8530b7d46ffdaf5c1
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491161
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module system's fallback is sufficient for this inline module.
----
- nixos/modules/virtualisation/nixos-containers.nix | 1 -
- 1 file changed, 1 deletion(-)
+Diff: https://codeberg.org/librewolf/source/compare/147.0.3-2...147.0.4-1
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index ad0121a48498..c04cc3c7ba47 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -564,7 +564,6 @@ in
-                           extraConfig =
-                             { options, ... }:
-                             {
--                              _file = "module at ${__curPos.file}:${toString __curPos.line}";
-                               config = {
-                                 nixpkgs =
-                                   if options.nixpkgs ? hostPlatform then
+Currently building the browser on `x86_64-linux`. I will mark this as ready for review once the build finishes successfully.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491161
+base-commit: 28b0c9a726c808030179c680756f9840172dc9d7
