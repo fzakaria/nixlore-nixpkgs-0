@@ -1,95 +1,117 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "iawaknahc" <iawaknahc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: fix build
-Date: Mon, 16 Feb 2026 11:30:15 +0000
-Message-ID: <490981.c3907962402@nixpkgs.nixlore.dev>
-In-Reply-To: <490981@nixpkgs.nixlore.dev>
-References: <490981@nixpkgs.nixlore.dev>
+Subject: nixos/bash: LS_COLORS should be respected if set
+Date: Mon, 16 Feb 2026 11:30:28 +0000
+Message-ID: <491002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490981#issuecomment-3907962402
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491002
+X-GitHub-Login: iawaknahc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`crystalline` also fails on 8908beaf744c2e4ac7eda1f2c182b931575faa09.
+### Nixpkgs version
 
-## `nixpkgs-review` result
+- Stable (25.11)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Describe the bug
 
-Command: `nixpkgs-review pr 490981`
-Commit: `b1a64efa0311db4342864da2c60f4536288d22d8`
+I would like to allow a connecting SSH client to set LS_COLORS so I have this configuration.
+
+```
+  services.openssh.enable = true;
+  services.openssh.settings = {
+    AcceptEnv = [ "LS_COLORS" ];
+  };
+```
+
+However, LS_COLORS does not appear to match the value in my local shell session. After some debugging, I found that `programs.bash.enableLsColors` and `programs.zsh.enableLsColors` are true by default. And they unconditionally call `eval "$(dircolors -b)"` as seen in https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/programs/bash/ls-colors.nix#L26 and https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/programs/zsh/zsh.nix#L281 This will override LS_COLORS set by the connecting SSH client.
+
+Now I settle with the following configuration to turn off enableLsColors.
+
+```
+  services.openssh.enable = true;
+  services.openssh.settings = {
+    AcceptEnv = [ "LS_COLORS" ];
+  };
+  programs.bash.enableLsColors = false;
+  programs.zsh.enableLsColors = false;
+```
+
+My question is, would it be a good idea to check LS_COLORS is defined before calling `eval "$(dircolors -b)"`?
+
+### Steps to reproduce
+
+1. Use the following configuration
+
+```
+  services.openssh.enable = true;
+  services.openssh.settings = {
+    AcceptEnv = [ "LS_COLORS" ];
+  };
+```
+
+2. Connect to this machine with a SSH client configured to send LS_COLORS
+3. Run `env` in the remote shell.
+4. Observe that LS_COLORS does not match the value in the local shell.
+
+### Expected behaviour
+
+LS_COLORS should not be set if it is set already.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Local machine
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.2.0, macOS 26.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/kmj38cwzv8d1lrfwvcamspq5rqldkf2i-source`
+
+Remote machine
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.68, NixOS, 26.05 (Yarara), 26.05.20260206.ae67888`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/kmj38cwzv8d1lrfwvcamspq5rqldkf2i-source`
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- crystalline
 
-  :white_check_mark: 37 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- ahk_x11
-- ameba
-- ameba-ls
-- amqpcat
-- blahaj
-- collision
-- coverage-reporter
-- crystal (crystal_1_19)
-- crystal.bin (crystal_1_19.bin)
-- crystal.lib (crystal_1_19.lib)
-- crystal2nix
-- crystal_1_14
-- crystal_1_14.bin
-- crystal_1_14.lib
-- crystal_1_15
-- crystal_1_15.bin
-- crystal_1_15.lib
-- crystal_1_16
-- crystal_1_16.bin
-- crystal_1_16.lib
-- crystal_1_17
-- crystal_1_17.bin
-- crystal_1_17.lib
-- crystal_1_18
-- crystal_1_18.bin
-- crystal_1_18.lib
-- gi-crystal
-- icr
-- invidious
-- kakoune-cr
-- lucky-cli
-- mint
-- oq
-- rtfm
-- shards
-- thicket
-- tmuxPlugins.fingers
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-crystalline
-<pre>Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Error: Could not find location of llvm-config. Please specify path in environment variable LLVM_CONFIG.
-Supported LLVM versions: 22 21.1 20.1 19.1 18.1 17 16 15 14 13 12 11.1 11 10 9 8
-Showing last frame. Use --error-trace for full trace.
-
-In /nix/store/z9yd2mk75a00b7vh74j81fmzvm6q8bqw-crystal-1.19.1-lib/crystal/llvm/lib_llvm.cr:20:44
-
- 20 | {% llvm_config = env(&quot;LLVM_CONFIG&quot;) || `sh #{__DIR__}/ext/find-llvm-config.sh`.stringify %}
-                                             ^
-Error: error executing command: sh /nix/store/z9yd2mk75a00b7vh74j81fmzvm6q8bqw-crystal-1.19.1-lib/crystal/llvm/ext/find-llvm-config.sh, got exit status 1
-[1/14] Parse
-[1/14] Parse
-[2/14] Semantic (top level)              </pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/491002
