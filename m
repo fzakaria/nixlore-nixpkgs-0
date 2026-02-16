@@ -1,29 +1,31 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] entire: init at 0.4.4
-Date: Mon, 16 Feb 2026 22:49:42 +0000
-Message-ID: <490977.r3810810452@nixpkgs.nixlore.dev>
-In-Reply-To: <490977@nixpkgs.nixlore.dev>
-References: <490977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-tool: 4.1.7 -> 4.1.8
+Date: Mon, 16 Feb 2026 22:50:20 +0000
+Message-ID: <490943.c3910828000@nixpkgs.nixlore.dev>
+In-Reply-To: <490943@nixpkgs.nixlore.dev>
+References: <490943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490977#pullrequestreview-3810810452
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490943#issuecomment-3910828000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@JamieMagee wants to merge this PR.
 
-Thanks for the contribution and for adding the `entire` package to nixpkgs!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JamieMagee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JamieMagee is a maintainer of all touched packages.
 
-Before this can be merged, could you please squash your commits and update the commit messages to follow the [nixpkgs commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)? The expected format is:
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-`(pkg-name): (from -> to | init at version | refactor | etc)`
-
-Currently several of your commits use Conventional Commits style, which isn't the convention used in nixpkgs.
-Ideally this PR would be squashed down to two clean commits:
-
-`maintainers: add sheeeng`
-`entire: init at 0.4.4`
-
-Let me know if you have any questions — happy to help!
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
