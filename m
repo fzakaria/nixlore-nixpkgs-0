@@ -1,27 +1,22 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: refactor to use prebuilt binaries
-Date: Mon, 16 Feb 2026 08:21:07 +0000
-Message-ID: <490963.c3907059582@nixpkgs.nixlore.dev>
-In-Reply-To: <490963@nixpkgs.nixlore.dev>
-References: <490963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andi: 0.14 -> 1.15
+Date: Mon, 16 Feb 2026 08:21:45 +0000
+Message-ID: <490758.r3807228890@nixpkgs.nixlore.dev>
+In-Reply-To: <490758@nixpkgs.nixlore.dev>
+References: <490758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490963#issuecomment-3907059582
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490758#pullrequestreview-3807228890
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The version bump is intentional and was performed by the author.
 
-Command: `nixpkgs-review pr 490963`
-Commit: `7923dcb165166322e47932cf179c0fee722b57bc`
+https://github.com/EvolBioInf/andi/releases/tag/v1.15
+> After more than ten years we are finally incrementing the major version to 1. However, I'm keeping the minor, so this is release 1.15.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- github-copilot-cli
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
