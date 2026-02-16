@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.steampy: init at 1.2.1
-Date: Mon, 16 Feb 2026 20:22:50 +0000
-Message-ID: <490823.r3810385796@nixpkgs.nixlore.dev>
-In-Reply-To: <490823@nixpkgs.nixlore.dev>
-References: <490823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: move CXXFLAGS into env for structuredAttrs
+Date: Mon, 16 Feb 2026 20:23:43 +0000
+Message-ID: <490788.merged.1771273423@nixpkgs.nixlore.dev>
+In-Reply-To: <490788@nixpkgs.nixlore.dev>
+References: <490788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490823#pullrequestreview-3810385796
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490788
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 7acb77d117dc7ecadef95aaee7bd917482a9696c.
