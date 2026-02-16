@@ -1,60 +1,37 @@
-From: "Elec3137" <elec3137@proton.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/56] nixos-rebuild-ng: fix printing
-Date: Mon, 16 Feb 2026 10:23:07 +0000
-Message-ID: <490990.patch.5bcffa544789@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/56] strace: 6.18 -> 6.19
+Date: Mon, 16 Feb 2026 10:23:08 +0000
+Message-ID: <490990.patch.030ba3ca5fc6@nixpkgs.nixlore.dev>
 In-Reply-To: <490990@nixpkgs.nixlore.dev>
 References: <490990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/5bcffa5447893666ff2cfe8daecd412e5dbac9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490990/commits/030ba3ca5fc683fda1f9db6235a6277a5a8408a7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-print user info (diffs) into stderr, add back missing newline
+Changes: https://github.com/strace/strace/releases/tag/v6.19
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 3 ++-
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py    | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/strace/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index b42af896d3c1..2804ea94a7b2 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -540,7 +540,7 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
+diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
+index 7fc77c29599a..9820ae631ab2 100644
+--- a/pkgs/by-name/st/strace/package.nix
++++ b/pkgs/by-name/st/strace/package.nix
+@@ -11,11 +11,11 @@
  
- def diff_closures(current_config: Path, new_config: Path, target_host: Remote | None = None):
-     print(
--        f"<<< {current_config}"
-+        f"<<< {current_config}\n"
-         f">>> {new_config}",
-         file=sys.stderr
-     )
-@@ -554,6 +554,7 @@ def diff_closures(current_config: Path, new_config: Path, target_host: Remote |
-             new_config,
-         ],
-         remote=target_host,
-+        stdout=sys.stderr
-     )
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "strace";
+-  version = "6.18";
++  version = "6.19";
  
+   src = fetchurl {
+     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-CtXcupc6aed5ZQ7xyzNbEu5gcW/HMmYJiVvTPm0qcyU=";
++    hash = "sha256-4HbIUe7AlySG7IQhZP3FRUf50Xq9PRRJ3osSD10pkUM=";
+   };
  
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-index bcdefee20f77..69d29422337a 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-@@ -1,3 +1,4 @@
-+import sys
- import textwrap
- import uuid
- from pathlib import Path
-@@ -568,7 +569,8 @@ def test_diff_closures(mock_run: Mock) -> None:
-             Path("/run/current-system"),
-             Path("/nix/var/nix/profiles/system"),
-         ],
--        remote=None
-+        remote=None,
-+        stdout=sys.stderr
-     )
- 
- 
+   separateDebugInfo = true;
