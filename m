@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.24.2 -> 1.25.1
-Date: Mon, 16 Feb 2026 09:35:43 +0000
-Message-ID: <490961.merged.1771234543@nixpkgs.nixlore.dev>
-In-Reply-To: <490961@nixpkgs.nixlore.dev>
-References: <490961@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.221.5_=E2=86=92_0.223.3?=
+Date: Mon, 16 Feb 2026 09:37:55 +0000
+Message-ID: <490982.c3907414037@nixpkgs.nixlore.dev>
+In-Reply-To: <490982@nixpkgs.nixlore.dev>
+References: <490982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490982#issuecomment-3907414037
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a216ea4feb77a3176deb45263019590460a982a1.
+See #490217
