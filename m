@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.2.4 -> 2026.2.11
-Date: Mon, 16 Feb 2026 22:39:31 +0000
-Message-ID: <490647.r3810784263@nixpkgs.nixlore.dev>
-In-Reply-To: <490647@nixpkgs.nixlore.dev>
-References: <490647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-tool: 4.1.7 -> 4.1.8
+Date: Mon, 16 Feb 2026 22:40:35 +0000
+Message-ID: <490943.c3910801948@nixpkgs.nixlore.dev>
+In-Reply-To: <490943@nixpkgs.nixlore.dev>
+References: <490943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490647#pullrequestreview-3810784263
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490943#issuecomment-3910801948
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
