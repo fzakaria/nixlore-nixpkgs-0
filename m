@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretix: 2026.1.0 -> 2026.1.1
-Date: Mon, 16 Feb 2026 11:41:21 +0000
-Message-ID: <490994.c3908013834@nixpkgs.nixlore.dev>
-In-Reply-To: <490994@nixpkgs.nixlore.dev>
-References: <490994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: fix build
+Date: Mon, 16 Feb 2026 11:42:06 +0000
+Message-ID: <490981.merged.1771242126@nixpkgs.nixlore.dev>
+In-Reply-To: <490981@nixpkgs.nixlore.dev>
+References: <490981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490994#issuecomment-3908013834
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490981
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `Fixes: CVE-2026-2415` to the commit message, and maybe the URL to the blog post too, since it is the only explanation of the security vulnerability.
+Merged into master as 01ee18e0e3ebbcedc8709d7b8be53a405e46ad18.
