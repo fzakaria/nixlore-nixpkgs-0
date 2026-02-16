@@ -1,30 +1,30 @@
-From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace deprecated obs-studio-plugins.obs-vertical-canvas and obs-studio-plugins.obs-aitum-multistream with aitum-stream-suite
-Date: Sun, 15 Feb 2026 12:20:46 +0000
-Message-ID: <483468.c3904352320@nixpkgs.nixlore.dev>
-In-Reply-To: <483468@nixpkgs.nixlore.dev>
-References: <483468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pawn-appetit: init at 0.11.0
+Date: Mon, 16 Feb 2026 14:49:00 +0000
+Message-ID: <483352.rc2812792226@nixpkgs.nixlore.dev>
+In-Reply-To: <483352.patch.12eaa179a59e@nixpkgs.nixlore.dev>
+References: <483352@nixpkgs.nixlore.dev> <483352.patch.12eaa179a59e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483468#issuecomment-3904352320
-X-GitHub-Login: ToRRent1812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483352#discussion_r2812792226
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@ToRRent1812](https://github.com/ToRRent1812) I've made my own package that can be found here: https://github.com/AxiteYT/nix-config/blob/main/pkgs/obs-aitum-stream-suite/default.nix
-> 
-> Whilst it _works_ I found that I had to start launching OBS with xwayland otherwise I would crash completely (see example below), I believe from memory it was QT related and I can see that the developers have made a [commit](https://github.com/Aitum/obs-aitum-stream-suite/commit/b971fb77e2511e2e87d08d721bbfd9a6648ee132) related to QT fixes (Seems to be more on the compilation side)
-> 
->   programs.obs-studio = {
->     enable = true;
->     package = pkgs.symlinkJoin {
->       name = "obs-studio-xwayland";
->       paths = [ pkgs.obs-studio ];
->       nativeBuildInputs = [ pkgs.makeWrapper ];
->       postBuild = ''
->         wrapProgram $out/bin/obs --set QT_QPA_PLATFORM xcb
->       '';
->     };
+> diff --git a/pkgs/by-name/pa/pawn-appetit/package.nix b/pkgs/by-name/pa/pawn-appetit/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  pnpmDeps = fetchPnpmDeps {
+> +    inherit (finalAttrs)
+> +      pname
+> +      version
+> +      src
+> +      ;
+> +    inherit pnpm;
+> +    fetcherVersion = 2;
 
-It relies on CEF so wayland isn't a thing yet. If You use obs in wayland session, You run it with xcb platform anyway.
+```suggestion
+    fetcherVersion = 3;
+```
+please use the newest version. This probably invalidated the hash.
