@@ -1,65 +1,48 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.visionpluspython: init at 1.0.2
-Date: Mon, 16 Feb 2026 21:30:37 +0000
-Message-ID: <491163.c3910595400@nixpkgs.nixlore.dev>
-In-Reply-To: <491163@nixpkgs.nixlore.dev>
-References: <491163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] socat: 1.8.1.0 -> 1.8.1.1
+Date: Mon, 16 Feb 2026 21:30:45 +0000
+Message-ID: <491167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491163#issuecomment-3910595400
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491167
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: http://www.dest-unreach.org/socat/CHANGES
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 491163`
-Commit: [`269f344cfcb6f57b3807cf7c645cdd298bc2f487`](https://github.com/NixOS/nixpkgs/commit/269f344cfcb6f57b3807cf7c645cdd298bc2f487) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/269f344cfcb6f57b3807cf7c645cdd298bc2f487..pull/491163/head))
-Merge: [`094e93ef2abee1c6fcf115cd2c354b1d9b3c0608`](https://github.com/NixOS/nixpkgs/commit/094e93ef2abee1c6fcf115cd2c354b1d9b3c0608)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22077925066
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.visionpluspython
-- python313Packages.visionpluspython.dist
-- python314Packages.visionpluspython
-- python314Packages.visionpluspython.dist
-- tests.home-assistant-component-tests.watts
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.visionpluspython
-- python313Packages.visionpluspython.dist
-- python314Packages.visionpluspython
-- python314Packages.visionpluspython.dist
-- tests.home-assistant-component-tests.watts
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.visionpluspython
-- python313Packages.visionpluspython.dist
-- python314Packages.visionpluspython
-- python314Packages.visionpluspython.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.visionpluspython
-- python313Packages.visionpluspython.dist
-- python314Packages.visionpluspython
-- python314Packages.visionpluspython.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/491167
+base-commit: 220ff8e779a0a162d181507da87f7bbd54d5033f
