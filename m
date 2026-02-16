@@ -1,60 +1,34 @@
-From: =?utf-8?q?Ila=C3=AF_Deutel?= <root@ilai.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.claui.packaging: init at 0.2.5
-Date: Mon, 16 Feb 2026 04:12:37 +0000
-Message-ID: <490932.patch.4a66d892ba55@nixpkgs.nixlore.dev>
-In-Reply-To: <490932@nixpkgs.nixlore.dev>
-References: <490932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: move icon to spec-compliant location
+Date: Mon, 16 Feb 2026 04:13:46 +0000
+Message-ID: <490879.c3906333404@nixpkgs.nixlore.dev>
+In-Reply-To: <490879@nixpkgs.nixlore.dev>
+References: <490879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490932/commits/4a66d892ba559a06dac5b728be3796d551d6740a
-X-GitHub-Login: ilai-deutel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490879#issuecomment-3906333404
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/claui.packaging/default.nix    | 21 +++++++++++++++++++
- .../editors/vscode/extensions/default.nix     |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/claui.packaging/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/claui.packaging/default.nix b/pkgs/applications/editors/vscode/extensions/claui.packaging/default.nix
-new file mode 100644
-index 000000000000..59e593f824a4
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/claui.packaging/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "packaging";
-+    publisher = "claui";
-+    version = "0.2.5";
-+    hash = "sha256-WGs00Q1oa8Nz9dpKn3iZSjrhR0VKUwJWPGdm+wWtoxs=";
-+  };
-+  meta = {
-+    changelog = "https://github.com/claui/vscode-packaging/releases";
-+    description = "Visual Studio Code extension for PKGBUILDs in the Arch User Repository (AUR)";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=claui.packaging";
-+    homepage = "https://github.com/claui/vscode-packaging";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ilai-deutel ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 7dedbb0b9259..cd13ad2fa55d 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -989,6 +989,8 @@ let
-         };
-       };
- 
-+      claui.packaging = callPackage ./claui.packaging { };
-+
-       cmschuetz12.wal = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "wal";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 490879`
+Commit: [`2fc960d56945b5498858dc16623256b60be2eed2`](https://github.com/NixOS/nixpkgs/commit/2fc960d56945b5498858dc16623256b60be2eed2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fc960d56945b5498858dc16623256b60be2eed2..pull/490879/head))
+Merge: [`74359e30141b848602afd48d49feb46d496a01b5`](https://github.com/NixOS/nixpkgs/commit/74359e30141b848602afd48d49feb46d496a01b5)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/22049805761
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- a-keys-path
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
