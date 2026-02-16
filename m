@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rpi-lgpio: init at 0.6
-Date: Mon, 16 Feb 2026 12:14:11 +0000
-Message-ID: <490783.rc2812137313@nixpkgs.nixlore.dev>
-In-Reply-To: <490783.rc2811533029@nixpkgs.nixlore.dev>
-References: <490783@nixpkgs.nixlore.dev> <490783.rc2811533029@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for zlib
+Date: Mon, 16 Feb 2026 12:14:47 +0000
+Message-ID: <490999.c3908160501@nixpkgs.nixlore.dev>
+In-Reply-To: <490999@nixpkgs.nixlore.dev>
+References: <490999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490783#discussion_r2812137313
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999#issuecomment-3908160501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rpi-lgpio/default.nix b/pkgs/development/python-modules/rpi-lgpio/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    repo = "rpi-lgpio";
-> +    rev = "release-${version}";
-> +    hash = "sha256-Fmj03O4nWsu02uXhT67KyIN/OvDSiJrx91HhgyldJmk=";
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  propagatedBuildInputs = [ lgpio ];
+> * However I did find 1 package in Nixpkgs that relies on the existence of a `libz.so` and `libz.a`, where the existence of the latter in a separate output makes the closure penalty of it to the rest of Nixpkgs as less severe as possible.
 
-Unresolved.
+We can always use pkgsStatic.zlib directly which might need a bit longer to compile but makes it easier for everything else.
