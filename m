@@ -1,17 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "jasoncrevier" <jasoncrevier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd-rs: 1.7.0 -> 1.7.1
-Date: Mon, 16 Feb 2026 18:16:51 +0000
-Message-ID: <490937.r3809967934@nixpkgs.nixlore.dev>
-In-Reply-To: <490937@nixpkgs.nixlore.dev>
-References: <490937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heynote: 2.8.0 -> 2.8.2
+Date: Mon, 16 Feb 2026 18:17:41 +0000
+Message-ID: <490811.c3909902811@nixpkgs.nixlore.dev>
+In-Reply-To: <490811@nixpkgs.nixlore.dev>
+References: <490811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490937#pullrequestreview-3809967934
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490811#issuecomment-3909902811
+X-GitHub-Login: jasoncrevier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
