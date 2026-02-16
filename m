@@ -1,15 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-manual
-Date: Mon, 16 Feb 2026 04:13:02 +0000
-Message-ID: <489956.c3906331986@nixpkgs.nixlore.dev>
-In-Reply-To: <489956@nixpkgs.nixlore.dev>
-References: <489956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.1 -> 3.6.2
+Date: Mon, 16 Feb 2026 05:45:57 +0000
+Message-ID: <489678.r3806745958@nixpkgs.nixlore.dev>
+In-Reply-To: <489678@nixpkgs.nixlore.dev>
+References: <489678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489956#issuecomment-3906331986
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489678#pullrequestreview-3806745958
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kernel documentation scripts have moved. I’ll try to fix the package.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
