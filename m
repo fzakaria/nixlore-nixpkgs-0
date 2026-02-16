@@ -1,49 +1,77 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] open62541: 1.4.14 -> 1.4.15
-Date: Mon, 16 Feb 2026 12:12:42 +0000
-Message-ID: <491013.patch.f8c01e817540@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] nixos/systemd: allow disabling the path default for services
+Date: Mon, 16 Feb 2026 12:12:43 +0000
+Message-ID: <491013.patch.a684e9b6723c@nixpkgs.nixlore.dev>
 In-Reply-To: <491013@nixpkgs.nixlore.dev>
 References: <491013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491013/commits/f8c01e81754068b36904545db543f115b5b99f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491013/commits/a684e9b6723c69b3f7feed82015029c6b8268eaf
 X-GitHub-Login: Goldmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open62541/open62541/releases/tag/v1.4.15
-(cherry picked from commit 7a45fb6e9640997823bf98bbac8aafed46d8be92)
----
- pkgs/by-name/op/open62541/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There are times where I want to have services without this default,
+especially when writing overrides.
 
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index 86d3f698a829..b49fa670025a 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -33,13 +33,13 @@ in
+(cherry picked from commit 1312b27c07f0b4c37bd46a07fedaad7d37f96244)
+---
+ nixos/lib/systemd-lib.nix          | 24 +++++++++++++-----------
+ nixos/lib/systemd-unit-options.nix |  8 ++++++++
+ 2 files changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 9db4c6fb8c47..734ab3f28b14 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -688,17 +688,19 @@ rec {
+       };
+     };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.14";
-+  version = "1.4.15";
+-  stage2ServiceConfig = {
+-    imports = [ serviceConfig ];
+-    # Default path for systemd services. Should be quite minimal.
+-    config.path = mkAfter [
+-      pkgs.coreutils
+-      pkgs.findutils
+-      pkgs.gnugrep
+-      pkgs.gnused
+-      systemd
+-    ];
+-  };
++  stage2ServiceConfig =
++    { config, ... }:
++    {
++      imports = [ serviceConfig ];
++      # Default path for systemd services. Should be quite minimal.
++      config.path = mkIf config.enableDefaultPath (mkAfter [
++        pkgs.coreutils
++        pkgs.findutils
++        pkgs.gnugrep
++        pkgs.gnused
++        systemd
++      ]);
++    };
  
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+gE1wlxAyUVgHnDhkHEu9IwCCIKDuAHUzkThuDgdzdE=";
-+    hash = "sha256-g0Kp6kdDyPIS1I4lpHNjQpsKes9l0OBcb+7oMTEwC7s=";
-     fetchSubmodules = true;
-   };
+   stage1ServiceConfig = serviceConfig;
  
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     with python3Packages;
-     [
-       sphinx
--      sphinx_rtd_theme
-+      sphinx-rtd-theme
-       graphviz-nox
-     ]
-   );
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index eff78fef265d..5e85a9c2a1d9 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -379,6 +379,14 @@ rec {
+           '';
+         };
+ 
++        enableDefaultPath = mkOption {
++          default = true;
++          type = types.bool;
++          description = ''
++            Whether to append a minimal default {env}`PATH` environment variable to the service, containing common system utilities.
++          '';
++        };
++
+         serviceConfig = mkOption {
+           default = { };
+           example = {
