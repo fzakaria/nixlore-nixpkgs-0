@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfd: 12.2.0 -> 12.3.0
-Date: Mon, 16 Feb 2026 19:12:08 +0000
-Message-ID: <491064.c3910162628@nixpkgs.nixlore.dev>
-In-Reply-To: <491064@nixpkgs.nixlore.dev>
-References: <491064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 8054 -> 8069
+Date: Mon, 16 Feb 2026 19:15:56 +0000
+Message-ID: <491059.c3910183738@nixpkgs.nixlore.dev>
+In-Reply-To: <491059@nixpkgs.nixlore.dev>
+References: <491059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491064#issuecomment-3910162628
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491059#issuecomment-3910183738
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chewblacka is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 491059`
+Commit: `88f74d23492b35f99e062f3670188bdf468cf36b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-rocm.dev
+- llama-cpp-vulkan
+- llama-cpp-vulkan.dev
+- llama-cpp.dev
+- ramalama
+- ramalama.dist
+- tabby
