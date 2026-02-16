@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.45.5 -> 3.48.0
-Date: Mon, 16 Feb 2026 09:59:12 +0000
-Message-ID: <485020.c3907525658@nixpkgs.nixlore.dev>
-In-Reply-To: <485020@nixpkgs.nixlore.dev>
-References: <485020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtklib-ex: add wrapGAppsHook3
+Date: Mon, 16 Feb 2026 10:08:52 +0000
+Message-ID: <484819.c3907576004@nixpkgs.nixlore.dev>
+In-Reply-To: <484819@nixpkgs.nixlore.dev>
+References: <484819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485020#issuecomment-3907525658
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484819#issuecomment-3907576004
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this PR. However, a similar update was already merged in #472575.
+Everything used to work with GNOME 48 and I'm pretty sure that the update to GNOME 49 broke it. To see the error, open any file chooser window, which seems to be GTK native. In `rtknavi_qt` for example, Click `Options`, then click `Load`. The program should now crash.
