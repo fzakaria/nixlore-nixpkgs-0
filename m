@@ -1,48 +1,41 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [25.11] ente-web: 1.2.18 -> 1.3.13
-Date: Mon, 16 Feb 2026 15:36:21 +0000
-Message-ID: <491080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ente-web: 1.2.18 -> 1.2.20
+Date: Mon, 16 Feb 2026 15:36:22 +0000
+Message-ID: <491080.patch.c7d9bb69c98f@nixpkgs.nixlore.dev>
+In-Reply-To: <491080@nixpkgs.nixlore.dev>
+References: <491080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491080/commits/c7d9bb69c98fc2d92aad40346b51359fec300b20
 X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes are backwards compatible. Museum (Ente backend) has already been backported. Tested with a real instance.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 67ba01ee0135ccfd7d0877d94b069a8c878475d2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491080
-base-commit: 66907f6081de2dfeaadbdf617db419b1dfec9fa2
+ pkgs/by-name/en/ente-web/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+index 525cff7419a4..5b233d557d09 100644
+--- a/pkgs/by-name/en/ente-web/package.nix
++++ b/pkgs/by-name/en/ente-web/package.nix
+@@ -19,7 +19,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ente-web-${enteApp}";
+-  version = "1.2.18";
++  version = "1.2.20";
+ 
+   src = fetchFromGitHub {
+     owner = "ente-io";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sparseCheckout = [ "web" ];
+     tag = "photos-v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-Ym5pL3UFNSz9Pk179qvTFsFNdIIb3Bs//vscRKV+30Q=";
++    hash = "sha256-ckrACrgQ9qj6e44QifiUPtldBbDVrKv29s5oQ1Y+gvk=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/web";
+ 
