@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace `lib.trivial.version` with `lib.trivial.release`
-Date: Mon, 16 Feb 2026 09:14:57 +0000
-Message-ID: <490976.r3807457615@nixpkgs.nixlore.dev>
-In-Reply-To: <490976@nixpkgs.nixlore.dev>
-References: <490976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] New VS Code extensions: jjk, packaging
+Date: Mon, 16 Feb 2026 09:15:30 +0000
+Message-ID: <490932.merged.1771233330@nixpkgs.nixlore.dev>
+In-Reply-To: <490932@nixpkgs.nixlore.dev>
+References: <490932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490976#pullrequestreview-3807457615
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490932
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+Merged into master as 8ffb339bd5ea3d48002dc91cce23aebf6738e013.
