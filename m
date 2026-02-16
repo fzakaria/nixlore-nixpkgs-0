@@ -1,28 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gu1u42" <gu1u42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rpi-lgpio: init at 0.6
-Date: Mon, 16 Feb 2026 09:38:46 +0000
-Message-ID: <490783.rc2811494559@nixpkgs.nixlore.dev>
-In-Reply-To: <490783.patch.ba50481881b4@nixpkgs.nixlore.dev>
-References: <490783@nixpkgs.nixlore.dev> <490783.patch.ba50481881b4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.221.5_=E2=86=92_0.223.3?=
+Date: Mon, 16 Feb 2026 09:39:24 +0000
+Message-ID: <490982.c3907421936@nixpkgs.nixlore.dev>
+In-Reply-To: <490982@nixpkgs.nixlore.dev>
+References: <490982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490783#discussion_r2811494559
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490982#issuecomment-3907421936
+X-GitHub-Login: gu1u42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rpi-lgpio/default.nix b/pkgs/development/python-modules/rpi-lgpio/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  propagatedBuildInputs = [ lgpio ];
-> +
-> +  # Tests disable because they do a platform check which requires running on a
-> +  # Raspberry Pi
-
-```suggestion
-```
+Oh, my bad. Thank you very much!
