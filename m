@@ -1,40 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mcfm: migrate to by-name, fix cmake version
-Date: Mon, 16 Feb 2026 19:48:38 +0000
-Message-ID: <491127.patch.2d60dacd9036@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mcfm: modernize derivation
+Date: Mon, 16 Feb 2026 19:48:39 +0000
+Message-ID: <491127.patch.f0500ffd867e@nixpkgs.nixlore.dev>
 In-Reply-To: <491127@nixpkgs.nixlore.dev>
 References: <491127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491127/commits/2d60dacd903608c2991481a094ea4509d58739a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491127/commits/f0500ffd867ea4f285787e4075e4d8b8b558c46f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/physics/MCFM/default.nix          | 43 ---------------
- pkgs/by-name/mc/MCFM/package.nix              | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  8 ---
- 3 files changed, 53 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/science/physics/MCFM/default.nix
- create mode 100644 pkgs/by-name/mc/MCFM/package.nix
+ pkgs/by-name/mc/MCFM/package.nix | 53 --------------------------------
+ pkgs/by-name/mc/mcfm/package.nix | 53 ++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/mc/MCFM/package.nix
+ create mode 100644 pkgs/by-name/mc/mcfm/package.nix
 
-diff --git a/pkgs/applications/science/physics/MCFM/default.nix b/pkgs/applications/science/physics/MCFM/default.nix
+diff --git a/pkgs/by-name/mc/MCFM/package.nix b/pkgs/by-name/mc/MCFM/package.nix
 deleted file mode 100644
-index 98b028c4da75..000000000000
---- a/pkgs/applications/science/physics/MCFM/default.nix
+index 4ed8058f37d2..000000000000
+--- a/pkgs/by-name/mc/MCFM/package.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  fetchurl,
 -  cmake,
 -  gfortran,
+-  gccStdenv,
 -  lhapdf,
 -}:
--
+-let
+-  stdenv = gccStdenv;
+-  lhapdf' = lhapdf.override {
+-    stdenv = gccStdenv;
+-    python3 = null;
+-  };
+-in
 -stdenv.mkDerivation rec {
 -  pname = "MCFM";
 -  version = "10.0.1";
@@ -46,15 +51,19 @@ index 98b028c4da75..000000000000
 -
 -  postPatch = ''
 -    substituteInPlace CMakeLists.txt \
--      --replace 'target_link_libraries(mcfm lhapdf_lib)' \
+-      --replace-fail 'target_link_libraries(mcfm lhapdf_lib)' \
 -                'target_link_libraries(mcfm ''${lhapdf_lib})'
+-
+-    substituteInPlace qcdloop-2.0.5/CMakeLists.txt \
+-    --replace-fail 'cmake_minimum_required (VERSION 3.0.2)' \
+-    'cmake_minimum_required (VERSION 3.15)'
 -  '';
 -
 -  nativeBuildInputs = [
 -    cmake
 -    gfortran
 -  ];
--  buildInputs = [ lhapdf ];
+-  buildInputs = [ lhapdf' ];
 -
 -  cmakeFlags = [
 -    "-Duse_external_lhapdf=ON"
@@ -69,11 +78,11 @@ index 98b028c4da75..000000000000
 -    platforms = lib.platforms.x86_64;
 -  };
 -}
-diff --git a/pkgs/by-name/mc/MCFM/package.nix b/pkgs/by-name/mc/MCFM/package.nix
+diff --git a/pkgs/by-name/mc/mcfm/package.nix b/pkgs/by-name/mc/mcfm/package.nix
 new file mode 100644
-index 000000000000..4ed8058f37d2
+index 000000000000..ef149b53a875
 --- /dev/null
-+++ b/pkgs/by-name/mc/MCFM/package.nix
++++ b/pkgs/by-name/mc/mcfm/package.nix
 @@ -0,0 +1,53 @@
 +{
 +  lib,
@@ -90,13 +99,13 @@ index 000000000000..4ed8058f37d2
 +    python3 = null;
 +  };
 +in
-+stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
 +  pname = "MCFM";
 +  version = "10.0.1";
 +
 +  src = fetchurl {
-+    url = "https://mcfm.fnal.gov/downloads/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-3Dg4KoILb0XhgGkzItDh/1opCtYrrIvtbuALYqPUvE8=";
++    url = "https://mcfm.fnal.gov/downloads/MCFM-${finalAttrs.version}.tar.gz";
++    hash = "sha256-3Dg4KoILb0XhgGkzItDh/1opCtYrrIvtbuALYqPUvE8=";
 +  };
 +
 +  postPatch = ''
@@ -127,23 +136,4 @@ index 000000000000..4ed8058f37d2
 +    maintainers = with lib.maintainers; [ veprbl ];
 +    platforms = lib.platforms.x86_64;
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e012505a0156..6ab4fb2e4518 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12069,14 +12069,6 @@ with pkgs;
- 
-   ### SCIENCE/PHYSICS
- 
--  mcfm = callPackage ../applications/science/physics/MCFM {
--    stdenv = gccStdenv;
--    lhapdf = lhapdf.override {
--      stdenv = gccStdenv;
--      python3 = null;
--    };
--  };
--
-   xflr5 = libsForQt5.callPackage ../applications/science/physics/xflr5 { };
- 
-   ### SCIENCE/LOGIC
++})
