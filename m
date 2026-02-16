@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "majabojarska" <majabojarska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codecrafters-cli: 46 -> 47
-Date: Mon, 16 Feb 2026 02:34:40 +0000
-Message-ID: <490913.patch.57591f48791a@nixpkgs.nixlore.dev>
-In-Reply-To: <490913@nixpkgs.nixlore.dev>
-References: <490913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_25: 1.25.5 -> 1.25.7
+Date: Mon, 16 Feb 2026 02:35:19 +0000
+Message-ID: <490914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490913/commits/57591f48791a57092eee7249cc7136b82a2d2ed4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490914
+X-GitHub-Login: majabojarska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codecrafters-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Superseded by minor version upgrade (1.25 -> 1.26) - https://github.com/NixOS/nixpkgs/pull/490142
 
-diff --git a/pkgs/by-name/co/codecrafters-cli/package.nix b/pkgs/by-name/co/codecrafters-cli/package.nix
-index e4c86534c8cb..0eb54e7caa12 100644
---- a/pkgs/by-name/co/codecrafters-cli/package.nix
-+++ b/pkgs/by-name/co/codecrafters-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "codecrafters-cli";
--  version = "46";
-+  version = "47";
- 
-   src = fetchFromGitHub {
-     owner = "codecrafters-io";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XG85j9iay0+bQIoUeCrvO+rCch9ONXRAtoXjXI2Rt9s=";
-+    hash = "sha256-X0pQouy/XHZMkPwBab2FsjjPhLrWIRglMJOTl/hzkcI=";
-     # A shortened git commit hash is part of the version output, and is
-     # needed at build time. Use the `.git` directory to retrieve the
-     # commit SHA, and remove the directory afterwards since it is not needed
+## Things done
+
+Updates go `1.25` to `1.25.7` (from `1.25.5`).
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/490914
+base-commit: e26385b40cf2b57bf30d657c73ab31484b899b18
