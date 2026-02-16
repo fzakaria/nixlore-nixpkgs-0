@@ -1,160 +1,141 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] fetchTraefikPlugin: init
-Date: Mon, 16 Feb 2026 10:01:38 +0000
-Message-ID: <490985.patch.9db26570d9e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nixos/traefik: add plugins option to install Nix-managed plugins and refactor traefik module
+Date: Mon, 16 Feb 2026 10:01:39 +0000
+Message-ID: <490985.patch.4265e16f575b@nixpkgs.nixlore.dev>
 In-Reply-To: <490985@nixpkgs.nixlore.dev>
 References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985/commits/9db26570d9e4e9c01b01547e91740bf9fd747a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985/commits/4265e16f575b1b6efd8d762d259e7e3b0db0a287
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function takes in the provider, owner and plugin name, and outputs
-a correctly-formatted derivation with the Traefik plugin, which can be
-`symlinkJoin`ed in the `/var/lib/traefik/plugins-local` folder.
-
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Co-authored-by: Jack Rosenberg <github@jackr.eu>
 ---
- .../modules/services/web-servers/traefik.nix  | 17 ++--
- .../fetchtraefikplugin/default.nix            | 87 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 96 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/build-support/fetchtraefikplugin/default.nix
+ .../modules/services/web-servers/traefik.nix  | 68 +++++++++++++++++--
+ 1 file changed, 61 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-index 2ce1cb3b2983..c8005fff855d 100644
+index c8005fff855d..6c2cfa123a67 100644
 --- a/nixos/modules/services/web-servers/traefik.nix
 +++ b/nixos/modules/services/web-servers/traefik.nix
-@@ -418,16 +418,13 @@ in
+@@ -15,6 +15,7 @@ let
+     path
+     str
+     submodule
++    package
+     ;
+   inherit (lib)
+     attrByPath
+@@ -22,6 +23,7 @@ let
+     concatStringsSep
+     filter
+     getExe
++    id
+     literalExpression
+     maintainers
+     mapAttrs'
+@@ -249,6 +251,14 @@ in
+         };
+       };
+     };
++    localPlugins = mkOption {
++      default = [ ];
++      type = listOf package;
++      example = literalExpression "[ pkgs.fosrl-badger pkgs.geoblock ]";
++      description = ''
++        List of local plugins to be added to the `localPlugins` attribute in the install configuration. These plugins are usually packaged in Nixpkgs, and are managed by Nix.
++      '';
++    };
+ 
+     dataDir = mkOption {
+       default = "/var/lib/traefik";
+@@ -405,6 +415,15 @@ in
+               remove ./traefik.nix (map (attr: attr.file) opt.routing.settings.definitionsWithLocations)
+             )
+           }
++      ''
++      ++ optional (!builtins.all id (map (plugin: plugin._isTraefikPlugin or false) cfg.localPlugins)) ''
++        Some of the Traefik local plugins in 'services.traefik.localPlugins' may be misconfigured.
++        The following paths are built from derivations that do not have the '_isTraefikPlugin' attribute set to 'true':
++        - ${
++          concatMapStringsSep "\n- " (badPlugin: badPlugin.outPath) (
++            filter (plugin: plugin._isTraefikPlugin or false) cfg.localPlugins
++          )
++        }
+       '';
+ 
+     # https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes
+@@ -418,13 +437,22 @@ in
        routing.files = mkIf (!(isDefault "install.file")) {
          "custom-migrated".settings = cfg.routing.settings;
        };
--      install.settings =
--        mkIf (!(isDefault "routing.dir") || !(isDefault "routing.file")) mkIf
--          (cfg.routing.dir != null || !(isDefault "routing.file"))
--          {
--            providers.file = {
--              directory = mkIf (!(isDefault "routing.dir")) cfg.routing.dir;
--              filename = mkIf (!(isDefault "routing.file")) cfg.routing.file;
--              watch = mkDefault true;
--            };
--          };
-+      install.settings = mkIf (cfg.routing.dir != null || !(isDefault "routing.file")) {
-+        providers.file = {
-+          directory = mkIf (cfg.routing.dir != null) cfg.routing.dir;
-+          filename = mkIf (!(isDefault "routing.file")) cfg.routing.file;
-+          watch = mkDefault true;
-+        };
-+      };
+-      install.settings = mkIf (cfg.routing.dir != null || !(isDefault "routing.file")) {
+-        providers.file = {
+-          directory = mkIf (cfg.routing.dir != null) cfg.routing.dir;
+-          filename = mkIf (!(isDefault "routing.file")) cfg.routing.file;
+-          watch = mkDefault true;
+-        };
+-      };
++      install.settings = mkMerge [
++
++        (mkIf (cfg.localPlugins != [ ]) {
++          experimental.localPlugins = lib.listToAttrs (
++            map (plugin: lib.nameValuePair plugin.plugin { inherit (plugin) moduleName; }) cfg.localPlugins
++          );
++        })
++
++        (mkIf (cfg.routing.dir != null || !(isDefault "routing.file")) {
++          providers.file = {
++            directory = mkIf (cfg.routing.dir != null) cfg.routing.dir;
++            filename = mkIf (!(isDefault "routing.file")) cfg.routing.file;
++            watch = mkDefault true;
++          };
++        })
++      ];
      };
  
      systemd.services.traefik = {
-diff --git a/pkgs/build-support/fetchtraefikplugin/default.nix b/pkgs/build-support/fetchtraefikplugin/default.nix
-new file mode 100644
-index 000000000000..e29c89d2c0af
---- /dev/null
-+++ b/pkgs/build-support/fetchtraefikplugin/default.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  fetchzip,
-+  traefik,
-+}:
-+
-+lib.extendMkDerivation {
-+  constructDrv = fetchzip;
-+  excludeDrvArgNames = [
-+    "plugin"
-+    "owner"
-+    "provider"
-+  ];
-+
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      plugin,
-+      owner,
-+      provider ? "github.com", # Most Traefik plugins are developed in GitHub repositories.
-+
-+      version,
-+      hash,
-+
-+      pname ? plugin,
-+      name ? "${pname}-${version}",
-+      meta ? { },
-+
-+      __structuredAttrs ? true,
-+      strictDeps ? true,
-+
-+      derivationArgs ? { },
-+      ...
-+    }:
-+
-+    let
-+      moduleName = lib.concatStringsSep "/" [
-+        provider
-+        owner
-+        plugin
-+      ];
-+    in
-+    {
-+      inherit
-+        hash
-+        name
-+        ;
-+
-+      # Every single published Traefik plugin starts its version string with 'v'.
-+      url = "https://plugins.traefik.io/public/download/${moduleName}/v${version}";
-+      extension = "zip";
-+      stripRoot = false;
-+
-+      postFetch = ''
-+        export tmpdir=$(mktemp -d)
-+        mv $out/${moduleName}@v${version}/* $out/${moduleName}@v${version}/.* $tmpdir
-+        rm -rf $out/${provider}
-+        mkdir -p "$out/src/${moduleName}"
-+        mv -t "$out/src/${moduleName}" $tmpdir/* $tmpdir/.*
-+      '';
-+
-+      passthru = {
-+        inherit
-+          moduleName
-+          plugin
-+          provider
-+          owner
-+          ;
-+        _isTraefikPlugin = true;
-+      };
-+
-+      meta = {
-+        homepage = "https://plugins.traefik.io/plugins";
-+        inherit (traefik.meta) platforms;
+@@ -437,6 +465,18 @@ in
+       unitConfig.Documentation = "https://doc.traefik.io/traefik/";
+       serviceConfig = {
+         EnvironmentFile = cfg.environmentFiles;
++        # ExecStartPre = mkIf (cfg.localPlugins != [ ]) (
++        #   pkgs.writeShellScript "traefik-pre-start-ln-plugins" ''
++        #     ${lib.getExe' pkgs.coreutils "ln"} -Tsf ${
++        #       toString (
++        #         pkgs.symlinkJoin {
++        #           name = "traefik-plugins";
++        #           paths = cfg.localPlugins;
++        #         }
++        #       )
++        #     } plugins-local
++        #   ''
++        # );
+         ExecStart = "${getExe cfg.package} --configfile=${installFile}";
+         Type = "notify";
+         User = cfg.user;
+@@ -488,6 +528,20 @@ in
+           }
+         ) cfg.routing.files)
+       ))
++      mkIf
++      (cfg.localPlugins != [ ])
++      {
++        "${cfg.dataDir}/plugins-local"."L+" = {
++          inherit (cfg) user group;
++          mode = "0700";
++          argument = toString (
++            pkgs.symlinkJoin {
++              name = "traefik-plugins";
++              paths = cfg.localPlugins;
++            }
++          );
++        };
 +      }
-+      // meta;
-+      derivationArgs = derivationArgs // {
-+        inherit
-+          plugin
-+          owner
-+          provider
-+          __structuredAttrs
-+          strictDeps
-+          ;
-+      };
-+    };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a7416ead8f4..b809aac451ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -669,6 +669,8 @@ with pkgs;
+     ];
  
-   fetchPypiLegacy = callPackage ../build-support/fetchpypilegacy { };
- 
-+  fetchTraefikPlugin = callPackage ../build-support/fetchtraefikplugin { };
-+
-   resolveMirrorURLs =
-     { url }:
-     fetchurl {
+     users = {
