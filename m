@@ -1,27 +1,15 @@
-From: "tomrfitz" <tomrfitz@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix darwin build by adding runtime_shaders to checkFeatures
-Date: Mon, 16 Feb 2026 08:35:13 +0000
-Message-ID: <490957.rc2811228980@nixpkgs.nixlore.dev>
-In-Reply-To: <490957.rc2811167098@nixpkgs.nixlore.dev>
-References: <490957@nixpkgs.nixlore.dev> <490957.rc2811167098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andi: 0.14 -> 1.15
+Date: Mon, 16 Feb 2026 08:35:56 +0000
+Message-ID: <490758.merged.1771230956@nixpkgs.nixlore.dev>
+In-Reply-To: <490758@nixpkgs.nixlore.dev>
+References: <490758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490957#discussion_r2811228980
-X-GitHub-Login: tomrfitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490758
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -196,7 +196,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->    # to type checking errors in other crates unless this feature is enabled.
-> -  checkFeatures = [ "visual-tests" ];
-> +  # gpui/runtime_shaders is required on darwin for the same reason as buildFeatures above:
-> +  # without it, build.rs invokes the proprietary Metal shader compiler.
-> +  checkFeatures = [
-> +    "visual-tests"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "gpui/runtime_shaders" ];
-
-That's definitely better, thank you for the tip!
+Merged into master as d60e52103d8423e5747ebe7ff8dbcb72865b8f7d.
