@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.8.1 -> 0.8.2
-Date: Mon, 16 Feb 2026 15:24:42 +0000
-Message-ID: <491066.c3909068739@nixpkgs.nixlore.dev>
-In-Reply-To: <491066@nixpkgs.nixlore.dev>
-References: <491066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: add update.sh script
+Date: Mon, 16 Feb 2026 15:28:08 +0000
+Message-ID: <491061.c3909086942@nixpkgs.nixlore.dev>
+In-Reply-To: <491061@nixpkgs.nixlore.dev>
+References: <491061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491066#issuecomment-3909068739
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491061#issuecomment-3909086942
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codgician wants to merge this PR.
+The node_module hash is currently platform-dependent because it was easier to implement than investigating the underlying differences. If the hash can be made platform-independent, we should merge it into a single value. This allows the standard `nix-update-script` workflow to work properly:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: codgician is a maintainer of all touched packages.
+```
+nix-shell maintainers/scripts/update.nix --argstr package opencode --argstr commit true
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This command also automatically generates the commit message.
