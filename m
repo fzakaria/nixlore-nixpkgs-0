@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "programmerlexi" <lexi@reyer.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/limine: change name of signed fwupd file
-Date: Mon, 16 Feb 2026 21:43:53 +0000
-Message-ID: <491174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limine: change name of signed fwupd file
+Date: Mon, 16 Feb 2026 21:43:54 +0000
+Message-ID: <491174.patch.84493b7c8f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <491174@nixpkgs.nixlore.dev>
+References: <491174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491174/commits/84493b7c8f4b54943ed177e6be212e9336af2277
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490104.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 081365d23d407a4e6b2bd93646d07c4147f4e455)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491174
-base-commit: d8d132297103814515ddac600b4a3de8457a97f6
+ nixos/modules/system/boot/loader/limine/limine.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+index 35e81d2afcfb..bfd40f66f271 100644
+--- a/nixos/modules/system/boot/loader/limine/limine.nix
++++ b/nixos/modules/system/boot/loader/limine/limine.nix
+@@ -453,9 +453,8 @@ in
+         };
+ 
+         script = ''
+-          cp ${config.services.fwupd.package.fwupd-efi}/libexec/fwupd/efi/fwupd*.efi /run/fwupd-efi/
+-          chmod +w /run/fwupd-efi/fwupd*.efi
+-          ${lib.getExe cfg.secureBoot.sbctl} sign /run/fwupd-efi/fwupd*.efi
++          fwupd_efi=(${config.services.fwupd.package.fwupd-efi}/libexec/fwupd/efi/fwupd*.efi)
++          ${lib.getExe cfg.secureBoot.sbctl} sign -o /run/fwupd-efi/$(basename "$fwupd_efi").signed "$fwupd_efi"
+         '';
+       };
+ 
