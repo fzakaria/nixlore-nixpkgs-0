@@ -1,28 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-xt: install desktop files and icons
-Date: Mon, 16 Feb 2026 13:42:49 +0000
-Message-ID: <490795.rc2812502710@nixpkgs.nixlore.dev>
-In-Reply-To: <490795.rc2812414389@nixpkgs.nixlore.dev>
-References: <490795@nixpkgs.nixlore.dev> <490795.rc2812414389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-cli: 0.5.4 -> 0.5.5
+Date: Mon, 16 Feb 2026 13:43:04 +0000
+Message-ID: <490893.merged.1771249384@nixpkgs.nixlore.dev>
+In-Reply-To: <490893@nixpkgs.nixlore.dev>
+References: <490893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490795#discussion_r2812502710
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490893
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surge-xt/package.nix b/pkgs/by-name/su/surge-xt/package.nix
-> @@ -85,6 +85,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    install -Dm644 -t $out/share/applications \
-> +      $src/scripts/installer_linux/assets/applications/Surge-XT.desktop \
-> +      $src/scripts/installer_linux/assets/applications/Surge-XT-FX.desktop
-> +
-> +    substituteInPlace $out/share/applications/Surge-XT.desktop \
-> +      --replace-fail '"/usr/bin/Surge XT"' "\"$out/bin/Surge XT\""
-> +    substituteInPlace $out/share/applications/Surge-XT-FX.desktop \
-> +      --replace-fail '"/usr/bin/Surge XT Effects"' "\"$out/bin/Surge XT Effects\""
-
-I had a (quick) look through that issue, and I didn't find how it applies here.
-It mentions ``autostart`` and ``symlinkJoin``; are those relevant here?
+Merged into master as fe8c935d2f946e26d11082a52f1ce21d7add51f6.
