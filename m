@@ -1,46 +1,88 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] man-pages: 6.16 -> 6.17
-Date: Mon, 16 Feb 2026 02:20:40 +0000
-Message-ID: <490910.patch.5a61f0c9aa64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] man-pages: split outputs
+Date: Mon, 16 Feb 2026 02:20:41 +0000
+Message-ID: <490910.patch.bde046e15938@nixpkgs.nixlore.dev>
 In-Reply-To: <490910@nixpkgs.nixlore.dev>
 References: <490910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490910/commits/5a61f0c9aa64410d8b40b2d353d7936873a54ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490910/commits/bde046e15938b6162ee47c14a4e3045676827ac4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lore.kernel.org/linux-man/aYy41v6tYda2Qc_1@devuan/
 ---
- pkgs/by-name/ma/man-pages/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/release-notes/rl-2605.section.md  |  2 ++
+ pkgs/by-name/ma/man-pages/package.nix | 20 +++++++++++++++++++-
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 45a5fccfafd4..6e139ca3604e 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -106,6 +106,8 @@
+ 
+ - `vicinae` has been updated to v0.17. Version 0.17 contains a complete overhaul of the configuration system. For update instructions, see the [release notes for v0.17.0](https://github.com/vicinaehq/vicinae/releases/tag/v0.17.0) and the [upstream configuration documentation](https://docs.vicinae.com/config).
+ 
++- The `man-pages` package's outputs have been split. The manual pages are installed into the `man` output, which is installed by default. Binaries (including `diffman-git`, `mansect`, `pdfman`, and `sortman`) are installed into the `out` output, which is not installed by default.
++
+ - All Log4Shell vulnerability scanners were removed, as they were all unmaintained upstream and are no longer relevant given that the vulnerability has been fixed upstream for several years.
+ 
+ - Plugins for the JetBrains IDEs have been removed from Nixpkgs.
 diff --git a/pkgs/by-name/ma/man-pages/package.nix b/pkgs/by-name/ma/man-pages/package.nix
-index 6aa04f9e6baa..a27a8d3b9539 100644
+index a27a8d3b9539..251b5002bd13 100644
 --- a/pkgs/by-name/ma/man-pages/package.nix
 +++ b/pkgs/by-name/ma/man-pages/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
+@@ -12,6 +12,15 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "man-pages";
--  version = "6.16";
-+  version = "6.17";
+   version = "6.17";
  
++  # `man` is first: most people installing `man-pages` want man pages.
++  # The binaries could be split to a seperate package (as upstream suggests),
++  # but storing in a seperate not-installed-by-default output is easier,
++  # and has a similar effect.
++  outputs = [
++    "man"
++    "out"
++  ];
++
    src = fetchurl {
      url = "mirror://kernel/linux/docs/man-pages/man-pages-${finalAttrs.version}.tar.xz";
--    hash = "sha256-jiR6vXXNgICc/ghpbIG4xwaQWDsEV0lISyQvtDYx16M=";
-+    hash = "sha256-0Y8hpgKwl3ilqQlr8b6EQbdzPpmBUEdKzPcD0WX06/Q=";
-   };
+     hash = "sha256-0Y8hpgKwl3ilqQlr8b6EQbdzPpmBUEdKzPcD0WX06/Q=";
+@@ -31,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-R"
+     "VERSION=${finalAttrs.version}"
+     "prefix=${placeholder "out"}"
++    "bindir=${placeholder "out"}/bin"
++    "mandir=${placeholder "man"}/share/man"
+   ];
  
-   nativeInstallCheckInputs = [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
+   preConfigure = ''
+@@ -48,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--    # Check for a few well‐known man pages
-+    # Check for a few well-known man pages
+     # Check for a few well-known man pages
      for page in ldd write printf null hosts random ld.so; do
-       man -M "$out/share/man" -P cat "$page" >/dev/null
+-      man -M "$out/share/man" -P cat "$page" >/dev/null
++      man -M "$man/share/man" -P cat "$page" >/dev/null
      done
+ 
+     runHook postInstallCheck
+@@ -60,10 +71,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Linux development manual pages";
++    longDescription = ''
++      This package provides the manual pages in its "man" output,
++      and various utility programs in its "out" output.
++
++      Only the "man" output is installed by default.
++    '';
+     homepage = "https://www.kernel.org/doc/man-pages/";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ mdaniels5757 ];
+     platforms = lib.platforms.unix;
++    outputsToInstall = [ "man" ];
+     priority = 30; # if a package comes with its own man page, prefer it
+   };
+ })
