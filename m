@@ -1,32 +1,60 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: enable LIVEUPDATE
-Date: Mon, 16 Feb 2026 22:36:30 +0000
-Message-ID: <491195.patch.83186cea72c8@nixpkgs.nixlore.dev>
-In-Reply-To: <491195@nixpkgs.nixlore.dev>
-References: <491195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pocket-tts: 1.0.3 -> 1.1.1
+Date: Mon, 16 Feb 2026 22:39:34 +0000
+Message-ID: <491180.c3910799233@nixpkgs.nixlore.dev>
+In-Reply-To: <491180@nixpkgs.nixlore.dev>
+References: <491180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491195/commits/83186cea72c86ef85e73f2c1e838967d8c61f1b9
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491180#issuecomment-3910799233
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Live Update Orchestrator is a new feature in kernel 6.19 that builds on
-top of kexec handover in order to preserve state across kernels.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5d45d4526774..2d76f4f395ea 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1248,6 +1248,7 @@ let
-         KEXEC_FILE = option yes;
-         KEXEC_JUMP = option yes;
-         KEXEC_HANDOVER = whenAtLeast "6.16" (option yes);
-+        LIVEUPDATE = whenAtLeast "6.19" (option yes);
- 
-         PARTITION_ADVANCED = yes; # Needed for LDM_PARTITION
-         # Windows Logical Disk Manager (Dynamic Disk) support
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491180`
+Commit: `0edec0aea3b7e48702da6b19f00391500d9638cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- pocket-tts (python313Packages.pocket-tts)
+- pocket-tts.dist (python313Packages.pocket-tts.dist)
+- python314Packages.pocket-tts
+- python314Packages.pocket-tts.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- pocket-tts (python313Packages.pocket-tts)
+- pocket-tts.dist (python313Packages.pocket-tts.dist)
+- python314Packages.pocket-tts
+- python314Packages.pocket-tts.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- pocket-tts (python313Packages.pocket-tts)
+- pocket-tts.dist (python313Packages.pocket-tts.dist)
+- python314Packages.pocket-tts
+- python314Packages.pocket-tts.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- pocket-tts (python313Packages.pocket-tts)
+- pocket-tts.dist (python313Packages.pocket-tts.dist)
+- python314Packages.pocket-tts
+- python314Packages.pocket-tts.dist
