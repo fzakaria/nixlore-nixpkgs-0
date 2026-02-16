@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] inetutils: fix darwin builds not working due to warning
-Date: Mon, 16 Feb 2026 20:51:23 +0000
-Message-ID: <489909.reopened.1771275083@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 20:52:35 +0000
+Message-ID: <489909.closed.1771275155@nixpkgs.nixlore.dev>
 In-Reply-To: <489909@nixpkgs.nixlore.dev>
 References: <489909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
