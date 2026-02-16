@@ -1,26 +1,44 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] jetbrains.pycharm-oss: 2025.3.1 -> 2025.3.2.1
-Date: Mon, 16 Feb 2026 12:12:58 +0000
-Message-ID: <491013.patch.961547967c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] jetbrains.pycharm-community-bin: mark as insecure
+Date: Mon, 16 Feb 2026 12:12:59 +0000
+Message-ID: <491013.patch.ff5661931684@nixpkgs.nixlore.dev>
 In-Reply-To: <491013@nixpkgs.nixlore.dev>
 References: <491013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491013/commits/961547967c5a537f327946e44b24aa42ba30d32d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491013/commits/ff5661931684911d777ee59feb77eacdeabaacaf
 X-GitHub-Login: Goldmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: structural changes on master
+Not-cherry-picked-because: package is no longer in master; no relevant commit on master
 ---
- .../source/pycharm_maven_artefacts.json       | 9221 +++++++++--------
- .../editors/jetbrains/source/sources.json     |    8 +-
- 2 files changed, 4892 insertions(+), 4337 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 828569 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/jetbrains/source/pycharm_maven_artefacts.json b/pkgs/applications/editors/jetbrains/source/pycharm_maven_artefacts.json
-diff --git a/pkgs/applications/editors/jetbrains/source/sources.json b/pkgs/applications/editors/jetbrains/source/sources.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/961547967c5a537f327946e44b24aa42ba30d32d.patch
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 234546936588..7a92f2618e5a 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -416,9 +416,17 @@ in
+   pycharm-community-bin =
+     lib.warnOnInstantiate
+       "pycharm-community-bin: PyCharm Community has been discontinued by Jetbrains. This binary build is no longer updated. Switch to 'jetbrains.pycharm-oss' for open source builds (from source) or 'jetbrains.pycharm' for commercial builds (binary, unfree). See: https://blog.jetbrains.com/pycharm/2025/04/pycharm-2025"
+-      (buildPycharm {
+-        pname = "pycharm-community";
+-      });
++      (
++        (buildPycharm {
++          pname = "pycharm-community";
++        }).overrideAttrs
++          (
++            finalAttrs: previousAttrs: {
++              # https://github.com/NixOS/nixpkgs/issues/488993
++              meta.knownVulnerabilities = [ "CVE-2026-25847" ];
++            }
++          )
++      );
+ 
+   pycharm-community-src = lib.warnOnInstantiate "jetbrains.idea-community-src: PyCharm Community has been discontinued by Jetbrains. This is now an alias for 'jetbrains.pycharm-oss', the Open Source build of PyCharm. See: https://blog.jetbrains.com/pycharm/2025/04/pycharm-2025" _pycharm-oss;
+ 
