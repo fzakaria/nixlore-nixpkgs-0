@@ -1,17 +1,15 @@
-From: "sguimmara" <sguimmara@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-color-output: 2.6.1 -> 3.0.1
-Date: Mon, 16 Feb 2026 10:56:15 +0000
-Message-ID: <490975.c3907795827@nixpkgs.nixlore.dev>
-In-Reply-To: <490975@nixpkgs.nixlore.dev>
-References: <490975@nixpkgs.nixlore.dev>
+Subject: Re: minio: package abandoned by upstream
+Date: Mon, 16 Feb 2026 10:56:23 +0000
+Message-ID: <490996.c3907796402@nixpkgs.nixlore.dev>
+In-Reply-To: <490996@nixpkgs.nixlore.dev>
+References: <490996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490975#issuecomment-3907795827
-X-GitHub-Login: sguimmara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-3907796402
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Saw your note about the releases having inconsistent tag names, but the [nixpkgs guidelines on versioning](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning) shouldn't be affected by this.
-
-Thanks for the review !
+Somebody already forked it: https://blog.vonng.com/en/db/minio-resurrect/
