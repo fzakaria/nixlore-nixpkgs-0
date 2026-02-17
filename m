@@ -1,27 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Tue, 17 Feb 2026 18:20:47 +0000
-Message-ID: <491271.rc2818444188@nixpkgs.nixlore.dev>
-In-Reply-To: <491271.rc2818437717@nixpkgs.nixlore.dev>
-References: <491271@nixpkgs.nixlore.dev> <491271.rc2818437717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
+Date: Tue, 17 Feb 2026 18:23:15 +0000
+Message-ID: <491344.rc2818455066@nixpkgs.nixlore.dev>
+In-Reply-To: <491344.rc2818173214@nixpkgs.nixlore.dev>
+References: <491344@nixpkgs.nixlore.dev> <491344.rc2818173214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818444188
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#discussion_r2818455066
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
-> @@ -1,38 +1,43 @@
-> [...]
-> +
->    click,
-> -  six,
-> -  tqdm,
->    joblib,
-> -  pytest,
-> +  regex,
-> +  tqdm,
+> diff --git a/nixos/modules/programs/vortex.nix b/nixos/modules/programs/vortex.nix
 
-Either way is fine. We usually add a comment labeling the start of each category (build-system, dependencies, tests,...)
+I originally included the module to expose data paths and shared-mode configuration. I’ve since removed it; this PR is package-only.
+
+AI-assisted edit: OpenCode (Sol-6.1).
