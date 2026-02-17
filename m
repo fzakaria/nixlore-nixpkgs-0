@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psi-plus: 1.5.2139 -> 1.5.2140
-Date: Tue, 17 Feb 2026 10:07:50 +0000
-Message-ID: <491340.patch.1f4df3cdf7df@nixpkgs.nixlore.dev>
-In-Reply-To: <491340@nixpkgs.nixlore.dev>
-References: <491340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monocle: 0.9.1 -> 1.1.0
+Date: Tue, 17 Feb 2026 10:08:15 +0000
+Message-ID: <491341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491340/commits/1f4df3cdf7dfc87b8ea590f96a26740dd6569d18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491341
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/psi-plus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/bgpkit/monocle/compare/v0.9.1...v1.1.0
 
-diff --git a/pkgs/by-name/ps/psi-plus/package.nix b/pkgs/by-name/ps/psi-plus/package.nix
-index e3bd2832f90e..884c83922c32 100644
---- a/pkgs/by-name/ps/psi-plus/package.nix
-+++ b/pkgs/by-name/ps/psi-plus/package.nix
-@@ -42,12 +42,12 @@ assert enablePsiMedia -> enablePlugins;
- stdenv.mkDerivation rec {
-   pname = "psi-plus";
- 
--  version = "1.5.2139";
-+  version = "1.5.2140";
-   src = fetchFromGitHub {
-     owner = "psi-plus";
-     repo = "psi-plus-snapshots";
-     tag = version;
--    hash = "sha256-wgR809rOtcKvim2gPm9MeiB67pU+EiRktpW5BCJqWs8=";
-+    hash = "sha256-cXgjskHb7Rx4FB+DW/cTlsNtdyWgXN3sBh9WBBCgliA=";
-   };
- 
-   cmakeFlags = [
+Changelog: https://github.com/bgpkit/monocle/releases/tag/v1.1.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491341
+base-commit: af1f337e05d7826d91c7ded35863034c8f6b8d06
