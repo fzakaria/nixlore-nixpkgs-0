@@ -1,48 +1,31 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonobus: comply with freedesktop icon specification
-Date: Tue, 17 Feb 2026 22:43:14 +0000
-Message-ID: <491535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonobus: comply with freedesktop icon specification
+Date: Tue, 17 Feb 2026 22:43:15 +0000
+Message-ID: <491535.patch.15789d049f94@nixpkgs.nixlore.dev>
+In-Reply-To: <491535@nixpkgs.nixlore.dev>
+References: <491535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491535/commits/15789d049f949deb4472a036420da56b404309b8
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491535
-base-commit: 5cfd33d2dbcd4636d214aa98a9b1fe94508d643d
+ pkgs/by-name/so/sonobus/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/sonobus/package.nix b/pkgs/by-name/so/sonobus/package.nix
+index 89c44f0326da..7ad0b14b6e66 100644
+--- a/pkgs/by-name/so/sonobus/package.nix
++++ b/pkgs/by-name/so/sonobus/package.nix
+@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cd ../linux
+     ./install.sh "$out"
+ 
+-    install -Dm444 $src/images/sonobus_logo_96.png $out/share/pixmaps/sonobus.png
++    install -Dm444 $src/images/sonobus_logo_96.png $out/share/icons/hicolor/96x96/apps/sonobus.png
+ 
+     runHook postInstall
+   '';
