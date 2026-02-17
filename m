@@ -1,23 +1,52 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minio: package abandoned by upstream
-Date: Mon, 16 Feb 2026 23:59:11 +0000
-Message-ID: <490996.c3911062038@nixpkgs.nixlore.dev>
-In-Reply-To: <490996@nixpkgs.nixlore.dev>
-References: <490996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.whisperx: 3.7.6 -> 3.8.1
+Date: Tue, 17 Feb 2026 00:04:25 +0000
+Message-ID: <491025.c3911081006@nixpkgs.nixlore.dev>
+In-Reply-To: <491025@nixpkgs.nixlore.dev>
+References: <491025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-3911062038
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491025#issuecomment-3911081006
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably also affecting the minio-client (mc) ([GitHub Repo](https://github.com/minio/mc)) package.
+## `nixpkgs-review` result
 
-They seemingly now have a so called "AIStor Client" (binary only as far as i can tell) https://www.min.io/download/aistor-client
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> The AIStor Client (mc) is a drop-in replacement for the Open Source MinIO client. AIStor mc has exclusive functionality intended to support licensed AIStor Server deployments.
+Command: `nixpkgs-review pr 491025`
+Commit: `4ad456f1cfdeff671be7417f6d1f0b02c1f4de71`
 
-Source: https://docs.min.io/enterprise/aistor-object-store/reference/cli/
+---
+### `x86_64-linux`
 
-The minio-client Repo isn't archived as of yet but it doesn't seem likely to me it's going to get further maintenace.
+  :white_check_mark: 2 packages built:
+
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
