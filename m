@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "aaronsox" <aaronsox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitweb: set pname and version, modernize, update
-Date: Tue, 17 Feb 2026 23:09:48 +0000
-Message-ID: <489530.merged.1771369788@nixpkgs.nixlore.dev>
-In-Reply-To: <489530@nixpkgs.nixlore.dev>
-References: <489530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
+Date: Tue, 17 Feb 2026 23:17:58 +0000
+Message-ID: <489510.rc2819532853@nixpkgs.nixlore.dev>
+In-Reply-To: <489510.rc2814981388@nixpkgs.nixlore.dev>
+References: <489510@nixpkgs.nixlore.dev> <489510.rc2814981388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489530
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#discussion_r2819532853
+X-GitHub-Login: aaronsox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0182a361324364ae3f436a63005877674cf45efb.
+> diff --git a/pkgs/development/python-modules/xai-sdk/default.nix b/pkgs/development/python-modules/xai-sdk/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    ];
+> +    telemetry-grpc = [
+> +      opentelemetry-exporter-otlp-proto-grpc
+> +    ];
+> +  };
+> +
+> +  # Tests require network access to api.x.ai
+> +  doCheck = false;
+
+removed, ty
