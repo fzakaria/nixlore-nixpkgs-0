@@ -1,46 +1,82 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.mkhl.direnv: set the default value of executable config
-Date: Tue, 17 Feb 2026 01:39:29 +0000
-Message-ID: <491239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.mkhl.direnv: set the default value of executable config
+Date: Tue, 17 Feb 2026 01:39:30 +0000
+Message-ID: <491239.patch.9039cc9622bd@nixpkgs.nixlore.dev>
+In-Reply-To: <491239@nixpkgs.nixlore.dev>
+References: <491239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491239/commits/9039cc9622bd17bdb3d209827abaa66d8831e0cd
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491239
-base-commit: e3cc4f17e0b79a879a4309c08a7825de521cc2c8
+ .../editors/vscode/extensions/default.nix     | 15 +---------
+ .../vscode/extensions/mkhl.direnv/default.nix | 30 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/mkhl.direnv/default.nix
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index cd13ad2fa55d..8cfee23f25b2 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3070,20 +3070,7 @@ let
+         };
+       };
+ 
+-      mkhl.direnv = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          publisher = "mkhl";
+-          name = "direnv";
+-          version = "0.17.0";
+-          hash = "sha256-9sFcfTMeLBGw2ET1snqQ6Uk//D/vcD9AVsZfnUNrWNg=";
+-        };
+-        meta = {
+-          description = "direnv support for Visual Studio Code";
+-          license = lib.licenses.bsd0;
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=mkhl.direnv";
+-          maintainers = [ ];
+-        };
+-      };
++      mkhl.direnv = callPackage ./mkhl.direnv { };
+ 
+       mkhl.shfmt = callPackage ./mkhl.shfmt { };
+ 
+diff --git a/pkgs/applications/editors/vscode/extensions/mkhl.direnv/default.nix b/pkgs/applications/editors/vscode/extensions/mkhl.direnv/default.nix
+new file mode 100644
+index 000000000000..1eb24cbe4ae7
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/mkhl.direnv/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  vscode-utils,
++  jq,
++  moreutils,
++  direnv,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    publisher = "mkhl";
++    name = "direnv";
++    version = "0.17.0";
++    hash = "sha256-9sFcfTMeLBGw2ET1snqQ6Uk//D/vcD9AVsZfnUNrWNg=";
++  };
++  nativeBuildInputs = [
++    jq
++    moreutils
++  ];
++  postInstall = ''
++    cd "$out/$installPrefix"
++    jq -e '.contributes.configuration.properties."direnv.path.executable".default = "${lib.getExe direnv}"' package.json | sponge package.json
++  '';
++  meta = {
++    description = "direnv support for Visual Studio Code";
++    license = lib.licenses.bsd0;
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=mkhl.direnv";
++    maintainers = [ ];
++  };
++}
