@@ -1,27 +1,36 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Tue, 17 Feb 2026 18:54:23 +0000
-Message-ID: <491271.rc2818573657@nixpkgs.nixlore.dev>
-In-Reply-To: <491271.rc2818468534@nixpkgs.nixlore.dev>
-References: <491271@nixpkgs.nixlore.dev> <491271.rc2818468534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xvfb: convert build to meson
+Date: Tue, 17 Feb 2026 18:55:00 +0000
+Message-ID: <491422.rc2818576364@nixpkgs.nixlore.dev>
+In-Reply-To: <491422.patch.61e2b545a069@nixpkgs.nixlore.dev>
+References: <491422@nixpkgs.nixlore.dev> <491422.patch.61e2b545a069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818573657
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491422#discussion_r2818576364
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
-> @@ -1,38 +1,43 @@
+> diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+> @@ -37,12 +42,18 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  nativeCheckInputs = [ pytestCheckHook ];
->    # ignore tests which call to remote host
-> -  checkPhase = ''
-> -    pytest -k 'not truecase'
-> -  '';
-> +  disabledTests = [
-> +    "truecase"
 > +  ];
+>  
+>    buildInputs = [
+>      dri-pkgconfig-stub
+> +    fontutil
+>      libdrm
+>      libGL
+> +    libtirpc
 
-Applied but I had to add "sacremoses/" at the beginning of the path.
+libtirpc is linux only so we either need to
+```nix
+++ lib.optionals stdenv.hostPlatform.isLinux [
+  libtirpc
+];
+```
+
+or disable secure-rpc
+
+is there a reason xvfb should have secure-rpc enabled?
