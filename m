@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_535: 535.261.03 -> 535.274.02
-Date: Tue, 10 Feb 2026 11:31:51 +0000
-Message-ID: <451618.c3877043948@nixpkgs.nixlore.dev>
-In-Reply-To: <451618@nixpkgs.nixlore.dev>
-References: <451618@nixpkgs.nixlore.dev>
+Subject: Re: Build Helix's tree-sitter grammars from sources
+Date: Tue, 17 Feb 2026 18:11:49 +0000
+Message-ID: <451633.closed.1771351909@nixpkgs.nixlore.dev>
+In-Reply-To: <451633@nixpkgs.nixlore.dev>
+References: <451633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451618#issuecomment-3877043948
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451633
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing it now feels like the right time:
-
-- https://github.com/NixOS/nixpkgs/pull/489047
+Closed.
