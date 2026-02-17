@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmsx: move env variables into env for structuredAttrs
-Date: Tue, 17 Feb 2026 18:07:48 +0000
-Message-ID: <491457.patch.1ae0632a4dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <491457@nixpkgs.nixlore.dev>
-References: <491457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
+Date: Tue, 17 Feb 2026 18:08:02 +0000
+Message-ID: <491271.r3815461847@nixpkgs.nixlore.dev>
+In-Reply-To: <491271@nixpkgs.nixlore.dev>
+References: <491271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491457/commits/1ae0632a4dc5377bb6a1d5dcd4bb29089916ce6c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#pullrequestreview-3815461847
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openmsx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Apologies for backtracking on the approval (haven't had my morning caffeine yet). My suggestions 1) replace `rec` with `finalAttrs:` which is now possible in Python (makes overriding package settings _much_ easier), 2) modernize the derivation to the current build settings, and 3) pick a wee tiny nit about alphabetization.
 
-diff --git a/pkgs/by-name/op/openmsx/package.nix b/pkgs/by-name/op/openmsx/package.nix
-index 89e0ff2e760d..eb1dd576fe45 100644
---- a/pkgs/by-name/op/openmsx/package.nix
-+++ b/pkgs/by-name/op/openmsx/package.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # Many thanks @mthuurne from OpenMSX project for providing support to
-   # Nixpkgs! :)
--  TCL_CONFIG = "${tcl}/lib/";
-+  env.TCL_CONFIG = "${tcl}/lib/";
- 
-   meta = {
-     homepage = "https://openmsx.org";
+I'm really glad you did this.
