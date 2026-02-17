@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw88: 0-unstable-2025-12-28 -> 0-unstable-2026-02-12
+Subject: Re: [PATCH 0/1] python3Packages.asyncinotify: 4.3.2 -> 4.4.0
 Date: Tue, 17 Feb 2026 22:07:29 +0000
-Message-ID: <491219.merged.1771366049@nixpkgs.nixlore.dev>
-In-Reply-To: <491219@nixpkgs.nixlore.dev>
-References: <491219@nixpkgs.nixlore.dev>
+Message-ID: <491222.merged.1771366049@nixpkgs.nixlore.dev>
+In-Reply-To: <491222@nixpkgs.nixlore.dev>
+References: <491222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491222
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ed904092cda3330f9854fbebaf7f7b285a20569.
+Merged into master as eed1b5aee93539ee609533a4af5aa75fdcf375e6.
