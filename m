@@ -1,24 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.argostranslate: modernize, update, and enable tests
-Date: Tue, 17 Feb 2026 19:37:34 +0000
-Message-ID: <491472.rc2818740266@nixpkgs.nixlore.dev>
-In-Reply-To: <491472.patch.de5dec98665a@nixpkgs.nixlore.dev>
-References: <491472@nixpkgs.nixlore.dev> <491472.patch.de5dec98665a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt.withConfig: define pname & propagate all files using symlinkJoin
+Date: Tue, 17 Feb 2026 19:37:41 +0000
+Message-ID: <491479.r3815910163@nixpkgs.nixlore.dev>
+In-Reply-To: <491479@nixpkgs.nixlore.dev>
+References: <491479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472#discussion_r2818740266
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491479#pullrequestreview-3815910163
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
-> @@ -43,7 +48,10 @@ buildPythonPackage rec {
->        --replace "==" ">="
->    '';
+Approved.
 
-```suggestion
-
-```
-
-postPatch isn't needed anymore: requirements.txt is supplied and all but stanza have >=
+Reviewed-by: dyegoaurelio <dyegoaurelio@users.noreply.github.com>
