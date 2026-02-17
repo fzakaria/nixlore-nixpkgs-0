@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprviz: 0.7.1 -> 0.8.0
-Date: Tue, 17 Feb 2026 20:09:35 +0000
-Message-ID: <491485.patch.a18b01c8f959@nixpkgs.nixlore.dev>
-In-Reply-To: <491485@nixpkgs.nixlore.dev>
-References: <491485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
+Date: Tue, 17 Feb 2026 20:09:57 +0000
+Message-ID: <491267.rc2818860190@nixpkgs.nixlore.dev>
+In-Reply-To: <491267.rc2817411272@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev> <491267.rc2817411272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491485/commits/a18b01c8f959a830d4f3deae3e6cc1af0616b330
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#discussion_r2818860190
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprviz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
+> @@ -42,18 +136,13 @@ stdenv.mkDerivation {
+> [...]
+> -    ];
+> -    # partial source code available under MIT license at https://github.com/DvdKhl/AVDump3
+> -    license = with lib.licenses; [
+> -      mit
+> -      unfree
+> -    ];
+> +    homepage = "https://github.com/DvdKhl/AVDump3";
+> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
 
-diff --git a/pkgs/by-name/hy/hyprviz/package.nix b/pkgs/by-name/hy/hyprviz/package.nix
-index 34f1e8375be3..f1afb113073d 100644
---- a/pkgs/by-name/hy/hyprviz/package.nix
-+++ b/pkgs/by-name/hy/hyprviz/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hyprviz";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "timasoft";
-     repo = "hyprviz";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ar1O/Em9AcPPfbuT4xnyOwBX1IClJlFYfdPQbU/5vTk=";
-+    hash = "sha256-5w7+fkf2oB0x5N6xlKjSPbgsB7Ifr1NWW8qWDmGyFwU=";
-   };
- 
--  cargoHash = "sha256-BICF6nZcn/7t5X4Dj18fPD2RpEz7U1Zytt9sfHe7Xnw=";
-+  cargoHash = "sha256-+8MKYruPjCTooiY7pxwz5oqIpk4ZidugPrVlMZ1yMI0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I kept `sourceProvenance` because the previous package had it. But I can remove it if you think it could cause confusion. Most packages typically don't include it anyway.
