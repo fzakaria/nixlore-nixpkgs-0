@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: move env variables into env for structuredAttrs
-Date: Tue, 17 Feb 2026 22:39:10 +0000
-Message-ID: <488547.r3816657792@nixpkgs.nixlore.dev>
-In-Reply-To: <488547@nixpkgs.nixlore.dev>
-References: <488547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.iserv-proxy: fix on GHC 9.6
+Date: Tue, 17 Feb 2026 22:54:16 +0000
+Message-ID: <488080.c3917495147@nixpkgs.nixlore.dev>
+In-Reply-To: <488080@nixpkgs.nixlore.dev>
+References: <488080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488547#pullrequestreview-3816657792
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488080#issuecomment-3917495147
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Either way is fine with me. I don't see cross getting much mileage before 9.10, much less 9.6
