@@ -1,8 +1,8 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.litestar: 2.20.0 -> 2.21.0
-Date: Tue, 17 Feb 2026 15:55:50 +0000
-Message-ID: <491412.closed.1771343750@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 15:55:53 +0000
+Message-ID: <491412.reopened.1771343753@nixpkgs.nixlore.dev>
 In-Reply-To: <491412@nixpkgs.nixlore.dev>
 References: <491412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
