@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.30.3 -> 2.30.4
-Date: Tue, 17 Feb 2026 21:51:07 +0000
-Message-ID: <491250.r3816486001@nixpkgs.nixlore.dev>
-In-Reply-To: <491250@nixpkgs.nixlore.dev>
-References: <491250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.30.0 -> 0.30.1
+Date: Tue, 17 Feb 2026 21:51:55 +0000
+Message-ID: <491253.r3816489591@nixpkgs.nixlore.dev>
+In-Reply-To: <491253@nixpkgs.nixlore.dev>
+References: <491253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491250#pullrequestreview-3816486001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491253#pullrequestreview-3816489591
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
