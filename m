@@ -1,27 +1,17 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: 2.31.0 -> 2.32.5
-Date: Tue, 17 Feb 2026 10:33:52 +0000
-Message-ID: <490199.c3913787934@nixpkgs.nixlore.dev>
-In-Reply-To: <490199@nixpkgs.nixlore.dev>
-References: <490199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] reaction: 2.2.1 -> 2.3.0; reaction-plugins: init
+Date: Tue, 17 Feb 2026 10:40:46 +0000
+Message-ID: <490062.r3813144081@nixpkgs.nixlore.dev>
+In-Reply-To: <490062@nixpkgs.nixlore.dev>
+References: <490062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490199#issuecomment-3913787934
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490062#pullrequestreview-3813144081
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490199`
-Commit: `a964a417968f42d9d873f6912bf9a8daf9f3efa2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
