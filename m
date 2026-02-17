@@ -1,33 +1,17 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.TreeDist: 2.11.1 -> 2.12.0
-Date: Tue, 17 Feb 2026 14:39:55 +0000
-Message-ID: <491411.patch.36aeb2b385d9@nixpkgs.nixlore.dev>
-In-Reply-To: <491411@nixpkgs.nixlore.dev>
-References: <491411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonar/radarr: fix darwin sandbox build
+Date: Tue, 17 Feb 2026 14:44:02 +0000
+Message-ID: <491217.c3915123533@nixpkgs.nixlore.dev>
+In-Reply-To: <491217@nixpkgs.nixlore.dev>
+References: <491217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491411/commits/36aeb2b385d90a33c09dbd858837fb4c83fcfd9c
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491217#issuecomment-3915123533
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If I had admin on a darwin machine I'd just run checkPhase in a dev shell with `sandbox-exec` and logging turned on.
 
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 8699d78a7f36..bc0122e6efe5 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -39159,8 +39159,8 @@
-     },
-     "TreeDist": {
-       "name": "TreeDist",
--      "version": "2.11.1",
--      "sha256": "1scr3fddgpwkg8x3av3x504kgmr2xcpy31cwi76p99v8rp0a0ik4",
-+      "version": "2.12.0",
-+      "sha256": "sha256-0wsJFWMrl2fJPaq1zqo9Ot8zTuiP+I0fXOOge7vQLWQ=",
-       "depends": ["Rcpp", "Rdpack", "TreeTools", "ape", "cli", "colorspace", "shiny", "shinyjs"]
-     },
-     "TreeMineR": {
+I have such access (aarch64-darwin only), so if you give me a debugging recipe, I can try it for you later and share the results.
