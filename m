@@ -1,17 +1,27 @@
-From: "jmmv" <jmmv@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticket: init at 0.3.2
-Date: Mon, 16 Feb 2026 22:34:48 +0000
-Message-ID: <487500.c3910788491@nixpkgs.nixlore.dev>
-In-Reply-To: <487500@nixpkgs.nixlore.dev>
-References: <487500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPnpmDeps: to extendMkDerivation, structuredAttrs, pname & version
+Date: Tue, 17 Feb 2026 00:11:23 +0000
+Message-ID: <487443.rc2814442042@nixpkgs.nixlore.dev>
+In-Reply-To: <487443.rc2777314892@nixpkgs.nixlore.dev>
+References: <487443@nixpkgs.nixlore.dev> <487443.rc2777314892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487500#issuecomment-3910788491
-X-GitHub-Login: jmmv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443#discussion_r2814442042
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@greydot Thanks for the review. Applied the changes.
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -1,199 +1,11 @@
+> [...]
+> -          dontBuild = true;
+> -          outputHashMode = "recursive";
+> -        }
+> -        // hash'
+> -      )
+> -    )
+> -  );
+> +  fetchPnpmDeps = callPackage ./pnpm-fetch-deps.nix { };
 
-I also saw you asked to move the maintainers change to a separate commit in the email notifications I got, but didn't see the comment here. I think you saw that this was already the case ;P
+override just doesn't really distinguish between private and public API.
