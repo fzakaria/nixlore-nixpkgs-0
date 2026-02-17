@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-25.11] dotnet: february 2026 releases
-Date: Tue, 17 Feb 2026 23:34:42 +0000
-Message-ID: <491545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] dotnetCorePackages.sdk_8_0_1xx: stop using binary ilcompiler
+Date: Tue, 17 Feb 2026 23:34:43 +0000
+Message-ID: <491545.patch.a33805a63174@nixpkgs.nixlore.dev>
+In-Reply-To: <491545@nixpkgs.nixlore.dev>
+References: <491545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491545/commits/a33805a631747d8905ffe9f1659a3e2ae952d96a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #489952.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bf71efdcf12eb59e9d536f42fb2dfbbf3cbd5521)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491545
-base-commit: 38cc5fb5924dc5183652ff1a6e2ecaaa31159a35
+ pkgs/development/compilers/dotnet/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 1519f5562271..b01780857115 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -168,7 +168,8 @@ in
+ pkgs
+ // rec {
+   # use binary SDK here to avoid downgrading feature band
+-  sdk_8_0_1xx = combineSdk pkgs.dotnet_8.sdk pkgs.sdk_8_0_1xx-bin;
++  # combining sdk_8 results in a broken ilcompiler
++  sdk_8_0_1xx = if !pkgs.dotnet_8.vmr.meta.broken then pkgs.dotnet_8.sdk else pkgs.sdk_8_0_1xx-bin;
+   sdk_9_0_1xx = combineSdk pkgs.dotnet_9.sdk pkgs.sdk_9_0_1xx-bin;
+   sdk_10_0_1xx = combineSdk pkgs.dotnet_10.sdk pkgs.sdk_10_0_1xx-bin;
+   # source-built SDK only exists for _1xx feature band
