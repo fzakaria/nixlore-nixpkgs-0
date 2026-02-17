@@ -1,98 +1,59 @@
-From: "Evan Hatch" <evan@evanhatch.com>
+From: "evanlhatch" <evanlhatch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otel-ebpf-profiler: init at 0.0.202606
-Date: Tue, 17 Feb 2026 23:48:23 +0000
-Message-ID: <491551.patch.7063c036ef0b@nixpkgs.nixlore.dev>
-In-Reply-To: <491551@nixpkgs.nixlore.dev>
-References: <491551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] greptimedb: init at 1.0.0-rc.1
+Date: Tue, 17 Feb 2026 23:48:28 +0000
+Message-ID: <491552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491551/commits/7063c036ef0ba21d5331cf19f57f696346d0c3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491552
 X-GitHub-Login: evanlhatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  5 ++
- .../by-name/ot/otel-ebpf-profiler/package.nix | 56 +++++++++++++++++++
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/ot/otel-ebpf-profiler/package.nix
+# Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 78d533137616..c525a62fad6b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7513,6 +7513,11 @@
-     githubId = 1847524;
-     name = "Evan Stoll";
-   };
-+  evanlhatch = {
-+    github = "evanlhatch";
-+    githubId = 44220750;
-+    name = "Evan Hatch";
-+  };
-   evanrichter = {
-     email = "evanjrichter@gmail.com";
-     github = "evanrichter";
-diff --git a/pkgs/by-name/ot/otel-ebpf-profiler/package.nix b/pkgs/by-name/ot/otel-ebpf-profiler/package.nix
-new file mode 100644
-index 000000000000..71477bb2ca97
---- /dev/null
-+++ b/pkgs/by-name/ot/otel-ebpf-profiler/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  libbpf,
-+  elfutils,
-+  zlib,
-+  pkg-config,
-+  llvmPackages,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "otel-ebpf-profiler";
-+  version = "0.0.202606";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-ebpf-profiler";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-G3mbz0DJhTOJ2EyPwu8jfoLTeAKrBxNtzgySfW7zTbU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  vendorHash = "sha256-FsmprnK+RFdfUsUYwCRYwFnGqep+DVTUsQ92+44UV4Q=";
-+
-+  subPackages = [ "." ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    llvmPackages.clang
-+  ];
-+
-+  buildInputs = [
-+    libbpf
-+    elfutils
-+    zlib
-+  ];
-+
-+  env = {
-+    CGO_ENABLED = "1";
-+    CC = "clang";
-+  };
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "Continuous profiling for OpenTelemetry using eBPF";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-ebpf-profiler";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ evanlhatch ];
-+    mainProgram = "ebpf-profiler";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+This PR adds `greptimedb`, a cloud-native unified observability database for metrics, logs, and traces.
+
+## About
+
+GreptimeDB is a time-series database designed for cloud-native observability, supporting metrics, logs, and traces in a single unified database.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested using sandboxing
+- [x] Tested basic functionality
+- [x] Fits CONTRIBUTING.md
+- [x] Package name follows naming conventions
+- [x] Added myself as maintainer
+- [x] Formatted with `nix fmt`
+
+## Package Information
+
+- **Version**: 1.0.0-rc.1
+- **License**: Apache-2.0
+- **Platform**: Linux x86_64
+- **Type**: Pre-built binary
+- **Homepage**: https://greptime.com
+- **Upstream**: https://github.com/GreptimeTeam/greptimedb
+
+## Build verification
+
+```bash
+$ nix-build -A greptimedb
+/nix/store/...-greptimedb-1.0.0-rc.1
+
+$ ./result/bin/greptime --version
+# Works as expected
+```
+
+## Additional notes
+
+- Uses pre-built binary from upstream releases
+- Currently Linux x86_64 only (can add other platforms later)
+- RC version - stable 1.0 should be released soon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491552
+base-commit: 4648a9ff341acaa6cca58a3547b29574543a76d7
