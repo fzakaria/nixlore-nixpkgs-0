@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nlopt: 2.10.0 -> 2.10.1
-Date: Tue, 17 Feb 2026 22:00:24 +0000
-Message-ID: <491435.c3917295384@nixpkgs.nixlore.dev>
-In-Reply-To: <491435@nixpkgs.nixlore.dev>
-References: <491435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.real-ladybug: 0.14.1 -> 0.14.3
+Date: Tue, 17 Feb 2026 22:00:47 +0000
+Message-ID: <491285.merged.1771365647@nixpkgs.nixlore.dev>
+In-Reply-To: <491285@nixpkgs.nixlore.dev>
+References: <491285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491435#issuecomment-3917295384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491285
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's probably alright
+Merged into master as 4e08b22b3f62d2462c8b518c7f0b8627a1eefc5c.
