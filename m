@@ -1,42 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xvfb: convert build to meson
-Date: Tue, 17 Feb 2026 18:56:16 +0000
-Message-ID: <491422.rc2818582989@nixpkgs.nixlore.dev>
-In-Reply-To: <491422.patch.61e2b545a069@nixpkgs.nixlore.dev>
-References: <491422@nixpkgs.nixlore.dev> <491422.patch.61e2b545a069@nixpkgs.nixlore.dev>
+Subject: Re: freetube: Unable to read file: NotAllowedError: Failed to execute 'getFile' on 'FileSystemFileHandle': The request is not allowed by the user agent or the platform in the current context
+Date: Tue, 17 Feb 2026 18:56:17 +0000
+Message-ID: <491390.c3916550658@nixpkgs.nixlore.dev>
+In-Reply-To: <491390@nixpkgs.nixlore.dev>
+References: <491390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491422#discussion_r2818582989
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491390#issuecomment-3916550658
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-> @@ -60,20 +71,30 @@ stdenv.mkDerivation (finalAttrs: {
->      libxcb-keysyms
->      libxcb-render-util
->      libxcb-wm
-> +    udev
-
-does xvfb need udev support?
-
-if yes then udev is linux only as well and upstream has an unreleased bugfix where udev support is not disabled on some platforms that don't have udev
-so this needs what xorg-server got in a30434b78094bfa9ab169d2649dfef1a8109cb96
-```nix
-++ lib.optionals (!stdenv.hostPlatform.isLinux) [
-  # fixed upstream (unreleased)
-  "-Dudev=false"
-  "-Dudev_kms=false"
-];
-```
-
-also xorg-server has udev in `propagatedBuildInputs`, maybe should it be there for `xvfb` too
-
-
-otherwise add
-```nix
-"-Dudev=false"
-"-Dudev_kms=false"
-```
-for all platforms
+@ddogfoodd do I close this issue?
