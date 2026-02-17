@@ -1,48 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.adafruit-io: 2.8.0 -> 2.8.2
-Date: Tue, 17 Feb 2026 11:42:19 +0000
-Message-ID: <491365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.adafruit-io: 2.8.0 -> 2.8.2
+Date: Tue, 17 Feb 2026 11:42:20 +0000
+Message-ID: <491365.patch.8f65a4994abf@nixpkgs.nixlore.dev>
+In-Reply-To: <491365@nixpkgs.nixlore.dev>
+References: <491365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491365/commits/8f65a4994abf249c43b35ba113eb6ed4322134b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/adafruit/Adafruit_IO_Python/compare/2.8.0...2.8.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491365
-base-commit: 40f466ce351e2c4364b145485f94cff2ec0e44b8
+ pkgs/development/python-modules/adafruit-io/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adafruit-io/default.nix b/pkgs/development/python-modules/adafruit-io/default.nix
+index 84f659f9d4a5..e977d53e94f9 100644
+--- a/pkgs/development/python-modules/adafruit-io/default.nix
++++ b/pkgs/development/python-modules/adafruit-io/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "adafruit-io";
+-  version = "2.8.0";
++  version = "2.8.2";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "adafruit";
+     repo = "Adafruit_IO_Python";
+     tag = version;
+-    hash = "sha256-OwTHMyc2ePSdYVuY1h3PY+uDBl6/7fTMXiZC3sZm8fU=";
++    hash = "sha256-JYQKrGg4FRzqq3wy/TqafC16rldvPEi+/xEI7XGvWM8=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
