@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
-Date: Tue, 17 Feb 2026 17:34:14 +0000
-Message-ID: <491344.rc2818221713@nixpkgs.nixlore.dev>
-In-Reply-To: <491344.patch.9b8eb7a6e6d4@nixpkgs.nixlore.dev>
-References: <491344@nixpkgs.nixlore.dev> <491344.patch.9b8eb7a6e6d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.13 -> 2.16.15
+Date: Tue, 17 Feb 2026 17:36:01 +0000
+Message-ID: <491441.merged.1771349761@nixpkgs.nixlore.dev>
+In-Reply-To: <491441@nixpkgs.nixlore.dev>
+References: <491441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#discussion_r2818221713
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/vortex/package.nix b/pkgs/by-name/vo/vortex/package.nix
-> @@ -0,0 +1,284 @@
-> [...]
-> +        mimeTypes = ["x-scheme-handler/nxm"];
-> +      })
-> +    ];
-> +
-> +    meta = {
-> +      description = "The elegant, powerful, and open-source mod manager from Nexus Mods";
-> +      homepage = "https://www.nexusmods.com/about/vortex/";
-> +      changelog = "https://github.com/Nexus-Mods/Vortex/releases/tag/v${finalAttrs.version}";
-
-This can use `finalAttrs.src.tag` (instead of `v${version}`), at least when `src` uses a tagged version.
+Merged into release-25.11 as 945b01e961f8832cb954449cce985abba56898e1.
