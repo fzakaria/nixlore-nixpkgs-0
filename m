@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 3.6.5 -> 3.5.10
-Date: Tue, 17 Feb 2026 10:19:01 +0000
-Message-ID: <490005.closed.1771323541@nixpkgs.nixlore.dev>
-In-Reply-To: <490005@nixpkgs.nixlore.dev>
-References: <490005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simpledbus: rename from simpleDBus, correct license
+Date: Tue, 17 Feb 2026 11:11:48 +0000
+Message-ID: <489658.r3813339222@nixpkgs.nixlore.dev>
+In-Reply-To: <489658@nixpkgs.nixlore.dev>
+References: <489658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490005
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489658#pullrequestreview-3813339222
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
