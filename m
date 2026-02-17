@@ -1,15 +1,22 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] simpledbus: 0.10.4 -> 0.11.0, simplebluez: 0.7.3 -> 0.11.0, zmkbatx: fix build
-Date: Tue, 17 Feb 2026 21:57:40 +0000
-Message-ID: <486879.c3917285346@nixpkgs.nixlore.dev>
-In-Reply-To: <486879@nixpkgs.nixlore.dev>
-References: <486879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototypejs: set pname and version
+Date: Tue, 17 Feb 2026 22:45:13 +0000
+Message-ID: <486756.rc2819433233@nixpkgs.nixlore.dev>
+In-Reply-To: <486756.rc2763317213@nixpkgs.nixlore.dev>
+References: <486756@nixpkgs.nixlore.dev> <486756.rc2763317213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486879#issuecomment-3917285346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486756#discussion_r2819433233
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The renames also need too be added to `./pkgs/top-level/aliases.nix`
+> diff --git a/pkgs/by-name/pr/prototypejs/package.nix b/pkgs/by-name/pr/prototypejs/package.nix
+> @@ -1,10 +1,9 @@
+>  { lib, fetchurl, ... }:
+> -let
+> +fetchurl (finalAttrs: {
+> +  pname = "prototype-${finalAttrs.version}.js";
+
+Pushed the needed change should be good to go now
