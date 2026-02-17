@@ -1,12 +1,12 @@
 From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.30.0 -> 0.30.1
-Date: Tue, 17 Feb 2026 09:22:25 +0000
-Message-ID: <491253.r3812635890@nixpkgs.nixlore.dev>
-In-Reply-To: <491253@nixpkgs.nixlore.dev>
-References: <491253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopac: 23.2.2 -> 23.2.3
+Date: Tue, 17 Feb 2026 09:22:36 +0000
+Message-ID: <491129.r3812636828@nixpkgs.nixlore.dev>
+In-Reply-To: <491129@nixpkgs.nixlore.dev>
+References: <491129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491253#pullrequestreview-3812635890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491129#pullrequestreview-3812636828
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
