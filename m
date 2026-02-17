@@ -1,73 +1,126 @@
 From: "mana-byte" <manaikilaut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sbclPackages.cl-electron: init at 20260307-git
-Date: Tue, 17 Feb 2026 11:38:37 +0000
-Message-ID: <491363.patch.8d25a5b00320@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nyxt: 3.12.0 -> 4.0.0
+Date: Tue, 17 Feb 2026 11:38:38 +0000
+Message-ID: <491363.patch.b795408f979c@nixpkgs.nixlore.dev>
 In-Reply-To: <491363@nixpkgs.nixlore.dev>
 References: <491363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491363/commits/8d25a5b003201e15cf0c0858035b0bcc9232764b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491363/commits/b795408f979cd907e198d56be305895120a2448f
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 44 ++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ .../networking/browsers/nyxt/default.nix      | 71 ++++++++++++++++---
+ 1 file changed, 61 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 90da07f60c9f..db96644ea9d3 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -201,6 +201,50 @@ let
-         ];
-       };
+diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
+index 84cae74b7ff8..1700f779f4ac 100644
+--- a/pkgs/applications/networking/browsers/nyxt/default.nix
++++ b/pkgs/applications/networking/browsers/nyxt/default.nix
+@@ -3,8 +3,9 @@
+   lib,
+   testers,
+   wrapGAppsHook3,
+-  fetchzip,
++  fetchFromGitHub,
+   sbcl,
++  sbclPackages,
+   pkg-config,
+   libfixposix,
+   gobject-introspection,
+@@ -29,16 +30,18 @@
+   wl-clipboard,
+   nix-update-script,
+   nixosTests,
++  enchant_2,
++  electronSupport ? false,
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nyxt";
+-  version = "3.12.0";
++  version = "4.0.0";
  
-+      cl-electron = build-asdf-system rec {
-+        pname = "cl-electron";
-+        version = "20260307-git";
-+        src = pkgs.fetchFromGitHub {
-+          owner = "atlas-engineer";
-+          repo = "cl-electron";
-+          rev = "0a334b580df371f42353ce938d245bc0e505683c";
-+          hash = "sha256-iu0vu31tNwgUji0A/doqvY8BvHQCZhDNcvGJN6bBYG4=";
-+        };
-+        npmDeps = pkgs.fetchNpmDeps {
-+          name = "${pname}-${version}-npm-deps";
-+          inherit src;
-+          hash = "sha256-dHuhSAXgWP1wa71kq7P2wVVEEPYm5lsn1h+PRWCGDnQ=";
-+        };
-+        npmFlags = [ "--ignore-scripts" ];
-+        nativeBuildInputs = with pkgs; [
-+          nodejs
-+          npmHooks.npmConfigHook
-+        ];
-+        lispLibs = with self; [
-+          alexandria
-+          cl-json
-+          cl-base64
-+          iolib
-+          cl-ppcre
-+          nclasses
-+          bordeaux-threads
-+          lparallel
-+          parse-number
-+          babel
-+          # tests
-+          lisp-unit2
-+          spinneret
-+          parenscript
-+          # examples
-+          lass
-+        ];
-+        systems = [
-+          "cl-electron"
-+          "cl-electron/tests"
-+          "cl-electron/examples"
-+        ];
-+      };
+-  src = fetchzip {
+-    url = "https://github.com/atlas-engineer/nyxt/releases/download/${finalAttrs.version}/nyxt-${finalAttrs.version}-source-with-submodules.tar.xz";
+-    hash = "sha256-T5p3OaWp28rny81ggdE9iXffmuh6wt6XSuteTOT8FLI=";
+-    stripRoot = false;
++  src = fetchFromGitHub {
++    owner = "atlas-engineer";
++    repo = "nyxt";
++    tag = finalAttrs.version;
++    hash = "sha256-4m8Obnv0hqNMZZ1luZzmlBRR1aZiRAr//bjQkFjI+CM=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook3 ];
+@@ -59,7 +62,54 @@ stdenv.mkDerivation (finalAttrs: {
+     gst-plugins-good
+     gst-plugins-bad
+     gst-plugins-ugly
+-  ];
 +
-       swank = build-with-compile-into-pwd rec {
-         inherit (super.swank) pname lispLibs;
-         version = "2.29.1";
++    enchant_2
++    sbclPackages.sqlite
++    sbclPackages.enchant
++  ]
++  ++ (with sbclPackages; [
++    alexandria
++    bordeaux-threads
++    calispel
++    cl-base64
++    cl-colors-ng
++    cl-gopher
++    cl-json
++    cl-ppcre
++    cl-ppcre-unicode
++    cl-prevalence
++    cl-qrencode
++    cl-tld
++    closer-mop
++    clss
++    dexador
++    flexi-streams
++    iolib
++    lass
++    local-time
++    log4cl
++    lparallel
++    nclasses
++    nfiles
++    nhooks
++    nkeymaps
++    parenscript
++    phos
++    plump
++    prompter
++    py-configparser
++    quri
++    serapeum
++    spinneret
++    str
++    trivia
++    trivial-arguments
++    trivial-clipboard
++    trivial-package-local-nicknames
++    trivial-types
++    unix-opts
++  ])
++  ++ lib.optionals electronSupport [ sbclPackages.cl-electron ];
+ 
+   # for cffi
+   env.LD_LIBRARY_PATH = lib.makeLibraryPath [
+@@ -85,8 +135,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # don't refresh from git
+   makeFlags = [
+     "all"
+-    "NYXT_SUBMODULES=false"
+-  ];
++    "NYXT_SUBMODULES=true"
++  ]
++  ++ lib.optionals electronSupport [ "NYXT_RENDERER=electron" ];
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
