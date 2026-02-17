@@ -1,40 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CryptURandom: 0.54 -> 0.55
-Date: Tue, 17 Feb 2026 21:21:47 +0000
-Message-ID: <491509.patch.affe1930a70a@nixpkgs.nixlore.dev>
-In-Reply-To: <491509@nixpkgs.nixlore.dev>
-References: <491509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
+Date: Tue, 17 Feb 2026 21:22:32 +0000
+Message-ID: <491267.c3917153605@nixpkgs.nixlore.dev>
+In-Reply-To: <491267@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491509/commits/affe1930a70a1a5a8655ebe722c1c6d0a3b75705
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#issuecomment-3917153605
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-2474
-Fixes #491497
+Good catch. I checked and the `AVD3AniDBModule.dll` was only ever distributed through the anidb CDN zip. It's not in any GitHub release (including B9005) and not in the source repo. So the GitHub binary releases already dropped it before this PR.
 
-https://metacpan.org/release/DDICK/Crypt-URandom-0.55/source/Changes
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That said, it *was* in the old nixpkgs package since that pulled from the anidb CDN, so this would be a regression. I'll fetch the module DLL separately and drop it into the app directory so the runtime plugin loader picks it up. That one DLL will bring back `unfree` and `binaryBytecode` in `sourceProvenance`, but everything else stays source-built.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6ef15bdd189e..716a769990a7 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7428,10 +7428,10 @@ with self;
- 
-   CryptURandom = buildPerlPackage {
-     pname = "Crypt-URandom";
--    version = "0.54";
-+    version = "0.55";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DD/DDICK/Crypt-URandom-0.54.tar.gz";
--      hash = "sha256-SnPNOUkzMo2khKrrhkXXNbNUZd9gEJ5VngoosGYFOlc=";
-+      url = "mirror://cpan/authors/id/D/DD/DDICK/Crypt-URandom-0.55.tar.gz";
-+      hash = "sha256-759EFBBzwTVz6FsUj/mpCJxFglt9ZgjYMuQmOJnTotQ=";
-     };
-     meta = {
-       description = "Provide non blocking randomness";
+Also happy to add myself as a maintainer.
