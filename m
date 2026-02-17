@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] rutabaga_gfx: move CARGO_* env vars into env for structuredAttrs
-Date: Tue, 17 Feb 2026 12:47:06 +0000
-Message-ID: <491382.patch.3ae21946e536@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] scryer-prolog: move CARGO_* env vars into env for structuredAttrs
+Date: Tue, 17 Feb 2026 12:47:07 +0000
+Message-ID: <491382.patch.ce1cdecdce9e@nixpkgs.nixlore.dev>
 In-Reply-To: <491382@nixpkgs.nixlore.dev>
 References: <491382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491382/commits/3ae21946e536aa035e0eeea63f87e0e0b685037e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491382/commits/ce1cdecdce9e6d61fc1f4a3eed1ca7dac86a357f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rutabaga_gfx/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/sc/scryer-prolog/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ru/rutabaga_gfx/package.nix b/pkgs/by-name/ru/rutabaga_gfx/package.nix
-index bbd6c3ef1512..5caaa90d1ed4 100644
---- a/pkgs/by-name/ru/rutabaga_gfx/package.nix
-+++ b/pkgs/by-name/ru/rutabaga_gfx/package.nix
-@@ -58,8 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonBool "gfxstream" withGfxstream)
-   ];
+diff --git a/pkgs/by-name/sc/scryer-prolog/package.nix b/pkgs/by-name/sc/scryer-prolog/package.nix
+index 1fba7059afdd..2c3fe35fa29e 100644
+--- a/pkgs/by-name/sc/scryer-prolog/package.nix
++++ b/pkgs/by-name/sc/scryer-prolog/package.nix
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
--  "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
-+  env = {
-+    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-+    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
-+  };
+   buildInputs = [ openssl ];
  
-   preConfigure = ''
-     cd rutabaga_gfx/ffi
+-  CARGO_FEATURE_USE_SYSTEM_LIBS = true;
++  env.CARGO_FEATURE_USE_SYSTEM_LIBS = true;
+ 
+   meta = {
+     description = "Modern Prolog implementation written mostly in Rust";
