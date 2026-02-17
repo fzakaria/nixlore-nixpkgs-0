@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
-Date: Tue, 17 Feb 2026 12:54:44 +0000
-Message-ID: <479797.rc2816898853@nixpkgs.nixlore.dev>
-In-Reply-To: <479797.patch.43dacb643d81@nixpkgs.nixlore.dev>
-References: <479797@nixpkgs.nixlore.dev> <479797.patch.43dacb643d81@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 12:55:24 +0000
+Message-ID: <479797.rc2816901512@nixpkgs.nixlore.dev>
+In-Reply-To: <479797.rc2816898853@nixpkgs.nixlore.dev>
+References: <479797@nixpkgs.nixlore.dev> <479797.rc2816898853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#discussion_r2816898853
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#discussion_r2816901512
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >    opencv,
 > +  tesseractLanguages ? [ ],
 
-Does OCR work at all if we have no languages?
+No, that's why it's disabled :)
