@@ -1,20 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode 1.109.2 -> 1.109.4
-Date: Tue, 17 Feb 2026 17:25:27 +0000
-Message-ID: <491445.rc2818178612@nixpkgs.nixlore.dev>
-In-Reply-To: <491445.patch.ae5cdc92466c@nixpkgs.nixlore.dev>
-References: <491445@nixpkgs.nixlore.dev> <491445.patch.ae5cdc92466c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-02-05 -> 2026-02-12
+Date: Tue, 17 Feb 2026 17:26:52 +0000
+Message-ID: <491364.c3916028608@nixpkgs.nixlore.dev>
+In-Reply-To: <491364@nixpkgs.nixlore.dev>
+References: <491364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491445#discussion_r2818178612
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491364#issuecomment-3916028608
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/update-vscode.sh b/pkgs/applications/editors/vscode/update-vscode.sh
-> @@ -24,3 +39,8 @@ done
->  
->  rev=$(curl --fail --silent https://api.github.com/repos/Microsoft/vscode/git/ref/tags/$latestVersion | jq --raw-output .object.sha)
+## `nixpkgs-review` result
 
-The value of `latestVersion` comes from a remote GitHub API response and is then interpolated unquoted into the `curl` command URL. If an attacker can influence the tag name in the upstream repository (e.g. via a compromised repo or malicious tag), they can embed shell metacharacters or command substitutions in the tag name so that running this script executes arbitrary commands in the maintainer’s environment. To mitigate this, ensure `latestVersion` is strictly validated to a safe pattern (e.g. digits and dots only) and is always safely quoted when used in shell commands that construct URLs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491364`
+Commit: `070aaffad7ced56f3672fe2c87c8b0894bb6f0f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
