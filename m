@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NonsensicalNickname" <NonsensicalNickname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosolaredge: 0.2.0 -> 1.0.2
-Date: Tue, 17 Feb 2026 06:19:30 +0000
-Message-ID: <491298.c3912513608@nixpkgs.nixlore.dev>
-In-Reply-To: <491298@nixpkgs.nixlore.dev>
-References: <491298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: from 1.3.1 -> 1.4.0
+Date: Tue, 17 Feb 2026 06:21:40 +0000
+Message-ID: <491300.c3912521460@nixpkgs.nixlore.dev>
+In-Reply-To: <491300@nixpkgs.nixlore.dev>
+References: <491300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491298#issuecomment-3912513608
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491300#issuecomment-3912521460
+X-GitHub-Login: NonsensicalNickname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491298`
-Commit: `bfc4d67a0c70443c2760de7f535979fdede257af`
+Command: `nixpkgs-review pr 491300`
+Commit: `bfae23992e2c4917ef39b0b9f512781dfe3569bc`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.aiosolaredge
-- python313Packages.aiosolaredge.dist
-- python314Packages.aiosolaredge
-- python314Packages.aiosolaredge.dist
-- tests.home-assistant-component-tests.solaredge
+- mprisence
