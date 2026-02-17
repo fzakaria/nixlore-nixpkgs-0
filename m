@@ -1,22 +1,28 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.nodejs-slim: fix build
-Date: Tue, 17 Feb 2026 07:09:31 +0000
-Message-ID: <491194.c3912741470@nixpkgs.nixlore.dev>
-In-Reply-To: <491194@nixpkgs.nixlore.dev>
-References: <491194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: 26.2.1 -> 26.2.2
+Date: Tue, 17 Feb 2026 07:11:05 +0000
+Message-ID: <491252.c3912746304@nixpkgs.nixlore.dev>
+In-Reply-To: <491252@nixpkgs.nixlore.dev>
+References: <491252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491194#issuecomment-3912741470
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491252#issuecomment-3912746304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch now fails hash check for me:
+@ImSapphire wants to merge this PR.
 
-```
-$ nix build github:NixOS/nixpkgs/pull/491194/merge#pkgsi686Linux.nodejs-slim
-error: hash mismatch in fixed-output derivation '/nix/store/3mn86ixjy8byfcq7mpv0g88jckhm33fd-f13d7bf69a7f1642fb5b1b624eff1a50ceb71849.patch?full_index=1.drv':
-         specified: sha256-NXnu4sZ3VKhjQe1LMaNnFD+i3KZ5Bp4mRYbAAJyZCbg=
-            got:    sha256-4PZq1gG/K+FwAM06VIXYoSNJeOYe37kfKW0jqczeXbc=
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ImSapphire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ImSapphire is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
