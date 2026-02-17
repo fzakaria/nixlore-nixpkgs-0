@@ -1,15 +1,17 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.minisbd: init at 0.9.3
-Date: Tue, 17 Feb 2026 21:24:58 +0000
-Message-ID: <491510.c3917162149@nixpkgs.nixlore.dev>
-In-Reply-To: <491510@nixpkgs.nixlore.dev>
-References: <491510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CryptURandom: 0.54 -> 0.55
+Date: Tue, 17 Feb 2026 21:25:28 +0000
+Message-ID: <491509.r3816386608@nixpkgs.nixlore.dev>
+In-Reply-To: <491509@nixpkgs.nixlore.dev>
+References: <491509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491510#issuecomment-3917162149
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491509#pullrequestreview-3816386608
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu are you interested in being the maintainer here?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
