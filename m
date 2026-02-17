@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Tue, 17 Feb 2026 18:08:02 +0000
-Message-ID: <491271.r3815461847@nixpkgs.nixlore.dev>
-In-Reply-To: <491271@nixpkgs.nixlore.dev>
-References: <491271@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cuda_compat
+Date: Tue, 17 Feb 2026 18:08:21 +0000
+Message-ID: <491419.c3916299570@nixpkgs.nixlore.dev>
+In-Reply-To: <491419@nixpkgs.nixlore.dev>
+References: <491419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#pullrequestreview-3815461847
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491419#issuecomment-3916299570
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for backtracking on the approval (haven't had my morning caffeine yet). My suggestions 1) replace `rec` with `finalAttrs:` which is now possible in Python (makes overriding package settings _much_ easier), 2) modernize the derivation to the current build settings, and 3) pick a wee tiny nit about alphabetization.
+You didn’t configure Nixpkgs correctly for CUDA. Go read the CUDA section of the language frameworks docs for Nixpkgs.
 
-I'm really glad you did this.
+CUDA compat is also only available on Jetson devices. I suspect there are other problems with your setup if (after reading the docs and configuring Nixpkgs correctly) you’re still running into that problem.
