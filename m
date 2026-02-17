@@ -1,17 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: mark package as insecure
-Date: Tue, 17 Feb 2026 14:13:46 +0000
-Message-ID: <491337.c3914927034@nixpkgs.nixlore.dev>
-In-Reply-To: <491337@nixpkgs.nixlore.dev>
-References: <491337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: 0.9.3 -> 0.9.4
+Date: Tue, 17 Feb 2026 14:15:30 +0000
+Message-ID: <491397.c3914936889@nixpkgs.nixlore.dev>
+In-Reply-To: <491397@nixpkgs.nixlore.dev>
+References: <491397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337#issuecomment-3914927034
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491397#issuecomment-3914936889
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about it, it might make sense to have a slightly better (a bit more elaborate, or some link to some place where alternatives are mentioned (thinking about [this comment](https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-3908657507))) message and then backport this to 25.11.
-That way stable users also get a headsup it's unmaintained and will be dropped. But not so sure about the customs in that regard.
-My gut feeling for removal on unstable would then be like 4 weeks from now. Surely not a long time but 26.05 also isn't far away.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491397`
+Commit: `0a6d933ed3b38fd537d879d5b83b19dc23a3e78a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- libucl
