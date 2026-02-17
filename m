@@ -1,44 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wagtail: 7.2.1 -> 7.2.2
-Date: Tue, 17 Feb 2026 21:56:38 +0000
-Message-ID: <491522.patch.783705810b79@nixpkgs.nixlore.dev>
-In-Reply-To: <491522@nixpkgs.nixlore.dev>
-References: <491522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.30.0 -> 0.30.1
+Date: Tue, 17 Feb 2026 21:56:53 +0000
+Message-ID: <491253.merged.1771365413@nixpkgs.nixlore.dev>
+In-Reply-To: <491253@nixpkgs.nixlore.dev>
+References: <491253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491522/commits/783705810b7990801da23a00555fdf49d2a24214
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491253
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-25517.
-Fixes #487266.
-
-https://github.com/wagtail/wagtail/releases/tag/v7.2.2
----
- pkgs/development/python-modules/wagtail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index 4c63bb18b3fc..9093204a71f3 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail";
--  version = "7.2.1";
-+  version = "7.2.2";
-   pyproject = true;
- 
-   # The GitHub source requires some assets to be compiled, which in turn
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-   # until https://github.com/wagtail/wagtail/pull/13136 gets merged.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OIu0LEgYwIGk3fNub0Upv7xU7SYqkbZbDl+VFHbyz3Q=";
-+    hash = "sha256-v2rao6zZDZ7nc0dW3XAxsJAe7bgKSqTlGIqx5IHOML4=";
-   };
- 
-   build-system = [
+Merged into master as f03ae20147ac1818ff236a71c80b57c6ccd4f7d0.
