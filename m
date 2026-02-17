@@ -1,53 +1,68 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "sweenu" <contact@sweenu.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] relay-server: init at 0.9.3; nixos/relay-server: init module; nixosTests.relay-server: init
-Date: Tue, 17 Feb 2026 05:39:02 +0000
-Message-ID: <491293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] relay-server: init at 0.9.3
+Date: Tue, 17 Feb 2026 05:39:03 +0000
+Message-ID: <491293.patch.3bcf657bf165@nixpkgs.nixlore.dev>
+In-Reply-To: <491293@nixpkgs.nixlore.dev>
+References: <491293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491293/commits/3bcf657bf165db612b31d55482019b8a87188dc5
 X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the server component of https://relay.md/ to self-host your own relay.
-
-Questions for reviewers:
-- I put the service in `networking`, I'm not sure if it's the best place as it is specific to obsidian. But I think it should go in the same place we would put https://github.com/jamsocket/y-sweet in if we were to create a module for it, as it is based on that.
-- relay-server is the right name, but it's quite generic for something specific to obsidian. What do you think?
-- I put 8080 as the default port, but I wonder if it should be 80 instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491293
-base-commit: 02d0d84cbb1d5669536ba616a748c55dd821ecbc
+ pkgs/by-name/re/relay-server/package.nix | 43 ++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/re/relay-server/package.nix
+
+diff --git a/pkgs/by-name/re/relay-server/package.nix b/pkgs/by-name/re/relay-server/package.nix
+new file mode 100644
+index 000000000000..068f76e7dbf9
+--- /dev/null
++++ b/pkgs/by-name/re/relay-server/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "relay-server";
++  version = "0.9.3";
++
++  src = fetchFromGitHub {
++    owner = "No-Instructions";
++    repo = "relay-server";
++    rev = finalAttrs.version;
++    hash = "sha256-9UhyRJ10JthiZM1ipXNp5UrzXXmUwfMkEYE3ecddgM8=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/crates";
++
++  cargoHash = "sha256-r69vyDokrexfaZ655J6kTWJfZRl1BiV/1LmkzVgLirY=";
++
++  cargoBuildFlags = [
++    "--package"
++    "relay"
++  ];
++
++  cargoTestFlags = [
++    "--package"
++    "relay"
++  ];
++
++  # Sets the value of the "relay-server-version" HTTP response header
++  env.GIT_VERSION = finalAttrs.version;
++
++  meta = {
++    description = "Self-hosted document collaboration server for Relay.md";
++    homepage = "https://github.com/No-Instructions/relay-server";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sweenu ];
++    mainProgram = "relay";
++    platforms = lib.platforms.linux;
++  };
++})
