@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticscm-client-core-unwrapped: 11.0.16.9925 -> 11.0.16.9943
-Date: Tue, 17 Feb 2026 07:53:54 +0000
-Message-ID: <491321.patch.17b256c17f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <491321@nixpkgs.nixlore.dev>
-References: <491321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mprisence: 1.3.1 -> 1.4.0
+Date: Tue, 17 Feb 2026 07:58:15 +0000
+Message-ID: <491312.c3912914223@nixpkgs.nixlore.dev>
+In-Reply-To: <491312@nixpkgs.nixlore.dev>
+References: <491312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491321/commits/17b256c17f5cf6902ecee3ae2ebdb21632ce44d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491312#issuecomment-3912914223
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix b/pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix
-index f7af77556fe1..349c1c838afa 100644
---- a/pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix
-+++ b/pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix
-@@ -12,11 +12,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plasticscm-client-core-unwrapped";
--  version = "11.0.16.9925";
-+  version = "11.0.16.9943";
- 
-   src = fetchurl {
-     url = "https://www.plasticscm.com/plasticrepo/stable/debian/amd64/plasticscm-client-core_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-cysJFw10nTNh+WzDCFFN2DLVwhbeSnOJ5JGMNQEqd60=";
-+    hash = "sha256-8YQhrRxqRfyc3n2MfVGOchOlRpr2WuteOR40dIwMOF4=";
-     nativeBuildInputs = [ dpkg ];
-     downloadToTemp = true;
-     recursiveHash = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491312`
+Commit: [`6fe5f949fcce2160e8e55c7668b33ada7756ed11`](https://github.com/NixOS/nixpkgs/commit/6fe5f949fcce2160e8e55c7668b33ada7756ed11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fe5f949fcce2160e8e55c7668b33ada7756ed11..pull/491312/head))
+Merge: [`979c7a1f7b0582d31e5b3b293d169cebb2a5ccbe`](https://github.com/NixOS/nixpkgs/commit/979c7a1f7b0582d31e5b3b293d169cebb2a5ccbe)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/22089767315
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
