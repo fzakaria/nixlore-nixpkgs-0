@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nicdumz" <nicdumz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: add updateScript
-Date: Mon, 16 Feb 2026 18:50:16 +0000
-Message-ID: <450105.c3910034865@nixpkgs.nixlore.dev>
-In-Reply-To: <450105@nixpkgs.nixlore.dev>
-References: <450105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyseerr: rename jellyseerr to seerr
+Date: Tue, 17 Feb 2026 11:19:36 +0000
+Message-ID: <450093.c3914112627@nixpkgs.nixlore.dev>
+In-Reply-To: <450093@nixpkgs.nixlore.dev>
+References: <450093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105#issuecomment-3910034865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-3914112627
+X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Would there be a way for `services.jellyseerr` settings to be automatically ported to `services.seerr`, with a deprecation notice?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2811
+I would perhaps believe that the smoothest migration for users would be that for one major nixpkgs release `services.jellyseerr` still works (alongside `services.seerr`), but warns. And that after one major release, `services.jellyseerr` stops working.
