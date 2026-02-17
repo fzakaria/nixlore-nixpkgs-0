@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.nix: fix build
-Date: Tue, 17 Feb 2026 17:27:19 +0000
-Message-ID: <491447.r3815284832@nixpkgs.nixlore.dev>
-In-Reply-To: <491447@nixpkgs.nixlore.dev>
-References: <491447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] freenet: 01505 -> 01506
+Date: Tue, 17 Feb 2026 17:29:08 +0000
+Message-ID: <491348.c3916038796@nixpkgs.nixlore.dev>
+In-Reply-To: <491348@nixpkgs.nixlore.dev>
+References: <491348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491447#pullrequestreview-3815284832
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491348#issuecomment-3916038796
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+@NixOS/nixpkgs-merge-bot merge
