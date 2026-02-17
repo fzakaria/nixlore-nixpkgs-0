@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages: fix some pkgsCross.ucrt64 packages
-Date: Tue, 17 Feb 2026 19:36:46 +0000
-Message-ID: <481185.merged.1771357006@nixpkgs.nixlore.dev>
-In-Reply-To: <481185@nixpkgs.nixlore.dev>
-References: <481185@nixpkgs.nixlore.dev>
+Subject: Re: broken TLS options for threaded LDAPS
+Date: Tue, 17 Feb 2026 21:25:59 +0000
+Message-ID: <481314.closed.1771363559@nixpkgs.nixlore.dev>
+In-Reply-To: <481314@nixpkgs.nixlore.dev>
+References: <481314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481185
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481314
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as fd7cd0ed8d84e336105c311adf5683554f7d8205.
+Closed.
