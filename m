@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vt-cli: 1.2.0 -> 1.3.0
-Date: Tue, 17 Feb 2026 22:21:55 +0000
-Message-ID: <491377.merged.1771366915@nixpkgs.nixlore.dev>
-In-Reply-To: <491377@nixpkgs.nixlore.dev>
-References: <491377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symbolicator: 26.1.0 -> 26.2.0
+Date: Tue, 17 Feb 2026 22:22:27 +0000
+Message-ID: <491327.r3816596260@nixpkgs.nixlore.dev>
+In-Reply-To: <491327@nixpkgs.nixlore.dev>
+References: <491327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491327#pullrequestreview-3816596260
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99bd29081e5231653f5d9b466c252a9faaf1f381.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
