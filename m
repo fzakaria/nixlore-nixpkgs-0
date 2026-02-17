@@ -1,64 +1,56 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] k3s: update `k3s_1_32`, `k3s_1_33` and `k3s_1_34`
-Date: Tue, 17 Feb 2026 15:15:22 +0000
-Message-ID: <491421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/rancher: remove k3s check-config
+Date: Tue, 17 Feb 2026 15:15:23 +0000
+Message-ID: <491421.patch.35e3fdf5ca01@nixpkgs.nixlore.dev>
+In-Reply-To: <491421@nixpkgs.nixlore.dev>
+References: <491421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491421/commits/35e3fdf5ca01b0b9cf790f7aaafb4e4fe663561a
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+`k3s check config` fails due to the check script expecting
+`IP_NF_FILTER`, `IP_NF_NAT` and `IP_NF_TARGET_MASQUERADE`. However,
+these options are considered legacy in Linux 6.18 (the current default
+in nixpkgs).
 
-Update of k3s packages:
-
-- `k3s_1-32`: https://github.com/k3s-io/k3s/releases/tag/v1.32.12%2Bk3s1
-- `k3s_1_33`: https://github.com/k3s-io/k3s/releases/tag/v1.33.8%2Bk3s1
-- `k3s_1_34`: https://github.com/k3s-io/k3s/releases/tag/v1.34.4%2Bk3s1
-
-`k3s_1_35` requires go >= 1.25.6, which is only available in staging for now.
-
-The tests ~~**FAIL**~~ because we use Linux 6.18 by default and the `k3s check-config` command requires (I think) legacy config: `CONFIG_IP_NF_FILTER`, `CONFIG_IP_NF_TARGET_MASQUERADE` and `CONFIG_IP_NF_NAT`. Without the check, all tests pass. If the tests use `linux_6_12`, all tests pass as well.
-
- I opened an issue upstream: https://github.com/k3s-io/k3s/issues/13658
-
-Does anyone know if the failing check is something to really worry about? To me it seems like the [script](https://github.com/k3s-io/k3s/blob/e96330febe5340ccb2c3bb65c12bc6848c7de712/contrib/util/check-config.sh) expects config that is legacy in 6.18, but everything else works.
-
-@NixOS/k3s
-
-Edit: The first commit removes the `k3s check-config` command from the tests. If upstream adapts the test script, we can add it again. All tests pass locally.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When/if upstream adapts the check script, it can be added to the tests
+again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491421
-base-commit: 17eefbfdcd624b0c7618233c37e0b293ef6cc9ad
+ nixos/tests/rancher/multi-node.nix  | 5 -----
+ nixos/tests/rancher/single-node.nix | 3 ---
+ 2 files changed, 8 deletions(-)
+
+diff --git a/nixos/tests/rancher/multi-node.nix b/nixos/tests/rancher/multi-node.nix
+index 6e73d7996ecd..2e47db1f18e4 100644
+--- a/nixos/tests/rancher/multi-node.nix
++++ b/nixos/tests/rancher/multi-node.nix
+@@ -218,11 +218,6 @@ in
+       # wait for the agent to show up
+       server.wait_until_succeeds("kubectl get node agent")
+ 
+-      ${lib.optionalString (rancherDistro == "k3s") ''
+-        for m in machines:
+-            m.succeed("k3s check-config")
+-      ''}
+-
+       server.succeed("kubectl cluster-info")
+       # Also wait for our service account to show up; it takes a sec
+       server.wait_until_succeeds("kubectl get serviceaccount default")
+diff --git a/nixos/tests/rancher/single-node.nix b/nixos/tests/rancher/single-node.nix
+index b59d5486b97c..44009a9b0276 100644
+--- a/nixos/tests/rancher/single-node.nix
++++ b/nixos/tests/rancher/single-node.nix
+@@ -84,9 +84,6 @@ in
+       machine.wait_for_unit("${serviceName}")
+       machine.succeed("kubectl cluster-info")
+       machine.fail("sudo -u noprivs kubectl cluster-info")
+-      ${lib.optionalString (rancherDistro == "k3s") ''
+-        machine.succeed("k3s check-config")
+-      ''}
+ 
+       # Also wait for our service account to show up; it takes a sec
+       machine.wait_until_succeeds("kubectl get serviceaccount default")
