@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticscm-client-gui-unwrapped: 11.0.16.9925 -> 11.0.16.9943
-Date: Tue, 17 Feb 2026 15:27:48 +0000
-Message-ID: <491318.c3915376779@nixpkgs.nixlore.dev>
-In-Reply-To: <491318@nixpkgs.nixlore.dev>
-References: <491318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-client-core-unwrapped: 11.0.16.9925 -> 11.0.16.9943
+Date: Tue, 17 Feb 2026 15:27:49 +0000
+Message-ID: <491321.c3915376871@nixpkgs.nixlore.dev>
+In-Reply-To: <491321@nixpkgs.nixlore.dev>
+References: <491321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491318#issuecomment-3915376779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491321#issuecomment-3915376871
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
