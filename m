@@ -1,29 +1,25 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] reaction: 2.2.1 -> 2.3.0; reaction-plugins: init
-Date: Tue, 17 Feb 2026 14:38:17 +0000
-Message-ID: <490062.rc2817378241@nixpkgs.nixlore.dev>
-In-Reply-To: <490062.patch.43580e433137@nixpkgs.nixlore.dev>
-References: <490062@nixpkgs.nixlore.dev> <490062.patch.43580e433137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: fix cross compilation on riscv
+Date: Tue, 17 Feb 2026 14:48:14 +0000
+Message-ID: <490363.rc2817437550@nixpkgs.nixlore.dev>
+In-Reply-To: <490363.patch.1262a9bcf735@nixpkgs.nixlore.dev>
+References: <490363@nixpkgs.nixlore.dev> <490363.patch.1262a9bcf735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490062#discussion_r2817378241
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490363#discussion_r2817437550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/reaction.nix b/nixos/modules/services/security/reaction.nix
-> @@ -157,14 +174,37 @@ in
-> [...]
-> +                "~CAP_NET_ADMIN"
-> +                "~CAP_PERFMON"
-> +              ];
-> +            };
-> +          };
-> +          virtual = lib.mkIf cfg.plugins.virtual.enable {
-> +            systemd = lib.mkDefault cfg.runAsRoot;
-> +            path = "${config.services.reaction.package.plugins.reaction-plugin-virtual}/bin/reaction-plugin-virtual";
+> diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+> @@ -62,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "man"
+>      "dev"
+>    ]
+> -  ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) [ "devdoc" ];
+> +  ++ lib.optionals (withDevDoc) [ "devdoc" ];
 
 ```suggestion
-            path = "${cfg.package.plugins.reaction-plugin-virtual}/bin/reaction-plugin-virtual";
+  ++ lib.optionals withDevDoc [ "devdoc" ];
 ```
