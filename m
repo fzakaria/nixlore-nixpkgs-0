@@ -1,32 +1,32 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] super-productivity: 17.1.5 -> 17.1.8
-Date: Tue, 17 Feb 2026 02:24:13 +0000
-Message-ID: <491247.patch.ac1772d5535c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] super-productivity: 17.1.8 -> 17.2.1
+Date: Tue, 17 Feb 2026 02:24:14 +0000
+Message-ID: <491247.patch.98be1aa37fd5@nixpkgs.nixlore.dev>
 In-Reply-To: <491247@nixpkgs.nixlore.dev>
 References: <491247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491247/commits/ac1772d5535c9c616097b7d09350db53c04891ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491247/commits/98be1aa37fd5cc0b343868fce4fc2ccc665014ef
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 448270ac5da8a59be6fdba97e10442e6820ea669)
+(cherry picked from commit 3726ca741a6b3f803c46a67b6800220ed5f8bd49)
 ---
  pkgs/by-name/su/super-productivity/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index e419031456b5..c3d7fdf3d5fc 100644
+index c3d7fdf3d5fc..6bce390432d5 100644
 --- a/pkgs/by-name/su/super-productivity/package.nix
 +++ b/pkgs/by-name/su/super-productivity/package.nix
 @@ -18,7 +18,7 @@ let
  in
  buildNpmPackage rec {
    pname = "super-productivity";
--  version = "17.1.5";
-+  version = "17.1.8";
+-  version = "17.1.8";
++  version = "17.2.1";
  
    inherit nodejs;
  
@@ -34,8 +34,8 @@ index e419031456b5..c3d7fdf3d5fc 100644
      owner = "johannesjo";
      repo = "super-productivity";
      tag = "v${version}";
--    hash = "sha256-ECUn+0RFNYc5QgJYXMYQ0fWZ39WVErCNCIIkrual1P4=";
-+    hash = "sha256-76rgW97ElM/6Sy3JwmrqA+nV5ONWqYBoK1uK+UEYf24=";
+-    hash = "sha256-76rgW97ElM/6Sy3JwmrqA+nV5ONWqYBoK1uK+UEYf24=";
++    hash = "sha256-yt3HXOhpy2uzzpFInZbTHCWA9LfHB2bqEFCHzHwIv70=";
  
      postFetch = ''
        find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
@@ -43,8 +43,8 @@ index e419031456b5..c3d7fdf3d5fc 100644
        dontInstall = true;
  
        outputHashMode = "recursive";
--      hash = "sha256-tDQd3HVktivwyPaLF88fLLDwU6H7yX03DWrpFVkdDXk=";
-+      hash = "sha256-epDGYONJgLJsNG0f6GiIbXwoPdjAsLGGQa0giPiBMYs=";
+-      hash = "sha256-epDGYONJgLJsNG0f6GiIbXwoPdjAsLGGQa0giPiBMYs=";
++      hash = "sha256-hNmM8Ln0klZBnC5TwtL7Bog82MlC4D0sCb9+uMqB0D0=";
      }
    );
  
