@@ -1,22 +1,17 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: Add crucial packages to the standard shell environment
-Date: Tue, 17 Feb 2026 16:06:44 +0000
-Message-ID: <489519.rc2817836907@nixpkgs.nixlore.dev>
-In-Reply-To: <489519.patch.1b7bce453595@nixpkgs.nixlore.dev>
-References: <489519@nixpkgs.nixlore.dev> <489519.patch.1b7bce453595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-abbr: 6.5.0 -> 6.5.2
+Date: Tue, 17 Feb 2026 16:19:00 +0000
+Message-ID: <489383.r3814938900@nixpkgs.nixlore.dev>
+In-Reply-To: <489383@nixpkgs.nixlore.dev>
+References: <489383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489519#discussion_r2817836907
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489383#pullrequestreview-3814938900
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bazel_8/package.nix b/pkgs/by-name/ba/bazel_8/package.nix
-> @@ -77,6 +77,7 @@ let
->      #        ],
->      #     )
->      [
-> +      bash
+Approved.
 
-and for this one what's a rough issue repro scenario?
+Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
