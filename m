@@ -1,87 +1,44 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zotero: mainProgram doesn't exist / work on darwin
-Date: Tue, 17 Feb 2026 17:46:52 +0000
-Message-ID: <491449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
+Date: Tue, 17 Feb 2026 17:48:03 +0000
+Message-ID: <491344.r3815268065@nixpkgs.nixlore.dev>
+In-Reply-To: <491344@nixpkgs.nixlore.dev>
+References: <491344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491449
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#pullrequestreview-3815268065
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changes requested.
 
-- Unstable (26.05)
+Thanks for putting this together — this is an impressively thorough initial packaging effort. **I won't review in-detail yet,** let's get the high-level approach down first.
 
-### Describe the bug
+As a maintainer of the now-deprecated `nexusmods-app` package, I've been exploring similar work recently, and it's clear a lot of care went into handling Electron ABI alignment, native Node addons, Yarn workspaces, the NativeAOT FOMOD pipeline, etc.
 
-On darwin, `nix run nixpkgs#zotero` fails because `$out/bin/zotero` doesn't exist.
+That said, this derivation currently carries a substantial amount of complexity that may become unnecessary once https://github.com/Nexus-Mods/Vortex/pull/19749 lands upstream.
 
-### Steps to reproduce
+Vortex will ship a [`generated-sources.json`](https://github.com/Nexus-Mods/Vortex/blob/e9c3d7664f2758d6e884e66e63c346ac18f20b82/flatpak/generated-sources.json), which provides:
+- Fully resolved artefact URLs
+- Cryptographic hashes
+- A flattened dependency closure
 
-```
-nix run nixpkgs#zotero
-```
+Given nixpkgs has the same fixed-output / hash-pinned constraints, it would likely be preferable to:
+- Consume `generated-sources.json` via an update script
+- Remove `fetchYarnDeps`, merged lockfile logic, and lockfile rewriting
+- Reuse upstream dependency resolution instead of regenerating locally
+- Replace custom NuGet dependency handling similarly
 
-### Expected behaviour
+This would significantly simplify the derivation and reduce long-term maintenance burden, while improving auditability.
 
-Should open zotero
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.3.0, macOS 26.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/gnf2ayqhb31qvgh1s9mg3aqaj9378cg7-source`
-
-
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-
-@AtilaSaraiva
-@justanotherariel
-@Mynacol 
+I'd recommend considering a refactor along these lines once https://github.com/Nexus-Mods/Vortex/pull/19749 is merged upstream. Alternatively, while this is still a draft, pinning `src` to that PR could allow aligning the dependency model early.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Ideally, I'd also like to minimise the required patches. It'd be best if we can land configurable build flags (etc) upstream, as necessary.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/491449
+
+Aside: we also need to ensure files are formatted correctly to satisfy CI. This can be done by entering the nixpkgs shell and running `treefmt`, or alternatively `nix-shell --run treefmt` from the nixpkgs repo root.
