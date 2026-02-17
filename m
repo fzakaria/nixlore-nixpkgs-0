@@ -1,38 +1,50 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windterm: move icon to spec-compliant location
-Date: Tue, 17 Feb 2026 04:22:21 +0000
-Message-ID: <491274.patch.b0a794d975cb@nixpkgs.nixlore.dev>
-In-Reply-To: <491274@nixpkgs.nixlore.dev>
-References: <491274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/weblate: fix NixOS test
+Date: Tue, 17 Feb 2026 04:22:25 +0000
+Message-ID: <491275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491274/commits/b0a794d975cb87ef65d39d9ac974ed7f8a152ae8
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491275
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Changelog](https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.16)
 
-diff --git a/pkgs/by-name/wi/windterm/package.nix b/pkgs/by-name/wi/windterm/package.nix
-index e99250c70a85..9a9db4d4af50 100644
---- a/pkgs/by-name/wi/windterm/package.nix
-+++ b/pkgs/by-name/wi/windterm/package.nix
-@@ -73,13 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/app $out/share/applications $out/share/pixmaps $out/share/licenses/windterm
-+    mkdir -p $out/app $out/share/applications $out/share/licenses/windterm
-     cp --recursive --no-preserve=mode . $out/app/windterm
-     cat > $out/app/windterm/profiles.config <<EOF
-     ${builtins.toJSON profiles}
-     EOF
-     install -Dm644 $out/app/windterm/license.txt $out/share/licenses/windterm/license.txt
--    install -Dm644 $out/app/windterm/windterm.png $out/share/pixmaps/windterm.png
-+    install -Dm644 $out/app/windterm/windterm.png -t $out/share/icons/hicolor/1024x1024/apps
-     substituteInPlace $out/app/windterm/windterm.desktop \
-       --replace-fail "/usr/bin/" ""
-     install -Dm644 $out/app/windterm/windterm.desktop $out/share/applications/windterm.desktop
+Closes https://github.com/NixOS/nixpkgs/pull/491651
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491275
+base-commit: 02a13bdaac1271cd8ed467c7309eb513ee0bcaff
