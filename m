@@ -1,21 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
-Date: Tue, 17 Feb 2026 17:24:21 +0000
-Message-ID: <491344.rc2818173214@nixpkgs.nixlore.dev>
-In-Reply-To: <491344.r3815268065@nixpkgs.nixlore.dev>
-References: <491344@nixpkgs.nixlore.dev> <491344.r3815268065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode 1.109.2 -> 1.109.4
+Date: Tue, 17 Feb 2026 17:25:26 +0000
+Message-ID: <491445.rc2818178552@nixpkgs.nixlore.dev>
+In-Reply-To: <491445.patch.ae5cdc92466c@nixpkgs.nixlore.dev>
+References: <491445@nixpkgs.nixlore.dev> <491445.patch.ae5cdc92466c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#discussion_r2818173214
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491445#discussion_r2818178552
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vortex.nix b/nixos/modules/programs/vortex.nix
+> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+> @@ -36,17 +36,17 @@ let
+> [...]
+>  
+>    # Please backport all compatible updates to the stable release.
+>    # This is important for the extension ecosystem.
+> -  version = "1.109.2";
+> +  version = "1.109.4";
+>  
+>    # This is used for VS Code - Remote SSH test
+>    rev = "591199df409fbf59b4b52d5ad4ee0470152a9b31";
 
-I'm not convinced a NixOS module is warranted here. The functionality is _essentially_ limited to installing the package, which is not enough justification for a module.
-
-IIUC, URL-handler registration should already be handled by a properly defined desktop entry.
-
-There may be some value in exposing options like `dataDir`, `downloadsDir`, or `stagingDir`, but I'm not sure these belong at the system level. These paths are inherently user-scoped and would likely be better handled via Home Manager or application-level configuration.
+The `rev` field appears to not have been updated for version 1.109.4. According to the update script (line 40-41 of update-vscode.sh), this field should contain the git commit SHA corresponding to the version tag. When updating from 1.109.2 to 1.109.4, this commit SHA should change to match the new version's tag. Please verify that the rev field contains the correct commit SHA for version 1.109.4 and update it if necessary, along with the corresponding vscodeServer.src hash (line 85).
