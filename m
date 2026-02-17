@@ -1,33 +1,31 @@
 From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/clevis: Fix executable names for extraUtilsCommands
-Date: Tue, 17 Feb 2026 07:32:49 +0000
-Message-ID: <491314.patch.dd63c33eef7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/clevis: Add back curl to extraBin
+Date: Tue, 17 Feb 2026 07:32:50 +0000
+Message-ID: <491314.patch.d2423a46ee26@nixpkgs.nixlore.dev>
 In-Reply-To: <491314@nixpkgs.nixlore.dev>
 References: <491314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491314/commits/dd63c33eef7ecf9b0073cfa11e53a94770cf2df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491314/commits/d2423a46ee266f6c7a98b2c53ee20021e5b4987c
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This partially reverts #382585, and fixes #490395.
 ---
- nixos/modules/system/boot/clevis.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/clevis.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/system/boot/clevis.nix b/nixos/modules/system/boot/clevis.nix
-index 121f0d4cc27f..be6615bbc439 100644
+index be6615bbc439..9ac8496297f2 100644
 --- a/nixos/modules/system/boot/clevis.nix
 +++ b/nixos/modules/system/boot/clevis.nix
-@@ -78,8 +78,8 @@ in
-         copy_bin_and_libs ${pkgs.curl}/bin/curl
-         copy_bin_and_libs ${pkgs.bashNonInteractive}/bin/bash
-         copy_bin_and_libs ${pkgs.cryptsetup}/bin/cryptsetup
--        copy_bin_and_libs ${pkgs.gnused}/bin/gnused
--        copy_bin_and_libs ${pkgs.gnugrep}/bin/gnugrep
-+        copy_bin_and_libs ${pkgs.gnused}/bin/sed
-+        copy_bin_and_libs ${pkgs.gnugrep}/bin/grep
+@@ -106,6 +106,7 @@ in
+       systemd = {
+         extraBin = lib.mkIf systemd.enable {
+           clevis = "${cfg.package}/bin/clevis";
++          curl = "${pkgs.curl}/bin/curl";
+         };
  
-         copy_bin_and_libs ${pkgs.tpm2-tools}/bin/.tpm2-wrapped
-         mv $out/bin/{.tpm2-wrapped,tpm2}
+         storePaths = lib.mkIf systemd.enable [
