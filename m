@@ -1,104 +1,48 @@
-From: "Jack Rosenberg" <github@jackr.eu>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos/pangolin: add raw resource TCP/UDP support
-Date: Tue, 17 Feb 2026 21:30:49 +0000
-Message-ID: <491513.patch.8170a7d9fec6@nixpkgs.nixlore.dev>
-In-Reply-To: <491513@nixpkgs.nixlore.dev>
-References: <491513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seabird: comply with freedesktop icon specification
+Date: Tue, 17 Feb 2026 21:36:15 +0000
+Message-ID: <491514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491513/commits/8170a7d9fec67f9c59c44f339f83de3900b9219b
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491514
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/pangolin.nix  | 55 +++++++++++++++----
- 1 file changed, 45 insertions(+), 10 deletions(-)
+Part of #428824
 
-diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-index f090956a8b8f..1d13ba530dec 100644
---- a/nixos/modules/services/networking/pangolin.nix
-+++ b/nixos/modules/services/networking/pangolin.nix
-@@ -139,6 +139,20 @@ in
-         example = "/srv/pangolin";
-         description = "Path to variable state data directory for Pangolin.";
-       };
-+
-+      rawTCPResources = lib.mkOption {
-+        type = with lib.types; listOf port;
-+        default = [ ];
-+        example = [ 7777 ];
-+        description = "Raw TCP resources to expose for pangolin";
-+      };
-+
-+      rawUDPResources = lib.mkOption {
-+        type = with lib.types; listOf port;
-+        default = [ ];
-+        example = [ 25565 ];
-+        description = "Raw UDP resources to expose for pangolin";
-+      };
-     };
-     gerbil = {
-       port = lib.mkOption {
-@@ -177,14 +191,23 @@ in
-             -> (cfg.dnsProvider != "" && config.services.traefik.environmentFiles != [ ]);
-           message = "services.pangolin.dnsProvider and services.traefik.environmentFile must be provided when prefer_wildcard_cert is true.";
-         }
-+      ]
-+      ++ [
-+        {
-+          assertion =
-+            (cfg.rawTCPResources ++ cfg.rawUDPResources != [ ])
-+            -> cfg.settings.flags.allow_raw_resources or false;
-+          message = "services.pangolin.settings.flags.allow_raw_resources must be true in able to use raw resources";
-+        }
-       ];
- 
-     networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [
-         80
-         443
--      ];
--      allowedUDPPorts = [ 51820 ];
-+      ]
-+      ++ cfg.rawTCPResources;
-+      allowedUDPPorts = [ 51820 ] ++ cfg.rawUDPResources;
-     };
- 
-     users = {
-@@ -460,14 +483,26 @@ in
-             storage = "${cfg.dataDir}/config/letsencrypt/acme.json";
-             caServer = "https://acme-v02.api.letsencrypt.org/directory";
-           };
--        entryPoints = {
--          web.address = ":80";
--          websecure = {
--            address = ":443";
--            transport.respondingTimeouts.readTimeout = "30m";
--            http.tls.certResolver = "letsencrypt";
--          };
--        };
-+        entryPoints = lib.mkMerge [
-+          {
-+            web.address = ":80";
-+            websecure = {
-+              address = ":443";
-+              transport.respondingTimeouts.readTimeout = "30m";
-+              http.tls.certResolver = "letsencrypt";
-+            };
-+          }
-+          (lib.mkIf (cfg.rawTCPResources != [ ]) lib.mkMerge (
-+            map (tcpPort: {
-+              "tcp-${toString tcpPort}".address = ":${toString tcpPort}/tcp";
-+            })
-+          ))
-+          (lib.mkIf (cfg.rawUDPResources != [ ]) lib.mkMerge (
-+            map (udpPort: {
-+              "udp-${toString udpPort}".address = ":${toString udpPort}/udp";
-+            })
-+          ))
-+        ];
-       };
-       dynamic.files."pangolin".settings = {
-         http = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491514
+base-commit: aeef37f19cea0340b422ce50f95dd76d12404666
