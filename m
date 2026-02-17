@@ -1,48 +1,39 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "Devin Droddy" <devin@justdeeevin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syspower: 0-unstable-2024-12-10 -> 0-unstable-2025-12-31
-Date: Tue, 17 Feb 2026 18:06:07 +0000
-Message-ID: <491456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syspower: 0-unstable-2024-12-10 -> 0-unstable-2025-12-31
+Date: Tue, 17 Feb 2026 18:06:08 +0000
+Message-ID: <491456.patch.d1cca3e0b164@nixpkgs.nixlore.dev>
+In-Reply-To: <491456@nixpkgs.nixlore.dev>
+References: <491456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491456/commits/d1cca3e0b164bd0a89a8b04d681dd6f901291d08
 X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates [syspower](https://github.com/system64fumo/syspower) to its latest version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491456
-base-commit: d903daa5857252bce9ec89dad5cfc82dd8c3976a
+ pkgs/by-name/sy/syspower/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syspower/package.nix b/pkgs/by-name/sy/syspower/package.nix
+index 918cf4d9a830..20cd7c65e302 100644
+--- a/pkgs/by-name/sy/syspower/package.nix
++++ b/pkgs/by-name/sy/syspower/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "syspower";
+-  version = "0-unstable-2024-12-10";
++  version = "0-unstable-2025-12-31";
+ 
+   src = fetchFromGitHub {
+     owner = "System64fumo";
+     repo = "syspower";
+-    rev = "323332b4d97a30360455682194ed35868fcbaf71";
+-    hash = "sha256-obL9XUf8kONBWZoyrPvN1PWmEyQx8vMsl6KIneSjkGM=";
++    rev = "1a74a7895a02363dfcc23bb43cd3f7d7d8ad3320";
++    hash = "sha256-gLkjyhLA0QDG/89uTp32VEoOlTGaDjqZm1aLy+X36qw=";
+   };
+ 
+   buildInputs = [
