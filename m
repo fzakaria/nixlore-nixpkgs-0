@@ -1,17 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.amqp: 2.1.2 -> 2.2.0
-Date: Tue, 17 Feb 2026 19:29:16 +0000
-Message-ID: <491471.r3815877022@nixpkgs.nixlore.dev>
-In-Reply-To: <491471@nixpkgs.nixlore.dev>
-References: <491471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prose: init at 0.5.0
+Date: Tue, 17 Feb 2026 19:29:51 +0000
+Message-ID: <491470.c3916687463@nixpkgs.nixlore.dev>
+In-Reply-To: <491470@nixpkgs.nixlore.dev>
+References: <491470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491471#pullrequestreview-3815877022
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491470#issuecomment-3916687463
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491470`
+Commit: `36db26b937b8f71318ca526c0ead18cfbfd0ed2b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prose
