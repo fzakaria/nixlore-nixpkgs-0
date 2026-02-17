@@ -1,39 +1,29 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Heap buffer overflow in libvpx
-Date: Tue, 17 Feb 2026 21:04:22 +0000
-Message-ID: <491502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustfetch: init at 0.2.0
+Date: Tue, 17 Feb 2026 21:04:29 +0000
+Message-ID: <491498.rc2819083496@nixpkgs.nixlore.dev>
+In-Reply-To: <491498.patch.390455cdecac@nixpkgs.nixlore.dev>
+References: <491498@nixpkgs.nixlore.dev> <491498.patch.390455cdecac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491502
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491498#discussion_r2819083496
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2447](https://nvd.nist.gov/vuln/detail/CVE-2026-2447)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0268)
+> diff --git a/pkgs/by-name/ru/rustfetch/package.nix b/pkgs/by-name/ru/rustfetch/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = "rustfetch";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-gyWnahj1A+iXUQlQ1O1H1u7K5euYQOld9qWm99Vjaeg=";
+> +  };
+> +  cargoHash = "sha256-9atn5qyBDy4P6iUoHFhg+TV6Ur71fiah4oTJbBMeEy4=";
+> +
+> +  meta = {
+> +    description = "A CLI tool designed to fetch system information in the fastest and safest way possible";
 
-## Description
-
-Heap buffer overflow in libvpx. This vulnerability affects Firefox < 147.0.4, Firefox ESR < 140.7.1, Firefox ESR < 115.32.1, Thunderbird < 140.7.2, and Thunderbird < 147.0.2.
-
-Affected packages
-- `firefox-unwrapped` (147.0.3@nixos-25.11, 147.0.3@nixos-unstable)
-- `firefox-esr-unwrapped` (140.7.0esr@nixos-25.11, 140.7.0esr@nixos-unstable)
-- `thunderbird-unwrapped` (147.0.1@nixos-25.11, 147.0.1@nixos-unstable)
-- `firefox-esr-140-unwrapped` (140.7.0esr@nixos-25.11, 140.7.0esr@nixos-unstable)
-- `thunderbird-140-unwrapped` (140.7.0esr@nixos-25.11, 140.7.0esr@nixos-unstable)
-- `thunderbird-esr-unwrapped` (140.7.0esr@nixos-25.11, 140.7.0esr@nixos-unstable)
-- `thunderbird-latest-unwrapped` (147.0.1@nixos-25.11, 147.0.1@nixos-unstable)
-- `thunderbirdPackages.thunderbird` (147.0.1@nixos-25.11, 147.0.1@nixos-unstable)
-- `thunderbirdPackages.thunderbird-140` (140.7.0esr@nixos-25.11, 140.7.0esr@nixos-unstable)
-- `thunderbirdPackages.thunderbird-esr` (140.7.0esr@nixos-25.11, 140.7.0esr@nixos-unstable)
-- `thunderbirdPackages.thunderbird-latest` (147.0.1@nixos-25.11, 147.0.1@nixos-unstable)
-
-## Additional comment
+```suggestion
+    description = "CLI tool designed to fetch system information in the fastest and safest way possible";
 ```
-Upstream advisory: https://github.com/advisories/GHSA-c99q-x737-hc5j
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/491502
