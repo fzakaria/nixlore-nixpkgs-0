@@ -1,15 +1,15 @@
-From: "tuxy" <tuxy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-02-08 -> 0-unstable-2026-02-16
-Date: Tue, 17 Feb 2026 08:06:06 +0000
-Message-ID: <491221.c3912950110@nixpkgs.nixlore.dev>
-In-Reply-To: <491221@nixpkgs.nixlore.dev>
-References: <491221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mprisence: 1.3.1 -> 1.4.0
+Date: Tue, 17 Feb 2026 08:07:39 +0000
+Message-ID: <491312.merged.1771315659@nixpkgs.nixlore.dev>
+In-Reply-To: <491312@nixpkgs.nixlore.dev>
+References: <491312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491221#issuecomment-3912950110
-X-GitHub-Login: tuxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 2bccc4fbdcad6472c4019e7941fcd018e5e63fa5.
