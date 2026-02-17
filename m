@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jx: 3.16.43 -> 3.16.45
-Date: Tue, 17 Feb 2026 08:28:12 +0000
-Message-ID: <491326.patch.fb4e44169b92@nixpkgs.nixlore.dev>
-In-Reply-To: <491326@nixpkgs.nixlore.dev>
-References: <491326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-02-08 -> 0-unstable-2026-02-16
+Date: Tue, 17 Feb 2026 08:30:48 +0000
+Message-ID: <491221.merged.1771317048@nixpkgs.nixlore.dev>
+In-Reply-To: <491221@nixpkgs.nixlore.dev>
+References: <491221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491326/commits/fb4e44169b927eece4a1a88516a126cb0738160d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jx/jx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/jx/jx/package.nix b/pkgs/by-name/jx/jx/package.nix
-index 309efa0b2069..4856190f8caa 100644
---- a/pkgs/by-name/jx/jx/package.nix
-+++ b/pkgs/by-name/jx/jx/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "jx";
--  version = "3.16.43";
-+  version = "3.16.45";
- 
-   src = fetchFromGitHub {
-     owner = "jenkins-x";
-     repo = "jx";
-     rev = "v${version}";
--    sha256 = "sha256-K5NDyhO41PrawSIhLyfoW33IMFOTAiMOyslHPRb5ttg=";
-+    sha256 = "sha256-xPbGRi4Z4M1mnvCyriG6h2n6IILq131JYNug2rESGhQ=";
-   };
- 
-   vendorHash = "sha256-1ErjD+1MdbKN4EPaQX0jxNzoN9dB8beH1csdx1IPKl8=";
+Merged into master as b4fc60e152fc62aac1bd7a1d80acea5bf0586258.
