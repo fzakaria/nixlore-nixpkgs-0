@@ -1,15 +1,15 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
+Subject: Re: freetube: Unable to read file: NotAllowedError: Failed to execute 'getFile' on 'FileSystemFileHandle': The request is not allowed by the user agent or the platform in the current context
 Date: Tue, 17 Feb 2026 14:10:10 +0000
-Message-ID: <491229.c3914907572@nixpkgs.nixlore.dev>
-In-Reply-To: <491229@nixpkgs.nixlore.dev>
-References: <491229@nixpkgs.nixlore.dev>
+Message-ID: <491390.c3914907645@nixpkgs.nixlore.dev>
+In-Reply-To: <491390@nixpkgs.nixlore.dev>
+References: <491390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-3914907572
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491390#issuecomment-3914907645
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be from the logs the pnpmDepsHash is different for darwin
+Probably related: #486389
