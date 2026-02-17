@@ -1,42 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclopts: 4.5.1 -> 4.5.2
-Date: Tue, 17 Feb 2026 11:46:34 +0000
-Message-ID: <491369.patch.161a6645d86e@nixpkgs.nixlore.dev>
-In-Reply-To: <491369@nixpkgs.nixlore.dev>
-References: <491369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cpe-search: 0.2.6 -> 0.2.7
+Date: Tue, 17 Feb 2026 11:46:42 +0000
+Message-ID: <491370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491369/commits/161a6645d86e60ae7fe4eda16dfc2686e4a96a23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491370
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/v4.5.1...v4.5.2
+Diff: https://github.com/ra1nb0rn/cpe_search/compare/v0.2.6...v0.2.7
 
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.5.2
+Changelog: https://github.com/ra1nb0rn/cpe_search/blob/v0.2.7/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index de9878a2d797..f535a4dc9c51 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyclopts";
--  version = "4.5.1";
-+  version = "4.5.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m1VKwyGTKEnXplc2Gxmgdol8XaWadc6LC29KzCamdvQ=";
-+    hash = "sha256-fjJPafJ+UDjkeHkZC3xXU8Gd1VGhnYEkh3YtjYAe/xw=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/491370
+base-commit: 40f466ce351e2c4364b145485f94cff2ec0e44b8
