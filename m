@@ -1,15 +1,28 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: 0.9.3 -> 0.9.4
-Date: Tue, 17 Feb 2026 17:05:10 +0000
-Message-ID: <491397.c3915925588@nixpkgs.nixlore.dev>
-In-Reply-To: <491397@nixpkgs.nixlore.dev>
-References: <491397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.9.0 -> 2.10.1
+Date: Tue, 17 Feb 2026 17:07:14 +0000
+Message-ID: <491427.c3915935133@nixpkgs.nixlore.dev>
+In-Reply-To: <491427@nixpkgs.nixlore.dev>
+References: <491427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491397#issuecomment-3915925588
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491427#issuecomment-3915935133
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491427`
+Commit: `7578fd5d47f08e0a2752d4e5e9dd982d47c82058`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
