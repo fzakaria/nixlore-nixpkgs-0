@@ -1,42 +1,84 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.huggingface-hub: 1.4.0 -> 1.4.1
-Date: Tue, 17 Feb 2026 21:56:54 +0000
-Message-ID: <491523.patch.480146722138@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.transformers: 5.1.0 -> 5.2.0
+Date: Tue, 17 Feb 2026 21:56:55 +0000
+Message-ID: <491523.patch.92a736cee909@nixpkgs.nixlore.dev>
 In-Reply-To: <491523@nixpkgs.nixlore.dev>
 References: <491523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491523/commits/480146722138fd1fae4ec10e22405b64c8227bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491523/commits/92a736cee909c0018ce7b86cccf8252c2b6c12cc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/huggingface_hub/compare/v1.4.0...v1.4.1
+Diff: https://github.com/huggingface/transformers/compare/v5.1.0...v5.2.0
 
-Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v1.4.1
+Changelog: https://github.com/huggingface/transformers/releases/tag/v5.2.0
 ---
- pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/transformers/default.nix           | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 2eaed7120864..291bfd313e1c 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -35,14 +35,14 @@
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 1efce3f23db1..c22751f5d4f0 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -7,10 +7,8 @@
+   setuptools,
+ 
+   # dependencies
+-  filelock,
+   huggingface-hub,
+   numpy,
+-  protobuf,
+   packaging,
+   pyyaml,
+   regex,
+@@ -73,6 +71,7 @@
+   num2words,
+   # sentencepiece
+   sentencepiece,
++  protobuf,
+   # tiktoken
+   tiktoken,
+   blobfile,
+@@ -94,20 +93,19 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "huggingface-hub";
--  version = "1.4.0";
-+  version = "1.4.1";
+   pname = "transformers";
+-  version = "5.1.0";
++  version = "5.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "huggingface_hub";
+     repo = "transformers";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-jXXwjGJoPUSDb1ptgX3SvMKRz65vtho5XkV+QuowV0s=";
-+    hash = "sha256-At3FN+dplQ3L9B4vDZrEvREdwgepUvzWC7yeU6L5XY8=";
+-    hash = "sha256-DMm85M47hMWhqbwY3k3F5nbkbctM23K6wnmIUa2O43g=";
++    hash = "sha256-vus4Y+1QXUNqwBO1ZK0gWd+sJBPwrqWW7O2sn0EBvno=";
    };
  
    build-system = [ setuptools ];
+ 
+   dependencies = [
+-    filelock
+     huggingface-hub
+     numpy
+     packaging
+@@ -165,7 +163,6 @@ buildPythonPackage (finalAttrs: {
+       librosa
+       # pyctcdecode
+       phonemizer
+-      # kenlm
+     ];
+     vision = [
+       torchvision
+@@ -183,7 +180,7 @@ buildPythonPackage (finalAttrs: {
+       blobfile
+     ];
+     mistral-common = [ mistral-common ] ++ mistral-common.optional-dependencies.image;
+-    chat_template = [
++    chat-template = [
+       jinja2
+       jmespath
+     ];
