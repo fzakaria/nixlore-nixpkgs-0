@@ -1,48 +1,54 @@
-From: "ulucs" <ulucs@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixVersions.nix_2_33: init
-Date: Tue, 17 Feb 2026 12:04:02 +0000
-Message-ID: <491376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.nix_2_33: init at 2.33.3
+Date: Tue, 17 Feb 2026 12:04:03 +0000
+Message-ID: <491376.patch.44566e259fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <491376@nixpkgs.nixlore.dev>
+References: <491376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491376/commits/44566e259fe40effb50d1443b17efec3263a7cf0
 X-GitHub-Login: ulucs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Cherry-picked https://github.com/NixOS/nixpkgs/pull/480542 for backporting
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491376
-base-commit: 27ec87122e73e8c6f5f0f6d8d4bd2fca3c9c3b99
+ pkgs/tools/package-management/nix/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index f202eb51202f..33b14c7c4438 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -209,6 +209,22 @@ lib.makeExtensible (
+ 
+       nix_2_32 = addTests "nix_2_32" self.nixComponents_2_32.nix-everything;
+ 
++      nixComponents_2_33 =
++        (nixDependencies.callPackage ./modular/packages.nix rec {
++          version = "2.33.3";
++          inherit (self.nix_2_32.meta) maintainers teams;
++          otherSplices = generateSplicesForNixComponents "nixComponents_2_33";
++          src = fetchFromGitHub {
++            owner = "NixOS";
++            repo = "nix";
++            tag = version;
++            hash = "sha256-2Mga4e9ZtOPLwYqF4+hcjdsTImcA7TKUvDDfaF7jqEo=";
++          };
++        }).appendPatches
++          patches_common;
++
++      nix_2_33 = addTests "nix_2_33" self.nixComponents_2_33.nix-everything;
++
+       nixComponents_git =
+         (nixDependencies.callPackage ./modular/packages.nix rec {
+           version = "2.33pre20251107_${lib.substring 0 8 src.rev}";
+@@ -225,7 +241,7 @@ lib.makeExtensible (
+ 
+       git = addTests "git" self.nixComponents_git.nix-everything;
+ 
+-      latest = self.nix_2_32;
++      latest = self.nix_2_33;
+ 
+       # Read ./README.md before bumping a major release
+       stable = addFallbackPathsCheck self.nix_2_31;
