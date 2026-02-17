@@ -1,20 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torch*: move env variables into env for structuredAttrs
-Date: Tue, 17 Feb 2026 14:11:31 +0000
-Message-ID: <491399.c3914915135@nixpkgs.nixlore.dev>
-In-Reply-To: <491399@nixpkgs.nixlore.dev>
-References: <491399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: mark package as insecure
+Date: Tue, 17 Feb 2026 14:13:46 +0000
+Message-ID: <491337.c3914927034@nixpkgs.nixlore.dev>
+In-Reply-To: <491337@nixpkgs.nixlore.dev>
+References: <491337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491399#issuecomment-3914915135
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337#issuecomment-3914927034
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491399`
-Commit: `7604c9e10a8988cf4931d84c5f3baba8df3e0863`
+Thinking about it, it might make sense to have a slightly better (a bit more elaborate, or some link to some place where alternatives are mentioned (thinking about [this comment](https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-3908657507))) message and then backport this to 25.11.
+That way stable users also get a headsup it's unmaintained and will be dropped. But not so sure about the customs in that regard.
+My gut feeling for removal on unstable would then be like 4 weeks from now. Surely not a long time but 26.05 also isn't far away.
