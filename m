@@ -1,15 +1,27 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab-timelogs: 0.7.0 -> 0.7.1
-Date: Tue, 17 Feb 2026 15:56:27 +0000
-Message-ID: <491423.c3915538569@nixpkgs.nixlore.dev>
-In-Reply-To: <491423@nixpkgs.nixlore.dev>
-References: <491423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
+Date: Tue, 17 Feb 2026 15:56:57 +0000
+Message-ID: <491267.rc2817791802@nixpkgs.nixlore.dev>
+In-Reply-To: <491267.rc2817422394@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev> <491267.rc2817422394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491423#issuecomment-3915538569
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#discussion_r2817791802
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
+> @@ -1,39 +1,133 @@
+> [...]
+> +      "--version-regex"
+> +      "B(\\d+)-GitHubRelease"
+> +    ];
+> +  };
+> 
+>    meta = {
+> -    mainProgram = "avdump3";
+> +    mainProgram = "AVDump3CL";
+
+Assuming this is the less opinionated upstream name, I guess it depends on how breaking this change is otherwise.  We could always add an alias if it's going to be useful.
