@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.58.5 -> 0.59.1
-Date: Tue, 17 Feb 2026 17:54:00 +0000
-Message-ID: <491452.patch.db7976231238@nixpkgs.nixlore.dev>
-In-Reply-To: <491452@nixpkgs.nixlore.dev>
-References: <491452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-mcp: init at 3.0.0-beta.10
+Date: Tue, 17 Feb 2026 17:55:30 +0000
+Message-ID: <491453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491452/commits/db79762312386b3431dcf468e4b4b64c00d3d7a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491453
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metabase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/me/metabase/package.nix b/pkgs/by-name/me/metabase/package.nix
-index d56fe12b05bb..c90fe4294efc 100644
---- a/pkgs/by-name/me/metabase/package.nix
-+++ b/pkgs/by-name/me/metabase/package.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metabase";
--  version = "0.58.5";
-+  version = "0.59.1";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${finalAttrs.version}/metabase.jar";
--    hash = "sha256-JjpDsI7G0b5YVjICXe9ZeprnipeyVg79qW42LTcE4U4=";
-+    hash = "sha256-pPJdFljzzNuhRvH6ofPkNGq0Ly/RpHcqeQQh3JTG08I=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+The Azure MCP Server implements the Model Context Protocol
+specification to create a seamless connection between AI agents
+and Azure services. It provides 321+ tools for interacting with
+Azure resources including storage, compute, databases, and more.
+
+## Details
+
+- Package: `azure-mcp`
+- Version: `3.0.0-beta.10`
+- License: MIT
+- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`
+- Homepage: https://github.com/microsoft/mcp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491453
+base-commit: be3ccd5c030f3a2e7abca44c2f6f5b56a936f0c9
