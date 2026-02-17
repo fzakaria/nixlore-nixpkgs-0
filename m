@@ -1,17 +1,24 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Tue, 17 Feb 2026 16:32:24 +0000
-Message-ID: <491124.c3915763758@nixpkgs.nixlore.dev>
-In-Reply-To: <491124@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nlopt: 2.10.0 -> 2.10.1
+Date: Tue, 17 Feb 2026 16:37:38 +0000
+Message-ID: <491435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3915763758
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491435
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 6.0.0 added a lot of new binaries and you can see [this](https://github.com/peteonrails/voxtype/pull/211) open PR by the creator to bring those to the upstream flake.nix
+Bot-based backport to `release-25.11`, triggered by a label in #488899.
 
-I think to avoid blowing up the amount of packages/builds keeping only no gpu / vulkan packages and having the other as optional attributes. That will limit the package to be whisper only (unless recompiled) but if someone wanna try they can always override.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491435
+base-commit: e4233a205391c7e88101e41fe8b6d6c3025fab67
