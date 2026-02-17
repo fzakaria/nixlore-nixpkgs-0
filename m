@@ -1,15 +1,22 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustfetch: init at 0.2.0
-Date: Tue, 17 Feb 2026 21:19:34 +0000
-Message-ID: <491498.c3917142712@nixpkgs.nixlore.dev>
-In-Reply-To: <491498@nixpkgs.nixlore.dev>
-References: <491498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.argostranslate: modernize, update, and enable tests
+Date: Tue, 17 Feb 2026 21:21:10 +0000
+Message-ID: <491472.rc2819144067@nixpkgs.nixlore.dev>
+In-Reply-To: <491472.rc2819005321@nixpkgs.nixlore.dev>
+References: <491472@nixpkgs.nixlore.dev> <491472.rc2819005321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491498#issuecomment-3917142712
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472#discussion_r2819144067
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use [nixfmt](https://github.com/NixOS/nixfmt) on your files when finishing your changes.
+> diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
+> @@ -59,7 +64,8 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Open-source offline translation library written in Python";
+>      homepage = "https://www.argosopentech.com";
+> +    changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.src.tag}";
+
+(fixed)
