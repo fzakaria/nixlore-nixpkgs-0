@@ -1,54 +1,33 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/clevis: Fix executable names for extraUtilsCommands ; Add back curl to extraBin
-Date: Tue, 17 Feb 2026 07:32:48 +0000
-Message-ID: <491314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/clevis: Fix executable names for extraUtilsCommands
+Date: Tue, 17 Feb 2026 07:32:49 +0000
+Message-ID: <491314.patch.dd63c33eef7e@nixpkgs.nixlore.dev>
+In-Reply-To: <491314@nixpkgs.nixlore.dev>
+References: <491314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491314/commits/dd63c33eef7ecf9b0073cfa11e53a94770cf2df9
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix initrd build for non-systemd initrd:
-```
-cp: cannot stat '/nix/store/ryz8kcrm2bxpccllfqlb7qldsfnqp5c2-gnused-4.9/bin/gnused': No such file or directory
-```
-And also probably #490395 where curl was missing.
-
-I don't use clevis. Help with testing is requested.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491314
-base-commit: 43f46807e2b43aec03cf7a71d6b5e658e4a8a97a
+ nixos/modules/system/boot/clevis.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/clevis.nix b/nixos/modules/system/boot/clevis.nix
+index 121f0d4cc27f..be6615bbc439 100644
+--- a/nixos/modules/system/boot/clevis.nix
++++ b/nixos/modules/system/boot/clevis.nix
+@@ -78,8 +78,8 @@ in
+         copy_bin_and_libs ${pkgs.curl}/bin/curl
+         copy_bin_and_libs ${pkgs.bashNonInteractive}/bin/bash
+         copy_bin_and_libs ${pkgs.cryptsetup}/bin/cryptsetup
+-        copy_bin_and_libs ${pkgs.gnused}/bin/gnused
+-        copy_bin_and_libs ${pkgs.gnugrep}/bin/gnugrep
++        copy_bin_and_libs ${pkgs.gnused}/bin/sed
++        copy_bin_and_libs ${pkgs.gnugrep}/bin/grep
+ 
+         copy_bin_and_libs ${pkgs.tpm2-tools}/bin/.tpm2-wrapped
+         mv $out/bin/{.tpm2-wrapped,tpm2}
