@@ -1,34 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: add compat for IP SANs to minica fallback
-Date: Tue, 17 Feb 2026 00:07:20 +0000
-Message-ID: <479212.rc2814435399@nixpkgs.nixlore.dev>
-In-Reply-To: <479212.rc2680875246@nixpkgs.nixlore.dev>
-References: <479212@nixpkgs.nixlore.dev> <479212.rc2680875246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: default to dynamic renewal days
+Date: Tue, 17 Feb 2026 00:26:56 +0000
+Message-ID: <479209.r3811055520@nixpkgs.nixlore.dev>
+In-Reply-To: <479209@nixpkgs.nixlore.dev>
+References: <479209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479212#discussion_r2814435399
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479209#pullrequestreview-3811055520
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/acme/http01-builtin.nix b/nixos/tests/acme/http01-builtin.nix
-> @@ -300,6 +305,7 @@ in
->            builtin.wait_for_unit("renew-triggered.target")
->  
->            check_issuer(builtin, cert, "pebble")
-> +          check_ip(builtin, cert, ip)
+Approved.
 
-It looks like you're correct in that minica does not support CSRs.
+I'm happy enough with this. ValidMinDays is not used in the cert hash, and the new logic does not induce a mass renewal on all systems.
 
-```
-  -ca-alg string
-    	Algorithm for any new keypairs: RSA or ECDSA. (default "ecdsa")
-  -ca-cert string
-    	Root certificate filename, PEM encoded. (default "minica.pem")
-  -ca-key string
-    	Root private key filename, PEM encoded. (default "minica-key.pem")
-  -domains string
-    	Comma separated domain names to include as Server Alternative Names.
-  -ip-addresses string
-    	Comma separated IP addresses to include as Server Alternative Names.
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
