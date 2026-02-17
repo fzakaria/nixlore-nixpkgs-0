@@ -1,19 +1,15 @@
 From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: default to dynamic renewal days
-Date: Tue, 17 Feb 2026 00:26:56 +0000
-Message-ID: <479209.r3811055520@nixpkgs.nixlore.dev>
-In-Reply-To: <479209@nixpkgs.nixlore.dev>
-References: <479209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: add compat for IP SANs to minica fallback
+Date: Tue, 17 Feb 2026 00:27:34 +0000
+Message-ID: <479212.r3811057729@nixpkgs.nixlore.dev>
+In-Reply-To: <479212@nixpkgs.nixlore.dev>
+References: <479212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479209#pullrequestreview-3811055520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479212#pullrequestreview-3811057729
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm happy enough with this. ValidMinDays is not used in the cert hash, and the new logic does not induce a mass renewal on all systems.
-
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+I'm not sure how I feel about this right now based on the the PR title - I mean as your comment states we aren't sure if minica is supporting the IP SANs properly. We would need to investigate a bit further.
