@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.237.0 -> 2.239.0
-Date: Tue, 17 Feb 2026 17:42:53 +0000
-Message-ID: <490922.merged.1771350173@nixpkgs.nixlore.dev>
-In-Reply-To: <490922@nixpkgs.nixlore.dev>
-References: <490922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python314Packages.msrest: disable failing tests
+Date: Tue, 17 Feb 2026 17:58:59 +0000
+Message-ID: <491007.merged.1771351139@nixpkgs.nixlore.dev>
+In-Reply-To: <491007@nixpkgs.nixlore.dev>
+References: <491007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490922
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491007
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc56f43d82b00daea8db4e42355add12f288213e.
+Merged into staging-next as 48351a9a5f8dcc22f6f9841dab8ff6f1ac041ccd.
