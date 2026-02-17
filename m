@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.30.0 -> 0.30.1
+Subject: Re: [PATCH 0/2] mistral-vibe: 2.1.0 -> 2.2.0
 Date: Tue, 17 Feb 2026 21:51:55 +0000
-Message-ID: <491253.r3816489591@nixpkgs.nixlore.dev>
-In-Reply-To: <491253@nixpkgs.nixlore.dev>
-References: <491253@nixpkgs.nixlore.dev>
+Message-ID: <491511.r3816489647@nixpkgs.nixlore.dev>
+In-Reply-To: <491511@nixpkgs.nixlore.dev>
+References: <491511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491253#pullrequestreview-3816489591
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491511#pullrequestreview-3816489647
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
