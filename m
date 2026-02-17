@@ -1,37 +1,27 @@
-From: "David Fairbrother" <DavidFair@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/qemu-guest-agent: Change to minimal guest-agent package
-Date: Tue, 17 Feb 2026 19:55:28 +0000
-Message-ID: <491484.patch.b8c18cffff7a@nixpkgs.nixlore.dev>
-In-Reply-To: <491484@nixpkgs.nixlore.dev>
-References: <491484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-shell: 1.2.3 -> 1.4.0
+Date: Tue, 17 Feb 2026 19:56:56 +0000
+Message-ID: <491482.c3916792029@nixpkgs.nixlore.dev>
+In-Reply-To: <491482@nixpkgs.nixlore.dev>
+References: <491482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491484/commits/b8c18cffff7aafc236f9bda439d68570406c0387
-X-GitHub-Login: DavidFair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491482#issuecomment-3916792029
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes the guest agent to point to the new qemu_ga target. This implicitly brings
-the number of dependencies down by ~1750, including dropping x265 and SDL libs during
-compile time. See previous commit for more details.
+## `nixpkgs-review` result
 
-Tested using a qemu_kvm VM where the guest agent continued to run after switch
-and reboot without any issues.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491482`
+Commit: `afb7834a03b65d0133d2808d0d2e8633db7b9042`
+
 ---
- nixos/modules/virtualisation/qemu-guest-agent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
-index aa66f7b682ad..bad45872a722 100644
---- a/nixos/modules/virtualisation/qemu-guest-agent.nix
-+++ b/nixos/modules/virtualisation/qemu-guest-agent.nix
-@@ -18,7 +18,7 @@ in
-       default = false;
-       description = "Whether to enable the qemu guest agent.";
-     };
--    package = mkPackageOption pkgs [ "qemu_kvm" "ga" ] { };
-+    package = mkPackageOption pkgs [ "qemu_ga" "ga" ] { };
-   };
- 
-   config = mkIf cfg.enable (mkMerge [
+  :white_check_mark: 1 package built:
+
+- dms-shell
