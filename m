@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash: use -std=c23 when cross compiling with clang
-Date: Tue, 17 Feb 2026 16:41:53 +0000
-Message-ID: <491436.closed.1771346513@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 16:41:55 +0000
+Message-ID: <491436.reopened.1771346515@nixpkgs.nixlore.dev>
 In-Reply-To: <491436@nixpkgs.nixlore.dev>
 References: <491436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
