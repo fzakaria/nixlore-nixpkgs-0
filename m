@@ -1,34 +1,24 @@
-From: "Jakob Wenzel" <git@jakobwenzel.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixseparatedebuginfod2: Relax too strict hardening
-Date: Tue, 17 Feb 2026 17:09:48 +0000
-Message-ID: <491440.patch.6e634ecb41ee@nixpkgs.nixlore.dev>
-In-Reply-To: <491440@nixpkgs.nixlore.dev>
-References: <491440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.13 -> 2.16.15
+Date: Tue, 17 Feb 2026 17:11:12 +0000
+Message-ID: <491441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491440/commits/6e634ecb41ee2ede4dc9cb1096ec0b32e6fec91c
-X-GitHub-Login: jakobwenzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All debuginfo downloads were failing because downloading uses "nix
-store --restore", which seems to need access to /proc. Blocking this
-access via ProcSubset is even noted in systemd's documentation as
-"not suitable for most non-trivial programs".
----
- nixos/modules/services/development/nixseparatedebuginfod2.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #491258.
 
-diff --git a/nixos/modules/services/development/nixseparatedebuginfod2.nix b/nixos/modules/services/development/nixseparatedebuginfod2.nix
-index c9174f61b1be..b91af7bf3c3d 100644
---- a/nixos/modules/services/development/nixseparatedebuginfod2.nix
-+++ b/nixos/modules/services/development/nixseparatedebuginfod2.nix
-@@ -87,7 +87,6 @@ in
-         ProtectKernelLogs = true; # Prevent access to kernel logs
-         ProtectClock = true; # Prevent setting the RTC
-         ProtectProc = "noaccess";
--        ProcSubset = "pid";
- 
-         # Networking
-         RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491441
+base-commit: e4233a205391c7e88101e41fe8b6d6c3025fab67
