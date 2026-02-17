@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammers.tree-sitter-readline: init
-Date: Tue, 17 Feb 2026 05:26:14 +0000
-Message-ID: <487751.c3912349505@nixpkgs.nixlore.dev>
-In-Reply-To: <487751@nixpkgs.nixlore.dev>
-References: <487751@nixpkgs.nixlore.dev>
+Subject: Re: The Asterisk embedded web server 's /httpstatus page echos user supplied values(cookie and query string) without sanitization
+Date: Tue, 17 Feb 2026 09:31:01 +0000
+Message-ID: <488035.c3913348592@nixpkgs.nixlore.dev>
+In-Reply-To: <488035@nixpkgs.nixlore.dev>
+References: <488035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487751#issuecomment-3912349505
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488035#issuecomment-3913348592
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6419
+The fix is in nixos-unstable and 25.11
