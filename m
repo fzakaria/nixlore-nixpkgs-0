@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.m2crypto: 0.46.2 -> 0.47.0
-Date: Tue, 17 Feb 2026 04:56:48 +0000
-Message-ID: <491175.c3912278665@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 04:57:52 +0000
+Message-ID: <491175.c3912281288@nixpkgs.nixlore.dev>
 In-Reply-To: <491175@nixpkgs.nixlore.dev>
 References: <491175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491175#issuecomment-3912278665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491175#issuecomment-3912281288
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,12 +20,13 @@ Command: `nixpkgs-review pr 491175`
 Commit: `350969804f6b0516608a688e1ab0df8ecef09260`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 19 packages built:
 
 - dnsviz
 - dnsviz.dist
+- hash-slinger
 - python313Packages.bugwarrior
 - python313Packages.bugwarrior.dist
 - python313Packages.debianbts
