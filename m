@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgroll: 0.16.0 -> 0.16.1
-Date: Tue, 17 Feb 2026 22:21:04 +0000
-Message-ID: <491391.c3917372333@nixpkgs.nixlore.dev>
-In-Reply-To: <491391@nixpkgs.nixlore.dev>
-References: <491391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
+Date: Tue, 17 Feb 2026 22:21:23 +0000
+Message-ID: <491267.c3917373392@nixpkgs.nixlore.dev>
+In-Reply-To: <491267@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491391#issuecomment-3917372333
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#issuecomment-3917373392
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilyakooo0 wants to merge this PR.
+Thanks for checking and fixing that. OK, then it seems to me that if we're not able to do a fully clean build from source, there's less of a reason for this PR since we aren't able to remove `unfree` (and removing that would have been a tangible usability improvement for nixpkgs consumers). The PR changes don't hurt though, so I'm not opposed.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ilyakooo0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ilyakooo0 is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+I see that your latest changes involve some patching to the module loading mechanism to make the latest version of avdump3 compatible with the older DLL from the binary distribution of the older build 8293. Wouldn't it be better to simply wait for a new binary distribution to be published containing a compatible DLL? Is there a reason we need to uptake build 9005 before it's been officially released? (I see from [the GitHub releases page](https://github.com/DvdKhl/AVDump3/releases) that all the builds after 8293 are marked as "Pre-release".)
