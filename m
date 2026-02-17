@@ -1,55 +1,54 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] traefik: 3.6.7 -> 3.6.8
-Date: Tue, 17 Feb 2026 07:33:56 +0000
-Message-ID: <491315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traefik: 3.6.7 -> 3.6.8
+Date: Tue, 17 Feb 2026 07:33:57 +0000
+Message-ID: <491315.patch.48144375c407@nixpkgs.nixlore.dev>
+In-Reply-To: <491315@nixpkgs.nixlore.dev>
+References: <491315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491315/commits/48144375c40772884ed8376ba8eb25cca74e2022
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `traefik` from 3.6.7 to 3.6.8
+https://github.com/traefik/traefik/releases/tag/v3.6.8
 
-- Fixes [CVE-2026-25949](https://nvd.nist.gov/vuln/detail/CVE-2026-25949)
-- [GitHub Advisory](https://github.com/advisories/GHSA-89p3-4642-cr2w)
-- [Upstream Patch](https://github.com/traefik/traefik/commit/31e566e9f1d7888ccb6fbc18bfed427203c35678)
-- [Tracker Issue](https://github.com/NixOS/nixpkgs/issues/490704)
-
-Closes https://github.com/NixOS/nixpkgs/issues/490704
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-25949
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491315
-base-commit: bce58f13e40e9a21a273ab3eb5712bc839f58010
+ pkgs/by-name/tr/traefik/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
+index 433edb817268..a5dda5631657 100644
+--- a/pkgs/by-name/tr/traefik/package.nix
++++ b/pkgs/by-name/tr/traefik/package.nix
+@@ -1,23 +1,23 @@
+ {
+   lib,
+   fetchzip,
+-  buildGo124Module,
++  buildGo125Module,
+   nixosTests,
+   nix-update-script,
+ }:
+ 
+-buildGo124Module (finalAttrs: {
++buildGo125Module (finalAttrs: {
+   pname = "traefik";
+-  version = "3.6.7";
++  version = "3.6.8";
+ 
+   # Archive with static assets for webui
+   src = fetchzip {
+     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-tfCVNfY2qqhTBv6nhHqcoZ5GP7xoCBJNBkEfoMFH5vI=";
++    hash = "sha256-tZSU4DER94BTPrn1wxfew/xoADtvtRAu3O1O7dR3s+c=";
+     stripRoot = false;
+   };
+ 
+-  vendorHash = "sha256-B6H188VR9A4SSyMDh95Z3KqhtyWTo81f0ORxdXeCZu0=";
++  vendorHash = "sha256-ZvAVsyET2g9Y+N7pPn+JG8th2I385wgp5hTgEG9d26o=";
+ 
+   proxyVendor = true;
+ 
