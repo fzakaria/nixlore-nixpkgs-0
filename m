@@ -1,21 +1,29 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.21 -> 2.21.25
-Date: Tue, 17 Feb 2026 17:58:04 +0000
-Message-ID: <491448.r3815457633@nixpkgs.nixlore.dev>
-In-Reply-To: <491448@nixpkgs.nixlore.dev>
-References: <491448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
+Date: Tue, 17 Feb 2026 17:58:48 +0000
+Message-ID: <491271.rc2818335172@nixpkgs.nixlore.dev>
+In-Reply-To: <491271.patch.e60e61c60030@nixpkgs.nixlore.dev>
+References: <491271@nixpkgs.nixlore.dev> <491271.patch.e60e61c60030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491448#pullrequestreview-3815457633
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818335172
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
+> @@ -3,29 +3,29 @@
+> [...]
+> -  tqdm,
+>    joblib,
+> +  tqdm,
+> +  regex,
+>    pytest,
+>  }:
+>  
+>  buildPythonPackage rec {
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
