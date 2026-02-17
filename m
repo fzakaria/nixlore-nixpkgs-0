@@ -1,85 +1,26 @@
-From: "Diego" <diego@strebel.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prpll: init at 0.15
-Date: Tue, 17 Feb 2026 23:15:03 +0000
-Message-ID: <491543.patch.20f869c791fe@nixpkgs.nixlore.dev>
-In-Reply-To: <491543@nixpkgs.nixlore.dev>
-References: <491543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update `k3s_1_32`, `k3s_1_33` and `k3s_1_34`
+Date: Tue, 17 Feb 2026 23:16:35 +0000
+Message-ID: <491421.c3917569726@nixpkgs.nixlore.dev>
+In-Reply-To: <491421@nixpkgs.nixlore.dev>
+References: <491421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491543/commits/20f869c791fe8c0bb66387a254497de763a01508
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491421#issuecomment-3917569726
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prpll/package.nix | 60 +++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/pr/prpll/package.nix
+> Does anyone know if the failing check is something to really worry about? To me it seems like the [script](https://github.com/k3s-io/k3s/blob/e96330febe5340ccb2c3bb65c12bc6848c7de712/contrib/util/check-config.sh) expects config that is legacy in 6.18, but everything else works.
 
-diff --git a/pkgs/by-name/pr/prpll/package.nix b/pkgs/by-name/pr/prpll/package.nix
-new file mode 100644
-index 000000000000..75d0bb73a53c
---- /dev/null
-+++ b/pkgs/by-name/pr/prpll/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  ocl-icd,
-+  opencl-headers,
-+  stdenv,
-+  installShellFiles,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "prpll";
-+  version = "0.15";
-+
-+  src = fetchFromGitHub {
-+    owner = "preda";
-+    repo = "gpuowl";
-+    tag = "v/prpll/${finalAttrs.version}";
-+    hash = "sha256-uARWaY48IdqWqiX4Z1ZZdhCNGqqVKbyFKOiILSln7ao=";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [
-+    ocl-icd
-+    opencl-headers
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  # Fix stricter compilation rules on aarch64
-+  postPatch = ''
-+    substituteInPlace src/common.h \
-+      --replace-fail "__float128" "_Float128"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installBin build-release/prpll
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Probable Prime and Lucas-Lehmer mersenne categorizer";
-+    longDescription = ''
-+      PRPLL implements two primality tests for Mersenne numbers: PRP ("PRobable Prime") and LL ("Lucas-Lehmer") as
-+      the name suggests.
-+      PRPLL is an OpenCL (GPU) program for primality testing Mersenne numbers.
-+    '';
-+    homepage = "https://github.com/preda/gpuowl";
-+    maintainers = with lib.maintainers; [ dstremur ];
-+    license = lib.licenses.gpl3Only;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    mainProgram = "prpll";
-+  };
-+})
+@rorosen I think I can answer this, I'm pretty sure nothing is actually broken and it's just the upstream check script.
+
+All the options are for [`IP_NF_IPTABLES_LEGACY`](https://github.com/torvalds/linux/blob/e81dd54f62c753dd423d1a9b62481a1c599fb975/net/ipv4/netfilter/Kconfig#L13-L22) (`IP_NF_FILTER` and `IP_NF_NAT` directly, `IP_NF_TARGET_MASQUERADE` through `IP_NF_NAT`), which we don't need by default in NixOS since our `iptables` package is actually `iptables-nft`:
+```console
+$ iptables -V
+iptables v1.8.11 (nf_tables)
+```
+And quickly grepping through k3s' source, it seems to always use the system iptables if it's available (incl. in the go code, since [`coreos/go-iptables`](https://github.com/coreos/go-iptables) also just calls the system iptables): https://github.com/search?q=repo%3Ak3s-io%2Fk3s%20iptables&type=code
+
+So, theoretically there shouldn't be any problems. All tests passing if the check is skipped also seems to confirm this, something would definitely break if k3s actually couldn't use iptables. And FYI tests are currently failing because of this even on master, so I think we can just remove the check for now and merge.
