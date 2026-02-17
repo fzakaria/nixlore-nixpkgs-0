@@ -1,48 +1,41 @@
-From: "jpteb" <jpteb@users.noreply.github.com>
+From: "Jan Philipp Tebernum" <jan.tebernum@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-analyzer-unwrapped: 2026-02-09 -> 2026-02-16
-Date: Tue, 17 Feb 2026 00:12:13 +0000
-Message-ID: <491216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2026-02-09 -> 2026-02-16
+Date: Tue, 17 Feb 2026 00:12:14 +0000
+Message-ID: <491216.patch.97c8a41d0dda@nixpkgs.nixlore.dev>
+In-Reply-To: <491216@nixpkgs.nixlore.dev>
+References: <491216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491216/commits/97c8a41d0dda5063b4e42f4ddf6a850da2688037
 X-GitHub-Login: jpteb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to the newest version: https://github.com/rust-lang/rust-analyzer/releases/tag/2026-02-16
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491216
-base-commit: b29133b14884fa6095be5b2686e39e6805f99e5b
+ pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+index 87ab732f4429..ee0b1a1ebb23 100644
+--- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+@@ -13,15 +13,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2026-02-09";
++  version = "2026-02-16";
+ 
+-  cargoHash = "sha256-MAEzZDXY7W6ZlWWCK4Rx8hQtWijTt3giYxaJiaPAw5M=";
++  cargoHash = "sha256-1Brx4mvT8683zhrFkfL15/ynfgewyd7WcFFdKvDL3+Q=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = finalAttrs.version;
+-    hash = "sha256-S6qG5sNG76JitdRRY0dyEq9+n+4TJuqKrFrtTpripAo=";
++    hash = "sha256-1TZROjtryMzOJHgHhAUQUoAMnnWal231G7gM1pfNlK4=";
+   };
+ 
+   cargoBuildFlags = [
