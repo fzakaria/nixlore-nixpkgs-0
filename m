@@ -1,114 +1,75 @@
 From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.argostranslate: modernize and enable tests
-Date: Tue, 17 Feb 2026 19:13:19 +0000
-Message-ID: <491472.patch.c3765f82f7d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.argostranslate: 0.9.6 -> 1.11.0
+Date: Tue, 17 Feb 2026 19:13:20 +0000
+Message-ID: <491472.patch.aedce9b96647@nixpkgs.nixlore.dev>
 In-Reply-To: <491472@nixpkgs.nixlore.dev>
 References: <491472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472/commits/c3765f82f7d7ab4e8dbcc800356c135dd14c77ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472/commits/aedce9b96647768924af1d4ab050514228da9e16
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Modernize per feedback received in #491271.
-2. Enable checks and disable the single one that doesn't work.
+1. Add a dependency on spacy, introduced in 1.10.0 [1].
+2. Add a dependency on minisbd, introduced in 1.11.0 [2].
 
-Co-authored-by: Sarah Clark <seclark@nextquestion.net>
+[1] https://github.com/argosopentech/argos-translate/pull/430
+[2] https://github.com/argosopentech/argos-translate/pull/510
+
+foo
 ---
- .../python-modules/argostranslate/default.nix | 50 ++++++++++---------
- 1 file changed, 27 insertions(+), 23 deletions(-)
+ .../python-modules/argostranslate/default.nix            | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
-index 03cf9ab06c1d..cbaa4d5a578a 100644
+index cbaa4d5a578a..ad0f7c4d848e 100644
 --- a/pkgs/development/python-modules/argostranslate/default.nix
 +++ b/pkgs/development/python-modules/argostranslate/default.nix
-@@ -1,13 +1,18 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  pytestCheckHook,
-+  fetchFromGitHub,
-+  # build-system
-+  setuptools,
-+  # dependencies
+@@ -7,8 +7,10 @@
+   # dependencies
    ctranslate2,
    ctranslate2-cpp,
++  minisbd,
    sacremoses,
    sentencepiece,
++  spacy,
    stanza,
-+  # tests
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- let
-   ctranslate2OneDNN = ctranslate2.override {
-@@ -18,38 +23,36 @@ let
-     };
-   };
+   # tests
+   pytestCheckHook,
+@@ -25,22 +27,24 @@ let
  in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "argostranslate";
-   version = "1.9.6";
-+  pyproject = true;
+-  version = "1.9.6";
++  version = "1.11.0";
+   pyproject = true;
  
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3YzBMnqmcTIpn5UOFg3SDTFLjPSE9UDw0i8fB8LYh2s=";
-+  src = fetchFromGitHub {
-+    owner = "argosopentech";
-+    repo = "argos-translate";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OFF2DAcuRwEJxZebgRq5Ukb/TaNsP/rsO7BUAcD+lz8=";
+   src = fetchFromGitHub {
+     owner = "argosopentech";
+     repo = "argos-translate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OFF2DAcuRwEJxZebgRq5Ukb/TaNsP/rsO7BUAcD+lz8=";
++    hash = "sha256-8uzWS0YZEteeLTYAp9qpnnJhxyhxbWkKt1krqe/RF4M=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
+   build-system = [ setuptools ];
+ 
+   dependencies = [
      ctranslate2OneDNN
++    minisbd
      sacremoses
      sentencepiece
++    spacy
      stanza
    ];
  
--  postPatch = ''
--    ln -s */requires.txt requirements.txt
--
--    substituteInPlace requirements.txt  \
--      --replace "==" ">="
--  '';
--
--  doCheck = false; # needs network access
--
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
+@@ -51,7 +55,6 @@ buildPythonPackage (finalAttrs: {
  
--  # required for import check to work
--  # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
--  env.HOME = "/tmp";
-+  pythonRelaxDeps = [
-+    "stanza"
-+    "sentencepiece"
-+  ];
+   pythonRelaxDeps = [
+     "stanza"
+-    "sentencepiece"
+   ];
  
    pythonImportsCheck = [
-     "argostranslate"
-@@ -59,7 +62,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Open-source offline translation library written in Python";
-     homepage = "https://www.argosopentech.com";
-+    changelog = "https://github.com/argosopentech/argos-translate/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ misuzu ];
-   };
--}
-+})
