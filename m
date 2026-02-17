@@ -1,15 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roblox: init at 0.717.0.7170982
-Date: Tue, 17 Feb 2026 15:23:32 +0000
-Message-ID: <491420.c3915354282@nixpkgs.nixlore.dev>
-In-Reply-To: <491420@nixpkgs.nixlore.dev>
-References: <491420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyff: 1.10.3 -> 1.10.4
+Date: Tue, 17 Feb 2026 15:25:31 +0000
+Message-ID: <491255.r3814630127@nixpkgs.nixlore.dev>
+In-Reply-To: <491255@nixpkgs.nixlore.dev>
+References: <491255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491420#issuecomment-3915354282
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491255#pullrequestreview-3814630127
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converting this to a draft, I still need to fix linting and updateScript to run on both x86 and arm.
+Approved.
+
+👍
+
+Reviewed-by: jceb <jceb@users.noreply.github.com>
