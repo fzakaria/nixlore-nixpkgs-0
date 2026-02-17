@@ -1,91 +1,65 @@
-From: "Evan Hatch" <evan@evanhatch.com>
+From: "evanlhatch" <evanlhatch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greptimedb: init at 1.0.0-rc.1
-Date: Tue, 17 Feb 2026 23:48:29 +0000
-Message-ID: <491552.patch.c7a968423acc@nixpkgs.nixlore.dev>
-In-Reply-To: <491552@nixpkgs.nixlore.dev>
-References: <491552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octelium: init at 0.27.0
+Date: Tue, 17 Feb 2026 23:48:35 +0000
+Message-ID: <491553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491552/commits/c7a968423accbdf578cc6afc2cdce6660fa90bb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491553
 X-GitHub-Login: evanlhatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        |  5 +++
- pkgs/by-name/gr/greptimedb/package.nix | 49 ++++++++++++++++++++++++++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/gr/greptimedb/package.nix
+# Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 78d533137616..c525a62fad6b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7513,6 +7513,11 @@
-     githubId = 1847524;
-     name = "Evan Stoll";
-   };
-+  evanlhatch = {
-+    github = "evanlhatch";
-+    githubId = 44220750;
-+    name = "Evan Hatch";
-+  };
-   evanrichter = {
-     email = "evanjrichter@gmail.com";
-     github = "evanrichter";
-diff --git a/pkgs/by-name/gr/greptimedb/package.nix b/pkgs/by-name/gr/greptimedb/package.nix
-new file mode 100644
-index 000000000000..7fa2b1c60031
---- /dev/null
-+++ b/pkgs/by-name/gr/greptimedb/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  openssl,
-+  zlib,
-+  zstd,
-+  ...
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "greptimedb";
-+  version = "1.0.0-rc.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/GreptimeTeam/greptimedb/releases/download/v${version}/greptime-linux-amd64-v${version}.tar.gz";
-+    hash = "sha256-xitwxtDeWe/xSlOKVZPKaSe5hKTiFavjiyjFCwVvdTE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    zlib
-+    zstd
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  sourceRoot = "greptime-linux-amd64-v${version}";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    install -m755 greptime $out/bin/greptime
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cloud-native, unified observability database for metrics, logs and traces";
-+    homepage = "https://greptime.com";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    mainProgram = "greptime";
-+  };
-+}
+This PR adds `octelium`, a self-hosted unified zero trust secure access platform.
+
+## About
+
+Octelium is a free and open source platform that can operate as a modern VPN, Zero Trust Network Access (ZTNA) platform, API gateway, and more.
+
+This package includes three CLI tools:
+- `octelium`: Used by users to connect to clusters and access services
+- `octeliumctl`: Used by cluster managers to manage resources
+- `octops`: Used to install, upgrade and uninstall clusters
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested using sandboxing
+- [x] Tested basic functionality
+- [x] Fits CONTRIBUTING.md
+- [x] Package name follows naming conventions
+- [x] Added myself as maintainer
+- [x] Formatted with `nix fmt`
+
+## Package Information
+
+- **Version**: 0.27.0
+- **License**: Apache-2.0 (client components), AGPL-3.0 (cluster components, not built here)
+- **Platform**: Unix (Linux + macOS)
+- **Type**: Go
+- **Homepage**: https://github.com/octelium/octelium
+
+## Build verification
+
+```bash
+$ nix-build -A octelium
+/nix/store/...-octelium-0.27.0
+
+$ ./result/bin/octelium --version
+$ ./result/bin/octeliumctl --version
+$ ./result/bin/octops --version
+# All three binaries work as expected
+```
+
+## Additional notes
+
+- Builds only the client components (Apache-2.0 licensed)
+- Cluster components (AGPL-3.0) are not included
+- Cross-platform (works on Linux and macOS)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491553
+base-commit: 4648a9ff341acaa6cca58a3547b29574543a76d7
