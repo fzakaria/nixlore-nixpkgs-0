@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store: 2.21.21 -> 2.21.25
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.479 -> 0.0.486
 Date: Tue, 17 Feb 2026 17:42:53 +0000
-Message-ID: <491261.merged.1771350173@nixpkgs.nixlore.dev>
-In-Reply-To: <491261@nixpkgs.nixlore.dev>
-References: <491261@nixpkgs.nixlore.dev>
+Message-ID: <491305.merged.1771350173@nixpkgs.nixlore.dev>
+In-Reply-To: <491305@nixpkgs.nixlore.dev>
+References: <491305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491305
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe1bd3e0e17224fb9f7a0414e2395f9a89a24d03.
+Merged into master as ec37fd58f0dbbf4cf867647f517e79e2ae162a76.
