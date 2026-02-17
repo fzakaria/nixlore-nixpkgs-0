@@ -1,87 +1,81 @@
 From: "MrTipson" <mr@tipson.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python3Packages.django-user_agents: init at 0.4.0
-Date: Tue, 17 Feb 2026 11:57:07 +0000
-Message-ID: <491371.patch.9e1a20986570@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python3Packages.drf-dynamic-fields: init at 0.4.0
+Date: Tue, 17 Feb 2026 11:57:08 +0000
+Message-ID: <491371.patch.6814558b9291@nixpkgs.nixlore.dev>
 In-Reply-To: <491371@nixpkgs.nixlore.dev>
 References: <491371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/9e1a2098657029b5f4644281c78dc1812f40c8dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/6814558b92916db33ae9206762fe7b22d87f0126
 X-GitHub-Login: MrTipson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-user-agents/default.nix            | 48 +++++++++++++++++++
+ .../drf-dynamic-fields/default.nix            | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-user-agents/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drf-dynamic-fields/default.nix
 
-diff --git a/pkgs/development/python-modules/django-user-agents/default.nix b/pkgs/development/python-modules/django-user-agents/default.nix
+diff --git a/pkgs/development/python-modules/drf-dynamic-fields/default.nix b/pkgs/development/python-modules/drf-dynamic-fields/default.nix
 new file mode 100644
-index 000000000000..b5c775a9a689
+index 000000000000..8c9f1a5eb46e
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-user-agents/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/drf-dynamic-fields/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  buildPythonPackage,
 +  django,
++  django-rest-framework,
 +  fetchFromGitHub,
 +  lib,
 +  nix-update-script,
 +  setuptools,
-+  user-agents,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-user_agents";
++  pname = "drf_dynamic_fields";
 +  version = "0.4.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "selwin";
-+    repo = "django-user_agents";
++    owner = "dbrgn";
++    repo = "drf-dynamic-fields";
 +    tag = "v${version}";
-+    hash = "sha256-xn0PaS/OTgQaj8fry/xnEMX151nJTs6StkeNc3Qfg0k=";
++    hash = "sha256-TD6NNiJ9kZJgtSjnKrXnWvmeXBcR10776Hh4JzECLY8=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
++  nativeBuildInputs = [
 +    django
-+    user-agents
++    django-rest-framework
 +  ];
 +
-+  prePatch = ''substituteInPlace django_user_agents/tests/urls.py --replace-fail "from django.conf.urls import url" "from django.urls import re_path as url"'';
-+
 +  checkPhase = ''
-+    runHook preCheck
-+
-+    python -Wd manage.py test
-+
-+    runHook postCheck
++    python runtests.py
 +  '';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "A django package that allows easy identification of visitor's browser";
-+    homepage = "https://github.com/selwin/django-user_agents";
++    description = "Dynamically select only a subset of fields per DRF resource";
++    homepage = "https://github.com/dbrgn/drf-dynamic-fields";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ mrtipson ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4e970471bb3..fe5d1898366c 100644
+index fe5d1898366c..5a8fb64e647f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4377,6 +4377,8 @@ self: super: with self; {
+@@ -4630,6 +4630,8 @@ self: super: with self; {
  
-   django-types = callPackage ../development/python-modules/django-types { };
+   dremel3dpy = callPackage ../development/python-modules/dremel3dpy { };
  
-+  django-user-agents = callPackage ../development/python-modules/django-user-agents { };
++  drf-dynamic-fields = callPackage ../development/python-modules/drf-dynamic-fields { };
 +
-   django-versatileimagefield =
-     callPackage ../development/python-modules/django-versatileimagefield
-       { };
+   drf-extra-fields = callPackage ../development/python-modules/drf-extra-fields { };
+ 
+   drf-flex-fields = callPackage ../development/python-modules/drf-flex-fields { };
