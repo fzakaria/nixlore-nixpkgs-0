@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microcad: init at 0.5.0
-Date: Tue, 17 Feb 2026 20:04:45 +0000
-Message-ID: <491431.closed.1771358685@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 20:04:47 +0000
+Message-ID: <491431.reopened.1771358687@nixpkgs.nixlore.dev>
 In-Reply-To: <491431@nixpkgs.nixlore.dev>
 References: <491431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
