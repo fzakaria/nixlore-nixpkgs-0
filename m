@@ -1,84 +1,75 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tree-sitter-bash: init at 0.25.1
-Date: Tue, 17 Feb 2026 21:26:48 +0000
-Message-ID: <491511.patch.29fac18dc941@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mistral-vibe: 2.1.0 -> 2.2.0
+Date: Tue, 17 Feb 2026 21:26:49 +0000
+Message-ID: <491511.patch.c01be0112749@nixpkgs.nixlore.dev>
 In-Reply-To: <491511@nixpkgs.nixlore.dev>
 References: <491511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491511/commits/29fac18dc941bbadc64e851fa72c48b2cb2acbe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491511/commits/c01be0112749528b1d9438389509d13a0e7aafcb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tree-sitter-bash/default.nix              | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter-bash/default.nix
+Diff: https://github.com/mistralai/mistral-vibe/compare/v2.1.0...v2.2.0
 
-diff --git a/pkgs/development/python-modules/tree-sitter-bash/default.nix b/pkgs/development/python-modules/tree-sitter-bash/default.nix
-new file mode 100644
-index 000000000000..0d10f9a7bc47
---- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter-bash/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  tree-sitter,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "tree-sitter-bash";
-+  version = "0.25.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tree-sitter";
-+    repo = "tree-sitter-bash";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ONQ1Ljk3aRWjElSWD2crCFZraZoRj3b3/VELz1789GE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  optional-dependencies = {
-+    core = [
-+      tree-sitter
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "tree_sitter_bash" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    tree-sitter
-+  ];
-+
-+  meta = {
-+    description = "Bash grammar for tree-sitter";
-+    homepage = "https://github.com/tree-sitter/tree-sitter-bash";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d294524ca5e..2674d468bcf1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19353,6 +19353,8 @@ self: super: with self; {
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.2.0/CHANGELOG.md
+---
+ pkgs/by-name/mi/mistral-vibe/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 5883d3eba806..bbe3726b7a42 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -12,14 +12,14 @@
  
-   tree-sitter = callPackage ../development/python-modules/tree-sitter { };
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "2.1.0";
++  version = "2.2.0";
+   pyproject = true;
  
-+  tree-sitter-bash = callPackage ../development/python-modules/tree-sitter-bash { };
-+
-   tree-sitter-c-sharp = callPackage ../development/python-modules/tree-sitter-c-sharp { };
+   src = fetchFromGitHub {
+     owner = "mistralai";
+     repo = "mistral-vibe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Xeb16Ravk60DXAjRs1OcCl8axCRwTf9yqXWnva9VQro=";
++    hash = "sha256-q79/xP+kaovkch5wXzXumQb9l4wSspXg2cl7mD0Q2f8=";
+   };
  
-   tree-sitter-embedded-template =
+   build-system = with python3Packages; [
+@@ -32,9 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "agent-client-protocol"
+     "gitpython"
+     "mistralai"
+-    "pydantic"
+     "pydantic-settings"
+-    "watchfiles"
+     "zstandard"
+   ];
+   dependencies = with python3Packages; [
+@@ -43,6 +41,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     cryptography
+     gitpython
+     giturlparse
++    google-auth
+     httpx
+     keyring
+     mcp
+@@ -54,12 +53,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pyperclip
+     python-dotenv
+     pyyaml
++    requests
+     rich
+     textual
+     textual-speedups
+     tomli-w
+     tree-sitter
+-    tree-sitter-grammars.tree-sitter-bash
++    tree-sitter-bash
+     watchfiles
+     zstandard
+   ];
