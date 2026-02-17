@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeno: 2.0.20 -> 2.0.21
-Date: Tue, 17 Feb 2026 10:26:53 +0000
-Message-ID: <491345.patch.89b36a5d19d4@nixpkgs.nixlore.dev>
-In-Reply-To: <491345@nixpkgs.nixlore.dev>
-References: <491345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"tree-sitter:_0.25.10_=E2=86=92_0.26.3"?=
+Date: Tue, 17 Feb 2026 10:39:13 +0000
+Message-ID: <491346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491345/commits/89b36a5d19d4d87d5706533729077b3e656db231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491346
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Reverts NixOS/nixpkgs#482787
 
-diff --git a/pkgs/by-name/ze/zeno/package.nix b/pkgs/by-name/ze/zeno/package.nix
-index 3bfb4abca608..0ba903bcc2b0 100644
---- a/pkgs/by-name/ze/zeno/package.nix
-+++ b/pkgs/by-name/ze/zeno/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "zeno";
--  version = "2.0.20";
-+  version = "2.0.21";
- 
-   src = fetchFromGitHub {
-     owner = "internetarchive";
-     repo = "Zeno";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yW9UwEvJxc6k0ggZwibfWXMoJEE9EfmU8VdP5gwH97U=";
-+    hash = "sha256-cz65oZeCFmyepktYnIfuylyRS7T2/hRb37A7xH6xPdI=";
-   };
- 
--  vendorHash = "sha256-vColnYyyYtDtRoAyn4Bc713U8+UoI+HY8LzmJrHUZoE=";
-+  vendorHash = "sha256-NlHbERpHouIwzjoK1JKl+9zca0OByGqI86/62ft2oC8=";
- 
-   env.CGO_ENABLED = true;
-   ldFlags = [
+We need to stick to 0.25.x until we get neovim 0.12 (or introduce multiple versions of treesitter).
+
+See https://github.com/neovim/neovim/issues/36914
+
+CC: @trofi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491346
+base-commit: aa27cda9576ba4b7e18b2a936a1f72e9aedcf754
