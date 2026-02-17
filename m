@@ -1,91 +1,87 @@
 From: "MrTipson" <mr@tipson.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] python3Packages.django-ranged-fileresponse: init at 0.1.2
-Date: Tue, 17 Feb 2026 11:57:05 +0000
-Message-ID: <491371.patch.9e2a5e79e54e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] python3Packages.django-rest-framework: init at 3.16.1
+Date: Tue, 17 Feb 2026 11:57:06 +0000
+Message-ID: <491371.patch.bc0e2daab418@nixpkgs.nixlore.dev>
 In-Reply-To: <491371@nixpkgs.nixlore.dev>
 References: <491371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/9e2a5e79e54e2e02afd9b5384f0b7d8320dfad63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/bc0e2daab4189dedcb5c81f76b70d04c25ef0296
 X-GitHub-Login: MrTipson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-ranged-fileresponse/default.nix    | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-ranged-fileresponse/default.nix
+ .../django-rest-framework/default.nix         | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-rest-framework/default.nix
 
-diff --git a/pkgs/development/python-modules/django-ranged-fileresponse/default.nix b/pkgs/development/python-modules/django-ranged-fileresponse/default.nix
+diff --git a/pkgs/development/python-modules/django-rest-framework/default.nix b/pkgs/development/python-modules/django-rest-framework/default.nix
 new file mode 100644
-index 000000000000..efa47764b79d
+index 000000000000..128bea551e8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-ranged-fileresponse/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/django-rest-framework/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  buildPythonPackage,
 +  django,
 +  fetchFromGitHub,
++  importlib-metadata,
 +  lib,
 +  nix-update-script,
-+  pytest,
++  pytestCheckHook,
 +  pytest-cov,
++  pytest-django,
 +  pytest-flake8,
++  pytz,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-ranged-fileresponse";
-+  version = "0.1.2";
++  pname = "django-rest-framework";
++  version = "3.16.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "wearespindle";
-+    repo = "django-ranged-fileresponse";
++    owner = "encode";
++    repo = "django-rest-framework";
 +    tag = version;
-+    hash = "sha256-X27TXH22Lra8LpT6/Tfxt8FJKJZvs4N6938GyrQWJXU=";
++    hash = "sha256-kjviZFuGt/x0RSc7wwl/+SeYQ5AGuv0e7HMhAmu4IgY=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    py.test --cov=ranged_fileresponse --cov-report term-missing --flake8 -vvv
-+
-+    runHook postCheck
-+  '';
-+
 +  nativeCheckInputs = [
 +    django
-+    pytest
 +    pytest-cov
 +    pytest-flake8
++    importlib-metadata
++    pytestCheckHook
++    pytest-django
++    pytz
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Modified Django FileResponse that adds Content-Range headers";
-+    homepage = "https://github.com/wearespindle/django-ranged-fileresponse";
-+    license = lib.licenses.mit;
++    description = "Django REST framework is a powerful and flexible toolkit for building Web APIs";
++    homepage = "https://github.com/encode/django-rest-framework";
 +    maintainers = with lib.maintainers; [ mrtipson ];
++    changelog = "https://github.com/encode/django-rest-framework/releases/tag/${src.tag}";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c868c4b44762..e0296ed0cc1b 100644
+index e0296ed0cc1b..d4e970471bb3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4289,6 +4289,10 @@ self: super: with self; {
+@@ -4305,6 +4305,8 @@ self: super: with self; {
  
-   django-q2 = callPackage ../development/python-modules/django-q2 { };
+   django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
  
-+  django-ranged-fileresponse =
-+    callPackage ../development/python-modules/django-ranged-fileresponse
-+      { };
++  django-rest-framework = callPackage ../development/python-modules/django-rest-framework { };
 +
-   django-ranged-response = callPackage ../development/python-modules/django-ranged-response { };
+   django-rest-polymorphic = callPackage ../development/python-modules/django-rest-polymorphic { };
  
-   django-raster = callPackage ../development/python-modules/django-raster { };
+   django-rest-registration = callPackage ../development/python-modules/django-rest-registration { };
