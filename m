@@ -1,15 +1,28 @@
-From: "cjimti" <cjimti@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubefwd: 1.25.9 -> 1.25.13
-Date: Tue, 17 Feb 2026 22:38:23 +0000
-Message-ID: <489060.c3917441187@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 22:42:41 +0000
+Message-ID: <489060.c3917456122@nixpkgs.nixlore.dev>
 In-Reply-To: <489060@nixpkgs.nixlore.dev>
 References: <489060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489060#issuecomment-3917441187
-X-GitHub-Login: cjimti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489060#issuecomment-3917456122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@cjimti wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :x: cjimti is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cjimti is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
