@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlib: 1.3.1 -> 1.3.2
-Date: Tue, 17 Feb 2026 18:39:49 +0000
-Message-ID: <491464.closed.1771353589@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 18:39:52 +0000
+Message-ID: <491464.reopened.1771353592@nixpkgs.nixlore.dev>
 In-Reply-To: <491464@nixpkgs.nixlore.dev>
 References: <491464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
