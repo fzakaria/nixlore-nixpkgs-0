@@ -1,141 +1,248 @@
-From: "MegaStellar" <MegaStellar@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Got this when trying to change the icon theme to "Legacy" (I used the UI) - Not sure if it helps
-Date: Tue, 17 Feb 2026 18:42:46 +0000
-Message-ID: <491465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 580.126.09 -> 580.126.18
+Date: Tue, 17 Feb 2026 18:46:00 +0000
+Message-ID: <491462.c3916506785@nixpkgs.nixlore.dev>
+In-Reply-To: <491462@nixpkgs.nixlore.dev>
+References: <491462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491465
-X-GitHub-Login: MegaStellar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491462#issuecomment-3916506785
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-```
-GNU Image Manipulation Program version 3.0.4
-git-describe: GIMP_3_0_4
-Build: unknown rev 0 for linux
-# C compiler #
-gcc-14.3.0
-# Libraries #
-using babl version 0.1.116 (compiled against version 0.1.116)
-using GEGL version 0.4.64 (compiled against version 0.4.64)
-using GLib version 2.86.3 (compiled against version 2.86.3)
-using GdkPixbuf version 2.44.4 (compiled against version 2.44.4)
-using GTK+ version 3.24.51 (compiled against version 3.24.51)
-using Pango version 1.57.0 (compiled against version 1.57.0)
-using Fontconfig version 2.17.1 (compiled against version 2.17.1)
-using Cairo version 1.18.4 (compiled against version 1.18.4)
-using gexiv2 version 0.14.6 (compiled against version 0.14.6)
-using exiv2 version 0.28.7
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-> fatal error: Aborted
-
-Stack trace:
-```
-/nix/store/fgnv8n7gkd12bw4zrb48gr7dd1ynbc5p-gimp-3.0.4/lib/libgimpbase-3.0.so.0(gimp_stack_trace_print+0x4e2) [0x7f6f264a0432]
-/run/current-system/sw/bin/gimp-3.0(+0x2e2dcc) [0x55fd96ce4dcc]
-/run/current-system/sw/bin/gimp-3.0(+0x2e3468) [0x55fd96ce5468]
-/run/current-system/sw/bin/gimp-3.0(+0x2e6521) [0x55fd96ce8521]
-/nix/store/vr7ds8vwbl2fz7pr221d5y0f8n9a5wda-glibc-2.40-218/lib/libc.so.6(+0x419c0) [0x7f6f248419c0]
-/nix/store/vr7ds8vwbl2fz7pr221d5y0f8n9a5wda-glibc-2.40-218/lib/libc.so.6(+0x9caac) [0x7f6f2489caac]
-/nix/store/vr7ds8vwbl2fz7pr221d5y0f8n9a5wda-glibc-2.40-218/lib/libc.so.6(gsignal+0x1e) [0x7f6f2484190e]
-/nix/store/vr7ds8vwbl2fz7pr221d5y0f8n9a5wda-glibc-2.40-218/lib/libc.so.6(abort+0xdf) [0x7f6f24828942]
-/nix/store/wy4c9khmxwp1vd2p6nbf1lpg0rpnk61v-glib-2.86.3/lib/libglib-2.0.so.0(+0x24102) [0x7f6f25e5e102]
-/nix/store/wy4c9khmxwp1vd2p6nbf1lpg0rpnk61v-glib-2.86.3/lib/libglib-2.0.so.0(g_assertion_message_error+0xaf) [0x7f6f25ed19bf]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x36bb59) [0x7f6f2516bb59]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x36c0b8) [0x7f6f2516c0b8]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x36c3ee) [0x7f6f2516c3ee]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x38184b) [0x7f6f2518184b]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x382027) [0x7f6f25182027]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x454fb0) [0x7f6f25254fb0]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x275af7) [0x7f6f25075af7]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x261481) [0x7f6f25061481]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x454fb0) [0x7f6f25254fb0]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x3d1179) [0x7f6f251d1179]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26a0f3) [0x7f6f2506a0f3]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x3d0f97) [0x7f6f251d0f97]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x454fb0) [0x7f6f25254fb0]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x3e35e0) [0x7f6f251e35e0]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x3e22c7) [0x7f6f251e22c7]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x26728d) [0x7f6f2506728d]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c1252) [0x7f6f250c1252]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x2c665e) [0x7f6f250c665e]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x266677) [0x7f6f25066677]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x453d66) [0x7f6f25253d66]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(gtk_widget_get_preferred_width+0x62) [0x7f6f25254852]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x52a330) [0x7f6f2532a330]
-/nix/store/xlr3rn698ch27hzi38qarwfsxkd81865-gtk+3-3.24.51/lib/libgtk-3.so.0(+0x259092) [0x7f6f25059092]
-
-```
+Command: `nixpkgs-review pr 491462 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
+Commit: `b052cc7e9244705fa87cbb70c8c3a6ee9ffb780b`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/491465
+### `x86_64-linux`
+
+  :fast_forward: 26 packages marked as broken and skipped:
+
+- bumblebee
+- haskellPackages.Obsidian
+- haskellPackages.Obsidian.doc
+- haskellPackages.accelerate-bignum
+- haskellPackages.accelerate-bignum.doc
+- haskellPackages.accelerate-blas
+- haskellPackages.accelerate-blas.doc
+- haskellPackages.accelerate-cublas
+- haskellPackages.accelerate-cublas.doc
+- haskellPackages.accelerate-cuda
+- haskellPackages.accelerate-cuda.data
+- haskellPackages.accelerate-cuda.doc
+- haskellPackages.accelerate-cufft
+- haskellPackages.accelerate-cufft.doc
+- haskellPackages.accelerate-examples
+- haskellPackages.accelerate-examples.doc
+- haskellPackages.accelerate-fft
+- haskellPackages.accelerate-fft.doc
+- haskellPackages.accelerate-fourier-benchmark
+- haskellPackages.accelerate-fourier-benchmark.doc
+- haskellPackages.accelerate-kullback-liebler
+- haskellPackages.accelerate-llvm-ptx
+- haskellPackages.accelerate-llvm-ptx.doc
+- haskellPackages.wigner-ville-accelerate
+- haskellPackages.wigner-ville-accelerate.doc
+- primus
+
+  :x: 18 packages failed to build:
+
+- haskellPackages.cublas
+- haskellPackages.cublas.doc
+- haskellPackages.cuda
+- haskellPackages.cuda.doc
+- haskellPackages.cufft
+- haskellPackages.cufft.doc
+- haskellPackages.cusolver
+- haskellPackages.cusolver.doc
+- haskellPackages.cusparse
+- haskellPackages.cusparse.doc
+- haskellPackages.libnvvm
+- haskellPackages.libnvvm.doc
+- haskellPackages.nvvm
+- haskellPackages.nvvm.doc
+- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  :white_check_mark: 80 packages built:
+
+- bottles
+- bottles-unwrapped
+- gl-gsync-demo
+- goverlay
+- goverlay.man
+- gwe
+- libvibrant
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_12.nvidia_x11
+- linuxKernel.packages.linux_6_12.nvidia_x11.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_production_open
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_production_open)
+- linuxKernel.packages.linux_6_18.nvidia_x11
+- linuxKernel.packages.linux_6_18.nvidia_x11.bin
+- linuxKernel.packages.linux_6_18.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_18.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_18.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_19.nvidia_x11
+- linuxKernel.packages.linux_6_19.nvidia_x11.bin
+- linuxKernel.packages.linux_6_19.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_19.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_19.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_6.nvidia_x11
+- linuxKernel.packages.linux_6_6.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open
+- mangohud
+- mangohud.doc
+- mangohud.man
+- mangojuice
+- nero-umu
+- nixpkgs-manual
+- nvfancontrol
+- pantheon.elementary-greeter
+- pantheon.elementary-monitor
+- pantheon.wingpanel-with-indicators
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins-with-unfree
+- vibrantlinux
+- xfce4-sensors-plugin
+
+---
+
+Error logs: `x86_64-linux`
+
+haskellPackages.cuda
+<pre>        Actual: String
+    • In the expression: &quot;chs&quot;
+      In the first argument of ‘(:)’, namely ‘(&quot;chs&quot;, ppC2hs)’
+      In the expression:
+        (&quot;chs&quot;, ppC2hs) : filter (\ x -&gt; fst x /= &quot;chs&quot;) preprocessors
+   |
+90 |         , hookedPreProcessors = (&quot;chs&quot;, ppC2hs) : filter (\x -&gt; fst x /= &quot;chs&quot;) preprocessors
+   |                                  ^^^^^
+
+Setup.hs:90:74: error: [8;;https://errors.haskell.org/messages/GHC-83865GHC-838658;;]
+    • Couldn&#x27;t match type ‘[Char]’ with ‘Suffix’
+      Expected: Suffix
+        Actual: String
+    • In the second argument of ‘(/=)’, namely ‘&quot;chs&quot;’
+      In the expression: fst x /= &quot;chs&quot;
+      In the first argument of ‘filter’, namely ‘(\ x -&gt; fst x /= &quot;chs&quot;)’
+   |
+90 |         , hookedPreProcessors = (&quot;chs&quot;, ppC2hs) : filter (\x -&gt; fst x /= &quot;chs&quot;) preprocessors
+   |                                                                          ^^^^^
+</pre>
+
+linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_perf_prefetch.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats.o
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3285:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
+ 3285 | static void device_p2p_folio_free(struct folio *folio)
+      |                                          ^~~~~
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3287:32: error: invalid use of undefined type &#x27;struct folio&#x27;
+ 3287 |     device_p2p_page_free(&amp;folio-&gt;page);
+      |                                ^~
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats_faults.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ats_sva.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_conf_computing.o
+make[4]: *** [/nix/store/73wjymxjy2h7hq3cyyzvwmcj9crafdpp-linux-5.10.250-dev/lib/modules/5.10.250/source/scripts/Makefile.build:286: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+make[3]: *** [/nix/store/73wjymxjy2h7hq3cyyzvwmcj9crafdpp-linux-5.10.250-dev/lib/modules/5.10.250/source/Makefile:1853: /build/source/kernel-open] Error 2
+make[2]: *** [Makefile:192: __sub-make] Error 2
+make[2]: Leaving directory &#x27;/nix/store/73wjymxjy2h7hq3cyyzvwmcj9crafdpp-linux-5.10.250-dev/lib/modules/5.10.250/source&#x27;
+make[1]: *** [Makefile:138: modules] Error 2
+make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
+make: *** [Makefile:59: modules] Error 2</pre>
+
+linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_test_rng.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_range_tree_test.o
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_range_allocator_test.o
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3285:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
+ 3285 | static void device_p2p_folio_free(struct folio *folio)
+      |                                          ^~~~~
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
+/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3287:32: error: invalid use of undefined type &#x27;struct folio&#x27;
+ 3287 |     device_p2p_page_free(&amp;folio-&gt;page);
+      |                                ^~
+  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_gpu_semaphore_test.o
+make[4]: *** [/nix/store/m7lvharrl73wrf9di3bkd37jb1ccmapm-linux-5.15.200-dev/lib/modules/5.15.200/source/scripts/Makefile.build:289: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+make[3]: *** [/nix/store/m7lvharrl73wrf9di3bkd37jb1ccmapm-linux-5.15.200-dev/lib/modules/5.15.200/source/Makefile:1924: /build/source/kernel-open] Error 2
+make[2]: *** [Makefile:226: __sub-make] Error 2
+make[2]: Leaving directory &#x27;/nix/store/m7lvharrl73wrf9di3bkd37jb1ccmapm-linux-5.15.200-dev/lib/modules/5.15.200/source&#x27;
+make[1]: *** [Makefile:138: modules] Error 2
+make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
+make: *** [Makefile:59: modules] Error 2</pre>
+
+xpraWithNvenc
+<pre>
+/nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/bits/stdio2.h(305): error: linkage specification is incompatible with previous &quot;fgets&quot; (declared at line 654 of /nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/stdio.h)
+  fgets (char * __restrict const __attribute__ ((__pass_object_size__ (2 &gt; 1))) __s, int __n,
+  ^
+
+/nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/bits/stdio2.h(322): error: linkage specification is incompatible with previous &quot;fread&quot; (declared at line 728 of /nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/stdio.h)
+  fread (void * __restrict const __attribute__ ((__pass_object_size__ (2 &gt; 1))) __ptr,
+  ^
+
+/nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/bits/stdio2.h(342): error: linkage specification is incompatible with previous &quot;fgets_unlocked&quot; (declared at line 677 of /nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/stdio.h)
+  fgets_unlocked (char * __restrict const __attribute__ ((__pass_object_size__ (2 &gt; 1))) __s,
+  ^
+
+/nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/bits/stdio2.h(362): error: linkage specification is incompatible with previous &quot;fread_unlocked&quot; (declared at line 756 of /nix/store/rwalsamz4246k8f1zzxa54qx7w3fbzdg-glibc-2.42-47-dev/include/stdio.h)
+  fread_unlocked (void * __restrict const __attribute__ ((__pass_object_size__ (0))) __ptr,
+  ^
+
+21 errors detected in the compilation of &quot;fs/share/xpra/cuda/RGBA_to_RGBAP.cu&quot;.
+
+failed to rebuild the cuda kernels [&#x27;XRGB_to_NV12&#x27;, &#x27;XRGB_to_YUV444&#x27;, &#x27;BGRX_to_NV12&#x27;, &#x27;BGRX_to_YUV444&#x27;, &#x27;BGRX_to_RGB&#x27;, &#x27;RGBX_to_RGB&#x27;, &#x27;RGBA_to_RGBAP&#x27;, &#x27;BGRA_to_RGBAP&#x27;]</pre>
