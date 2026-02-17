@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
-Date: Tue, 17 Feb 2026 20:27:37 +0000
-Message-ID: <489829.rc2818931817@nixpkgs.nixlore.dev>
-In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
-References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: fix incorrect bind-mounting
+Date: Tue, 17 Feb 2026 20:39:04 +0000
+Message-ID: <489819.r3816178069@nixpkgs.nixlore.dev>
+In-Reply-To: <489819@nixpkgs.nixlore.dev>
+References: <489819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2818931817
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489819#pullrequestreview-3816178069
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -0,0 +1,303 @@
-> [...]
-> +
-> +let
-> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-> +
-> +  # Pre-fetched dependencies for cmake FetchContent.
-> +  # These are copied into the source tree so cmake finds them locally
-> +  # instead of trying to download them (which fails in the sandbox).
-> +  cache = [
+Approved.
 
-1.12.25 has it.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
