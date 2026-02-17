@@ -1,43 +1,50 @@
-From: "ProxyVT" <tikit.us@outlook.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] super-productivity: bump electron to v39
-Date: Tue, 17 Feb 2026 02:24:10 +0000
-Message-ID: <491247.patch.de3b3d0d9bf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] super-productivity: 17.0.12 -> 17.1.2
+Date: Tue, 17 Feb 2026 02:24:11 +0000
+Message-ID: <491247.patch.2c0767a5ab39@nixpkgs.nixlore.dev>
 In-Reply-To: <491247@nixpkgs.nixlore.dev>
 References: <491247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491247/commits/de3b3d0d9bf09a6f7b21d2244954a0a2c5816361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491247/commits/2c0767a5ab39a8355ec4fdc69f9f41c4540b8089
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build failure caused by EOL for electron 39 (#483957).
-
-(cherry picked from commit 1324fb4122a7ba788ef26b080d0d5fd8dec11d2b)
+(cherry picked from commit 664167aff49e7493b2d112e9005d63151e8766f3)
 ---
- pkgs/by-name/su/super-productivity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/su/super-productivity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index f67d27fe9313..824857728747 100644
+index 824857728747..4ad96cee25ff 100644
 --- a/pkgs/by-name/su/super-productivity/package.nix
 +++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -1,7 +1,7 @@
- {
-   buildNpmPackage,
-   copyDesktopItems,
--  electron_37,
-+  electron_39,
-   fetchFromGitHub,
-   lib,
-   makeDesktopItem,
-@@ -13,7 +13,7 @@
-   nodejs_22,
- }:
- let
--  electron = electron_37;
-+  electron = electron_39;
-   nodejs = nodejs_22;
+@@ -18,7 +18,7 @@ let
  in
  buildNpmPackage rec {
+   pname = "super-productivity";
+-  version = "17.0.12";
++  version = "17.1.2";
+ 
+   inherit nodejs;
+ 
+@@ -26,7 +26,7 @@ buildNpmPackage rec {
+     owner = "johannesjo";
+     repo = "super-productivity";
+     tag = "v${version}";
+-    hash = "sha256-34zM9Zm9wCYJb6klX94yWMIxze8QCzRLmP1vRVKb3+g=";
++    hash = "sha256-n0WUg3DH+pVggd5KP0HL3qkOco8b5fAGwVsrq1bU3Sw=";
+ 
+     postFetch = ''
+       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
+@@ -69,7 +69,7 @@ buildNpmPackage rec {
+       dontInstall = true;
+ 
+       outputHashMode = "recursive";
+-      hash = "sha256-KFsV62V7FqTb73uJ0Y0Psm94uGAbGMCXs//7BIzIbc0=";
++      hash = "sha256-it4vCA6Bs6qaJXMr2qhQcuAdHsMPz/c05RSiGpU+svk=";
+     }
+   );
+ 
