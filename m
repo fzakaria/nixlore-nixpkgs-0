@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "squishykid" <squishykid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit-podman: 120 -> 121
-Date: Tue, 17 Feb 2026 14:35:15 +0000
-Message-ID: <491407.patch.60d4d8d13c67@nixpkgs.nixlore.dev>
-In-Reply-To: <491407@nixpkgs.nixlore.dev>
-References: <491407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] entire: add maintainer squishykid and fixup
+Date: Tue, 17 Feb 2026 14:36:14 +0000
+Message-ID: <491408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491407/commits/60d4d8d13c675ab4dff0bf9aa67998280c1992cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491408
+X-GitHub-Login: squishykid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit-podman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/cockpit-podman/package.nix b/pkgs/by-name/co/cockpit-podman/package.nix
-index d4e0d7c6191c..dd33eabc71ac 100644
---- a/pkgs/by-name/co/cockpit-podman/package.nix
-+++ b/pkgs/by-name/co/cockpit-podman/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit-podman";
--  version = "120";
-+  version = "121";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit-podman";
-     tag = finalAttrs.version;
--    hash = "sha256-1PXz+zHuj5fjzDe194+sgBlLhQnS9jzv9FbM9RfNIVc=";
-+    hash = "sha256-xjBt+4WbbLYOUJwjKhQMayXfLOqS1xw6klo99WH/0vM=";
- 
-     fetchSubmodules = true;
-     postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
+- add @squishykid as maintainer
+- add buildinfo via linker flags
+- run checks in temp dir
+- fix changelog link
+
+## Summary
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491408
+base-commit: 29f16ba7408cff431e05268b84834804fb66fba7
