@@ -1,34 +1,87 @@
 From: "LeFaucheur0769" <kali.lefaucheur@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add LeFaucheur0769
-Date: Tue, 17 Feb 2026 21:00:42 +0000
-Message-ID: <491498.patch.79f6eaa2f99f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rustfetch: init at 0.2.0
+Date: Tue, 17 Feb 2026 21:00:43 +0000
+Message-ID: <491498.patch.390455cdecac@nixpkgs.nixlore.dev>
 In-Reply-To: <491498@nixpkgs.nixlore.dev>
 References: <491498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491498/commits/79f6eaa2f99fd129248b36ade4e45899f1b3b5ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491498/commits/390455cdecac28c439b75c73f0d9f17a3f077926
 X-GitHub-Login: LeFaucheur0769
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+rustfetch: init at 0.2.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2f8159252b10..e775f7f00c9e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14807,6 +14807,11 @@
-     githubId = 736291;
-     name = "Lee Machin";
-   };
-+  lefaucheur0769 = {
-+    name = "LeFaucheur0769";
-+    github = "LeFaucheur0769";
-+    githubId = 90474269;
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Fix changelog URL formatting in package.nix
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+---
+ pkgs/by-name/ru/rustfetch/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rustfetch/package.nix
+
+diff --git a/pkgs/by-name/ru/rustfetch/package.nix b/pkgs/by-name/ru/rustfetch/package.nix
+new file mode 100644
+index 000000000000..a79134cb102e
+--- /dev/null
++++ b/pkgs/by-name/ru/rustfetch/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rustfetch";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "lemuray";
++    repo = "rustfetch";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iGcxDKl36kbEi+OiH4gB2+HxP37bpqAMZguIXDzq3Jw=";
 +  };
-   legojames = {
-     github = "jrobinson-uk";
-     githubId = 4701504;
++  cargoHash = "sha256-87wfFczmgCft4ke/RQKi54wvqFKGRJMtqhkwQgDCedg=";
++
++  meta = {
++    description = "CLI tool designed to fetch system information in the fastest and safest way possible";
++    homepage = "https://github.com/lemuray/rustfetch";
++    changelog = "https://github.com/lemuray/rustfetch/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ lefaucheur0769 ];
++    mainProgram = "rustfetch";
++  };
++})
