@@ -1,19 +1,15 @@
-From: "DictXiong" <DictXiong@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rp-pppoe: rename from rpPPPoE
-Date: Tue, 17 Feb 2026 10:18:33 +0000
-Message-ID: <489660.r3813016149@nixpkgs.nixlore.dev>
-In-Reply-To: <489660@nixpkgs.nixlore.dev>
-References: <489660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: 3.6.5 -> 3.5.10
+Date: Tue, 17 Feb 2026 10:19:01 +0000
+Message-ID: <490005.closed.1771323541@nixpkgs.nixlore.dev>
+In-Reply-To: <490005@nixpkgs.nixlore.dev>
+References: <490005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489660#pullrequestreview-3813016149
-X-GitHub-Login: DictXiong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490005
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not tested myself, but LGTM.
-
-Reviewed-by: DictXiong <DictXiong@users.noreply.github.com>
+Closed without merging.
