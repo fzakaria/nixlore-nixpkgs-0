@@ -1,15 +1,347 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoat-desktop: build from source, darwin support, 1.1.12 -> 1.2.0
-Date: Mon, 16 Feb 2026 23:57:09 +0000
-Message-ID: <489913.c3911052252@nixpkgs.nixlore.dev>
-In-Reply-To: <489913@nixpkgs.nixlore.dev>
-References: <489913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: february 2026 releases
+Date: Tue, 17 Feb 2026 00:30:41 +0000
+Message-ID: <489952.c3911174996@nixpkgs.nixlore.dev>
+In-Reply-To: <489952@nixpkgs.nixlore.dev>
+References: <489952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489913#issuecomment-3911052252
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489952#issuecomment-3911174996
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't involuntarily remove them myself, there's nixpkgs processes for that
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489952`
+Commit: `cfae040bb0ba3ba619a6673e240101962c14f8a7`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 13 packages marked as broken and skipped:
+
+- avdump3
+- celeste64
+- changedetection-io
+- changedetection-io.dist
+- grayjay
+- jetbrains.clion
+- jetbrains.rider
+- nexusmods-app
+- nexusmods-app-unfree
+- osu-lazer
+- pbm
+- vintagestory
+- xivlauncher
+
+  :white_check_mark: 305 packages built:
+
+- alttpr-opentracker
+- archisteamfarm
+- assetripper
+- audiothekar
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- avalonia
+- avalonia-ilspy
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- bililiverecorder
+- binary-object-scanner
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- bs-manager
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- certdump
+- ciderpress2
+- clps2c-compiler
+- crossmacro
+- crossmacro-daemon
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- docfx
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-aspnetcore_11 (dotnetCorePackages.aspnetcore_11_0, dotnetCorePackages.dotnet_11.aspnetcore)
+- dotnet-aspnetcore_11.man (dotnetCorePackages.aspnetcore_11_0.man, dotnetCorePackages.dotnet_11.aspnetcore.man)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-runtime_11 (dotnetCorePackages.dotnet_11.runtime, dotnetCorePackages.runtime_11_0)
+- dotnet-runtime_11.man (dotnetCorePackages.dotnet_11.runtime.man, dotnetCorePackages.runtime_11_0.man)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- dotnet-sdk_11 (dotnetCorePackages.dotnet_11.sdk, dotnetCorePackages.sdk_11_0, dotnetCorePackages.sdk_11_0-source, dotnetCorePackages.sdk_11_0_1xx)
+- dotnet-sdk_11.man (dotnetCorePackages.dotnet_11.sdk.man, dotnetCorePackages.sdk_11_0-source.man, dotnetCorePackages.sdk_11_0.man, dotnetCorePackages.sdk_11_0_1xx.man)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_3xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.aspnetcore_11_0-bin
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.debug
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.dotnet_11.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_11.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_11.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_11.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_11.vmr
+- dotnetCorePackages.dotnet_11.vmr.debug
+- dotnetCorePackages.dotnet_11.vmr.man
+- dotnetCorePackages.dotnet_8.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_8.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHost
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHostPolicy
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHostResolver
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHost
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHostPolicy
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHostResolver
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.debug
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.dotnet_9.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_9.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_9.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_9.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.debug
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.runtime_11_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
+- dotnetCorePackages.sdk_11_0-bin (dotnetCorePackages.sdk_11_0_1xx-bin)
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- downkyicore
+- duplicati
+- eddie
+- empire-compiler
+- ersatztv
+- eventstore
+- everest
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_6.godot-mono, godot_4-mono, godot_4_6-mono)
+- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_6.godot-mono.debug, godot_4-mono.debug, godot_4_6-mono.debug)
+- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_6.godot-mono.man, godot_4-mono.man, godot_4_6-mono.man)
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
+- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
+- godot_4_4-mono (godotPackages_4_4.godot-mono)
+- godot_4_4-mono.debug (godotPackages_4_4.godot-mono.debug)
+- godot_4_4-mono.man (godotPackages_4_4.godot-mono.man)
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_5-mono.debug (godotPackages_4_5.godot-mono.debug)
+- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
+- grooveauthor
+- hedgemodmanager
+- ilspycmd
+- imewlconverter
+- immichframe
+- inklecate
+- jackett
+- jellyfin
+- jj-pre-push
+- jj-pre-push.dist
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- liborbispkg-pkgtool
+- lidarr
+- luarenamer
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- min-ed-launcher
+- mqttmultimeter
+- msbuild
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- obj2tiles
+- olympus
+- olympus-unwrapped
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- pablodraw
+- patchcil
+- pinta
+- pixieditor
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps2patchelf
+- ps3-disc-dumper
+- pupdate
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python314Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+- qbittorrent-cli
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-bin
+- renode-unstable
+- renode-unstable-bin
+- retrospy
+- rockstarlang
+- roslyn
+- roslyn-ls
+- ryubing
+- rzls
+- sbom-tool
+- scarab
+- seq-cli
+- shoko
+- skeditor
+- slsk-batchdl
+- slskd
+- smtp4dev
+- sonarr
+- sourcegit
+- space-station-14-launcher
+- spotlight-downloader
+- steam-lancache-prefill
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tests.writers.simple.fsharpNoNugetDeps
+- tkmm
+- tone
+- torrentstream
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+- undercut-f1
+- upgrade-assistant
+- v2rayn
+- vrcadvert
+- vrcx
+- vscode-extensions.ms-azuretools.vscode-bicep
+- wasabibackend
+- wheelwizard
+- whisparr
+- windmill
+- wiseunpacker
+- yafc-ce
