@@ -1,8 +1,8 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-init: extend PATH with config instead of overriding
-Date: Tue, 17 Feb 2026 14:47:37 +0000
-Message-ID: <491409.closed.1771339657@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 14:47:43 +0000
+Message-ID: <491409.reopened.1771339663@nixpkgs.nixlore.dev>
 In-Reply-To: <491409@nixpkgs.nixlore.dev>
 References: <491409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
