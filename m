@@ -1,79 +1,40 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.airpatrol: init at 0.1.0
-Date: Tue, 17 Feb 2026 05:28:57 +0000
-Message-ID: <491289.patch.0013fa0fbbef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: regenerate component-packages.nix
+Date: Tue, 17 Feb 2026 05:28:58 +0000
+Message-ID: <491289.patch.66f43ae43215@nixpkgs.nixlore.dev>
 In-Reply-To: <491289@nixpkgs.nixlore.dev>
 References: <491289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491289/commits/0013fa0fbbef75c665c5f90fc2f826e550f8b6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491289/commits/66f43ae4321585fcf992f0b9b2bcb7cd336b4b05
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/airpatrol/default.nix      | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/airpatrol/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/airpatrol/default.nix b/pkgs/development/python-modules/airpatrol/default.nix
-new file mode 100644
-index 000000000000..f6531bd0d668
---- /dev/null
-+++ b/pkgs/development/python-modules/airpatrol/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "airpatrol";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "antondalgren";
-+    repo = "airpatrol";
-+    tag = "v${version}";
-+    hash = "sha256-KPch1GsJ5my43d9SVpwGA2EmrkmeBGJWAkY51rDofTk=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ aiohttp ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
-+
-+  pythonImportsCheck = [ "airpatrol" ];
-+
-+  meta = {
-+    description = "Python package for interacting with AirPatrol devices";
-+    homepage = "https://github.com/antondalgren/airpatrol";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jamiemagee ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc2c251b3e0b..d80e30446448 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -584,6 +584,8 @@ self: super: with self; {
- 
-   airos = callPackage ../development/python-modules/airos { };
- 
-+  airpatrol = callPackage ../development/python-modules/airpatrol { };
-+
-   airportsdata = callPackage ../development/python-modules/airportsdata { };
- 
-   airthings-ble = callPackage ../development/python-modules/airthings-ble { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index de8714897649..f343bf2d25dd 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -126,7 +126,8 @@
+       ];
+     "airpatrol" =
+       ps: with ps; [
+-      ]; # missing inputs: airpatrol
++        airpatrol
++      ];
+     "airq" =
+       ps: with ps; [
+         aioairq
+@@ -7176,6 +7177,7 @@
+     "airnow"
+     "airobot"
+     "airos"
++    "airpatrol"
+     "airq"
+     "airthings"
+     "airthings_ble"
