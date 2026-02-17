@@ -1,15 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] owi, ocamlPackages.smtml: add combined updateScript
-Date: Tue, 17 Feb 2026 19:26:00 +0000
-Message-ID: <491398.c3916673554@nixpkgs.nixlore.dev>
-In-Reply-To: <491398@nixpkgs.nixlore.dev>
-References: <491398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.25.0 -> 2.25.1
+Date: Tue, 17 Feb 2026 19:26:05 +0000
+Message-ID: <491393.merged.1771356365@nixpkgs.nixlore.dev>
+In-Reply-To: <491393@nixpkgs.nixlore.dev>
+References: <491393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491398#issuecomment-3916673554
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491393
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already packaged symex in Nix, it should only be added to the dependencies of Owi.
+Merged into master as 37a25896b2227f8b9341f43b30afe63b337ee064.
