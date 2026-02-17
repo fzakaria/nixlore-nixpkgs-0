@@ -1,29 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Tue, 17 Feb 2026 18:02:17 +0000
-Message-ID: <491271.rc2818351879@nixpkgs.nixlore.dev>
-In-Reply-To: <491271.patch.e60e61c60030@nixpkgs.nixlore.dev>
-References: <491271@nixpkgs.nixlore.dev> <491271.patch.e60e61c60030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: facilitate using mainProgram on darwin
+Date: Tue, 17 Feb 2026 18:02:50 +0000
+Message-ID: <491451.c3916263223@nixpkgs.nixlore.dev>
+In-Reply-To: <491451@nixpkgs.nixlore.dev>
+References: <491451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818351879
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451#issuecomment-3916263223
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
-> @@ -3,29 +3,29 @@
-> [...]
-> -    six
-> -    tqdm
->      joblib
-> +    tqdm
-> +    regex
->    ];
->  
->    nativeCheckInputs = [ pytest ];
-
-```suggestion
-  nativeCheckInputs = [ pytestCheckHook ];
-```
+Thanks, I didn't test that on Darwin.
+But why do you use make wrapper instead of just symlinking the bin?
+And why would you not add this in the already existing install phase?
