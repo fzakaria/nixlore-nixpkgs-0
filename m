@@ -1,17 +1,16 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Tue, 17 Feb 2026 10:14:55 +0000
-Message-ID: <491124.c3913647424@nixpkgs.nixlore.dev>
-In-Reply-To: <491124@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_lutris_0.5.19_=E2=86=92_0.5.20?=
+Date: Tue, 17 Feb 2026 10:23:56 +0000
+Message-ID: <491213.c3913706187@nixpkgs.nixlore.dev>
+In-Reply-To: <491213@nixpkgs.nixlore.dev>
+References: <491213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3913647424
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491213#issuecomment-3913706187
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another solution would be to leave that to a configuration module (nixpkgs or home-manager).
-
-I think this is the best option.
+since when am i lutris maintainer?
+@Steinhagen is the maintainer of lutris
