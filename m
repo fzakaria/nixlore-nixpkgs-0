@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanlhatch" <evanlhatch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 1.21.2 -> 1.21.4
-Date: Tue, 17 Feb 2026 23:47:45 +0000
-Message-ID: <491550.patch.1aa20811fde7@nixpkgs.nixlore.dev>
-In-Reply-To: <491550@nixpkgs.nixlore.dev>
-References: <491550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] otel-ebpf-profiler: init at 0.0.202606
+Date: Tue, 17 Feb 2026 23:48:22 +0000
+Message-ID: <491551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491550/commits/1aa20811fde712adab114cce5305ed8a5b5fc857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491551
+X-GitHub-Login: evanlhatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# Description of changes
 
-diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
-index e3022c6b3013..6fad0c51d94f 100644
---- a/pkgs/by-name/va/vault/package.nix
-+++ b/pkgs/by-name/va/vault/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "vault";
--  version = "1.21.2";
-+  version = "1.21.4";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    hash = "sha256-G/6GroX9lBaUxB5mkd+hz53nNX/eF5DAtHryin3hzgU=";
-+    hash = "sha256-1yBvcGKzLZYFWlZJL1iJgDFkiT4g2f84iZCjWi2CwDg=";
-   };
- 
--  vendorHash = "sha256-bJdEQkJnUiPI6MSVAsLCqDSsM4zuT5ORJ93jVC+EEAs=";
-+  vendorHash = "sha256-LxWqJroDfGqqCrTej+jkpxEO/+ipXuqSPB2R3bg2v10=";
- 
-   proxyVendor = true;
- 
+This PR adds `otel-ebpf-profiler`, the official OpenTelemetry continuous profiling tool using eBPF.
+
+## About
+
+otel-ebpf-profiler is a CNCF/OpenTelemetry project that provides continuous profiling for applications using eBPF, with zero code changes required.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested using sandboxing
+- [x] Tested basic functionality
+- [x] Fits CONTRIBUTING.md
+- [x] Package name follows naming conventions
+- [x] Added myself as maintainer
+- [x] Formatted with `nix fmt`
+
+## Package Information
+
+- **Version**: 0.0.202606
+- **License**: Apache-2.0
+- **Platform**: Linux only (eBPF)
+- **Type**: Go + eBPF
+- **Homepage**: https://github.com/open-telemetry/opentelemetry-ebpf-profiler
+- **Upstream**: Official OpenTelemetry/CNCF project
+
+## Build verification
+
+```bash
+$ nix-build -A otel-ebpf-profiler
+/nix/store/...-otel-ebpf-profiler-0.0.202606
+
+$ ./result/bin/ebpf-profiler --version
+# Works as expected
+```
+
+## Additional notes
+
+- Official OpenTelemetry project (CNCF)
+- Requires Linux kernel with eBPF support
+- Complementary to beyla (PR #491544) - both are eBPF observability tools
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491551
+base-commit: 4648a9ff341acaa6cca58a3547b29574543a76d7
