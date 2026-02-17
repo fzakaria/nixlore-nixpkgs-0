@@ -1,60 +1,56 @@
-From: "DavidFair" <DavidFair@users.noreply.github.com>
+From: "David Fairbrother" <DavidFair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu_ga: init -> Alias to qemu:ga, dropping ~1700 requisites for QEMU guest agent
-Date: Tue, 17 Feb 2026 19:55:26 +0000
-Message-ID: <491484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qemu_ga: init -> Alias to qemu:ga target only
+Date: Tue, 17 Feb 2026 19:55:27 +0000
+Message-ID: <491484.patch.b3c32531beb5@nixpkgs.nixlore.dev>
+In-Reply-To: <491484@nixpkgs.nixlore.dev>
+References: <491484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491484/commits/b3c32531beb5e2202eace8c2dcc4c178375ead52
 X-GitHub-Login: DavidFair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces the number of dependencies for any user of `services.qemuGuest` by ~1715 requisites, including x265, SDL, ...etc. on headless systems.
+Currently qemu_kvm includes a full build of the QEMU emulation binary. This includes docs, tools ...etc.
+and this results in a package that has 2466 dependencies, including SDL, x265, and various different
+libs from a range of operating systems:
 
-More details (including how that number was calculated) can be found in each commit. Top level summary:
+nix derivation show -r nixpkgs#qemu_kvm.ga | jq -r '.[] | .name' | uniq | sort | wc -l
+2466
 
-- Add a `pkg.qemu_ga` target that builds the QEMU guest agent only as a minimal qemu build.- This makes it easier to reason with, apply overlays, or investigate the potential attack surface of this package.
-- Update the `services.qemuGuest` module to point to the new dedicated pkg
-- Added a release note that `services.qemuGuest` will no longer build documentation. That means anyone who uses `services.qemuGuest` will need to manually re-enable documentation afterwards or use the full `qemu_kvm` package like before.
+This means many people building headless or slim systems are also building a lot of extra tooling
+when they select qemu_kvm.ga (usually through the module).
 
-## Things done
+By putting in a dedicated top level targt for qemu_ga we make it easier for:
+- Compile time and bandwidth building/pulling this derivation's deps
+- Avoid building docs and tools nobody will look at
+- Make it easy to overlay for QEMU GA only if they do want to look at this
 
-- Validated the new `qemu_ga` target builds
-- Switched a Linux x86-64 qemu-kvm machine between the two module definitions, which happened without interruption
-- Rebooted the VM to validate QEMU continues reporting, which it did
+Building this target instead results in ~750 dependencies now, where the equivalent can be checked with
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-(Tried to, but first PR to this repo, so let me know if I've missed anything)
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nix eval --raw --impure --expr \
+'(builtins.getFlake "github:nixos/nixpkgs/nixpkgs-unstable").legacyPackages."${builtins.currentSystem}".qemu_kvm.override {minimal=true; guestAgentSupport=true;}' | \
+xargs nix derivation show -r | jq -r '.[] | .name' | uniq | sort | wc -l
+751
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491484
-base-commit: da71bcb5c268c1f8ca8c3ea704b04f0782469298
+ pkgs/top-level/all-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5acfb1d9acda..6cae8bbbb53a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9077,6 +9077,12 @@ with pkgs;
+     else
+       unixtools.procps;
+ 
++  qemu_ga = lowPrio (
++    qemu.override {
++      minimal = true;
++      guestAgentSupport = true;
++    }
++  );
+   qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
+   qemu_full = lowPrio (
+     qemu.override {
