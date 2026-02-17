@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-timelogs: 0.7.0 -> 0.7.1
-Date: Tue, 17 Feb 2026 14:16:22 +0000
-Message-ID: <491401.patch.a91a70d8529b@nixpkgs.nixlore.dev>
-In-Reply-To: <491401@nixpkgs.nixlore.dev>
-References: <491401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cog: 0.0.52 -> 0.0.56
+Date: Tue, 17 Feb 2026 14:16:32 +0000
+Message-ID: <491367.merged.1771337792@nixpkgs.nixlore.dev>
+In-Reply-To: <491367@nixpkgs.nixlore.dev>
+References: <491367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491401/commits/a91a70d8529b6ec77da38f457054806637fce502
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-timelogs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitlab-timelogs/package.nix b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-index b4f9e6f5e615..df72922fd8c6 100644
---- a/pkgs/by-name/gi/gitlab-timelogs/package.nix
-+++ b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-@@ -10,11 +10,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitlab-timelogs";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-WmdN3w0t7omA2F+Fpv+PkT/hymgTzxlTSBytKep+6Lo=";
-+    hash = "sha256-DNMJczR4yaglIOcNmb2E1g+UP0VeJaIb5TvdKUcWzc0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-     iconv
-   ];
- 
--  cargoHash = "sha256-Ap/R/Sa60LUAKByzKGYzj/IZeq/UDiZzBxYY0Ell6Kw=";
-+  cargoHash = "sha256-aCt534oDG9u37xLQjG7Ye+EKpTgW4q/LqaVkxw5iEJ0=";
- 
-   meta = {
-     description = "CLI utility to support you with your time logs in GitLab";
+Merged into master as 48d66588316e0e7ee45dbbae1a4226c2ea811a2f.
