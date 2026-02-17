@@ -1,56 +1,93 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avdump3: fix runtime on .NET 8
-Date: Tue, 17 Feb 2026 03:59:35 +0000
-Message-ID: <491267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avdump3: fix runtime on .NET 8 (was broken on EOL .NET 6)
+Date: Tue, 17 Feb 2026 03:59:36 +0000
+Message-ID: <491267.patch.3b97e45b81a0@nixpkgs.nixlore.dev>
+In-Reply-To: <491267@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267/commits/3b97e45b81a0dd3f6ff3261124f58fc82bc44d0f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was broken because it targets .NET 6 but `dotnet-runtime` points to .NET 8. Patching `rollForward: major` into the runtimeconfig.json fixes it without changing the app version.
+The app targets net6.0, but dotnet-runtime in nixpkgs points to .NET 8.
+This made the package fail at runtime unless the user also set
+NIXPKGS_ALLOW_INSECURE=1 to pull in the EOL dotnet-runtime_6.
 
-Also cleaned up the derivation:
-- `autoPatchelfHook` instead of `LD_LIBRARY_PATH` + `dontPatchELF`
-- Added missing `libzen` dependency for the bundled MediaInfo .so
-- ~Symlinks for native libs so DllImport resolves them~
-- `makeBinaryWrapper` instead of a hand-written shell script
+Patch the runtimeconfig.json to set rollForward=major so the app runs
+on whatever dotnet-runtime version nixpkgs provides.
 
-Tested on x86_64-linux. AniDB module loads, hashing works.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Other fixes while here:
+- Use autoPatchelfHook instead of LD_LIBRARY_PATH + dontPatchELF
+- Add libzen (needed by the bundled MediaInfo .so)
+- Add symlinks for native libs so DllImport resolves them
+- Use makeBinaryWrapper instead of a hand-written shell wrapper
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491267
-base-commit: 041e1c037ad934ab5e7917d6b9705407a745a169
+ pkgs/by-name/av/avdump3/package.nix | 36 +++++++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
+index 06bbb5a6149d..b1b850c9da1a 100644
+--- a/pkgs/by-name/av/avdump3/package.nix
++++ b/pkgs/by-name/av/avdump3/package.nix
+@@ -2,9 +2,12 @@
+   lib,
+   stdenv,
+   fetchzip,
++  autoPatchelfHook,
++  makeBinaryWrapper,
++  jq,
+   dotnet-runtime,
+   zlib,
+-  runtimeShell,
++  libzen,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -17,21 +20,36 @@ stdenv.mkDerivation {
+     stripRoot = false;
+   };
+ 
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeBinaryWrapper
++    jq
++  ];
++
++  buildInputs = [
++    zlib
++    libzen
++    stdenv.cc.cc.lib
++  ];
++
+   installPhase = ''
+     runHook preInstall
++
+     mkdir -p $out/share/avdump3 $out/bin
+     mv * $out/share/avdump3
+-    cat > $out/bin/avdump3 <<EOF
+-    #!${runtimeShell}
+-    export LD_LIBRARY_PATH="${lib.makeLibraryPath [ zlib ]}:\$LD_LIBRARY_PATH"
+-    exec ${dotnet-runtime}/bin/dotnet $out/share/avdump3/AVDump3CL.dll "\$@"
+-    EOF
+-    chmod +x $out/bin/avdump3
++
++    # The app targets net6.0, which is EOL. Allow roll-forward to whatever
++    # major version dotnet-runtime provides.
++    jq '.runtimeOptions.rollForward = "major"' \
++      $out/share/avdump3/AVDump3CL.runtimeconfig.json > tmp.json
++    mv tmp.json $out/share/avdump3/AVDump3CL.runtimeconfig.json
++
++    makeBinaryWrapper ${dotnet-runtime}/bin/dotnet $out/bin/avdump3 \
++      --add-flags $out/share/avdump3/AVDump3CL.dll
++
+     runHook postInstall
+   '';
+ 
+-  dontPatchELF = true;
+-
+   meta = {
+     mainProgram = "avdump3";
+     description = "Tool for extracting audio/video metadata from media files and uploading it to AniDB";
