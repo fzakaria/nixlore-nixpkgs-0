@@ -1,127 +1,333 @@
 From: "MrTipson" <mr@tipson.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python3Packages.label-studio-sdk: init at 2.0.17
-Date: Tue, 17 Feb 2026 11:57:15 +0000
-Message-ID: <491371.patch.2e1ea4a2f8f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] label-studio: init at 1.22.0
+Date: Tue, 17 Feb 2026 11:57:16 +0000
+Message-ID: <491371.patch.f2568417e833@nixpkgs.nixlore.dev>
 In-Reply-To: <491371@nixpkgs.nixlore.dev>
 References: <491371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/2e1ea4a2f8f37f7e1c10308b8f58d886b16b13df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/f2568417e833aee1510fc2ba5dbda8a2c4132fe7
 X-GitHub-Login: MrTipson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../label-studio-sdk/default.nix              | 88 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 90 insertions(+)
- create mode 100644 pkgs/development/python-modules/label-studio-sdk/default.nix
+ pkgs/by-name/la/label-studio/package.nix | 308 +++++++++++++++++++++++
+ 1 file changed, 308 insertions(+)
+ create mode 100644 pkgs/by-name/la/label-studio/package.nix
 
-diff --git a/pkgs/development/python-modules/label-studio-sdk/default.nix b/pkgs/development/python-modules/label-studio-sdk/default.nix
+diff --git a/pkgs/by-name/la/label-studio/package.nix b/pkgs/by-name/la/label-studio/package.nix
 new file mode 100644
-index 000000000000..a5364f35a9ef
+index 000000000000..c1525cc4518e
 --- /dev/null
-+++ b/pkgs/development/python-modules/label-studio-sdk/default.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/la/label-studio/package.nix
+@@ -0,0 +1,308 @@
 +{
-+  appdirs,
-+  buildPythonPackage,
-+  datamodel-code-generator,
++  cypress,
++  faketty,
 +  fetchFromGitHub,
-+  httpx,
-+  ijson,
-+  jsf,
-+  jsonschema,
++  fetchYarnDeps,
 +  lib,
-+  lxml,
 +  nix-update-script,
-+  nltk,
-+  numpy,
-+  opencv-python-headless,
-+  pandas,
-+  pillow,
-+  poetry-core,
-+  pydantic,
-+  pydantic-core,
-+  pyjwt,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  requests,
-+  requests-mock,
-+  typing-extensions,
-+  ujson,
-+  urllib3,
-+  writableTmpDirAsHomeHook,
-+  xmljson,
++  nodejs,
++  poetry,
++  python3,
++  yarnConfigHook,
 +}:
++let
++  python = python3.override {
++    packageOverrides = final: prev: {
++      django_5 = prev.django_5.overrideAttrs (old: rec {
++        version = "5.1.15";
++        src = fetchFromGitHub {
++          owner = "django";
++          repo = "django";
++          tag = version;
++          hash = "sha256-WrSEDBgW4sTe2sJyJKWv/rfueKM7osMRNNq9CjXopNk=";
++        };
++      });
++      django = final.django_5;
++      django-csp = prev.django-csp.overrideAttrs (old: rec {
++        version = "3.8";
++        src = fetchFromGitHub {
++          owner = "mozilla";
++          repo = "django-csp";
++          tag = version;
++          hash = "sha256-2LlUIG6nBPVDLZK9gEfAni9y0wItAUomqRiEjrNk4R8=";
++        };
++      });
++      django-debug-toolbar = prev.django-debug-toolbar.overrideAttrs (old: rec {
++        version = "6.0.0";
++        src = fetchFromGitHub {
++          owner = "django-commons";
++          repo = "django-debug-toolbar";
++          tag = version;
++          hash = "sha256-WdoZ1nGsI/54Y/aVnMGO16/xBPlItv7zK/Y+fcv6iCg=";
++        };
++      });
++      # django-rq >3.1 is incompatible, and we can't just override because of build system changes
++      django-rq = prev.buildPythonPackage (old: rec {
++        version = "3.1";
++        pyproject = true;
++        src = fetchFromGitHub {
++          owner = "rq";
++          repo = "django-rq";
++          tag = "v${version}";
++          hash = "sha256-TnOKgw52ykKcR0gHXcdYfv77js7I63PE1F3POdwJgvc=";
++        };
++        pname = "django-rq";
 +
-+buildPythonPackage rec {
-+  pname = "label_studio_sdk";
-+  version = "2.0.17";
++        build-system = [ prev.hatchling ];
++
++        dependencies = [
++          prev.django
++          prev.redis
++          prev.rq
++        ];
++      });
++      launchdarkly-server-sdk = prev.launchdarkly-server-sdk.overrideAttrs (old: rec {
++        version = "8.2.1";
++
++        src = fetchFromGitHub {
++          owner = "launchdarkly";
++          repo = "python-server-sdk";
++          tag = version;
++          hash = "sha256-HVB/URZt0V6kFs8RJ1larSPTYDyMkmPQcstfa2f3sU8=";
++        };
++
++        build-system = [ prev.setuptools ];
++
++        nativeBuildInputs = old.nativeBuildInputs ++ [ prev.setuptools ];
++
++        disabledTests = old.disabledTests or [ ] ++ [
++          # test invalid due to pyrfc3339 changes
++          "test_operator[after-1970-01-01 00:00:02.500Z-1000-False]"
++          # label-studio supports python >=3.10 <4, these tests use features removed in 3.12
++          "test_cannot_connect_with_selfsigned_cert_by_default"
++          "test_can_connect_with_selfsigned_cert_if_ssl_verify_is_false"
++          "test_can_connect_with_selfsigned_cert_if_disable_ssl_verification_is_true"
++          "test_can_connect_with_selfsigned_cert_by_setting_ca_certs"
++        ];
++      });
++    };
++  };
++in
++
++python.pkgs.buildPythonPackage rec {
++  pname = "label_studio";
++  version = "1.22.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "HumanSignal";
-+    repo = "label-studio-sdk";
++    repo = "label-studio";
 +    tag = version;
-+    hash = "sha256-kC1fP7qBQB0dJA8yQecPZB7cS6Vw9Cc8Y/3j2A6TyOw=";
++    hash = "sha256-/OVYeLr5ZAIicO6WQObWN1fxE67wZGFyDszYQhLxKgk=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = src + "/web/yarn.lock";
++    hash = "sha256-LCr15C/gfkdhZFwJbWUs1Lwp33ZWIgME/SK4hwObqTw=";
++  };
 +
-+  dependencies = [
-+    pillow
++  nativeBuildInputs = [
++    faketty # needed for wrapping nx calls
++    cypress
++    poetry
++    # frontend
++    yarnConfigHook
++    nodejs # needed for running package scripts
++  ];
++
++  dependencies = with python.pkgs; [
 +    appdirs
-+    datamodel-code-generator
-+    httpx
++    attrs
++    azure-storage-blob
++    bleach
++    boto3
++    botocore
++    colorama
++    cryptography
++    defusedxml
++    django
++    django-annoying
++    django-cors-headers
++    django-csp
++    django-debug-toolbar
++    django-environ
++    django-extensions
++    django-filter
++    django-migration-linter
++    django-model-utils
++    django-ranged-fileresponse
++    django-rq
++    django-storages
++    django-user-agents
++    djangorestframework
++    djangorestframework-simplejwt
++    drf-dynamic-fields
++    drf-flex-fields
++    drf-generators
++    drf-spectacular
++    google-cloud-logging
++    google-cloud-storage
 +    ijson
-+    jsf
-+    jsonschema
-+    lxml
-+    nltk
++    label-studio-sdk
++    launchdarkly-server-sdk
++    lockfile
++    lxml-html-clean
 +    numpy
-+    opencv-python-headless
++    openai
++    ordered-set
 +    pandas
++    psycopg
++    pyarrow
++    pyboxen
 +    pydantic
-+    pydantic-core
-+    pyjwt
++    python-dateutil
++    python-json-logger
++    pytz
++    pyyaml
++    redis
 +    requests
-+    requests-mock
-+    typing-extensions
++    rq
++    rules
++    sentry-sdk
++    setuptools
++    tldextract
 +    ujson
-+    urllib3
++    uuid-utils
++    wheel
 +    xmljson
 +  ];
 +
-+  pythonRelaxDeps = [ "datamodel-code-generator" ];
++  pythonRelaxDeps = [
++    "bleach"
++    "drf-spectacular"
++    "django-annoying"
++    "django-cors-headers"
++    "django-csp"
++    "django-debug-toolbar"
++    "django-environ"
++    "django-extensions"
++    "django-filter"
++    "django-migration-linter"
++    "django-model-utils"
++    "django-storages"
++    "djangorestframework"
++    "drf-dynamic-fields"
++    "drf-flex-fields"
++    "drf-generators"
++    "google-cloud-storage"
++    "label-studio-sdk"
++    "openai"
++    "ordered-set"
++    "pyarrow"
++    "python-json-logger"
++    "pytz"
++    "redis"
++    "rq"
++    "rules"
++    "wheel"
++  ];
 +
-+  nativeCheckInputs = [
++  pythonRemoveDeps = [
++    "attr"
++  ];
++
++  nativeCheckInputs = with python.pkgs; [
++    factory-boy
++    fakeredis
++    freezegun
++    mock
++    moto
 +    pytestCheckHook
 +    pytest-asyncio
-+    writableTmpDirAsHomeHook
++    pytest-cov
++    pytest-django
++    pytest-env
++    pytest-mock
++    pytest-xdist
++    python-box
++    requests-mock
++  ];
++
++  env = {
++    CYPRESS_INSTALL_BINARY = 0;
++    # no internet
++    LATEST_VERSION_CHECK = 0;
++    COLLECT_ANALYTICS = "false";
++    SENTRY_DSN = "";
++    FRONTEND_SENTRY_DSN = "";
++    SENTRY_RATE = 0;
++    # setup db vars for check
++    DJANGO_DB = "sqlite";
++    DJANGO_SETTINGS_MODULE = "core.settings.label_studio";
++    # checkPhase _pytest.pathlib.ImportPathMismatchError: ('label_studio.tests.conftest', '/build/source/label_studio/...
++    PY_IGNORE_IMPORTMISMATCH = 1;
++  };
++
++  prePatch = ''
++    # label_studio gets imported during buildPhase and it won't be available in importlib yet
++    substituteInPlace label_studio/__init__.py --replace-fail "importlib.metadata.metadata(package_name).get('version')" "\"${version}\""
++    substituteInPlace label_studio/tests/conftest.py label_studio/io_storages/tests/test_storage_prediction_validation.py label_studio/io_storages/tests/test_multitask_import.py --replace-fail "from moto import mock_s3" "from moto import mock_aws as mock_s3"
++  '';
++
++  configurePhase = ''
++    runHook preConfigure
++
++    pushd web
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    faketty yarn build
++    popd
++
++    PYTHONPATH=$PWD:$PYTHONPATH python label_studio/manage.py collectstatic
++    poetry build
++
++    runHook postBuild
++  '';
++
++  disabledTests = [
++    # resolving DNS
++    "test_local_url_after_redirect"
++    "test_user_specified_block"
++    "test_user_specified_block_without_default"
++    "test_core_validate_upload_url[https://example.org-True-None]"
++    "test_core_validate_upload_url[http://example.org-False-None]"
++    # connecting to test.ml.backend.for.sdk.com
++    "test_encode_returns_only_header_and_payload"
++    "test_encode_full_returns_complete_jwt"
++    "test_encode_vs_encode_full_comparison"
++    "test_get_single_prediction_on_task"
++    "test_get_multiple_predictions_on_task"
++    "test_batch_predictions_single_prediction_per_task"
++    "test_batch_predictions_multiple_predictions_per_task"
++  ];
++
++  preCheck = ''
++    cd label_studio
++  '';
++  pytestFlags = [
++    "-vv"
++    "--import-mode=importlib"
++    "--asyncio-mode=auto"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Convenient access to the Label Studio API for python applications";
-+    homepage = "https://github.com/HumanSignal/label-studio-sdk";
++    description = "Label Studio is an open source data labeling tool";
++    homepage = "https://github.com/HumanSignal/label-studio";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ mrtipson ];
-+    changelog = "https://github.com/HumanSignal/label-studio-sdk/releases/tag/${src.tag}";
++    changelog = "https://github.com/HumanSignal/label-studio/releases/tag/${src.tag}";
++    mainProgram = "label-studio";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9485715f3cd..aed6ea9e53d7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8271,6 +8271,8 @@ self: super: with self; {
- 
-   la-panic = callPackage ../development/python-modules/la-panic { };
- 
-+  label-studio-sdk = callPackage ../development/python-modules/label-studio-sdk { };
-+
-   labelbox = callPackage ../development/python-modules/labelbox { };
- 
-   labgrid = callPackage ../development/python-modules/labgrid { };
