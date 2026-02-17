@@ -1,38 +1,28 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Tue, 17 Feb 2026 09:32:25 +0000
-Message-ID: <491124.rc2815868880@nixpkgs.nixlore.dev>
-In-Reply-To: <491124.patch.e5a7a5bb4224@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev> <491124.patch.e5a7a5bb4224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopac: 23.2.2 -> 23.2.3
+Date: Tue, 17 Feb 2026 09:34:49 +0000
+Message-ID: <491129.c3913373402@nixpkgs.nixlore.dev>
+In-Reply-To: <491129@nixpkgs.nixlore.dev>
+References: <491129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#discussion_r2815868880
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491129#issuecomment-3913373402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +  pciutils,
-> +
-> +  shaderc,
-> +  vulkan-headers,
-> +  vulkan-loader,
-> +
-> +  # one of `[ null false "vulkan" ]`
-> +  acceleration ? null,
+@sheepforce wants to merge this PR.
 
-I think I would rather go with:
-```suggestion
-  vulkanSupport ? false,
-  <packages for vulkanSupport>
-  rocmSupport ? false,
-  <packages for rocmSupport>
-  cudaSupport ? false,
-  <packages for cudaSupport>
-```
-(This is just a suggestion - just add the acceleration you want to support.)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sheepforce is a maintainer of all touched packages.
 
-This seems to be a common pattern ( see https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/torch/source/default.nix or https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/wh/whisper-cpp/package.nix)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
