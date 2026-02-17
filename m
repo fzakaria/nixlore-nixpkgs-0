@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pycountry: 24.6.1 -> 26.2.16
-Date: Tue, 17 Feb 2026 13:31:47 +0000
-Message-ID: <491301.closed.1771335107@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 13:31:48 +0000
+Message-ID: <491301.reopened.1771335108@nixpkgs.nixlore.dev>
 In-Reply-To: <491301@nixpkgs.nixlore.dev>
 References: <491301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
