@@ -1,52 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: use cmake helpers
-Date: Tue, 17 Feb 2026 11:14:05 +0000
-Message-ID: <490339.c3914074496@nixpkgs.nixlore.dev>
-In-Reply-To: <490339@nixpkgs.nixlore.dev>
-References: <490339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tshock: 5.2.4 -> 6.0.0-pre1
+Date: Tue, 17 Feb 2026 11:20:08 +0000
+Message-ID: <490237.r3813393476@nixpkgs.nixlore.dev>
+In-Reply-To: <490237@nixpkgs.nixlore.dev>
+References: <490237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490339#issuecomment-3914074496
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490237#pullrequestreview-3813393476
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks, diff looks good.
 
-Command: `nixpkgs-review pr 490339`
-Commit: `77d568e85e5847f5bc0994fed1a902f031eda165`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- syncthingtray
-- syncthingtray-minimal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- syncthingtray
-- syncthingtray-minimal
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- syncthingtray
-- syncthingtray-minimal
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- syncthingtray
-- syncthingtray-minimal
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
