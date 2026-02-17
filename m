@@ -1,63 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] presenterm: 0.15.1 -> 0.16.0
-Date: Tue, 17 Feb 2026 22:42:31 +0000
-Message-ID: <491534.patch.131673d9dcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <491534@nixpkgs.nixlore.dev>
-References: <491534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonobus: comply with freedesktop icon specification
+Date: Tue, 17 Feb 2026 22:43:14 +0000
+Message-ID: <491535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491534/commits/131673d9dcd1bf15bf87ccf34c28642a67283b29
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491535
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mfontanini/presenterm/compare/v0.15.1...v0.16.0
+Part of #428824
 
-Changelog: https://github.com/mfontanini/presenterm/releases/tag/v0.16.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pr/presenterm/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-index b0eef6e5731e..8adcfaadd97a 100644
---- a/pkgs/by-name/pr/presenterm/package.nix
-+++ b/pkgs/by-name/pr/presenterm/package.nix
-@@ -14,13 +14,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "presenterm";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "mfontanini";
-     repo = "presenterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tkIw7qo7lq3rSaBG0m6HzlXt8l3dQVFSBm8P3v7adVk=";
-+    hash = "sha256-wQP3tLa6+GZAhNkAaIrbpIMBnQD7UoH6O5N/wDKtfrQ=";
-   };
- 
-   nativeBuildInputs =
-@@ -35,20 +35,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libsixel
-   ];
- 
--  buildFeatures = [
--    "sixel"
--  ];
--
--  cargoHash = "sha256-CLoN85A2fggTHs/AHmo43N+9Q4FGKwNmKObw+OMBFao=";
-+  cargoHash = "sha256-mDbzZZDsGCpbOKJ9/lX23VgSH0LGzHvYo2nxnRay15A=";
- 
-   env = lib.optionalAttrs (isDarwin && isx86_64) {
-     NIX_CFLAGS_LINK = "-fuse-ld=lld";
-   };
- 
--  checkFeatures = [
--    "sixel"
--  ];
--
-   checkFlags = [
-     # failed to load .tmpEeeeaQ: No such file or directory (os error 2)
-     "--skip=external_snippet"
+GitHub: https://github.com/NixOS/nixpkgs/pull/491535
+base-commit: 5cfd33d2dbcd4636d214aa98a9b1fe94508d643d
