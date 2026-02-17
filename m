@@ -1,54 +1,101 @@
 From: "MrTipson" <mr@tipson.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] python3Packages.pyrfc3339: 2.0.1 -> 2.1.0
-Date: Tue, 17 Feb 2026 11:57:12 +0000
-Message-ID: <491371.patch.065676c3f1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] python3Packages.launchdarkly-server-sdk: init at 9.15.0
+Date: Tue, 17 Feb 2026 11:57:13 +0000
+Message-ID: <491371.patch.a4dda3e90826@nixpkgs.nixlore.dev>
 In-Reply-To: <491371@nixpkgs.nixlore.dev>
 References: <491371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/065676c3f1b57e9571c9aa2521135fa93a74e3fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491371/commits/a4dda3e9082620bf1d10101794927172f5838d58
 X-GitHub-Login: MrTipson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrfc3339/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../launchdarkly-server-sdk/default.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/launchdarkly-server-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/pyrfc3339/default.nix b/pkgs/development/python-modules/pyrfc3339/default.nix
-index 19ad6dbe5808..9c732c4dbc0d 100644
---- a/pkgs/development/python-modules/pyrfc3339/default.nix
-+++ b/pkgs/development/python-modules/pyrfc3339/default.nix
-@@ -5,6 +5,7 @@
- 
-   # build-system
-   setuptools,
-+  setuptools-scm,
- 
-   # dependencies
-   pytz,
-@@ -15,17 +16,20 @@
- 
- buildPythonPackage rec {
-   pname = "pyrfc3339";
--  version = "2.0.1";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kurtraschke";
-     repo = "pyRFC3339";
-     tag = "v${version}";
--    hash = "sha256-iLzWm2xt7EuzqU0G+66sXTTvWTv1cf0BmTDciSL68+A=";
-+    hash = "sha256-pNtv60ecJ7kceS+dDMuKVCQGARf0SbNVBLqqTIzHDj0=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
+diff --git a/pkgs/development/python-modules/launchdarkly-server-sdk/default.nix b/pkgs/development/python-modules/launchdarkly-server-sdk/default.nix
+new file mode 100644
+index 000000000000..063f34699966
+--- /dev/null
++++ b/pkgs/development/python-modules/launchdarkly-server-sdk/default.nix
+@@ -0,0 +1,62 @@
++{
++  buildPythonPackage,
++  certifi,
++  expiringdict,
++  fetchFromGitHub,
++  jsonpickle,
++  launchdarkly-eventsource,
++  lib,
++  mock,
++  nix-update-script,
++  poetry-core,
++  pyrfc3339,
++  pytestCheckHook,
++  pyyaml,
++  redis,
++  redisTestHook,
++  semver,
++  urllib3,
++}:
++
++buildPythonPackage rec {
++  pname = "launchdarkly-server-sdk";
++  version = "9.15.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "launchdarkly";
++    repo = "python-server-sdk";
++    tag = version;
++    hash = "sha256-iE27AWOMasycn2oiuXXwKxJyIvhAcQafN+v5N/AN/7s=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    launchdarkly-eventsource
++    certifi
++    expiringdict
++    pyrfc3339
++    semver
++    urllib3
 +  ];
++
++  nativeCheckInputs = [
++    jsonpickle
++    mock
++    pytestCheckHook
++    pyyaml
++    redis
++    redisTestHook
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "LaunchDarkly Server-side SDK for Python";
++    homepage = "https://github.com/launchdarkly/python-server-sdk";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ mrtipson ];
++    changelog = "https://github.com/launchdarkly/python-server-sdk/releases/tag/${src.tag}";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98ce6991499a..dfa26f8b388b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8410,6 +8410,8 @@ self: super: with self; {
  
-   dependencies = [ pytz ];
+   launchdarkly-eventsource = callPackage ../development/python-modules/launchdarkly-eventsource { };
  
++  launchdarkly-server-sdk = callPackage ../development/python-modules/launchdarkly-server-sdk { };
++
+   launchpadlib = callPackage ../development/python-modules/launchpadlib { };
+ 
+   laundrify-aio = callPackage ../development/python-modules/laundrify-aio { };
