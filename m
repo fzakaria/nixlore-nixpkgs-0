@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: fix offlineCache hash
-Date: Tue, 17 Feb 2026 16:03:12 +0000
-Message-ID: <490808.merged.1771344192@nixpkgs.nixlore.dev>
-In-Reply-To: <490808@nixpkgs.nixlore.dev>
-References: <490808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiotools: init at 2.2.3
+Date: Tue, 17 Feb 2026 16:07:00 +0000
+Message-ID: <490797.rc2817838083@nixpkgs.nixlore.dev>
+In-Reply-To: <490797.rc2813752175@nixpkgs.nixlore.dev>
+References: <490797@nixpkgs.nixlore.dev> <490797.rc2813752175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490797#discussion_r2817838083
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0f38f9324ac2fc461d9b97ebf2cdf753aa1f81b.
+> diff --git a/pkgs/development/python-modules/aiotools/default.nix b/pkgs/development/python-modules/aiotools/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  pname = "aiotools";
+> +  version = "2.2.3";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "achimnol";
+> +    repo = "aiotools";
+> +    rev = version;
+
+fixed. also changed to `tag = "${finalAttrs.version}";` with the corresponding change: `buildPythonPackage (finalAttrs: {`
