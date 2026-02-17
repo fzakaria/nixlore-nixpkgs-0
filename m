@@ -1,52 +1,54 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero: facilitate using mainProgram on darwin
-Date: Tue, 17 Feb 2026 17:50:46 +0000
-Message-ID: <491451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: facilitate using mainProgram on darwin
+Date: Tue, 17 Feb 2026 17:50:47 +0000
+Message-ID: <491451.patch.0ccb1ec954ba@nixpkgs.nixlore.dev>
+In-Reply-To: <491451@nixpkgs.nixlore.dev>
+References: <491451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451/commits/0ccb1ec954ba9c300e508de420bc643758a27bad
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrap the binary to allow using mainProgram on darwin
-
-Without this, `nix run nixpkgs#zotero` or `lib.getExe pkgs.zotero` fail on darwin
-
-Fixes https://github.com/NixOS/nixpkgs/issues/491449
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491451
-base-commit: 67055ef6b6b61ba8ada2eb2f3babff7caced165a
+ pkgs/by-name/zo/zotero/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+index 78e8292923fb..d69c89b1a769 100644
+--- a/pkgs/by-name/zo/zotero/package.nix
++++ b/pkgs/by-name/zo/zotero/package.nix
+@@ -19,6 +19,7 @@
+   wrapGAppsHook3,
+   nix-update-script,
+   xvfb-run,
++  makeBinaryWrapper,
+   doCheck ? false,
+ }:
+ let
+@@ -174,6 +175,11 @@ buildNpmPackage (finalAttrs: {
+     gawk
+     rsync
+     copyDesktopItems
++  ]
++  ++ lib.optionals stdenv.targetPlatform.isDarwin [
++    makeBinaryWrapper
++  ]
++  ++ lib.optionals (!stdenv.targetPlatform.isDarwin) [
+     wrapGAppsHook3
+   ];
+ 
+@@ -310,6 +316,11 @@ buildNpmPackage (finalAttrs: {
+     })
+   '';
+ 
++  postFixup = lib.optionalString stdenv.targetPlatform.isDarwin ''
++    mkdir -p $out/bin
++    makeWrapper $out/Applications/Zotero.app/Contents/MacOS/zotero $out/bin/zotero
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
