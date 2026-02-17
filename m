@@ -1,15 +1,15 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
-Date: Tue, 17 Feb 2026 22:29:31 +0000
-Message-ID: <491267.c3917408136@nixpkgs.nixlore.dev>
-In-Reply-To: <491267@nixpkgs.nixlore.dev>
-References: <491267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602161 -> 0.1.202602171
+Date: Tue, 17 Feb 2026 22:30:38 +0000
+Message-ID: <491360.merged.1771367438@nixpkgs.nixlore.dev>
+In-Reply-To: <491360@nixpkgs.nixlore.dev>
+References: <491360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#issuecomment-3917408136
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491360
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding package variants, I don't know that there would be much demand for a version of the package that doesn't contain the closed source AniDB Module. As far as I know this tool is only really used by AniDB users, so the AniDB-related functionality seems fairly critical.
+Merged into master as 604e758c52671d27494d6339f075749c6b50bd2e.
