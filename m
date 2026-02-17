@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-calc: 2.5.0 -> 2.5.1
-Date: Tue, 17 Feb 2026 12:40:29 +0000
-Message-ID: <491380.patch.58f2408eccd2@nixpkgs.nixlore.dev>
-In-Reply-To: <491380@nixpkgs.nixlore.dev>
-References: <491380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] echoip: 0-unstable-2023-05-21 -> 0-unstable-2026-02-14
+Date: Tue, 17 Feb 2026 12:45:18 +0000
+Message-ID: <491381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491380/commits/58f2408eccd28577c5cab52df0522ebddd78c01f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rofi-calc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #490415.
 
-diff --git a/pkgs/by-name/ro/rofi-calc/package.nix b/pkgs/by-name/ro/rofi-calc/package.nix
-index d98dd2311d0f..e57900b78935 100644
---- a/pkgs/by-name/ro/rofi-calc/package.nix
-+++ b/pkgs/by-name/ro/rofi-calc/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rofi-calc";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "svenstaro";
-     repo = "rofi-calc";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-/UKOyJfCsV/+kZDndHZmrPdE2MjVlQWSiWQRIUPGz/I=";
-+    sha256 = "sha256-adDHONoLQeZP4Oi7yx/tSAaMHAaipj2UrG+xZz7EiQ4=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491381
+base-commit: 27ec87122e73e8c6f5f0f6d8d4bd2fca3c9c3b99
