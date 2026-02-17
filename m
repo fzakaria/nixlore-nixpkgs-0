@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k6: 1.6.0 -> 1.6.1
-Date: Tue, 17 Feb 2026 20:23:41 +0000
-Message-ID: <491487.patch.67f2e8ba71d7@nixpkgs.nixlore.dev>
-In-Reply-To: <491487@nixpkgs.nixlore.dev>
-References: <491487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
+Date: Tue, 17 Feb 2026 20:25:45 +0000
+Message-ID: <491267.c3916914930@nixpkgs.nixlore.dev>
+In-Reply-To: <491267@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491487/commits/67f2e8ba71d7e8d75e958ef7c5bd094f00cacab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#issuecomment-3916914930
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k6/k6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi, thanks for the PR!
 
-diff --git a/pkgs/by-name/k6/k6/package.nix b/pkgs/by-name/k6/k6/package.nix
-index ae9d0c12eace..ccf2a7f25ce8 100644
---- a/pkgs/by-name/k6/k6/package.nix
-+++ b/pkgs/by-name/k6/k6/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "k6";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "k6";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rfurCWplI21vEYEArxp4wrAn6oOWenMkGetFDy5WCAY=";
-+    hash = "sha256-pKkLrvqOz5d6iRCv3Ln31vhTBi0XWG1nSkIQ8xrK468=";
-   };
- 
-   subPackages = [ "./" ];
+Just want to make sure I understand -- has the upstream license changed and/or has the dev open sourced more of the application than they previously had? When I added this package in #324183, as I recall, the main reason I chose to use the binary distribution (besides that it's the easy/lazy option, of course, especially since I have no experience building .NET stuff) was that, according to [the AniDB wiki page](https://wiki.anidb.net/Avdump3) (which AFAIK is still the official "homepage" of the program despite the Changelog there being outdated):
+
+> Source code for the Core project can be found at GitHub: https://github.com/DvdKhl/AVDump3
+> The source code for the AniDB Module is not available to the public.
+
+Does that mean that your new version of this derivation no longer includes the AniDB Module? And does that therefore mean that there's a regression in what functionality is actually provided by the derivation?
+
+P.S. I agree with @corngood, considering you've almost entirely rewritten the derivation in this PR I would welcome you adding yourself as a maintainer if you'd like to do so.
