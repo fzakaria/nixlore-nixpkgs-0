@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.hatch-regex-commit: 0.0.3 -> 0.0.4
-Date: Sat, 14 Feb 2026 16:12:30 +0000
-Message-ID: <447533.closed.1771085550@nixpkgs.nixlore.dev>
-In-Reply-To: <447533@nixpkgs.nixlore.dev>
-References: <447533@nixpkgs.nixlore.dev>
+Subject: Re: intune-portal: Unable to initialize GTK+
+Date: Tue, 17 Feb 2026 12:21:50 +0000
+Message-ID: <447473.c3914416025@nixpkgs.nixlore.dev>
+In-Reply-To: <447473@nixpkgs.nixlore.dev>
+References: <447473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447533
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447473#issuecomment-3914416025
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Intune needs xwayland support. It works using https://github.com/Supreeeme/xwayland-satellite just fine for me.
