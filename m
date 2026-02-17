@@ -1,59 +1,99 @@
-From: "evanlhatch" <evanlhatch@users.noreply.github.com>
+From: "Evan Hatch" <evan@evanhatch.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openspec: init at 1.1.1
-Date: Tue, 17 Feb 2026 23:48:42 +0000
-Message-ID: <491554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openspec: init at 1.1.1
+Date: Tue, 17 Feb 2026 23:48:43 +0000
+Message-ID: <491554.patch.cf58a63f29e7@nixpkgs.nixlore.dev>
+In-Reply-To: <491554@nixpkgs.nixlore.dev>
+References: <491554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491554/commits/cf58a63f29e7548e34a1937369337dd71477b1e1
 X-GitHub-Login: evanlhatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description of changes
-
-This PR adds `openspec`, an AI-native system for spec-driven development.
-
-## About
-
-OpenSpec is a popular framework (24.4k+ stars) that helps teams and individuals work with AI coding assistants more effectively by adding a lightweight spec layer. It ensures requirements are clear before code is written.
-
-## Things done
-
-- [x] Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested using sandboxing
-- [x] Tested basic functionality
-- [x] Fits CONTRIBUTING.md
-- [x] Package name follows naming conventions
-- [x] Added myself as maintainer
-- [x] Formatted with `nix fmt`
-
-## Package Information
-
-- **Version**: 1.1.1
-- **License**: MIT
-- **Platform**: All
-- **Type**: Node.js + pnpm
-- **Homepage**: https://github.com/Fission-AI/OpenSpec
-- **Popularity**: 24.4k+ GitHub stars
-
-## Build verification
-
-```bash
-$ nix-build -A openspec
-/nix/store/...-openspec-1.1.1
-
-$ ./result/bin/openspec --version
-# Works as expected
-```
-
-## Additional notes
-
-- Very popular project (24.4k+ stars)
-- Works with 20+ AI coding assistants
-- Supports spec-driven development workflow
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491554
-base-commit: 4648a9ff341acaa6cca58a3547b29574543a76d7
+ maintainers/maintainer-list.nix      |  5 +++
+ pkgs/by-name/op/openspec/package.nix | 57 ++++++++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/op/openspec/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 78d533137616..c525a62fad6b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7513,6 +7513,11 @@
+     githubId = 1847524;
+     name = "Evan Stoll";
+   };
++  evanlhatch = {
++    github = "evanlhatch";
++    githubId = 44220750;
++    name = "Evan Hatch";
++  };
+   evanrichter = {
+     email = "evanjrichter@gmail.com";
+     github = "evanrichter";
+diff --git a/pkgs/by-name/op/openspec/package.nix b/pkgs/by-name/op/openspec/package.nix
+new file mode 100644
+index 000000000000..695a977a7049
+--- /dev/null
++++ b/pkgs/by-name/op/openspec/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nodejs_20,
++  pnpm_9,
++  npmHooks,
++  pnpmConfigHook,
++  fetchPnpmDeps,
++}:
++let
++  pname = "openspec";
++  version = "1.1.1";
++in
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "Fission-AI";
++    repo = "OpenSpec";
++    rev = "v${version}";
++    hash = "sha256-XdE8WGXdBm9FQKZJIJtnPCqpD20ontpINlfmqFmts3U=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_9;
++    hash = "sha256-9s2kdvd7svK4hofnD66HkDc86WTQeayfF5y7L2dmjNg=";
++    fetcherVersion = 3;
++  };
++
++  nativeBuildInputs = [
++    nodejs_20
++    npmHooks.npmInstallHook
++    pnpmConfigHook
++    pnpm_9
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm run build
++
++    runHook postBuild
++  '';
++
++  dontNpmPrune = true;
++
++  meta = {
++    description = "AI-native system for spec-driven development";
++    homepage = "https://github.com/Fission-AI/OpenSpec";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    mainProgram = "openspec";
++    platforms = lib.platforms.all;
++  };
++})
