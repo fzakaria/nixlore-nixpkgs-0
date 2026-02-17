@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Tue, 17 Feb 2026 18:02:00 +0000
-Message-ID: <491271.rc2818350433@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 18:02:17 +0000
+Message-ID: <491271.rc2818351879@nixpkgs.nixlore.dev>
 In-Reply-To: <491271.patch.e60e61c60030@nixpkgs.nixlore.dev>
 References: <491271@nixpkgs.nixlore.dev> <491271.patch.e60e61c60030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818350433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818351879
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
 > @@ -3,29 +3,29 @@
 > [...]
->    fetchFromGitHub,
->    click,
-> -  six,
-> -  tqdm,
->    joblib,
-> +  tqdm,
-> +  regex,
->    pytest,
+> -    six
+> -    tqdm
+>      joblib
+> +    tqdm
+> +    regex
+>    ];
+>  
+>    nativeCheckInputs = [ pytest ];
 
 ```suggestion
-  pytestCheckHook,
+  nativeCheckInputs = [ pytestCheckHook ];
 ```
