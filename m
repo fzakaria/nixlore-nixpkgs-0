@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
-Date: Sun, 15 Feb 2026 15:14:58 +0000
-Message-ID: <469996.merged.1771168498@nixpkgs.nixlore.dev>
-In-Reply-To: <469996@nixpkgs.nixlore.dev>
-References: <469996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devpi-server: 6.15.0 -> 6.17.0
+Date: Tue, 17 Feb 2026 09:46:50 +0000
+Message-ID: <469865.c3913455782@nixpkgs.nixlore.dev>
+In-Reply-To: <469865@nixpkgs.nixlore.dev>
+References: <469865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469865#issuecomment-3913455782
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b690392011c19fafc0be8ea71b285ccc28abdd3a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6422
