@@ -1,19 +1,15 @@
-From: "cablehead" <cablehead@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xs: init at 0.11.0
-Date: Tue, 17 Feb 2026 16:04:27 +0000
-Message-ID: <491073.c3915580088@nixpkgs.nixlore.dev>
-In-Reply-To: <491073@nixpkgs.nixlore.dev>
-References: <491073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llhttp: 9.3.0 -> 9.3.1
+Date: Tue, 17 Feb 2026 16:04:59 +0000
+Message-ID: <491304.merged.1771344299@nixpkgs.nixlore.dev>
+In-Reply-To: <491304@nixpkgs.nixlore.dev>
+References: <491304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491073#issuecomment-3915580088
-X-GitHub-Login: cablehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491304
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will leave it up to @cablehead if he wants to remain listed as a maintainer
-
-Either way my end. Thanks so much @schlich for picking this up!
-
-@ethancedwards8 @matteo-pacini 🙏
+Merged into staging as aa9d369a92e4375da799a3347739fe9f317be1b3.
