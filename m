@@ -1,23 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] python3Packages.keras: 3.12.0 -> 3.12.1
-Date: Tue, 17 Feb 2026 20:08:08 +0000
-Message-ID: <490689.c3916838032@nixpkgs.nixlore.dev>
-In-Reply-To: <490689@nixpkgs.nixlore.dev>
-References: <490689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustfetch: init at 0.2.0
+Date: Tue, 17 Feb 2026 20:42:49 +0000
+Message-ID: <491042.r3816195971@nixpkgs.nixlore.dev>
+In-Reply-To: <491042@nixpkgs.nixlore.dev>
+References: <491042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490689#issuecomment-3916838032
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491042#pullrequestreview-3816195971
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Manual backport still requires using `cherry-pick -x` to record the original commit id.
+Changes requested.
 
-Ok good to know!
-
-
-
-> Also can't we use https://github.com/keras-team/keras/releases/tag/v3.12.1 rather than updating to a new minor version?
-
-Yes, good idea!
+Hi ! If you want ot add this package you should consider using the [rust builder](https://nixos.org/manual/nixpkgs/stable/#rust) instead.
+You should also add the link to the repo in the PR description.
+GL !
