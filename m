@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtree: 1.13.3 -> 1.13.5, adopt
-Date: Tue, 17 Feb 2026 22:03:38 +0000
-Message-ID: <490848.r3816531388@nixpkgs.nixlore.dev>
-In-Reply-To: <490848@nixpkgs.nixlore.dev>
-References: <490848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `lib.trivial.version` with `lib.trivial.release`
+Date: Tue, 17 Feb 2026 22:05:30 +0000
+Message-ID: <490978.c3917314590@nixpkgs.nixlore.dev>
+In-Reply-To: <490978@nixpkgs.nixlore.dev>
+References: <490978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490848#pullrequestreview-3816531388
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490978#issuecomment-3917314590
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+For now merging is probably helpful. For the release schedule it wouldn't directly be a blocker, but would be a problem if we require a staging cycle (on the release branch) after branch-off, as most likely changing the release number via staging would lead to a start of staging-next at branch-off. I'd say it's not ideal, but not blocking.
