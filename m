@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-i18n: 6.7.1 -> 6.7.2
-Date: Tue, 17 Feb 2026 21:13:29 +0000
-Message-ID: <491463.merged.1771362809@nixpkgs.nixlore.dev>
-In-Reply-To: <491463@nixpkgs.nixlore.dev>
-References: <491463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.argostranslate: modernize, update, and enable tests
+Date: Tue, 17 Feb 2026 21:14:37 +0000
+Message-ID: <491472.rc2819117777@nixpkgs.nixlore.dev>
+In-Reply-To: <491472.rc2819005321@nixpkgs.nixlore.dev>
+References: <491472@nixpkgs.nixlore.dev> <491472.rc2819005321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472#discussion_r2819117777
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f310e8c057202974d8f2d97a960060c1efb3d1ee.
+> diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
+> @@ -59,7 +64,8 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Open-source offline translation library written in Python";
+>      homepage = "https://www.argosopentech.com";
+> +    changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.src.tag}";
+
+I figured this would make it easier to switch upstream repos, but I'm happy to revert it.
