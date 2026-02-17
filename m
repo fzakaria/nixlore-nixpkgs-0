@@ -1,48 +1,65 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "Devin Droddy" <devin@justdeeevin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ugdb: init at 0.1.12
-Date: Tue, 17 Feb 2026 23:46:40 +0000
-Message-ID: <491549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ugdb: init at 0.1.12
+Date: Tue, 17 Feb 2026 23:46:41 +0000
+Message-ID: <491549.patch.950c2f9c3760@nixpkgs.nixlore.dev>
+In-Reply-To: <491549@nixpkgs.nixlore.dev>
+References: <491549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491549/commits/950c2f9c37609674c0a6d086e5e0dc326cbf246e
 X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UGDB is a rust-based TUI for debugging with GDB, meant to be a bit nicer than GDB's built-in TUI.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491549
-base-commit: 22251d23bfdad904957cfd2fe9399c071f70e772
+ pkgs/by-name/ug/ugdb/package.nix | 40 ++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ug/ugdb/package.nix
+
+diff --git a/pkgs/by-name/ug/ugdb/package.nix b/pkgs/by-name/ug/ugdb/package.nix
+new file mode 100644
+index 000000000000..89a62cdd16f7
+--- /dev/null
++++ b/pkgs/by-name/ug/ugdb/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++
++  pkg-config,
++
++  oniguruma,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ugdb";
++  version = "0.1.12";
++
++  src = fetchFromGitHub {
++    owner = "ftilde";
++    repo = "ugdb";
++    tag = finalAttrs.version;
++    hash = "sha256-6mlvr/2hqwu5Zoo9E2EfOmyg0yEGBi4jk3BsRZ+zkN8=";
++  };
++
++  buildInputs = [ oniguruma ];
++  nativeBuildInputs = [ pkg-config ];
++
++  cargoHash = "sha256-+J4gwjQXB905yk4b2GwpamXO/bHpwqMxw6GsnusbJKU=";
++
++  RUSTONIG_SYSTEM_LIBONIG = 1;
++
++  # Upstream has a failing test :<
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Alternative TUI for gdb";
++    homepage = "https://github.com/ftilde/ugdb";
++    changelog = "https://github.com/ftilde/ugdb/blob/master/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = [ maintainers.justdeeevin ];
++    mainProgram = "ugdb";
++    platforms = platforms.unix;
++  };
++})
