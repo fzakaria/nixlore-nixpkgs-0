@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] modemmanager: 1.24.0 -> 1.24.2
-Date: Tue, 17 Feb 2026 22:56:28 +0000
-Message-ID: <489283.c3917501813@nixpkgs.nixlore.dev>
-In-Reply-To: <489283@nixpkgs.nixlore.dev>
-References: <489283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitweb: set pname and version, modernize, update
+Date: Tue, 17 Feb 2026 23:04:12 +0000
+Message-ID: <489530.r3816744866@nixpkgs.nixlore.dev>
+In-Reply-To: <489530@nixpkgs.nixlore.dev>
+References: <489530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489283#issuecomment-3917501813
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489530#pullrequestreview-3816744866
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6428
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
