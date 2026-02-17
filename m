@@ -1,15 +1,28 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"tree-sitter:_0.25.10_=E2=86=92_0.26.3"?=
-Date: Tue, 17 Feb 2026 21:10:53 +0000
-Message-ID: <491346.c3917106181@nixpkgs.nixlore.dev>
-In-Reply-To: <491346@nixpkgs.nixlore.dev>
-References: <491346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.4.4 -> 0.4.5
+Date: Tue, 17 Feb 2026 21:12:52 +0000
+Message-ID: <491490.c3917113563@nixpkgs.nixlore.dev>
+In-Reply-To: <491490@nixpkgs.nixlore.dev>
+References: <491490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491346#issuecomment-3917106181
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491490#issuecomment-3917113563
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should merge this to unblock staging and then create a new PR to do what's needed.
+@sheeeng wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sheeeng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sheeeng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
