@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.whisperx: 3.7.6 -> 3.8.1
-Date: Tue, 17 Feb 2026 00:09:38 +0000
-Message-ID: <491025.merged.1771286978@nixpkgs.nixlore.dev>
-In-Reply-To: <491025@nixpkgs.nixlore.dev>
-References: <491025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] python3Packages.keras: 3.12.0 -> 3.12.1
+Date: Tue, 17 Feb 2026 00:20:15 +0000
+Message-ID: <490689.c3911138739@nixpkgs.nixlore.dev>
+In-Reply-To: <490689@nixpkgs.nixlore.dev>
+References: <490689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491025
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490689#issuecomment-3911138739
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b29133b14884fa6095be5b2686e39e6805f99e5b.
+Manual backport still requires using `cherry-pick -x` to record the original commit id.
+Also can't we use https://github.com/keras-team/keras/releases/tag/v3.12.1 rather than updating to a new minor version?
