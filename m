@@ -1,79 +1,48 @@
-From: "as3ii" <as3ii777@gmail.com>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland-satellite: 0.8.0 -> 0.8.1
-Date: Tue, 17 Feb 2026 14:32:00 +0000
-Message-ID: <491404.patch.edfd59b795cd@nixpkgs.nixlore.dev>
-In-Reply-To: <491404@nixpkgs.nixlore.dev>
-References: <491404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-tui: 1.3.2->1.3.3
+Date: Tue, 17 Feb 2026 14:34:03 +0000
+Message-ID: <491405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491404/commits/edfd59b795cd752c36d2dae60870cffcd23d3fb1
-X-GitHub-Login: as3ii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491405
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also adds the new man page
----
- pkgs/by-name/xw/xwayland-satellite/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+I was having an issue for the past couple days where the package would hang indefinitely during compilation, and nothing I tried to change solved it. Now it seems to have resolved itself and nothing I try to change gets the issue to happen again. I'd appreciate if some other people can try building this on their systems and seeing if it works before approving.
 
-diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
-index dffbad27d2ab..9c8ea3f12b3f 100644
---- a/pkgs/by-name/xw/xwayland-satellite/package.nix
-+++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  installShellFiles,
-   libxcb,
-   makeBinaryWrapper,
-   nix-update-script,
-@@ -13,13 +14,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xwayland-satellite";
--  version = "0.8";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "Supreeeme";
-     repo = "xwayland-satellite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Qz1WvGdawnoz4dG3JtCtlParmdQHM5xu6osnXeVOqYI=";
-+    hash = "sha256-BUE41HjLIGPjq3U8VXPjf8asH8GaMI7FYdgrIHKFMXA=";
-   };
- 
-   postPatch = ''
-@@ -27,9 +28,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/local/bin' "$out/bin"
-   '';
- 
--  cargoHash = "sha256-HGrMjNIsUqh8AFtSABk615x4B9ygrVEn26V0G1kX/nA=";
-+  cargoHash = "sha256-16L6gsvze+m7XCJlOA1lsPNELE3D364ef2FTdkh0rVY=";
- 
-   nativeBuildInputs = [
-+    installShellFiles
-     makeBinaryWrapper
-     pkg-config
-     rustPlatform.bindgenHook
-@@ -43,10 +45,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = lib.optional withSystemd "systemd";
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   # All integration tests require a running display server
-   doCheck = false;
- 
--  postInstall = lib.optionalString withSystemd ''
-+  postInstall = ''
-+    installManPage --name xwayland-satellite.1 xwayland-satellite.man
-+  ''
-+  + lib.optionalString withSystemd ''
-     install -Dm0644 resources/xwayland-satellite.service -t $out/lib/systemd/user
-   '';
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491405
+base-commit: 30848ad902221d64cc819767685a1fdfd7f94e9d
