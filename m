@@ -1,17 +1,15 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lxgw-fonts: init
-Date: Mon, 16 Feb 2026 06:13:25 +0000
-Message-ID: <471872.c3906643083@nixpkgs.nixlore.dev>
-In-Reply-To: <471872@nixpkgs.nixlore.dev>
-References: <471872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocle: 0.9.1 -> 1.0.2
+Date: Tue, 17 Feb 2026 09:59:25 +0000
+Message-ID: <472049.closed.1771322365@nixpkgs.nixlore.dev>
+In-Reply-To: <472049@nixpkgs.nixlore.dev>
+References: <472049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3906643083
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472049
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes it's a valid point.
-
-it seems that packages are now stored in by-name directories.
+Closed without merging.
