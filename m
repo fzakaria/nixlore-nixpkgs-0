@@ -1,15 +1,18 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 1.2.7 -> 1.2.12
-Date: Tue, 17 Feb 2026 23:25:56 +0000
-Message-ID: <477091.merged.1771370756@nixpkgs.nixlore.dev>
-In-Reply-To: <477091@nixpkgs.nixlore.dev>
-References: <477091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
+Date: Tue, 17 Feb 2026 23:55:09 +0000
+Message-ID: <477199.c3917689276@nixpkgs.nixlore.dev>
+In-Reply-To: <477199@nixpkgs.nixlore.dev>
+References: <477199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477091
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#issuecomment-3917689276
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 530a41506f2b50da01bcfca8432a456a7dc82d5a.
+Good idea about the udev rule.  Updated, and fixed the commits (doh!)
+
+Labrador now also has flake.nix
+https://github.com/espotek-org/Labrador/pull/393
