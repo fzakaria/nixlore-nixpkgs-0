@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.textual: 7.5.0 -> 8.0.0
-Date: Tue, 17 Feb 2026 07:13:01 +0000
-Message-ID: <491311.patch.9a00cf06dde8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shrinkray: 26.2.4.1 -> 26.2.20.0
+Date: Tue, 17 Feb 2026 07:13:02 +0000
+Message-ID: <491311.patch.9b874c802eb3@nixpkgs.nixlore.dev>
 In-Reply-To: <491311@nixpkgs.nixlore.dev>
 References: <491311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491311/commits/9a00cf06dde866ce2c4af4d27a46b3e30d2b6e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491311/commits/9b874c802eb3be7173c3a15f672fd3e176e9b8c9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/textual/default.nix | 4 ++--
+ pkgs/by-name/sh/shrinkray/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index e492fcf790c1..2298a82dca23 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -37,14 +37,14 @@
+diff --git a/pkgs/by-name/sh/shrinkray/package.nix b/pkgs/by-name/sh/shrinkray/package.nix
+index 666d26cc3efb..c7e16519b944 100644
+--- a/pkgs/by-name/sh/shrinkray/package.nix
++++ b/pkgs/by-name/sh/shrinkray/package.nix
+@@ -12,14 +12,14 @@
  
- buildPythonPackage rec {
-   pname = "textual";
--  version = "7.5.0";
-+  version = "8.0.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "shrinkray";
+-  version = "26.2.4.1";
++  version = "26.2.20.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
+     owner = "DRMacIver";
+     repo = "shrinkray";
      tag = "v${version}";
--    hash = "sha256-1QtWrh05ATKLIVSByWusYcEHEeH8+9qsSdyTNBzh9L0=";
-+    hash = "sha256-oigPcAlv0Xynl6V7Re5INYnefpyri556019/jRHauT4=";
+-    hash = "sha256-y8NZJ80KM+wW58YAWT7Cx3uh08imI7sbs487GbANyJg=";
++    hash = "sha256-KsIWFR5gyFt35yLz/102hET+JMhEU0ukhzwb9MzewSs=";
    };
- 
-   build-system = [ poetry-core ];
+   postPatch = ''
+     substituteInPlace tests/test_main.py \
