@@ -1,27 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] entire: add maintainer squishykid and fixup
-Date: Tue, 17 Feb 2026 20:33:02 +0000
-Message-ID: <491408.rc2818954510@nixpkgs.nixlore.dev>
-In-Reply-To: <491408.patch.a753daf9daa8@nixpkgs.nixlore.dev>
-References: <491408@nixpkgs.nixlore.dev> <491408.patch.a753daf9daa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
+Date: Tue, 17 Feb 2026 20:33:22 +0000
+Message-ID: <491124.c3916953399@nixpkgs.nixlore.dev>
+In-Reply-To: <491124@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491408#discussion_r2818954510
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3916953399
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/entire/package.nix b/pkgs/by-name/en/entire/package.nix
-> @@ -29,8 +29,14 @@ buildGoModule (finalAttrs: {
-> [...]
->      "-w"
-> +    "-X=github.com/entireio/cli/cmd/entire/cli/buildinfo.Version=${finalAttrs.version}"
-> +    "-X=github.com/entireio/cli/cmd/entire/cli/buildinfo.Commit=${finalAttrs.src.rev}"
->    ];
->  
-> +  preCheck = ''
-> +    export HOME=$TMPDIR
-> +  '';
+@DuskyElf Maybe that will help: https://codeberg.org/tazz4843/whisper-rs#troubleshooting
 
-This can be done by using the `writableTmpDirAsHomeHook` in `nativeCheckInputs`
+> * I get a panic during binding generation build!
+>    * You can attempt to fix it yourself, or you can set the `WHISPER_DONT_GENERATE_BINDINGS` environment variable.
+>      This skips attempting to build the bindings whatsoever and copies the existing ones. They may be out of date, but it's better than nothing.
+>        * `WHISPER_DONT_GENERATE_BINDINGS=1 cargo build`
