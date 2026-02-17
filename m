@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeno: 2.0.20 -> 2.0.21
-Date: Tue, 17 Feb 2026 15:32:43 +0000
-Message-ID: <491345.merged.1771342363@nixpkgs.nixlore.dev>
-In-Reply-To: <491345@nixpkgs.nixlore.dev>
-References: <491345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xvfb: convert build to meson
+Date: Tue, 17 Feb 2026 15:33:42 +0000
+Message-ID: <491422.c3915411302@nixpkgs.nixlore.dev>
+In-Reply-To: <491422@nixpkgs.nixlore.dev>
+References: <491422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491345
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491422#issuecomment-3915411302
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1da70b1932d838e28bc2daf0a89adcf4801ccce.
+see also https://github.com/NixOS/nixpkgs/pull/472679
