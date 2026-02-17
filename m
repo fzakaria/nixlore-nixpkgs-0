@@ -1,29 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: use cmake helpers
-Date: Tue, 17 Feb 2026 09:45:43 +0000
-Message-ID: <490339.rc2815940908@nixpkgs.nixlore.dev>
-In-Reply-To: <490339.rc2807667410@nixpkgs.nixlore.dev>
-References: <490339@nixpkgs.nixlore.dev> <490339.rc2807667410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.31.0 -> 2.32.5
+Date: Tue, 17 Feb 2026 10:33:52 +0000
+Message-ID: <490199.c3913787934@nixpkgs.nixlore.dev>
+In-Reply-To: <490199@nixpkgs.nixlore.dev>
+References: <490199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490339#discussion_r2815940908
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490199#issuecomment-3913787934
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-> @@ -83,20 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    cmakeFlags = [
-> -    "-DQT_PACKAGE_PREFIX=Qt${lib.versions.major kdePackages.qtbase.version}"
-> -    "-DKF_PACKAGE_PREFIX=KF${lib.versions.major kdePackages.qtbase.version}"
-> -    "-DBUILD_TESTING=ON"
-> +    (lib.cmakeFeature "QT_PACKAGE_PREFIX" "Qt${lib.versions.major kdePackages.qtbase.version}")
-> +    (lib.cmakeFeature "KF_PACKAGE_PREFIX" "KF${lib.versions.major kdePackages.qtbase.version}")
-> +    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
+## `nixpkgs-review` result
 
-But what I don't understand is why not run the tests then? In what scenario do you want the marginal extra certainty of building the tests but then choose not to run them?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It's not that specifically want to disable them. It's a pattern I have been using for the bits I maintain where typically you of course want to run the tests but there are cases where you want to temporarily disable them and when that happens you typically don't want to build them either.
+Command: `nixpkgs-review pr 490199`
+Commit: `a964a417968f42d9d873f6912bf9a8daf9f3efa2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netbird-dashboard
