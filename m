@@ -1,17 +1,17 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/umap: init
-Date: Mon, 16 Feb 2026 22:05:59 +0000
-Message-ID: <462231.c3910693530@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 21:36:43 +0000
+Message-ID: <462231.c3917206194@nixpkgs.nixlore.dev>
 In-Reply-To: <462231@nixpkgs.nixlore.dev>
 References: <462231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462231#issuecomment-3910693530
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462231#issuecomment-3917206194
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will probably switch back to running `collectstatic` at service initialisation.
+https://github.com/NixOS/nixpkgs/compare/0d1dfe10c6abb55d0456fbb391dcb46491830946..adb3f7894dfb3931d4bb777290434acc91b649d1 This makes it possible to set `UMAP_CUSTOM_STATICS` and still keeps the collection in the build phase. I also noticed that the files are duplicated (with and without hash), so I deleted the unhashed variants.
 
-Running `collectstatic` every time the service initializes is probably OK, but perhaps better would be to only run `collectstatic` if the current `umap` version is different from the version that `collectstatic` was last run as. I've noticed on my own instance that I have to delete all of the static files if I upgrade or various things in the web UI stop working. May need to force a cache refresh on the client too, but I haven't tested that extensively.
+I will probably still add `oidc.png` though, since that will be quite common among nixos users.
