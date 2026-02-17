@@ -1,29 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: mark package as insecure
-Date: Tue, 17 Feb 2026 13:28:29 +0000
-Message-ID: <491337.rc2817046162@nixpkgs.nixlore.dev>
-In-Reply-To: <491337@nixpkgs.nixlore.dev>
-References: <491337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xs: init at 0.11.0
+Date: Tue, 17 Feb 2026 13:29:33 +0000
+Message-ID: <491073.c3914717453@nixpkgs.nixlore.dev>
+In-Reply-To: <491073@nixpkgs.nixlore.dev>
+References: <491073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337#discussion_r2817046162
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491073#issuecomment-3914717453
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-> @@ -74,5 +74,7 @@ buildGoModule rec {
->      ];
->      license = lib.licenses.agpl3Plus;
->      mainProgram = "minio";
-> +    # package has been abandoned by upstream, to be removed for 26.05
-> +    insecure = true;
-
-```suggestion
-    knownVulnerabilities = [
-      "minio has been abandoned by upstream, to be removed for 26.05"
-    ];
-```
-
-I think you would typically not set inseucre directly but add knownVulnerabilities. That way you also get some additional info to the user rather then having to look that up in the code.
+you may need to add:  __darwinAllowLocalNetworking = true; for that test to pass
