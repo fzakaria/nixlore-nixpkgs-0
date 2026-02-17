@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] shaarli: 0.15.0 -> 0.16.0
-Date: Tue, 17 Feb 2026 21:29:04 +0000
-Message-ID: <491512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaarli: 0.15.0 -> 0.16.0
+Date: Tue, 17 Feb 2026 21:29:05 +0000
+Message-ID: <491512.patch.5553a5002042@nixpkgs.nixlore.dev>
+In-Reply-To: <491512@nixpkgs.nixlore.dev>
+References: <491512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491512/commits/5553a5002042a5bd178c2a58eb3858aa58c992a1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483246.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 45005d2e8a3642a21533eba53e83c817a97c22a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491512
-base-commit: 6fe88b3e141c9b3b49c527e1d0d9830df33391a0
+ pkgs/by-name/sh/shaarli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shaarli/package.nix b/pkgs/by-name/sh/shaarli/package.nix
+index 33a73693af60..44a7c63d0983 100644
+--- a/pkgs/by-name/sh/shaarli/package.nix
++++ b/pkgs/by-name/sh/shaarli/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shaarli";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
+-    sha256 = "sha256-+UEtbEYHQrLtClk6VemMhSNx0OPh/JDVlDIfeIzdmRI=";
++    sha256 = "sha256-e/iZ+SPMt6HphEbLY2hM7pnvXHxsCOYZoXyGpA5FMtg=";
+   };
+ 
+   outputs = [
