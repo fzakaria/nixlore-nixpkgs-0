@@ -1,27 +1,17 @@
 From: "aaronsox" <aaronsox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
-Date: Tue, 17 Feb 2026 23:30:49 +0000
-Message-ID: <489510.rc2819566382@nixpkgs.nixlore.dev>
-In-Reply-To: <489510.rc2814971989@nixpkgs.nixlore.dev>
-References: <489510@nixpkgs.nixlore.dev> <489510.rc2814971989@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 23:40:04 +0000
+Message-ID: <489510.c3917642665@nixpkgs.nixlore.dev>
+In-Reply-To: <489510@nixpkgs.nixlore.dev>
+References: <489510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#discussion_r2819566382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#issuecomment-3917642665
 X-GitHub-Login: aaronsox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xai-sdk/default.nix b/pkgs/development/python-modules/xai-sdk/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    inherit version;
-> +    hash = "sha256-tVUo3xiPjIRISEAh1zX3Ww59cXGd3rQyxfGHrGfjyYM=";
-> +  };
-> +
-> +  build-system = [
-> +    hatchling
-> +    hatch-fancy-pypi-readme
-> +    pythonRelaxDepsHook
-
-needed for readme gen. remove?
+  Thanks for the review erooke! Addressed in the latest commit:                                                                                                                                                                 
+  - Enabled tests (removed doCheck = false)
+  - Kept opentelemetry-sdk in pythonRelaxDeps + pythonRelaxDepsHook since it's still needed until #489017 lands
