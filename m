@@ -1,39 +1,29 @@
-From: "Devin Droddy" <devin@justdeeevin.dev>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syspower: 0-unstable-2024-12-10 -> 0-unstable-2025-12-31
-Date: Tue, 17 Feb 2026 18:06:08 +0000
-Message-ID: <491456.patch.d1cca3e0b164@nixpkgs.nixlore.dev>
-In-Reply-To: <491456@nixpkgs.nixlore.dev>
-References: <491456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
+Date: Tue, 17 Feb 2026 18:07:40 +0000
+Message-ID: <491124.c3916294506@nixpkgs.nixlore.dev>
+In-Reply-To: <491124@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491456/commits/d1cca3e0b164bd0a89a8b04d681dd6f901291d08
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3916294506
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syspower/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > > What possible fixes are there for us?
+> 
+> > 
+> 
+> > Doing the same here should work.
+> 
+> 
+> 
+> Can you please clarify -- doing what? --, I'm unable to understand
 
-diff --git a/pkgs/by-name/sy/syspower/package.nix b/pkgs/by-name/sy/syspower/package.nix
-index 918cf4d9a830..20cd7c65e302 100644
---- a/pkgs/by-name/sy/syspower/package.nix
-+++ b/pkgs/by-name/sy/syspower/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation {
-   pname = "syspower";
--  version = "0-unstable-2024-12-10";
-+  version = "0-unstable-2025-12-31";
- 
-   src = fetchFromGitHub {
-     owner = "System64fumo";
-     repo = "syspower";
--    rev = "323332b4d97a30360455682194ed35868fcbaf71";
--    hash = "sha256-obL9XUf8kONBWZoyrPvN1PWmEyQx8vMsl6KIneSjkGM=";
-+    rev = "1a74a7895a02363dfcc23bb43cd3f7d7d8ad3320";
-+    hash = "sha256-gLkjyhLA0QDG/89uTp32VEoOlTGaDjqZm1aLy+X36qw=";
-   };
- 
-   buildInputs = [
+~Setting the cmake variables I marked or maybe just adding whisper-cpp as buildInput. Though, I'm not sure if cargo will pick that up.~
+
+~Though, I'm not exactly sure how to achieve that.~
+
+Edit: A look into the [CMakeLists.txt documentation](https://github.com/ggml-org/whisper.cpp/blob/364c77f4ca2737e3287652e0e8a8c6dce3231bba/ggml/CMakeLists.txt) of whisper-cpp indicates that the previously mentioned CMake options are not applicable to this issue.
