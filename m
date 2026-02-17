@@ -1,27 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "nwf" <nwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Tue, 17 Feb 2026 18:25:11 +0000
-Message-ID: <491271.rc2818462229@nixpkgs.nixlore.dev>
-In-Reply-To: <491271.rc2818437717@nixpkgs.nixlore.dev>
-References: <491271@nixpkgs.nixlore.dev> <491271.rc2818437717@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: networkmanager
+Date: Tue, 17 Feb 2026 18:25:51 +0000
+Message-ID: <491458.c3916420209@nixpkgs.nixlore.dev>
+In-Reply-To: <491458@nixpkgs.nixlore.dev>
+References: <491458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#discussion_r2818462229
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491458#issuecomment-3916420209
+X-GitHub-Login: nwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
-> @@ -1,38 +1,43 @@
-> [...]
-> +
->    click,
-> -  six,
-> -  tqdm,
->    joblib,
-> -  pytest,
-> +  regex,
-> +  tqdm,
-
-Ah, thanks. I was able to find an example package.
+It looks like adding `"-Dman=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"` to `mesonFlags`, by analogy to `-Ddocs=...`, solves the problem?  Is that the right thing to do?
