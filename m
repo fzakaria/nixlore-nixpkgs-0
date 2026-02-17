@@ -1,8 +1,8 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/servarr: Harden systemd services for sonarr and radarr
-Date: Tue, 17 Feb 2026 21:11:59 +0000
-Message-ID: <483483.closed.1771362719@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 21:12:02 +0000
+Message-ID: <483483.reopened.1771362722@nixpkgs.nixlore.dev>
 In-Reply-To: <483483@nixpkgs.nixlore.dev>
 References: <483483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
