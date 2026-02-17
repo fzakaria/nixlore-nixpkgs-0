@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-02-03 -> 0.0.27-unstable-2026-02-16
-Date: Tue, 17 Feb 2026 19:34:01 +0000
-Message-ID: <491478.patch.572fb210d820@nixpkgs.nixlore.dev>
-In-Reply-To: <491478@nixpkgs.nixlore.dev>
-References: <491478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treefmt.withConfig: define pname & propagate all files using symlinkJoin
+Date: Tue, 17 Feb 2026 19:36:51 +0000
+Message-ID: <491479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491478/commits/572fb210d8208b90b5cf10e5ac788ce7b1555738
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491479
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/avante-nvim/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes the underlying issue raised in #487791
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-index b3499fc7ab71..960261585db5 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-@@ -12,12 +12,12 @@
-   pkgs,
- }:
- let
--  version = "0.0.27-unstable-2026-02-03";
-+  version = "0.0.27-unstable-2026-02-16";
-   src = fetchFromGitHub {
-     owner = "yetone";
-     repo = "avante.nvim";
--    rev = "d80b7966c0505809e83e408353bbe8cb3394936d";
--    hash = "sha256-+IfICc7uBaMV27VJcHlUOxZ2TFQoIHFJPMtoIjjgnZ8=";
-+    rev = "ecc669a87deb2be95db49e53041c05a2d0980fd4";
-+    hash = "sha256-ciBJS6+knAQSZrtxWvSSADCfBLH07OMG+Rl3jrAz49M=";
-   };
-   avante-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "avante-nvim-lib";
+Closes #487791
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491479
+base-commit: 37a25896b2227f8b9341f43b30afe63b337ee064
