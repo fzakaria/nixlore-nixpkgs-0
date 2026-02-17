@@ -1,17 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.35.0 -> 1.35.1
-Date: Tue, 17 Feb 2026 22:46:11 +0000
-Message-ID: <491524.r3816687611@nixpkgs.nixlore.dev>
-In-Reply-To: <491524@nixpkgs.nixlore.dev>
-References: <491524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.163.2 -> 0.164.2
+Date: Tue, 17 Feb 2026 22:46:39 +0000
+Message-ID: <491481.merged.1771368399@nixpkgs.nixlore.dev>
+In-Reply-To: <491481@nixpkgs.nixlore.dev>
+References: <491481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491524#pullrequestreview-3816687611
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491481
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbenno <bbenno@users.noreply.github.com>
+Merged into master as 5f40d19549bcd652c1cde7d5ba54b0a8c8017781.
