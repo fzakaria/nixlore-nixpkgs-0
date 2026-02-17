@@ -1,15 +1,25 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-user-dirs: re-enable xdg autostart
-Date: Tue, 17 Feb 2026 11:47:36 +0000
-Message-ID: <489425.c3914270703@nixpkgs.nixlore.dev>
-In-Reply-To: <489425@nixpkgs.nixlore.dev>
-References: <489425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusrpc: Enable `checkPhase`
+Date: Tue, 17 Feb 2026 14:31:30 +0000
+Message-ID: <489085.rc2817344034@nixpkgs.nixlore.dev>
+In-Reply-To: <489085.rc2814473043@nixpkgs.nixlore.dev>
+References: <489085@nixpkgs.nixlore.dev> <489085.rc2814473043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489425#issuecomment-3914270703
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489085#discussion_r2817344034
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@donovanglover PR can be merged via merge bot :slightly_smiling_face:
+> diff --git a/pkgs/development/python-modules/nexusrpc/default.nix b/pkgs/development/python-modules/nexusrpc/default.nix
+> @@ -20,6 +23,12 @@ buildPythonPackage rec {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  postPatch = ''
+> +    # Patch out uv and run tests directly
+> +    substituteInPlace tests/test_type_errors.py \
+> +      --replace-fail '["uv", "run", "pyright",' '["${lib.getExe pyright}",'
+
+Thanks for the catch - fixed.
