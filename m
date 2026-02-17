@@ -1,48 +1,33 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teeworlds: comply with freedesktop icon specification
-Date: Tue, 17 Feb 2026 10:47:39 +0000
-Message-ID: <491347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teeworlds: comply with freedesktop icon specification
+Date: Tue, 17 Feb 2026 10:47:40 +0000
+Message-ID: <491347.patch.0a8ec24f85d2@nixpkgs.nixlore.dev>
+In-Reply-To: <491347@nixpkgs.nixlore.dev>
+References: <491347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491347/commits/0a8ec24f85d21c00afcac0f5c72013d2584bcc81
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491347
-base-commit: 5c913da975a766f963411aa2123ecba2faf9ad97
+ pkgs/by-name/te/teeworlds/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/te/teeworlds/package.nix b/pkgs/by-name/te/teeworlds/package.nix
+index 4f69c4f9f014..6808477dbf63 100644
+--- a/pkgs/by-name/te/teeworlds/package.nix
++++ b/pkgs/by-name/te/teeworlds/package.nix
+@@ -101,8 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = lib.optionalString buildClient (
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+       # Convert and install desktop icon
+-      mkdir -p $out/share/pixmaps
+-      icotool --extract --index 1 --output $out/share/pixmaps/teeworlds.png $src/other/icons/teeworlds.ico
++      mkdir -p $out/share/icons/hicolor/256x256/apps
++      icotool --extract --index 1 --output $out/share/icons/hicolor/256x256/apps/teeworlds.png $src/other/icons/teeworlds.ico
+ 
+       # Install menu item
+       install -D $src/other/teeworlds.desktop $out/share/applications/teeworlds.desktop
