@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aszenz" <aszenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpExtensions.xdebug: 3.5.0 -> 3.5.1
-Date: Tue, 17 Feb 2026 12:37:46 +0000
-Message-ID: <491379.patch.4c570a6613a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] phpExtensions.xdebug: 3.4.7 -> 3.5.1
+Date: Tue, 17 Feb 2026 12:40:24 +0000
+Message-ID: <491379.c3914493749@nixpkgs.nixlore.dev>
 In-Reply-To: <491379@nixpkgs.nixlore.dev>
 References: <491379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491379/commits/4c570a6613a56462770d2918c75e9600ab37ef1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491379#issuecomment-3914493749
 X-GitHub-Login: aszenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb74f88fd3a6219444a9f1a68bd79df22d60140f)
----
- pkgs/development/php-packages/xdebug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
-index 096746005ca5..2fbcfdb340c6 100644
---- a/pkgs/development/php-packages/xdebug/default.nix
-+++ b/pkgs/development/php-packages/xdebug/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "3.5.0";
-+  version = "3.5.1";
- in
- buildPecl {
-   inherit version;
-@@ -16,7 +16,7 @@ buildPecl {
-     owner = "xdebug";
-     repo = "xdebug";
-     rev = version;
--    hash = "sha256-RrT79o0eFKwGFq3gIfBWCUy5gFy6odj2AWfsfcGN2R4=";
-+    hash = "sha256-GOlWCKDLwptsHV9SvOOlR4uScvcw8V/DjwXIpfWjSkM=";
-   };
- 
-   doCheck = true;
+xdebug 3.4.7 (currently in release-25.11) does not build with PHP 8.5, which is already available in the branch:
+```
+checking for supported PHP version... configure: error: not supported. Need a PHP version >= 8.0.0 and < 8.5.0 (found 8.5.3)
+```
+xdebug 3.5.0 [introduced PHP 8.5 support](https://xdebug.org/announcements/2025-12-04), fixing this build failure.
