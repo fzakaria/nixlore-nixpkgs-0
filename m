@@ -1,13 +1,13 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-sitter-grammars: expose `tree-sitter.json`
-Date: Mon, 16 Feb 2026 19:48:54 +0000
-Message-ID: <442281.rc2813843432@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 01:54:05 +0000
+Message-ID: <442281.rc2814627181@nixpkgs.nixlore.dev>
 In-Reply-To: <442281.rc2783311030@nixpkgs.nixlore.dev>
 References: <442281@nixpkgs.nixlore.dev> <442281.rc2783311030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442281#discussion_r2813843432
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442281#discussion_r2814627181
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        name = "fix: tree-sitter.json now obeys schema";
 > +        url = "https://github.com/polarmutex/tree-sitter-beancount/commit/e470108e34435faecd447eedb502a89fad027336.diff";
 
-It's been a week, and there hasn't been much more movement on my PRs. If I inline these patches, would this PR be acceptable to land?
+Do you need these patches ? Vendoring patches seems like busywork for not very popular grammars or feature. We can hope those patches get merged eventually.
