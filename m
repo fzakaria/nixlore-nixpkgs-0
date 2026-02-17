@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.litestar: 2.20.0 -> 2.21.0
-Date: Tue, 17 Feb 2026 15:55:53 +0000
-Message-ID: <491412.reopened.1771343753@nixpkgs.nixlore.dev>
-In-Reply-To: <491412@nixpkgs.nixlore.dev>
-References: <491412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab-timelogs: 0.7.0 -> 0.7.1
+Date: Tue, 17 Feb 2026 15:56:07 +0000
+Message-ID: <491423.r3814819030@nixpkgs.nixlore.dev>
+In-Reply-To: <491423@nixpkgs.nixlore.dev>
+References: <491423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491412
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491423#pullrequestreview-3814819030
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
