@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.tailwind: Remove override
-Date: Tue, 17 Feb 2026 20:17:34 +0000
-Message-ID: <489965.merged.1771359454@nixpkgs.nixlore.dev>
-In-Reply-To: <489965@nixpkgs.nixlore.dev>
-References: <489965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
+Date: Tue, 17 Feb 2026 20:27:37 +0000
+Message-ID: <489829.rc2818931817@nixpkgs.nixlore.dev>
+In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
+References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489965
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2818931817
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e72805e84ddfbf85a281cfbe9808d6edefd360a3.
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -0,0 +1,303 @@
+> [...]
+> +
+> +let
+> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+> +
+> +  # Pre-fetched dependencies for cmake FetchContent.
+> +  # These are copied into the source tree so cmake finds them locally
+> +  # instead of trying to download them (which fails in the sandbox).
+> +  cache = [
+
+1.12.25 has it.
