@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "0xf09f95b4" <0xf09f95b4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extism-js: 1.5.1 -> 1.6.0
-Date: Tue, 17 Feb 2026 13:34:36 +0000
-Message-ID: <490916.merged.1771335276@nixpkgs.nixlore.dev>
-In-Reply-To: <490916@nixpkgs.nixlore.dev>
-References: <490916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: add meta.identifier.cpeParts to a batch of packages
+Date: Tue, 17 Feb 2026 13:38:32 +0000
+Message-ID: <491053.r3814009760@nixpkgs.nixlore.dev>
+In-Reply-To: <491053@nixpkgs.nixlore.dev>
+References: <491053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490916
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491053#pullrequestreview-3814009760
+X-GitHub-Login: 0xf09f95b4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cee70c9f96a14890919a6faa1faac8d916168af.
+Approved.
+
+Reviewed-by: 0xf09f95b4 <0xf09f95b4@users.noreply.github.com>
