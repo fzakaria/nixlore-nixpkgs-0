@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent-switcher: init at 1.0.1 (plus shtk: init shtk at 1.7)
-Date: Tue, 17 Feb 2026 13:19:30 +0000
-Message-ID: <487983.merged.1771334370@nixpkgs.nixlore.dev>
-In-Reply-To: <487983@nixpkgs.nixlore.dev>
-References: <487983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefly-iii-data-importer: create missing storage/import-jobs dir
+Date: Tue, 17 Feb 2026 15:42:22 +0000
+Message-ID: <487666.merged.1771342942@nixpkgs.nixlore.dev>
+In-Reply-To: <487666@nixpkgs.nixlore.dev>
+References: <487666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487666
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d70e2cfacb020bc011698465c03d7d4b785909b.
+Merged into master as 5410748294bc0d87271c2071e1875a2bc0470451.
