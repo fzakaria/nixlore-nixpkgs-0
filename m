@@ -1,59 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django-modelsearch: 1.1.1 -> 1.2.0
-Date: Tue, 17 Feb 2026 03:41:39 +0000
-Message-ID: <491263.patch.defa62d27e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wagtail: 7.2.2 -> 7.3
+Date: Tue, 17 Feb 2026 03:41:40 +0000
+Message-ID: <491263.patch.fdc57b03c3ae@nixpkgs.nixlore.dev>
 In-Reply-To: <491263@nixpkgs.nixlore.dev>
 References: <491263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491263/commits/defa62d27e11c72d299bc4d11182f800a131f4a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491263/commits/fdc57b03c3ae8ce8d586b1f786315ac4b5d6cd2c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/wagtail/wagtail/blob/v7.3/CHANGELOG.txt
 ---
- .../python-modules/django-modelsearch/default.nix  | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../python-modules/wagtail/default.nix          | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-modelsearch/default.nix b/pkgs/development/python-modules/django-modelsearch/default.nix
-index 73fd60e8d7be..81ac238c03ae 100644
---- a/pkgs/development/python-modules/django-modelsearch/default.nix
-+++ b/pkgs/development/python-modules/django-modelsearch/default.nix
-@@ -11,21 +11,19 @@
-   django-tasks,
- 
-   # tests
--  pytest-django,
--  pytestCheckHook,
-   django-modelcluster,
+diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
+index 9093204a71f3..5293da6e53be 100644
+--- a/pkgs/development/python-modules/wagtail/default.nix
++++ b/pkgs/development/python-modules/wagtail/default.nix
+@@ -30,24 +30,27 @@
+   callPackage,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "modelsearch";
--  version = "1.1.1";
-+  version = "1.2.0";
+   pname = "wagtail";
+-  version = "7.2.2";
++  version = "7.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "wagtail";
-     repo = "django-modelsearch";
--    tag = "v${version}";
--    hash = "sha256-tjwVepI9mdrMbTtxfe6yNUrSHWKndGxv2lJ8AfyNcr0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zmurjjiJO6A/9XuGsGQcBWRX4NW9xVCFkCVRUk0Ziro=";
+   # The GitHub source requires some assets to be compiled, which in turn
+   # requires fixing the upstream package lock. We need to use the PyPI release
+   # until https://github.com/wagtail/wagtail/pull/13136 gets merged.
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-v2rao6zZDZ7nc0dW3XAxsJAe7bgKSqTlGIqx5IHOML4=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-gcNEllKxc0H8eU1lvdIIrp4V8hdD6KbKa8LOLntzEs4=";
    };
  
    build-system = [
-@@ -47,8 +45,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Index Django Models with Elasticsearch or OpenSearch and query them with the ORM";
-     homepage = "https://github.com/wagtail/django-modelsearch";
--    changelog = "https://github.com/wagtail/django-modelsearch/releases/tag/${src.tag}";
-+    changelog = "https://github.com/wagtail/django-modelsearch/releases/tag/${finalAttrs.src.tag}";
+     setuptools
+   ];
+ 
+-  pythonRelaxDeps = [ "django-tasks" ];
++  pythonRelaxDeps = [
++    "django-tasks"
++    "modelsearch"
++  ];
+ 
+   dependencies = [
+     anyascii
+@@ -83,8 +86,8 @@ buildPythonPackage rec {
+     description = "Django content management system focused on flexibility and user experience";
+     mainProgram = "wagtail";
+     homepage = "https://github.com/wagtail/wagtail";
+-    changelog = "https://github.com/wagtail/wagtail/blob/v${version}/CHANGELOG.txt";
++    changelog = "https://github.com/wagtail/wagtail/blob/v${finalAttrs.version}/CHANGELOG.txt";
      license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
+     maintainers = with lib.maintainers; [ sephi ];
    };
 -}
 +})
