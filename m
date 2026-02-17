@@ -1,19 +1,24 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
-Date: Tue, 17 Feb 2026 23:33:14 +0000
-Message-ID: <491344.rc2819574169@nixpkgs.nixlore.dev>
-In-Reply-To: <491344.rc2818173214@nixpkgs.nixlore.dev>
-References: <491344@nixpkgs.nixlore.dev> <491344.rc2818173214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-25.11] dotnet: february 2026 releases
+Date: Tue, 17 Feb 2026 23:34:42 +0000
+Message-ID: <491545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#discussion_r2819574169
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vortex.nix b/nixos/modules/programs/vortex.nix
+Bot-based backport to `release-25.11`, triggered by a label in #489952.
 
-My concern was configuration for shared mode ([screenshot](https://github.com/user-attachments/assets/a96b7497-ac33-4d4e-9fa8-493176563c26)). I’ve since removed the NixOS module from this PR.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-AI-assisted edit: OpenCode (Sol-6.1).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491545
+base-commit: 38cc5fb5924dc5183652ff1a6e2ecaaa31159a35
