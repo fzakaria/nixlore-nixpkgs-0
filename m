@@ -1,33 +1,19 @@
-From: "Colin" <colin@uninsane.org>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.nix: fix build
-Date: Tue, 17 Feb 2026 17:21:08 +0000
-Message-ID: <491447.patch.b3ebd1069ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <491447@nixpkgs.nixlore.dev>
-References: <491447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.victron-ble{,-ha-parser}: init at 0.9.3 & 0.4.10
+Date: Tue, 17 Feb 2026 17:22:54 +0000
+Message-ID: <491110.c3916010604@nixpkgs.nixlore.dev>
+In-Reply-To: <491110@nixpkgs.nixlore.dev>
+References: <491110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491447/commits/b3ebd1069ea3132b7de8f42e148e58af17448c9e
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491110#issuecomment-3916010604
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/nix/modular/src/libexpr/package.nix    | 4 ++++
- 1 file changed, 4 insertions(+)
+Looks like I'm off to https://github.com/home-assistant/core to do that upgrade 🫠
 
-diff --git a/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix b/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix
-index 79cb2c93e259..5e5edd94871d 100644
---- a/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix
-+++ b/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix
-@@ -37,6 +37,10 @@ mkMesonLibrary (finalAttrs: {
- 
-   workDir = ./.;
- 
-+  hardeningDisable = lib.optionals stdenv.hostPlatform.isMusl [
-+    "fortify"
-+  ];
-+
-   nativeBuildInputs = [
-     bison
-     flex
+EDIT: https://github.com/home-assistant/core/pull/163310
+
+Merged 🎉 Looks like it should be available in 2026.3.0.
