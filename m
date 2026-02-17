@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/acme: add compat for IP SANs to minica fallback
-Date: Tue, 17 Feb 2026 00:00:24 +0000
-Message-ID: <479212.rc2814424542@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 00:07:20 +0000
+Message-ID: <479212.rc2814435399@nixpkgs.nixlore.dev>
 In-Reply-To: <479212.rc2680875246@nixpkgs.nixlore.dev>
 References: <479212@nixpkgs.nixlore.dev> <479212.rc2680875246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479212#discussion_r2814424542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479212#discussion_r2814435399
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,16 @@ Content-Transfer-Encoding: 8bit
 >            check_issuer(builtin, cert, "pebble")
 > +          check_ip(builtin, cert, ip)
 
-Are you talking about IP SANs? Per the usage I posted in the top post it should.
+It looks like you're correct in that minica does not support CSRs.
 
-I think what I was saying here is that it doesn't work when asking for it with a CSR. 🤔
+```
+  -ca-alg string
+    	Algorithm for any new keypairs: RSA or ECDSA. (default "ecdsa")
+  -ca-cert string
+    	Root certificate filename, PEM encoded. (default "minica.pem")
+  -ca-key string
+    	Root private key filename, PEM encoded. (default "minica-key.pem")
+  -domains string
+    	Comma separated domain names to include as Server Alternative Names.
+  -ip-addresses string
+    	Comma separated IP addresses to include as Server Alternative Names.
