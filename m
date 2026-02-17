@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacectl: 1.18.2 -> 1.18.3
-Date: Tue, 17 Feb 2026 03:18:17 +0000
-Message-ID: <491241.merged.1771298297@nixpkgs.nixlore.dev>
-In-Reply-To: <491241@nixpkgs.nixlore.dev>
-References: <491241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.18 -> 0.1.22
+Date: Tue, 17 Feb 2026 03:20:41 +0000
+Message-ID: <491242.merged.1771298441@nixpkgs.nixlore.dev>
+In-Reply-To: <491242@nixpkgs.nixlore.dev>
+References: <491242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491242
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32537931c5bd3574066525e2dfe268192bc6b347.
+Merged into master as 296008e1b5d6fced172f91ab6215ea19fb3196cc.
