@@ -1,27 +1,17 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exploitdb: 2026-02-05 -> 2026-02-12
-Date: Tue, 17 Feb 2026 17:26:52 +0000
-Message-ID: <491364.c3916028608@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 17:26:56 +0000
+Message-ID: <491364.r3815282531@nixpkgs.nixlore.dev>
 In-Reply-To: <491364@nixpkgs.nixlore.dev>
 References: <491364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491364#issuecomment-3916028608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491364#pullrequestreview-3815282531
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491364`
-Commit: `070aaffad7ced56f3672fe2c87c8b0894bb6f0f0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
