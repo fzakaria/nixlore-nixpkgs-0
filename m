@@ -1,15 +1,17 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indilib: 2.1.6 -> 2.1.9; indi-3rdparty: 2.1.6.2 -> 2.1.9
-Date: Mon, 16 Feb 2026 21:49:11 +0000
-Message-ID: <472825.c3910648318@nixpkgs.nixlore.dev>
-In-Reply-To: <472825@nixpkgs.nixlore.dev>
-References: <472825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.language-tool-python: 3.1.0 -> 3.2.2
+Date: Tue, 17 Feb 2026 15:46:43 +0000
+Message-ID: <472938.r3814763183@nixpkgs.nixlore.dev>
+In-Reply-To: <472938@nixpkgs.nixlore.dev>
+References: <472938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472825#issuecomment-3910648318
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472938#pullrequestreview-3814763183
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank @SuperSandro2000 could this be merged now?
+Approved.
+
+Reviewed-by: justDeeevin <justDeeevin@users.noreply.github.com>
