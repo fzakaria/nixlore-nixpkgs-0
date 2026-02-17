@@ -1,48 +1,35 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weasis: move icons to spec-compliant location
-Date: Tue, 17 Feb 2026 03:55:29 +0000
-Message-ID: <491265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weasis: move icons to spec-compliant location
+Date: Tue, 17 Feb 2026 03:55:30 +0000
+Message-ID: <491265.patch.4152e5e4d8f1@nixpkgs.nixlore.dev>
+In-Reply-To: <491265@nixpkgs.nixlore.dev>
+References: <491265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491265/commits/4152e5e4d8f1a5d8f0644511e42a53462d7502d8
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491265
-base-commit: 9c93fd23a8b9b65ec0a100773ea8063854eb3aeb
+ pkgs/by-name/we/weasis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/we/weasis/package.nix b/pkgs/by-name/we/weasis/package.nix
+index 99dc623a9753..664e45982fba 100644
+--- a/pkgs/by-name/we/weasis/package.nix
++++ b/pkgs/by-name/we/weasis/package.nix
+@@ -81,10 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+   ''
+   + lib.optionalString stdenv.isLinux ''
+-    mkdir -p $out/{bin,opt/Weasis,share/{applications,pixmaps}}
++    mkdir -p $out/{bin,opt/Weasis,share/{applications,icons/hicolor/64x64/apps}}
+ 
+     mv weasis-${platform}-jdk${lib.versions.major jdk25.version}-${finalAttrs.version}/Weasis/* $out/opt/Weasis
+-    mv $out/opt/Weasis/lib/*.png $out/share/pixmaps/
++    mv $out/opt/Weasis/lib/*.png $out/share/icons/hicolor/64x64/apps
+ 
+     for bin in $out/opt/Weasis/bin/*; do
+       makeWrapper $bin $out/bin/$(basename $bin) \
