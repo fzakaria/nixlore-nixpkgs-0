@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsc-tools: 1.7.3 -> 1.7.4
-Date: Tue, 17 Feb 2026 22:00:19 +0000
-Message-ID: <491270.merged.1771365619@nixpkgs.nixlore.dev>
-In-Reply-To: <491270@nixpkgs.nixlore.dev>
-References: <491270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nlopt: 2.10.0 -> 2.10.1
+Date: Tue, 17 Feb 2026 22:00:24 +0000
+Message-ID: <491435.c3917295384@nixpkgs.nixlore.dev>
+In-Reply-To: <491435@nixpkgs.nixlore.dev>
+References: <491435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491270
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491435#issuecomment-3917295384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01199141b807eeab22f3ca3ea8159b55f22398be.
+That's probably alright
