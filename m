@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.klayout: 0.30.5 -> 0.30.7
-Date: Tue, 17 Feb 2026 18:56:15 +0000
-Message-ID: <491467.patch.c6422a62a4ed@nixpkgs.nixlore.dev>
-In-Reply-To: <491467@nixpkgs.nixlore.dev>
-References: <491467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xvfb: convert build to meson
+Date: Tue, 17 Feb 2026 18:56:16 +0000
+Message-ID: <491422.rc2818582989@nixpkgs.nixlore.dev>
+In-Reply-To: <491422.patch.61e2b545a069@nixpkgs.nixlore.dev>
+References: <491422@nixpkgs.nixlore.dev> <491422.patch.61e2b545a069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491467/commits/c6422a62a4ed81d45bf10f4ebca2e67502614c99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491422#discussion_r2818582989
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/klayout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+> @@ -60,20 +71,30 @@ stdenv.mkDerivation (finalAttrs: {
+>      libxcb-keysyms
+>      libxcb-render-util
+>      libxcb-wm
+> +    udev
 
-diff --git a/pkgs/development/python-modules/klayout/default.nix b/pkgs/development/python-modules/klayout/default.nix
-index 6ce3757ffde7..221df7a976d2 100644
---- a/pkgs/development/python-modules/klayout/default.nix
-+++ b/pkgs/development/python-modules/klayout/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "klayout";
--  version = "0.30.5";
-+  version = "0.30.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "KLayout";
-     repo = "klayout";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WigRictn6CxOPId2YitlEm43vEw+dSRWdoareD9HtMc=";
-+    hash = "sha256-W8ry1+wxVOUxg4hXMd0OpcaWcVr6wUBC3eGgDney2Xc=";
-   };
- 
-   build-system = [
+does xvfb need udev support?
+
+if yes then udev is linux only as well and upstream has an unreleased bugfix where udev support is not disabled on some platforms that don't have udev
+so this needs what xorg-server got in a30434b78094bfa9ab169d2649dfef1a8109cb96
+```nix
+++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+  # fixed upstream (unreleased)
+  "-Dudev=false"
+  "-Dudev_kms=false"
+];
+```
+
+also xorg-server has udev in `propagatedBuildInputs`, maybe should it be there for `xvfb` too
+
+
+otherwise add
+```nix
+"-Dudev=false"
+"-Dudev_kms=false"
+```
+for all platforms
