@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.torch*: move env variables into env for structuredAttrs
-Date: Wed, 18 Feb 2026 22:36:04 +0000
-Message-ID: <491399.rc2824785945@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 22:50:24 +0000
+Message-ID: <491399.rc2824826399@nixpkgs.nixlore.dev>
 In-Reply-To: <491399.rc2824785201@nixpkgs.nixlore.dev>
 References: <491399@nixpkgs.nixlore.dev> <491399.rc2824785201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491399#discussion_r2824785945
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491399#discussion_r2824826399
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  USE_DISTRIBUTED = setBool true;
 > +  env = rec {
 
-Thanks for the contribution ofc ;)
+Thanks for the review. Didn't know the of `lib.fix` pattern and I didn't use `finalAttrs` originally because the derivation itself was also still `rec`-based, but we can change that too - should still be zero rebuilds after the new commit.
