@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.72.2 -> 1.72.4
-Date: Wed, 18 Feb 2026 21:54:41 +0000
-Message-ID: <491540.merged.1771451681@nixpkgs.nixlore.dev>
-In-Reply-To: <491540@nixpkgs.nixlore.dev>
-References: <491540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcfm: migrate to by-name, modernize, fix cmake error
+Date: Wed, 18 Feb 2026 22:11:16 +0000
+Message-ID: <491127.r3822484172@nixpkgs.nixlore.dev>
+In-Reply-To: <491127@nixpkgs.nixlore.dev>
+References: <491127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491540
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491127#pullrequestreview-3822484172
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa2eb242e9988e5c84d4637bc155831bc56b8168.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
