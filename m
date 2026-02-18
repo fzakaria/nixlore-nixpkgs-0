@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki,promtail: 3.6.5 -> 3.6.6
-Date: Wed, 18 Feb 2026 17:50:45 +0000
-Message-ID: <491799.r3821369731@nixpkgs.nixlore.dev>
-In-Reply-To: <491799@nixpkgs.nixlore.dev>
-References: <491799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixVersions.git:_2.34pre20251217_=E2=86=92_2.34?= =?utf-8?q?pre20260217?=
+Date: Wed, 18 Feb 2026 17:51:29 +0000
+Message-ID: <491822.c3922280548@nixpkgs.nixlore.dev>
+In-Reply-To: <491822@nixpkgs.nixlore.dev>
+References: <491822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491799#pullrequestreview-3821369731
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491822#issuecomment-3922280548
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+17 to 17!
