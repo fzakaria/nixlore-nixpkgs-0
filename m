@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stevenblack-blocklist: 3.16.58 -> 3.16.59
-Date: Wed, 18 Feb 2026 09:56:21 +0000
-Message-ID: <491713.patch.157c313ae032@nixpkgs.nixlore.dev>
-In-Reply-To: <491713@nixpkgs.nixlore.dev>
-References: <491713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.a2a-sdk: 0.3.22 -> 0.3.23
+Date: Wed, 18 Feb 2026 09:56:37 +0000
+Message-ID: <491685.c3919820397@nixpkgs.nixlore.dev>
+In-Reply-To: <491685@nixpkgs.nixlore.dev>
+References: <491685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491713/commits/157c313ae03292af7ac7a9b2c21267ad05115255
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491685#issuecomment-3919820397
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-index 1eb0c1fcd042..003b62c8e142 100644
---- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
-+++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stevenblack-blocklist";
--  version = "3.16.58";
-+  version = "3.16.59";
- 
-   src = fetchFromGitHub {
-     owner = "StevenBlack";
-     repo = "hosts";
-     tag = finalAttrs.version;
--    hash = "sha256-DT9HK9iYTmXUfjKcTxLRMZOeCLb9CAoFEpBiDpEku3g=";
-+    hash = "sha256-gPG7wu3K0wLwpV0nPJt7sIrLP3PrgOS/4POM5zwerVs=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491685`
+Commit: `5075bfe78b3cc728e738c1ace3f226ae5ebcafdd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.a2a-sdk
+- python313Packages.a2a-sdk.dist
+- python314Packages.a2a-sdk
+- python314Packages.a2a-sdk.dist
