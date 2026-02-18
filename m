@@ -1,42 +1,37 @@
-From: "ckgxrg-salt" <ckgxrg-salt@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] commet-chat: init at 0.4.2+hotfix.2
-Date: Wed, 18 Feb 2026 22:35:45 +0000
-Message-ID: <491888.c3923568874@nixpkgs.nixlore.dev>
-In-Reply-To: <491888@nixpkgs.nixlore.dev>
-References: <491888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.fellow: 1.2.1 -> 1.3.2
+Date: Wed, 18 Feb 2026 22:40:11 +0000
+Message-ID: <491885.c3923582862@nixpkgs.nixlore.dev>
+In-Reply-To: <491885@nixpkgs.nixlore.dev>
+References: <491885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888#issuecomment-3923568874
-X-GitHub-Login: ckgxrg-salt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491885#issuecomment-3923582862
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed that `flutter_webrtc` part:
+## `nixpkgs-review` result
 
-```nix
-flutter_webrtc =
-  { version, src, ... }:
-  stdenv.mkDerivation {
-    pname = "flutter_webrtc";
-    inherit version src;
-    inherit (src) passthru;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-    postPatch = ''
-      substituteInPlace third_party/CMakeLists.txt \
-        --replace-fail "\''${CMAKE_CURRENT_LIST_DIR}/downloads/libwebrtc.zip" ${libwebrtc}
-        ln -s ${libwebrtc} third_party/libwebrtc
-    '';
+Command: `nixpkgs-review pr 491885`
+Commit: [`487c806214ea9252285bab147c7467c3d5005d39`](https://github.com/NixOS/nixpkgs/commit/487c806214ea9252285bab147c7467c3d5005d39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/487c806214ea9252285bab147c7467c3d5005d39..pull/491885/head))
+Merge: [`e37c75f3d8d113097fb00cbc7ba6528495521b11`](https://github.com/NixOS/nixpkgs/commit/e37c75f3d8d113097fb00cbc7ba6528495521b11)
 
-    installPhase = ''
-      runHook preInstall
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22160511373
 
-      mkdir $out
-      cp -r ./* $out/
+---
+### `x86_64-linux`
 
-      runHook postInstall
-    '';
-  };
-```
+  :white_check_mark: 1 package built:
 
-is pretty much a common fix among `fluffychat` and `plezy`. Perhaps some can make this globally in nixpkgs?
+- home-assistant-custom-components.fellow
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.fellow
