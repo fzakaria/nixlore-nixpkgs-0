@@ -1,18 +1,17 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
-Date: Tue, 17 Feb 2026 23:55:09 +0000
-Message-ID: <477199.c3917689276@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 00:04:52 +0000
+Message-ID: <477199.c3917716624@nixpkgs.nixlore.dev>
 In-Reply-To: <477199@nixpkgs.nixlore.dev>
 References: <477199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#issuecomment-3917689276
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#issuecomment-3917716624
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea about the udev rule.  Updated, and fixed the commits (doh!)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Labrador now also has flake.nix
-https://github.com/espotek-org/Labrador/pull/393
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6430
