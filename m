@@ -1,31 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-hurl: 0-unstable-2025-09-13 -> 1.7.0-unstable-2025-09-13
-Date: Wed, 18 Feb 2026 03:24:52 +0000
-Message-ID: <491603.patch.2751c60e70ee@nixpkgs.nixlore.dev>
-In-Reply-To: <491603@nixpkgs.nixlore.dev>
-References: <491603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.4.31 -> 2.5.17
+Date: Wed, 18 Feb 2026 03:24:53 +0000
+Message-ID: <491597.c3918330453@nixpkgs.nixlore.dev>
+In-Reply-To: <491597@nixpkgs.nixlore.dev>
+References: <491597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491603/commits/2751c60e70ee1e90f52721c89f6646aa2227d0c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491597#issuecomment-3918330453
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index d17653b7d2b8..6948f119fd7f 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -1071,7 +1071,7 @@
-   };
- 
-   hurl = {
--    version = "0-unstable-2025-09-13";
-+    version = "1.7.0-unstable-2025-09-13";
-     url = "github:pfeiferj/tree-sitter-hurl/597efbd7ce9a814bb058f48eabd055b1d1e12145";
-     hash = "sha256-sQjjx3DGfi0l8/XNOIoyFYAcDpaQOkD4Ics3g6vkgjM=";
-     meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491597`
+Commit: [`68f5f7f5d8d2e415bcf2749e316331f72ef679d8`](https://github.com/NixOS/nixpkgs/commit/68f5f7f5d8d2e415bcf2749e316331f72ef679d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68f5f7f5d8d2e415bcf2749e316331f72ef679d8..pull/491597/head))
+Merge: [`19a0ea14799ff296455f760bab1151e644d1552c`](https://github.com/NixOS/nixpkgs/commit/19a0ea14799ff296455f760bab1151e644d1552c)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22125110814
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
