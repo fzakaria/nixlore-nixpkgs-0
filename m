@@ -1,43 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.52.0 -> 0.53.0
-Date: Wed, 18 Feb 2026 08:44:50 +0000
-Message-ID: <491675.patch.102f8bdb85ed@nixpkgs.nixlore.dev>
-In-Reply-To: <491675@nixpkgs.nixlore.dev>
-References: <491675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dwarf-fortress-full: set pname and version
+Date: Wed, 18 Feb 2026 08:45:02 +0000
+Message-ID: <491676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491675/commits/102f8bdb85ed4b3c48166eaf41a0bf451084ff9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491676
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#485742
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 0d1b31a0a266..4a922722c45a 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.52.0";
-+  version = "0.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-UvYM+j26qIe5yQNp0ttEvdrEoYFDvWY6xFGS0bMFXT4=";
-+    hash = "sha256-tw4VQw0liyPjZBZxP7U79JLdJcSuitMr53lVdtje5KE=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-gzaRZys2F9fyv0Q0gAAg3UdxF9rMMI6+lzZPhnrVC00=";
-+  cargoHash = "sha256-+LwF0PHBU+do+eg84PGMEt3ri9LjMD+e2p82i2icwh4=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491676
+base-commit: b4df4b332b2d97acaf94df5b0363ac79fc370fa4
