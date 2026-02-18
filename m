@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Wed, 18 Feb 2026 08:57:16 +0000
-Message-ID: <491359.c3919521278@nixpkgs.nixlore.dev>
-In-Reply-To: <491359@nixpkgs.nixlore.dev>
-References: <491359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.adafruit-io: 2.8.0 -> 2.8.2
+Date: Wed, 18 Feb 2026 08:57:45 +0000
+Message-ID: <491365.c3919523431@nixpkgs.nixlore.dev>
+In-Reply-To: <491365@nixpkgs.nixlore.dev>
+References: <491365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491359#issuecomment-3919521278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491365#issuecomment-3919523431
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491359`
-Commit: `1c71ef36be4df22cf13865bff2a8927df558e655`
+Command: `nixpkgs-review pr 491365`
+Commit: `6dfab673e10d7b8fef3c4daadf71017f03d78ec2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 4 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-ecr
-- python313Packages.mypy-boto3-ecr.dist
-- python313Packages.mypy-boto3-kafka
-- python313Packages.mypy-boto3-kafka.dist
-- python313Packages.mypy-boto3-kms
-- python313Packages.mypy-boto3-kms.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-ec2.dist
-- python314Packages.mypy-boto3-ecr
-- python314Packages.mypy-boto3-ecr.dist
-- python314Packages.mypy-boto3-kafka
-- python314Packages.mypy-boto3-kafka.dist
-- python314Packages.mypy-boto3-kms
-- python314Packages.mypy-boto3-kms.dist
+- python313Packages.adafruit-io
+- python313Packages.adafruit-io.dist
+- python314Packages.adafruit-io
+- python314Packages.adafruit-io.dist
