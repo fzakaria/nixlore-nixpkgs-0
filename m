@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/68] prometheus-keylight-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:12 +0000
-Message-ID: <491874.patch.5a3498f07ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/68] prometheus-knot-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:13 +0000
+Message-ID: <491874.patch.77ddd8c56882@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/5a3498f07ab99e02df8a26562997ef63c36f3932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/77ddd8c568820c8904a10873c4d23946d1a13e48
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,96 +14,124 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../prometheus-keylight-exporter/package.nix  | 30 +++++++++++++++++++
- .../prometheus/keylight-exporter.nix          | 30 -------------------
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 30 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-keylight-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+ .../pr/prometheus-knot-exporter/package.nix   | 45 +++++++++++++++++++
+ .../monitoring/prometheus/knot-exporter.nix   | 45 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 45 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-knot-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/knot-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-keylight-exporter/package.nix b/pkgs/by-name/pr/prometheus-keylight-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-knot-exporter/package.nix b/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
 new file mode 100644
-index 000000000000..fbc58de70143
+index 000000000000..b02cfe0ddedc
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-keylight-exporter/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
++  python3,
++  fetchPypi,
 +  nixosTests,
 +}:
 +
-+buildGoModule rec {
-+  pname = "keylight-exporter";
-+  version = "0.2.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "knot-exporter";
++  version = "3.5.3";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "mdlayher";
-+    repo = "keylight_exporter";
-+    rev = "v${version}";
-+    sha256 = "sha256-yI1mmEb5SP2lbP37CpPxYITJL/nvd/mIwxB0RIQRe4I=";
++  src = fetchPypi {
++    pname = "knot_exporter";
++    inherit version;
++    hash = "sha256-sCmzYS6mjEUHomA25HRxJs2X+9Uv50ll4tqR2BAj0ro=";
 +  };
 +
-+  vendorHash = "sha256-0QSsGgokErRNIHQIjZQn5t1dvc306uZck8uLSgjcrck=";
++  build-system = [
++    python3.pkgs.hatchling
++  ];
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) keylight; };
++  dependencies = with python3.pkgs; [
++    libknot
++    prometheus-client
++    psutil
++  ];
++
++  pythonImportsCheck = [
++    "knot_exporter"
++  ];
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) knot; };
 +
 +  meta = {
-+    homepage = "https://github.com/mdlayher/keylight_exporter";
-+    description = "Prometheus exporter for Elgato Key Light devices";
-+    mainProgram = "keylight_exporter";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mdlayher ];
++    description = "Prometheus exporter for Knot DNS";
++    homepage = "https://gitlab.nic.cz/knot/knot-dns/-/tree/master/python/knot_exporter";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      ma27
++      hexa
++    ];
++    mainProgram = "knot-exporter";
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix b/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
 deleted file mode 100644
-index fbc58de70143..000000000000
---- a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+index b02cfe0ddedc..000000000000
+--- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
--  buildGoModule,
--  fetchFromGitHub,
+-  python3,
+-  fetchPypi,
 -  nixosTests,
 -}:
 -
--buildGoModule rec {
--  pname = "keylight-exporter";
--  version = "0.2.0";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "knot-exporter";
+-  version = "3.5.3";
+-  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "mdlayher";
--    repo = "keylight_exporter";
--    rev = "v${version}";
--    sha256 = "sha256-yI1mmEb5SP2lbP37CpPxYITJL/nvd/mIwxB0RIQRe4I=";
+-  src = fetchPypi {
+-    pname = "knot_exporter";
+-    inherit version;
+-    hash = "sha256-sCmzYS6mjEUHomA25HRxJs2X+9Uv50ll4tqR2BAj0ro=";
 -  };
 -
--  vendorHash = "sha256-0QSsGgokErRNIHQIjZQn5t1dvc306uZck8uLSgjcrck=";
+-  build-system = [
+-    python3.pkgs.hatchling
+-  ];
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) keylight; };
+-  dependencies = with python3.pkgs; [
+-    libknot
+-    prometheus-client
+-    psutil
+-  ];
+-
+-  pythonImportsCheck = [
+-    "knot_exporter"
+-  ];
+-
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) knot; };
 -
 -  meta = {
--    homepage = "https://github.com/mdlayher/keylight_exporter";
--    description = "Prometheus exporter for Elgato Key Light devices";
--    mainProgram = "keylight_exporter";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ mdlayher ];
+-    description = "Prometheus exporter for Knot DNS";
+-    homepage = "https://gitlab.nic.cz/knot/knot-dns/-/tree/master/python/knot_exporter";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      ma27
+-      hexa
+-    ];
+-    mainProgram = "knot-exporter";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e4f61266916..0bf240a0b8c8 100644
+index 0bf240a0b8c8..61df761e97a4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,9 +8524,6 @@ with pkgs;
+@@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-keylight-exporter =
--    callPackage ../servers/monitoring/prometheus/keylight-exporter.nix
--      { };
-   prometheus-knot-exporter = callPackage ../servers/monitoring/prometheus/knot-exporter.nix { };
+-  prometheus-knot-exporter = callPackage ../servers/monitoring/prometheus/knot-exporter.nix { };
    prometheus-lnd-exporter = callPackage ../servers/monitoring/prometheus/lnd-exporter.nix { };
    prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
+   prometheus-mikrotik-exporter =
