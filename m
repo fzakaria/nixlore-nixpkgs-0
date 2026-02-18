@@ -1,78 +1,28 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop david-r-cox
-Date: Wed, 18 Feb 2026 22:07:42 +0000
-Message-ID: <491881.patch.f022a9d539dc@nixpkgs.nixlore.dev>
-In-Reply-To: <491881@nixpkgs.nixlore.dev>
-References: <491881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-02-09 -> 0-unstable-2026-02-17
+Date: Wed, 18 Feb 2026 22:08:04 +0000
+Message-ID: <491876.c3923467284@nixpkgs.nixlore.dev>
+In-Reply-To: <491876@nixpkgs.nixlore.dev>
+References: <491876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491881/commits/f022a9d539dccc05eec8ce848473aeafda254d00
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491876#issuecomment-3923467284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- maintainers/maintainer-list.nix          | 7 -------
- pkgs/by-name/ca/cargo-typify/package.nix | 2 +-
- pkgs/by-name/pa/papilo/package.nix       | 2 +-
- pkgs/by-name/so/soplex/package.nix       | 2 +-
- 4 files changed, 3 insertions(+), 10 deletions(-)
+@siphc wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b701c9decbb..5fe55abca9d5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6059,13 +6059,6 @@
-     github = "David-Kopczynski";
-     githubId = 53194670;
-   };
--  david-r-cox = {
--    email = "david@integrated-reasoning.com";
--    github = "david-r-cox";
--    githubId = 4259949;
--    name = "David Cox";
--    keys = [ { fingerprint = "0056 A3F6 9918 1E0D 8FF0  BCDE 65BB 07FA A4D9 4634"; } ];
--  };
-   david-sawatzke = {
-     email = "d-nix@sawatzke.dev";
-     github = "david-sawatzke";
-diff --git a/pkgs/by-name/ca/cargo-typify/package.nix b/pkgs/by-name/ca/cargo-typify/package.nix
-index f9a4b7e46cda..ad21f1b48635 100644
---- a/pkgs/by-name/ca/cargo-typify/package.nix
-+++ b/pkgs/by-name/ca/cargo-typify/package.nix
-@@ -53,6 +53,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     mainProgram = "cargo-typify";
-     homepage = "https://github.com/oxidecomputer/typify";
-     license = with lib.licenses; [ asl20 ];
--    maintainers = with lib.maintainers; [ david-r-cox ];
-+    maintainers = [ ];
-   };
- })
-diff --git a/pkgs/by-name/pa/papilo/package.nix b/pkgs/by-name/pa/papilo/package.nix
-index 5ff6678a2a8b..6320d10a0928 100644
---- a/pkgs/by-name/pa/papilo/package.nix
-+++ b/pkgs/by-name/pa/papilo/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Parallel Presolve for Integer and Linear Optimization";
-     license = with lib.licenses; [ lgpl3Plus ];
-     mainProgram = "papilo";
--    maintainers = with lib.maintainers; [ david-r-cox ];
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
- })
-diff --git a/pkgs/by-name/so/soplex/package.nix b/pkgs/by-name/so/soplex/package.nix
-index a9c44d88a836..b728f1c2b88b 100644
---- a/pkgs/by-name/so/soplex/package.nix
-+++ b/pkgs/by-name/so/soplex/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Sequential object-oriented simPlex";
-     license = with lib.licenses; [ asl20 ];
-     mainProgram = "soplex";
--    maintainers = with lib.maintainers; [ david-r-cox ];
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: siphc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: siphc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
