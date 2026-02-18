@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/68] prometheus-postgres-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:29 +0000
-Message-ID: <491874.patch.01f3381950f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/68] prometheus-process-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:30 +0000
+Message-ID: <491874.patch.f8ae906a691d@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/01f3381950f3abc70f9b1c9d5edb18b139d87b72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/f8ae906a691dfe9fa820c66e9c5dc9af6cbc63fb
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../prometheus-postgres-exporter/package.nix  | 50 +++++++++++++++++++
- .../prometheus/postgres-exporter.nix          | 50 -------------------
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 50 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-postgres-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+ .../prometheus-process-exporter/package.nix   | 36 +++++++++++++++++++
+ .../prometheus/process-exporter.nix           | 36 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 36 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-process-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/process-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix b/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-process-exporter/package.nix b/pkgs/by-name/pr/prometheus-process-exporter/package.nix
 new file mode 100644
-index 000000000000..36ec48db3571
+index 000000000000..1c77acfbf356
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/pr/prometheus-process-exporter/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildGoModule,
@@ -35,54 +35,40 @@ index 000000000000..36ec48db3571
 +}:
 +
 +buildGoModule rec {
-+  pname = "postgres_exporter";
-+  version = "0.19.0";
++  pname = "process-exporter";
++  version = "0.8.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "prometheus-community";
-+    repo = "postgres_exporter";
++    owner = "ncabatoff";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-0CoK1CVIq7wXFy7TdCsEEncZTTuRoIItRf2d2xU8IRE=";
++    sha256 = "sha256-dxXBhrZdYM+mH73K/cdaSmfzbzZaPJYCTzcfXGYMlyY=";
 +  };
 +
-+  vendorHash = "sha256-2WJsNSKhyxObrNWDFUh5zcJwNQeEZl9rY30yspE2NQ8=";
++  vendorHash = "sha256-3uhwP8WgZ+zmP6Ex1xcQIj/qGoAot/YC3Vu+leMqEQ4=";
 +
-+  ldflags =
-+    let
-+      t = "github.com/prometheus/common/version";
-+    in
-+    [
-+      "-s"
-+      "-w"
-+      "-X ${t}.Version=${version}"
-+      "-X ${t}.Revision=unknown"
-+      "-X ${t}.Branch=unknown"
-+      "-X ${t}.BuildUser=nix@nixpkgs"
-+      "-X ${t}.BuildDate=unknown"
-+    ];
++  postPatch = ''
++    substituteInPlace proc/read_test.go --replace /bin/cat cat
++  '';
 +
 +  doCheck = true;
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) postgres; };
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) process; };
 +
 +  meta = {
-+    inherit (src.meta) homepage;
-+    description = "Prometheus exporter for PostgreSQL";
-+    mainProgram = "postgres_exporter";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      fpletz
-+      globin
-+      ma27
-+    ];
++    description = "Prometheus exporter that mines /proc to report on selected processes";
++    homepage = "https://github.com/ncabatoff/process-exporter";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ _1000101 ];
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/process-exporter.nix b/pkgs/servers/monitoring/prometheus/process-exporter.nix
 deleted file mode 100644
-index 36ec48db3571..000000000000
---- a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+index 1c77acfbf356..000000000000
+--- a/pkgs/servers/monitoring/prometheus/process-exporter.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
@@ -91,59 +77,43 @@ index 36ec48db3571..000000000000
 -}:
 -
 -buildGoModule rec {
--  pname = "postgres_exporter";
--  version = "0.19.0";
+-  pname = "process-exporter";
+-  version = "0.8.7";
 -
 -  src = fetchFromGitHub {
--    owner = "prometheus-community";
--    repo = "postgres_exporter";
+-    owner = "ncabatoff";
+-    repo = pname;
 -    rev = "v${version}";
--    sha256 = "sha256-0CoK1CVIq7wXFy7TdCsEEncZTTuRoIItRf2d2xU8IRE=";
+-    sha256 = "sha256-dxXBhrZdYM+mH73K/cdaSmfzbzZaPJYCTzcfXGYMlyY=";
 -  };
 -
--  vendorHash = "sha256-2WJsNSKhyxObrNWDFUh5zcJwNQeEZl9rY30yspE2NQ8=";
+-  vendorHash = "sha256-3uhwP8WgZ+zmP6Ex1xcQIj/qGoAot/YC3Vu+leMqEQ4=";
 -
--  ldflags =
--    let
--      t = "github.com/prometheus/common/version";
--    in
--    [
--      "-s"
--      "-w"
--      "-X ${t}.Version=${version}"
--      "-X ${t}.Revision=unknown"
--      "-X ${t}.Branch=unknown"
--      "-X ${t}.BuildUser=nix@nixpkgs"
--      "-X ${t}.BuildDate=unknown"
--    ];
+-  postPatch = ''
+-    substituteInPlace proc/read_test.go --replace /bin/cat cat
+-  '';
 -
 -  doCheck = true;
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) postgres; };
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) process; };
 -
 -  meta = {
--    inherit (src.meta) homepage;
--    description = "Prometheus exporter for PostgreSQL";
--    mainProgram = "postgres_exporter";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      fpletz
--      globin
--      ma27
--    ];
+-    description = "Prometheus exporter that mines /proc to report on selected processes";
+-    homepage = "https://github.com/ncabatoff/process-exporter";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ _1000101 ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 342e5f74e167..b4f8ce95dffe 100644
+index b4f8ce95dffe..ad51a04879be 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,9 +8524,6 @@ with pkgs;
+@@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-postgres-exporter =
--    callPackage ../servers/monitoring/prometheus/postgres-exporter.nix
--      { };
-   prometheus-process-exporter = callPackage ../servers/monitoring/prometheus/process-exporter.nix { };
+-  prometheus-process-exporter = callPackage ../servers/monitoring/prometheus/process-exporter.nix { };
    prometheus-pve-exporter = callPackage ../servers/monitoring/prometheus/pve-exporter.nix { };
    prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
+   prometheus-rabbitmq-exporter =
