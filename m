@@ -1,17 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucene++: 3.0.9 -> 3.0.9-unstable-2026-01-25
-Date: Wed, 18 Feb 2026 08:03:38 +0000
-Message-ID: <489631.r3818330072@nixpkgs.nixlore.dev>
-In-Reply-To: <489631@nixpkgs.nixlore.dev>
-References: <489631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
+Date: Wed, 18 Feb 2026 08:54:28 +0000
+Message-ID: <489829.rc2821117504@nixpkgs.nixlore.dev>
+In-Reply-To: <489829.rc2800184819@nixpkgs.nixlore.dev>
+References: <489829@nixpkgs.nixlore.dev> <489829.rc2800184819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489631#pullrequestreview-3818330072
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2821117504
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix!
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -0,0 +1,303 @@
+> [...]
+> +
+> +let
+> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+> +
+> +  # Pre-fetched dependencies for cmake FetchContent.
+> +  # These are copied into the source tree so cmake finds them locally
+> +  # instead of trying to download them (which fails in the sandbox).
+> +  cache = [
 
-I think this should target `staging-next`.
+Updated
