@@ -1,82 +1,63 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild-ng: avoid leaking environment variables in all subprocess calls
-Date: Wed, 18 Feb 2026 19:52:42 +0000
-Message-ID: <491850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jwm, jwm-settings-manager: migrate jwm
+Date: Wed, 18 Feb 2026 19:53:26 +0000
+Message-ID: <491851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491850
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491851
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This pull request refactors the packaging of `jwm` and `jwm-settings-manager` by moving their package definitions to the `by-name` directory and updating them to use the modern `finalAttrs` style for `stdenv.mkDerivation`. It also updates how these packages are referenced in `all-packages.nix`. The changes improve maintainability and align the codebase with current Nixpkgs conventions.
 
-- Unstable (26.05)
+**Package refactoring and modernization:**
 
-### Describe the bug
+* Moved `jwm` and `jwm-settings-manager` package definitions from `pkgs/applications/window-managers/jwm/` to `pkgs/by-name/jw/`, renaming the files accordingly.
 
-Right now the behavior of `process.run_wrapper`, the wrapper we use to call most (all?) subprocess inside `nixos-rebuild-ng`, is to preserve the current environment variables, both in the local call ([see](https://github.com/NixOS/nixpkgs/blob/7f224715bff7b1ded3615925190a5fc260cbfa4d/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py#L143)) and in the remote call ([see](https://github.com/NixOS/nixpkgs/blob/7f224715bff7b1ded3615925190a5fc260cbfa4d/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py#L122); we can add the `-i` flag to `env` to "clean" the environment variables).
+* Updated both packages to use the `finalAttrs` argument style in `stdenv.mkDerivation` for improved clarity and future compatibility.
 
-And we don't even need environment variables most of the time, they're completely unnecessary except in a few special circumstances (`switch-to-activation` is probably the main culprit here).
+**Source attribute improvements:**
 
-So instead of leaking environment variables, `run_wrapper` should always pass a clean environment and only add environment variables when needed. This involves changing the signature of the `run_wrapper` from `extra_env` to just `env`, and if this is `None` we should set the `env={}` to ensure the subprocess is called without environment variables. The few exceptions where we want to leak environment variables from the system, e.g. `LOCAL_ARCHIVE` for `switch-to-activation` should be done explicitly.
+* For `jwm`, replaced the deprecated `rev` attribute with `tag` and referenced the version from `finalAttrs`, making the fetch expression more robust.
+* For `jwm-settings-manager`, updated the `src` fetcher to use the correct `url` and switched from `sha256` to the preferred `hash` attribute.
 
-Since we will always work with a clean environment, usage of things like `--preserve-env` that is introduced in https://github.com/NixOS/nixpkgs/pull/491848 can be removed in favor of using `sudo env ENV_1=true ENV2=false command` instead, that is much more clear and has less security issues.
+**Top-level package set cleanup:**
 
-### Steps to reproduce
+* Removed old references to `jwm` and `jwm-settings-manager` from `all-packages.nix`, as these packages are now handled via the `by-name` mechanism.
 
-N/A, this is most a technical change and the issue itself is a reminder for me (or someone else that is interested) to implement later.
+## Things done
 
-### Expected behaviour
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-N/A.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.0, NixOS, 26.05 (Yarara), 26.05.20260213.a82ccc3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/4ggd0kb8as38xa0kr730qpnsa89df0x7-source`
-
-### Notify maintainers
-
-@thiagokokada 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/491850
+GitHub: https://github.com/NixOS/nixpkgs/pull/491851
+base-commit: 1c07ab92f1a74d89b8cbc75e8e6717864d0d6845
