@@ -1,15 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "squishykid" <squishykid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-init: extend PATH with config instead of overriding
-Date: Wed, 18 Feb 2026 09:27:47 +0000
-Message-ID: <491409.c3919655926@nixpkgs.nixlore.dev>
-In-Reply-To: <491409@nixpkgs.nixlore.dev>
-References: <491409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] entire: add maintainer squishykid and fixup
+Date: Wed, 18 Feb 2026 09:32:41 +0000
+Message-ID: <491408.rc2821288058@nixpkgs.nixlore.dev>
+In-Reply-To: <491408.rc2818954510@nixpkgs.nixlore.dev>
+References: <491408@nixpkgs.nixlore.dev> <491408.rc2818954510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491409#issuecomment-3919655926
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491408#discussion_r2821288058
+X-GitHub-Login: squishykid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested `activation-nixos-init`, `dawarich`, `systemd-ssh-proxy`.
+> diff --git a/pkgs/by-name/en/entire/package.nix b/pkgs/by-name/en/entire/package.nix
+> @@ -29,8 +29,14 @@ buildGoModule (finalAttrs: {
+> [...]
+>      "-w"
+> +    "-X=github.com/entireio/cli/cmd/entire/cli/buildinfo.Version=${finalAttrs.version}"
+> +    "-X=github.com/entireio/cli/cmd/entire/cli/buildinfo.Commit=${finalAttrs.src.rev}"
+>    ];
+>  
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
+
+Thanks for the tip!
