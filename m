@@ -1,19 +1,16 @@
-From: "nettika-cat" <nettika-cat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reef: init at 0.2.0
-Date: Wed, 18 Feb 2026 04:20:37 +0000
-Message-ID: <491368.r3817624992@nixpkgs.nixlore.dev>
-In-Reply-To: <491368@nixpkgs.nixlore.dev>
-References: <491368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprviz: 0.7.1 -> 0.8.0
+Date: Wed, 18 Feb 2026 04:22:04 +0000
+Message-ID: <491485.c3918510235@nixpkgs.nixlore.dev>
+In-Reply-To: <491485@nixpkgs.nixlore.dev>
+References: <491485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491368#pullrequestreview-3817624992
-X-GitHub-Login: nettika-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491485#issuecomment-3918510235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and is usable 👍
-
-Reviewed-by: nettika-cat <nettika-cat@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #491616
