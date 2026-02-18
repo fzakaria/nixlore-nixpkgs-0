@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.modernz: 0.2.9 -> 0.3.0
-Date: Wed, 18 Feb 2026 17:32:53 +0000
-Message-ID: <491819.patch.22feb8e3da33@nixpkgs.nixlore.dev>
-In-Reply-To: <491819@nixpkgs.nixlore.dev>
-References: <491819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.valetudo: 2025.12.0 -> 2026.01.1
+Date: Wed, 18 Feb 2026 17:34:03 +0000
+Message-ID: <491797.c3922196724@nixpkgs.nixlore.dev>
+In-Reply-To: <491797@nixpkgs.nixlore.dev>
+References: <491797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491819/commits/22feb8e3da33fdc01ac21181f9ebb55789b70615
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491797#issuecomment-3922196724
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/modernz.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@BenediktBroich wants to merge this PR.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/modernz.nix b/pkgs/by-name/mp/mpv/scripts/modernz.nix
-index e9bc5ff1122b..17b0700286fd 100644
---- a/pkgs/by-name/mp/mpv/scripts/modernz.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/modernz.nix
-@@ -7,14 +7,14 @@
- }:
- buildLua (finalAttrs: {
-   pname = "modernz";
--  version = "0.2.9";
-+  version = "0.3.0";
- 
-   scriptPath = "modernz.lua";
-   src = fetchFromGitHub {
-     owner = "Samillion";
-     repo = "ModernZ";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ocsThwgCeWUSCs1ZD2pwNIvKQZtGQXrvceaMRvgmFPA=";
-+    hash = "sha256-9jth8TCAx/cmbAfO8s+1WPpMDuF79gQtVlC4OG2adrA=";
-   };
- 
-   postInstall = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: BenediktBroich is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
