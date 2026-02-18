@@ -1,230 +1,162 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] nsd: refactor and move to pkgs/by-name
-Date: Wed, 18 Feb 2026 23:03:37 +0000
-Message-ID: <491903.patch.4a64fcb81024@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] nullmailer: refactor and move to pkgs/by-name
+Date: Wed, 18 Feb 2026 23:03:38 +0000
+Message-ID: <491903.patch.c7a1723bc16d@nixpkgs.nixlore.dev>
 In-Reply-To: <491903@nixpkgs.nixlore.dev>
 References: <491903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903/commits/4a64fcb81024749ae780a2bb4d0a9eb3e0fcd7f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903/commits/c7a1723bc16def1c166da6b9361e5020f360d715
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ns/nsd/package.nix  | 94 ++++++++++++++++++++++++++++++++
- pkgs/servers/dns/nsd/default.nix | 89 ------------------------------
- pkgs/top-level/all-packages.nix  |  2 -
- 3 files changed, 94 insertions(+), 91 deletions(-)
- create mode 100644 pkgs/by-name/ns/nsd/package.nix
- delete mode 100644 pkgs/servers/dns/nsd/default.nix
+ pkgs/by-name/nu/nullmailer/package.nix   | 55 ++++++++++++++++++++++
+ pkgs/servers/mail/nullmailer/default.nix | 58 ------------------------
+ pkgs/top-level/all-packages.nix          |  4 --
+ 3 files changed, 55 insertions(+), 62 deletions(-)
+ create mode 100644 pkgs/by-name/nu/nullmailer/package.nix
+ delete mode 100644 pkgs/servers/mail/nullmailer/default.nix
 
-diff --git a/pkgs/by-name/ns/nsd/package.nix b/pkgs/by-name/ns/nsd/package.nix
+diff --git a/pkgs/by-name/nu/nullmailer/package.nix b/pkgs/by-name/nu/nullmailer/package.nix
 new file mode 100644
-index 000000000000..46f17f508721
+index 000000000000..08a6333df655
 --- /dev/null
-+++ b/pkgs/by-name/ns/nsd/package.nix
-@@ -0,0 +1,94 @@
++++ b/pkgs/by-name/nu/nullmailer/package.nix
+@@ -0,0 +1,55 @@
 +{
-+  lib,
-+  stdenv,
++  gccStdenv,
 +  fetchurl,
-+  libevent,
-+  openssl,
-+  pkg-config,
-+  systemdMinimal,
-+  nixosTests,
-+  config,
-+  # set default options for config values
-+  # maybe TODO: move these into a proper module
-+  # (after https://github.com/NixOS/nixpkgs/pull/489889?)
-+  bind8Stats ? config.nsd.bind8Stats or false,
-+  checking ? config.nsd.checking or false,
-+  ipv6 ? config.nsd.ipv6 or true,
-+  mmap ? config.nsd.mmap or false,
-+  minimalResponses ? config.nsd.minimalResponses or true,
-+  nsec3 ? config.nsd.nsec3 or true,
-+  ratelimit ? config.nsd.ratelimit or false,
-+  recvmmsg ? config.nsd.recvmmsg or false,
-+  rootServer ? config.nsd.rootServer or false,
-+  rrtypes ? config.nsd.rrtypes or false,
-+  zoneStats ? config.nsd.zoneStats or false,
-+  withSystemd ? config.nsd.withSystemd or (lib.meta.availableOn stdenv.hostPlatform systemdMinimal),
-+  configFile ? config.nsd.configFile or "/etc/nsd/nsd.conf",
++  lib,
++  tls ? true,
++  gnutls,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nsd";
-+  version = "4.12.0";
++gccStdenv.mkDerivation (finalAttrs: {
++  version = "2.2";
++  pname = "nullmailer";
 +
 +  src = fetchurl {
-+    url = "https://www.nlnetlabs.nl/downloads/nsd/nsd-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-+ezCz3m6UFgPLfYpGO/EQAhMW/EQV9tEwZqpZDzUteg=";
++    url = "https://untroubled.org/nullmailer/nullmailer-${finalAttrs.version}.tar.gz";
++    sha256 = "0md8cf90fl2yf3zh9njjy42a673v4j4ygyq95xg7fzkygdigm1lq";
 +  };
 +
-+  nativeBuildInputs = lib.optionals withSystemd [
-+    pkg-config
-+  ];
++  buildInputs = lib.optional tls gnutls;
 +
-+  buildInputs = [
-+    libevent
-+    openssl
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
 +  ]
-+  ++ lib.optionals withSystemd [
-+    systemdMinimal
-+  ];
++  ++ lib.optional tls "--enable-tls";
++
++  installFlags = [ "DESTDIR=$(out)" ];
++
++  # We have to remove the ''var'' directory, since nix can't handle named pipes
++  # and we can't use it in the store anyway. Same for ''etc''.
++  # The second line is need, because the installer of nullmailer will copy its
++  # own prepared version of ''etc'' and ''var'' and also uses the prefix path (configure phase)
++  # for hardcoded absolute references to its own binary farm, e.g. sendmail binary is
++  # calling nullmailer-inject binary. Since we can't configure inside the store of
++  # the derivation we need both directories in the root, but don't want to put them there
++  # during install, hence we have to fix mumbling inside the install directory.
++  # This is kind of a hack, but the only way I know of, yet.
++  postInstall = ''
++    rm -rf $out/var/ $out/etc/
++    mv $out/$out/* $out/
++    rmdir $out/$out
++  '';
 +
 +  enableParallelBuilding = true;
 +
-+  # TODO: prePatch doesn't actually get executed because patchPhase is overridden
-+  prePatch = ''
-+    substituteInPlace nsd-control-setup.sh.in --replace openssl ${openssl}/bin/openssl
-+  '';
-+
-+  patchPhase = ''
-+    sed 's@$(INSTALL_DATA) nsd.conf.sample $(DESTDIR)$(nsdconfigfile).sample@@g' -i Makefile.in
-+  '';
-+
-+  configureFlags =
-+    let
-+      edf = c: o: if c then [ "--enable-${o}" ] else [ "--disable-${o}" ];
-+    in
-+    edf bind8Stats "bind8-stats"
-+    ++ edf checking "checking"
-+    ++ edf ipv6 "ipv6"
-+    ++ edf mmap "mmap"
-+    ++ edf minimalResponses "minimal-responses"
-+    ++ edf nsec3 "nsec3"
-+    ++ edf ratelimit "ratelimit"
-+    ++ edf recvmmsg "recvmmsg"
-+    ++ edf rootServer "root-server"
-+    ++ edf rrtypes "draft-rrtypes"
-+    ++ edf zoneStats "zone-stats"
-+    ++ edf withSystemd "systemd"
-+    ++ [
-+      "--with-ssl=${openssl.dev}"
-+      "--with-libevent=${libevent.dev}"
-+      "--with-nsd_conf_file=${configFile}"
-+      "--with-configdir=etc/nsd"
-+    ];
-+
-+  passthru.tests = {
-+    inherit (nixosTests) nsd;
-+  };
-+
 +  meta = {
-+    homepage = "https://www.nlnetlabs.nl";
-+    description = "Authoritative only, high performance, simple and open source name server";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
++    homepage = "http://untroubled.org/nullmailer/";
++    description = ''
++      A sendmail/qmail/etc replacement MTA for hosts which relay to a fixed set of smart relays.
++      It is designed to be simple to configure, secure, and easily extendable.
++    '';
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.all;
++    maintainers = [ ];
 +  };
 +})
-diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
+diff --git a/pkgs/servers/mail/nullmailer/default.nix b/pkgs/servers/mail/nullmailer/default.nix
 deleted file mode 100644
-index e0cbb46ff7e4..000000000000
---- a/pkgs/servers/dns/nsd/default.nix
+index bd5a7ae90918..000000000000
+--- a/pkgs/servers/mail/nullmailer/default.nix
 +++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
--  lib,
 -  stdenv,
 -  fetchurl,
--  libevent,
--  openssl,
--  pkg-config,
--  systemdMinimal,
--  nixosTests,
--  bind8Stats ? false,
--  checking ? false,
--  ipv6 ? true,
--  mmap ? false,
--  minimalResponses ? true,
--  nsec3 ? true,
--  ratelimit ? false,
--  recvmmsg ? false,
--  rootServer ? false,
--  rrtypes ? false,
--  zoneStats ? false,
--  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
--  configFile ? "/etc/nsd/nsd.conf",
+-  lib,
+-  tls ? true,
+-  gnutls ? null,
 -}:
 -
+-assert tls -> gnutls != null;
+-
 -stdenv.mkDerivation rec {
--  pname = "nsd";
--  version = "4.12.0";
+-
+-  version = "2.2";
+-  pname = "nullmailer";
 -
 -  src = fetchurl {
--    url = "https://www.nlnetlabs.nl/downloads/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-+ezCz3m6UFgPLfYpGO/EQAhMW/EQV9tEwZqpZDzUteg=";
+-    url = "https://untroubled.org/nullmailer/nullmailer-${version}.tar.gz";
+-    sha256 = "0md8cf90fl2yf3zh9njjy42a673v4j4ygyq95xg7fzkygdigm1lq";
 -  };
 -
--  prePatch = ''
--    substituteInPlace nsd-control-setup.sh.in --replace openssl ${openssl}/bin/openssl
--  '';
+-  buildInputs = lib.optional tls gnutls;
 -
--  nativeBuildInputs = lib.optionals withSystemd [
--    pkg-config
--  ];
--
--  buildInputs = [
--    libevent
--    openssl
+-  configureFlags = [
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
 -  ]
--  ++ lib.optionals withSystemd [
--    systemdMinimal
--  ];
+-  ++ lib.optional tls "--enable-tls";
+-
+-  installFlags = [ "DESTDIR=$(out)" ];
+-
+-  # We have to remove the ''var'' directory, since nix can't handle named pipes
+-  # and we can't use it in the store anyway. Same for ''etc''.
+-  # The second line is need, because the installer of nullmailer will copy its
+-  # own prepared version of ''etc'' and ''var'' and also uses the prefix path (configure phase)
+-  # for hardcoded absolute references to its own binary farm, e.g. sendmail binary is
+-  # calling nullmailer-inject binary. Since we can't configure inside the store of
+-  # the derivation we need both directories in the root, but don't want to put them there
+-  # during install, hence we have to fix mumbling inside the install directory.
+-  # This is kind of a hack, but the only way I know of, yet.
+-  postInstall = ''
+-    rm -rf $out/var/ $out/etc/
+-    mv $out/$out/* $out/
+-    rmdir $out/$out
+-  '';
 -
 -  enableParallelBuilding = true;
 -
--  configureFlags =
--    let
--      edf = c: o: if c then [ "--enable-${o}" ] else [ "--disable-${o}" ];
--    in
--    edf bind8Stats "bind8-stats"
--    ++ edf checking "checking"
--    ++ edf ipv6 "ipv6"
--    ++ edf mmap "mmap"
--    ++ edf minimalResponses "minimal-responses"
--    ++ edf nsec3 "nsec3"
--    ++ edf ratelimit "ratelimit"
--    ++ edf recvmmsg "recvmmsg"
--    ++ edf rootServer "root-server"
--    ++ edf rrtypes "draft-rrtypes"
--    ++ edf zoneStats "zone-stats"
--    ++ edf withSystemd "systemd"
--    ++ [
--      "--with-ssl=${openssl.dev}"
--      "--with-libevent=${libevent.dev}"
--      "--with-nsd_conf_file=${configFile}"
--      "--with-configdir=etc/nsd"
--    ];
--
--  patchPhase = ''
--    sed 's@$(INSTALL_DATA) nsd.conf.sample $(DESTDIR)$(nsdconfigfile).sample@@g' -i Makefile.in
--  '';
--
--  passthru.tests = {
--    inherit (nixosTests) nsd;
--  };
--
 -  meta = {
--    homepage = "https://www.nlnetlabs.nl";
--    description = "Authoritative only, high performance, simple and open source name server";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
+-    homepage = "http://untroubled.org/nullmailer/";
+-    description = ''
+-      A sendmail/qmail/etc replacement MTA for hosts which relay to a fixed set of smart relays.
+-      It is designed to be simple to configure, secure, and easily extendable.
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.all;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b0bec92c53e1..673e6810e21f 100644
+index 673e6810e21f..f047adde47b6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8337,8 +8337,6 @@ with pkgs;
-     ];
+@@ -9230,10 +9230,6 @@ with pkgs;
+     '';
    };
  
--  nsd = callPackage ../servers/dns/nsd (config.nsd or { });
+-  nullmailer = callPackage ../servers/mail/nullmailer {
+-    stdenv = gccStdenv;
+-  };
 -
-   nsdiff = perlPackages.nsdiff;
+   openmoji-color = callPackage ../data/fonts/openmoji { fontFormats = [ "glyf_colr_0" ]; };
  
-   openafs = callPackage ../servers/openafs/1.8 { };
+   openmoji-black = callPackage ../data/fonts/openmoji { fontFormats = [ "glyf" ]; };
