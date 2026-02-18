@@ -1,13 +1,13 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: pin rev for unstable grammars
-Date: Wed, 18 Feb 2026 09:54:44 +0000
-Message-ID: <491704.c3919810392@nixpkgs.nixlore.dev>
-In-Reply-To: <491704@nixpkgs.nixlore.dev>
-References: <491704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.publicsuffixlist: 1.0.2.20260214 -> 1.0.2.20260218
+Date: Wed, 18 Feb 2026 09:55:18 +0000
+Message-ID: <491686.c3919813564@nixpkgs.nixlore.dev>
+In-Reply-To: <491686@nixpkgs.nixlore.dev>
+References: <491686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491704#issuecomment-3919810392
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491686#issuecomment-3919813564
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491704`
-Commit: `bfab3b5870fe98129bd1d2d1d28fb4ca4b7a707a`
+Command: `nixpkgs-review pr 491686`
+Commit: `ff7826cbd6953f7da4427be2f4cb0650c1e93836`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 15 packages built:
 
-- diffsitter
-- python313Packages.tree-sitter-grammars.tree-sitter-quint
-- python313Packages.tree-sitter-grammars.tree-sitter-quint.dist
-- python314Packages.tree-sitter-grammars.tree-sitter-quint
-- python314Packages.tree-sitter-grammars.tree-sitter-quint.dist
-- tree-sitter-grammars.tree-sitter-quint
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- python314Packages.checkdmarc
+- python314Packages.checkdmarc.dist
+- python314Packages.publicsuffixlist
+- python314Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
