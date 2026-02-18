@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.fastapi-mail: 1.6.1 -> 1.6.2
-Date: Wed, 18 Feb 2026 09:57:52 +0000
-Message-ID: <491697.c3919827018@nixpkgs.nixlore.dev>
-In-Reply-To: <491697@nixpkgs.nixlore.dev>
-References: <491697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
+Date: Wed, 18 Feb 2026 09:57:54 +0000
+Message-ID: <491693.c3919827151@nixpkgs.nixlore.dev>
+In-Reply-To: <491693@nixpkgs.nixlore.dev>
+References: <491693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491697#issuecomment-3919827018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491693#issuecomment-3919827151
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491697`
-Commit: `44b2b4f4427adf0584a252731a82785f11da2e0d`
+Command: `nixpkgs-review pr 491693`
+Commit: `a6ae23622963b259d86770dcf15e09e2d03bc7ab`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 22 packages built:
 
-- python313Packages.fastapi-mail
-- python313Packages.fastapi-mail.dist
-- python314Packages.fastapi-mail
-- python314Packages.fastapi-mail.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-grafana
+- python313Packages.mypy-boto3-grafana.dist
+- python313Packages.mypy-boto3-rds
+- python313Packages.mypy-boto3-rds.dist
+- python313Packages.mypy-boto3-workspaces-web
+- python313Packages.mypy-boto3-workspaces-web.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-ec2.dist
+- python314Packages.mypy-boto3-grafana
+- python314Packages.mypy-boto3-grafana.dist
+- python314Packages.mypy-boto3-rds
+- python314Packages.mypy-boto3-rds.dist
+- python314Packages.mypy-boto3-workspaces-web
+- python314Packages.mypy-boto3-workspaces-web.dist
