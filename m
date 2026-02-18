@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.keyboard: 0.13.5-unstable-2023-01-31 -> 0.13.5
-Date: Wed, 18 Feb 2026 16:33:56 +0000
-Message-ID: <491804.patch.16135e4d8b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <491804@nixpkgs.nixlore.dev>
-References: <491804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyrna: init at v2.26.0
+Date: Wed, 18 Feb 2026 16:35:02 +0000
+Message-ID: <491786.rc2823296340@nixpkgs.nixlore.dev>
+In-Reply-To: <491786.patch.c6741eacf80e@nixpkgs.nixlore.dev>
+References: <491786@nixpkgs.nixlore.dev> <491786.patch.c6741eacf80e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491804/commits/16135e4d8b8e932357340a3f2717047f77f3b8be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491786#discussion_r2823296340
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keyboard/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ny/nyrna/package.nix b/pkgs/by-name/ny/nyrna/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  preBuild = ''
+> +    packageRun build_runner build --delete-conflicting-outputs
+> +  '';
+> +
+> +  meta = {
+> +    description = "Suspend games and applications.";
+> +    longDescription = ''
+> +      Similar to the suspend mode on consoles, easily suspend and resume your PC games with the push of a button.
 
-diff --git a/pkgs/development/python-modules/keyboard/default.nix b/pkgs/development/python-modules/keyboard/default.nix
-index 7d59269338c7..fe7a2d057602 100644
---- a/pkgs/development/python-modules/keyboard/default.nix
-+++ b/pkgs/development/python-modules/keyboard/default.nix
-@@ -9,7 +9,7 @@ buildPythonPackage {
-   pname = "keyboard";
-   # the commit tagged v0.13.5 on github actually has version 0.13.4,
-   # and fetchPypi reports 404 error; very strange!
--  version = "0.13.5-unstable-2023-01-31";
-+  version = "0.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "boppreh";
+too short
