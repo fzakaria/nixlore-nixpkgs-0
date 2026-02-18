@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azurehound: 2.9.1 -> 2.9.2
-Date: Wed, 18 Feb 2026 10:47:08 +0000
-Message-ID: <491729.patch.1263ba4aaa30@nixpkgs.nixlore.dev>
-In-Reply-To: <491729@nixpkgs.nixlore.dev>
-References: <491729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] inetutils: switch to finalAttrs
+Date: Wed, 18 Feb 2026 10:47:52 +0000
+Message-ID: <491660.c3920087395@nixpkgs.nixlore.dev>
+In-Reply-To: <491660@nixpkgs.nixlore.dev>
+References: <491660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491729/commits/1263ba4aaa3069885acdecec1bb59cce353df753
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491660#issuecomment-3920087395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azurehound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/az/azurehound/package.nix b/pkgs/by-name/az/azurehound/package.nix
-index a0248bb508ca..d1c532ad3f8c 100644
---- a/pkgs/by-name/az/azurehound/package.nix
-+++ b/pkgs/by-name/az/azurehound/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "azurehound";
--  version = "2.9.1";
-+  version = "2.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "SpecterOps";
-     repo = "AzureHound";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/ene4POMlqpSFixbD7uzubmOmI/IOPgJbzEQV2dq1gU=";
-+    hash = "sha256-bTg/XYPrV9+319e704Hmc4JdpvdiqNqY6XmCxogJbno=";
-   };
- 
-   vendorHash = "sha256-+iNFWKFNON4HX2mf4O29zAdElEkIGIx55Wi9MRtg1dg=";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-491660-to-release-25.11 origin/release-25.11
+cd .worktree/backport-491660-to-release-25.11
+git switch --create backport-491660-to-release-25.11
+git cherry-pick -x 04a4fd569a916a521252f0af5dddcdc6ff6e55c4
+```
