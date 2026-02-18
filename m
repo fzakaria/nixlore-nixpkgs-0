@@ -1,69 +1,70 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libkazv: 0.7.0 -> 0.8.0
-Date: Wed, 18 Feb 2026 17:45:19 +0000
-Message-ID: <491821.patch.c90ba77a1874@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kazv: 0.5.0 -> 0.6.0
+Date: Wed, 18 Feb 2026 17:45:20 +0000
+Message-ID: <491821.patch.6ddab94c8b27@nixpkgs.nixlore.dev>
 In-Reply-To: <491821@nixpkgs.nixlore.dev>
 References: <491821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491821/commits/c90ba77a1874cc37aea82f3fc4e38142944a6ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491821/commits/6ddab94c8b277fd84f59e888e73b3df906871911
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libkazv/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/ka/kazv/package.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/li/libkazv/package.nix b/pkgs/by-name/li/libkazv/package.nix
-index e17533314b4c..80deb93ca028 100644
---- a/pkgs/by-name/li/libkazv/package.nix
-+++ b/pkgs/by-name/li/libkazv/package.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/by-name/ka/kazv/package.nix b/pkgs/by-name/ka/kazv/package.nix
+index bdb82fadac73..c993bb727046 100644
+--- a/pkgs/by-name/ka/kazv/package.nix
++++ b/pkgs/by-name/ka/kazv/package.nix
+@@ -1,18 +1,16 @@
  {
    lib,
    stdenv,
 -  fetchFromGitLab,
 +  fetchgit,
    boost,
-   catch2_3,
    cmake,
-@@ -12,21 +12,20 @@
-   libhttpserver,
-   libmicrohttpd,
+   cmark,
+   cryptopp,
+-  extra-cmake-modules,
+   immer,
+   kdePackages,
+   lager,
+   libkazv,
    nlohmann_json,
 -  olm,
-+  vodozemac-bindings-cpp,
    pkg-config,
+   qt6,
    zug,
- }:
+@@ -20,14 +18,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libkazv";
--  version = "0.7.0";
-+  version = "0.8.0";
+   pname = "kazv";
+-  version = "0.5.0";
++  version = "0.6.0";
  
 -  src = fetchFromGitLab {
 -    domain = "lily-is.land";
 -    owner = "kazv";
--    repo = "libkazv";
-+  # Heavily mirrored. Click "Clone" at https://iron.lily-is.land/diffusion/L/ to see all mirrors
+-    repo = "kazv";
++  # Heavily mirrored. Click "Clone" at https://iron.lily-is.land/diffusion/K/ to see all mirrors
 +  src = fetchgit {
-+    url = "https://iron.lily-is.land/diffusion/L/libkazv.git";
++    url = "https://iron.lily-is.land/diffusion/K/kazv.git";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-bKujiuAR5otF7nc/BdVWVaEW9fSxdh2bcAgsQ5UO1Aw=";
-+    hash = "sha256-rXQLbYPmD9UH0iXXqrAQSPF3KgIvjEyZ/97Q+/tl9Ec=";
+-    hash = "sha256-WBS7TJJw0t57V4+NxsG8V8q4UKQXB8kRpWocvNy1Eto=";
++    hash = "sha256-7o6xUt/cryOg71/R33VBGpubskqlm9eYGSTyoGderDA=";
    };
  
    nativeBuildInputs = [
-@@ -42,8 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libcpr_1_10_5
-     libhttpserver
-     libmicrohttpd
--    olm
+@@ -49,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
+     lager
+     libkazv
      nlohmann_json
-+    vodozemac-bindings-cpp
-     zug
-   ];
- 
+-    olm
+     qt6.qtbase
+     qt6.qtimageformats
+     qt6.qtmultimedia
