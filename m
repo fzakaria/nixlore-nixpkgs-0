@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.torch*: move env variables into env for structuredAttrs
-Date: Wed, 18 Feb 2026 22:35:49 +0000
-Message-ID: <491399.rc2824785201@nixpkgs.nixlore.dev>
-In-Reply-To: <491399.patch.fd14d2094fe3@nixpkgs.nixlore.dev>
-References: <491399@nixpkgs.nixlore.dev> <491399.patch.fd14d2094fe3@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 22:36:04 +0000
+Message-ID: <491399.rc2824785945@nixpkgs.nixlore.dev>
+In-Reply-To: <491399.rc2824785201@nixpkgs.nixlore.dev>
+References: <491399@nixpkgs.nixlore.dev> <491399.rc2824785201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491399#discussion_r2824785201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491399#discussion_r2824785945
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,17 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  USE_DISTRIBUTED = setBool true;
 > +  env = rec {
 
-Prefer using
-```nix
-env = {
-  FOO = 42;
-  BAR = finalAttrs.env.FOO;
-};
-```
-or
-```nix
-env = lib.fix (self: {
-  FOO = 42;
-  BAR = self.FOO;
-});
-over `rec`.
+Thanks for the contribution ofc ;)
