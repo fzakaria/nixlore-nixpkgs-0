@@ -1,15 +1,22 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "aurelivia" <aurelivia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: add update script for r-ryantm
-Date: Sat, 14 Feb 2026 23:16:21 +0000
-Message-ID: <475512.merged.1771110981@nixpkgs.nixlore.dev>
-In-Reply-To: <475512@nixpkgs.nixlore.dev>
-References: <475512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
+Date: Wed, 18 Feb 2026 20:34:39 +0000
+Message-ID: <475318.c3923079235@nixpkgs.nixlore.dev>
+In-Reply-To: <475318@nixpkgs.nixlore.dev>
+References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3923079235
+X-GitHub-Login: aurelivia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5460a3f3451fb6cdf10ef6aa1152d2930d6aec32.
+Hey @Hythera, as we are using the same build script for Waterfox at the moment, I'm curious: Is WebGPU is working for you? I have two machines, one Nvidia and one AMD, and on both of them, I get the following error with Waterfox:
+```
+[GFX1-]: glxtest: libpci missing
+[GFX1-]: glxtest: libEGL missing
+[GFX1-]: glxtest: EGL test failed
+[GFX1-]: No GPUs detected via PCI
+```
+whereas I have tried my same set of preferences/env/etc. on both firefox unwrapped, firefox bin, and librewolf, and none of them experience this. I also don't see anything of the sort reported as an issue at Waterfox, so I'm wondering if this might be a build issue of some sort, or whether I should maybe open something upstream.
