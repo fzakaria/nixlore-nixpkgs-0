@@ -1,46 +1,38 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "Soham S Gumaste" <sg@sohamg.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update hare to 0.26.0
-Date: Wed, 18 Feb 2026 03:17:22 +0000
-Message-ID: <491596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkg/harec: Update to 0.26.0
+Date: Wed, 18 Feb 2026 03:17:23 +0000
+Message-ID: <491596.patch.095e75de70b4@nixpkgs.nixlore.dev>
+In-Reply-To: <491596@nixpkgs.nixlore.dev>
+References: <491596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491596/commits/095e75de70b4866c39b75d1d0a784b3f7f611dd7
 X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bumped the source to 0.26.0 and replicated the same patching/nix-specific changes as before.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491596
-base-commit: 87444bffa0f63d365a573fd54b9784cdb8c41c07
+ pkgs/by-name/ha/harec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/harec/package.nix b/pkgs/by-name/ha/harec/package.nix
+index 046bef8274a5..49aa43738e78 100644
+--- a/pkgs/by-name/ha/harec/package.nix
++++ b/pkgs/by-name/ha/harec/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "harec";
+-  version = "0.24.2";
++  version = "0.26.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "harec";
+     rev = finalAttrs.version;
+-    hash = "sha256-YCUBdPYr/44stW9k54QoUEhNkti6ULJkVBphx7xhmKo=";
++    hash = "sha256-azj37C+Uw8wqy0lf3g/kB353iufY6P7Rf20aLCRp9a8=";
+   };
+ 
+   nativeBuildInputs = [ qbe ];
