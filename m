@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-02-09 -> 0-unstable-2026-02-17
-Date: Wed, 18 Feb 2026 22:17:54 +0000
-Message-ID: <491876.c3923503370@nixpkgs.nixlore.dev>
-In-Reply-To: <491876@nixpkgs.nixlore.dev>
-References: <491876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auth0-cli: 1.27.0 -> 1.27.2
+Date: Wed, 18 Feb 2026 22:18:15 +0000
+Message-ID: <491731.merged.1771453095@nixpkgs.nixlore.dev>
+In-Reply-To: <491731@nixpkgs.nixlore.dev>
+References: <491731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491876#issuecomment-3923503370
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491731
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-491876-to-release-25.11 origin/release-25.11
-cd .worktree/backport-491876-to-release-25.11
-git switch --create backport-491876-to-release-25.11
-git cherry-pick -x dcff759d59bd942ab14fd5600a7b1769e6d639d5
-```
+Merged into master as 93c6c4a75fafd814906e698ed9b4fcfb38389e30.
