@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/68] prometheus-redis-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:32 +0000
-Message-ID: <491874.patch.1e862fd918df@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/68] prometheus-rabbitmq-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:33 +0000
+Message-ID: <491874.patch.6e407295d117@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/1e862fd918df743709231ade767ebbe642d3d798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/6e407295d117e5dc2fde3dc706c78e877d247a68
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,172 +14,110 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-redis-exporter/package.nix  | 69 +++++++++++++++++++
- .../monitoring/prometheus/redis-exporter.nix  | 69 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 69 insertions(+), 70 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-redis-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/redis-exporter.nix
+ .../prometheus-rabbitmq-exporter/package.nix  | 37 +++++++++++++++++++
+ .../prometheus/rabbitmq-exporter.nix          | 37 -------------------
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 37 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-rabbitmq-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-redis-exporter/package.nix b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-rabbitmq-exporter/package.nix b/pkgs/by-name/pr/prometheus-rabbitmq-exporter/package.nix
 new file mode 100644
-index 000000000000..927dffaeba4b
+index 000000000000..e0a02611f5eb
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/by-name/pr/prometheus-rabbitmq-exporter/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
-+  nixosTests,
-+
-+  # Test dependencies
-+  redisTestHook,
 +}:
 +
 +buildGoModule rec {
-+  pname = "redis_exporter";
-+  version = "1.81.0";
++  pname = "rabbitmq_exporter";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "oliver006";
-+    repo = "redis_exporter";
-+    rev = "v${version}";
-+    sha256 = "sha256-liczKP4WlG2jGaKGJGoRSi6JKQ0Z6b8RENQHivaTXfY=";
++    owner = "kbudde";
++    repo = "rabbitmq_exporter";
++    tag = "v${version}";
++    hash = "sha256-A6pBhfH+BK+0QQUl7H1y7TLd5hSaSyGCvR4Br/3DaN4=";
 +  };
 +
-+  vendorHash = "sha256-+Adb5fXQSNccVKWtJsLiyPShCdv600vrca0UAOuThyA=";
++  vendorHash = "sha256-O/3y3FwFp4gUFN8OmVeoHU6yJZYng7rU9VeDcCwWayI=";
 +
 +  ldflags = [
-+    "-X main.BuildVersion=${version}"
-+    "-X main.BuildCommitSha=unknown"
-+    "-X main.BuildDate=unknown"
++    "-s"
++    "-w"
 +  ];
 +
-+  nativeCheckInputs = [
-+    redisTestHook
++  checkFlags = [
++    # Disable flaky tests on Darwin
++    "-skip=TestWholeApp|TestExporter"
 +  ];
-+
-+  preCheck = ''
-+    export TEST_REDIS_URI="redis://localhost:6379"
-+  '';
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        "TestLatencySpike" # timing-sensitive
-+
-+        # The following tests require ad-hoc generated TLS certificates in the source dir.
-+        # This is not possible in the read-only Nix store.
-+        "TestCreateClientTLSConfig"
-+        "TestValkeyTLSScheme"
-+        "TestCreateServerTLSConfig"
-+        "TestGetServerCertificateFunc"
-+        "TestGetConfigForClientFunc"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) redis; };
 +
 +  meta = {
-+    description = "Prometheus exporter for Redis metrics";
-+    mainProgram = "redis_exporter";
-+    homepage = "https://github.com/oliver006/redis_exporter";
++    description = "Prometheus exporter for RabbitMQ";
++    mainProgram = "rabbitmq_exporter";
++    homepage = "https://github.com/kbudde/rabbitmq_exporter";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      eskytthe
-+      srhb
-+      ma27
-+    ];
++    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix b/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
 deleted file mode 100644
-index 927dffaeba4b..000000000000
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
+index e0a02611f5eb..000000000000
+--- a/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
+@@ -1,37 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
--  nixosTests,
--
--  # Test dependencies
--  redisTestHook,
 -}:
 -
 -buildGoModule rec {
--  pname = "redis_exporter";
--  version = "1.81.0";
+-  pname = "rabbitmq_exporter";
+-  version = "1.0.0";
 -
 -  src = fetchFromGitHub {
--    owner = "oliver006";
--    repo = "redis_exporter";
--    rev = "v${version}";
--    sha256 = "sha256-liczKP4WlG2jGaKGJGoRSi6JKQ0Z6b8RENQHivaTXfY=";
+-    owner = "kbudde";
+-    repo = "rabbitmq_exporter";
+-    tag = "v${version}";
+-    hash = "sha256-A6pBhfH+BK+0QQUl7H1y7TLd5hSaSyGCvR4Br/3DaN4=";
 -  };
 -
--  vendorHash = "sha256-+Adb5fXQSNccVKWtJsLiyPShCdv600vrca0UAOuThyA=";
+-  vendorHash = "sha256-O/3y3FwFp4gUFN8OmVeoHU6yJZYng7rU9VeDcCwWayI=";
 -
 -  ldflags = [
--    "-X main.BuildVersion=${version}"
--    "-X main.BuildCommitSha=unknown"
--    "-X main.BuildDate=unknown"
+-    "-s"
+-    "-w"
 -  ];
 -
--  nativeCheckInputs = [
--    redisTestHook
+-  checkFlags = [
+-    # Disable flaky tests on Darwin
+-    "-skip=TestWholeApp|TestExporter"
 -  ];
--
--  preCheck = ''
--    export TEST_REDIS_URI="redis://localhost:6379"
--  '';
--
--  __darwinAllowLocalNetworking = true;
--
--  checkFlags =
--    let
--      skippedTests = [
--        "TestLatencySpike" # timing-sensitive
--
--        # The following tests require ad-hoc generated TLS certificates in the source dir.
--        # This is not possible in the read-only Nix store.
--        "TestCreateClientTLSConfig"
--        "TestValkeyTLSScheme"
--        "TestCreateServerTLSConfig"
--        "TestGetServerCertificateFunc"
--        "TestGetConfigForClientFunc"
--      ];
--    in
--    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
--
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) redis; };
 -
 -  meta = {
--    description = "Prometheus exporter for Redis metrics";
--    mainProgram = "redis_exporter";
--    homepage = "https://github.com/oliver006/redis_exporter";
+-    description = "Prometheus exporter for RabbitMQ";
+-    mainProgram = "rabbitmq_exporter";
+-    homepage = "https://github.com/kbudde/rabbitmq_exporter";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      eskytthe
--      srhb
--      ma27
--    ];
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33a37f4e8db1..c3d568fbcfec 100644
+index c3d568fbcfec..99bb5b6a08c1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,7 +8524,6 @@ with pkgs;
+@@ -8524,9 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
-   prometheus-rabbitmq-exporter =
-     callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix
-       { };
+-  prometheus-rabbitmq-exporter =
+-    callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix
+-      { };
+   prometheus-rtl_433-exporter = callPackage ../servers/monitoring/prometheus/rtl_433-exporter.nix { };
+   prometheus-sabnzbd-exporter = callPackage ../servers/monitoring/prometheus/sabnzbd-exporter.nix { };
+   prometheus-sachet = callPackage ../servers/monitoring/prometheus/sachet.nix { };
