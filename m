@@ -1,17 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixVersions.git:_2.34pre20251217_=E2=86=92_2.34?= =?utf-8?q?pre20260217?=
-Date: Wed, 18 Feb 2026 17:51:34 +0000
-Message-ID: <491822.r3821373232@nixpkgs.nixlore.dev>
-In-Reply-To: <491822@nixpkgs.nixlore.dev>
-References: <491822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fmodstudio: init at 2.03.14
+Date: Wed, 18 Feb 2026 17:54:49 +0000
+Message-ID: <491823.c3922300527@nixpkgs.nixlore.dev>
+In-Reply-To: <491823@nixpkgs.nixlore.dev>
+References: <491823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491822#pullrequestreview-3821373232
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491823#issuecomment-3922300527
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491823`
+Commit: `f0259c3a43f9a071b82da9f08cee0c02946f3ea1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fmodstudio
+- icu56
+- icu56.dev
