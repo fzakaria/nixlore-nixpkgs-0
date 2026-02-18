@@ -1,17 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: use log levels
-Date: Wed, 18 Feb 2026 11:45:04 +0000
-Message-ID: <491742.r3819408636@nixpkgs.nixlore.dev>
-In-Reply-To: <491742@nixpkgs.nixlore.dev>
-References: <491742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] avogadro2: 1.102.1 -> 1.103.0
+Date: Wed, 18 Feb 2026 11:46:38 +0000
+Message-ID: <491734.rc2821894021@nixpkgs.nixlore.dev>
+In-Reply-To: <491734.patch.862770f386b1@nixpkgs.nixlore.dev>
+References: <491734@nixpkgs.nixlore.dev> <491734.patch.862770f386b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491742#pullrequestreview-3819408636
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734#discussion_r2821894021
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2693,7 +2693,7 @@ with pkgs;
+>  
+>    jl = haskellPackages.jl;
+>  
+> -  jkqtplotter = libsForQt5.callPackage ../development/libraries/jkqtplotter { };
+> +  jkqtplotter = callPackage ../development/libraries/jkqtplotter { };
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+I haven't followed the change to Qt6, but shouldn't this be: `qt6Packages.callPackage`?
