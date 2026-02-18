@@ -1,47 +1,60 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "Jonas Franke" <info@jonasfranke.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valdi: add update script
-Date: Wed, 18 Feb 2026 11:00:29 +0000
-Message-ID: <491733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valdi: add update script
+Date: Wed, 18 Feb 2026 11:00:30 +0000
+Message-ID: <491733.patch.83309ad2de60@nixpkgs.nixlore.dev>
+In-Reply-To: <491733@nixpkgs.nixlore.dev>
+References: <491733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491733/commits/83309ad2de604373666ca2811472b6cb6da2eb5e
 X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-This creates an update script for automated updates.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491733
-base-commit: a8ab436da19d9248c6d635119ae3e7875f1fd65c
+ pkgs/by-name/va/valdi/package.nix |  2 ++
+ pkgs/by-name/va/valdi/update.sh   | 21 +++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100755 pkgs/by-name/va/valdi/update.sh
+
+diff --git a/pkgs/by-name/va/valdi/package.nix b/pkgs/by-name/va/valdi/package.nix
+index d36d6d38e127..b240499cea1a 100644
+--- a/pkgs/by-name/va/valdi/package.nix
++++ b/pkgs/by-name/va/valdi/package.nix
+@@ -15,6 +15,8 @@ buildNpmPackage rec {
+     hash = "sha256-B0j4R07M9/nTf0RxnKEfv84B5Xh41cWLz9VgV9O4+VA=";
+   };
+ 
++  passthru.updateScript = ./update.sh;
++
+   sourceRoot = "${src.name}/npm_modules/cli";
+ 
+   npmDepsHash = "sha256-LGgyMdhDQ4UwdtENZT/89yiQawn8SxKdth/p7evDAgk=";
+diff --git a/pkgs/by-name/va/valdi/update.sh b/pkgs/by-name/va/valdi/update.sh
+new file mode 100755
+index 000000000000..0f48b3a7f47b
+--- /dev/null
++++ b/pkgs/by-name/va/valdi/update.sh
+@@ -0,0 +1,21 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p curl jq common-updater-scripts prefetch-npm-deps
++
++set -eu -o pipefail
++
++owner=snapchat
++repo=valdi
++path=npm_modules/cli
++pkg_file=./pkgs/by-name/va/valdi/package.nix
++
++api_url_latest="https://api.github.com/repos/$owner/$repo/commits?path=$path&per_page=1"
++json_latest=$(curl -sSfL -H "Accept: application/vnd.github+json" ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "$api_url_latest")
++latest_rev=$(printf '%s' "$json_latest" | jq -r '.[0].sha')
++
++version=$(curl -sSfL "https://raw.githubusercontent.com/$owner/$repo/$latest_rev/$path/package.json" | jq -r .version)
++
++update-source-version valdi "$version" --rev="$latest_rev"
++
++deps_hash=$(prefetch-npm-deps <(curl -sSfL "https://raw.githubusercontent.com/$owner/$repo/$latest_rev/$path/package-lock.json"))
++
++sed -i "s|npmDepsHash = \".*\";|npmDepsHash = \"$deps_hash\";|" "$pkg_file"
