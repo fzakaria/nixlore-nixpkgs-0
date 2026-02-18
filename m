@@ -1,19 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] systemd: drop most patches
-Date: Wed, 18 Feb 2026 16:35:34 +0000
-Message-ID: <488508.rc2823299182@nixpkgs.nixlore.dev>
-In-Reply-To: <488508.rc2781791855@nixpkgs.nixlore.dev>
-References: <488508@nixpkgs.nixlore.dev> <488508.rc2781791855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.11.4 -> 4.8.14.1
+Date: Wed, 18 Feb 2026 16:36:11 +0000
+Message-ID: <488067.c3921854938@nixpkgs.nixlore.dev>
+In-Reply-To: <488067@nixpkgs.nixlore.dev>
+References: <488067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2823299182
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488067#issuecomment-3921854938
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch b/pkgs/os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch
-> @@ -1,105 +0,0 @@
-> -From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-
-Please review: https://github.com/NixOS/nixpkgs/pull/491802
+It's possible that Qt's system cache has some effect on the build, but I can't even imagine how that's possible.
