@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/68] prometheus-pve-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:31 +0000
-Message-ID: <491874.patch.0c81312850c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/68] prometheus-redis-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:32 +0000
+Message-ID: <491874.patch.1e862fd918df@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/0c81312850c8492a8c12ae9dd0d359f047c65fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/1e862fd918df743709231ade767ebbe642d3d798
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,120 +14,172 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-pve-exporter/package.nix    | 43 +++++++++++++++++++
- .../monitoring/prometheus/pve-exporter.nix    | 43 -------------------
+ .../pr/prometheus-redis-exporter/package.nix  | 69 +++++++++++++++++++
+ .../monitoring/prometheus/redis-exporter.nix  | 69 -------------------
  pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 43 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-pve-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/pve-exporter.nix
+ 3 files changed, 69 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-redis-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/redis-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-pve-exporter/package.nix b/pkgs/by-name/pr/prometheus-pve-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-redis-exporter/package.nix b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
 new file mode 100644
-index 000000000000..2babdac3d4ea
+index 000000000000..927dffaeba4b
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-pve-exporter/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
-+  python3,
-+  fetchPypi,
++  buildGoModule,
++  fetchFromGitHub,
 +  nixosTests,
++
++  # Test dependencies
++  redisTestHook,
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "prometheus_pve_exporter";
-+  version = "3.8.1";
-+  format = "setuptools";
++buildGoModule rec {
++  pname = "redis_exporter";
++  version = "1.81.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-aETUp6ygYvaa9BEFuT1fiQGgdJrslBkQHOMOrcr2Bgc=";
++  src = fetchFromGitHub {
++    owner = "oliver006";
++    repo = "redis_exporter";
++    rev = "v${version}";
++    sha256 = "sha256-liczKP4WlG2jGaKGJGoRSi6JKQ0Z6b8RENQHivaTXfY=";
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    prometheus-client
-+    proxmoxer
-+    pyyaml
-+    requests
-+    werkzeug
-+    gunicorn
-+    wrapt
++  vendorHash = "sha256-+Adb5fXQSNccVKWtJsLiyPShCdv600vrca0UAOuThyA=";
++
++  ldflags = [
++    "-X main.BuildVersion=${version}"
++    "-X main.BuildCommitSha=unknown"
++    "-X main.BuildDate=unknown"
 +  ];
 +
-+  doCheck = false;
++  nativeCheckInputs = [
++    redisTestHook
++  ];
 +
-+  pythonImportsCheck = [ "pve_exporter" ];
++  preCheck = ''
++    export TEST_REDIS_URI="redis://localhost:6379"
++  '';
 +
-+  passthru.tests = {
-+    inherit (nixosTests.prometheus-exporters) pve;
-+  };
++  __darwinAllowLocalNetworking = true;
++
++  checkFlags =
++    let
++      skippedTests = [
++        "TestLatencySpike" # timing-sensitive
++
++        # The following tests require ad-hoc generated TLS certificates in the source dir.
++        # This is not possible in the read-only Nix store.
++        "TestCreateClientTLSConfig"
++        "TestValkeyTLSScheme"
++        "TestCreateServerTLSConfig"
++        "TestGetServerCertificateFunc"
++        "TestGetConfigForClientFunc"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) redis; };
 +
 +  meta = {
-+    description = "Exposes information gathered from Proxmox VE cluster for use by the Prometheus monitoring system";
-+    mainProgram = "pve_exporter";
-+    homepage = "https://github.com/prometheus-pve/prometheus-pve-exporter";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nukaduka ];
++    description = "Prometheus exporter for Redis metrics";
++    mainProgram = "redis_exporter";
++    homepage = "https://github.com/oliver006/redis_exporter";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      eskytthe
++      srhb
++      ma27
++    ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/pve-exporter.nix b/pkgs/servers/monitoring/prometheus/pve-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
 deleted file mode 100644
-index 2babdac3d4ea..000000000000
---- a/pkgs/servers/monitoring/prometheus/pve-exporter.nix
+index 927dffaeba4b..000000000000
+--- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,69 +0,0 @@
 -{
 -  lib,
--  python3,
--  fetchPypi,
+-  buildGoModule,
+-  fetchFromGitHub,
 -  nixosTests,
+-
+-  # Test dependencies
+-  redisTestHook,
 -}:
 -
--python3.pkgs.buildPythonApplication rec {
--  pname = "prometheus_pve_exporter";
--  version = "3.8.1";
--  format = "setuptools";
+-buildGoModule rec {
+-  pname = "redis_exporter";
+-  version = "1.81.0";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-aETUp6ygYvaa9BEFuT1fiQGgdJrslBkQHOMOrcr2Bgc=";
+-  src = fetchFromGitHub {
+-    owner = "oliver006";
+-    repo = "redis_exporter";
+-    rev = "v${version}";
+-    sha256 = "sha256-liczKP4WlG2jGaKGJGoRSi6JKQ0Z6b8RENQHivaTXfY=";
 -  };
 -
--  propagatedBuildInputs = with python3.pkgs; [
--    prometheus-client
--    proxmoxer
--    pyyaml
--    requests
--    werkzeug
--    gunicorn
--    wrapt
+-  vendorHash = "sha256-+Adb5fXQSNccVKWtJsLiyPShCdv600vrca0UAOuThyA=";
+-
+-  ldflags = [
+-    "-X main.BuildVersion=${version}"
+-    "-X main.BuildCommitSha=unknown"
+-    "-X main.BuildDate=unknown"
 -  ];
 -
--  doCheck = false;
+-  nativeCheckInputs = [
+-    redisTestHook
+-  ];
 -
--  pythonImportsCheck = [ "pve_exporter" ];
+-  preCheck = ''
+-    export TEST_REDIS_URI="redis://localhost:6379"
+-  '';
 -
--  passthru.tests = {
--    inherit (nixosTests.prometheus-exporters) pve;
--  };
+-  __darwinAllowLocalNetworking = true;
+-
+-  checkFlags =
+-    let
+-      skippedTests = [
+-        "TestLatencySpike" # timing-sensitive
+-
+-        # The following tests require ad-hoc generated TLS certificates in the source dir.
+-        # This is not possible in the read-only Nix store.
+-        "TestCreateClientTLSConfig"
+-        "TestValkeyTLSScheme"
+-        "TestCreateServerTLSConfig"
+-        "TestGetServerCertificateFunc"
+-        "TestGetConfigForClientFunc"
+-      ];
+-    in
+-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+-
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) redis; };
 -
 -  meta = {
--    description = "Exposes information gathered from Proxmox VE cluster for use by the Prometheus monitoring system";
--    mainProgram = "pve_exporter";
--    homepage = "https://github.com/prometheus-pve/prometheus-pve-exporter";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ nukaduka ];
+-    description = "Prometheus exporter for Redis metrics";
+-    mainProgram = "redis_exporter";
+-    homepage = "https://github.com/oliver006/redis_exporter";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      eskytthe
+-      srhb
+-      ma27
+-    ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad51a04879be..33a37f4e8db1 100644
+index 33a37f4e8db1..c3d568fbcfec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-pve-exporter = callPackage ../servers/monitoring/prometheus/pve-exporter.nix { };
-   prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
+-  prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
    prometheus-rabbitmq-exporter =
      callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix
+       { };
