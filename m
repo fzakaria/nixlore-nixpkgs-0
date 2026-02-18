@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] koboredux,koboredux-free: fix build with CMake 4
-Date: Wed, 18 Feb 2026 10:13:01 +0000
-Message-ID: <491716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koboredux,koboredux-free: fix build with CMake 4
+Date: Wed, 18 Feb 2026 10:13:02 +0000
+Message-ID: <491716.patch.d773d1e11e5f@nixpkgs.nixlore.dev>
+In-Reply-To: <491716@nixpkgs.nixlore.dev>
+References: <491716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491716/commits/d773d1e11e5fb013171dc7e2fc320a754a927c16
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473615.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8bf1d83d23a23bb8ccb9e06d1bc678bd75bc6757)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491716
-base-commit: 00c65b1b0f67281d15ae0f8ccaecd8f0a4187dae
+ pkgs/by-name/ko/koboredux/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ko/koboredux/package.nix b/pkgs/by-name/ko/koboredux/package.nix
+index e51cf8a042e9..9a3b968787bc 100644
+--- a/pkgs/by-name/ko/koboredux/package.nix
++++ b/pkgs/by-name/ko/koboredux/package.nix
+@@ -65,7 +65,14 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  postPatch = optionalString useProprietaryAssets ''
++  postPatch = ''
++    # CMake 4 support
++    # https://github.com/olofson/koboredux/pull/562
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'cmake_minimum_required(VERSION 2.8)' \
++      'cmake_minimum_required(VERSION 2.8...4.1)'
++  ''
++  + optionalString useProprietaryAssets ''
+     cp -r ../koboredux-${version}-Linux/sfx/redux data/sfx/
+     cp -r ../koboredux-${version}-Linux/gfx/redux data/gfx/
+     cp -r ../koboredux-${version}-Linux/gfx/redux_fullscreen data/gfx/
