@@ -1,32 +1,48 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msp430Newlib: set pname and version
-Date: Wed, 18 Feb 2026 09:39:52 +0000
-Message-ID: <491701.patch.1e3884e7a0af@nixpkgs.nixlore.dev>
-In-Reply-To: <491701@nixpkgs.nixlore.dev>
-References: <491701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mueval: set pname and version
+Date: Wed, 18 Feb 2026 09:40:42 +0000
+Message-ID: <491702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491701/commits/1e3884e7a0af2be5f88121cb95ee8fef92a26ae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491702
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/msp430/newlib.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+#485742
 
-diff --git a/pkgs/development/misc/msp430/newlib.nix b/pkgs/development/misc/msp430/newlib.nix
-index b7a88a99de17..7c8b761585e2 100644
---- a/pkgs/development/misc/msp430/newlib.nix
-+++ b/pkgs/development/misc/msp430/newlib.nix
-@@ -6,7 +6,8 @@
- }:
- 
- stdenvNoCC.mkDerivation {
--  name = "msp430-${newlib.name}";
-+  pname = "msp430-${newlib.pname}";
-+  inherit (newlib) version;
-   inherit newlib;
-   inherit msp430GccSupport;
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491702
+base-commit: 6279fa2b18228f3d03ebe1a3ee5a8c443794e61e
