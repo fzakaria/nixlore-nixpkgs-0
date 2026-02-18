@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-aiobotocore: 3.1.2 -> 3.1.3
-Date: Wed, 18 Feb 2026 18:53:09 +0000
-Message-ID: <491838.patch.816f0f0d08a0@nixpkgs.nixlore.dev>
-In-Reply-To: <491838@nixpkgs.nixlore.dev>
-References: <491838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spacy: replace typer-slim with typer
+Date: Wed, 18 Feb 2026 18:55:53 +0000
+Message-ID: <491832.c3922580657@nixpkgs.nixlore.dev>
+In-Reply-To: <491832@nixpkgs.nixlore.dev>
+References: <491832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491838/commits/816f0f0d08a0daa24afeb5dc4778e4b634334dba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491832#issuecomment-3922580657
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-aiobotocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-aiobotocore/default.nix b/pkgs/development/python-modules/types-aiobotocore/default.nix
-index c4b1302c8216..9b9c22767be0 100644
---- a/pkgs/development/python-modules/types-aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/types-aiobotocore/default.nix
-@@ -371,13 +371,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-aiobotocore";
--  version = "3.1.2";
-+  version = "3.1.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_aiobotocore";
-     inherit (finalAttrs) version;
--    hash = "sha256-gsGbtvpNcMymvv/MSa5fKJkMkXjtX9PvPIbWnwYu58I=";
-+    hash = "sha256-4Zs7kdnaRsxftMCunlGm8C4WhgjbhMu8vCajxBnPOGo=";
-   };
- 
-   build-system = [ setuptools ];
+It looks like docling-core will need its typer dependency relaxed:
+```
+error: Cannot build '/nix/store/jkgrjsmzgy1lny1b4nb2rsbxk5m10vji-python3.13-docling-core-2.64.0.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/i7f5yq4wg4xgr948nfshhypgfxm4r455-python3.13-docling-core-2.64.0
+         /nix/store/mgq0h5m6qjpx8fk3jq70r3qn602wy4yh-python3.13-docling-core-2.64.0-dist
+       Last 25 log lines:
+       > adding 'docling_core/utils/alias.py'
+       > adding 'docling_core/utils/file.py'
+       > adding 'docling_core/utils/generate_docs.py'
+       > adding 'docling_core/utils/generate_jsonschema.py'
+       > adding 'docling_core/utils/legacy.py'
+       > adding 'docling_core/utils/validate.py'
+       > adding 'docling_core/utils/validators.py'
+       > adding 'docling_core-2.64.0.dist-info/licenses/LICENSE'
+       > adding 'docling_core-2.64.0.dist-info/METADATA'
+       > adding 'docling_core-2.64.0.dist-info/WHEEL'
+       > adding 'docling_core-2.64.0.dist-info/entry_points.txt'
+       > adding 'docling_core-2.64.0.dist-info/top_level.txt'
+       > adding 'docling_core-2.64.0.dist-info/RECORD'
+       > removing build/bdist.linux-x86_64/wheel
+       > Successfully built docling_core-2.64.0-py3-none-any.whl
+       > Finished creating a wheel...
+       > /build/source/dist /build/source
+       > Unpacking to: unpacked/docling_core-2.64.0...OK
+       > Repacking wheel as ./docling_core-2.64.0-py3-none-any.whl...OK
+       > /build/source
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for docling_core-2.64.0-py3-none-any.whl
+       >   - typer<0.22.0,>=0.12.5 not satisfied by version 0.24.0
+       For full logs, run:
+         nix log /nix/store/jkgrjsmzgy1lny1b4nb2rsbxk5m10vji-python3.13-docling-core-2.64.0.drv
+```
