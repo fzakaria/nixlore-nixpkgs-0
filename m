@@ -1,22 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spideroak: 7.5.0 -> 7.5.2
-Date: Wed, 18 Feb 2026 20:56:51 +0000
-Message-ID: <486024.rc2824417769@nixpkgs.nixlore.dev>
-In-Reply-To: <486024.patch.549dfae91415@nixpkgs.nixlore.dev>
-References: <486024@nixpkgs.nixlore.dev> <486024.patch.549dfae91415@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Wed, 18 Feb 2026 21:00:37 +0000
+Message-ID: <485742.c3923194356@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486024#discussion_r2824417769
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3923194356
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spideroak/package.nix b/pkgs/by-name/sp/spideroak/package.nix
-
-```suggestion
-name = "SpiderOakONE-${version}-x86_64-1.tgz";
-url = "https://spideroak-releases.s3.us-east-2.amazonaws.com/SpiderOakONE-${version}-x86_64-1.tgz";
-```
-
-URL should also be updated.
+In https://github.com/NixOS/nixpkgs/pull/481724 setting the `version` attribute made the package unusable. I don't know enough about dotnet to diagnose this.
