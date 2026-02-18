@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/68] prometheus-kea-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:11 +0000
-Message-ID: <491874.patch.766e824a4320@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/68] prometheus-keylight-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:12 +0000
+Message-ID: <491874.patch.5a3498f07ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/766e824a4320b09ec7bc3f4b50ca8ec7a1b8c65e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/5a3498f07ab99e02df8a26562997ef63c36f3932
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,126 +14,96 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-kea-exporter/package.nix    | 46 +++++++++++++++++++
- .../monitoring/prometheus/kea-exporter.nix    | 46 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 46 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-kea-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/kea-exporter.nix
+ .../prometheus-keylight-exporter/package.nix  | 30 +++++++++++++++++++
+ .../prometheus/keylight-exporter.nix          | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 30 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-keylight-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/keylight-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-kea-exporter/package.nix b/pkgs/by-name/pr/prometheus-kea-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-keylight-exporter/package.nix b/pkgs/by-name/pr/prometheus-keylight-exporter/package.nix
 new file mode 100644
-index 000000000000..2b2cadba9b01
+index 000000000000..fbc58de70143
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-kea-exporter/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/pr/prometheus-keylight-exporter/package.nix
+@@ -0,0 +1,30 @@
 +{
 +  lib,
-+  python3Packages,
-+  fetchPypi,
++  buildGoModule,
++  fetchFromGitHub,
 +  nixosTests,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "kea-exporter";
-+  version = "0.7.0";
-+  pyproject = true;
++buildGoModule rec {
++  pname = "keylight-exporter";
++  version = "0.2.0";
 +
-+  src = fetchPypi {
-+    pname = "kea_exporter";
-+    inherit version;
-+    hash = "sha256-kn2iwYWcyW90tgfWmzLF7rU06fJyLRzqYKNLOgu/Yqk=";
++  src = fetchFromGitHub {
++    owner = "mdlayher";
++    repo = "keylight_exporter";
++    rev = "v${version}";
++    sha256 = "sha256-yI1mmEb5SP2lbP37CpPxYITJL/nvd/mIwxB0RIQRe4I=";
 +  };
 +
-+  nativeBuildInputs = with python3Packages; [
-+    pdm-backend
-+  ];
++  vendorHash = "sha256-0QSsGgokErRNIHQIjZQn5t1dvc306uZck8uLSgjcrck=";
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    click
-+    prometheus-client
-+    requests
-+  ];
-+
-+  checkPhase = ''
-+    $out/bin/kea-exporter --help > /dev/null
-+    $out/bin/kea-exporter --version | grep -q ${version}
-+  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) kea;
-+  };
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) keylight; };
 +
 +  meta = {
-+    changelog = "https://github.com/mweinelt/kea-exporter/blob/v${version}/HISTORY";
-+    description = "Export Kea Metrics in the Prometheus Exposition Format";
-+    mainProgram = "kea-exporter";
-+    homepage = "https://github.com/mweinelt/kea-exporter";
++    homepage = "https://github.com/mdlayher/keylight_exporter";
++    description = "Prometheus exporter for Elgato Key Light devices";
++    mainProgram = "keylight_exporter";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
++    maintainers = with lib.maintainers; [ mdlayher ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/kea-exporter.nix b/pkgs/servers/monitoring/prometheus/kea-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix b/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
 deleted file mode 100644
-index 2b2cadba9b01..000000000000
---- a/pkgs/servers/monitoring/prometheus/kea-exporter.nix
+index fbc58de70143..000000000000
+--- a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
 +++ /dev/null
-@@ -1,46 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
 -  lib,
--  python3Packages,
--  fetchPypi,
+-  buildGoModule,
+-  fetchFromGitHub,
 -  nixosTests,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "kea-exporter";
--  version = "0.7.0";
--  pyproject = true;
+-buildGoModule rec {
+-  pname = "keylight-exporter";
+-  version = "0.2.0";
 -
--  src = fetchPypi {
--    pname = "kea_exporter";
--    inherit version;
--    hash = "sha256-kn2iwYWcyW90tgfWmzLF7rU06fJyLRzqYKNLOgu/Yqk=";
+-  src = fetchFromGitHub {
+-    owner = "mdlayher";
+-    repo = "keylight_exporter";
+-    rev = "v${version}";
+-    sha256 = "sha256-yI1mmEb5SP2lbP37CpPxYITJL/nvd/mIwxB0RIQRe4I=";
 -  };
 -
--  nativeBuildInputs = with python3Packages; [
--    pdm-backend
--  ];
+-  vendorHash = "sha256-0QSsGgokErRNIHQIjZQn5t1dvc306uZck8uLSgjcrck=";
 -
--  propagatedBuildInputs = with python3Packages; [
--    click
--    prometheus-client
--    requests
--  ];
--
--  checkPhase = ''
--    $out/bin/kea-exporter --help > /dev/null
--    $out/bin/kea-exporter --version | grep -q ${version}
--  '';
--
--  passthru.tests = {
--    inherit (nixosTests) kea;
--  };
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) keylight; };
 -
 -  meta = {
--    changelog = "https://github.com/mweinelt/kea-exporter/blob/v${version}/HISTORY";
--    description = "Export Kea Metrics in the Prometheus Exposition Format";
--    mainProgram = "kea-exporter";
--    homepage = "https://github.com/mweinelt/kea-exporter";
+-    homepage = "https://github.com/mdlayher/keylight_exporter";
+-    description = "Prometheus exporter for Elgato Key Light devices";
+-    mainProgram = "keylight_exporter";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ hexa ];
+-    maintainers = with lib.maintainers; [ mdlayher ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 561b5a39b5dd..5e4f61266916 100644
+index 5e4f61266916..0bf240a0b8c8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,7 +8524,6 @@ with pkgs;
+@@ -8524,9 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-kea-exporter = callPackage ../servers/monitoring/prometheus/kea-exporter.nix { };
-   prometheus-keylight-exporter =
-     callPackage ../servers/monitoring/prometheus/keylight-exporter.nix
-       { };
+-  prometheus-keylight-exporter =
+-    callPackage ../servers/monitoring/prometheus/keylight-exporter.nix
+-      { };
+   prometheus-knot-exporter = callPackage ../servers/monitoring/prometheus/knot-exporter.nix { };
+   prometheus-lnd-exporter = callPackage ../servers/monitoring/prometheus/lnd-exporter.nix { };
+   prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
