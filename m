@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/68] prometheus-ping-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:27 +0000
-Message-ID: <491874.patch.6f4ba75b9d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/68] prometheus-postfix-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:28 +0000
+Message-ID: <491874.patch.5415efc77ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/6f4ba75b9d7df67c08091359892690cf1dea9fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/5415efc77ee388ce1dcdeafce3971636e9ca85fb
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,88 +14,132 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-ping-exporter/package.nix   | 27 +++++++++++++++++++
- .../monitoring/prometheus/ping-exporter.nix   | 27 -------------------
+ .../prometheus-postfix-exporter/package.nix   | 49 +++++++++++++++++++
+ .../prometheus/postfix-exporter.nix           | 49 -------------------
  pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 27 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-ping-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/ping-exporter.nix
+ 3 files changed, 49 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-postfix-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/postfix-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-ping-exporter/package.nix b/pkgs/by-name/pr/prometheus-ping-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix b/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix
 new file mode 100644
-index 000000000000..e02fc586d156
+index 000000000000..1ed957e1bd3f
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-ping-exporter/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
++  makeWrapper,
++  nixosTests,
++  systemdLibs,
++  withSystemdSupport ? true,
 +}:
 +
 +buildGoModule rec {
-+  pname = "ping-exporter";
-+  version = "1.1.4";
++  pname = "postfix_exporter";
++  version = "0.18.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "czerwonk";
-+    repo = "ping_exporter";
-+    rev = version;
-+    hash = "sha256-H+HcwDMnRgvEnbaI/tcS457Ir2Xtq30g44EYo4UPCE0=";
++    owner = "Hsn723";
++    repo = "postfix_exporter";
++    tag = "v${version}";
++    sha256 = "sha256-xpzYhdmryUV3RKGgvqJkTpi3mv/0LMHoMiAZX+i0BmI=";
 +  };
 +
-+  vendorHash = "sha256-bEJstamu0+EfHL2cduWb/iDeYCp8tzGCS2Lvc7Onp48=";
++  vendorHash = "sha256-3jZWyaLoSAqjutmKp1RowvLuFVNnp+Vz+v8jL7fvzbo=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeBuildInputs = lib.optionals withSystemdSupport [ makeWrapper ];
++  buildInputs = lib.optionals withSystemdSupport [ systemdLibs ];
++  tags = lib.optionals (!withSystemdSupport) "nosystemd";
++
++  postInstall = lib.optionals withSystemdSupport ''
++    wrapProgram $out/bin/postfix_exporter \
++      --prefix LD_LIBRARY_PATH : "${lib.getLib systemdLibs}/lib"
++  '';
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) postfix; };
 +
 +  meta = {
-+    description = "Prometheus exporter for ICMP echo requests";
-+    mainProgram = "ping_exporter";
-+    homepage = "https://github.com/czerwonk/ping_exporter";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nudelsalat ];
++    inherit (src.meta) homepage;
++    description = "Prometheus exporter for Postfix";
++    mainProgram = "postfix_exporter";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      globin
++    ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/ping-exporter.nix b/pkgs/servers/monitoring/prometheus/ping-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/postfix-exporter.nix b/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
 deleted file mode 100644
-index e02fc586d156..000000000000
---- a/pkgs/servers/monitoring/prometheus/ping-exporter.nix
+index 1ed957e1bd3f..000000000000
+--- a/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
+-  makeWrapper,
+-  nixosTests,
+-  systemdLibs,
+-  withSystemdSupport ? true,
 -}:
 -
 -buildGoModule rec {
--  pname = "ping-exporter";
--  version = "1.1.4";
+-  pname = "postfix_exporter";
+-  version = "0.18.0";
 -
 -  src = fetchFromGitHub {
--    owner = "czerwonk";
--    repo = "ping_exporter";
--    rev = version;
--    hash = "sha256-H+HcwDMnRgvEnbaI/tcS457Ir2Xtq30g44EYo4UPCE0=";
+-    owner = "Hsn723";
+-    repo = "postfix_exporter";
+-    tag = "v${version}";
+-    sha256 = "sha256-xpzYhdmryUV3RKGgvqJkTpi3mv/0LMHoMiAZX+i0BmI=";
 -  };
 -
--  vendorHash = "sha256-bEJstamu0+EfHL2cduWb/iDeYCp8tzGCS2Lvc7Onp48=";
+-  vendorHash = "sha256-3jZWyaLoSAqjutmKp1RowvLuFVNnp+Vz+v8jL7fvzbo=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  nativeBuildInputs = lib.optionals withSystemdSupport [ makeWrapper ];
+-  buildInputs = lib.optionals withSystemdSupport [ systemdLibs ];
+-  tags = lib.optionals (!withSystemdSupport) "nosystemd";
+-
+-  postInstall = lib.optionals withSystemdSupport ''
+-    wrapProgram $out/bin/postfix_exporter \
+-      --prefix LD_LIBRARY_PATH : "${lib.getLib systemdLibs}/lib"
+-  '';
+-
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) postfix; };
 -
 -  meta = {
--    description = "Prometheus exporter for ICMP echo requests";
--    mainProgram = "ping_exporter";
--    homepage = "https://github.com/czerwonk/ping_exporter";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ nudelsalat ];
+-    inherit (src.meta) homepage;
+-    description = "Prometheus exporter for Postfix";
+-    mainProgram = "postfix_exporter";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      globin
+-    ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc6c025eba41..9aa549c5ab93 100644
+index 9aa549c5ab93..342e5f74e167 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-ping-exporter = callPackage ../servers/monitoring/prometheus/ping-exporter.nix { };
-   prometheus-postfix-exporter = callPackage ../servers/monitoring/prometheus/postfix-exporter.nix { };
+-  prometheus-postfix-exporter = callPackage ../servers/monitoring/prometheus/postfix-exporter.nix { };
    prometheus-postgres-exporter =
      callPackage ../servers/monitoring/prometheus/postgres-exporter.nix
+       { };
