@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/68] prometheus-json-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:09 +0000
-Message-ID: <491874.patch.55b2f780b062@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/68] prometheus-junos-czerwonk-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:10 +0000
+Message-ID: <491874.patch.39b2656511bc@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/55b2f780b0625066d5723808c9e584357b4208bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/39b2656511bc07094fbc752e87cef2743c95ab21
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,94 +14,90 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-json-exporter/package.nix   | 30 +++++++++++++++++++
- .../monitoring/prometheus/json-exporter.nix   | 30 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 30 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-json-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/json-exporter.nix
+ .../package.nix                               | 27 +++++++++++++++++++
+ .../prometheus/junos-czerwonk-exporter.nix    | 27 -------------------
+ pkgs/top-level/all-packages.nix               |  3 ---
+ 3 files changed, 27 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-junos-czerwonk-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-json-exporter/package.nix b/pkgs/by-name/pr/prometheus-json-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-junos-czerwonk-exporter/package.nix b/pkgs/by-name/pr/prometheus-junos-czerwonk-exporter/package.nix
 new file mode 100644
-index 000000000000..49fe34d98622
+index 000000000000..b49331dd7ecd
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-json-exporter/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/pr/prometheus-junos-czerwonk-exporter/package.nix
+@@ -0,0 +1,27 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
-+  nixosTests,
 +}:
 +
 +buildGoModule rec {
-+  pname = "prometheus-json-exporter";
-+  version = "0.7.0";
++  pname = "junos-czerwonk-exporter";
++  version = "0.14.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "prometheus-community";
-+    repo = "json_exporter";
-+    rev = "v${version}";
-+    sha256 = "sha256-Zeq4gbwGd16MkGQRL8+bq0Ns06Yg+H9GAEo3qaMGDbc=";
++    owner = "czerwonk";
++    repo = "junos_exporter";
++    rev = version;
++    sha256 = "sha256-RCh81CHdFjJ6R/3wMons4v/xO+kvNa9ohnlWVGSkiyU=";
 +  };
 +
-+  vendorHash = "sha256-41JsxA3CfQjiwZw/2KP4Re4g3gmexadHuN0lUP5rjdo=";
-+
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) json; };
++  vendorHash = "sha256-zD5QkpyeqrmX0zGgdQg9yQQrX/+0Xz+Q04IzpO+Qc5Q=";
 +
 +  meta = {
-+    description = "Prometheus exporter which scrapes remote JSON by JSONPath";
-+    homepage = "https://github.com/prometheus-community/json_exporter";
-+    license = lib.licenses.asl20;
-+    maintainers = [ ];
-+    mainProgram = "json_exporter";
++    description = "Exporter for metrics from devices running JunOS";
++    mainProgram = "junos_exporter";
++    homepage = "https://github.com/czerwonk/junos_exporter";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ johannwagner ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/json-exporter.nix b/pkgs/servers/monitoring/prometheus/json-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix b/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix
 deleted file mode 100644
-index 49fe34d98622..000000000000
---- a/pkgs/servers/monitoring/prometheus/json-exporter.nix
+index b49331dd7ecd..000000000000
+--- a/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,27 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
--  nixosTests,
 -}:
 -
 -buildGoModule rec {
--  pname = "prometheus-json-exporter";
--  version = "0.7.0";
+-  pname = "junos-czerwonk-exporter";
+-  version = "0.14.4";
 -
 -  src = fetchFromGitHub {
--    owner = "prometheus-community";
--    repo = "json_exporter";
--    rev = "v${version}";
--    sha256 = "sha256-Zeq4gbwGd16MkGQRL8+bq0Ns06Yg+H9GAEo3qaMGDbc=";
+-    owner = "czerwonk";
+-    repo = "junos_exporter";
+-    rev = version;
+-    sha256 = "sha256-RCh81CHdFjJ6R/3wMons4v/xO+kvNa9ohnlWVGSkiyU=";
 -  };
 -
--  vendorHash = "sha256-41JsxA3CfQjiwZw/2KP4Re4g3gmexadHuN0lUP5rjdo=";
--
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) json; };
+-  vendorHash = "sha256-zD5QkpyeqrmX0zGgdQg9yQQrX/+0Xz+Q04IzpO+Qc5Q=";
 -
 -  meta = {
--    description = "Prometheus exporter which scrapes remote JSON by JSONPath";
--    homepage = "https://github.com/prometheus-community/json_exporter";
--    license = lib.licenses.asl20;
--    maintainers = [ ];
--    mainProgram = "json_exporter";
+-    description = "Exporter for metrics from devices running JunOS";
+-    mainProgram = "junos_exporter";
+-    homepage = "https://github.com/czerwonk/junos_exporter";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ johannwagner ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83f8a8c46793..d168446240a7 100644
+index d168446240a7..561b5a39b5dd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,7 +8524,6 @@ with pkgs;
+@@ -8524,9 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
-   prometheus-junos-czerwonk-exporter =
-     callPackage ../servers/monitoring/prometheus/junos-czerwonk-exporter.nix
-       { };
+-  prometheus-junos-czerwonk-exporter =
+-    callPackage ../servers/monitoring/prometheus/junos-czerwonk-exporter.nix
+-      { };
+   prometheus-kea-exporter = callPackage ../servers/monitoring/prometheus/kea-exporter.nix { };
+   prometheus-keylight-exporter =
+     callPackage ../servers/monitoring/prometheus/keylight-exporter.nix
