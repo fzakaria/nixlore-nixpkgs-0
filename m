@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixseparatedebuginfod2: broaden meta.platforms from linux to unix
-Date: Wed, 18 Feb 2026 20:38:02 +0000
-Message-ID: <491654.c3923093425@nixpkgs.nixlore.dev>
-In-Reply-To: <491654@nixpkgs.nixlore.dev>
-References: <491654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.4.31 -> 2.5.17
+Date: Wed, 18 Feb 2026 20:38:54 +0000
+Message-ID: <491597.merged.1771447134@nixpkgs.nixlore.dev>
+In-Reply-To: <491597@nixpkgs.nixlore.dev>
+References: <491597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491654#issuecomment-3923093425
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would you mind adding yourself to maintainers so that your are pinged on updates? I will not test on darwin so I will not notice regressions otherwise
+Merged into master as f36a04c92d5ebba61300ac995de4a3b1f5c0fbb8.
