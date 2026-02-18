@@ -1,225 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] jwm: migrate to by-name
-Date: Wed, 18 Feb 2026 19:53:27 +0000
-Message-ID: <491851.patch.bb6133febc3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] jwm: modernize derivation
+Date: Wed, 18 Feb 2026 19:53:28 +0000
+Message-ID: <491851.patch.5a8f01795706@nixpkgs.nixlore.dev>
 In-Reply-To: <491851@nixpkgs.nixlore.dev>
 References: <491851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491851/commits/bb6133febc3a5404651d6c71fd72f060390e6310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491851/commits/5a8f01795706694f622237da0ff7e337abd7b8ab
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/jwm/default.nix           | 89 -------------------
- pkgs/by-name/jw/jwm/package.nix               | 89 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 89 insertions(+), 91 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/jwm/default.nix
- create mode 100644 pkgs/by-name/jw/jwm/package.nix
+ pkgs/by-name/jw/jwm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-deleted file mode 100644
-index e1c9c32e4e30..000000000000
---- a/pkgs/applications/window-managers/jwm/default.nix
-+++ /dev/null
-@@ -1,89 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoconf,
--  automake,
--  expat,
--  fontconfig,
--  freetype,
--  gettext,
--  libx11,
--  libxau,
--  libxdmcp,
--  libxext,
--  libxft,
--  libxinerama,
--  libxmu,
--  libxpm,
--  libjpeg,
--  libpng,
--  librsvg,
--  pango,
--  pkg-config,
--  which,
--  libxrender,
--  xorgproto,
--  gitUpdater,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "jwm";
--  version = "2.4.6";
--
--  src = fetchFromGitHub {
--    owner = "joewing";
--    repo = "jwm";
--    rev = "v${version}";
--    hash = "sha256-odGqHdm8xnjEcXmpKMy51HEhbjcROLL3hRSdlbmTr2g=";
--  };
--
--  nativeBuildInputs = [
--    autoconf
--    automake
--    gettext
--    pkg-config
--    which
--  ];
--
--  buildInputs = [
--    expat
--    fontconfig
--    freetype
--    libx11
--    libxau
--    libxdmcp
--    libxext
--    libxft
--    libxinerama
--    libxmu
--    libxpm
--    libjpeg
--    libpng
--    librsvg
--    pango
--    libxrender
--    xorgproto
--  ];
--
--  postPatch = ''
--    sed -i '/AM_ICONV/i AC_CONFIG_MACRO_DIRS([m4])' configure.ac
--  '';
--
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
--
--  enableParallelBuilding = true;
--
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--  };
--
--  meta = {
--    homepage = "http://joewing.net/projects/jwm/";
--    description = "Joe's Window Manager is a light-weight X11 window manager";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.unix;
--    maintainers = [ lib.maintainers.romildo ];
--    mainProgram = "jwm";
--  };
--}
 diff --git a/pkgs/by-name/jw/jwm/package.nix b/pkgs/by-name/jw/jwm/package.nix
-new file mode 100644
-index 000000000000..e1c9c32e4e30
---- /dev/null
+index e1c9c32e4e30..a7fa4ef9f5c4 100644
+--- a/pkgs/by-name/jw/jwm/package.nix
 +++ b/pkgs/by-name/jw/jwm/package.nix
-@@ -0,0 +1,89 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoconf,
-+  automake,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  gettext,
-+  libx11,
-+  libxau,
-+  libxdmcp,
-+  libxext,
-+  libxft,
-+  libxinerama,
-+  libxmu,
-+  libxpm,
-+  libjpeg,
-+  libpng,
-+  librsvg,
-+  pango,
-+  pkg-config,
-+  which,
-+  libxrender,
-+  xorgproto,
-+  gitUpdater,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "jwm";
-+  version = "2.4.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "joewing";
-+    repo = "jwm";
-+    rev = "v${version}";
-+    hash = "sha256-odGqHdm8xnjEcXmpKMy51HEhbjcROLL3hRSdlbmTr2g=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    gettext
-+    pkg-config
-+    which
-+  ];
-+
-+  buildInputs = [
-+    expat
-+    fontconfig
-+    freetype
-+    libx11
-+    libxau
-+    libxdmcp
-+    libxext
-+    libxft
-+    libxinerama
-+    libxmu
-+    libxpm
-+    libjpeg
-+    libpng
-+    librsvg
-+    pango
-+    libxrender
-+    xorgproto
-+  ];
-+
-+  postPatch = ''
-+    sed -i '/AM_ICONV/i AC_CONFIG_MACRO_DIRS([m4])' configure.ac
-+  '';
-+
-+  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+
-+  enableParallelBuilding = true;
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+  };
-+
-+  meta = {
-+    homepage = "http://joewing.net/projects/jwm/";
-+    description = "Joe's Window Manager is a light-weight X11 window manager";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.romildo ];
-+    mainProgram = "jwm";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a5b07f5deb6..d09e92d78167 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9772,8 +9772,6 @@ with pkgs;
+@@ -27,14 +27,14 @@
+   gitUpdater,
+ }:
  
-   jackmix_jack1 = jackmix.override { jack = jack1; };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "jwm";
+   version = "2.4.6";
  
--  jwm = callPackage ../applications/window-managers/jwm { };
--
-   jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
+   src = fetchFromGitHub {
+     owner = "joewing";
+     repo = "jwm";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-odGqHdm8xnjEcXmpKMy51HEhbjcROLL3hRSdlbmTr2g=";
+   };
  
-   inherit (callPackage ../applications/networking/cluster/k3s { })
+@@ -86,4 +86,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.romildo ];
+     mainProgram = "jwm";
+   };
+-}
++})
