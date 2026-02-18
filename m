@@ -1,28 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prpll: init at 0.15
-Date: Wed, 18 Feb 2026 22:21:31 +0000
-Message-ID: <491543.rc2824738606@nixpkgs.nixlore.dev>
-In-Reply-To: <491543.rc2824594188@nixpkgs.nixlore.dev>
-References: <491543@nixpkgs.nixlore.dev> <491543.rc2824594188@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 22:34:23 +0000
+Message-ID: <491543.r3822563565@nixpkgs.nixlore.dev>
+In-Reply-To: <491543@nixpkgs.nixlore.dev>
+References: <491543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491543#discussion_r2824738606
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491543#pullrequestreview-3822563565
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prpll/package.nix b/pkgs/by-name/pr/prpll/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "prpll";
-> +  version = "0.15";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "preda";
-> +    repo = "gpuowl";
-> +    tag = "v/prpll/${finalAttrs.version}";
+Approved.
 
-Yeah it's weird as hell
-https://github.com/preda/gpuowl/archive/refs/tags/v/prpll/0.15.tar.gz
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
