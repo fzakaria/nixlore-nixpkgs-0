@@ -1,33 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.detachhead.basedpyright: 1.37.4 -> 1.38.1
-Date: Wed, 18 Feb 2026 18:47:47 +0000
-Message-ID: <491836.patch.32815effa72a@nixpkgs.nixlore.dev>
-In-Reply-To: <491836@nixpkgs.nixlore.dev>
-References: <491836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.docling-core: relax typer dependency
+Date: Wed, 18 Feb 2026 18:51:51 +0000
+Message-ID: <491837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491836/commits/32815effa72a43acf6369fa39011cfb95d5f0556
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491837
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`python3Packages.docling-core` pins `typer` < 0.22, but 0.24 is current. Relax the dependency.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-index ee22c48e762f..16d6ee92ca09 100644
---- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "basedpyright";
-     publisher = "detachhead";
--    version = "1.37.4";
--    hash = "sha256-OkL0p7SfCinyyIlQN/4Rxc1kXFSSe1X3UuhgNQ17ovo=";
-+    version = "1.38.1";
-+    hash = "sha256-KomVzNgm4CD3AMuJ7myZlU6R4bp97pNlnooYdEepQNo=";
-   };
-   meta = {
-     changelog = "https://github.com/detachhead/basedpyright/releases";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491837
+base-commit: 77e6726d59d26248095dda73811238d4042b8ee8
