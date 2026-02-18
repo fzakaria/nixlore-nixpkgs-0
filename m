@@ -1,47 +1,129 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/44] i3ipc-glib: modernize derivation
-Date: Wed, 18 Feb 2026 16:33:15 +0000
-Message-ID: <491803.patch.a93b7dad4762@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/44] i3lock-blur: migrate to by-name
+Date: Wed, 18 Feb 2026 16:33:16 +0000
+Message-ID: <491803.patch.c94c0b142e4a@nixpkgs.nixlore.dev>
 In-Reply-To: <491803@nixpkgs.nixlore.dev>
 References: <491803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/a93b7dad47623357f3116787546e86eb91ff3f95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/c94c0b142e4a35f9039a9e1e4bb8dcfbe2693be3
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/i3/i3ipc-glib/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../window-managers/i3/lock-blur.nix          | 41 -------------------
+ pkgs/by-name/i3/i3lock-blur/package.nix       | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 41 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/i3/lock-blur.nix
+ create mode 100644 pkgs/by-name/i3/i3lock-blur/package.nix
 
-diff --git a/pkgs/by-name/i3/i3ipc-glib/package.nix b/pkgs/by-name/i3/i3ipc-glib/package.nix
-index 9eaf306be52d..3c949cc344c4 100644
---- a/pkgs/by-name/i3/i3ipc-glib/package.nix
-+++ b/pkgs/by-name/i3/i3ipc-glib/package.nix
-@@ -12,15 +12,15 @@
-   gobject-introspection,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "i3ipc-glib";
-   version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "acrisci";
-     repo = "i3ipc-glib";
--    rev = "v${version}";
--    sha256 = "01fzvrbnzcwx0vxw29igfpza9zwzp2s7msmzb92v01z0rz0y5m0p";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-F9Tiwc/gB7BFWr/qerS4n/+k/nUvJsH7Bp2zb1fe3wU=";
-   };
- 
-   strictDeps = true;
-@@ -49,4 +49,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.linux;
-   };
--}
+diff --git a/pkgs/applications/window-managers/i3/lock-blur.nix b/pkgs/applications/window-managers/i3/lock-blur.nix
+deleted file mode 100644
+index d0890f0b6a7c..000000000000
+--- a/pkgs/applications/window-managers/i3/lock-blur.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  i3lock-color,
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  libGL,
+-}:
+-
+-i3lock-color.overrideAttrs (oldAttrs: rec {
+-  pname = "i3lock-blur";
+-  version = "2.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "karulont";
+-    repo = "i3lock-blur";
+-    rev = version;
+-    sha256 = "sha256-rBQHYVD9rurzTEXrgEnOziOP22D2EePC1+EV9Wi2pa0=";
+-  };
+-
+-  patches = [
+-    # Pull patch pending upstream inclusion for -fno-common toolchain
+-    # support: https://github.com/karulont/i3lock-blur/pull/22
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/karulont/i3lock-blur/commit/ec8fe0e7f7d78bf445602ed517efd5c324bb32f7.patch";
+-      sha256 = "sha256-0hXUr+ZEB1tpI3xw80/hGzKyeGuna4CQmEvK6t0VBqU=";
+-    })
+-  ];
+-
+-  buildInputs = oldAttrs.buildInputs ++ [ libGL ];
+-
+-  meta = {
+-    description = "Improved screenlocker based upon XCB and PAM with background blurring filter";
+-    homepage = "https://github.com/karulont/i3lock-blur/";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-    platforms = lib.platforms.all;
+-    broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/i3lock-blur.x86_64-darwin
+-  };
+-})
+diff --git a/pkgs/by-name/i3/i3lock-blur/package.nix b/pkgs/by-name/i3/i3lock-blur/package.nix
+new file mode 100644
+index 000000000000..d0890f0b6a7c
+--- /dev/null
++++ b/pkgs/by-name/i3/i3lock-blur/package.nix
+@@ -0,0 +1,41 @@
++{
++  i3lock-color,
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  libGL,
++}:
++
++i3lock-color.overrideAttrs (oldAttrs: rec {
++  pname = "i3lock-blur";
++  version = "2.10";
++
++  src = fetchFromGitHub {
++    owner = "karulont";
++    repo = "i3lock-blur";
++    rev = version;
++    sha256 = "sha256-rBQHYVD9rurzTEXrgEnOziOP22D2EePC1+EV9Wi2pa0=";
++  };
++
++  patches = [
++    # Pull patch pending upstream inclusion for -fno-common toolchain
++    # support: https://github.com/karulont/i3lock-blur/pull/22
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/karulont/i3lock-blur/commit/ec8fe0e7f7d78bf445602ed517efd5c324bb32f7.patch";
++      sha256 = "sha256-0hXUr+ZEB1tpI3xw80/hGzKyeGuna4CQmEvK6t0VBqU=";
++    })
++  ];
++
++  buildInputs = oldAttrs.buildInputs ++ [ libGL ];
++
++  meta = {
++    description = "Improved screenlocker based upon XCB and PAM with background blurring filter";
++    homepage = "https://github.com/karulont/i3lock-blur/";
++    license = lib.licenses.bsd3;
++    maintainers = [ ];
++    platforms = lib.platforms.all;
++    broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/i3lock-blur.x86_64-darwin
++  };
 +})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5d34c499d56..4c8c3200e689 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9505,8 +9505,6 @@ with pkgs;
+ 
+   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
+ 
+-  i3lock-blur = callPackage ../applications/window-managers/i3/lock-blur.nix { };
+-
+   i3lock-color = callPackage ../applications/window-managers/i3/lock-color.nix { };
+ 
+   i3lock-fancy = callPackage ../applications/window-managers/i3/lock-fancy.nix { };
