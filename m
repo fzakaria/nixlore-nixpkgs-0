@@ -1,15 +1,21 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "cmspam" <cmspam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: add aarch64 lmstudio package
-Date: Wed, 18 Feb 2026 23:42:16 +0000
-Message-ID: <491906.c3923837025@nixpkgs.nixlore.dev>
-In-Reply-To: <491906@nixpkgs.nixlore.dev>
-References: <491906@nixpkgs.nixlore.dev>
+Subject: Plasma 6.6's Spectacle OCR not working despite tesseract being installed.
+Date: Wed, 18 Feb 2026 23:43:02 +0000
+Message-ID: <491913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491906#issuecomment-3923837025
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491913
+X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NikitosKey Thank you! Mind hitting this with the formatter?
+One of the new features of KDE 6.6 is OCR in spectacle for screenshots.
+Unfortunately, it seems that, despite having tesseract available, KDE does not detect it.
+
+In the general settings of spectacle it says that OCR is not available and to install tesseract to use it.
+
+I don't really know enough about KDE, Spectacle, or tesseract to really be able to troubleshoot this myself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/491913
