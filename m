@@ -1,42 +1,24 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 0-unstable-2025-12-19 -> 2026.2.18
-Date: Wed, 18 Feb 2026 15:10:11 +0000
-Message-ID: <491784.c3921370631@nixpkgs.nixlore.dev>
-In-Reply-To: <491784@nixpkgs.nixlore.dev>
-References: <491784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio-headless: set pname and version
+Date: Wed, 18 Feb 2026 15:13:34 +0000
+Message-ID: <491679.rc2822842458@nixpkgs.nixlore.dev>
+In-Reply-To: <491679.patch.255a93773914@nixpkgs.nixlore.dev>
+References: <491679@nixpkgs.nixlore.dev> <491679.patch.255a93773914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491784#issuecomment-3921370631
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491679#discussion_r2822842458
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dr/drawio-headless/package.nix b/pkgs/by-name/dr/drawio-headless/package.nix
+> @@ -8,6 +8,9 @@
+>  
+>  writeTextFile {
+>    name = "${drawio.pname}-headless-${drawio.version}";
+> +  derivationArgs = {
+> +    inherit (drawio) pname version;
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491784`
-Commit: `dd2cc3c0f20ee5ca5088c9df9446a648b70eeca6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- diffsitter
-- evil-helix
-- helix
-- helix.doc
-- tree-sitter-grammars.tree-sitter-sshclientconfig
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- diffsitter
-- evil-helix
-- helix
-- helix.doc
-- tree-sitter-grammars.tree-sitter-sshclientconfig
+It would make more sense to make `writeTextFile` take `pname` and `version` arguments, right?  Otherwise you're going to have to repeat this all over the place.
