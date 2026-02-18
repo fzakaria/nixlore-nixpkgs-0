@@ -1,19 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] signal-desktop: fix darwin build
-Date: Wed, 18 Feb 2026 03:50:47 +0000
-Message-ID: <438033.c3918419804@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 07:27:13 +0000
+Message-ID: <438033.c3919164127@nixpkgs.nixlore.dev>
 In-Reply-To: <438033@nixpkgs.nixlore.dev>
 References: <438033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438033#issuecomment-3918419804
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438033#issuecomment-3919164127
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will slightly conflict with https://github.com/NixOS/nixpkgs/pull/487711, long term it would be nice to move some of the darwin specific code into the hook.
+> @dwt I end up creating a separate PR to be able to follow up with this: #491588 Thanks for the help!
+> 
+> *Edit. PS. The changes are on the same branch [iamanaws:pkgs/signal-desktop](https://github.com/iamanaws/nixpkgs/tree/pkgs/signal-desktop) if you want to pull them here, though
 
-I made some testing, and we could add a few changes to the hook, so it handles Darwin apps better. It is working fine.
-Just for reference
-[signal-desktop-electron-wrap-hook](https://github.com/NixOS/nixpkgs/compare/master...iamanaws:nixpkgs:pkgs/signal-desktop-electron-wrap-hook)
+Na, it's totally fine, you are more competent than me to bring this to fruition. @everyone please continue at #491588
