@@ -1,15 +1,21 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
-Date: Wed, 18 Feb 2026 14:04:37 +0000
-Message-ID: <491672.c3921019568@nixpkgs.nixlore.dev>
-In-Reply-To: <491672@nixpkgs.nixlore.dev>
-References: <491672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.22.0
+Date: Wed, 18 Feb 2026 14:06:16 +0000
+Message-ID: <491665.r3820111746@nixpkgs.nixlore.dev>
+In-Reply-To: <491665@nixpkgs.nixlore.dev>
+References: <491665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#issuecomment-3921019568
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491665#pullrequestreview-3820111746
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @b12f
+Approved.
+
+This is a massive bugfix release and there's no reason to block it over unrelated changes.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
