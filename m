@@ -1,46 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n: 2.6.4 -> 2.8.3
-Date: Wed, 18 Feb 2026 14:24:54 +0000
-Message-ID: <491781.patch.f24b47e38e86@nixpkgs.nixlore.dev>
-In-Reply-To: <491781@nixpkgs.nixlore.dev>
-References: <491781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] noctalia-shell: init at 4.5.0
+Date: Wed, 18 Feb 2026 14:25:08 +0000
+Message-ID: <491661.r3820212942@nixpkgs.nixlore.dev>
+In-Reply-To: <491661@nixpkgs.nixlore.dev>
+References: <491661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491781/commits/f24b47e38e863b8528e0616332f41a2749656a69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491661#pullrequestreview-3820212942
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 69bccd10211e..c2a673959fd8 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -25,20 +25,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n8n";
--  version = "2.6.4";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "n8n-io";
-     repo = "n8n";
-     tag = "n8n@${finalAttrs.version}";
--    hash = "sha256-t3zwxyjiocVoq7wbH4WYiUggaZFHlV9/vzrIorH7jPc=";
-+    hash = "sha256-xbJZD+L/8ZK7GPqFKO6H/Cg40Pk2cqN3MWC+mNFVxbI=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-vjgteuMd+lkEL9vT1Ngndk8G3Ad1esa1NBPpEHBFmDg=";
-+    hash = "sha256-gX4pYiztKIRFbJNZhtQviWpp80teOzX1JaYKylGe4TY=";
-   };
- 
-   nativeBuildInputs = [
+LGTM.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
