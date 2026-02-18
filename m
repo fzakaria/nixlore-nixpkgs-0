@@ -1,27 +1,42 @@
-From: "b12f" <b12f@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
-Date: Wed, 18 Feb 2026 17:04:29 +0000
-Message-ID: <491672.rc2823443379@nixpkgs.nixlore.dev>
-In-Reply-To: <491672.rc2822487056@nixpkgs.nixlore.dev>
-References: <491672@nixpkgs.nixlore.dev> <491672.rc2822487056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 10.0.0 -> 10.1.0
+Date: Wed, 18 Feb 2026 17:05:46 +0000
+Message-ID: <491811.c3922020077@nixpkgs.nixlore.dev>
+In-Reply-To: <491811@nixpkgs.nixlore.dev>
+References: <491811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#discussion_r2823443379
-X-GitHub-Login: b12f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491811#issuecomment-3922020077
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openproject/package.nix b/pkgs/by-name/op/openproject/package.nix
-> @@ -0,0 +1,164 @@
-> [...]
-> +
-> +  passthru = { inherit rubyEnv openprojectStatePath; };
-> +
-> +  meta = {
-> +    description = "Open-source project management web application";
-> +    homepage = "https://www.openproject.org";
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with lib.maintainers; [ onny ];
+## `nixpkgs-review` result
 
-Myself too, and I think @teutat3s would be up as well. We've been maintaining this @ https://git.momo.koeln/momo/openproject-nix
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491811 --additional-package autosuspend.tests`
+Commit: `918e731da6be3f35687cfdb06c9ea30b98986c2f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- autosuspend
+- autosuspend.dist
+- autosuspend.doc
+- autosuspend.man
+- autosuspend.tests.autosuspend
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- autosuspend
+- autosuspend.dist
+- autosuspend.doc
+- autosuspend.man
+- autosuspend.tests.autosuspend
