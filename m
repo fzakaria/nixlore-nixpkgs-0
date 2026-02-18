@@ -1,66 +1,189 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: point various systemd daemons to /etc/static
+Subject: [PATCH 01/44] i3lock: migrate to by-name
 Date: Wed, 18 Feb 2026 16:32:48 +0000
-Message-ID: <491802.c3921837653@nixpkgs.nixlore.dev>
-In-Reply-To: <491802@nixpkgs.nixlore.dev>
-References: <491802@nixpkgs.nixlore.dev>
+Message-ID: <491803.patch.415dbc3303c4@nixpkgs.nixlore.dev>
+In-Reply-To: <491803@nixpkgs.nixlore.dev>
+References: <491803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491802#issuecomment-3921837653
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/415dbc3303c4d6eb689732bd966192d84e296284
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be tested by applying this patch to a nixpkgs checkout on this branch:
+---
+ pkgs/applications/window-managers/i3/lock.nix | 68 ------------------
+ pkgs/by-name/i3/i3lock/package.nix            | 72 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 72 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/i3/lock.nix
+ create mode 100644 pkgs/by-name/i3/i3lock/package.nix
 
-```patch
-diff --git i/nixos/modules/module-list.nix w/nixos/modules/module-list.nix
-index d18909171a7f..8266b1707b1a 100644
---- i/nixos/modules/module-list.nix
-+++ w/nixos/modules/module-list.nix
-@@ -2001,4 +2001,5 @@
-       ./image/repart.nix
-     ];
-   }
-+  ({pkgs, ... }: { systemd.package = pkgs.systemdTest; })
- ]
-diff --git i/pkgs/top-level/all-packages.nix w/pkgs/top-level/all-packages.nix
-index 5acfb1d9acda..6ce833e79f1f 100644
---- i/pkgs/top-level/all-packages.nix
-+++ w/pkgs/top-level/all-packages.nix
-@@ -9119,6 +9119,30 @@ with pkgs;
- 
-   libsysprof-capture = callPackage ../development/tools/profiling/sysprof/capture.nix { };
- 
-+  systemdTest = systemd.overrideAttrs (finalAttrs: previousAttrs: {
-+    patches = [
-+      ../os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
-+      ../os-specific/linux/systemd/0002-Don-t-try-to-unmount-nix-or-nix-store.patch
-+      ../os-specific/linux/systemd/0003-Fix-NixOS-containers.patch
-+      ../os-specific/linux/systemd/0004-Add-some-NixOS-specific-unit-directories.patch
-+      ../os-specific/linux/systemd/0005-Get-rid-of-a-useless-message-in-user-sessions.patch
-+      # ../os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch
-+      ../os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
-+      ../os-specific/linux/systemd/0008-localectl-use-etc-X11-xkb-for-list-x11.patch
-+      ../os-specific/linux/systemd/0009-add-rootprefix-to-lookup-dir-paths.patch
-+      ../os-specific/linux/systemd/0010-systemd-shutdown-execute-scripts-in-etc-systemd-syst.patch
-+      ../os-specific/linux/systemd/0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
-+      ../os-specific/linux/systemd/0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-+      ../os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
-+      ../os-specific/linux/systemd/0014-core-don-t-taint-on-unmerged-usr.patch
-+      ../os-specific/linux/systemd/0015-tpm2_context_init-fix-driver-name-checking.patch
-+      ../os-specific/linux/systemd/0016-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
-+      ../os-specific/linux/systemd/0017-meson.build-do-not-create-systemdstatedir.patch
-+      ../os-specific/linux/systemd/0018-meson-Don-t-link-ssh-dropins.patch
-+      ../os-specific/linux/systemd/0019-install-unit_file_exists_full-follow-symlinks.patch
-+      ../os-specific/linux/systemd/0020-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+diff --git a/pkgs/applications/window-managers/i3/lock.nix b/pkgs/applications/window-managers/i3/lock.nix
+deleted file mode 100644
+index e996b27c4657..000000000000
+--- a/pkgs/applications/window-managers/i3/lock.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  libxcb,
+-  libxcb-keysyms,
+-  libxcb-image,
+-  xcbutilxrm,
+-  pam,
+-  libx11,
+-  libev,
+-  cairo,
+-  libxkbcommon,
+-  libxkbfile,
+-  libxcb-util,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "i3lock";
+-  version = "2.15";
+-
+-  src = fetchFromGitHub {
+-    owner = "i3";
+-    repo = "i3lock";
+-    rev = version;
+-    sha256 = "sha256-OyV6GSLnNV3GUqrfs3OBnIaBvicH2PXgeY4acOk5dR4=";
+-  };
+-
+-  separateDebugInfo = true;
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    libxcb
+-    libxcb-keysyms
+-    libxcb-image
+-    xcbutilxrm
+-    pam
+-    libx11
+-    libev
+-    cairo
+-    libxkbcommon
+-    libxkbfile
+-    libxcb-util
+-  ];
+-
+-  meta = {
+-    description = "Simple screen locker like slock";
+-    longDescription = ''
+-      Simple screen locker. After locking, a colored background (default: white) or
+-      a configurable image is shown, and a ring-shaped unlock-indicator gives feedback
+-      for every keystroke. After entering your password, the screen is unlocked again.
+-    '';
+-    homepage = "https://i3wm.org/i3lock/";
+-    maintainers = with lib.maintainers; [
+-      malyn
+-    ];
+-    mainProgram = "i3lock";
+-    license = lib.licenses.bsd3;
+-    platforms = lib.platforms.all;
+-  };
+-
+-}
+diff --git a/pkgs/by-name/i3/i3lock/package.nix b/pkgs/by-name/i3/i3lock/package.nix
+new file mode 100644
+index 000000000000..bb523a8957d9
+--- /dev/null
++++ b/pkgs/by-name/i3/i3lock/package.nix
+@@ -0,0 +1,72 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  libxcb,
++  libxcb-keysyms,
++  libxcb-image,
++  xcbutilxrm,
++  pam,
++  libx11,
++  libev,
++  libxkbcommon,
++  libxkbfile,
++  libxcb-util,
++  cairo,
++}:
++let
++  cairo' = cairo.override {
++    xcbSupport = true;
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "i3lock";
++  version = "2.15";
++
++  src = fetchFromGitHub {
++    owner = "i3";
++    repo = "i3lock";
++    rev = version;
++    sha256 = "sha256-OyV6GSLnNV3GUqrfs3OBnIaBvicH2PXgeY4acOk5dR4=";
++  };
++
++  separateDebugInfo = true;
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++  buildInputs = [
++    libxcb
++    libxcb-keysyms
++    libxcb-image
++    xcbutilxrm
++    pam
++    libx11
++    libev
++    cairo'
++    libxkbcommon
++    libxkbfile
++    libxcb-util
++  ];
++
++  meta = {
++    description = "Simple screen locker like slock";
++    longDescription = ''
++      Simple screen locker. After locking, a colored background (default: white) or
++      a configurable image is shown, and a ring-shaped unlock-indicator gives feedback
++      for every keystroke. After entering your password, the screen is unlocked again.
++    '';
++    homepage = "https://i3wm.org/i3lock/";
++    maintainers = with lib.maintainers; [
++      malyn
 +    ];
-+  });
-   systemd = callPackage ../os-specific/linux/systemd {
-     # break some cyclic dependencies
-     util-linux = util-linuxMinimal;
-
-```
-
-`nixosTests.systemd` test that `hostnamectl set-hostname` fails.
++    mainProgram = "i3lock";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.all;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5675f04cf75c..1315f6b51ac5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9535,10 +9535,6 @@ with pkgs;
+ 
+   i3ipc-glib = callPackage ../applications/window-managers/i3/i3ipc-glib.nix { };
+ 
+-  i3lock = callPackage ../applications/window-managers/i3/lock.nix {
+-    cairo = cairo.override { xcbSupport = true; };
+-  };
+-
+   i3lock-blur = callPackage ../applications/window-managers/i3/lock-blur.nix { };
+ 
+   i3lock-color = callPackage ../applications/window-managers/i3/lock-color.nix { };
