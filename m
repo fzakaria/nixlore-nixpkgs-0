@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.sensi: 2.1.2 -> 2.1.3
-Date: Wed, 18 Feb 2026 09:53:51 +0000
-Message-ID: <491712.patch.573d36bd6b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <491712@nixpkgs.nixlore.dev>
-References: <491712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: pin rev for unstable grammars
+Date: Wed, 18 Feb 2026 09:54:44 +0000
+Message-ID: <491704.c3919810392@nixpkgs.nixlore.dev>
+In-Reply-To: <491704@nixpkgs.nixlore.dev>
+References: <491704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491712/commits/573d36bd6b5bcaeea1d90a13cba5ccf5139d5a04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491704#issuecomment-3919810392
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/sensi/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/sensi/package.nix b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-index ea6f4b0f1a05..b47abe33f390 100644
---- a/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "iprak";
-   domain = "sensi";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-B55gFiSdWRnFMIs8vbL/euvtRcJNb5ue21RE3W5f7Ic=";
-+    hash = "sha256-dyA4L/2FjyI4BM3IZHKE4UD+jUbrNs5dGKZGD1a1duY=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491704`
+Commit: `bfab3b5870fe98129bd1d2d1d28fb4ca4b7a707a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-quint
+- python313Packages.tree-sitter-grammars.tree-sitter-quint.dist
+- python314Packages.tree-sitter-grammars.tree-sitter-quint
+- python314Packages.tree-sitter-grammars.tree-sitter-quint.dist
+- tree-sitter-grammars.tree-sitter-quint
