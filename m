@@ -1,47 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.roxigraph: fix build
-Date: Wed, 18 Feb 2026 22:33:29 +0000
-Message-ID: <491889.patch.df1c93cc0cb2@nixpkgs.nixlore.dev>
-In-Reply-To: <491889@nixpkgs.nixlore.dev>
-References: <491889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] discordo: 0-unstable-2026-02-09 -> 0-unstable-2026-02-17
+Date: Wed, 18 Feb 2026 22:33:43 +0000
+Message-ID: <491884.r3822561680@nixpkgs.nixlore.dev>
+In-Reply-To: <491884@nixpkgs.nixlore.dev>
+References: <491884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491889/commits/df1c93cc0cb2056cc362a7b0954d99fc4cb5d90d
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491884#pullrequestreview-3822561680
+X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 24d38d6599f0..2a89a3d4b7e3 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -648,6 +648,10 @@ let
-       which
-       curl.dev
-     ];
-+    roxigraph = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     rsbml = [ pkgs.pkg-config ];
-     rvg = [ pkgs.libpng.dev ];
-     MAGEE = [
-@@ -1931,6 +1935,13 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
-+    roxigraph = old.roxigraph.overrideAttrs (attrs: {
-+      env = (attrs.env or { }) // {
-+        LIBCLANG_PATH = "${lib.getLib pkgs.libclang}/lib";
-+      };
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     rshift = old.rshift.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-     });
+Reviewed-by: siphc <siphc@users.noreply.github.com>
