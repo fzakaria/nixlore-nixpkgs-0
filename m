@@ -1,27 +1,49 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: pin rev for unstable grammars
-Date: Wed, 18 Feb 2026 10:22:06 +0000
-Message-ID: <491704.rc2821516214@nixpkgs.nixlore.dev>
-In-Reply-To: <491704.patch.ebfb1d12d482@nixpkgs.nixlore.dev>
-References: <491704@nixpkgs.nixlore.dev> <491704.patch.ebfb1d12d482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homebox: 0.22.3 -> 0.23.1
+Date: Wed, 18 Feb 2026 10:22:33 +0000
+Message-ID: <491719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491704#discussion_r2821516214
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491719
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-> @@ -70,27 +73,30 @@ lib.mapAttrs' (
-> [...]
->            fetch = lib.getAttr source.type {
->              github = fetchFromGitHub;
->              gitlab = fetchFromGitLab;
->              sourcehut = fetchFromSourcehut;
->              codeberg = fetchFromCodeberg;
->              # NOTE: include other types here as required
->            };
-> +          rev = attrs.rev or source.ref or "v${attrs.version}";
+https://github.com/sysadminsmedia/homebox/releases/tag/v0.23.1
+https://github.com/sysadminsmedia/homebox/releases/tag/v0.23.0
 
-dont we want to avoid this scenario `source.ref` ? if it's for the assert later, `unstable version requires a pinned commit hash as rev, got '${rev or source.ref}'"` would be cleaner.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491719
+base-commit: 3a2950d0cb5a99bdd104ef40452a9915efee0389
