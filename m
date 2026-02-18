@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.33.0 -> 2.34.0
-Date: Wed, 18 Feb 2026 19:55:12 +0000
-Message-ID: <491639.c3922869292@nixpkgs.nixlore.dev>
-In-Reply-To: <491639@nixpkgs.nixlore.dev>
-References: <491639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 5.0.5 -> 5.1.0
+Date: Wed, 18 Feb 2026 19:55:13 +0000
+Message-ID: <491828.c3922869361@nixpkgs.nixlore.dev>
+In-Reply-To: <491828@nixpkgs.nixlore.dev>
+References: <491828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491639#issuecomment-3922869292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491828#issuecomment-3922869361
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frostman wants to merge this PR.
+@Shavyn wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Frostman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Frostman is a maintainer of all touched packages.
+- :white_check_mark: Shavyn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Shavyn is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
