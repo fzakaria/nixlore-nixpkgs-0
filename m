@@ -1,48 +1,28 @@
-From: "Emily Albini" <emily@oxidecomputer.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litecli: 1.12.3 -> 1.17.1
-Date: Wed, 18 Feb 2026 20:31:48 +0000
-Message-ID: <491860.patch.67b59df601bc@nixpkgs.nixlore.dev>
-In-Reply-To: <491860@nixpkgs.nixlore.dev>
-References: <491860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.4.31 -> 2.5.17
+Date: Wed, 18 Feb 2026 20:33:33 +0000
+Message-ID: <491597.c3923072914@nixpkgs.nixlore.dev>
+In-Reply-To: <491597@nixpkgs.nixlore.dev>
+References: <491597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491860/commits/67b59df601bcbc2439d0ac68f0146b367121ab7d
-X-GitHub-Login: emilyalbini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491597#issuecomment-3923072914
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/litecli/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/litecli/package.nix b/pkgs/by-name/li/litecli/package.nix
-index ef60038997db..9b02d2607f2e 100644
---- a/pkgs/by-name/li/litecli/package.nix
-+++ b/pkgs/by-name/li/litecli/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "litecli";
--  version = "1.12.3";
-+  version = "1.17.1";
- 
-   pyproject = true;
- 
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "dbcli";
-     repo = "litecli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TPwzXfb4n6wTe6raQ5IowKdhGkKrf2pmSS2+Q03NKYk=";
-+    hash = "sha256-YSPNtDL5rNgRh5lJBKfL1jjWemlmf3eesBMSLyJVRLY=";
-   };
- 
-   dependencies =
-@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   build-system = with python3Packages; [
-     setuptools
-+    setuptools-scm
-   ];
- 
-   nativeCheckInputs = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
