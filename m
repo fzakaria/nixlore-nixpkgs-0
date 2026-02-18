@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.48.7 -> 3.49.1
-Date: Wed, 18 Feb 2026 02:34:09 +0000
-Message-ID: <490112.merged.1771382049@nixpkgs.nixlore.dev>
-In-Reply-To: <490112@nixpkgs.nixlore.dev>
-References: <490112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] go,buildGoModule: 1.25 -> 1.26; go_1_24,buildGo124Module: remove
+Date: Wed, 18 Feb 2026 07:27:46 +0000
+Message-ID: <490142.rc2820767086@nixpkgs.nixlore.dev>
+In-Reply-To: <490142.rc2819136471@nixpkgs.nixlore.dev>
+References: <490142@nixpkgs.nixlore.dev> <490142.rc2819136471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490112
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490142#discussion_r2820767086
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39209b522dd9cbefbeddf3dce5541ec04c4651b8.
+> diff --git a/pkgs/by-name/te/terraform-docs/package.nix b/pkgs/by-name/te/terraform-docs/package.nix
+> @@ -4,13 +4,13 @@
+>    # Build fails with Go 1.25, with the following error:
+>    # 'vendor/golang.org/x/tools/internal/tokeninternal/tokeninternal.go:64:9: invalid array length -delta * delta (constant -256 of type int64)'
+>    # Wait for upstream to update their vendored dependencies before unpinning.
+
+I removed the outdated comments.
