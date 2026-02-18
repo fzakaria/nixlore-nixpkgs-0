@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] discordchatexporter-cli: fix build on aarch64-darwin
-Date: Wed, 18 Feb 2026 12:34:40 +0000
-Message-ID: <491752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discordchatexporter-cli: fix build on aarch64-darwin
+Date: Wed, 18 Feb 2026 12:34:41 +0000
+Message-ID: <491752.patch.b5106bddd87d@nixpkgs.nixlore.dev>
+In-Reply-To: <491752@nixpkgs.nixlore.dev>
+References: <491752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491752/commits/b5106bddd87dc0655dabec5dfce793cc1ec25e3b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #491044.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 63ea1c68f3923a2651e9f75f51ae14a5ff7fa958)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491752
-base-commit: 00c65b1b0f67281d15ae0f8ccaecd8f0a4187dae
+ pkgs/by-name/di/discordchatexporter-cli/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/di/discordchatexporter-cli/package.nix b/pkgs/by-name/di/discordchatexporter-cli/package.nix
+index 8d3dce59c8ac..eab6a0f87f73 100644
+--- a/pkgs/by-name/di/discordchatexporter-cli/package.nix
++++ b/pkgs/by-name/di/discordchatexporter-cli/package.nix
+@@ -23,6 +23,12 @@ buildDotnetModule rec {
+   dotnet-sdk = dotnetCorePackages.sdk_8_0;
+   dotnet-runtime = dotnetCorePackages.runtime_8_0;
+ 
++  dotnetBuildFlags = [
++    # workaround for https://github.com/belav/csharpier/pull/1696
++    # remove when csharpier is updated
++    "-p:FirstTargetFrameworks=workaround-for-csharpier-pr-1696"
++  ];
++
+   postFixup = ''
+     ln -s $out/bin/DiscordChatExporter.Cli $out/bin/discordchatexporter-cli
+   '';
