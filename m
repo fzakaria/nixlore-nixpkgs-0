@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.15.1 -> 0.16.0
-Date: Wed, 18 Feb 2026 00:39:07 +0000
-Message-ID: <491534.merged.1771375147@nixpkgs.nixlore.dev>
-In-Reply-To: <491534@nixpkgs.nixlore.dev>
-References: <491534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.fwtraits: fix build
+Date: Wed, 18 Feb 2026 00:40:31 +0000
+Message-ID: <491413.merged.1771375231@nixpkgs.nixlore.dev>
+In-Reply-To: <491413@nixpkgs.nixlore.dev>
+References: <491413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491534
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491413
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5e1bbf9a727f1e11a3c229a899ed3af7a5fb0a4.
+Merged into r-updates as 0d0e39278404fc7c521267562e29807ef345ba7d.
