@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/68] prometheus-process-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:30 +0000
-Message-ID: <491874.patch.f8ae906a691d@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/68] prometheus-pve-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:31 +0000
+Message-ID: <491874.patch.0c81312850c8@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/f8ae906a691dfe9fa820c66e9c5dc9af6cbc63fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/0c81312850c8492a8c12ae9dd0d359f047c65fce
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,106 +14,120 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../prometheus-process-exporter/package.nix   | 36 +++++++++++++++++++
- .../prometheus/process-exporter.nix           | 36 -------------------
+ .../pr/prometheus-pve-exporter/package.nix    | 43 +++++++++++++++++++
+ .../monitoring/prometheus/pve-exporter.nix    | 43 -------------------
  pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 36 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-process-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/process-exporter.nix
+ 3 files changed, 43 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-pve-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/pve-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-process-exporter/package.nix b/pkgs/by-name/pr/prometheus-process-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-pve-exporter/package.nix b/pkgs/by-name/pr/prometheus-pve-exporter/package.nix
 new file mode 100644
-index 000000000000..1c77acfbf356
+index 000000000000..2babdac3d4ea
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-process-exporter/package.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/pr/prometheus-pve-exporter/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
++  python3,
++  fetchPypi,
 +  nixosTests,
 +}:
 +
-+buildGoModule rec {
-+  pname = "process-exporter";
-+  version = "0.8.7";
++python3.pkgs.buildPythonApplication rec {
++  pname = "prometheus_pve_exporter";
++  version = "3.8.1";
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "ncabatoff";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-dxXBhrZdYM+mH73K/cdaSmfzbzZaPJYCTzcfXGYMlyY=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-aETUp6ygYvaa9BEFuT1fiQGgdJrslBkQHOMOrcr2Bgc=";
 +  };
 +
-+  vendorHash = "sha256-3uhwP8WgZ+zmP6Ex1xcQIj/qGoAot/YC3Vu+leMqEQ4=";
++  propagatedBuildInputs = with python3.pkgs; [
++    prometheus-client
++    proxmoxer
++    pyyaml
++    requests
++    werkzeug
++    gunicorn
++    wrapt
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace proc/read_test.go --replace /bin/cat cat
-+  '';
++  doCheck = false;
 +
-+  doCheck = true;
++  pythonImportsCheck = [ "pve_exporter" ];
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) process; };
++  passthru.tests = {
++    inherit (nixosTests.prometheus-exporters) pve;
++  };
 +
 +  meta = {
-+    description = "Prometheus exporter that mines /proc to report on selected processes";
-+    homepage = "https://github.com/ncabatoff/process-exporter";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ _1000101 ];
-+    platforms = lib.platforms.linux;
++    description = "Exposes information gathered from Proxmox VE cluster for use by the Prometheus monitoring system";
++    mainProgram = "pve_exporter";
++    homepage = "https://github.com/prometheus-pve/prometheus-pve-exporter";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nukaduka ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/process-exporter.nix b/pkgs/servers/monitoring/prometheus/process-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/pve-exporter.nix b/pkgs/servers/monitoring/prometheus/pve-exporter.nix
 deleted file mode 100644
-index 1c77acfbf356..000000000000
---- a/pkgs/servers/monitoring/prometheus/process-exporter.nix
+index 2babdac3d4ea..000000000000
+--- a/pkgs/servers/monitoring/prometheus/pve-exporter.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,43 +0,0 @@
 -{
 -  lib,
--  buildGoModule,
--  fetchFromGitHub,
+-  python3,
+-  fetchPypi,
 -  nixosTests,
 -}:
 -
--buildGoModule rec {
--  pname = "process-exporter";
--  version = "0.8.7";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "prometheus_pve_exporter";
+-  version = "3.8.1";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "ncabatoff";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-dxXBhrZdYM+mH73K/cdaSmfzbzZaPJYCTzcfXGYMlyY=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-aETUp6ygYvaa9BEFuT1fiQGgdJrslBkQHOMOrcr2Bgc=";
 -  };
 -
--  vendorHash = "sha256-3uhwP8WgZ+zmP6Ex1xcQIj/qGoAot/YC3Vu+leMqEQ4=";
+-  propagatedBuildInputs = with python3.pkgs; [
+-    prometheus-client
+-    proxmoxer
+-    pyyaml
+-    requests
+-    werkzeug
+-    gunicorn
+-    wrapt
+-  ];
 -
--  postPatch = ''
--    substituteInPlace proc/read_test.go --replace /bin/cat cat
--  '';
+-  doCheck = false;
 -
--  doCheck = true;
+-  pythonImportsCheck = [ "pve_exporter" ];
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) process; };
+-  passthru.tests = {
+-    inherit (nixosTests.prometheus-exporters) pve;
+-  };
 -
 -  meta = {
--    description = "Prometheus exporter that mines /proc to report on selected processes";
--    homepage = "https://github.com/ncabatoff/process-exporter";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ _1000101 ];
--    platforms = lib.platforms.linux;
+-    description = "Exposes information gathered from Proxmox VE cluster for use by the Prometheus monitoring system";
+-    mainProgram = "pve_exporter";
+-    homepage = "https://github.com/prometheus-pve/prometheus-pve-exporter";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ nukaduka ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4f8ce95dffe..ad51a04879be 100644
+index ad51a04879be..33a37f4e8db1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-process-exporter = callPackage ../servers/monitoring/prometheus/process-exporter.nix { };
-   prometheus-pve-exporter = callPackage ../servers/monitoring/prometheus/pve-exporter.nix { };
+-  prometheus-pve-exporter = callPackage ../servers/monitoring/prometheus/pve-exporter.nix { };
    prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
    prometheus-rabbitmq-exporter =
+     callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix
