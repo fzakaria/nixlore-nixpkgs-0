@@ -1,34 +1,49 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.mailparse: 3.1.8 -> 3.1.9
-Date: Wed, 18 Feb 2026 14:31:13 +0000
-Message-ID: <491783.patch.ab72e08da961@nixpkgs.nixlore.dev>
-In-Reply-To: <491783@nixpkgs.nixlore.dev>
-References: <491783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 0-unstable-2025-12-19 -> 2026.2.18
+Date: Wed, 18 Feb 2026 14:33:51 +0000
+Message-ID: <491784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491783/commits/ab72e08da9617d767d330390177254c155fbe642
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491784
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fca47a50d57f2516e33e5a197db4d75f7efe32a)
----
- pkgs/development/php-packages/mailparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumps `tree-sitter-grammars.tree-sitter-sshclientconfig` to the new release, see https://github.com/metio/tree-sitter-ssh-client-config/issues/519 and https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3920191502
+This should also make `diffsitter` build again on `darwin`.
 
-diff --git a/pkgs/development/php-packages/mailparse/default.nix b/pkgs/development/php-packages/mailparse/default.nix
-index a96aaaf5bce7..7a2f0f993280 100644
---- a/pkgs/development/php-packages/mailparse/default.nix
-+++ b/pkgs/development/php-packages/mailparse/default.nix
-@@ -7,8 +7,8 @@
- buildPecl {
-   pname = "mailparse";
- 
--  version = "3.1.8";
--  hash = "sha256-Wb6rTvhRdwxJW6egcmq0DgmBNUaaEdnI5mWwiclu/C8=";
-+  version = "3.1.9";
-+  hash = "sha256-7LPTydyffOA0GC1Hi3JKw8sCCY78aaOcA1NPCxkgkis=";
- 
-   internalDeps = [ php.extensions.mbstring ];
-   postConfigure = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491784
+base-commit: 49fb1cfbfa5e5b7538daf403a5ce3c96904293c9
