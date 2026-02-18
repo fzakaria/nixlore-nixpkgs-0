@@ -1,17 +1,55 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
-Date: Wed, 18 Feb 2026 19:02:38 +0000
-Message-ID: <491229.c3922612739@nixpkgs.nixlore.dev>
-In-Reply-To: <491229@nixpkgs.nixlore.dev>
-References: <491229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustfetch: init at 0.2.0
+Date: Wed, 18 Feb 2026 19:46:01 +0000
+Message-ID: <491498.r3821889662@nixpkgs.nixlore.dev>
+In-Reply-To: <491498@nixpkgs.nixlore.dev>
+References: <491498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-3922612739
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491498#pullrequestreview-3821889662
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I started another build with sandbox = false to rule out environment restrictions, as the initial logs were a bit erratic. I’ll need to do some further testing on my Mac when I have the time.
+Approved.
 
-Oh you're right, my bad, didn't see the relaxed vs false
+## `nixpkgs-review` result for [#491498](https://github.com/NixOS/nixpkgs/pull/491498)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491498`
+Commit: [`f01daec7ca50a73c404c4a8a45b2e8a1d6baf591`](https://github.com/NixOS/nixpkgs/commit/f01daec7ca50a73c404c4a8a45b2e8a1d6baf591) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f01daec7ca50a73c404c4a8a45b2e8a1d6baf591..pull/491498/head))
+Merge: [`b2ff448ec5257bbbea7e07683f243ada02b68388`](https://github.com/NixOS/nixpkgs/commit/b2ff448ec5257bbbea7e07683f243ada02b68388)
+
+Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/22153924194
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustfetch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustfetch
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rustfetch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rustfetch
+
+Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
