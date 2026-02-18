@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] apache-jena-fuseki: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 23:03:46 +0000
-Message-ID: <491903.patch.8584972222b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] influxdb: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 23:03:47 +0000
+Message-ID: <491903.patch.1196da7359a1@nixpkgs.nixlore.dev>
 In-Reply-To: <491903@nixpkgs.nixlore.dev>
 References: <491903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903/commits/8584972222b859bfaa0c9b85eff554570bb6bbb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903/commits/1196da7359a1c10a7813d1d89de85a6dbe0d70b4
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,219 +14,269 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../ap/apache-jena-fuseki/basic-test.nix      | 28 ++++++++++
- .../by-name/ap/apache-jena-fuseki/package.nix | 55 +++++++++++++++++++
- .../nosql/apache-jena/fuseki-binary.nix       | 55 -------------------
- .../servers/nosql/apache-jena/fuseki-test.nix | 28 ----------
- pkgs/top-level/all-packages.nix               |  4 --
- 5 files changed, 83 insertions(+), 87 deletions(-)
- create mode 100644 pkgs/by-name/ap/apache-jena-fuseki/basic-test.nix
- create mode 100644 pkgs/by-name/ap/apache-jena-fuseki/package.nix
- delete mode 100644 pkgs/servers/nosql/apache-jena/fuseki-binary.nix
- delete mode 100644 pkgs/servers/nosql/apache-jena/fuseki-test.nix
+ .../in/influxdb/fix-unsigned-char.patch       |  13 +++
+ pkgs/by-name/in/influxdb/package.nix          | 107 ++++++++++++++++++
+ pkgs/servers/nosql/influxdb/default.nix       | 107 ------------------
+ pkgs/top-level/all-packages.nix               |   1 -
+ 4 files changed, 120 insertions(+), 108 deletions(-)
+ create mode 100644 pkgs/by-name/in/influxdb/fix-unsigned-char.patch
+ create mode 100644 pkgs/by-name/in/influxdb/package.nix
+ delete mode 100644 pkgs/servers/nosql/influxdb/default.nix
 
-diff --git a/pkgs/by-name/ap/apache-jena-fuseki/basic-test.nix b/pkgs/by-name/ap/apache-jena-fuseki/basic-test.nix
+diff --git a/pkgs/by-name/in/influxdb/fix-unsigned-char.patch b/pkgs/by-name/in/influxdb/fix-unsigned-char.patch
 new file mode 100644
-index 000000000000..af0991cb666d
+index 000000000000..173e5b30e5ee
 --- /dev/null
-+++ b/pkgs/by-name/ap/apache-jena-fuseki/basic-test.nix
-@@ -0,0 +1,28 @@
-+{
-+  runCommand,
-+  apache-jena-fuseki,
-+  curl,
-+}:
-+runCommand "fuseki-test-${apache-jena-fuseki.name}"
-+  {
-+    nativeBuildInputs = [
-+      curl
-+      apache-jena-fuseki
-+    ];
-+  }
-+  ''
-+    export FUSEKI_BASE="$PWD/fuseki-base"
-+    mkdir -p "$FUSEKI_BASE/db"
-+    FUSEKI_ARGS="--update --loc=$FUSEKI_BASE/db /dataset" fuseki start
-+    fuseki status
-+    for i in $(seq 120); do
-+        if  curl http://127.0.0.1:3030/dataset/data; then
-+            break;
-+        fi
-+        sleep 1
-+    done
-+    curl -d 'update=insert+data+{+<test://subject>+<test://predicate>+<test://object>+}' http://127.0.0.1:3030/dataset/update > /dev/null
-+    curl http://127.0.0.1:3030/dataset/data | grep -C999 'test://predicate'
-+    curl -d 'query=select+?s+?p+?o+where+{+?s+?p+?o+.+}' http://127.0.0.1:3030/dataset/query | grep -C999 'test://predicate'
-+    touch $out
-+  ''
-diff --git a/pkgs/by-name/ap/apache-jena-fuseki/package.nix b/pkgs/by-name/ap/apache-jena-fuseki/package.nix
++++ b/pkgs/by-name/in/influxdb/fix-unsigned-char.patch
+@@ -0,0 +1,13 @@
++diff --git a/flux/src/cffi.rs b/flux/src/cffi.rs
++index ba18e3d5..0c1badf8 100644
++--- a/flux/src/cffi.rs
+++++ b/flux/src/cffi.rs
++@@ -1149,7 +1149,7 @@ from(bucket: v.bucket)
++     fn parse_with_invalid_utf8() {
++         let cfname = CString::new("foo.flux").unwrap();
++         let cfname_ptr: *const c_char = cfname.as_ptr();
++-        let v: Vec<c_char> = vec![-61, 0];
+++        let v: Vec<c_char> = vec![-61i8 as c_char, 0];
++         let csrc: *const c_char = &v[0];
++         // Safety: both pointers are valid
++         let pkg = unsafe { flux_parse(cfname_ptr, csrc) };
+diff --git a/pkgs/by-name/in/influxdb/package.nix b/pkgs/by-name/in/influxdb/package.nix
 new file mode 100644
-index 000000000000..75d70a830dfc
+index 000000000000..01ffe864b954
 --- /dev/null
-+++ b/pkgs/by-name/ap/apache-jena-fuseki/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/in/influxdb/package.nix
+@@ -0,0 +1,107 @@
 +{
 +  lib,
++  buildGoModule,
++  fetchFromGitHub,
 +  stdenv,
-+  fetchurl,
-+  jre,
-+  coreutils,
-+  which,
-+  makeWrapper,
-+  # For the test
-+  pkgs,
++  pkg-config,
++  rustPlatform,
++  libiconv,
++  nixosTests,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "apache-jena-fuseki";
-+  version = "5.1.0";
-+  src = fetchurl {
-+    url = "mirror://apache/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
-+    hash = "sha256-GcwXcLVM2txPC+kkHjEIpqK9dTkQEN9Jkka0EaJRO7Q=";
-+  };
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+  installPhase = ''
-+    cp -r . "$out"
-+    chmod +x $out/fuseki
-+    ln -s "$out"/{fuseki-backup,fuseki-server,fuseki} "$out/bin"
-+    for i in "$out"/bin/fuseki*; do
-+      # It is necessary to set the default $FUSEKI_BASE directory to a writable location
-+      # By default it points to $FUSEKI_HOME/run which is in the nix store
-+      wrapProgram "$i" \
-+        --prefix "PATH" : "${jre}/bin/:${coreutils}/bin:${which}/bin" \
-+        --set-default "FUSEKI_HOME" "$out" \
-+        --run "if [ -z \"\$FUSEKI_BASE\" ]; then export FUSEKI_BASE=\"\$HOME/.local/fuseki\" ; mkdir -p \"\$HOME/.local/fuseki\" ; fi" \
-+        ;
-+    done
-+  '';
-+  passthru = {
-+    tests = {
-+      basic-test = pkgs.callPackage ./basic-test.nix { };
++let
++  libflux_version = "0.196.1";
++
++  # This is copied from influxdb2 with the required flux version
++  flux = rustPlatform.buildRustPackage rec {
++    pname = "libflux";
++    version = libflux_version;
++    src = fetchFromGitHub {
++      owner = "influxdata";
++      repo = "flux";
++      tag = "v${libflux_version}";
++      hash = "sha256-935aN2SxfNZvpG90rXuqZ2OTpSGLgiBDbZsBoG0WUvU=";
 +    };
-+  };
-+  meta = {
-+    description = "SPARQL server";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ raskin ];
-+    platforms = lib.platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
++    patches = [
++      # https://github.com/influxdata/flux/pull/5542
++      ./fix-unsigned-char.patch
 +    ];
-+    homepage = "https://jena.apache.org";
-+    downloadPage = "https://archive.apache.org/dist/jena/binaries/";
-+    mainProgram = "fuseki";
++
++    # Don't fail on missing code documentation and allow dead_code/lifetime/unused_assignments warnings
++    postPatch = ''
++      substituteInPlace flux-core/src/lib.rs \
++        --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments))]"
++    '';
++    sourceRoot = "${src.name}/libflux";
++
++    cargoHash = "sha256-A6j/lb47Ob+Po8r1yvqBXDVP0Hf7cNz8WFZqiVUJj+Y=";
++    nativeBuildInputs = [ rustPlatform.bindgenHook ];
++    buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
++    pkgcfg = ''
++      Name: flux
++      Version: ${libflux_version}
++      Description: Library for the InfluxData Flux engine
++      Cflags: -I/out/include
++      Libs: -L/out/lib -lflux -lpthread
++    '';
++    passAsFile = [ "pkgcfg" ];
++    postInstall = ''
++      mkdir -p $out/include $out/pkgconfig
++      cp -r $NIX_BUILD_TOP/source/libflux/include/influxdata $out/include
++      substitute $pkgcfgPath $out/pkgconfig/flux.pc \
++        --replace-fail /out $out
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      install_name_tool -id $out/lib/libflux.dylib $out/lib/libflux.dylib
++    '';
++  };
++in
++buildGoModule rec {
++  pname = "influxdb";
++  version = "1.12.2";
++
++  src = fetchFromGitHub {
++    owner = "influxdata";
++    repo = "influxdb";
++    rev = "v${version}";
++    hash = "sha256-Q05mKmAXxrk7IVNxUD8HHNKnWCxmNCdsr6NK7d7vOHM=";
++  };
++
++  vendorHash = "sha256-+6fOq/2YVz74Loy1pVLVRTr4OQm/fEBNtHy3+FQn51A=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  env.PKG_CONFIG_PATH = "${flux}/pkgconfig";
++
++  # Check that libflux is at the right version
++  preBuild = ''
++    flux_ver=$(grep github.com/influxdata/flux go.mod | awk '{print $2}')
++    if [ "$flux_ver" != "v${libflux_version}" ]; then
++      echo "go.mod wants libflux $flux_ver, but nix derivation provides ${libflux_version}"
++      exit 1
++    fi
++  '';
++
++  doCheck = false;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  excludedPackages = "test";
++
++  passthru.tests = {
++    inherit (nixosTests) influxdb;
++  };
++
++  meta = {
++    description = "Open-source distributed time series database";
++    license = lib.licenses.mit;
++    homepage = "https://influxdata.com/";
++    maintainers = with lib.maintainers; [
++      zimbatm
++    ];
 +  };
 +}
-diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
 deleted file mode 100644
-index 2c5aff4df692..000000000000
---- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+index c3ad95d7dc40..000000000000
+--- a/pkgs/servers/nosql/influxdb/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,107 +0,0 @@
 -{
 -  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
 -  stdenv,
--  fetchurl,
--  java,
--  coreutils,
--  which,
--  makeWrapper,
--  # For the test
--  pkgs,
+-  pkg-config,
+-  rustPlatform,
+-  libiconv,
+-  nixosTests,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "apache-jena-fuseki";
--  version = "5.1.0";
--  src = fetchurl {
--    url = "mirror://apache/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
--    hash = "sha256-GcwXcLVM2txPC+kkHjEIpqK9dTkQEN9Jkka0EaJRO7Q=";
--  };
--  nativeBuildInputs = [
--    makeWrapper
--  ];
--  installPhase = ''
--    cp -r . "$out"
--    chmod +x $out/fuseki
--    ln -s "$out"/{fuseki-backup,fuseki-server,fuseki} "$out/bin"
--    for i in "$out"/bin/fuseki*; do
--      # It is necessary to set the default $FUSEKI_BASE directory to a writable location
--      # By default it points to $FUSEKI_HOME/run which is in the nix store
--      wrapProgram "$i" \
--        --prefix "PATH" : "${java}/bin/:${coreutils}/bin:${which}/bin" \
--        --set-default "FUSEKI_HOME" "$out" \
--        --run "if [ -z \"\$FUSEKI_BASE\" ]; then export FUSEKI_BASE=\"\$HOME/.local/fuseki\" ; mkdir -p \"\$HOME/.local/fuseki\" ; fi" \
--        ;
--    done
--  '';
--  passthru = {
--    tests = {
--      basic-test = pkgs.callPackage ./fuseki-test.nix { };
+-let
+-  libflux_version = "0.196.1";
+-
+-  # This is copied from influxdb2 with the required flux version
+-  flux = rustPlatform.buildRustPackage rec {
+-    pname = "libflux";
+-    version = libflux_version;
+-    src = fetchFromGitHub {
+-      owner = "influxdata";
+-      repo = "flux";
+-      tag = "v${libflux_version}";
+-      hash = "sha256-935aN2SxfNZvpG90rXuqZ2OTpSGLgiBDbZsBoG0WUvU=";
 -    };
--  };
--  meta = {
--    description = "SPARQL server";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ raskin ];
--    platforms = lib.platforms.all;
--    sourceProvenance = with lib.sourceTypes; [
--      binaryBytecode
--      binaryNativeCode
+-    patches = [
+-      # https://github.com/influxdata/flux/pull/5542
+-      ../influxdb2/fix-unsigned-char.patch
 -    ];
--    homepage = "https://jena.apache.org";
--    downloadPage = "https://archive.apache.org/dist/jena/binaries/";
--    mainProgram = "fuseki";
+-
+-    # Don't fail on missing code documentation and allow dead_code/lifetime/unused_assignments warnings
+-    postPatch = ''
+-      substituteInPlace flux-core/src/lib.rs \
+-        --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments))]"
+-    '';
+-    sourceRoot = "${src.name}/libflux";
+-
+-    cargoHash = "sha256-A6j/lb47Ob+Po8r1yvqBXDVP0Hf7cNz8WFZqiVUJj+Y=";
+-    nativeBuildInputs = [ rustPlatform.bindgenHook ];
+-    buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+-    pkgcfg = ''
+-      Name: flux
+-      Version: ${libflux_version}
+-      Description: Library for the InfluxData Flux engine
+-      Cflags: -I/out/include
+-      Libs: -L/out/lib -lflux -lpthread
+-    '';
+-    passAsFile = [ "pkgcfg" ];
+-    postInstall = ''
+-      mkdir -p $out/include $out/pkgconfig
+-      cp -r $NIX_BUILD_TOP/source/libflux/include/influxdata $out/include
+-      substitute $pkgcfgPath $out/pkgconfig/flux.pc \
+-        --replace-fail /out $out
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      install_name_tool -id $out/lib/libflux.dylib $out/lib/libflux.dylib
+-    '';
+-  };
+-in
+-buildGoModule rec {
+-  pname = "influxdb";
+-  version = "1.12.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "influxdata";
+-    repo = "influxdb";
+-    rev = "v${version}";
+-    hash = "sha256-Q05mKmAXxrk7IVNxUD8HHNKnWCxmNCdsr6NK7d7vOHM=";
+-  };
+-
+-  vendorHash = "sha256-+6fOq/2YVz74Loy1pVLVRTr4OQm/fEBNtHy3+FQn51A=";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  env.PKG_CONFIG_PATH = "${flux}/pkgconfig";
+-
+-  # Check that libflux is at the right version
+-  preBuild = ''
+-    flux_ver=$(grep github.com/influxdata/flux go.mod | awk '{print $2}')
+-    if [ "$flux_ver" != "v${libflux_version}" ]; then
+-      echo "go.mod wants libflux $flux_ver, but nix derivation provides ${libflux_version}"
+-      exit 1
+-    fi
+-  '';
+-
+-  doCheck = false;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${version}"
+-  ];
+-
+-  excludedPackages = "test";
+-
+-  passthru.tests = {
+-    inherit (nixosTests) influxdb;
+-  };
+-
+-  meta = {
+-    description = "Open-source distributed time series database";
+-    license = lib.licenses.mit;
+-    homepage = "https://influxdata.com/";
+-    maintainers = with lib.maintainers; [
+-      zimbatm
+-    ];
 -  };
 -}
-diff --git a/pkgs/servers/nosql/apache-jena/fuseki-test.nix b/pkgs/servers/nosql/apache-jena/fuseki-test.nix
-deleted file mode 100644
-index af0991cb666d..000000000000
---- a/pkgs/servers/nosql/apache-jena/fuseki-test.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  runCommand,
--  apache-jena-fuseki,
--  curl,
--}:
--runCommand "fuseki-test-${apache-jena-fuseki.name}"
--  {
--    nativeBuildInputs = [
--      curl
--      apache-jena-fuseki
--    ];
--  }
--  ''
--    export FUSEKI_BASE="$PWD/fuseki-base"
--    mkdir -p "$FUSEKI_BASE/db"
--    FUSEKI_ARGS="--update --loc=$FUSEKI_BASE/db /dataset" fuseki start
--    fuseki status
--    for i in $(seq 120); do
--        if  curl http://127.0.0.1:3030/dataset/data; then
--            break;
--        fi
--        sleep 1
--    done
--    curl -d 'update=insert+data+{+<test://subject>+<test://predicate>+<test://object>+}' http://127.0.0.1:3030/dataset/update > /dev/null
--    curl http://127.0.0.1:3030/dataset/data | grep -C999 'test://predicate'
--    curl -d 'query=select+?s+?p+?o+where+{+?s+?p+?o+.+}' http://127.0.0.1:3030/dataset/query | grep -C999 'test://predicate'
--    touch $out
--  ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98f5206e9548..57b5898b98ad 100644
+index 57b5898b98ad..1ec66b11f4c6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8102,10 +8102,6 @@ with pkgs;
+@@ -8371,7 +8371,6 @@ with pkgs;
+     boost = boost179.override { enableShared = false; };
    };
-   cassandra = cassandra_4;
  
--  apache-jena-fuseki = callPackage ../servers/nosql/apache-jena/fuseki-binary.nix {
--    java = jre;
--  };
--
-   inherit (callPackages ../servers/asterisk { })
-     asterisk
-     asterisk-stable
+-  influxdb = callPackage ../servers/nosql/influxdb { };
+   influxdb2-server = callPackage ../servers/nosql/influxdb2 { };
+   influxdb2-cli = callPackage ../servers/nosql/influxdb2/cli.nix { };
+   influxdb2-token-manipulator = callPackage ../servers/nosql/influxdb2/token-manipulator.nix { };
