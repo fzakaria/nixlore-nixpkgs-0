@@ -1,19 +1,17 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluebubbles: move icon to spec-compliant location
-Date: Wed, 18 Feb 2026 15:54:06 +0000
-Message-ID: <491189.r3820735028@nixpkgs.nixlore.dev>
-In-Reply-To: <491189@nixpkgs.nixlore.dev>
-References: <491189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.19 -> 0.5.20
+Date: Wed, 18 Feb 2026 15:55:06 +0000
+Message-ID: <491291.c3921627707@nixpkgs.nixlore.dev>
+In-Reply-To: <491291@nixpkgs.nixlore.dev>
+References: <491291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491189#pullrequestreview-3820735028
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491291#issuecomment-3921627707
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM, ty
-
-Reviewed-by: zacharyweiss <zacharyweiss@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2814
