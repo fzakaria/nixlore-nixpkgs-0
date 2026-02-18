@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.pyexploitdb: 0.3.13 -> 0.3.14
-Date: Wed, 18 Feb 2026 10:34:32 +0000
-Message-ID: <491708.c3920023781@nixpkgs.nixlore.dev>
-In-Reply-To: <491708@nixpkgs.nixlore.dev>
-References: <491708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.pyweatherflowudp: 1.5.0 -> 1.5.1
+Date: Wed, 18 Feb 2026 10:35:08 +0000
+Message-ID: <491707.c3920026581@nixpkgs.nixlore.dev>
+In-Reply-To: <491707@nixpkgs.nixlore.dev>
+References: <491707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491708#issuecomment-3920023781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491707#issuecomment-3920026581
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491708`
-Commit: `753f29c5cb45180b8171d171171eeed22ed0081c`
+Command: `nixpkgs-review pr 491707`
+Commit: `aa2b87a2f237aed72d3774acfc0ab07a350aacfd`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.pyexploitdb
-- python313Packages.pyexploitdb.dist
-- python314Packages.pyexploitdb
-- python314Packages.pyexploitdb.dist
+- python313Packages.pyweatherflowudp
+- python313Packages.pyweatherflowudp.dist
+- python314Packages.pyweatherflowudp
+- python314Packages.pyweatherflowudp.dist
+- tests.home-assistant-component-tests.weatherflow
