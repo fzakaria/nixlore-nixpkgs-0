@@ -1,48 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dwarf-fortress-full: set pname and version
-Date: Wed, 18 Feb 2026 08:45:02 +0000
-Message-ID: <491676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dwarf-fortress-full: set pname and version
+Date: Wed, 18 Feb 2026 08:45:03 +0000
+Message-ID: <491676.patch.af5f13bd4657@nixpkgs.nixlore.dev>
+In-Reply-To: <491676@nixpkgs.nixlore.dev>
+References: <491676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491676/commits/af5f13bd4657627a3fd910156a7524549769fcd4
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#485742
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491676
-base-commit: b4df4b332b2d97acaf94df5b0363ac79fc370fa4
+ pkgs/games/dwarf-fortress/lazy-pack.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/dwarf-fortress/lazy-pack.nix b/pkgs/games/dwarf-fortress/lazy-pack.nix
+index 73736d34d9be..f6333355c157 100644
+--- a/pkgs/games/dwarf-fortress/lazy-pack.nix
++++ b/pkgs/games/dwarf-fortress/lazy-pack.nix
+@@ -47,7 +47,8 @@ let
+   mainProgram = if enableDFHack then "dfhack" else "dwarf-fortress";
+ in
+ buildEnv {
+-  name = "dwarf-fortress-full";
++  pname = "dwarf-fortress-full";
++  version = dfVersion;
+   paths = [
+     (dwarf-fortress.override {
+       inherit
