@@ -1,108 +1,53 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 355 -> 356
-Date: Wed, 18 Feb 2026 22:54:44 +0000
-Message-ID: <491692.c3923630432@nixpkgs.nixlore.dev>
-In-Reply-To: <491692@nixpkgs.nixlore.dev>
-References: <491692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 145.0.7632.75 -> 145.0.7632.109
+Date: Wed, 18 Feb 2026 22:55:22 +0000
+Message-ID: <491899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491692#issuecomment-3923630432
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491899
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_18.html
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This update includes 3 security fixes.
 
-Command: `nixpkgs-review pr 491692 --package cockpit-zfs --package nixosTests.cockpit --package cockpit --package cockpit-files --package cockpit-machines --package cockpit-podman`
-Commit: `aa7d11e7b41fcfcbd69f54257d2ff0f735d2e180`
+CVEs:
+CVE-2026-2648 CVE-2026-2649 CVE-2026-2650
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 1 package failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- cockpit-machines
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
-
-  :white_check_mark: 4 packages built:
-
-- cockpit
-- cockpit-files
-- cockpit-podman
-- cockpit-zfs
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- cockpit-machines
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
-
-  :white_check_mark: 4 packages built:
-
-- cockpit
-- cockpit-files
-- cockpit-podman
-- cockpit-zfs
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-cockpit-machines
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-no configure script, doing nothing
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-build flags: SHELL=/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/bash
-git archive &#x27;a75b73690e6bb5f88f0adf3369db8fbbcfe2775a^{tree}&#x27; --
-true &amp;&amp; NODE_ENV= ./build.js
-✘ [ERROR] Could not resolve &quot;@xterm/addon-webgl&quot;
-
-    pkg/lib/cockpit-components-terminal.tsx:12:27:
-      12 │ import { WebglAddon } from &#x27;@xterm/addon-webgl&#x27;;
-         ╵                            ~~~~~~~~~~~~~~~~~~~~
-
-  You can mark the path &quot;@xterm/addon-webgl&quot; as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
-
-22:38:24: Build finished in 813 ms
-make: *** [Makefile:102: runtime-npm-modules.txt] Error 1</pre>
-
----
-
-Error logs: `aarch64-linux`
-
-cockpit-machines
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-no configure script, doing nothing
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-build flags: SHELL=/nix/store/mxq13s0brxw1qdmh2qghdgd2gbk3hpwj-bash-5.3p9/bin/bash
-git archive &#x27;a75b73690e6bb5f88f0adf3369db8fbbcfe2775a^{tree}&#x27; --
-true &amp;&amp; NODE_ENV= ./build.js
-✘ [ERROR] Could not resolve &quot;@xterm/addon-webgl&quot;
-
-    pkg/lib/cockpit-components-terminal.tsx:12:27:
-      12 │ import { WebglAddon } from &#x27;@xterm/addon-webgl&#x27;;
-         ╵                            ~~~~~~~~~~~~~~~~~~~~
-
-  You can mark the path &quot;@xterm/addon-webgl&quot; as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
-
-22:38:43: Build finished in 3356 ms
-make: *** [Makefile:102: runtime-npm-modules.txt] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/491899
+base-commit: 86b95d9e2999a3ff76b4a64e7410ba97996ecb9c
