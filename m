@@ -1,71 +1,103 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jkqtplotter: 5.0.0-unstable-2025-10-13 -> 5.0.0-unstable-2025-12-26
-Date: Wed, 18 Feb 2026 11:06:38 +0000
-Message-ID: <491734.patch.0d909b9c489c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] avogadrolibs: 1.102.1 -> 1.103.0
+Date: Wed, 18 Feb 2026 11:06:39 +0000
+Message-ID: <491734.patch.ad3566c03329@nixpkgs.nixlore.dev>
 In-Reply-To: <491734@nixpkgs.nixlore.dev>
 References: <491734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734/commits/0d909b9c489c7fcf3c2ee32e9e11cc130460a305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734/commits/ad3566c03329a7a10bf444661aefaf13ff0aa864
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jkqtplotter/default.nix | 13 ++++++-------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ .../chemistry/avogadrolibs/default.nix        | 19 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/jkqtplotter/default.nix b/pkgs/development/libraries/jkqtplotter/default.nix
-index 8699da76be4b..5a9d3440c2a4 100644
---- a/pkgs/development/libraries/jkqtplotter/default.nix
-+++ b/pkgs/development/libraries/jkqtplotter/default.nix
-@@ -4,28 +4,27 @@
-   fetchFromGitHub,
-   fetchpatch,
-   cmake,
+diff --git a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
+index 632fd2994749..0ac82bdacfb7 100644
+--- a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
++++ b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
+@@ -13,8 +13,7 @@
+   libarchive,
+   libmsym,
+   jkqtplotter,
 -  qttools,
 -  wrapQtAppsHook,
 +  qt6,
  }:
  
+ let
+@@ -29,32 +28,32 @@ let
+   moleculesRepo = fetchFromGitHub {
+     owner = "OpenChemistry";
+     repo = "molecules";
+-    tag = "1.102.1";
++    tag = "1.103.0";
+     hash = "sha256-hMLf0gYYnQpjSGKcPy4tihNbmpRR7UxnXF/hyhforgI=";
+   };
+   crystalsRepo = fetchFromGitHub {
+     owner = "OpenChemistry";
+     repo = "crystals";
+-    tag = "1.102.1";
++    tag = "1.103.0";
+     hash = "sha256-WhzFldaOt/wJy1kk+ypOkw1OYFT3hqD7j5qGdq9g+IY=";
+   };
+   fragmentsRepo = fetchFromGitHub {
+     owner = "OpenChemistry";
+     repo = "fragments";
+-    tag = "1.102.1";
+-    hash = "sha256-x10jGl3lAEfm8OxUZJnjXRJCQg8RLQZTstjwnt5B2bw=";
++    tag = "1.103.0";
++    hash = "sha256-jH8k+qPlyU3Tset63uxrDlMFLdcWh8JhJoe5sl1pJ2E=";
+   };
+ 
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "jkqtplotter";
--  version = "5.0.0-unstable-2025-10-13";
-+  version = "5.0.0-unstable-2025-12-26";
+   pname = "avogadrolibs";
+-  version = "1.102.1";
++  version = "1.103.0";
  
    src = fetchFromGitHub {
-     owner = "jkriege2";
-     repo = "JKQtPlotter";
--    rev = "d243218119b1632987df26baea0d4bc6ccdee533";
--    hash = "sha256-fLkZGl4LYr9zdGjxxhcU6IZkpXV/Sex4TC9DFPyw43M=";
-+    rev = "ff89c53057ab15ac6dd7b9ebfd6713cef0ce9676";
-+    hash = "sha256-rx1TWDAXHFo+LgylfkPqWIiHAJ9FKsQ4s9QSFHiBHC8=";
+     owner = "OpenChemistry";
+     repo = "avogadrolibs";
+     tag = finalAttrs.version;
+-    hash = "sha256-RmGRdCy1ubwAkEJlfldscR84NLOMBx33OdHdcq1R1gg=";
++    hash = "sha256-2SuSNaZnY3LXcUuGboc8ZRCCeoClENoYtWmNNahdor4=";
    };
+ 
+   postUnpack = ''
+@@ -65,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    nativeBuildInputs = [
      cmake
 -    wrapQtAppsHook
 +    qt6.wrapQtAppsHook
+     pythonWP
    ];
  
-   buildInputs = [
+@@ -79,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libarchive
+     libmsym
+     jkqtplotter
 -    qttools
 +    qt6.qttools
    ];
  
-   meta = {
+   # Fix the broken CMake files to use the correct paths
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70ef90e6905b..3c13c373c0a9 100644
+index 3c13c373c0a9..50f47e3d5530 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2693,7 +2693,7 @@ with pkgs;
+@@ -11852,7 +11852,7 @@ with pkgs;
  
-   jl = haskellPackages.jl;
+   ### SCIENCE/CHEMISTY
  
--  jkqtplotter = libsForQt5.callPackage ../development/libraries/jkqtplotter { };
-+  jkqtplotter = callPackage ../development/libraries/jkqtplotter { };
+-  avogadrolibs = libsForQt5.callPackage ../development/libraries/science/chemistry/avogadrolibs { };
++  avogadrolibs = callPackage ../development/libraries/science/chemistry/avogadrolibs { };
  
-   jpylyzer = with python3Packages; toPythonApplication jpylyzer;
+   molequeue = libsForQt5.callPackage ../development/libraries/science/chemistry/molequeue { };
  
