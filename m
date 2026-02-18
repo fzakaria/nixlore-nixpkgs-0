@@ -1,207 +1,139 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/44] i3lock-fancy: migrate to by-name
-Date: Wed, 18 Feb 2026 16:33:20 +0000
-Message-ID: <491803.patch.99b3b04f3833@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/44] i3lock-fancy-rapid: migrate to by-name
+Date: Wed, 18 Feb 2026 16:33:21 +0000
+Message-ID: <491803.patch.a521968c4993@nixpkgs.nixlore.dev>
 In-Reply-To: <491803@nixpkgs.nixlore.dev>
 References: <491803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/99b3b04f38331be1aa8a54c90d7038a6a04ae05a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/a521968c49932574ddb419d69f47ad85611acd9e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/i3/lock-fancy.nix         | 80 -------------------
- pkgs/by-name/i3/i3lock-fancy/package.nix      | 80 +++++++++++++++++++
+ .../window-managers/i3/lock-fancy-rapid.nix   | 46 -------------------
+ .../by-name/i3/i3lock-fancy-rapid/package.nix | 46 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 80 insertions(+), 82 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/i3/lock-fancy.nix
- create mode 100644 pkgs/by-name/i3/i3lock-fancy/package.nix
+ 3 files changed, 46 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/i3/lock-fancy-rapid.nix
+ create mode 100644 pkgs/by-name/i3/i3lock-fancy-rapid/package.nix
 
-diff --git a/pkgs/applications/window-managers/i3/lock-fancy.nix b/pkgs/applications/window-managers/i3/lock-fancy.nix
+diff --git a/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix b/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix
 deleted file mode 100644
-index a84feedfe2a7..000000000000
---- a/pkgs/applications/window-managers/i3/lock-fancy.nix
+index 285ffaeb1212..000000000000
+--- a/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
--  coreutils,
--  fetchFromGitHub,
--  fontconfig,
--  gawk,
--  getopt,
--  i3lock-color,
--  imagemagick,
--  installShellFiles,
 -  lib,
--  makeWrapper,
--  scrot,
 -  stdenv,
--
--  screenshotCommand ? "",
+-  fetchFromGitHub,
+-  libx11,
+-  i3lock,
 -}:
 -
 -stdenv.mkDerivation {
--  pname = "i3lock-fancy";
--  version = "unstable-2023-04-28";
+-  pname = "i3lock-fancy-rapid";
+-  version = "unstable-2021-04-21";
 -
 -  src = fetchFromGitHub {
--    owner = "meskarune";
--    repo = "i3lock-fancy";
--    rev = "55f5c30071403faf5ae4363a54b6d1f63876d5ce";
--    hash = "sha256-ISymKlxLE4/ChDiyjnavFx4T5hEVI62cCxYLWrWiHrg=";
+-    owner = "yvbbrjdr";
+-    repo = "i3lock-fancy-rapid";
+-    rev = "6eeebd4caa177b82fa5010b5e8828cce3f89fb97";
+-    hash = "sha256-EoX8ts0yV/zkb4wgEh4P8noU+UraRS4w9pp+76v+Nm0=";
 -  };
 -
--  nativeBuildInputs = [
--    makeWrapper
--    installShellFiles
--  ];
+-  buildInputs = [ libx11 ];
+-
+-  propagatedBuildInputs = [ i3lock ];
 -
 -  postPatch = ''
--    sed -i i3lock-fancy \
--      -e 's|icon="/usr/share/i3lock-fancy/icons/lockdark.png"|icon="'$out'/share/i3lock-fancy/icons/lockdark.png"|' \
--      -e 's|icon="/usr/share/i3lock-fancy/icons/lock.png"|icon="'$out'/share/i3lock-fancy/icons/lock.png"|'
--    rm Makefile
--  ''
--  + lib.optionalString (screenshotCommand != "") ''
--    sed -i i3lock-fancy \
--      -e "s|shot=(import -silent -window root)|shot=(${screenshotCommand})|";
+-    substituteInPlace i3lock-fancy-rapid.c \
+-      --replace '"i3lock"' '"${i3lock}/bin/i3lock"'
 -  '';
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/bin $out/share/i3lock-fancy/icons
--    cp i3lock-fancy $out/bin/i3lock-fancy
--    ln -s $out/bin/i3lock-fancy $out/bin/i3lock
--    cp icons/lock*.png $out/share/i3lock-fancy/icons
--    installManPage doc/i3lock-fancy.1
+-    install -D i3lock-fancy-rapid $out/bin/i3lock-fancy-rapid
+-    ln -s $out/bin/i3lock-fancy-rapid $out/bin/i3lock
 -
 -    runHook postInstall
 -  '';
 -
--  postInstall = ''
--    wrapProgram $out/bin/i3lock-fancy \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          coreutils
--          fontconfig
--          gawk
--          getopt
--          i3lock-color
--          imagemagick
--          scrot
--        ]
--      }
--  '';
--
 -  meta = {
--    description = "Bash script that takes a screenshot of the desktop, blurs the background and adds a lock icon and text";
--    homepage = "https://github.com/meskarune/i3lock-fancy";
--    maintainers = [ lib.maintainers.reedrw ];
--    mainProgram = "i3lock-fancy";
--    license = lib.licenses.mit;
+-    description = "Faster implementation of i3lock-fancy";
+-    homepage = "https://github.com/yvbbrjdr/i3lock-fancy-rapid";
+-    maintainers = with lib.maintainers; [ nickhu ];
+-    mainProgram = "i3lock-fancy-rapid";
+-    license = lib.licenses.bsd3;
 -    platforms = lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/i3/i3lock-fancy/package.nix b/pkgs/by-name/i3/i3lock-fancy/package.nix
+diff --git a/pkgs/by-name/i3/i3lock-fancy-rapid/package.nix b/pkgs/by-name/i3/i3lock-fancy-rapid/package.nix
 new file mode 100644
-index 000000000000..a84feedfe2a7
+index 000000000000..285ffaeb1212
 --- /dev/null
-+++ b/pkgs/by-name/i3/i3lock-fancy/package.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/i3/i3lock-fancy-rapid/package.nix
+@@ -0,0 +1,46 @@
 +{
-+  coreutils,
-+  fetchFromGitHub,
-+  fontconfig,
-+  gawk,
-+  getopt,
-+  i3lock-color,
-+  imagemagick,
-+  installShellFiles,
 +  lib,
-+  makeWrapper,
-+  scrot,
 +  stdenv,
-+
-+  screenshotCommand ? "",
++  fetchFromGitHub,
++  libx11,
++  i3lock,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "i3lock-fancy";
-+  version = "unstable-2023-04-28";
++  pname = "i3lock-fancy-rapid";
++  version = "unstable-2021-04-21";
 +
 +  src = fetchFromGitHub {
-+    owner = "meskarune";
-+    repo = "i3lock-fancy";
-+    rev = "55f5c30071403faf5ae4363a54b6d1f63876d5ce";
-+    hash = "sha256-ISymKlxLE4/ChDiyjnavFx4T5hEVI62cCxYLWrWiHrg=";
++    owner = "yvbbrjdr";
++    repo = "i3lock-fancy-rapid";
++    rev = "6eeebd4caa177b82fa5010b5e8828cce3f89fb97";
++    hash = "sha256-EoX8ts0yV/zkb4wgEh4P8noU+UraRS4w9pp+76v+Nm0=";
 +  };
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
++  buildInputs = [ libx11 ];
++
++  propagatedBuildInputs = [ i3lock ];
 +
 +  postPatch = ''
-+    sed -i i3lock-fancy \
-+      -e 's|icon="/usr/share/i3lock-fancy/icons/lockdark.png"|icon="'$out'/share/i3lock-fancy/icons/lockdark.png"|' \
-+      -e 's|icon="/usr/share/i3lock-fancy/icons/lock.png"|icon="'$out'/share/i3lock-fancy/icons/lock.png"|'
-+    rm Makefile
-+  ''
-+  + lib.optionalString (screenshotCommand != "") ''
-+    sed -i i3lock-fancy \
-+      -e "s|shot=(import -silent -window root)|shot=(${screenshotCommand})|";
++    substituteInPlace i3lock-fancy-rapid.c \
++      --replace '"i3lock"' '"${i3lock}/bin/i3lock"'
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin $out/share/i3lock-fancy/icons
-+    cp i3lock-fancy $out/bin/i3lock-fancy
-+    ln -s $out/bin/i3lock-fancy $out/bin/i3lock
-+    cp icons/lock*.png $out/share/i3lock-fancy/icons
-+    installManPage doc/i3lock-fancy.1
++    install -D i3lock-fancy-rapid $out/bin/i3lock-fancy-rapid
++    ln -s $out/bin/i3lock-fancy-rapid $out/bin/i3lock
 +
 +    runHook postInstall
 +  '';
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/i3lock-fancy \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          fontconfig
-+          gawk
-+          getopt
-+          i3lock-color
-+          imagemagick
-+          scrot
-+        ]
-+      }
-+  '';
-+
 +  meta = {
-+    description = "Bash script that takes a screenshot of the desktop, blurs the background and adds a lock icon and text";
-+    homepage = "https://github.com/meskarune/i3lock-fancy";
-+    maintainers = [ lib.maintainers.reedrw ];
-+    mainProgram = "i3lock-fancy";
-+    license = lib.licenses.mit;
++    description = "Faster implementation of i3lock-fancy";
++    homepage = "https://github.com/yvbbrjdr/i3lock-fancy-rapid";
++    maintainers = with lib.maintainers; [ nickhu ];
++    mainProgram = "i3lock-fancy-rapid";
++    license = lib.licenses.bsd3;
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc55b72aab80..f431d0b17fd4 100644
+index f431d0b17fd4..6a8822057915 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -9505,8 +9505,6 @@ with pkgs;
  
    sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
  
--  i3lock-fancy = callPackage ../applications/window-managers/i3/lock-fancy.nix { };
+-  i3lock-fancy-rapid = callPackage ../applications/window-managers/i3/lock-fancy-rapid.nix { };
 -
-   i3lock-fancy-rapid = callPackage ../applications/window-managers/i3/lock-fancy-rapid.nix { };
- 
    i3status = callPackage ../applications/window-managers/i3/status.nix { };
+ 
+   i3wsr = callPackage ../applications/window-managers/i3/wsr.nix { };
