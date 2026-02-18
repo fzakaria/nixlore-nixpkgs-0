@@ -1,39 +1,48 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboredux,koboredux-free: fix build with CMake 4
-Date: Wed, 18 Feb 2026 10:13:02 +0000
-Message-ID: <491716.patch.d773d1e11e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <491716@nixpkgs.nixlore.dev>
-References: <491716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mlkit: also install smltojs
+Date: Wed, 18 Feb 2026 10:14:57 +0000
+Message-ID: <491717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491716/commits/d773d1e11e5fb013171dc7e2fc320a754a927c16
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491717
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bf1d83d23a23bb8ccb9e06d1bc678bd75bc6757)
----
- pkgs/by-name/ko/koboredux/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+smltojs is a part of MLKit that must be installed explicitly by passing extra targets to make, but there is no reason not to do it by default.
 
-diff --git a/pkgs/by-name/ko/koboredux/package.nix b/pkgs/by-name/ko/koboredux/package.nix
-index e51cf8a042e9..9a3b968787bc 100644
---- a/pkgs/by-name/ko/koboredux/package.nix
-+++ b/pkgs/by-name/ko/koboredux/package.nix
-@@ -65,7 +65,14 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  postPatch = optionalString useProprietaryAssets ''
-+  postPatch = ''
-+    # CMake 4 support
-+    # https://github.com/olofson/koboredux/pull/562
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required(VERSION 2.8)' \
-+      'cmake_minimum_required(VERSION 2.8...4.1)'
-+  ''
-+  + optionalString useProprietaryAssets ''
-     cp -r ../koboredux-${version}-Linux/sfx/redux data/sfx/
-     cp -r ../koboredux-${version}-Linux/gfx/redux data/gfx/
-     cp -r ../koboredux-${version}-Linux/gfx/redux_fullscreen data/gfx/
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491717
+base-commit: 16af4bf351f5925ce18c0b86f800d4ea4c5ca4b9
