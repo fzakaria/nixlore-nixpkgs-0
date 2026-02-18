@@ -1,17 +1,28 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.astral-sh.ty: init at 2026.14.0
-Date: Wed, 18 Feb 2026 19:29:17 +0000
-Message-ID: <491775.c3922749667@nixpkgs.nixlore.dev>
-In-Reply-To: <491775@nixpkgs.nixlore.dev>
-References: <491775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-02-04 -> 2.0.0-unstable-2026-02-12
+Date: Wed, 18 Feb 2026 19:29:49 +0000
+Message-ID: <491841.c3922751924@nixpkgs.nixlore.dev>
+In-Reply-To: <491841@nixpkgs.nixlore.dev>
+References: <491841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491775#issuecomment-3922749667
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491841#issuecomment-3922751924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qzylinra The extension should not be architecture-specific (it may or may not bundle a prebuilt x86_64 executable of Ty, not sure, but I don't think that matters either way because see "prebuilt").
+@stephen-huan wants to merge this PR.
 
-It rather looks like the infrastructure is having a moment.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: stephen-huan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: stephen-huan is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
