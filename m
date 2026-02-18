@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for zlib
-Date: Wed, 18 Feb 2026 08:57:36 +0000
-Message-ID: <490999.c3919522663@nixpkgs.nixlore.dev>
-In-Reply-To: <490999@nixpkgs.nixlore.dev>
-References: <490999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.3.8 -> 10.3.9
+Date: Wed, 18 Feb 2026 09:20:04 +0000
+Message-ID: <491037.r3818685714@nixpkgs.nixlore.dev>
+In-Reply-To: <491037@nixpkgs.nixlore.dev>
+References: <491037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999#issuecomment-3919522663
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491037#pullrequestreview-3818685714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have tried building it with cmake but the tests fail and pkg-config files are incorrectly generated so it will need more work if we want to switch.
+Approved.
 
-Maybe we can update to 1.3.2 and keep using the `configure && make` build in the meantime, especially if there are security fixes there.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
