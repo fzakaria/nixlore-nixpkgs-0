@@ -1,15 +1,17 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.52.0 -> 0.53.0
-Date: Wed, 18 Feb 2026 15:47:55 +0000
-Message-ID: <491732.c3921586210@nixpkgs.nixlore.dev>
-In-Reply-To: <491732@nixpkgs.nixlore.dev>
-References: <491732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno{,-cli}: 3.0.2 -> 3.1.1
+Date: Wed, 18 Feb 2026 15:48:27 +0000
+Message-ID: <491758.r3820695778@nixpkgs.nixlore.dev>
+In-Reply-To: <491758@nixpkgs.nixlore.dev>
+References: <491758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491732#issuecomment-3921586210
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491758#pullrequestreview-3820695778
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
