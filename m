@@ -1,41 +1,17 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autosuspend: 10.0.0 -> 10.1.0
-Date: Wed, 18 Feb 2026 16:55:35 +0000
-Message-ID: <491811.patch.918e731da6be@nixpkgs.nixlore.dev>
-In-Reply-To: <491811@nixpkgs.nixlore.dev>
-References: <491811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix: Add support for running an unprivileged daemon
+Date: Wed, 18 Feb 2026 16:56:28 +0000
+Message-ID: <491809.r3821082655@nixpkgs.nixlore.dev>
+In-Reply-To: <491809@nixpkgs.nixlore.dev>
+References: <491809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491811/commits/918e731da6be3f35687cfdb06c9ea30b98986c2f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491809#pullrequestreview-3821082655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/languitar/autosuspend/releases/tag/v10.1.0
----
- pkgs/by-name/au/autosuspend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
-index bc8dfbc8a694..fe75c939e0d2 100644
---- a/pkgs/by-name/au/autosuspend/package.nix
-+++ b/pkgs/by-name/au/autosuspend/package.nix
-@@ -11,7 +11,7 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "autosuspend";
--  version = "10.0.0";
-+  version = "10.1.0";
-   pyproject = true;
- 
-   outputs = [
-@@ -24,7 +24,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "languitar";
-     repo = "autosuspend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o9Jpb4i2/SJ3s3h5sclNjpaN/UFk1YbpPf7b3rGXLRg=";
-+    hash = "sha256-4mByuJ75hd5TEoKxVglAHlYXZSlbAldMwnIianSw8O4=";
-   };
- 
-   postPatch = ''
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
