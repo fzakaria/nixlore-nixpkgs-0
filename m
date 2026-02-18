@@ -1,20 +1,22 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "aaronsox" <aaronsox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use finalAttrs instead of rec, part 1
-Date: Wed, 18 Feb 2026 03:07:48 +0000
-Message-ID: <489110.r3817460253@nixpkgs.nixlore.dev>
-In-Reply-To: <489110@nixpkgs.nixlore.dev>
-References: <489110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
+Date: Wed, 18 Feb 2026 03:30:39 +0000
+Message-ID: <489510.c3918352801@nixpkgs.nixlore.dev>
+In-Reply-To: <489510@nixpkgs.nixlore.dev>
+References: <489510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489110#pullrequestreview-3817460253
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#issuecomment-3918352801
+X-GitHub-Login: aaronsox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @erooke, Thank you so much for your time, patience, and all the detailed feedback on this PR — I really appreciate it!
 
-changes lgtm
-no merge conflicts with staging as of 1b77f5fa9935f36feaeead85c91639c777e848fd so we can target master without problems
+I ended up having to re-add `hatch-fancy-pypi-readme` to `build-system` because it’s explicitly listed as a required build dependency in `xai-sdk-1.6.1`’s `pyproject.toml`:
 
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+```toml
+[build-system]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
