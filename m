@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-init: extend PATH with config instead of overriding
-Date: Wed, 18 Feb 2026 09:37:11 +0000
-Message-ID: <491409.merged.1771407431@nixpkgs.nixlore.dev>
-In-Reply-To: <491409@nixpkgs.nixlore.dev>
-References: <491409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.9 -> 2.6.10
+Date: Wed, 18 Feb 2026 09:39:42 +0000
+Message-ID: <491454.merged.1771407582@nixpkgs.nixlore.dev>
+In-Reply-To: <491454@nixpkgs.nixlore.dev>
+References: <491454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491409
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 0f9f91c486ace1edb2758db1c17c9a3c1363f1ad.
+Merged into master as 6b3283713ae0c5514e0f8746bc5f6e3b2b5b02b6.
