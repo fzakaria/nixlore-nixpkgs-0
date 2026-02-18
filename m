@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.10.2 -> 0.10.4
-Date: Wed, 18 Feb 2026 22:40:56 +0000
-Message-ID: <491747.r3822581653@nixpkgs.nixlore.dev>
-In-Reply-To: <491747@nixpkgs.nixlore.dev>
-References: <491747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.fellow: 1.2.1 -> 1.3.2
+Date: Wed, 18 Feb 2026 22:41:24 +0000
+Message-ID: <491885.r3822583075@nixpkgs.nixlore.dev>
+In-Reply-To: <491885@nixpkgs.nixlore.dev>
+References: <491885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491747#pullrequestreview-3822581653
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491885#pullrequestreview-3822583075
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
