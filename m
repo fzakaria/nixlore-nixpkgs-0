@@ -1,16 +1,18 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-25.11] openvswitch: 3.6.1 -> 3.6.2
-Date: Wed, 18 Feb 2026 17:14:24 +0000
-Message-ID: <489828.c3922068146@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 18:05:23 +0000
+Message-ID: <489828.c3922348742@nixpkgs.nixlore.dev>
 In-Reply-To: <489828@nixpkgs.nixlore.dev>
 References: <489828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489828#issuecomment-3922068146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489828#issuecomment-3922348742
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Seems even the nixos test is flakey. :/
 
 ## `nixpkgs-review` result
 
@@ -108,16 +110,13 @@ Commit: `0a402633ca55f2c8292cbe0b7720dcd071b8cb93`
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
-
-- openvswitch.tests.default
-
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 13 packages built:
 
 - openvswitch
 - openvswitch.dev
 - openvswitch.lib
 - openvswitch.man
+- openvswitch.tests.default
 - openvswitch.tests.incus
 - openvswitch.tools
 - ovn
@@ -126,29 +125,3 @@ Commit: `0a402633ca55f2c8292cbe0b7720dcd071b8cb93`
 - ovn.man
 - ovn.tools
 - pipework
-
----
-
-Error logs: `aarch64-linux`
-
-openvswitch.tests.default
-<pre>node2 # [  133.781857] systemd[1]: Reached target Login Prompts.
-node2 # [  133.878730] systemd[1]: Reached target Multi-User System.
-node2 # [  134.027663] systemd-networkd[572]: eth1: Gained IPv6LL
-node2 # [  134.074323] systemd[1]: Finished Enable Persistent Storage in systemd-networkd.
-node2 # [  134.258557] systemd[1]: Startup finished in 28.560s (kernel) + 1min 43.157s (userspace) = 2min 11.718s.
-node2 # [  136.847558] (udev-worker)[625]: Network interface NamePolicy= disabled on kernel command line.
-node2 # [  136.913008] (udev-worker)[622]: Network interface NamePolicy= disabled on kernel command line.
-node2 # [  140.028181] systemd-networkd[572]: eth1: Found matching .network file, based on potentially unpredictable interface name: /etc/systemd/network/40-eth1.network
-!!! Traceback (most recent call last):
-!!!   File &quot;&lt;string&gt;&quot;, line 5, in &lt;module&gt;
-!!!     node2.wait_for_unit(&quot;ovs-vswitchd.service&quot;)
-!!!
-!!! RequestedAssertionFailed: unit &quot;ovs-vswitchd.service&quot; is inactive and there are no pending jobs
-cleanup
-kill machine (pid 11)
-qemu-system-aarch64: terminating on signal 15 from pid 8 (/nix/store/jzdlbnr23z8c05w0ss4ck91cwrgs48x0-python3-3.13.11/bin/python3.13)
-kill machine (pid 34)
-qemu-system-aarch64: terminating on signal 15 from pid 8 (/nix/store/jzdlbnr23z8c05w0ss4ck91cwrgs48x0-python3-3.13.11/bin/python3.13)
-kill vlan (pid 9)
-(finished: cleanup, in 0.11 seconds)</pre>
