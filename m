@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-yuck: 0-unstable-2024-05-05 -> 0.0.2-unstable-2024-05-05
-Date: Wed, 18 Feb 2026 21:30:00 +0000
-Message-ID: <491638.closed.1771450200@nixpkgs.nixlore.dev>
-In-Reply-To: <491638@nixpkgs.nixlore.dev>
-References: <491638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: relax typer dependency
+Date: Wed, 18 Feb 2026 21:30:09 +0000
+Message-ID: <491837.closed.1771450209@nixpkgs.nixlore.dev>
+In-Reply-To: <491837@nixpkgs.nixlore.dev>
+References: <491837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491638
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491837
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
