@@ -1,48 +1,47 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.roxigraph: fix build
-Date: Wed, 18 Feb 2026 22:33:28 +0000
-Message-ID: <491889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.roxigraph: fix build
+Date: Wed, 18 Feb 2026 22:33:29 +0000
+Message-ID: <491889.patch.df1c93cc0cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <491889@nixpkgs.nixlore.dev>
+References: <491889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491889/commits/df1c93cc0cb2056cc362a7b0954d99fc4cb5d90d
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/490019
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491889
-base-commit: 0d0e39278404fc7c521267562e29807ef345ba7d
+ pkgs/development/r-modules/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 24d38d6599f0..2a89a3d4b7e3 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -648,6 +648,10 @@ let
+       which
+       curl.dev
+     ];
++    roxigraph = with pkgs; [
++      cargo
++      rustc
++    ];
+     rsbml = [ pkgs.pkg-config ];
+     rvg = [ pkgs.libpng.dev ];
+     MAGEE = [
+@@ -1931,6 +1935,13 @@ let
+       postPatch = "patchShebangs configure";
+     });
+ 
++    roxigraph = old.roxigraph.overrideAttrs (attrs: {
++      env = (attrs.env or { }) // {
++        LIBCLANG_PATH = "${lib.getLib pkgs.libclang}/lib";
++      };
++      postPatch = "patchShebangs configure";
++    });
++
+     rshift = old.rshift.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
+     });
