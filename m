@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/68] prometheus-jmx-httpserver: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:08 +0000
-Message-ID: <491874.patch.8bc10098c389@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/68] prometheus-json-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:09 +0000
+Message-ID: <491874.patch.55b2f780b062@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/8bc10098c3891c5205c6c5c56fbac3e2b816fce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/55b2f780b0625066d5723808c9e584357b4208bf
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,116 +14,94 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-jmx-httpserver/package.nix  | 41 +++++++++++++++++++
- .../monitoring/prometheus/jmx-httpserver.nix  | 41 -------------------
+ .../pr/prometheus-json-exporter/package.nix   | 30 +++++++++++++++++++
+ .../monitoring/prometheus/json-exporter.nix   | 30 -------------------
  pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 41 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-jmx-httpserver/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/jmx-httpserver.nix
+ 3 files changed, 30 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-json-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/json-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-jmx-httpserver/package.nix b/pkgs/by-name/pr/prometheus-jmx-httpserver/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-json-exporter/package.nix b/pkgs/by-name/pr/prometheus-json-exporter/package.nix
 new file mode 100644
-index 000000000000..e8430aef3339
+index 000000000000..49fe34d98622
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-jmx-httpserver/package.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/pr/prometheus-json-exporter/package.nix
+@@ -0,0 +1,30 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  jre,
-+  makeWrapper,
++  buildGoModule,
++  fetchFromGitHub,
++  nixosTests,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "jmx-prometheus-httpserver";
-+  version = "0.15.0";
++buildGoModule rec {
++  pname = "prometheus-json-exporter";
++  version = "0.7.0";
 +
-+  jarName = "jmx_prometheus_httpserver-${version}-jar-with-dependencies.jar";
-+
-+  src = fetchurl {
-+    url = "mirror://maven/io/prometheus/jmx/jmx_prometheus_httpserver/${version}/${jarName}";
-+    sha256 = "0fr3svn8kjp7bq1wzbkvv5awylwn8b01bngj04zvk7fpzqpgs7mz";
++  src = fetchFromGitHub {
++    owner = "prometheus-community";
++    repo = "json_exporter";
++    rev = "v${version}";
++    sha256 = "sha256-Zeq4gbwGd16MkGQRL8+bq0Ns06Yg+H9GAEo3qaMGDbc=";
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ jre ];
++  vendorHash = "sha256-41JsxA3CfQjiwZw/2KP4Re4g3gmexadHuN0lUP5rjdo=";
 +
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/libexec
-+    mkdir -p $out/bin
-+    cp $src $out/libexec/$jarName
-+    makeWrapper "${jre}/bin/java" $out/bin/jmx_prometheus_httpserver --add-flags "-jar $out/libexec/$jarName"
-+  '';
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) json; };
 +
 +  meta = {
-+    homepage = "https://github.com/prometheus/jmx_exporter";
-+    description = "Process for exposing JMX Beans via HTTP for Prometheus consumption";
-+    mainProgram = "jmx_prometheus_httpserver";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    description = "Prometheus exporter which scrapes remote JSON by JSONPath";
++    homepage = "https://github.com/prometheus-community/json_exporter";
 +    license = lib.licenses.asl20;
 +    maintainers = [ ];
-+    platforms = lib.platforms.unix;
++    mainProgram = "json_exporter";
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix b/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix
+diff --git a/pkgs/servers/monitoring/prometheus/json-exporter.nix b/pkgs/servers/monitoring/prometheus/json-exporter.nix
 deleted file mode 100644
-index e8430aef3339..000000000000
---- a/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix
+index 49fe34d98622..000000000000
+--- a/pkgs/servers/monitoring/prometheus/json-exporter.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchurl,
--  jre,
--  makeWrapper,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  nixosTests,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "jmx-prometheus-httpserver";
--  version = "0.15.0";
+-buildGoModule rec {
+-  pname = "prometheus-json-exporter";
+-  version = "0.7.0";
 -
--  jarName = "jmx_prometheus_httpserver-${version}-jar-with-dependencies.jar";
--
--  src = fetchurl {
--    url = "mirror://maven/io/prometheus/jmx/jmx_prometheus_httpserver/${version}/${jarName}";
--    sha256 = "0fr3svn8kjp7bq1wzbkvv5awylwn8b01bngj04zvk7fpzqpgs7mz";
+-  src = fetchFromGitHub {
+-    owner = "prometheus-community";
+-    repo = "json_exporter";
+-    rev = "v${version}";
+-    sha256 = "sha256-Zeq4gbwGd16MkGQRL8+bq0Ns06Yg+H9GAEo3qaMGDbc=";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ jre ];
+-  vendorHash = "sha256-41JsxA3CfQjiwZw/2KP4Re4g3gmexadHuN0lUP5rjdo=";
 -
--  dontUnpack = true;
--
--  installPhase = ''
--    mkdir -p $out/libexec
--    mkdir -p $out/bin
--    cp $src $out/libexec/$jarName
--    makeWrapper "${jre}/bin/java" $out/bin/jmx_prometheus_httpserver --add-flags "-jar $out/libexec/$jarName"
--  '';
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) json; };
 -
 -  meta = {
--    homepage = "https://github.com/prometheus/jmx_exporter";
--    description = "Process for exposing JMX Beans via HTTP for Prometheus consumption";
--    mainProgram = "jmx_prometheus_httpserver";
--    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-    description = "Prometheus exporter which scrapes remote JSON by JSONPath";
+-    homepage = "https://github.com/prometheus-community/json_exporter";
 -    license = lib.licenses.asl20;
 -    maintainers = [ ];
--    platforms = lib.platforms.unix;
+-    mainProgram = "json_exporter";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aea67530b153..83f8a8c46793 100644
+index 83f8a8c46793..d168446240a7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-jmx-httpserver = callPackage ../servers/monitoring/prometheus/jmx-httpserver.nix { };
-   prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
+-  prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
    prometheus-junos-czerwonk-exporter =
      callPackage ../servers/monitoring/prometheus/junos-czerwonk-exporter.nix
+       { };
