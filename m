@@ -1,5237 +1,615 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] mobilizon: refactor & move to pkgs/by-name
-Date: Wed, 18 Feb 2026 23:03:41 +0000
-Message-ID: <491903.patch.413aa72070f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] grafana: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 23:03:42 +0000
+Message-ID: <491903.patch.3f222263343f@nixpkgs.nixlore.dev>
 In-Reply-To: <491903@nixpkgs.nixlore.dev>
 References: <491903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903/commits/413aa72070f9849c83cf5c831e2b309c3b4a7fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903/commits/3f222263343f664103f13efc3a3591191e89a425
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this shouldn't create any rebuilds
 ---
- pkgs/by-name/mo/mobilizon/alias.patch  |   13 +
- pkgs/by-name/mo/mobilizon/common.nix   |   14 +
- pkgs/by-name/mo/mobilizon/frontend.nix |   31 +
- pkgs/by-name/mo/mobilizon/mix.nix      | 2340 ++++++++++++++++++++++++
- pkgs/by-name/mo/mobilizon/package.nix  |  164 ++
- pkgs/servers/mobilizon/alias.patch     |   13 -
- pkgs/servers/mobilizon/common.nix      |   14 -
- pkgs/servers/mobilizon/default.nix     |  163 --
- pkgs/servers/mobilizon/frontend.nix    |   31 -
- pkgs/servers/mobilizon/mix.nix         | 2340 ------------------------
- pkgs/top-level/all-packages.nix        |    5 -
- 11 files changed, 2562 insertions(+), 2566 deletions(-)
- create mode 100644 pkgs/by-name/mo/mobilizon/alias.patch
- create mode 100644 pkgs/by-name/mo/mobilizon/common.nix
- create mode 100644 pkgs/by-name/mo/mobilizon/frontend.nix
- create mode 100644 pkgs/by-name/mo/mobilizon/mix.nix
- create mode 100644 pkgs/by-name/mo/mobilizon/package.nix
- delete mode 100644 pkgs/servers/mobilizon/alias.patch
- delete mode 100644 pkgs/servers/mobilizon/common.nix
- delete mode 100644 pkgs/servers/mobilizon/default.nix
- delete mode 100644 pkgs/servers/mobilizon/frontend.nix
- delete mode 100644 pkgs/servers/mobilizon/mix.nix
+ pkgs/by-name/gr/grafana/missing-hashes.json   | 100 ++++++++++
+ pkgs/by-name/gr/grafana/package.nix           | 176 ++++++++++++++++++
+ pkgs/servers/monitoring/grafana/default.nix   | 176 ------------------
+ .../monitoring/grafana/missing-hashes.json    | 100 ----------
+ pkgs/top-level/all-packages.nix               |   1 -
+ 5 files changed, 276 insertions(+), 277 deletions(-)
+ create mode 100644 pkgs/by-name/gr/grafana/missing-hashes.json
+ create mode 100644 pkgs/by-name/gr/grafana/package.nix
+ delete mode 100644 pkgs/servers/monitoring/grafana/default.nix
+ delete mode 100644 pkgs/servers/monitoring/grafana/missing-hashes.json
 
-diff --git a/pkgs/by-name/mo/mobilizon/alias.patch b/pkgs/by-name/mo/mobilizon/alias.patch
+diff --git a/pkgs/by-name/gr/grafana/missing-hashes.json b/pkgs/by-name/gr/grafana/missing-hashes.json
 new file mode 100644
-index 000000000000..02319e461c95
+index 000000000000..ceb8d4def8c4
 --- /dev/null
-+++ b/pkgs/by-name/mo/mobilizon/alias.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/federation/activity_pub/types/resources.ex b/lib/federation/activity_pub/types/resources.ex
-+index fd1831e68..0fa00129a 100644
-+--- a/lib/federation/activity_pub/types/resources.ex
-++++ b/lib/federation/activity_pub/types/resources.ex
-+@@ -4,7 +4,7 @@ defmodule Mobilizon.Federation.ActivityPub.Types.Resources do
-+   alias Mobilizon.Actors.Actor
-+   alias Mobilizon.Federation.ActivityPub.Permission
-+   alias Mobilizon.Federation.ActivityPub.Types.Entity
-+-  alias alias Mobilizon.Federation.ActivityStream
-++  alias Mobilizon.Federation.ActivityStream
-+   alias Mobilizon.Federation.ActivityStream.Convertible
-+   alias Mobilizon.Resources.Resource
-+   alias Mobilizon.Service.Activity.Resource, as: ResourceActivity
-diff --git a/pkgs/by-name/mo/mobilizon/common.nix b/pkgs/by-name/mo/mobilizon/common.nix
-new file mode 100644
-index 000000000000..eceabe6fc7e4
---- /dev/null
-+++ b/pkgs/by-name/mo/mobilizon/common.nix
-@@ -0,0 +1,14 @@
-+{ fetchFromGitLab }:
-+rec {
-+
-+  pname = "mobilizon";
-+  version = "5.2.2";
-+
-+  src = fetchFromGitLab {
-+    domain = "framagit.org";
-+    owner = "kaihuri";
-+    repo = pname;
-+    tag = version;
-+    hash = "sha256-SPkkanqEuxcZ7x0rqRk0pcB2c2rg08DcTO+SWP4cEqk=";
-+  };
++++ b/pkgs/by-name/gr/grafana/missing-hashes.json
+@@ -0,0 +1,100 @@
++{
++  "@esbuild/aix-ppc64@npm:0.25.8": "451dc5fd41cf67ccc24b8d1da6f95b1082552b6908f0cb0c78fba3da39a4b6c3669ce37dc3c2c383cc18266ea35c0fcec6696fb24f8a0aaf097b94def035c129",
++  "@esbuild/android-arm64@npm:0.25.8": "ef542eda68837bd16cdae4ed99c312405673da95ec3fba1d2f0f102cbd983fdd7357acd1504b5a5ef517b952c9978a0c4baa65211626db6cf862e2bf9ebebe49",
++  "@esbuild/android-arm@npm:0.25.8": "a0a5995ed8ff2c9775e8395d3da0b7d7b9246040db680aedeb8df9ca980891fe322a6b833cf0bc554852de351aa1351b37aff0213113d4d4afd28c638edc74f1",
++  "@esbuild/android-x64@npm:0.25.8": "afb24505bf544e53c71707456a85dc21bcc26106c1863aad85733eb5d5bd2e334cb58a2fe31973b4311cc08802493c8d920f41c91f88884baf4c6700a04182ec",
++  "@esbuild/darwin-arm64@npm:0.25.8": "c5bcf68dce1ba9fa111c2da068c50ade5fd74f724bab93058542619a67554b598ef0c47593f4d5cc382f0ac53507e2bc0ac3111824df9d5776c7cd8fe2c28001",
++  "@esbuild/darwin-x64@npm:0.25.8": "db948746f087aace173b52d08b7085514755cbc5bab7f1e64ff7e075489fb8596c7490038bea9e54337586ba02ca3c9f56365029660e711a380bb30f1dccb41a",
++  "@esbuild/freebsd-arm64@npm:0.25.8": "faa5a23e4f2e8d1fae84ea0ae424b3b89e8c425e15427e749d0ca9f5a8ca77c6b237886914ce61495ce1f01cb5430b0e55ea61d21a2dc4930be09dffec56059f",
++  "@esbuild/freebsd-x64@npm:0.25.8": "e5a93cef5e2c6b191f178aa73137d2c44cee60a7a6be8806d630ec82ff1dfc72ccd30297c6b607d2ad715ef20b88068e93abb0fa8e187c8fe2547920eef9b4e7",
++  "@esbuild/linux-arm64@npm:0.25.8": "deb61aafe7a2cb32d9f43b5030fb070856f45210d2ac8ac9ce527fec4016bb4a58ffea93536834cd386786cd6ec40327e057853b0348b45d7a06e6eeec71a63c",
++  "@esbuild/linux-arm@npm:0.25.8": "3382c6f8e7b3bb479c5b4a01b0baa78054efdf002241eea1d606c8727b9d2168f0ee1798b5627de6b92285b85904e358c9531a1c0f07ef585845fd7d88696db4",
++  "@esbuild/linux-ia32@npm:0.25.8": "e32f2fa63c74d6723c876cec9b42c04e6aa5e6d0cd9a7447d0b4b00d7615a484da55ef95b4fcf871492019a007c40defb497ef6075ad94da46b6121828fcf83a",
++  "@esbuild/linux-loong64@npm:0.25.8": "a55894549cd7e64c2062863eaf697175a1d6f86def565555614ad335b462afbfebf403ec0f1d83bf8dff145d57c4046815b26c70e98f068a9f99317fc37d71e8",
++  "@esbuild/linux-mips64el@npm:0.25.8": "5c1ef406e07fbb766417be11b859baa3e905587c8bf3465f0f6ffd6cfd54b658ceffc616bfbea0340473deaebd430db6aea33468876796bcad83f05bf1910d9d",
++  "@esbuild/linux-ppc64@npm:0.25.8": "a5f386bd5b18eb3eb7f240b112595182f450382ca93a7d6cad4c57b82e13830aff22250ff02728dd5b8d65f3b9908ef291f223a6e83d78d64f497d3117a567a1",
++  "@esbuild/linux-riscv64@npm:0.25.8": "6b624062871ac3bb93af3b560a97fb489eef06cb12f4716c0c7d54fb31d4047fec570bbc9cc2bc9f98e8a4fbd07db6fa542115c02ec3bb66922e8b1988304cc1",
++  "@esbuild/linux-s390x@npm:0.25.8": "c13f82778a07b14fa50d52322f4b347bea6540a207e0468b060588922fae2278ae1b18a88bbd1cf3656b5d7eb8a84dcf8a237c91e7e0629fa6e56be41db46055",
++  "@esbuild/linux-x64@npm:0.25.8": "e6483e5c367e7c35899c98bc378e8a37f5617a741297d9b91c59c1d29b9b00f26f9c315a736b41af33f21d9d74a8c648715ce13ac520b3fa7604978a05dedd99",
++  "@esbuild/netbsd-arm64@npm:0.25.8": "02afba2e5fbf8e8cc4c375edfce673b38015213744f1df05a74ab9de99f5860e50dc26af97b4f0b4f804c461ab45cfa773603ce0e1b0528bd93e7a979eca7682",
++  "@esbuild/netbsd-x64@npm:0.25.8": "76c43cc94f9b287a6a0d277d51f17e650d168e26008741e86035f2e054b8216d61855feddc2c0b48f989b46c58913168148a30b30fff5b87a1bc08fd78cbd0e7",
++  "@esbuild/openbsd-arm64@npm:0.25.8": "9c0fbf35b6cefcc46c1c545520c50c65e89d620c65c97a55d47f1440e908cbbe6535073cb78ae69c1e2ba76621f09f3ab0f4bf9d5567660b8726c198a0ebdb0f",
++  "@esbuild/openbsd-x64@npm:0.25.8": "cd45098a84bcc86d4b1a809cf6e5f9548aa69cdff3a0f63a9bb039d05fdfd0daa2e166e1e30b8fbb71ede895dfc9c371e8368e3d51e7bf0484083f9bb112945a",
++  "@esbuild/openharmony-arm64@npm:0.25.8": "769c3e589d62648c67cd36306aaee683429e42e7d02608a52929f245c3a42d8036156fe90d59aff7695c2e75712be89ae4d4f06f4249f15a06bdc091ff42908d",
++  "@esbuild/sunos-x64@npm:0.25.8": "8b3c79794775dce54d8d2c2c87cf876e8708ba2d7ca0ccda41d96c9bf3193237909f148195a20b7fa876c8e07def6db22510948a795156beeace160e9830ab62",
++  "@esbuild/win32-arm64@npm:0.25.8": "80f13cf66b45a32892f9b433689897362b69042173bc1e47ff333d8dd9df746be27bee031197653ee4e034a1563f61ae34efc44c61160a104dfda6500f6b4936",
++  "@esbuild/win32-ia32@npm:0.25.8": "e4f0595306b2acbf19b62305c7acf97aa18954acf04f194c3cfd7a5782fab145ec6a551eaf657c3f0d2774cf19bc1fcb7ba76fb10cac32a4c2f48825c955690e",
++  "@esbuild/win32-x64@npm:0.25.8": "4bf57733c5c4c1409cfceaf19bf5b8ce3c9b9a29705bc8a24fc72652846afd0bd478b14a17db326ae27896574ee346ffb96b2fa043f0716d1a7f30b89f8b3855",
++  "@nx/nx-darwin-arm64@npm:20.7.1": "fc5f1e310a8b31c030404791fbddcbfdf072e1342dee50c6795d21e807752560b936ccec02609f25d806aeb44f0935d5dae45a224ac44b9e9e679db57a786616",
++  "@nx/nx-darwin-arm64@npm:21.3.11": "b02f760415cfe1b4803d6aac8fb25dbe7e94c120b2d2d1313561fca92cee8519f826e4cec481268c7c574de892daa38353f1c7812e254239b5385f5d9d2315ff",
++  "@nx/nx-darwin-x64@npm:20.7.1": "b0f4595a3b4dd62cd5b95b461e74bbec82e02a74bdaade5c7418eb52bbc2204dd613d92f0c860cf5dd473d38c90b8b31d42aab3a1afdd78b1ba89b20155080c1",
++  "@nx/nx-darwin-x64@npm:21.3.11": "f6f39817f7e409ff4234002a8bac75b8be58d366554c641a12da3d6311fb0270c9915dd29a35edb29e10834693fb2744242f524c87067f1d28ec757259803643",
++  "@nx/nx-freebsd-x64@npm:20.7.1": "e8b193a009241264426172d82918f7aaf6b47de17e5eb43185a77d4e795b755c70c1d9e60c44f2ab43394105db710386aa2f3b8f3f524e8cd490ab9df5442a61",
++  "@nx/nx-freebsd-x64@npm:21.3.11": "07a997916a58ea581593cec985144beb801e508a15b924ca92d44d73508a7dc7104065a78cd058a606817856f66b47a53e08add8e68733ce9b86c07ab3484083",
++  "@nx/nx-linux-arm-gnueabihf@npm:20.7.1": "2b202c359a0812ceb1d7b126016f77909910ba7c4dade3fe2a0f0b772619a93550748a04c7410c26389c82999709cdd1daf774061978ceb918da8a057dd87e38",
++  "@nx/nx-linux-arm-gnueabihf@npm:21.3.11": "f0549860c4399bf589bd8e769889622f6ee2e3372c26173f45ff44ea46a832abd46ca8c53fa7d1b6287cc3d8e7d6ea78cf6bb5172d4ea92724f4b770d5aa3c6e",
++  "@nx/nx-linux-arm64-gnu@npm:20.7.1": "17ad19647fd162cf0b18ab370e1937f13277565cc54271caa5d266951482fd79e89ecbd900b46071bc2a7bb83826194c9eab2de2b4df27994f3e5c75edb8392d",
++  "@nx/nx-linux-arm64-gnu@npm:21.3.11": "784cdb07b35a52110b7cfc8462292b497b87b3eaf7fecedb7f66d9da05ff9feb31d384c06950bc3c5c602fd35d637671404dcd2b1ca9ed2e76e6f52c0ff1b644",
++  "@nx/nx-linux-arm64-musl@npm:20.7.1": "f234de81327a6ecfd5fce16a616241496e32980e189ed02d012153a440345bcfb946a3ec16ce074af31b985120b1baa7cc0081eead0c20a4de25a7632e297e2d",
++  "@nx/nx-linux-arm64-musl@npm:21.3.11": "2e0af30c3a4cc91f79a1febd7cb2d1b3f082d4870207ad3790b35b2c0959ebdfac51c4104cbceba7b24d31589b57689b39fb73b9b8c114bbbb07145591cb27e6",
++  "@nx/nx-linux-x64-gnu@npm:20.7.1": "04170e48dd902df661244153de8a63a1d60b7277a279de3760a439ac2c6bb48ea791ace863d726d2d4e7e9848ca257f9ce162ee08a3d349e3caaa4461ef87b6a",
++  "@nx/nx-linux-x64-gnu@npm:21.3.11": "ff67dffc04fa63f3df7913b2acb44536798652f999b9959e2bd553ec38dec0060d4f7e29f6a162cd21498e912a968d62ffab35ddea796c96e13a363174ce8ec4",
++  "@nx/nx-linux-x64-musl@npm:20.7.1": "210314fdbf1c00e3775ea42fa7ef171b81670f9875f2e990e5cfeceee3779114757c40d3663a74cad1e023ddccf526da447027b325dbde740819b0b9e8d91be3",
++  "@nx/nx-linux-x64-musl@npm:21.3.11": "d1dc84080c92793ee1acfdbaeb63e5531ad5a79f5a0e5c3519530bebdadbe447c469e53463bf774199f6d1fe2c7bc4a674f6b952be81b09051d0ebda4b6f51ed",
++  "@nx/nx-win32-arm64-msvc@npm:20.7.1": "6a9a9aa25121132350a97f220877d4c6d2acdd419c045d7ed293e0e0744e581bbc6f7dd38e5048ff0688459caf0348377dedb8cd2e105add1f51da737db193cd",
++  "@nx/nx-win32-arm64-msvc@npm:21.3.11": "62a7c4c02812f821a615f20164190f50330b18415fd68d80b1b5b15458ef16a9a0a0d14ce1a96326f1e4e9dbd317f1da8bee995e85c8aea43ab1b83c98f9699c",
++  "@nx/nx-win32-x64-msvc@npm:20.7.1": "0ff238e94d4db2fc8bf54b4b393689617738f0a9ed96b6a5c90ea0848d2aa5d6a367d7c92f29f293ff0fe3c37bb27a7c7a0d67b0bcdb478728eac4e49e38dc2c",
++  "@nx/nx-win32-x64-msvc@npm:21.3.11": "c653c2b4fb8679986afac7443fc557264c9dd4cc22ee5db8f5c0e8d6516d5f4b3cc872a9a7276c1681248877dc46637970aa40e4d2e1fef0451d4c88c9c7b27e",
++  "@parcel/watcher-android-arm64@npm:2.4.1": "279ac643abaccb2f9c986f35e39478e242b33bdda3128ca9e728ca1429b923d5f1bdc22268946138b0ced130ac3b2294cf2a44ff080b27c06a79062a5bbba13c",
++  "@parcel/watcher-darwin-arm64@npm:2.4.1": "312fd03aaf7e75824fb84b6b99649caa4db01d55320320d88fb75ad5151bd24876555ae19fe8fdf81f92952bcf01e0a82db7c3bf540e54cee5beb20b85a6a80c",
++  "@parcel/watcher-darwin-x64@npm:2.4.1": "47d8fd40e17e419459294b75c455ac7ce2a53dfcc578f2c2ab0fb0f59ad1ee6a6e87b6ecb92708139f48ed8568ffdd675fe5e57ed1468abac6a2a650fe490926",
++  "@parcel/watcher-freebsd-x64@npm:2.4.1": "2f3a48d2f0baf9f70f1904c9288978308ea0632b39a59b0eb2b2ff7a34bf34a8ae31d7bfb1c6ac3c36e010cc1176dd04a6a7603a9b053f6230187a48ed07adc9",
++  "@parcel/watcher-linux-arm-glibc@npm:2.4.1": "1805d7f98f67b826211a184093d4ec4c280d2f932885b6b886fa02ee60fd7b3bab37ad62cf3ea65b8398aac5c26b7a23fa7634d4d69aede54411847efb5d6546",
++  "@parcel/watcher-linux-arm64-glibc@npm:2.4.1": "4e305f7a5763ba0dc1efee8de9ee31227a5e31f1124eb7cdbc3278dbc941ae1302bed28e7e53169914a9448c7768a548fa4df844ef4255e6afe95186e8558f27",
++  "@parcel/watcher-linux-arm64-musl@npm:2.4.1": "fbc03542be07147fe66e84b683f2d05818b5b04d72ec2f4c89e32ce5b02a0c121d20623ae8121fff66dfebd0eb02ef6eca682624f90ed38c9d7969a2cd501065",
++  "@parcel/watcher-linux-x64-glibc@npm:2.4.1": "4ab81240ba30adfdf360a0c1a62b2a6c1803997d70130b6238d99904d0ded1a71fdd35c0b3f14e5543e37660ad18c178e565e55f7cfd05316488f57a4293d759",
++  "@parcel/watcher-linux-x64-musl@npm:2.4.1": "b4bf90b17b7e6b79a1ec999924fb2f5ca9a9142debc04c636146013450662ee8dbba5667265091023b930af5feadcdd147bb6358b51c52ab8d335af9bdd27078",
++  "@parcel/watcher-win32-arm64@npm:2.4.1": "a1395a97d1373dd7075da7234af8996302e45cb9d2507633a0f8188c239e8121e63842dded6fc13613986e0833c88435a8750b3c6b35d86b9e1af2b97430b940",
++  "@parcel/watcher-win32-ia32@npm:2.4.1": "05a294e24923a02febe852154d8f8dd75fdeb53db8522c3bc87860523f1dc70d41a7507318b3ac93a24feda44526720dba2f1a7e0e20de7ca815c7dd175e3c11",
++  "@parcel/watcher-win32-x64@npm:2.4.1": "28dc8dc547c4ef8b24193356bab99c4e5aafb2c8097e2d06b875c2ce4d767a9034ff82fbfac34a86fd331f8daea91a3aeee5c179ed69120c02e035f72dd44877",
++  "@rollup/rollup-android-arm-eabi@npm:4.46.1": "3db36af320f1b9e55faed805583f05ac7bff150c1b350a5bca92fe1930acd692da09aa88e118da623ffe507c6392bff3fc093ce0410017d06584904a60cfd015",
++  "@rollup/rollup-android-arm64@npm:4.46.1": "416acc45eeb6d531aa71a9d88faae1c10d885e91e8927a11db2a42627443740e770588041e14bb775cbf9ea2e66193b6a5c73919743799d0a73b19cfa080b809",
++  "@rollup/rollup-darwin-arm64@npm:4.46.1": "4ae2fdd07446b185ecaf00c867155e48b61a3efef8bfabc3a9e89ce78cf6fc1552f5c276679dd95f03b4349805f10c092fc1e8c158bb2a935e4788eb5797dae9",
++  "@rollup/rollup-darwin-x64@npm:4.46.1": "92362936476c92519f39a194fe0767b8c000f6c6ff2eb910cb6cfd4ad6980a18624f368a1a286238c3fb53cb4842ab11d47bbaabfa9420d5f34ea7895b6fc5a0",
++  "@rollup/rollup-freebsd-arm64@npm:4.46.1": "ae52a9906031e98b23c4c1ea4838f3811a6a1458665f98243269e2231c087ff8a20987726209ec9b54f90bace9771a4f7209c4d7493015dc8104f2e7d62aeb84",
++  "@rollup/rollup-freebsd-x64@npm:4.46.1": "8aeaa25e652a3409cbed62a5be329824886512e4997b779e6da5413240024ee4f77f0cd75d9c8e35e2706e79544b505421324b467d91ee3fff2f1321ce0c4240",
++  "@rollup/rollup-linux-arm-gnueabihf@npm:4.46.1": "27baf0800307cc82f5ba3388f730553d4c30e4cf77dc59c5b90f86b68c9c9193467a37bec64822582a16f3ab59b6fc9c3fe8f6d6d399912a53a3973618583b76",
++  "@rollup/rollup-linux-arm-musleabihf@npm:4.46.1": "8d74daffca58b5e9599ee3643fbe0cde61f01fb54c890ef25a641e11d23403adaa6374bb4e7f520daeb181b3134bed0c159d25f0aa933ec4d66c43b703b75c3c",
++  "@rollup/rollup-linux-arm64-gnu@npm:4.46.1": "dc6e777c7fde0a4ec99343e34bb533358af730df0060ba40446dd71fcf83322040aebf6661bb4dfb86f31873d670c42f80fb492ae58e0a251ef510b86566c8cd",
++  "@rollup/rollup-linux-arm64-musl@npm:4.46.1": "2e1d5d58788f6d9499ef0db653eba8d4de2f29acc1fc6767436122d2d8d67e1516cb5b958b3136f347bb8f416e147bdb92b7dd02a712b1ccb7802a292544c972",
++  "@rollup/rollup-linux-loongarch64-gnu@npm:4.46.1": "f434514fa5153838cb5d019b1463ac82f2f843e7390220e6567cba9516d791997fecbe6b9242756328f20898d4be6726f7f2a9fbba673b9421300026d9a1e857",
++  "@rollup/rollup-linux-ppc64-gnu@npm:4.46.1": "6a64579bd64e247e1f92cfe8144669dae803b057913bee580735237e596d54bf70d5abaab3f47916df8db30a0c412b8e7c36b1f679332215239ba63f96f2c7a3",
++  "@rollup/rollup-linux-riscv64-gnu@npm:4.46.1": "aa52a1bf36877db538a57a94943ce66cc897df5a3ef130a2659b20aa3172c0f41d58e9a7a93a35fdd8ae958fcc261abe3e2d2819353ff5e84cd013466a09950e",
++  "@rollup/rollup-linux-riscv64-musl@npm:4.46.1": "68f4e4548384fb2c0c9d5f5c33bea8bc900cf3507b6b550d8fecdcb6faaedb8dbf1ae6c4fe55600944d6ef799e8a5aa3dfc7df9055ecd2046455c3e2a9e359d9",
++  "@rollup/rollup-linux-s390x-gnu@npm:4.46.1": "830338101f2161d450ff6faf3dfcd9f009a36c884d4e2e71a20975a5d6fc459d1c560ca68cb5291f983f497b4cbfe8d0bc5afbd5572c6c6966f7076cc3ceac76",
++  "@rollup/rollup-linux-x64-gnu@npm:4.46.1": "58fbd1ebf407f9473878a485b1c1e6d3b379346c3b90f53537a2809584cc4907774c8736ce25c9b41960a278ccc813bb052e6246445d1c8c2e6c809de2fc924a",
++  "@rollup/rollup-linux-x64-musl@npm:4.46.1": "7d7a795ec3f96030c62ae9f4bc59c4e5367de13588fa27e2813787b69b9366706c1b200ef5cdf80c2a3b5b684e5a2567e0b9c293d2a5841fa11b63f57190a3ea",
++  "@rollup/rollup-win32-arm64-msvc@npm:4.46.1": "eb0203af6adb0b38bb6ffa9cbe64dc95acf92908498df0254df15d8d1f16857da44a584729a8f7a9f2e608d6ec8e2716132186bc27349752b1c049fcfb95ee63",
++  "@rollup/rollup-win32-ia32-msvc@npm:4.46.1": "37956d2acf2044b1ce45826407571155bdd3cd1f81f8dccf0e476021e4ec05aa0f940b2e81267a76d0d538a766d022958f67eaa12ec807b26bed0591130778f2",
++  "@rollup/rollup-win32-x64-msvc@npm:4.46.1": "2560ef23f34fd4cb86fbe61366e339509b3c94b1e823484cb601e5913d81667de3cd10b6dafa84bc56b1376861f84b5b518a9158beaff13df72bf67291519f88",
++  "@swc/core-darwin-arm64@npm:1.13.19": "ba054dfa0f13fecff958c9e59320fa8bc111096ae3c5be20bf41e4ef196429e2a9dd504dff4a6945f812972c7f75ecb04b8b20f4dde40c302f2ce580b6cacc93",
++  "@swc/core-darwin-arm64@npm:1.13.3": "02e4c06e113dbf57a560c04bdfb0d9abc9eefbf6277a19f8f78fb42be710defd41bfd784f427a94dd23b371ce5c604a8cfae92509fef213c9de427ab3e64b25d",
++  "@swc/core-darwin-x64@npm:1.13.19": "bd2b180dac41aa829eba5caf0d00b77ac3508fcd809b393b52791a692354f943ab94edcb0a1fd6f5fd4348d3dd23791b00ea230c6b3deb1ddf7ca556d58c46bd",
++  "@swc/core-darwin-x64@npm:1.13.3": "39ed8633b500b8a32fd507c0a57ecbaed1d4840d75a1dcee9d8cafe36b378029299d9f5552404230800c186b7b972dd476401d7c216cb16f2d87c5f95ff8c58e",
++  "@swc/core-linux-arm-gnueabihf@npm:1.13.19": "19f814bfd3f976d846a59d9ee95f7fe3ee609a97cd9256f2627839f51b0347cd0b2862f1a83e85988f6686945d494bcdc162d54c3d06ca3528070b4132dc6119",
++  "@swc/core-linux-arm-gnueabihf@npm:1.13.3": "d3889724b5b787db220a65424b5e5e4b2a587f658582905d5a296e8931f30bd42202c356d05d650cfb649984884b05e1513412edaf4ce97c7a055547e3d26fd0",
++  "@swc/core-linux-arm64-gnu@npm:1.13.19": "a20a4d7be23aacad36f084d8a0767aa0701c7602f1b35783239b09fd7ef5b213c3bd6a13a274e9f9b9bc8cf5912775084d5fd7c4b5988cebfab9f3a765ded145",
++  "@swc/core-linux-arm64-gnu@npm:1.13.3": "9ab7ed4e31d4dba8df4b25109248c0225c33573a0046ef7380449fe348a9404dcf4115320e649ba5b5476a38a12dbc52dfe534f7dd7ad92dc5995e9aa9513dba",
++  "@swc/core-linux-arm64-musl@npm:1.13.19": "58f422659f11499fea51ad3409419b33ca6c0656f54340f3a5abece5bc2bb2d538a171520b8ed69c1a4c22d1be2fb8eb708482db930986664e8aa9cdb20b5366",
++  "@swc/core-linux-arm64-musl@npm:1.13.3": "39ce1201862d2368ed7a89a9f1960bcbf56da875c353da720894bccc75110d71ab2cb7f99a252518f96e678c5dd42ed2e1a588bf343e175f41a532785c03ffaf",
++  "@swc/core-linux-x64-gnu@npm:1.13.19": "deb5bceb9a047e10902b67d2fc2308ff19c7f4d617b1853f83ffec13922ba2664b5a7a6e03e36290049767fb0aafa83ea923ccc3e092d93ccf44679177a5650f",
++  "@swc/core-linux-x64-gnu@npm:1.13.3": "9e7edee322efd9b35a62d8507300adacbbcd53630a26e935cee8ede5ecf8710fac1ae60ce490cd2d6297d27196d8202a9281b6193da223689804ef9afab451c0",
++  "@swc/core-linux-x64-musl@npm:1.13.19": "b7f33ad8852a0539d9e11763d5fe2923edd8b5e20c59df57d20451b3677f421d69f5ca72690858aa5e77d8ab16fff0b289824d7964b0c11f48782f9c28c57951",
++  "@swc/core-linux-x64-musl@npm:1.13.3": "89f256a8a7da0317cf0b504846cf6d077695b7f86f3cb85e727deedcc82f00fbd42c36e5ec6ff9ead3a2ab1fda748b4d3fd59d93420b6abd3629e902f5a34828",
++  "@swc/core-win32-arm64-msvc@npm:1.13.19": "1c864413659c6a75cf36273568173b2beb8e1e7f6536d7b1e67391b39e9f656b1d1b4f6b53e46cb7e12d1b4db9e51bd6c8ee35c5ff51ac931919d3fc425c6e67",
++  "@swc/core-win32-arm64-msvc@npm:1.13.3": "18929504fef4c53a191512a9bdb5384fe2ef701f4cf43927aaaadd8fab199cf5c970f8ca48b9533e8190c4a88fc514147beb17768cf5232055b6ba075457ae09",
++  "@swc/core-win32-ia32-msvc@npm:1.13.19": "6d0d6ae6bd04a41aa03b660cfb400c6b0205bc570a5282694768f1036c90d79b8b69f9569ceb4d5e5a196ad36d5a925f9811dc8e34db7ded6f4261952296f3e8",
++  "@swc/core-win32-ia32-msvc@npm:1.13.3": "0b7d5fc610de99bd24e0bd5430569e5b71dc0e2660a6e17aaffc7671ed0474a5a18096ea23acb83aadaa287fef5ff4c245a544c5ba38cb498ac4d843f7ca2256",
++  "@swc/core-win32-x64-msvc@npm:1.13.19": "c75303c9b9e4bc8bd6f9bb93fd9cf911a1072be1b20fd59919e0e6732716d7455af9fb4a3620ac1b88fbd88ec3ba0d1c5ce6be00739984a17abf6699e4420170",
++  "@swc/core-win32-x64-msvc@npm:1.13.3": "632eac6a4997f4299e710f8be1a1d6df862a852beaa3b30dc1dce9ba5acd128d6e93af6ce64f8b39e4c37318b254f4f10d27ad5df1cf5bb493de39d7f205d1b7"
 +}
-diff --git a/pkgs/by-name/mo/mobilizon/frontend.nix b/pkgs/by-name/mo/mobilizon/frontend.nix
+diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
 new file mode 100644
-index 000000000000..fa13cd878b9f
+index 000000000000..baa40edd0f55
 --- /dev/null
-+++ b/pkgs/by-name/mo/mobilizon/frontend.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/gr/grafana/package.nix
+@@ -0,0 +1,176 @@
 +{
 +  lib,
-+  callPackage,
-+  buildNpmPackage,
-+  imagemagick,
-+}:
-+
-+let
-+  common = callPackage ./common.nix { };
-+in
-+buildNpmPackage {
-+  inherit (common) pname version src;
-+
-+  npmDepsHash = "sha256-zcYx7Iv+fWMSr1BeX4C9DXwugRq8z+lNhNcwoCz1Pug=";
-+
-+  nativeBuildInputs = [ imagemagick ];
-+
-+  postInstall = ''
-+    cp -r priv/static $out/static
-+  '';
-+
-+  meta = {
-+    description = "Frontend for the Mobilizon server";
-+    homepage = "https://joinmobilizon.org/";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      minijackson
-+      erictapen
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/mo/mobilizon/mix.nix b/pkgs/by-name/mo/mobilizon/mix.nix
-new file mode 100644
-index 000000000000..2c1c2e27e078
---- /dev/null
-+++ b/pkgs/by-name/mo/mobilizon/mix.nix
-@@ -0,0 +1,2340 @@
-+{
-+  lib,
-+  beamPackages,
-+  overrides ? (x: y: { }),
-+}:
-+
-+let
-+  buildRebar3 = lib.makeOverridable beamPackages.buildRebar3;
-+  buildMix = lib.makeOverridable beamPackages.buildMix;
-+  buildErlangMk = lib.makeOverridable beamPackages.buildErlangMk;
-+
-+  self = packages // (overrides self packages);
-+
-+  packages =
-+    with beamPackages;
-+    with self;
-+    {
-+      absinthe = buildMix rec {
-+        name = "absinthe";
-+        version = "1.9.0";
-+
-+        src = fetchHex {
-+          pkg = "absinthe";
-+          version = "${version}";
-+          sha256 = "db65993420944ad90e932827663d4ab704262b007d4e3900cd69615f14ccc8ce";
-+        };
-+
-+        beamDeps = [
-+          dataloader
-+          decimal
-+          nimble_parsec
-+          telemetry
-+        ];
-+      };
-+
-+      absinthe_phoenix = buildMix rec {
-+        name = "absinthe_phoenix";
-+        version = "2.0.4";
-+
-+        src = fetchHex {
-+          pkg = "absinthe_phoenix";
-+          version = "${version}";
-+          sha256 = "66617ee63b725256ca16264364148b10b19e2ecb177488cd6353584f2e6c1cf3";
-+        };
-+
-+        beamDeps = [
-+          absinthe
-+          absinthe_plug
-+          decimal
-+          phoenix
-+          phoenix_html
-+          phoenix_pubsub
-+        ];
-+      };
-+
-+      absinthe_plug = buildMix rec {
-+        name = "absinthe_plug";
-+        version = "1.5.9";
-+
-+        src = fetchHex {
-+          pkg = "absinthe_plug";
-+          version = "${version}";
-+          sha256 = "dcdc84334b0e9e2cd439bd2653678a822623f212c71088edf0a4a7d03f1fa225";
-+        };
-+
-+        beamDeps = [
-+          absinthe
-+          plug
-+        ];
-+      };
-+
-+      argon2_elixir = buildMix rec {
-+        name = "argon2_elixir";
-+        version = "4.1.3";
-+
-+        src = fetchHex {
-+          pkg = "argon2_elixir";
-+          version = "${version}";
-+          sha256 = "7c295b8d8e0eaf6f43641698f962526cdf87c6feb7d14bd21e599271b510608c";
-+        };
-+
-+        beamDeps = [
-+          comeonin
-+          elixir_make
-+        ];
-+      };
-+
-+      atomex = buildMix rec {
-+        name = "atomex";
-+        version = "0.5.1";
-+
-+        src = fetchHex {
-+          pkg = "atomex";
-+          version = "${version}";
-+          sha256 = "6248891b5fcab8503982e090eedeeadb757a6311c2ef2e2998b874f7d319ab3f";
-+        };
-+
-+        beamDeps = [ xml_builder ];
-+      };
-+
-+      bandit = buildMix rec {
-+        name = "bandit";
-+        version = "1.10.1";
-+
-+        src = fetchHex {
-+          pkg = "bandit";
-+          version = "${version}";
-+          sha256 = "4b4c35f273030e44268ace53bf3d5991dfc385c77374244e2f960876547671aa";
-+        };
-+
-+        beamDeps = [
-+          hpax
-+          plug
-+          telemetry
-+          thousand_island
-+          websock
-+        ];
-+      };
-+
-+      bunt = buildMix rec {
-+        name = "bunt";
-+        version = "1.0.0";
-+
-+        src = fetchHex {
-+          pkg = "bunt";
-+          version = "${version}";
-+          sha256 = "dc5f86aa08a5f6fa6b8096f0735c4e76d54ae5c9fa2c143e5a1fc7c1cd9bb6b5";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      cachex = buildMix rec {
-+        name = "cachex";
-+        version = "3.6.0";
-+
-+        src = fetchHex {
-+          pkg = "cachex";
-+          version = "${version}";
-+          sha256 = "ebf24e373883bc8e0c8d894a63bbe102ae13d918f790121f5cfe6e485cc8e2e2";
-+        };
-+
-+        beamDeps = [
-+          eternal
-+          jumper
-+          sleeplocks
-+          unsafe
-+        ];
-+      };
-+
-+      castore = buildMix rec {
-+        name = "castore";
-+        version = "1.0.17";
-+
-+        src = fetchHex {
-+          pkg = "castore";
-+          version = "${version}";
-+          sha256 = "12d24b9d80b910dd3953e165636d68f147a31db945d2dcb9365e441f8b5351e5";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      certifi = buildRebar3 rec {
-+        name = "certifi";
-+        version = "2.15.0";
-+
-+        src = fetchHex {
-+          pkg = "certifi";
-+          version = "${version}";
-+          sha256 = "b147ed22ce71d72eafdad94f055165c1c182f61a2ff49df28bcc71d1d5b94a60";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      cldr_utils = buildMix rec {
-+        name = "cldr_utils";
-+        version = "2.29.1";
-+
-+        src = fetchHex {
-+          pkg = "cldr_utils";
-+          version = "${version}";
-+          sha256 = "3844a0a0ed7f42e6590ddd8bd37eb4b1556b112898f67dea3ba068c29aabd6c2";
-+        };
-+
-+        beamDeps = [
-+          castore
-+          certifi
-+          decimal
-+        ];
-+      };
-+
-+      codepagex = buildMix rec {
-+        name = "codepagex";
-+        version = "0.1.13";
-+
-+        src = fetchHex {
-+          pkg = "codepagex";
-+          version = "${version}";
-+          sha256 = "c328170767e3ec04682193e7a07a8074c934a995a903d1836777c0ca5edf0d46";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      combine = buildMix rec {
-+        name = "combine";
-+        version = "0.10.0";
-+
-+        src = fetchHex {
-+          pkg = "combine";
-+          version = "${version}";
-+          sha256 = "1b1dbc1790073076580d0d1d64e42eae2366583e7aecd455d1215b0d16f2451b";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      comeonin = buildMix rec {
-+        name = "comeonin";
-+        version = "5.5.1";
-+
-+        src = fetchHex {
-+          pkg = "comeonin";
-+          version = "${version}";
-+          sha256 = "65aac8f19938145377cee73973f192c5645873dcf550a8a6b18187d17c13ccdb";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      cors_plug = buildMix rec {
-+        name = "cors_plug";
-+        version = "3.0.3";
-+
-+        src = fetchHex {
-+          pkg = "cors_plug";
-+          version = "${version}";
-+          sha256 = "3f2d759e8c272ed3835fab2ef11b46bddab8c1ab9528167bd463b6452edf830d";
-+        };
-+
-+        beamDeps = [ plug ];
-+      };
-+
-+      credo = buildMix rec {
-+        name = "credo";
-+        version = "1.7.15";
-+
-+        src = fetchHex {
-+          pkg = "credo";
-+          version = "${version}";
-+          sha256 = "291e8645ea3fea7481829f1e1eb0881b8395db212821338e577a90bf225c5607";
-+        };
-+
-+        beamDeps = [
-+          bunt
-+          file_system
-+          jason
-+        ];
-+      };
-+
-+      credo_code_climate = buildMix rec {
-+        name = "credo_code_climate";
-+        version = "0.1.0";
-+
-+        src = fetchHex {
-+          pkg = "credo_code_climate";
-+          version = "${version}";
-+          sha256 = "75529fe38056f4e229821d604758282838b8397c82e2c12e409fda16b16821ca";
-+        };
-+
-+        beamDeps = [
-+          credo
-+          jason
-+        ];
-+      };
-+
-+      dataloader = buildMix rec {
-+        name = "dataloader";
-+        version = "2.0.2";
-+
-+        src = fetchHex {
-+          pkg = "dataloader";
-+          version = "${version}";
-+          sha256 = "4c6cabc0b55e96e7de74d14bf37f4a5786f0ab69aa06764a1f39dda40079b098";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          telemetry
-+        ];
-+      };
-+
-+      db_connection = buildMix rec {
-+        name = "db_connection";
-+        version = "2.8.1";
-+
-+        src = fetchHex {
-+          pkg = "db_connection";
-+          version = "${version}";
-+          sha256 = "a61a3d489b239d76f326e03b98794fb8e45168396c925ef25feb405ed09da8fd";
-+        };
-+
-+        beamDeps = [ telemetry ];
-+      };
-+
-+      decimal = buildMix rec {
-+        name = "decimal";
-+        version = "2.3.0";
-+
-+        src = fetchHex {
-+          pkg = "decimal";
-+          version = "${version}";
-+          sha256 = "a4d66355cb29cb47c3cf30e71329e58361cfcb37c34235ef3bf1d7bf3773aeac";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      dialyxir = buildMix rec {
-+        name = "dialyxir";
-+        version = "1.4.7";
-+
-+        src = fetchHex {
-+          pkg = "dialyxir";
-+          version = "${version}";
-+          sha256 = "b34527202e6eb8cee198efec110996c25c5898f43a4094df157f8d28f27d9efe";
-+        };
-+
-+        beamDeps = [ erlex ];
-+      };
-+
-+      digital_token = buildMix rec {
-+        name = "digital_token";
-+        version = "1.0.0";
-+
-+        src = fetchHex {
-+          pkg = "digital_token";
-+          version = "${version}";
-+          sha256 = "8ed6f5a8c2fa7b07147b9963db506a1b4c7475d9afca6492136535b064c9e9e6";
-+        };
-+
-+        beamDeps = [
-+          cldr_utils
-+          jason
-+        ];
-+      };
-+
-+      doctor = buildMix rec {
-+        name = "doctor";
-+        version = "0.22.0";
-+
-+        src = fetchHex {
-+          pkg = "doctor";
-+          version = "${version}";
-+          sha256 = "96e22cf8c0df2e9777dc55ebaa5798329b9028889c4023fed3305688d902cd5b";
-+        };
-+
-+        beamDeps = [ decimal ];
-+      };
-+
-+      earmark_parser = buildMix rec {
-+        name = "earmark_parser";
-+        version = "1.4.44";
-+
-+        src = fetchHex {
-+          pkg = "earmark_parser";
-+          version = "${version}";
-+          sha256 = "4778ac752b4701a5599215f7030989c989ffdc4f6df457c5f36938cc2d2a2750";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      eblurhash = buildRebar3 rec {
-+        name = "eblurhash";
-+        version = "1.2.2";
-+
-+        src = fetchHex {
-+          pkg = "eblurhash";
-+          version = "${version}";
-+          sha256 = "8c20ca00904de023a835a9dcb7b7762fed32264c85a80c3cafa85288e405044c";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      ecto = buildMix rec {
-+        name = "ecto";
-+        version = "3.13.5";
-+
-+        src = fetchHex {
-+          pkg = "ecto";
-+          version = "${version}";
-+          sha256 = "df9efebf70cf94142739ba357499661ef5dbb559ef902b68ea1f3c1fabce36de";
-+        };
-+
-+        beamDeps = [
-+          decimal
-+          jason
-+          telemetry
-+        ];
-+      };
-+
-+      ecto_autoslug_field = buildMix rec {
-+        name = "ecto_autoslug_field";
-+        version = "3.1.0";
-+
-+        src = fetchHex {
-+          pkg = "ecto_autoslug_field";
-+          version = "${version}";
-+          sha256 = "b6ddd614805263e24b5c169532c934440d0289181cce873061fca3a8e92fd9ff";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          slugify
-+        ];
-+      };
-+
-+      ecto_dev_logger = buildMix rec {
-+        name = "ecto_dev_logger";
-+        version = "0.15.0";
-+
-+        src = fetchHex {
-+          pkg = "ecto_dev_logger";
-+          version = "${version}";
-+          sha256 = "b2c807d7d599a4fcf288139851c09262333b193bdb41f8d65f515853d117e88a";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          geo
-+          jason
-+          postgrex
-+        ];
-+      };
-+
-+      ecto_enum = buildMix rec {
-+        name = "ecto_enum";
-+        version = "1.4.0";
-+
-+        src = fetchHex {
-+          pkg = "ecto_enum";
-+          version = "${version}";
-+          sha256 = "8fb55c087181c2b15eee406519dc22578fa60dd82c088be376d0010172764ee4";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          ecto_sql
-+          postgrex
-+        ];
-+      };
-+
-+      ecto_shortuuid = buildMix rec {
-+        name = "ecto_shortuuid";
-+        version = "0.4.0";
-+
-+        src = fetchHex {
-+          pkg = "ecto_shortuuid";
-+          version = "${version}";
-+          sha256 = "1edb0e17f689c564039cb780b6a7409076f179ad236ad96413f00c7613db8bb3";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          shortuuid
-+        ];
-+      };
-+
-+      ecto_sql = buildMix rec {
-+        name = "ecto_sql";
-+        version = "3.13.4";
-+
-+        src = fetchHex {
-+          pkg = "ecto_sql";
-+          version = "${version}";
-+          sha256 = "2b38cf0749ca4d1c5a8bcbff79bbe15446861ca12a61f9fba604486cb6b62a14";
-+        };
-+
-+        beamDeps = [
-+          db_connection
-+          ecto
-+          postgrex
-+          telemetry
-+        ];
-+      };
-+
-+      elixir_feed_parser = buildMix rec {
-+        name = "elixir_feed_parser";
-+        version = "2.1.0";
-+
-+        src = fetchHex {
-+          pkg = "elixir_feed_parser";
-+          version = "${version}";
-+          sha256 = "2d3c62fe7b396ee3b73d7160bc8fadbd78bfe9597c98c7d79b3f1038d9cba28f";
-+        };
-+
-+        beamDeps = [ timex ];
-+      };
-+
-+      elixir_make = buildMix rec {
-+        name = "elixir_make";
-+        version = "0.9.0";
-+
-+        src = fetchHex {
-+          pkg = "elixir_make";
-+          version = "${version}";
-+          sha256 = "db23d4fd8b757462ad02f8aa73431a426fe6671c80b200d9710caf3d1dd0ffdb";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      erlex = buildMix rec {
-+        name = "erlex";
-+        version = "0.2.8";
-+
-+        src = fetchHex {
-+          pkg = "erlex";
-+          version = "${version}";
-+          sha256 = "9d66ff9fedf69e49dc3fd12831e12a8a37b76f8651dd21cd45fcf5561a8a7590";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      erlport = buildRebar3 rec {
-+        name = "erlport";
-+        version = "0.11.0";
-+
-+        src = fetchHex {
-+          pkg = "erlport";
-+          version = "${version}";
-+          sha256 = "8eb136ccaf3948d329b8d1c3278ad2e17e2a7319801bc4cc2da6db278204eee4";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      eternal = buildMix rec {
-+        name = "eternal";
-+        version = "1.2.2";
-+
-+        src = fetchHex {
-+          pkg = "eternal";
-+          version = "${version}";
-+          sha256 = "2c9fe32b9c3726703ba5e1d43a1d255a4f3f2d8f8f9bc19f094c7cb1a7a9e782";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      ex_cldr = buildMix rec {
-+        name = "ex_cldr";
-+        version = "2.44.1";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr";
-+          version = "${version}";
-+          sha256 = "3880cd6137ea21c74250cd870d3330c4a9fdec07fabd5e37d1b239547929e29b";
-+        };
-+
-+        beamDeps = [
-+          cldr_utils
-+          decimal
-+          gettext
-+          jason
-+          nimble_parsec
-+        ];
-+      };
-+
-+      ex_cldr_calendars = buildMix rec {
-+        name = "ex_cldr_calendars";
-+        version = "2.4.1";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr_calendars";
-+          version = "${version}";
-+          sha256 = "e29b2b186ce2832cc0da1574944cf206dd221da13b3da98c80da62d6ab71b343";
-+        };
-+
-+        beamDeps = [
-+          ex_cldr_numbers
-+          ex_doc
-+          jason
-+        ];
-+      };
-+
-+      ex_cldr_currencies = buildMix rec {
-+        name = "ex_cldr_currencies";
-+        version = "2.16.5";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr_currencies";
-+          version = "${version}";
-+          sha256 = "4397179028f0a7389de278afd0239771f39ba8d1984ce072bc9b715fa28f30d3";
-+        };
-+
-+        beamDeps = [
-+          ex_cldr
-+          jason
-+        ];
-+      };
-+
-+      ex_cldr_dates_times = buildMix rec {
-+        name = "ex_cldr_dates_times";
-+        version = "2.25.2";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr_dates_times";
-+          version = "${version}";
-+          sha256 = "3766037b28d0ba576a33ba432f2d5c4c437ed79ab18c343df543e34a23858d0a";
-+        };
-+
-+        beamDeps = [
-+          ex_cldr_calendars
-+          jason
-+        ];
-+      };
-+
-+      ex_cldr_languages = buildMix rec {
-+        name = "ex_cldr_languages";
-+        version = "0.3.3";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr_languages";
-+          version = "${version}";
-+          sha256 = "22fb1fef72b7b4b4872d243b34e7b83734247a78ad87377986bf719089cc447a";
-+        };
-+
-+        beamDeps = [
-+          ex_cldr
-+          jason
-+        ];
-+      };
-+
-+      ex_cldr_numbers = buildMix rec {
-+        name = "ex_cldr_numbers";
-+        version = "2.37.0";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr_numbers";
-+          version = "${version}";
-+          sha256 = "adc011aad34ab545e1d53ae248891479efcd25ba51f662822ec7c5083d0122f8";
-+        };
-+
-+        beamDeps = [
-+          decimal
-+          digital_token
-+          ex_cldr
-+          ex_cldr_currencies
-+          jason
-+        ];
-+      };
-+
-+      ex_cldr_plugs = buildMix rec {
-+        name = "ex_cldr_plugs";
-+        version = "1.3.4";
-+
-+        src = fetchHex {
-+          pkg = "ex_cldr_plugs";
-+          version = "${version}";
-+          sha256 = "30829e097eac403013101dc087e6cabf5e01a1c5e3a6b23ea4562e85521ff52a";
-+        };
-+
-+        beamDeps = [
-+          ex_cldr
-+          gettext
-+          jason
-+          plug
-+        ];
-+      };
-+
-+      ex_doc = buildMix rec {
-+        name = "ex_doc";
-+        version = "0.39.3";
-+
-+        src = fetchHex {
-+          pkg = "ex_doc";
-+          version = "${version}";
-+          sha256 = "0590955cf7ad3b625780ee1c1ea627c28a78948c6c0a9b0322bd976a079996e1";
-+        };
-+
-+        beamDeps = [
-+          earmark_parser
-+          makeup_elixir
-+          makeup_erlang
-+        ];
-+      };
-+
-+      ex_hash_ring = buildMix rec {
-+        name = "ex_hash_ring";
-+        version = "6.0.4";
-+
-+        src = fetchHex {
-+          pkg = "ex_hash_ring";
-+          version = "${version}";
-+          sha256 = "89adabf31f7d3dfaa36802ce598ce918e9b5b33bae8909ac1a4d052e1e567d18";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      ex_ical = buildMix rec {
-+        name = "ex_ical";
-+        version = "0.2.0";
-+
-+        src = fetchHex {
-+          pkg = "ex_ical";
-+          version = "${version}";
-+          sha256 = "db76473b2ae0259e6633c6c479a5a4d8603f09497f55c88f9ef4d53d2b75befb";
-+        };
-+
-+        beamDeps = [ timex ];
-+      };
-+
-+      ex_machina = buildMix rec {
-+        name = "ex_machina";
-+        version = "2.8.0";
-+
-+        src = fetchHex {
-+          pkg = "ex_machina";
-+          version = "${version}";
-+          sha256 = "79fe1a9c64c0c1c1fab6c4fa5d871682cb90de5885320c187d117004627a7729";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          ecto_sql
-+        ];
-+      };
-+
-+      ex_optimizer = buildMix rec {
-+        name = "ex_optimizer";
-+        version = "0.1.1";
-+
-+        src = fetchHex {
-+          pkg = "ex_optimizer";
-+          version = "${version}";
-+          sha256 = "e6f5c059bcd58b66be2f6f257fdc4f69b74b0fa5c9ddd669486af012e4b52286";
-+        };
-+
-+        beamDeps = [ file_info ];
-+      };
-+
-+      ex_unit_notifier = buildMix rec {
-+        name = "ex_unit_notifier";
-+        version = "1.3.1";
-+
-+        src = fetchHex {
-+          pkg = "ex_unit_notifier";
-+          version = "${version}";
-+          sha256 = "87eb1cea911ed1753e1cc046cbf1c7f86af9058e30672a355f0699b41e5e119d";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      excoveralls = buildMix rec {
-+        name = "excoveralls";
-+        version = "0.18.5";
-+
-+        src = fetchHex {
-+          pkg = "excoveralls";
-+          version = "${version}";
-+          sha256 = "523fe8a15603f86d64852aab2abe8ddbd78e68579c8525ae765facc5eae01562";
-+        };
-+
-+        beamDeps = [
-+          castore
-+          jason
-+        ];
-+      };
-+
-+      exgravatar = buildMix rec {
-+        name = "exgravatar";
-+        version = "2.0.3";
-+
-+        src = fetchHex {
-+          pkg = "exgravatar";
-+          version = "${version}";
-+          sha256 = "aca18ff9bd8991d3be3e5446d3bdefc051be084c1ffc9ab2d43b3e65339300e1";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      expo = buildMix rec {
-+        name = "expo";
-+        version = "1.1.1";
-+
-+        src = fetchHex {
-+          pkg = "expo";
-+          version = "${version}";
-+          sha256 = "5fb308b9cb359ae200b7e23d37c76978673aa1b06e2b3075d814ce12c5811640";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      export = buildMix rec {
-+        name = "export";
-+        version = "0.1.1";
-+
-+        src = fetchHex {
-+          pkg = "export";
-+          version = "${version}";
-+          sha256 = "3da7444ff4053f1824352f4bdb13fbd2c28c93c2011786fb686b649fdca1021f";
-+        };
-+
-+        beamDeps = [ erlport ];
-+      };
-+
-+      fast_html = buildMix rec {
-+        name = "fast_html";
-+        version = "2.5.0";
-+
-+        src = fetchHex {
-+          pkg = "fast_html";
-+          version = "${version}";
-+          sha256 = "69eb46ed98a5d9cca1ccd4a5ac94ce5dd626fc29513fbaa0a16cd8b2da67ae3e";
-+        };
-+
-+        beamDeps = [
-+          elixir_make
-+          nimble_pool
-+        ];
-+      };
-+
-+      fast_sanitize = buildMix rec {
-+        name = "fast_sanitize";
-+        version = "0.2.3";
-+
-+        src = fetchHex {
-+          pkg = "fast_sanitize";
-+          version = "${version}";
-+          sha256 = "e8ad286d10d0386e15d67d0ee125245ebcfbc7d7290b08712ba9013c8c5e56e2";
-+        };
-+
-+        beamDeps = [
-+          fast_html
-+          plug
-+        ];
-+      };
-+
-+      file_info = buildMix rec {
-+        name = "file_info";
-+        version = "0.0.4";
-+
-+        src = fetchHex {
-+          pkg = "file_info";
-+          version = "${version}";
-+          sha256 = "50e7ad01c2c8b9339010675fe4dc4a113b8d6ca7eddce24d1d74fd0e762781a5";
-+        };
-+
-+        beamDeps = [ mimetype_parser ];
-+      };
-+
-+      file_system = buildMix rec {
-+        name = "file_system";
-+        version = "1.1.1";
-+
-+        src = fetchHex {
-+          pkg = "file_system";
-+          version = "${version}";
-+          sha256 = "7a15ff97dfe526aeefb090a7a9d3d03aa907e100e262a0f8f7746b78f8f87a5d";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      floki = buildMix rec {
-+        name = "floki";
-+        version = "0.38.0";
-+
-+        src = fetchHex {
-+          pkg = "floki";
-+          version = "${version}";
-+          sha256 = "a5943ee91e93fb2d635b612caf5508e36d37548e84928463ef9dd986f0d1abd9";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      gen_smtp = buildRebar3 rec {
-+        name = "gen_smtp";
-+        version = "1.3.0";
-+
-+        src = fetchHex {
-+          pkg = "gen_smtp";
-+          version = "${version}";
-+          sha256 = "0b73fbf069864ecbce02fe653b16d3f35fd889d0fdd4e14527675565c39d84e6";
-+        };
-+
-+        beamDeps = [ ranch ];
-+      };
-+
-+      geo = buildMix rec {
-+        name = "geo";
-+        version = "4.1.0";
-+
-+        src = fetchHex {
-+          pkg = "geo";
-+          version = "${version}";
-+          sha256 = "19edb2b3398ca9f701b573b1fb11bc90951ebd64f18b06bd1bf35abe509a2934";
-+        };
-+
-+        beamDeps = [ jason ];
-+      };
-+
-+      geo_postgis = buildMix rec {
-+        name = "geo_postgis";
-+        version = "3.7.1";
-+
-+        src = fetchHex {
-+          pkg = "geo_postgis";
-+          version = "${version}";
-+          sha256 = "c20d823c600d35b7fe9ddd5be03052bb7136c57d6f1775dbd46871545e405280";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          geo
-+          jason
-+          postgrex
-+        ];
-+      };
-+
-+      geohax = buildMix rec {
-+        name = "geohax";
-+        version = "1.0.2";
-+
-+        src = fetchHex {
-+          pkg = "geohax";
-+          version = "${version}";
-+          sha256 = "4c782de1e1ee781e2fa07ba6ebfbfb66b91c215b901073defe6196184b8b60a4";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      geolix = buildMix rec {
-+        name = "geolix";
-+        version = "2.0.0";
-+
-+        src = fetchHex {
-+          pkg = "geolix";
-+          version = "${version}";
-+          sha256 = "8742bf588ed0bb7def2c443204d09d355990846c6efdff96ded66aac24c301df";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      geolix_adapter_mmdb2 = buildMix rec {
-+        name = "geolix_adapter_mmdb2";
-+        version = "0.6.0";
-+
-+        src = fetchHex {
-+          pkg = "geolix_adapter_mmdb2";
-+          version = "${version}";
-+          sha256 = "06ff962feae8a310cffdf86b74bfcda6e2d0dccb439bb1f62df2b657b1c0269b";
-+        };
-+
-+        beamDeps = [
-+          geolix
-+          mmdb2_decoder
-+        ];
-+      };
-+
-+      gettext = buildMix rec {
-+        name = "gettext";
-+        version = "0.26.2";
-+
-+        src = fetchHex {
-+          pkg = "gettext";
-+          version = "${version}";
-+          sha256 = "aa978504bcf76511efdc22d580ba08e2279caab1066b76bb9aa81c4a1e0a32a5";
-+        };
-+
-+        beamDeps = [ expo ];
-+      };
-+
-+      guardian = buildMix rec {
-+        name = "guardian";
-+        version = "2.4.0";
-+
-+        src = fetchHex {
-+          pkg = "guardian";
-+          version = "${version}";
-+          sha256 = "5c80103a9c538fbc2505bf08421a82e8f815deba9eaedb6e734c66443154c518";
-+        };
-+
-+        beamDeps = [
-+          jose
-+          plug
-+        ];
-+      };
-+
-+      guardian_db = buildMix rec {
-+        name = "guardian_db";
-+        version = "3.0.0";
-+
-+        src = fetchHex {
-+          pkg = "guardian_db";
-+          version = "${version}";
-+          sha256 = "9c2ec4278efa34f9f1cc6ba795e552d41fdc7ffba5319d67eeb533b89392d183";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          ecto_sql
-+          guardian
-+          postgrex
-+        ];
-+      };
-+
-+      guardian_phoenix = buildMix rec {
-+        name = "guardian_phoenix";
-+        version = "2.0.1";
-+
-+        src = fetchHex {
-+          pkg = "guardian_phoenix";
-+          version = "${version}";
-+          sha256 = "21f439246715192b231f228680465d1ed5fbdf01555a4a3b17165532f5f9a08c";
-+        };
-+
-+        beamDeps = [
-+          guardian
-+          phoenix
-+        ];
-+      };
-+
-+      hackney = buildRebar3 rec {
-+        name = "hackney";
-+        version = "1.25.0";
-+
-+        src = fetchHex {
-+          pkg = "hackney";
-+          version = "${version}";
-+          sha256 = "7209bfd75fd1f42467211ff8f59ea74d6f2a9e81cbcee95a56711ee79fd6b1d4";
-+        };
-+
-+        beamDeps = [
-+          certifi
-+          idna
-+          metrics
-+          mimerl
-+          parse_trans
-+          ssl_verify_fun
-+          unicode_util_compat
-+        ];
-+      };
-+
-+      hammer = buildMix rec {
-+        name = "hammer";
-+        version = "6.2.1";
-+
-+        src = fetchHex {
-+          pkg = "hammer";
-+          version = "${version}";
-+          sha256 = "b9476d0c13883d2dc0cc72e786bac6ac28911fba7cc2e04b70ce6a6d9c4b2bdc";
-+        };
-+
-+        beamDeps = [ poolboy ];
-+      };
-+
-+      haversine = buildMix rec {
-+        name = "haversine";
-+        version = "0.1.0";
-+
-+        src = fetchHex {
-+          pkg = "haversine";
-+          version = "${version}";
-+          sha256 = "54dc48e895bc18a59437a37026c873634e17b648a64cb87bfafb96f64d607060";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      hpax = buildMix rec {
-+        name = "hpax";
-+        version = "1.0.3";
-+
-+        src = fetchHex {
-+          pkg = "hpax";
-+          version = "${version}";
-+          sha256 = "8eab6e1cfa8d5918c2ce4ba43588e894af35dbd8e91e6e55c817bca5847df34a";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      html_entities = buildMix rec {
-+        name = "html_entities";
-+        version = "0.5.2";
-+
-+        src = fetchHex {
-+          pkg = "html_entities";
-+          version = "${version}";
-+          sha256 = "c53ba390403485615623b9531e97696f076ed415e8d8058b1dbaa28181f4fdcc";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      http_signatures = buildMix rec {
-+        name = "http_signatures";
-+        version = "0.1.2";
-+
-+        src = fetchHex {
-+          pkg = "http_signatures";
-+          version = "${version}";
-+          sha256 = "f08aa9ac121829dae109d608d83c84b940ef2f183ae50f2dd1e9a8bc619d8be7";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      httpoison = buildMix rec {
-+        name = "httpoison";
-+        version = "1.8.2";
-+
-+        src = fetchHex {
-+          pkg = "httpoison";
-+          version = "${version}";
-+          sha256 = "2bb350d26972e30c96e2ca74a1aaf8293d61d0742ff17f01e0279fef11599921";
-+        };
-+
-+        beamDeps = [ hackney ];
-+      };
-+
-+      idna = buildRebar3 rec {
-+        name = "idna";
-+        version = "6.1.1";
-+
-+        src = fetchHex {
-+          pkg = "idna";
-+          version = "${version}";
-+          sha256 = "92376eb7894412ed19ac475e4a86f7b413c1b9fbb5bd16dccd57934157944cea";
-+        };
-+
-+        beamDeps = [ unicode_util_compat ];
-+      };
-+
-+      inet_cidr = buildMix rec {
-+        name = "inet_cidr";
-+        version = "1.0.9";
-+
-+        src = fetchHex {
-+          pkg = "inet_cidr";
-+          version = "${version}";
-+          sha256 = "172da15ff7cf635b1feaf14f5818be28c811b37cc5fb7c5f7c01058c1c1066cc";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      ip_reserved = buildMix rec {
-+        name = "ip_reserved";
-+        version = "0.1.1";
-+
-+        src = fetchHex {
-+          pkg = "ip_reserved";
-+          version = "${version}";
-+          sha256 = "55fcd2b6e211caef09ea3f54ef37d43030bec486325d12fe865ab5ed8140a4fe";
-+        };
-+
-+        beamDeps = [ inet_cidr ];
-+      };
-+
-+      jason = buildMix rec {
-+        name = "jason";
-+        version = "1.4.4";
-+
-+        src = fetchHex {
-+          pkg = "jason";
-+          version = "${version}";
-+          sha256 = "c5eb0cab91f094599f94d55bc63409236a8ec69a21a67814529e8d5f6cc90b3b";
-+        };
-+
-+        beamDeps = [ decimal ];
-+      };
-+
-+      jose = buildMix rec {
-+        name = "jose";
-+        version = "1.11.12";
-+
-+        src = fetchHex {
-+          pkg = "jose";
-+          version = "${version}";
-+          sha256 = "31e92b653e9210b696765cdd885437457de1add2a9011d92f8cf63e4641bab7b";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      jumper = buildMix rec {
-+        name = "jumper";
-+        version = "1.0.2";
-+
-+        src = fetchHex {
-+          pkg = "jumper";
-+          version = "${version}";
-+          sha256 = "9b7782409021e01ab3c08270e26f36eb62976a38c1aa64b2eaf6348422f165e1";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      junit_formatter = buildMix rec {
-+        name = "junit_formatter";
-+        version = "3.4.0";
-+
-+        src = fetchHex {
-+          pkg = "junit_formatter";
-+          version = "${version}";
-+          sha256 = "bb36e2ae83f1ced6ab931c4ce51dd3dbef1ef61bb4932412e173b0cfa259dacd";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      linkify = buildMix rec {
-+        name = "linkify";
-+        version = "0.5.3";
-+
-+        src = fetchHex {
-+          pkg = "linkify";
-+          version = "${version}";
-+          sha256 = "3ef35a1377d47c25506e07c1c005ea9d38d700699d92ee92825f024434258177";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      makeup = buildMix rec {
-+        name = "makeup";
-+        version = "1.2.1";
-+
-+        src = fetchHex {
-+          pkg = "makeup";
-+          version = "${version}";
-+          sha256 = "d36484867b0bae0fea568d10131197a4c2e47056a6fbe84922bf6ba71c8d17ce";
-+        };
-+
-+        beamDeps = [ nimble_parsec ];
-+      };
-+
-+      makeup_elixir = buildMix rec {
-+        name = "makeup_elixir";
-+        version = "1.0.1";
-+
-+        src = fetchHex {
-+          pkg = "makeup_elixir";
-+          version = "${version}";
-+          sha256 = "7284900d412a3e5cfd97fdaed4f5ed389b8f2b4cb49efc0eb3bd10e2febf9507";
-+        };
-+
-+        beamDeps = [
-+          makeup
-+          nimble_parsec
-+        ];
-+      };
-+
-+      makeup_erlang = buildMix rec {
-+        name = "makeup_erlang";
-+        version = "1.0.3";
-+
-+        src = fetchHex {
-+          pkg = "makeup_erlang";
-+          version = "${version}";
-+          sha256 = "953297c02582a33411ac6208f2c6e55f0e870df7f80da724ed613f10e6706afd";
-+        };
-+
-+        beamDeps = [ makeup ];
-+      };
-+
-+      meck = buildRebar3 rec {
-+        name = "meck";
-+        version = "0.9.2";
-+
-+        src = fetchHex {
-+          pkg = "meck";
-+          version = "${version}";
-+          sha256 = "81344f561357dc40a8344afa53767c32669153355b626ea9fcbc8da6b3045826";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      metrics = buildRebar3 rec {
-+        name = "metrics";
-+        version = "1.0.1";
-+
-+        src = fetchHex {
-+          pkg = "metrics";
-+          version = "${version}";
-+          sha256 = "69b09adddc4f74a40716ae54d140f93beb0fb8978d8636eaded0c31b6f099f16";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      mime = buildMix rec {
-+        name = "mime";
-+        version = "2.0.7";
-+
-+        src = fetchHex {
-+          pkg = "mime";
-+          version = "${version}";
-+          sha256 = "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      mimerl = buildRebar3 rec {
-+        name = "mimerl";
-+        version = "1.4.0";
-+
-+        src = fetchHex {
-+          pkg = "mimerl";
-+          version = "${version}";
-+          sha256 = "13af15f9f68c65884ecca3a3891d50a7b57d82152792f3e19d88650aa126b144";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      mimetype_parser = buildMix rec {
-+        name = "mimetype_parser";
-+        version = "0.1.3";
-+
-+        src = fetchHex {
-+          pkg = "mimetype_parser";
-+          version = "${version}";
-+          sha256 = "7d8f80c567807ce78cd93c938e7f4b0a20b1aaaaab914bf286f68457d9f7a852";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      mix_test_watch = buildMix rec {
-+        name = "mix_test_watch";
-+        version = "1.4.0";
-+
-+        src = fetchHex {
-+          pkg = "mix_test_watch";
-+          version = "${version}";
-+          sha256 = "2b4693e17c8ead2ef56d4f48a0329891e8c2d0d73752c0f09272a2b17dc38d1b";
-+        };
-+
-+        beamDeps = [ file_system ];
-+      };
-+
-+      mmdb2_decoder = buildMix rec {
-+        name = "mmdb2_decoder";
-+        version = "3.0.1";
-+
-+        src = fetchHex {
-+          pkg = "mmdb2_decoder";
-+          version = "${version}";
-+          sha256 = "316af0f388fac824782d944f54efe78e7c9691bbbdb0afd5cccdd0510adf559d";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      mock = buildMix rec {
-+        name = "mock";
-+        version = "0.3.9";
-+
-+        src = fetchHex {
-+          pkg = "mock";
-+          version = "${version}";
-+          sha256 = "9e1b244c4ca2551bb17bb8415eed89e40ee1308e0fbaed0a4fdfe3ec8a4adbd3";
-+        };
-+
-+        beamDeps = [ meck ];
-+      };
-+
-+      mogrify = buildMix rec {
-+        name = "mogrify";
-+        version = "0.9.3";
-+
-+        src = fetchHex {
-+          pkg = "mogrify";
-+          version = "${version}";
-+          sha256 = "0189b1e1de27455f2b9ae8cf88239cefd23d38de9276eb5add7159aea51731e6";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      mox = buildMix rec {
-+        name = "mox";
-+        version = "1.2.0";
-+
-+        src = fetchHex {
-+          pkg = "mox";
-+          version = "${version}";
-+          sha256 = "c7b92b3cc69ee24a7eeeaf944cd7be22013c52fcb580c1f33f50845ec821089a";
-+        };
-+
-+        beamDeps = [ nimble_ownership ];
-+      };
-+
-+      nimble_csv = buildMix rec {
-+        name = "nimble_csv";
-+        version = "1.3.0";
-+
-+        src = fetchHex {
-+          pkg = "nimble_csv";
-+          version = "${version}";
-+          sha256 = "41ccdc18f7c8f8bb06e84164fc51635321e80d5a3b450761c4997d620925d619";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      nimble_options = buildMix rec {
-+        name = "nimble_options";
-+        version = "1.1.1";
-+
-+        src = fetchHex {
-+          pkg = "nimble_options";
-+          version = "${version}";
-+          sha256 = "821b2470ca9442c4b6984882fe9bb0389371b8ddec4d45a9504f00a66f650b44";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      nimble_ownership = buildMix rec {
-+        name = "nimble_ownership";
-+        version = "1.0.2";
-+
-+        src = fetchHex {
-+          pkg = "nimble_ownership";
-+          version = "${version}";
-+          sha256 = "098af64e1f6f8609c6672127cfe9e9590a5d3fcdd82bc17a377b8692fd81a879";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      nimble_parsec = buildMix rec {
-+        name = "nimble_parsec";
-+        version = "1.4.2";
-+
-+        src = fetchHex {
-+          pkg = "nimble_parsec";
-+          version = "${version}";
-+          sha256 = "4b21398942dda052b403bbe1da991ccd03a053668d147d53fb8c4e0efe09c973";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      nimble_pool = buildMix rec {
-+        name = "nimble_pool";
-+        version = "1.1.0";
-+
-+        src = fetchHex {
-+          pkg = "nimble_pool";
-+          version = "${version}";
-+          sha256 = "af2e4e6b34197db81f7aad230c1118eac993acc0dae6bc83bac0126d4ae0813a";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      oauth2 = buildMix rec {
-+        name = "oauth2";
-+        version = "2.1.0";
-+
-+        src = fetchHex {
-+          pkg = "oauth2";
-+          version = "${version}";
-+          sha256 = "8ac07f85b3307dd1acfeb0ec852f64161b22f57d0ce0c15e616a1dfc8ebe2b41";
-+        };
-+
-+        beamDeps = [ tesla ];
-+      };
-+
-+      oauther = buildMix rec {
-+        name = "oauther";
-+        version = "1.3.0";
-+
-+        src = fetchHex {
-+          pkg = "oauther";
-+          version = "${version}";
-+          sha256 = "78eb888ea875c72ca27b0864a6f550bc6ee84f2eeca37b093d3d833fbcaec04e";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      oban = buildMix rec {
-+        name = "oban";
-+        version = "2.20.2";
-+
-+        src = fetchHex {
-+          pkg = "oban";
-+          version = "${version}";
-+          sha256 = "523365ef0217781c061d15f496e3200a5f1b43e08b1a27c34799ef8bfe95815f";
-+        };
-+
-+        beamDeps = [
-+          ecto_sql
-+          jason
-+          postgrex
-+          telemetry
-+        ];
-+      };
-+
-+      paasaa = buildMix rec {
-+        name = "paasaa";
-+        version = "1.0.0";
-+
-+        src = fetchHex {
-+          pkg = "paasaa";
-+          version = "${version}";
-+          sha256 = "709262e8df8fa3b93e502c04d255a63d8729e609d9eb7fc42b9479f3f98e02b7";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      parse_trans = buildRebar3 rec {
-+        name = "parse_trans";
-+        version = "3.4.1";
-+
-+        src = fetchHex {
-+          pkg = "parse_trans";
-+          version = "${version}";
-+          sha256 = "620a406ce75dada827b82e453c19cf06776be266f5a67cff34e1ef2cbb60e49a";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      phoenix = buildMix rec {
-+        name = "phoenix";
-+        version = "1.8.3";
-+
-+        src = fetchHex {
-+          pkg = "phoenix";
-+          version = "${version}";
-+          sha256 = "36169f95cc2e155b78be93d9590acc3f462f1e5438db06e6248613f27c80caec";
-+        };
-+
-+        beamDeps = [
-+          bandit
-+          jason
-+          phoenix_pubsub
-+          phoenix_template
-+          phoenix_view
-+          plug
-+          plug_crypto
-+          telemetry
-+          websock_adapter
-+        ];
-+      };
-+
-+      phoenix_ecto = buildMix rec {
-+        name = "phoenix_ecto";
-+        version = "4.7.0";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_ecto";
-+          version = "${version}";
-+          sha256 = "1d75011e4254cb4ddf823e81823a9629559a1be93b4321a6a5f11a5306fbf4cc";
-+        };
-+
-+        beamDeps = [
-+          ecto
-+          phoenix_html
-+          plug
-+          postgrex
-+        ];
-+      };
-+
-+      phoenix_html = buildMix rec {
-+        name = "phoenix_html";
-+        version = "4.3.0";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_html";
-+          version = "${version}";
-+          sha256 = "3eaa290a78bab0f075f791a46a981bbe769d94bc776869f4f3063a14f30497ad";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      phoenix_html_helpers = buildMix rec {
-+        name = "phoenix_html_helpers";
-+        version = "1.0.1";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_html_helpers";
-+          version = "${version}";
-+          sha256 = "cffd2385d1fa4f78b04432df69ab8da63dc5cf63e07b713a4dcf36a3740e3090";
-+        };
-+
-+        beamDeps = [
-+          phoenix_html
-+          plug
-+        ];
-+      };
-+
-+      phoenix_live_reload = buildMix rec {
-+        name = "phoenix_live_reload";
-+        version = "1.6.2";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_live_reload";
-+          version = "${version}";
-+          sha256 = "d1f89c18114c50d394721365ffb428cce24f1c13de0467ffa773e2ff4a30d5b9";
-+        };
-+
-+        beamDeps = [
-+          file_system
-+          phoenix
-+        ];
-+      };
-+
-+      phoenix_live_view = buildMix rec {
-+        name = "phoenix_live_view";
-+        version = "1.1.19";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_live_view";
-+          version = "${version}";
-+          sha256 = "d5ad357d6b21562a5b431f0ad09dfe76db9ce5648c6949f1aac334c8c4455d32";
-+        };
-+
-+        beamDeps = [
-+          jason
-+          phoenix
-+          phoenix_html
-+          phoenix_template
-+          phoenix_view
-+          plug
-+          telemetry
-+        ];
-+      };
-+
-+      phoenix_pubsub = buildMix rec {
-+        name = "phoenix_pubsub";
-+        version = "2.2.0";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_pubsub";
-+          version = "${version}";
-+          sha256 = "adc313a5bf7136039f63cfd9668fde73bba0765e0614cba80c06ac9460ff3e96";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      phoenix_swoosh = buildMix rec {
-+        name = "phoenix_swoosh";
-+        version = "1.2.1";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_swoosh";
-+          version = "${version}";
-+          sha256 = "4000eeba3f9d7d1a6bf56d2bd56733d5cadf41a7f0d8ffe5bb67e7d667e204a2";
-+        };
-+
-+        beamDeps = [
-+          hackney
-+          phoenix
-+          phoenix_html
-+          phoenix_view
-+          swoosh
-+        ];
-+      };
-+
-+      phoenix_template = buildMix rec {
-+        name = "phoenix_template";
-+        version = "1.0.4";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_template";
-+          version = "${version}";
-+          sha256 = "2c0c81f0e5c6753faf5cca2f229c9709919aba34fab866d3bc05060c9c444206";
-+        };
-+
-+        beamDeps = [ phoenix_html ];
-+      };
-+
-+      phoenix_view = buildMix rec {
-+        name = "phoenix_view";
-+        version = "2.0.4";
-+
-+        src = fetchHex {
-+          pkg = "phoenix_view";
-+          version = "${version}";
-+          sha256 = "4e992022ce14f31fe57335db27a28154afcc94e9983266835bb3040243eb620b";
-+        };
-+
-+        beamDeps = [
-+          phoenix_html
-+          phoenix_template
-+        ];
-+      };
-+
-+      plug = buildMix rec {
-+        name = "plug";
-+        version = "1.19.1";
-+
-+        src = fetchHex {
-+          pkg = "plug";
-+          version = "${version}";
-+          sha256 = "560a0017a8f6d5d30146916862aaf9300b7280063651dd7e532b8be168511e62";
-+        };
-+
-+        beamDeps = [
-+          mime
-+          plug_crypto
-+          telemetry
-+        ];
-+      };
-+
-+      plug_crypto = buildMix rec {
-+        name = "plug_crypto";
-+        version = "2.1.1";
-+
-+        src = fetchHex {
-+          pkg = "plug_crypto";
-+          version = "${version}";
-+          sha256 = "6470bce6ffe41c8bd497612ffde1a7e4af67f36a15eea5f921af71cf3e11247c";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      poolboy = buildRebar3 rec {
-+        name = "poolboy";
-+        version = "1.5.2";
-+
-+        src = fetchHex {
-+          pkg = "poolboy";
-+          version = "${version}";
-+          sha256 = "dad79704ce5440f3d5a3681c8590b9dc25d1a561e8f5a9c995281012860901e3";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      postgrex = buildMix rec {
-+        name = "postgrex";
-+        version = "0.21.1";
-+
-+        src = fetchHex {
-+          pkg = "postgrex";
-+          version = "${version}";
-+          sha256 = "27d8d21c103c3cc68851b533ff99eef353e6a0ff98dc444ea751de43eb48bdac";
-+        };
-+
-+        beamDeps = [
-+          db_connection
-+          decimal
-+          jason
-+        ];
-+      };
-+
-+      progress_bar = buildMix rec {
-+        name = "progress_bar";
-+        version = "3.0.0";
-+
-+        src = fetchHex {
-+          pkg = "progress_bar";
-+          version = "${version}";
-+          sha256 = "6981c2b25ab24aecc91a2dc46623658e1399c21a2ae24db986b90d678530f2b7";
-+        };
-+
-+        beamDeps = [ decimal ];
-+      };
-+
-+      ranch = buildRebar3 rec {
-+        name = "ranch";
-+        version = "2.2.0";
-+
-+        src = fetchHex {
-+          pkg = "ranch";
-+          version = "${version}";
-+          sha256 = "fa0b99a1780c80218a4197a59ea8d3bdae32fbff7e88527d7d8a4787eff4f8e7";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      remote_ip = buildMix rec {
-+        name = "remote_ip";
-+        version = "1.2.0";
-+
-+        src = fetchHex {
-+          pkg = "remote_ip";
-+          version = "${version}";
-+          sha256 = "2ff91de19c48149ce19ed230a81d377186e4412552a597d6a5137373e5877cb7";
-+        };
-+
-+        beamDeps = [
-+          combine
-+          plug
-+        ];
-+      };
-+
-+      replug = buildMix rec {
-+        name = "replug";
-+        version = "0.1.0";
-+
-+        src = fetchHex {
-+          pkg = "replug";
-+          version = "${version}";
-+          sha256 = "f71f7a57e944e854fe4946060c6964098e53958074c69fb844b96e0bd58cfa60";
-+        };
-+
-+        beamDeps = [ plug ];
-+      };
-+
-+      sentry = buildMix rec {
-+        name = "sentry";
-+        version = "11.0.4";
-+
-+        src = fetchHex {
-+          pkg = "sentry";
-+          version = "${version}";
-+          sha256 = "feaafc284dc204c82aadaddc884227aeaa3480decb274d30e184b9d41a700c66";
-+        };
-+
-+        beamDeps = [
-+          hackney
-+          jason
-+          nimble_options
-+          nimble_ownership
-+          phoenix
-+          phoenix_live_view
-+          plug
-+          telemetry
-+        ];
-+      };
-+
-+      shortuuid = buildMix rec {
-+        name = "shortuuid";
-+        version = "4.1.0";
-+
-+        src = fetchHex {
-+          pkg = "shortuuid";
-+          version = "${version}";
-+          sha256 = "7336719118b3cca1ac73e95810199b0b9b7d00f9d71bd2c2d27fed4c4f74388e";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      sitemapper = buildMix rec {
-+        name = "sitemapper";
-+        version = "0.10.0";
-+
-+        src = fetchHex {
-+          pkg = "sitemapper";
-+          version = "${version}";
-+          sha256 = "89ef80f04e4092cb3a8cbcf37520fa31784cc07104c0b47354539e38d2e62443";
-+        };
-+
-+        beamDeps = [ xml_builder ];
-+      };
-+
-+      sleeplocks = buildRebar3 rec {
-+        name = "sleeplocks";
-+        version = "1.1.3";
-+
-+        src = fetchHex {
-+          pkg = "sleeplocks";
-+          version = "${version}";
-+          sha256 = "d3b3958552e6eb16f463921e70ae7c767519ef8f5be46d7696cc1ed649421321";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      slugger = buildMix rec {
-+        name = "slugger";
-+        version = "0.3.0";
-+
-+        src = fetchHex {
-+          pkg = "slugger";
-+          version = "${version}";
-+          sha256 = "20d0ded0e712605d1eae6c5b4889581c3460d92623a930ddda91e0e609b5afba";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      slugify = buildMix rec {
-+        name = "slugify";
-+        version = "1.3.1";
-+
-+        src = fetchHex {
-+          pkg = "slugify";
-+          version = "${version}";
-+          sha256 = "cb090bbeb056b312da3125e681d98933a360a70d327820e4b7f91645c4d8be76";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      sobelow = buildMix rec {
-+        name = "sobelow";
-+        version = "0.14.1";
-+
-+        src = fetchHex {
-+          pkg = "sobelow";
-+          version = "${version}";
-+          sha256 = "8fac9a2bd90fdc4b15d6fca6e1608efb7f7c600fa75800813b794ee9364c87f2";
-+        };
-+
-+        beamDeps = [ jason ];
-+      };
-+
-+      ssl_verify_fun = buildRebar3 rec {
-+        name = "ssl_verify_fun";
-+        version = "1.1.7";
-+
-+        src = fetchHex {
-+          pkg = "ssl_verify_fun";
-+          version = "${version}";
-+          sha256 = "fe4c190e8f37401d30167c8c405eda19469f34577987c76dde613e838bbc67f8";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      struct_access = buildMix rec {
-+        name = "struct_access";
-+        version = "1.1.2";
-+
-+        src = fetchHex {
-+          pkg = "struct_access";
-+          version = "${version}";
-+          sha256 = "e4c411dcc0226081b95709909551fc92b8feb1a3476108348ea7e3f6c12e586a";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      sweet_xml = buildMix rec {
-+        name = "sweet_xml";
-+        version = "0.7.5";
-+
-+        src = fetchHex {
-+          pkg = "sweet_xml";
-+          version = "${version}";
-+          sha256 = "193b28a9b12891cae351d81a0cead165ffe67df1b73fe5866d10629f4faefb12";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      swoosh = buildMix rec {
-+        name = "swoosh";
-+        version = "1.20.0";
-+
-+        src = fetchHex {
-+          pkg = "swoosh";
-+          version = "${version}";
-+          sha256 = "13e610f709bae54851d68afb6862882aa646e5c974bf49e3bf5edd84a73cf213";
-+        };
-+
-+        beamDeps = [
-+          bandit
-+          gen_smtp
-+          hackney
-+          idna
-+          jason
-+          mime
-+          plug
-+          telemetry
-+        ];
-+      };
-+
-+      telemetry = buildRebar3 rec {
-+        name = "telemetry";
-+        version = "1.3.0";
-+
-+        src = fetchHex {
-+          pkg = "telemetry";
-+          version = "${version}";
-+          sha256 = "7015fc8919dbe63764f4b4b87a95b7c0996bd539e0d499be6ec9d7f3875b79e6";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      tesla = buildMix rec {
-+        name = "tesla";
-+        version = "1.15.3";
-+
-+        src = fetchHex {
-+          pkg = "tesla";
-+          version = "${version}";
-+          sha256 = "98bb3d4558abc67b92fb7be4cd31bb57ca8d80792de26870d362974b58caeda7";
-+        };
-+
-+        beamDeps = [
-+          castore
-+          hackney
-+          jason
-+          mime
-+          mox
-+          telemetry
-+        ];
-+      };
-+
-+      thousand_island = buildMix rec {
-+        name = "thousand_island";
-+        version = "1.4.3";
-+
-+        src = fetchHex {
-+          pkg = "thousand_island";
-+          version = "${version}";
-+          sha256 = "6e4ce09b0fd761a58594d02814d40f77daff460c48a7354a15ab353bb998ea0b";
-+        };
-+
-+        beamDeps = [ telemetry ];
-+      };
-+
-+      timex = buildMix rec {
-+        name = "timex";
-+        version = "3.7.13";
-+
-+        src = fetchHex {
-+          pkg = "timex";
-+          version = "${version}";
-+          sha256 = "09588e0522669328e973b8b4fd8741246321b3f0d32735b589f78b136e6d4c54";
-+        };
-+
-+        beamDeps = [
-+          combine
-+          gettext
-+          tzdata
-+        ];
-+      };
-+
-+      tls_certificate_check = buildRebar3 rec {
-+        name = "tls_certificate_check";
-+        version = "1.31.0";
-+
-+        src = fetchHex {
-+          pkg = "tls_certificate_check";
-+          version = "${version}";
-+          sha256 = "9d2b41b128d5507bd8ad93e1a998e06d0ab2f9a772af343f4c00bf76c6be1532";
-+        };
-+
-+        beamDeps = [ ssl_verify_fun ];
-+      };
-+
-+      tz_world = buildMix rec {
-+        name = "tz_world";
-+        version = "1.4.1";
-+
-+        src = fetchHex {
-+          pkg = "tz_world";
-+          version = "${version}";
-+          sha256 = "9173ba7aa7c5e627e23adfc0c8d001a56a7072d5bdc8d3a94e4cd44e25decba1";
-+        };
-+
-+        beamDeps = [
-+          castore
-+          certifi
-+          geo
-+          jason
-+        ];
-+      };
-+
-+      tzdata = buildMix rec {
-+        name = "tzdata";
-+        version = "1.1.3";
-+
-+        src = fetchHex {
-+          pkg = "tzdata";
-+          version = "${version}";
-+          sha256 = "d4ca85575a064d29d4e94253ee95912edfb165938743dbf002acdf0dcecb0c28";
-+        };
-+
-+        beamDeps = [ hackney ];
-+      };
-+
-+      ueberauth = buildMix rec {
-+        name = "ueberauth";
-+        version = "0.10.8";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth";
-+          version = "${version}";
-+          sha256 = "f2d3172e52821375bccb8460e5fa5cb91cfd60b19b636b6e57e9759b6f8c10c1";
-+        };
-+
-+        beamDeps = [ plug ];
-+      };
-+
-+      ueberauth_cas = buildMix rec {
-+        name = "ueberauth_cas";
-+        version = "2.3.1";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_cas";
-+          version = "${version}";
-+          sha256 = "5068ae2b9e217c2f05aa9a67483a6531e21ba0be9a6f6c8749bb7fd1599be321";
-+        };
-+
-+        beamDeps = [
-+          httpoison
-+          sweet_xml
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_discord = buildMix rec {
-+        name = "ueberauth_discord";
-+        version = "0.7.0";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_discord";
-+          version = "${version}";
-+          sha256 = "d6f98ef91abb4ddceada4b7acba470e0e68c4d2de9735ff2f24172a8e19896b4";
-+        };
-+
-+        beamDeps = [
-+          oauth2
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_facebook = buildMix rec {
-+        name = "ueberauth_facebook";
-+        version = "0.10.0";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_facebook";
-+          version = "${version}";
-+          sha256 = "bf8ce5d66b1c50da8abff77e8086c1b710bdde63f4acaef19a651ba43a9537a8";
-+        };
-+
-+        beamDeps = [
-+          oauth2
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_github = buildMix rec {
-+        name = "ueberauth_github";
-+        version = "0.8.3";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_github";
-+          version = "${version}";
-+          sha256 = "ae0ab2879c32cfa51d7287a48219b262bfdab0b7ec6629f24160564247493cc6";
-+        };
-+
-+        beamDeps = [
-+          oauth2
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_gitlab_strategy = buildMix rec {
-+        name = "ueberauth_gitlab_strategy";
-+        version = "0.4.0";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_gitlab_strategy";
-+          version = "${version}";
-+          sha256 = "e86e2e794bb063c07c05a6b1301b73f2be3ba9308d8f47ecc4d510ef9226091e";
-+        };
-+
-+        beamDeps = [
-+          oauth2
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_google = buildMix rec {
-+        name = "ueberauth_google";
-+        version = "0.12.1";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_google";
-+          version = "${version}";
-+          sha256 = "7f7deacd679b2b66e3bffb68ecc77aa1b5396a0cbac2941815f253128e458c38";
-+        };
-+
-+        beamDeps = [
-+          oauth2
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_keycloak_strategy = buildMix rec {
-+        name = "ueberauth_keycloak_strategy";
-+        version = "0.4.0";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_keycloak_strategy";
-+          version = "${version}";
-+          sha256 = "c03027937bddcbd9ff499e457f9bb05f79018fa321abf79ebcfed2af0007211b";
-+        };
-+
-+        beamDeps = [
-+          oauth2
-+          ueberauth
-+        ];
-+      };
-+
-+      ueberauth_twitter = buildMix rec {
-+        name = "ueberauth_twitter";
-+        version = "0.4.1";
-+
-+        src = fetchHex {
-+          pkg = "ueberauth_twitter";
-+          version = "${version}";
-+          sha256 = "83ca8ea3e1a3f976f1adbebfb323b9ebf53af453fbbf57d0486801a303b16065";
-+        };
-+
-+        beamDeps = [
-+          httpoison
-+          oauther
-+          ueberauth
-+        ];
-+      };
-+
-+      unicode_util_compat = buildRebar3 rec {
-+        name = "unicode_util_compat";
-+        version = "0.7.1";
-+
-+        src = fetchHex {
-+          pkg = "unicode_util_compat";
-+          version = "${version}";
-+          sha256 = "b3a917854ce3ae233619744ad1e0102e05673136776fb2fa76234f3e03b23642";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      unplug = buildMix rec {
-+        name = "unplug";
-+        version = "1.1.0";
-+
-+        src = fetchHex {
-+          pkg = "unplug";
-+          version = "${version}";
-+          sha256 = "a3b302125ed60b658a9a7c0dff6941050bfc56dc77a0bca72facdb743159898f";
-+        };
-+
-+        beamDeps = [ plug ];
-+      };
-+
-+      unsafe = buildMix rec {
-+        name = "unsafe";
-+        version = "1.0.2";
-+
-+        src = fetchHex {
-+          pkg = "unsafe";
-+          version = "${version}";
-+          sha256 = "b485231683c3ab01a9cd44cb4a79f152c6f3bb87358439c6f68791b85c2df675";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      vite_phx = buildMix rec {
-+        name = "vite_phx";
-+        version = "0.3.2";
-+
-+        src = fetchHex {
-+          pkg = "vite_phx";
-+          version = "${version}";
-+          sha256 = "43e95d2d80e0cb62c33fc6db4aa6a6135efe1a70395c85a44bdc855da01587ba";
-+        };
-+
-+        beamDeps = [
-+          jason
-+          phoenix
-+        ];
-+      };
-+
-+      websock = buildMix rec {
-+        name = "websock";
-+        version = "0.5.3";
-+
-+        src = fetchHex {
-+          pkg = "websock";
-+          version = "${version}";
-+          sha256 = "6105453d7fac22c712ad66fab1d45abdf049868f253cf719b625151460b8b453";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+
-+      websock_adapter = buildMix rec {
-+        name = "websock_adapter";
-+        version = "0.5.9";
-+
-+        src = fetchHex {
-+          pkg = "websock_adapter";
-+          version = "${version}";
-+          sha256 = "5534d5c9adad3c18a0f58a9371220d75a803bf0b9a3d87e6fe072faaeed76a08";
-+        };
-+
-+        beamDeps = [
-+          bandit
-+          plug
-+          websock
-+        ];
-+      };
-+
-+      xml_builder = buildMix rec {
-+        name = "xml_builder";
-+        version = "2.4.0";
-+
-+        src = fetchHex {
-+          pkg = "xml_builder";
-+          version = "${version}";
-+          sha256 = "833e325bb997f032b5a1b740d2fd6feed3c18ca74627f9f5f30513a9ae1a232d";
-+        };
-+
-+        beamDeps = [ ];
-+      };
-+    };
-+in
-+self
-diff --git a/pkgs/by-name/mo/mobilizon/package.nix b/pkgs/by-name/mo/mobilizon/package.nix
-new file mode 100644
-index 000000000000..6921b882f3a8
---- /dev/null
-+++ b/pkgs/by-name/mo/mobilizon/package.nix
-@@ -0,0 +1,164 @@
-+{
-+  lib,
-+  callPackage,
-+  writeShellScriptBin,
-+  beam,
-+  mix2nix,
++  stdenv,
++  buildGoModule,
 +  fetchFromGitHub,
-+  git,
-+  cmake,
++  removeReferencesTo,
++  tzdata,
++  wire,
++  yarn-berry_4,
++  yarn-berry_4-fetcher,
++  buildPackages,
++  python3,
++  jq,
++  moreutils,
++  nix-update-script,
 +  nixosTests,
-+  nixfmt,
-+  mobilizon-frontend ? callPackage ./frontend.nix { },
++  xcbuild,
++  faketty,
++  nodejs,
 +}:
 +
-+let
-+  beamPackages = beam.packages.erlang_27.extend (self: super: { elixir = self.elixir_1_18; });
++buildGoModule (finalAttrs: {
++  pname = "grafana";
++  version = "12.3.3";
 +
-+  common = callPackage ./common.nix { };
-+in
-+beamPackages.mixRelease rec {
-+  inherit (common) pname version src;
-+
-+  # A typo that is a build failure on elixir 1.18
-+  patches = [ ./alias.patch ];
-+
-+  nativeBuildInputs = [
-+    git
-+    cmake
++  subPackages = [
++    "pkg/cmd/grafana"
++    "pkg/cmd/grafana-server"
++    "pkg/cmd/grafana-cli"
 +  ];
 +
-+  mixNixDeps = import ./mix.nix {
-+    inherit beamPackages lib;
-+    overrides = (
-+      final: prev:
-+      (lib.mapAttrs (
-+        _: value:
-+        value.override {
-+          appConfigPath = src + "/config";
-+        }
-+      ) prev)
-+      // {
-+        fast_html = prev.fast_html.override {
-+          nativeBuildInputs = [ cmake ];
-+          dontUseCmakeConfigure = true;
-+        };
-+        ex_cldr = prev.ex_cldr.overrideAttrs (old: {
-+          # We have to use the GitHub sources, as it otherwise tries to download
-+          # the locales at build time.
-+          src = fetchFromGitHub {
-+            owner = "elixir-cldr";
-+            repo = "cldr";
-+            rev = "v${old.version}";
-+            hash =
-+              assert old.version == "2.44.1";
-+              "sha256-5XLPQYDW9yV0ZkWbyiB2s213GTccFjdqckBmx09n4eE=";
-+          };
-+          postInstall = ''
-+            cp $src/priv/cldr/locales/* $out/lib/erlang/lib/ex_cldr-${old.version}/priv/cldr/locales/
-+          '';
-+        });
-+
-+        # The remainder are Git dependencies (and their deps) that are not supported by mix2nix currently.
-+        web_push_encryption = beamPackages.buildMix {
-+          name = "web_push_encryption";
-+          version = "0.3.1";
-+          src = fetchFromGitHub {
-+            owner = "danhper";
-+            repo = "elixir-web-push-encryption";
-+            rev = "6e143dcde0a2854c4f0d72816b7ecab696432779";
-+            hash = "sha256-Da+/28SPZuUQBi8fQj31zmMvhMrYUaQIW4U4E+mRtMg=";
-+          };
-+          beamDeps = with final; [
-+            httpoison
-+            jose
-+          ];
-+        };
-+        icalendar = beamPackages.buildMix rec {
-+          name = "icalendar";
-+          version = "1.1.2";
-+          src = fetchFromGitHub {
-+            owner = "mobilizon-tools";
-+            repo = name;
-+            rev = "b8fc5360b1755f60f2768d40f6aca949ef598a00";
-+            hash = "sha256-UAdlYTRt1itkR/dmC2/AM89MlJIABJw9N0XfYR6IcVI=";
-+          };
-+          beamDeps = with final; [
-+            mix_test_watch
-+            ex_doc
-+            timex
-+          ];
-+        };
-+        rajska = beamPackages.buildMix rec {
-+          name = "rajska";
-+          version = "1.3.3";
-+          src = fetchFromGitHub {
-+            owner = "tcitworld";
-+            repo = name;
-+            rev = "0c036448e261e8be6a512581c592fadf48982d84";
-+            hash = "sha256-4pfply1vTAIT2Xvm3kONmrCK05xKfXFvcb8EKoSCXBE=";
-+          };
-+          beamDeps = with final; [
-+            ex_doc
-+            credo
-+            absinthe
-+            excoveralls
-+            hammer
-+            mock
-+          ];
-+        };
-+        exkismet = beamPackages.buildMix rec {
-+          name = "exkismet";
-+          version = "0.0.3";
-+          src = fetchFromGitHub {
-+            owner = "tcitworld";
-+            repo = name;
-+            rev = "8b5485fde00fafbde20f315bec387a77f7358334";
-+            hash = "sha256-ttgCWoBKU7VTjZJBhZNtqVF4kN7psBr/qOeR65MbTqw=";
-+          };
-+          beamDeps = with final; [
-+            httpoison
-+            ex_doc
-+            credo
-+            doctor
-+            dialyxir
-+          ];
-+        };
-+
-+      }
-+    );
++  src = fetchFromGitHub {
++    owner = "grafana";
++    repo = "grafana";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Au4hdVycbu2uCrmtVit/95ixjGwCJCVtqD48PKbWOpQ=";
 +  };
 +
-+  # Install the compiled js part
-+  preBuild = ''
-+    cp -a "${mobilizon-frontend}/static" ./priv
-+    chmod 770 -R ./priv
++  # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
++  env = {
++    CYPRESS_INSTALL_BINARY = 0;
++    PUPPETEER_SKIP_DOWNLOAD = 1;
++
++    # The build OOMs on memory constrained aarch64 without this
++    NODE_OPTIONS = "--max_old_space_size=4096";
++  };
++
++  missingHashes = ./missing-hashes.json;
++  # Since this is not a dependency attribute the buildPackages has to be specified.
++  offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
++    inherit (finalAttrs) src missingHashes;
++    hash = "sha256-t9Ny0vU9eWOvVkhaC68uzZscUFwH6Ud5+hMFyNF4k5g=";
++  };
++
++  disallowedRequisites = [ finalAttrs.offlineCache ];
++
++  vendorHash = "sha256-2IE1v5VnfyMAg/9Vli8WWRUtkkgHrJPE7Heczg5DWbo=";
++
++  # Grafana seems to just set it to the latest version available
++  # nowadays.
++  # However, while `substituteInPlace --replace-fail` is desirable to keep
++  # the section up-to-date, this gets increasingly annoying since there's
++  # an inconsistent 1% with a different version. So we now blindly set all
++  # `go` directives to whatever nixpkgs provides and make it the maintainer's
++  # duty to ensure that the mandated
++  # Go version is compatible with what we provide.
++  # This is still better than maintaining some list of go.mod files (or exclusions of that)
++  # where to patch the go version (and where to not do that).
++  postPatch = ''
++    find . \( -name go.mod -or -name "go.work" \) -type f -exec sed -i -e 's/^go .*/go ${finalAttrs.passthru.go.version}/g' {} \;
++  '';
++
++  proxyVendor = true;
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  nativeBuildInputs = [
++    wire
++    jq
++    moreutils
++    removeReferencesTo
++    # required to run old node-gyp
++    (python3.pythonOnBuildForHost.withPackages (ps: [ ps.distutils ]))
++    faketty
++    nodejs
++    yarn-berry_4
++    yarn-berry_4-fetcher.yarnBerryConfigHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcbuild ];
++
++  # We have to remove this setupHook, otherwise it also runs in the `goModules`
++  # derivation and fails because `offlineCache` is missing there.
++  overrideModAttrs = (
++    old: {
++      nativeBuildInputs = lib.filter (
++        x: lib.getName x != (lib.getName buildPackages.yarn-berry_4-fetcher.yarnBerryConfigHook)
++      ) old.nativeBuildInputs;
++    }
++  );
++
++  postConfigure = ''
++    # Generate DI code that's required to compile the package.
++    # From https://github.com/grafana/grafana/blob/v8.2.3/Makefile#L33-L35
++    wire gen -tags oss ./pkg/server
++    wire gen -tags oss ./pkg/cmd/grafana-cli/runner
++
++    # ```
++    # go-1.25.4/share/go/pkg/tool/linux_amd64/link: running aarch64-unknown-linux-gnu-gcc failed: exit status 1
++    # aarch64-unknown-linux-gnu-gcc -m64 -s -o $WORK/b001/exe/gen -rdynamic /build/go-link-507658645/go.o
++    # aarch64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
++    # ```
++    # Above log is due to https://github.com/golang/go/blob/b194f5d24a71e34f147c90e4351d80ac75be55de/src/cmd/cgo/gcc.go#L1763
++    CC="$CC_FOR_BUILD" LD="$CC_FOR_BUILD" GOOS= GOARCH= CGO_ENABLED=0 go generate ./kinds/gen.go
++    CC="$CC_FOR_BUILD" LD="$LD_FOR_BUILD" GOOS= GOARCH= CGO_ENABLED=0 go generate ./public/app/plugins/gen.go
 +  '';
 +
 +  postBuild = ''
-+    mix phx.digest --no-deps-check
++    # After having built all the Go code, run the JS builders now.
++
++    # Workaround for https://github.com/nrwl/nx/issues/22445
++    faketty yarn run build
++    yarn run plugins:build-bundled
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  # Tests start http servers which need to bind to local addresses:
++  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
++  __darwinAllowLocalNetworking = true;
++
++  # On Darwin, files under /usr/share/zoneinfo exist, but fail to open in sandbox:
++  # TestValueAsTimezone: date_formats_test.go:33: Invalid has err for input "Europe/Amsterdam": operation not permitted
++  preCheck = ''
++    export ZONEINFO=${tzdata}/share/zoneinfo
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/grafana
++    cp -r public conf $out/share/grafana/
++  '';
++
++  postFixup = ''
++    while read line; do
++      remove-references-to -t $offlineCache "$line"
++    done < <(find $out -type f -name '*.js.map' -or -name '*.js')
 +  '';
 +
 +  passthru = {
-+    tests = { inherit (nixosTests) mobilizon; };
-+    updateScript = writeShellScriptBin "update.sh" ''
-+      set -eou pipefail
-+
-+      ${lib.getExe mix2nix} '${src}/mix.lock' > pkgs/servers/mobilizon/mix.nix
-+      ${lib.getExe nixfmt} pkgs/servers/mobilizon/mix.nix
-+    '';
-+    elixirPackage = beamPackages.elixir;
-+    inherit mixNixDeps;
++    tests = { inherit (nixosTests) grafana; };
++    updateScript = nix-update-script { };
 +  };
 +
 +  meta = {
-+    description = "Mobilizon is an online tool to help manage your events, your profiles and your groups";
-+    homepage = "https://joinmobilizon.org/";
-+    changelog = "https://framagit.org/framasoft/mobilizon/-/releases/${src.tag}";
-+    license = lib.licenses.agpl3Plus;
++    description = "Gorgeous metric viz, dashboards & editors for Graphite, InfluxDB & OpenTSDB";
++    license = lib.licenses.agpl3Only;
++    homepage = "https://grafana.com";
 +    maintainers = with lib.maintainers; [
-+      minijackson
-+      erictapen
++      fpletz
++      globin
++      ma27
++      Frostman
++      ryan4yin
 +    ];
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
++    mainProgram = "grafana-server";
 +  };
-+}
-diff --git a/pkgs/servers/mobilizon/alias.patch b/pkgs/servers/mobilizon/alias.patch
++})
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
 deleted file mode 100644
-index 02319e461c95..000000000000
---- a/pkgs/servers/mobilizon/alias.patch
+index baa40edd0f55..000000000000
+--- a/pkgs/servers/monitoring/grafana/default.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/lib/federation/activity_pub/types/resources.ex b/lib/federation/activity_pub/types/resources.ex
--index fd1831e68..0fa00129a 100644
----- a/lib/federation/activity_pub/types/resources.ex
--+++ b/lib/federation/activity_pub/types/resources.ex
--@@ -4,7 +4,7 @@ defmodule Mobilizon.Federation.ActivityPub.Types.Resources do
--   alias Mobilizon.Actors.Actor
--   alias Mobilizon.Federation.ActivityPub.Permission
--   alias Mobilizon.Federation.ActivityPub.Types.Entity
---  alias alias Mobilizon.Federation.ActivityStream
--+  alias Mobilizon.Federation.ActivityStream
--   alias Mobilizon.Federation.ActivityStream.Convertible
--   alias Mobilizon.Resources.Resource
--   alias Mobilizon.Service.Activity.Resource, as: ResourceActivity
-diff --git a/pkgs/servers/mobilizon/common.nix b/pkgs/servers/mobilizon/common.nix
-deleted file mode 100644
-index eceabe6fc7e4..000000000000
---- a/pkgs/servers/mobilizon/common.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ fetchFromGitLab }:
--rec {
--
--  pname = "mobilizon";
--  version = "5.2.2";
--
--  src = fetchFromGitLab {
--    domain = "framagit.org";
--    owner = "kaihuri";
--    repo = pname;
--    tag = version;
--    hash = "sha256-SPkkanqEuxcZ7x0rqRk0pcB2c2rg08DcTO+SWP4cEqk=";
--  };
--}
-diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-deleted file mode 100644
-index ecc7b6bcd336..000000000000
---- a/pkgs/servers/mobilizon/default.nix
-+++ /dev/null
-@@ -1,163 +0,0 @@
+@@ -1,176 +0,0 @@
 -{
 -  lib,
--  callPackage,
--  writeShellScriptBin,
--  beamPackages,
--  mix2nix,
+-  stdenv,
+-  buildGoModule,
 -  fetchFromGitHub,
--  git,
--  cmake,
+-  removeReferencesTo,
+-  tzdata,
+-  wire,
+-  yarn-berry_4,
+-  yarn-berry_4-fetcher,
+-  buildPackages,
+-  python3,
+-  jq,
+-  moreutils,
+-  nix-update-script,
 -  nixosTests,
--  nixfmt,
--  mobilizon-frontend,
+-  xcbuild,
+-  faketty,
+-  nodejs,
 -}:
 -
--let
--  inherit (beamPackages) mixRelease buildMix;
--  common = callPackage ./common.nix { };
--in
--mixRelease rec {
--  inherit (common) pname version src;
+-buildGoModule (finalAttrs: {
+-  pname = "grafana";
+-  version = "12.3.3";
 -
--  # A typo that is a build failure on elixir 1.18
--  patches = [ ./alias.patch ];
--
--  nativeBuildInputs = [
--    git
--    cmake
+-  subPackages = [
+-    "pkg/cmd/grafana"
+-    "pkg/cmd/grafana-server"
+-    "pkg/cmd/grafana-cli"
 -  ];
 -
--  mixNixDeps = import ./mix.nix {
--    inherit beamPackages lib;
--    overrides = (
--      final: prev:
--      (lib.mapAttrs (
--        _: value:
--        value.override {
--          appConfigPath = src + "/config";
--        }
--      ) prev)
--      // {
--        fast_html = prev.fast_html.override {
--          nativeBuildInputs = [ cmake ];
--          dontUseCmakeConfigure = true;
--        };
--        ex_cldr = prev.ex_cldr.overrideAttrs (old: {
--          # We have to use the GitHub sources, as it otherwise tries to download
--          # the locales at build time.
--          src = fetchFromGitHub {
--            owner = "elixir-cldr";
--            repo = "cldr";
--            rev = "v${old.version}";
--            hash =
--              assert old.version == "2.44.1";
--              "sha256-5XLPQYDW9yV0ZkWbyiB2s213GTccFjdqckBmx09n4eE=";
--          };
--          postInstall = ''
--            cp $src/priv/cldr/locales/* $out/lib/erlang/lib/ex_cldr-${old.version}/priv/cldr/locales/
--          '';
--        });
--
--        # The remainder are Git dependencies (and their deps) that are not supported by mix2nix currently.
--        web_push_encryption = buildMix {
--          name = "web_push_encryption";
--          version = "0.3.1";
--          src = fetchFromGitHub {
--            owner = "danhper";
--            repo = "elixir-web-push-encryption";
--            rev = "6e143dcde0a2854c4f0d72816b7ecab696432779";
--            hash = "sha256-Da+/28SPZuUQBi8fQj31zmMvhMrYUaQIW4U4E+mRtMg=";
--          };
--          beamDeps = with final; [
--            httpoison
--            jose
--          ];
--        };
--        icalendar = buildMix rec {
--          name = "icalendar";
--          version = "1.1.2";
--          src = fetchFromGitHub {
--            owner = "mobilizon-tools";
--            repo = name;
--            rev = "b8fc5360b1755f60f2768d40f6aca949ef598a00";
--            hash = "sha256-UAdlYTRt1itkR/dmC2/AM89MlJIABJw9N0XfYR6IcVI=";
--          };
--          beamDeps = with final; [
--            mix_test_watch
--            ex_doc
--            timex
--          ];
--        };
--        rajska = buildMix rec {
--          name = "rajska";
--          version = "1.3.3";
--          src = fetchFromGitHub {
--            owner = "tcitworld";
--            repo = name;
--            rev = "0c036448e261e8be6a512581c592fadf48982d84";
--            hash = "sha256-4pfply1vTAIT2Xvm3kONmrCK05xKfXFvcb8EKoSCXBE=";
--          };
--          beamDeps = with final; [
--            ex_doc
--            credo
--            absinthe
--            excoveralls
--            hammer
--            mock
--          ];
--        };
--        exkismet = buildMix rec {
--          name = "exkismet";
--          version = "0.0.3";
--          src = fetchFromGitHub {
--            owner = "tcitworld";
--            repo = name;
--            rev = "8b5485fde00fafbde20f315bec387a77f7358334";
--            hash = "sha256-ttgCWoBKU7VTjZJBhZNtqVF4kN7psBr/qOeR65MbTqw=";
--          };
--          beamDeps = with final; [
--            httpoison
--            ex_doc
--            credo
--            doctor
--            dialyxir
--          ];
--        };
--
--      }
--    );
+-  src = fetchFromGitHub {
+-    owner = "grafana";
+-    repo = "grafana";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Au4hdVycbu2uCrmtVit/95ixjGwCJCVtqD48PKbWOpQ=";
 -  };
 -
--  # Install the compiled js part
--  preBuild = ''
--    cp -a "${mobilizon-frontend}/static" ./priv
--    chmod 770 -R ./priv
+-  # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+-  env = {
+-    CYPRESS_INSTALL_BINARY = 0;
+-    PUPPETEER_SKIP_DOWNLOAD = 1;
+-
+-    # The build OOMs on memory constrained aarch64 without this
+-    NODE_OPTIONS = "--max_old_space_size=4096";
+-  };
+-
+-  missingHashes = ./missing-hashes.json;
+-  # Since this is not a dependency attribute the buildPackages has to be specified.
+-  offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
+-    inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-t9Ny0vU9eWOvVkhaC68uzZscUFwH6Ud5+hMFyNF4k5g=";
+-  };
+-
+-  disallowedRequisites = [ finalAttrs.offlineCache ];
+-
+-  vendorHash = "sha256-2IE1v5VnfyMAg/9Vli8WWRUtkkgHrJPE7Heczg5DWbo=";
+-
+-  # Grafana seems to just set it to the latest version available
+-  # nowadays.
+-  # However, while `substituteInPlace --replace-fail` is desirable to keep
+-  # the section up-to-date, this gets increasingly annoying since there's
+-  # an inconsistent 1% with a different version. So we now blindly set all
+-  # `go` directives to whatever nixpkgs provides and make it the maintainer's
+-  # duty to ensure that the mandated
+-  # Go version is compatible with what we provide.
+-  # This is still better than maintaining some list of go.mod files (or exclusions of that)
+-  # where to patch the go version (and where to not do that).
+-  postPatch = ''
+-    find . \( -name go.mod -or -name "go.work" \) -type f -exec sed -i -e 's/^go .*/go ${finalAttrs.passthru.go.version}/g' {} \;
+-  '';
+-
+-  proxyVendor = true;
+-
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-
+-  nativeBuildInputs = [
+-    wire
+-    jq
+-    moreutils
+-    removeReferencesTo
+-    # required to run old node-gyp
+-    (python3.pythonOnBuildForHost.withPackages (ps: [ ps.distutils ]))
+-    faketty
+-    nodejs
+-    yarn-berry_4
+-    yarn-berry_4-fetcher.yarnBerryConfigHook
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcbuild ];
+-
+-  # We have to remove this setupHook, otherwise it also runs in the `goModules`
+-  # derivation and fails because `offlineCache` is missing there.
+-  overrideModAttrs = (
+-    old: {
+-      nativeBuildInputs = lib.filter (
+-        x: lib.getName x != (lib.getName buildPackages.yarn-berry_4-fetcher.yarnBerryConfigHook)
+-      ) old.nativeBuildInputs;
+-    }
+-  );
+-
+-  postConfigure = ''
+-    # Generate DI code that's required to compile the package.
+-    # From https://github.com/grafana/grafana/blob/v8.2.3/Makefile#L33-L35
+-    wire gen -tags oss ./pkg/server
+-    wire gen -tags oss ./pkg/cmd/grafana-cli/runner
+-
+-    # ```
+-    # go-1.25.4/share/go/pkg/tool/linux_amd64/link: running aarch64-unknown-linux-gnu-gcc failed: exit status 1
+-    # aarch64-unknown-linux-gnu-gcc -m64 -s -o $WORK/b001/exe/gen -rdynamic /build/go-link-507658645/go.o
+-    # aarch64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
+-    # ```
+-    # Above log is due to https://github.com/golang/go/blob/b194f5d24a71e34f147c90e4351d80ac75be55de/src/cmd/cgo/gcc.go#L1763
+-    CC="$CC_FOR_BUILD" LD="$CC_FOR_BUILD" GOOS= GOARCH= CGO_ENABLED=0 go generate ./kinds/gen.go
+-    CC="$CC_FOR_BUILD" LD="$LD_FOR_BUILD" GOOS= GOARCH= CGO_ENABLED=0 go generate ./public/app/plugins/gen.go
 -  '';
 -
 -  postBuild = ''
--    mix phx.digest --no-deps-check
+-    # After having built all the Go code, run the JS builders now.
+-
+-    # Workaround for https://github.com/nrwl/nx/issues/22445
+-    faketty yarn run build
+-    yarn run plugins:build-bundled
+-  '';
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${finalAttrs.version}"
+-  ];
+-
+-  # Tests start http servers which need to bind to local addresses:
+-  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+-  __darwinAllowLocalNetworking = true;
+-
+-  # On Darwin, files under /usr/share/zoneinfo exist, but fail to open in sandbox:
+-  # TestValueAsTimezone: date_formats_test.go:33: Invalid has err for input "Europe/Amsterdam": operation not permitted
+-  preCheck = ''
+-    export ZONEINFO=${tzdata}/share/zoneinfo
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/share/grafana
+-    cp -r public conf $out/share/grafana/
+-  '';
+-
+-  postFixup = ''
+-    while read line; do
+-      remove-references-to -t $offlineCache "$line"
+-    done < <(find $out -type f -name '*.js.map' -or -name '*.js')
 -  '';
 -
 -  passthru = {
--    tests = { inherit (nixosTests) mobilizon; };
--    updateScript = writeShellScriptBin "update.sh" ''
--      set -eou pipefail
--
--      ${lib.getExe mix2nix} '${src}/mix.lock' > pkgs/servers/mobilizon/mix.nix
--      ${lib.getExe nixfmt} pkgs/servers/mobilizon/mix.nix
--    '';
--    elixirPackage = beamPackages.elixir;
--    inherit mixNixDeps;
+-    tests = { inherit (nixosTests) grafana; };
+-    updateScript = nix-update-script { };
 -  };
 -
 -  meta = {
--    description = "Mobilizon is an online tool to help manage your events, your profiles and your groups";
--    homepage = "https://joinmobilizon.org/";
--    changelog = "https://framagit.org/framasoft/mobilizon/-/releases/${src.tag}";
--    license = lib.licenses.agpl3Plus;
+-    description = "Gorgeous metric viz, dashboards & editors for Graphite, InfluxDB & OpenTSDB";
+-    license = lib.licenses.agpl3Only;
+-    homepage = "https://grafana.com";
 -    maintainers = with lib.maintainers; [
--      minijackson
--      erictapen
+-      fpletz
+-      globin
+-      ma27
+-      Frostman
+-      ryan4yin
 -    ];
--  };
--}
-diff --git a/pkgs/servers/mobilizon/frontend.nix b/pkgs/servers/mobilizon/frontend.nix
-deleted file mode 100644
-index fa13cd878b9f..000000000000
---- a/pkgs/servers/mobilizon/frontend.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  callPackage,
--  buildNpmPackage,
--  imagemagick,
--}:
--
--let
--  common = callPackage ./common.nix { };
--in
--buildNpmPackage {
--  inherit (common) pname version src;
--
--  npmDepsHash = "sha256-zcYx7Iv+fWMSr1BeX4C9DXwugRq8z+lNhNcwoCz1Pug=";
--
--  nativeBuildInputs = [ imagemagick ];
--
--  postInstall = ''
--    cp -r priv/static $out/static
--  '';
--
--  meta = {
--    description = "Frontend for the Mobilizon server";
--    homepage = "https://joinmobilizon.org/";
--    license = lib.licenses.agpl3Plus;
--    maintainers = with lib.maintainers; [
--      minijackson
--      erictapen
+-    platforms = [
+-      "x86_64-linux"
+-      "x86_64-darwin"
+-      "aarch64-linux"
+-      "aarch64-darwin"
 -    ];
+-    mainProgram = "grafana-server";
 -  };
--}
-diff --git a/pkgs/servers/mobilizon/mix.nix b/pkgs/servers/mobilizon/mix.nix
+-})
+diff --git a/pkgs/servers/monitoring/grafana/missing-hashes.json b/pkgs/servers/monitoring/grafana/missing-hashes.json
 deleted file mode 100644
-index 2c1c2e27e078..000000000000
---- a/pkgs/servers/mobilizon/mix.nix
+index ceb8d4def8c4..000000000000
+--- a/pkgs/servers/monitoring/grafana/missing-hashes.json
 +++ /dev/null
-@@ -1,2340 +0,0 @@
+@@ -1,100 +0,0 @@
 -{
--  lib,
--  beamPackages,
--  overrides ? (x: y: { }),
--}:
--
--let
--  buildRebar3 = lib.makeOverridable beamPackages.buildRebar3;
--  buildMix = lib.makeOverridable beamPackages.buildMix;
--  buildErlangMk = lib.makeOverridable beamPackages.buildErlangMk;
--
--  self = packages // (overrides self packages);
--
--  packages =
--    with beamPackages;
--    with self;
--    {
--      absinthe = buildMix rec {
--        name = "absinthe";
--        version = "1.9.0";
--
--        src = fetchHex {
--          pkg = "absinthe";
--          version = "${version}";
--          sha256 = "db65993420944ad90e932827663d4ab704262b007d4e3900cd69615f14ccc8ce";
--        };
--
--        beamDeps = [
--          dataloader
--          decimal
--          nimble_parsec
--          telemetry
--        ];
--      };
--
--      absinthe_phoenix = buildMix rec {
--        name = "absinthe_phoenix";
--        version = "2.0.4";
--
--        src = fetchHex {
--          pkg = "absinthe_phoenix";
--          version = "${version}";
--          sha256 = "66617ee63b725256ca16264364148b10b19e2ecb177488cd6353584f2e6c1cf3";
--        };
--
--        beamDeps = [
--          absinthe
--          absinthe_plug
--          decimal
--          phoenix
--          phoenix_html
--          phoenix_pubsub
--        ];
--      };
--
--      absinthe_plug = buildMix rec {
--        name = "absinthe_plug";
--        version = "1.5.9";
--
--        src = fetchHex {
--          pkg = "absinthe_plug";
--          version = "${version}";
--          sha256 = "dcdc84334b0e9e2cd439bd2653678a822623f212c71088edf0a4a7d03f1fa225";
--        };
--
--        beamDeps = [
--          absinthe
--          plug
--        ];
--      };
--
--      argon2_elixir = buildMix rec {
--        name = "argon2_elixir";
--        version = "4.1.3";
--
--        src = fetchHex {
--          pkg = "argon2_elixir";
--          version = "${version}";
--          sha256 = "7c295b8d8e0eaf6f43641698f962526cdf87c6feb7d14bd21e599271b510608c";
--        };
--
--        beamDeps = [
--          comeonin
--          elixir_make
--        ];
--      };
--
--      atomex = buildMix rec {
--        name = "atomex";
--        version = "0.5.1";
--
--        src = fetchHex {
--          pkg = "atomex";
--          version = "${version}";
--          sha256 = "6248891b5fcab8503982e090eedeeadb757a6311c2ef2e2998b874f7d319ab3f";
--        };
--
--        beamDeps = [ xml_builder ];
--      };
--
--      bandit = buildMix rec {
--        name = "bandit";
--        version = "1.10.1";
--
--        src = fetchHex {
--          pkg = "bandit";
--          version = "${version}";
--          sha256 = "4b4c35f273030e44268ace53bf3d5991dfc385c77374244e2f960876547671aa";
--        };
--
--        beamDeps = [
--          hpax
--          plug
--          telemetry
--          thousand_island
--          websock
--        ];
--      };
--
--      bunt = buildMix rec {
--        name = "bunt";
--        version = "1.0.0";
--
--        src = fetchHex {
--          pkg = "bunt";
--          version = "${version}";
--          sha256 = "dc5f86aa08a5f6fa6b8096f0735c4e76d54ae5c9fa2c143e5a1fc7c1cd9bb6b5";
--        };
--
--        beamDeps = [ ];
--      };
--
--      cachex = buildMix rec {
--        name = "cachex";
--        version = "3.6.0";
--
--        src = fetchHex {
--          pkg = "cachex";
--          version = "${version}";
--          sha256 = "ebf24e373883bc8e0c8d894a63bbe102ae13d918f790121f5cfe6e485cc8e2e2";
--        };
--
--        beamDeps = [
--          eternal
--          jumper
--          sleeplocks
--          unsafe
--        ];
--      };
--
--      castore = buildMix rec {
--        name = "castore";
--        version = "1.0.17";
--
--        src = fetchHex {
--          pkg = "castore";
--          version = "${version}";
--          sha256 = "12d24b9d80b910dd3953e165636d68f147a31db945d2dcb9365e441f8b5351e5";
--        };
--
--        beamDeps = [ ];
--      };
--
--      certifi = buildRebar3 rec {
--        name = "certifi";
--        version = "2.15.0";
--
--        src = fetchHex {
--          pkg = "certifi";
--          version = "${version}";
--          sha256 = "b147ed22ce71d72eafdad94f055165c1c182f61a2ff49df28bcc71d1d5b94a60";
--        };
--
--        beamDeps = [ ];
--      };
--
--      cldr_utils = buildMix rec {
--        name = "cldr_utils";
--        version = "2.29.1";
--
--        src = fetchHex {
--          pkg = "cldr_utils";
--          version = "${version}";
--          sha256 = "3844a0a0ed7f42e6590ddd8bd37eb4b1556b112898f67dea3ba068c29aabd6c2";
--        };
--
--        beamDeps = [
--          castore
--          certifi
--          decimal
--        ];
--      };
--
--      codepagex = buildMix rec {
--        name = "codepagex";
--        version = "0.1.13";
--
--        src = fetchHex {
--          pkg = "codepagex";
--          version = "${version}";
--          sha256 = "c328170767e3ec04682193e7a07a8074c934a995a903d1836777c0ca5edf0d46";
--        };
--
--        beamDeps = [ ];
--      };
--
--      combine = buildMix rec {
--        name = "combine";
--        version = "0.10.0";
--
--        src = fetchHex {
--          pkg = "combine";
--          version = "${version}";
--          sha256 = "1b1dbc1790073076580d0d1d64e42eae2366583e7aecd455d1215b0d16f2451b";
--        };
--
--        beamDeps = [ ];
--      };
--
--      comeonin = buildMix rec {
--        name = "comeonin";
--        version = "5.5.1";
--
--        src = fetchHex {
--          pkg = "comeonin";
--          version = "${version}";
--          sha256 = "65aac8f19938145377cee73973f192c5645873dcf550a8a6b18187d17c13ccdb";
--        };
--
--        beamDeps = [ ];
--      };
--
--      cors_plug = buildMix rec {
--        name = "cors_plug";
--        version = "3.0.3";
--
--        src = fetchHex {
--          pkg = "cors_plug";
--          version = "${version}";
--          sha256 = "3f2d759e8c272ed3835fab2ef11b46bddab8c1ab9528167bd463b6452edf830d";
--        };
--
--        beamDeps = [ plug ];
--      };
--
--      credo = buildMix rec {
--        name = "credo";
--        version = "1.7.15";
--
--        src = fetchHex {
--          pkg = "credo";
--          version = "${version}";
--          sha256 = "291e8645ea3fea7481829f1e1eb0881b8395db212821338e577a90bf225c5607";
--        };
--
--        beamDeps = [
--          bunt
--          file_system
--          jason
--        ];
--      };
--
--      credo_code_climate = buildMix rec {
--        name = "credo_code_climate";
--        version = "0.1.0";
--
--        src = fetchHex {
--          pkg = "credo_code_climate";
--          version = "${version}";
--          sha256 = "75529fe38056f4e229821d604758282838b8397c82e2c12e409fda16b16821ca";
--        };
--
--        beamDeps = [
--          credo
--          jason
--        ];
--      };
--
--      dataloader = buildMix rec {
--        name = "dataloader";
--        version = "2.0.2";
--
--        src = fetchHex {
--          pkg = "dataloader";
--          version = "${version}";
--          sha256 = "4c6cabc0b55e96e7de74d14bf37f4a5786f0ab69aa06764a1f39dda40079b098";
--        };
--
--        beamDeps = [
--          ecto
--          telemetry
--        ];
--      };
--
--      db_connection = buildMix rec {
--        name = "db_connection";
--        version = "2.8.1";
--
--        src = fetchHex {
--          pkg = "db_connection";
--          version = "${version}";
--          sha256 = "a61a3d489b239d76f326e03b98794fb8e45168396c925ef25feb405ed09da8fd";
--        };
--
--        beamDeps = [ telemetry ];
--      };
--
--      decimal = buildMix rec {
--        name = "decimal";
--        version = "2.3.0";
--
--        src = fetchHex {
--          pkg = "decimal";
--          version = "${version}";
--          sha256 = "a4d66355cb29cb47c3cf30e71329e58361cfcb37c34235ef3bf1d7bf3773aeac";
--        };
--
--        beamDeps = [ ];
--      };
--
--      dialyxir = buildMix rec {
--        name = "dialyxir";
--        version = "1.4.7";
--
--        src = fetchHex {
--          pkg = "dialyxir";
--          version = "${version}";
--          sha256 = "b34527202e6eb8cee198efec110996c25c5898f43a4094df157f8d28f27d9efe";
--        };
--
--        beamDeps = [ erlex ];
--      };
--
--      digital_token = buildMix rec {
--        name = "digital_token";
--        version = "1.0.0";
--
--        src = fetchHex {
--          pkg = "digital_token";
--          version = "${version}";
--          sha256 = "8ed6f5a8c2fa7b07147b9963db506a1b4c7475d9afca6492136535b064c9e9e6";
--        };
--
--        beamDeps = [
--          cldr_utils
--          jason
--        ];
--      };
--
--      doctor = buildMix rec {
--        name = "doctor";
--        version = "0.22.0";
--
--        src = fetchHex {
--          pkg = "doctor";
--          version = "${version}";
--          sha256 = "96e22cf8c0df2e9777dc55ebaa5798329b9028889c4023fed3305688d902cd5b";
--        };
--
--        beamDeps = [ decimal ];
--      };
--
--      earmark_parser = buildMix rec {
--        name = "earmark_parser";
--        version = "1.4.44";
--
--        src = fetchHex {
--          pkg = "earmark_parser";
--          version = "${version}";
--          sha256 = "4778ac752b4701a5599215f7030989c989ffdc4f6df457c5f36938cc2d2a2750";
--        };
--
--        beamDeps = [ ];
--      };
--
--      eblurhash = buildRebar3 rec {
--        name = "eblurhash";
--        version = "1.2.2";
--
--        src = fetchHex {
--          pkg = "eblurhash";
--          version = "${version}";
--          sha256 = "8c20ca00904de023a835a9dcb7b7762fed32264c85a80c3cafa85288e405044c";
--        };
--
--        beamDeps = [ ];
--      };
--
--      ecto = buildMix rec {
--        name = "ecto";
--        version = "3.13.5";
--
--        src = fetchHex {
--          pkg = "ecto";
--          version = "${version}";
--          sha256 = "df9efebf70cf94142739ba357499661ef5dbb559ef902b68ea1f3c1fabce36de";
--        };
--
--        beamDeps = [
--          decimal
--          jason
--          telemetry
--        ];
--      };
--
--      ecto_autoslug_field = buildMix rec {
--        name = "ecto_autoslug_field";
--        version = "3.1.0";
--
--        src = fetchHex {
--          pkg = "ecto_autoslug_field";
--          version = "${version}";
--          sha256 = "b6ddd614805263e24b5c169532c934440d0289181cce873061fca3a8e92fd9ff";
--        };
--
--        beamDeps = [
--          ecto
--          slugify
--        ];
--      };
--
--      ecto_dev_logger = buildMix rec {
--        name = "ecto_dev_logger";
--        version = "0.15.0";
--
--        src = fetchHex {
--          pkg = "ecto_dev_logger";
--          version = "${version}";
--          sha256 = "b2c807d7d599a4fcf288139851c09262333b193bdb41f8d65f515853d117e88a";
--        };
--
--        beamDeps = [
--          ecto
--          geo
--          jason
--          postgrex
--        ];
--      };
--
--      ecto_enum = buildMix rec {
--        name = "ecto_enum";
--        version = "1.4.0";
--
--        src = fetchHex {
--          pkg = "ecto_enum";
--          version = "${version}";
--          sha256 = "8fb55c087181c2b15eee406519dc22578fa60dd82c088be376d0010172764ee4";
--        };
--
--        beamDeps = [
--          ecto
--          ecto_sql
--          postgrex
--        ];
--      };
--
--      ecto_shortuuid = buildMix rec {
--        name = "ecto_shortuuid";
--        version = "0.4.0";
--
--        src = fetchHex {
--          pkg = "ecto_shortuuid";
--          version = "${version}";
--          sha256 = "1edb0e17f689c564039cb780b6a7409076f179ad236ad96413f00c7613db8bb3";
--        };
--
--        beamDeps = [
--          ecto
--          shortuuid
--        ];
--      };
--
--      ecto_sql = buildMix rec {
--        name = "ecto_sql";
--        version = "3.13.4";
--
--        src = fetchHex {
--          pkg = "ecto_sql";
--          version = "${version}";
--          sha256 = "2b38cf0749ca4d1c5a8bcbff79bbe15446861ca12a61f9fba604486cb6b62a14";
--        };
--
--        beamDeps = [
--          db_connection
--          ecto
--          postgrex
--          telemetry
--        ];
--      };
--
--      elixir_feed_parser = buildMix rec {
--        name = "elixir_feed_parser";
--        version = "2.1.0";
--
--        src = fetchHex {
--          pkg = "elixir_feed_parser";
--          version = "${version}";
--          sha256 = "2d3c62fe7b396ee3b73d7160bc8fadbd78bfe9597c98c7d79b3f1038d9cba28f";
--        };
--
--        beamDeps = [ timex ];
--      };
--
--      elixir_make = buildMix rec {
--        name = "elixir_make";
--        version = "0.9.0";
--
--        src = fetchHex {
--          pkg = "elixir_make";
--          version = "${version}";
--          sha256 = "db23d4fd8b757462ad02f8aa73431a426fe6671c80b200d9710caf3d1dd0ffdb";
--        };
--
--        beamDeps = [ ];
--      };
--
--      erlex = buildMix rec {
--        name = "erlex";
--        version = "0.2.8";
--
--        src = fetchHex {
--          pkg = "erlex";
--          version = "${version}";
--          sha256 = "9d66ff9fedf69e49dc3fd12831e12a8a37b76f8651dd21cd45fcf5561a8a7590";
--        };
--
--        beamDeps = [ ];
--      };
--
--      erlport = buildRebar3 rec {
--        name = "erlport";
--        version = "0.11.0";
--
--        src = fetchHex {
--          pkg = "erlport";
--          version = "${version}";
--          sha256 = "8eb136ccaf3948d329b8d1c3278ad2e17e2a7319801bc4cc2da6db278204eee4";
--        };
--
--        beamDeps = [ ];
--      };
--
--      eternal = buildMix rec {
--        name = "eternal";
--        version = "1.2.2";
--
--        src = fetchHex {
--          pkg = "eternal";
--          version = "${version}";
--          sha256 = "2c9fe32b9c3726703ba5e1d43a1d255a4f3f2d8f8f9bc19f094c7cb1a7a9e782";
--        };
--
--        beamDeps = [ ];
--      };
--
--      ex_cldr = buildMix rec {
--        name = "ex_cldr";
--        version = "2.44.1";
--
--        src = fetchHex {
--          pkg = "ex_cldr";
--          version = "${version}";
--          sha256 = "3880cd6137ea21c74250cd870d3330c4a9fdec07fabd5e37d1b239547929e29b";
--        };
--
--        beamDeps = [
--          cldr_utils
--          decimal
--          gettext
--          jason
--          nimble_parsec
--        ];
--      };
--
--      ex_cldr_calendars = buildMix rec {
--        name = "ex_cldr_calendars";
--        version = "2.4.1";
--
--        src = fetchHex {
--          pkg = "ex_cldr_calendars";
--          version = "${version}";
--          sha256 = "e29b2b186ce2832cc0da1574944cf206dd221da13b3da98c80da62d6ab71b343";
--        };
--
--        beamDeps = [
--          ex_cldr_numbers
--          ex_doc
--          jason
--        ];
--      };
--
--      ex_cldr_currencies = buildMix rec {
--        name = "ex_cldr_currencies";
--        version = "2.16.5";
--
--        src = fetchHex {
--          pkg = "ex_cldr_currencies";
--          version = "${version}";
--          sha256 = "4397179028f0a7389de278afd0239771f39ba8d1984ce072bc9b715fa28f30d3";
--        };
--
--        beamDeps = [
--          ex_cldr
--          jason
--        ];
--      };
--
--      ex_cldr_dates_times = buildMix rec {
--        name = "ex_cldr_dates_times";
--        version = "2.25.2";
--
--        src = fetchHex {
--          pkg = "ex_cldr_dates_times";
--          version = "${version}";
--          sha256 = "3766037b28d0ba576a33ba432f2d5c4c437ed79ab18c343df543e34a23858d0a";
--        };
--
--        beamDeps = [
--          ex_cldr_calendars
--          jason
--        ];
--      };
--
--      ex_cldr_languages = buildMix rec {
--        name = "ex_cldr_languages";
--        version = "0.3.3";
--
--        src = fetchHex {
--          pkg = "ex_cldr_languages";
--          version = "${version}";
--          sha256 = "22fb1fef72b7b4b4872d243b34e7b83734247a78ad87377986bf719089cc447a";
--        };
--
--        beamDeps = [
--          ex_cldr
--          jason
--        ];
--      };
--
--      ex_cldr_numbers = buildMix rec {
--        name = "ex_cldr_numbers";
--        version = "2.37.0";
--
--        src = fetchHex {
--          pkg = "ex_cldr_numbers";
--          version = "${version}";
--          sha256 = "adc011aad34ab545e1d53ae248891479efcd25ba51f662822ec7c5083d0122f8";
--        };
--
--        beamDeps = [
--          decimal
--          digital_token
--          ex_cldr
--          ex_cldr_currencies
--          jason
--        ];
--      };
--
--      ex_cldr_plugs = buildMix rec {
--        name = "ex_cldr_plugs";
--        version = "1.3.4";
--
--        src = fetchHex {
--          pkg = "ex_cldr_plugs";
--          version = "${version}";
--          sha256 = "30829e097eac403013101dc087e6cabf5e01a1c5e3a6b23ea4562e85521ff52a";
--        };
--
--        beamDeps = [
--          ex_cldr
--          gettext
--          jason
--          plug
--        ];
--      };
--
--      ex_doc = buildMix rec {
--        name = "ex_doc";
--        version = "0.39.3";
--
--        src = fetchHex {
--          pkg = "ex_doc";
--          version = "${version}";
--          sha256 = "0590955cf7ad3b625780ee1c1ea627c28a78948c6c0a9b0322bd976a079996e1";
--        };
--
--        beamDeps = [
--          earmark_parser
--          makeup_elixir
--          makeup_erlang
--        ];
--      };
--
--      ex_hash_ring = buildMix rec {
--        name = "ex_hash_ring";
--        version = "6.0.4";
--
--        src = fetchHex {
--          pkg = "ex_hash_ring";
--          version = "${version}";
--          sha256 = "89adabf31f7d3dfaa36802ce598ce918e9b5b33bae8909ac1a4d052e1e567d18";
--        };
--
--        beamDeps = [ ];
--      };
--
--      ex_ical = buildMix rec {
--        name = "ex_ical";
--        version = "0.2.0";
--
--        src = fetchHex {
--          pkg = "ex_ical";
--          version = "${version}";
--          sha256 = "db76473b2ae0259e6633c6c479a5a4d8603f09497f55c88f9ef4d53d2b75befb";
--        };
--
--        beamDeps = [ timex ];
--      };
--
--      ex_machina = buildMix rec {
--        name = "ex_machina";
--        version = "2.8.0";
--
--        src = fetchHex {
--          pkg = "ex_machina";
--          version = "${version}";
--          sha256 = "79fe1a9c64c0c1c1fab6c4fa5d871682cb90de5885320c187d117004627a7729";
--        };
--
--        beamDeps = [
--          ecto
--          ecto_sql
--        ];
--      };
--
--      ex_optimizer = buildMix rec {
--        name = "ex_optimizer";
--        version = "0.1.1";
--
--        src = fetchHex {
--          pkg = "ex_optimizer";
--          version = "${version}";
--          sha256 = "e6f5c059bcd58b66be2f6f257fdc4f69b74b0fa5c9ddd669486af012e4b52286";
--        };
--
--        beamDeps = [ file_info ];
--      };
--
--      ex_unit_notifier = buildMix rec {
--        name = "ex_unit_notifier";
--        version = "1.3.1";
--
--        src = fetchHex {
--          pkg = "ex_unit_notifier";
--          version = "${version}";
--          sha256 = "87eb1cea911ed1753e1cc046cbf1c7f86af9058e30672a355f0699b41e5e119d";
--        };
--
--        beamDeps = [ ];
--      };
--
--      excoveralls = buildMix rec {
--        name = "excoveralls";
--        version = "0.18.5";
--
--        src = fetchHex {
--          pkg = "excoveralls";
--          version = "${version}";
--          sha256 = "523fe8a15603f86d64852aab2abe8ddbd78e68579c8525ae765facc5eae01562";
--        };
--
--        beamDeps = [
--          castore
--          jason
--        ];
--      };
--
--      exgravatar = buildMix rec {
--        name = "exgravatar";
--        version = "2.0.3";
--
--        src = fetchHex {
--          pkg = "exgravatar";
--          version = "${version}";
--          sha256 = "aca18ff9bd8991d3be3e5446d3bdefc051be084c1ffc9ab2d43b3e65339300e1";
--        };
--
--        beamDeps = [ ];
--      };
--
--      expo = buildMix rec {
--        name = "expo";
--        version = "1.1.1";
--
--        src = fetchHex {
--          pkg = "expo";
--          version = "${version}";
--          sha256 = "5fb308b9cb359ae200b7e23d37c76978673aa1b06e2b3075d814ce12c5811640";
--        };
--
--        beamDeps = [ ];
--      };
--
--      export = buildMix rec {
--        name = "export";
--        version = "0.1.1";
--
--        src = fetchHex {
--          pkg = "export";
--          version = "${version}";
--          sha256 = "3da7444ff4053f1824352f4bdb13fbd2c28c93c2011786fb686b649fdca1021f";
--        };
--
--        beamDeps = [ erlport ];
--      };
--
--      fast_html = buildMix rec {
--        name = "fast_html";
--        version = "2.5.0";
--
--        src = fetchHex {
--          pkg = "fast_html";
--          version = "${version}";
--          sha256 = "69eb46ed98a5d9cca1ccd4a5ac94ce5dd626fc29513fbaa0a16cd8b2da67ae3e";
--        };
--
--        beamDeps = [
--          elixir_make
--          nimble_pool
--        ];
--      };
--
--      fast_sanitize = buildMix rec {
--        name = "fast_sanitize";
--        version = "0.2.3";
--
--        src = fetchHex {
--          pkg = "fast_sanitize";
--          version = "${version}";
--          sha256 = "e8ad286d10d0386e15d67d0ee125245ebcfbc7d7290b08712ba9013c8c5e56e2";
--        };
--
--        beamDeps = [
--          fast_html
--          plug
--        ];
--      };
--
--      file_info = buildMix rec {
--        name = "file_info";
--        version = "0.0.4";
--
--        src = fetchHex {
--          pkg = "file_info";
--          version = "${version}";
--          sha256 = "50e7ad01c2c8b9339010675fe4dc4a113b8d6ca7eddce24d1d74fd0e762781a5";
--        };
--
--        beamDeps = [ mimetype_parser ];
--      };
--
--      file_system = buildMix rec {
--        name = "file_system";
--        version = "1.1.1";
--
--        src = fetchHex {
--          pkg = "file_system";
--          version = "${version}";
--          sha256 = "7a15ff97dfe526aeefb090a7a9d3d03aa907e100e262a0f8f7746b78f8f87a5d";
--        };
--
--        beamDeps = [ ];
--      };
--
--      floki = buildMix rec {
--        name = "floki";
--        version = "0.38.0";
--
--        src = fetchHex {
--          pkg = "floki";
--          version = "${version}";
--          sha256 = "a5943ee91e93fb2d635b612caf5508e36d37548e84928463ef9dd986f0d1abd9";
--        };
--
--        beamDeps = [ ];
--      };
--
--      gen_smtp = buildRebar3 rec {
--        name = "gen_smtp";
--        version = "1.3.0";
--
--        src = fetchHex {
--          pkg = "gen_smtp";
--          version = "${version}";
--          sha256 = "0b73fbf069864ecbce02fe653b16d3f35fd889d0fdd4e14527675565c39d84e6";
--        };
--
--        beamDeps = [ ranch ];
--      };
--
--      geo = buildMix rec {
--        name = "geo";
--        version = "4.1.0";
--
--        src = fetchHex {
--          pkg = "geo";
--          version = "${version}";
--          sha256 = "19edb2b3398ca9f701b573b1fb11bc90951ebd64f18b06bd1bf35abe509a2934";
--        };
--
--        beamDeps = [ jason ];
--      };
--
--      geo_postgis = buildMix rec {
--        name = "geo_postgis";
--        version = "3.7.1";
--
--        src = fetchHex {
--          pkg = "geo_postgis";
--          version = "${version}";
--          sha256 = "c20d823c600d35b7fe9ddd5be03052bb7136c57d6f1775dbd46871545e405280";
--        };
--
--        beamDeps = [
--          ecto
--          geo
--          jason
--          postgrex
--        ];
--      };
--
--      geohax = buildMix rec {
--        name = "geohax";
--        version = "1.0.2";
--
--        src = fetchHex {
--          pkg = "geohax";
--          version = "${version}";
--          sha256 = "4c782de1e1ee781e2fa07ba6ebfbfb66b91c215b901073defe6196184b8b60a4";
--        };
--
--        beamDeps = [ ];
--      };
--
--      geolix = buildMix rec {
--        name = "geolix";
--        version = "2.0.0";
--
--        src = fetchHex {
--          pkg = "geolix";
--          version = "${version}";
--          sha256 = "8742bf588ed0bb7def2c443204d09d355990846c6efdff96ded66aac24c301df";
--        };
--
--        beamDeps = [ ];
--      };
--
--      geolix_adapter_mmdb2 = buildMix rec {
--        name = "geolix_adapter_mmdb2";
--        version = "0.6.0";
--
--        src = fetchHex {
--          pkg = "geolix_adapter_mmdb2";
--          version = "${version}";
--          sha256 = "06ff962feae8a310cffdf86b74bfcda6e2d0dccb439bb1f62df2b657b1c0269b";
--        };
--
--        beamDeps = [
--          geolix
--          mmdb2_decoder
--        ];
--      };
--
--      gettext = buildMix rec {
--        name = "gettext";
--        version = "0.26.2";
--
--        src = fetchHex {
--          pkg = "gettext";
--          version = "${version}";
--          sha256 = "aa978504bcf76511efdc22d580ba08e2279caab1066b76bb9aa81c4a1e0a32a5";
--        };
--
--        beamDeps = [ expo ];
--      };
--
--      guardian = buildMix rec {
--        name = "guardian";
--        version = "2.4.0";
--
--        src = fetchHex {
--          pkg = "guardian";
--          version = "${version}";
--          sha256 = "5c80103a9c538fbc2505bf08421a82e8f815deba9eaedb6e734c66443154c518";
--        };
--
--        beamDeps = [
--          jose
--          plug
--        ];
--      };
--
--      guardian_db = buildMix rec {
--        name = "guardian_db";
--        version = "3.0.0";
--
--        src = fetchHex {
--          pkg = "guardian_db";
--          version = "${version}";
--          sha256 = "9c2ec4278efa34f9f1cc6ba795e552d41fdc7ffba5319d67eeb533b89392d183";
--        };
--
--        beamDeps = [
--          ecto
--          ecto_sql
--          guardian
--          postgrex
--        ];
--      };
--
--      guardian_phoenix = buildMix rec {
--        name = "guardian_phoenix";
--        version = "2.0.1";
--
--        src = fetchHex {
--          pkg = "guardian_phoenix";
--          version = "${version}";
--          sha256 = "21f439246715192b231f228680465d1ed5fbdf01555a4a3b17165532f5f9a08c";
--        };
--
--        beamDeps = [
--          guardian
--          phoenix
--        ];
--      };
--
--      hackney = buildRebar3 rec {
--        name = "hackney";
--        version = "1.25.0";
--
--        src = fetchHex {
--          pkg = "hackney";
--          version = "${version}";
--          sha256 = "7209bfd75fd1f42467211ff8f59ea74d6f2a9e81cbcee95a56711ee79fd6b1d4";
--        };
--
--        beamDeps = [
--          certifi
--          idna
--          metrics
--          mimerl
--          parse_trans
--          ssl_verify_fun
--          unicode_util_compat
--        ];
--      };
--
--      hammer = buildMix rec {
--        name = "hammer";
--        version = "6.2.1";
--
--        src = fetchHex {
--          pkg = "hammer";
--          version = "${version}";
--          sha256 = "b9476d0c13883d2dc0cc72e786bac6ac28911fba7cc2e04b70ce6a6d9c4b2bdc";
--        };
--
--        beamDeps = [ poolboy ];
--      };
--
--      haversine = buildMix rec {
--        name = "haversine";
--        version = "0.1.0";
--
--        src = fetchHex {
--          pkg = "haversine";
--          version = "${version}";
--          sha256 = "54dc48e895bc18a59437a37026c873634e17b648a64cb87bfafb96f64d607060";
--        };
--
--        beamDeps = [ ];
--      };
--
--      hpax = buildMix rec {
--        name = "hpax";
--        version = "1.0.3";
--
--        src = fetchHex {
--          pkg = "hpax";
--          version = "${version}";
--          sha256 = "8eab6e1cfa8d5918c2ce4ba43588e894af35dbd8e91e6e55c817bca5847df34a";
--        };
--
--        beamDeps = [ ];
--      };
--
--      html_entities = buildMix rec {
--        name = "html_entities";
--        version = "0.5.2";
--
--        src = fetchHex {
--          pkg = "html_entities";
--          version = "${version}";
--          sha256 = "c53ba390403485615623b9531e97696f076ed415e8d8058b1dbaa28181f4fdcc";
--        };
--
--        beamDeps = [ ];
--      };
--
--      http_signatures = buildMix rec {
--        name = "http_signatures";
--        version = "0.1.2";
--
--        src = fetchHex {
--          pkg = "http_signatures";
--          version = "${version}";
--          sha256 = "f08aa9ac121829dae109d608d83c84b940ef2f183ae50f2dd1e9a8bc619d8be7";
--        };
--
--        beamDeps = [ ];
--      };
--
--      httpoison = buildMix rec {
--        name = "httpoison";
--        version = "1.8.2";
--
--        src = fetchHex {
--          pkg = "httpoison";
--          version = "${version}";
--          sha256 = "2bb350d26972e30c96e2ca74a1aaf8293d61d0742ff17f01e0279fef11599921";
--        };
--
--        beamDeps = [ hackney ];
--      };
--
--      idna = buildRebar3 rec {
--        name = "idna";
--        version = "6.1.1";
--
--        src = fetchHex {
--          pkg = "idna";
--          version = "${version}";
--          sha256 = "92376eb7894412ed19ac475e4a86f7b413c1b9fbb5bd16dccd57934157944cea";
--        };
--
--        beamDeps = [ unicode_util_compat ];
--      };
--
--      inet_cidr = buildMix rec {
--        name = "inet_cidr";
--        version = "1.0.9";
--
--        src = fetchHex {
--          pkg = "inet_cidr";
--          version = "${version}";
--          sha256 = "172da15ff7cf635b1feaf14f5818be28c811b37cc5fb7c5f7c01058c1c1066cc";
--        };
--
--        beamDeps = [ ];
--      };
--
--      ip_reserved = buildMix rec {
--        name = "ip_reserved";
--        version = "0.1.1";
--
--        src = fetchHex {
--          pkg = "ip_reserved";
--          version = "${version}";
--          sha256 = "55fcd2b6e211caef09ea3f54ef37d43030bec486325d12fe865ab5ed8140a4fe";
--        };
--
--        beamDeps = [ inet_cidr ];
--      };
--
--      jason = buildMix rec {
--        name = "jason";
--        version = "1.4.4";
--
--        src = fetchHex {
--          pkg = "jason";
--          version = "${version}";
--          sha256 = "c5eb0cab91f094599f94d55bc63409236a8ec69a21a67814529e8d5f6cc90b3b";
--        };
--
--        beamDeps = [ decimal ];
--      };
--
--      jose = buildMix rec {
--        name = "jose";
--        version = "1.11.12";
--
--        src = fetchHex {
--          pkg = "jose";
--          version = "${version}";
--          sha256 = "31e92b653e9210b696765cdd885437457de1add2a9011d92f8cf63e4641bab7b";
--        };
--
--        beamDeps = [ ];
--      };
--
--      jumper = buildMix rec {
--        name = "jumper";
--        version = "1.0.2";
--
--        src = fetchHex {
--          pkg = "jumper";
--          version = "${version}";
--          sha256 = "9b7782409021e01ab3c08270e26f36eb62976a38c1aa64b2eaf6348422f165e1";
--        };
--
--        beamDeps = [ ];
--      };
--
--      junit_formatter = buildMix rec {
--        name = "junit_formatter";
--        version = "3.4.0";
--
--        src = fetchHex {
--          pkg = "junit_formatter";
--          version = "${version}";
--          sha256 = "bb36e2ae83f1ced6ab931c4ce51dd3dbef1ef61bb4932412e173b0cfa259dacd";
--        };
--
--        beamDeps = [ ];
--      };
--
--      linkify = buildMix rec {
--        name = "linkify";
--        version = "0.5.3";
--
--        src = fetchHex {
--          pkg = "linkify";
--          version = "${version}";
--          sha256 = "3ef35a1377d47c25506e07c1c005ea9d38d700699d92ee92825f024434258177";
--        };
--
--        beamDeps = [ ];
--      };
--
--      makeup = buildMix rec {
--        name = "makeup";
--        version = "1.2.1";
--
--        src = fetchHex {
--          pkg = "makeup";
--          version = "${version}";
--          sha256 = "d36484867b0bae0fea568d10131197a4c2e47056a6fbe84922bf6ba71c8d17ce";
--        };
--
--        beamDeps = [ nimble_parsec ];
--      };
--
--      makeup_elixir = buildMix rec {
--        name = "makeup_elixir";
--        version = "1.0.1";
--
--        src = fetchHex {
--          pkg = "makeup_elixir";
--          version = "${version}";
--          sha256 = "7284900d412a3e5cfd97fdaed4f5ed389b8f2b4cb49efc0eb3bd10e2febf9507";
--        };
--
--        beamDeps = [
--          makeup
--          nimble_parsec
--        ];
--      };
--
--      makeup_erlang = buildMix rec {
--        name = "makeup_erlang";
--        version = "1.0.3";
--
--        src = fetchHex {
--          pkg = "makeup_erlang";
--          version = "${version}";
--          sha256 = "953297c02582a33411ac6208f2c6e55f0e870df7f80da724ed613f10e6706afd";
--        };
--
--        beamDeps = [ makeup ];
--      };
--
--      meck = buildRebar3 rec {
--        name = "meck";
--        version = "0.9.2";
--
--        src = fetchHex {
--          pkg = "meck";
--          version = "${version}";
--          sha256 = "81344f561357dc40a8344afa53767c32669153355b626ea9fcbc8da6b3045826";
--        };
--
--        beamDeps = [ ];
--      };
--
--      metrics = buildRebar3 rec {
--        name = "metrics";
--        version = "1.0.1";
--
--        src = fetchHex {
--          pkg = "metrics";
--          version = "${version}";
--          sha256 = "69b09adddc4f74a40716ae54d140f93beb0fb8978d8636eaded0c31b6f099f16";
--        };
--
--        beamDeps = [ ];
--      };
--
--      mime = buildMix rec {
--        name = "mime";
--        version = "2.0.7";
--
--        src = fetchHex {
--          pkg = "mime";
--          version = "${version}";
--          sha256 = "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd";
--        };
--
--        beamDeps = [ ];
--      };
--
--      mimerl = buildRebar3 rec {
--        name = "mimerl";
--        version = "1.4.0";
--
--        src = fetchHex {
--          pkg = "mimerl";
--          version = "${version}";
--          sha256 = "13af15f9f68c65884ecca3a3891d50a7b57d82152792f3e19d88650aa126b144";
--        };
--
--        beamDeps = [ ];
--      };
--
--      mimetype_parser = buildMix rec {
--        name = "mimetype_parser";
--        version = "0.1.3";
--
--        src = fetchHex {
--          pkg = "mimetype_parser";
--          version = "${version}";
--          sha256 = "7d8f80c567807ce78cd93c938e7f4b0a20b1aaaaab914bf286f68457d9f7a852";
--        };
--
--        beamDeps = [ ];
--      };
--
--      mix_test_watch = buildMix rec {
--        name = "mix_test_watch";
--        version = "1.4.0";
--
--        src = fetchHex {
--          pkg = "mix_test_watch";
--          version = "${version}";
--          sha256 = "2b4693e17c8ead2ef56d4f48a0329891e8c2d0d73752c0f09272a2b17dc38d1b";
--        };
--
--        beamDeps = [ file_system ];
--      };
--
--      mmdb2_decoder = buildMix rec {
--        name = "mmdb2_decoder";
--        version = "3.0.1";
--
--        src = fetchHex {
--          pkg = "mmdb2_decoder";
--          version = "${version}";
--          sha256 = "316af0f388fac824782d944f54efe78e7c9691bbbdb0afd5cccdd0510adf559d";
--        };
--
--        beamDeps = [ ];
--      };
--
--      mock = buildMix rec {
--        name = "mock";
--        version = "0.3.9";
--
--        src = fetchHex {
--          pkg = "mock";
--          version = "${version}";
--          sha256 = "9e1b244c4ca2551bb17bb8415eed89e40ee1308e0fbaed0a4fdfe3ec8a4adbd3";
--        };
--
--        beamDeps = [ meck ];
--      };
--
--      mogrify = buildMix rec {
--        name = "mogrify";
--        version = "0.9.3";
--
--        src = fetchHex {
--          pkg = "mogrify";
--          version = "${version}";
--          sha256 = "0189b1e1de27455f2b9ae8cf88239cefd23d38de9276eb5add7159aea51731e6";
--        };
--
--        beamDeps = [ ];
--      };
--
--      mox = buildMix rec {
--        name = "mox";
--        version = "1.2.0";
--
--        src = fetchHex {
--          pkg = "mox";
--          version = "${version}";
--          sha256 = "c7b92b3cc69ee24a7eeeaf944cd7be22013c52fcb580c1f33f50845ec821089a";
--        };
--
--        beamDeps = [ nimble_ownership ];
--      };
--
--      nimble_csv = buildMix rec {
--        name = "nimble_csv";
--        version = "1.3.0";
--
--        src = fetchHex {
--          pkg = "nimble_csv";
--          version = "${version}";
--          sha256 = "41ccdc18f7c8f8bb06e84164fc51635321e80d5a3b450761c4997d620925d619";
--        };
--
--        beamDeps = [ ];
--      };
--
--      nimble_options = buildMix rec {
--        name = "nimble_options";
--        version = "1.1.1";
--
--        src = fetchHex {
--          pkg = "nimble_options";
--          version = "${version}";
--          sha256 = "821b2470ca9442c4b6984882fe9bb0389371b8ddec4d45a9504f00a66f650b44";
--        };
--
--        beamDeps = [ ];
--      };
--
--      nimble_ownership = buildMix rec {
--        name = "nimble_ownership";
--        version = "1.0.2";
--
--        src = fetchHex {
--          pkg = "nimble_ownership";
--          version = "${version}";
--          sha256 = "098af64e1f6f8609c6672127cfe9e9590a5d3fcdd82bc17a377b8692fd81a879";
--        };
--
--        beamDeps = [ ];
--      };
--
--      nimble_parsec = buildMix rec {
--        name = "nimble_parsec";
--        version = "1.4.2";
--
--        src = fetchHex {
--          pkg = "nimble_parsec";
--          version = "${version}";
--          sha256 = "4b21398942dda052b403bbe1da991ccd03a053668d147d53fb8c4e0efe09c973";
--        };
--
--        beamDeps = [ ];
--      };
--
--      nimble_pool = buildMix rec {
--        name = "nimble_pool";
--        version = "1.1.0";
--
--        src = fetchHex {
--          pkg = "nimble_pool";
--          version = "${version}";
--          sha256 = "af2e4e6b34197db81f7aad230c1118eac993acc0dae6bc83bac0126d4ae0813a";
--        };
--
--        beamDeps = [ ];
--      };
--
--      oauth2 = buildMix rec {
--        name = "oauth2";
--        version = "2.1.0";
--
--        src = fetchHex {
--          pkg = "oauth2";
--          version = "${version}";
--          sha256 = "8ac07f85b3307dd1acfeb0ec852f64161b22f57d0ce0c15e616a1dfc8ebe2b41";
--        };
--
--        beamDeps = [ tesla ];
--      };
--
--      oauther = buildMix rec {
--        name = "oauther";
--        version = "1.3.0";
--
--        src = fetchHex {
--          pkg = "oauther";
--          version = "${version}";
--          sha256 = "78eb888ea875c72ca27b0864a6f550bc6ee84f2eeca37b093d3d833fbcaec04e";
--        };
--
--        beamDeps = [ ];
--      };
--
--      oban = buildMix rec {
--        name = "oban";
--        version = "2.20.2";
--
--        src = fetchHex {
--          pkg = "oban";
--          version = "${version}";
--          sha256 = "523365ef0217781c061d15f496e3200a5f1b43e08b1a27c34799ef8bfe95815f";
--        };
--
--        beamDeps = [
--          ecto_sql
--          jason
--          postgrex
--          telemetry
--        ];
--      };
--
--      paasaa = buildMix rec {
--        name = "paasaa";
--        version = "1.0.0";
--
--        src = fetchHex {
--          pkg = "paasaa";
--          version = "${version}";
--          sha256 = "709262e8df8fa3b93e502c04d255a63d8729e609d9eb7fc42b9479f3f98e02b7";
--        };
--
--        beamDeps = [ ];
--      };
--
--      parse_trans = buildRebar3 rec {
--        name = "parse_trans";
--        version = "3.4.1";
--
--        src = fetchHex {
--          pkg = "parse_trans";
--          version = "${version}";
--          sha256 = "620a406ce75dada827b82e453c19cf06776be266f5a67cff34e1ef2cbb60e49a";
--        };
--
--        beamDeps = [ ];
--      };
--
--      phoenix = buildMix rec {
--        name = "phoenix";
--        version = "1.8.3";
--
--        src = fetchHex {
--          pkg = "phoenix";
--          version = "${version}";
--          sha256 = "36169f95cc2e155b78be93d9590acc3f462f1e5438db06e6248613f27c80caec";
--        };
--
--        beamDeps = [
--          bandit
--          jason
--          phoenix_pubsub
--          phoenix_template
--          phoenix_view
--          plug
--          plug_crypto
--          telemetry
--          websock_adapter
--        ];
--      };
--
--      phoenix_ecto = buildMix rec {
--        name = "phoenix_ecto";
--        version = "4.7.0";
--
--        src = fetchHex {
--          pkg = "phoenix_ecto";
--          version = "${version}";
--          sha256 = "1d75011e4254cb4ddf823e81823a9629559a1be93b4321a6a5f11a5306fbf4cc";
--        };
--
--        beamDeps = [
--          ecto
--          phoenix_html
--          plug
--          postgrex
--        ];
--      };
--
--      phoenix_html = buildMix rec {
--        name = "phoenix_html";
--        version = "4.3.0";
--
--        src = fetchHex {
--          pkg = "phoenix_html";
--          version = "${version}";
--          sha256 = "3eaa290a78bab0f075f791a46a981bbe769d94bc776869f4f3063a14f30497ad";
--        };
--
--        beamDeps = [ ];
--      };
--
--      phoenix_html_helpers = buildMix rec {
--        name = "phoenix_html_helpers";
--        version = "1.0.1";
--
--        src = fetchHex {
--          pkg = "phoenix_html_helpers";
--          version = "${version}";
--          sha256 = "cffd2385d1fa4f78b04432df69ab8da63dc5cf63e07b713a4dcf36a3740e3090";
--        };
--
--        beamDeps = [
--          phoenix_html
--          plug
--        ];
--      };
--
--      phoenix_live_reload = buildMix rec {
--        name = "phoenix_live_reload";
--        version = "1.6.2";
--
--        src = fetchHex {
--          pkg = "phoenix_live_reload";
--          version = "${version}";
--          sha256 = "d1f89c18114c50d394721365ffb428cce24f1c13de0467ffa773e2ff4a30d5b9";
--        };
--
--        beamDeps = [
--          file_system
--          phoenix
--        ];
--      };
--
--      phoenix_live_view = buildMix rec {
--        name = "phoenix_live_view";
--        version = "1.1.19";
--
--        src = fetchHex {
--          pkg = "phoenix_live_view";
--          version = "${version}";
--          sha256 = "d5ad357d6b21562a5b431f0ad09dfe76db9ce5648c6949f1aac334c8c4455d32";
--        };
--
--        beamDeps = [
--          jason
--          phoenix
--          phoenix_html
--          phoenix_template
--          phoenix_view
--          plug
--          telemetry
--        ];
--      };
--
--      phoenix_pubsub = buildMix rec {
--        name = "phoenix_pubsub";
--        version = "2.2.0";
--
--        src = fetchHex {
--          pkg = "phoenix_pubsub";
--          version = "${version}";
--          sha256 = "adc313a5bf7136039f63cfd9668fde73bba0765e0614cba80c06ac9460ff3e96";
--        };
--
--        beamDeps = [ ];
--      };
--
--      phoenix_swoosh = buildMix rec {
--        name = "phoenix_swoosh";
--        version = "1.2.1";
--
--        src = fetchHex {
--          pkg = "phoenix_swoosh";
--          version = "${version}";
--          sha256 = "4000eeba3f9d7d1a6bf56d2bd56733d5cadf41a7f0d8ffe5bb67e7d667e204a2";
--        };
--
--        beamDeps = [
--          hackney
--          phoenix
--          phoenix_html
--          phoenix_view
--          swoosh
--        ];
--      };
--
--      phoenix_template = buildMix rec {
--        name = "phoenix_template";
--        version = "1.0.4";
--
--        src = fetchHex {
--          pkg = "phoenix_template";
--          version = "${version}";
--          sha256 = "2c0c81f0e5c6753faf5cca2f229c9709919aba34fab866d3bc05060c9c444206";
--        };
--
--        beamDeps = [ phoenix_html ];
--      };
--
--      phoenix_view = buildMix rec {
--        name = "phoenix_view";
--        version = "2.0.4";
--
--        src = fetchHex {
--          pkg = "phoenix_view";
--          version = "${version}";
--          sha256 = "4e992022ce14f31fe57335db27a28154afcc94e9983266835bb3040243eb620b";
--        };
--
--        beamDeps = [
--          phoenix_html
--          phoenix_template
--        ];
--      };
--
--      plug = buildMix rec {
--        name = "plug";
--        version = "1.19.1";
--
--        src = fetchHex {
--          pkg = "plug";
--          version = "${version}";
--          sha256 = "560a0017a8f6d5d30146916862aaf9300b7280063651dd7e532b8be168511e62";
--        };
--
--        beamDeps = [
--          mime
--          plug_crypto
--          telemetry
--        ];
--      };
--
--      plug_crypto = buildMix rec {
--        name = "plug_crypto";
--        version = "2.1.1";
--
--        src = fetchHex {
--          pkg = "plug_crypto";
--          version = "${version}";
--          sha256 = "6470bce6ffe41c8bd497612ffde1a7e4af67f36a15eea5f921af71cf3e11247c";
--        };
--
--        beamDeps = [ ];
--      };
--
--      poolboy = buildRebar3 rec {
--        name = "poolboy";
--        version = "1.5.2";
--
--        src = fetchHex {
--          pkg = "poolboy";
--          version = "${version}";
--          sha256 = "dad79704ce5440f3d5a3681c8590b9dc25d1a561e8f5a9c995281012860901e3";
--        };
--
--        beamDeps = [ ];
--      };
--
--      postgrex = buildMix rec {
--        name = "postgrex";
--        version = "0.21.1";
--
--        src = fetchHex {
--          pkg = "postgrex";
--          version = "${version}";
--          sha256 = "27d8d21c103c3cc68851b533ff99eef353e6a0ff98dc444ea751de43eb48bdac";
--        };
--
--        beamDeps = [
--          db_connection
--          decimal
--          jason
--        ];
--      };
--
--      progress_bar = buildMix rec {
--        name = "progress_bar";
--        version = "3.0.0";
--
--        src = fetchHex {
--          pkg = "progress_bar";
--          version = "${version}";
--          sha256 = "6981c2b25ab24aecc91a2dc46623658e1399c21a2ae24db986b90d678530f2b7";
--        };
--
--        beamDeps = [ decimal ];
--      };
--
--      ranch = buildRebar3 rec {
--        name = "ranch";
--        version = "2.2.0";
--
--        src = fetchHex {
--          pkg = "ranch";
--          version = "${version}";
--          sha256 = "fa0b99a1780c80218a4197a59ea8d3bdae32fbff7e88527d7d8a4787eff4f8e7";
--        };
--
--        beamDeps = [ ];
--      };
--
--      remote_ip = buildMix rec {
--        name = "remote_ip";
--        version = "1.2.0";
--
--        src = fetchHex {
--          pkg = "remote_ip";
--          version = "${version}";
--          sha256 = "2ff91de19c48149ce19ed230a81d377186e4412552a597d6a5137373e5877cb7";
--        };
--
--        beamDeps = [
--          combine
--          plug
--        ];
--      };
--
--      replug = buildMix rec {
--        name = "replug";
--        version = "0.1.0";
--
--        src = fetchHex {
--          pkg = "replug";
--          version = "${version}";
--          sha256 = "f71f7a57e944e854fe4946060c6964098e53958074c69fb844b96e0bd58cfa60";
--        };
--
--        beamDeps = [ plug ];
--      };
--
--      sentry = buildMix rec {
--        name = "sentry";
--        version = "11.0.4";
--
--        src = fetchHex {
--          pkg = "sentry";
--          version = "${version}";
--          sha256 = "feaafc284dc204c82aadaddc884227aeaa3480decb274d30e184b9d41a700c66";
--        };
--
--        beamDeps = [
--          hackney
--          jason
--          nimble_options
--          nimble_ownership
--          phoenix
--          phoenix_live_view
--          plug
--          telemetry
--        ];
--      };
--
--      shortuuid = buildMix rec {
--        name = "shortuuid";
--        version = "4.1.0";
--
--        src = fetchHex {
--          pkg = "shortuuid";
--          version = "${version}";
--          sha256 = "7336719118b3cca1ac73e95810199b0b9b7d00f9d71bd2c2d27fed4c4f74388e";
--        };
--
--        beamDeps = [ ];
--      };
--
--      sitemapper = buildMix rec {
--        name = "sitemapper";
--        version = "0.10.0";
--
--        src = fetchHex {
--          pkg = "sitemapper";
--          version = "${version}";
--          sha256 = "89ef80f04e4092cb3a8cbcf37520fa31784cc07104c0b47354539e38d2e62443";
--        };
--
--        beamDeps = [ xml_builder ];
--      };
--
--      sleeplocks = buildRebar3 rec {
--        name = "sleeplocks";
--        version = "1.1.3";
--
--        src = fetchHex {
--          pkg = "sleeplocks";
--          version = "${version}";
--          sha256 = "d3b3958552e6eb16f463921e70ae7c767519ef8f5be46d7696cc1ed649421321";
--        };
--
--        beamDeps = [ ];
--      };
--
--      slugger = buildMix rec {
--        name = "slugger";
--        version = "0.3.0";
--
--        src = fetchHex {
--          pkg = "slugger";
--          version = "${version}";
--          sha256 = "20d0ded0e712605d1eae6c5b4889581c3460d92623a930ddda91e0e609b5afba";
--        };
--
--        beamDeps = [ ];
--      };
--
--      slugify = buildMix rec {
--        name = "slugify";
--        version = "1.3.1";
--
--        src = fetchHex {
--          pkg = "slugify";
--          version = "${version}";
--          sha256 = "cb090bbeb056b312da3125e681d98933a360a70d327820e4b7f91645c4d8be76";
--        };
--
--        beamDeps = [ ];
--      };
--
--      sobelow = buildMix rec {
--        name = "sobelow";
--        version = "0.14.1";
--
--        src = fetchHex {
--          pkg = "sobelow";
--          version = "${version}";
--          sha256 = "8fac9a2bd90fdc4b15d6fca6e1608efb7f7c600fa75800813b794ee9364c87f2";
--        };
--
--        beamDeps = [ jason ];
--      };
--
--      ssl_verify_fun = buildRebar3 rec {
--        name = "ssl_verify_fun";
--        version = "1.1.7";
--
--        src = fetchHex {
--          pkg = "ssl_verify_fun";
--          version = "${version}";
--          sha256 = "fe4c190e8f37401d30167c8c405eda19469f34577987c76dde613e838bbc67f8";
--        };
--
--        beamDeps = [ ];
--      };
--
--      struct_access = buildMix rec {
--        name = "struct_access";
--        version = "1.1.2";
--
--        src = fetchHex {
--          pkg = "struct_access";
--          version = "${version}";
--          sha256 = "e4c411dcc0226081b95709909551fc92b8feb1a3476108348ea7e3f6c12e586a";
--        };
--
--        beamDeps = [ ];
--      };
--
--      sweet_xml = buildMix rec {
--        name = "sweet_xml";
--        version = "0.7.5";
--
--        src = fetchHex {
--          pkg = "sweet_xml";
--          version = "${version}";
--          sha256 = "193b28a9b12891cae351d81a0cead165ffe67df1b73fe5866d10629f4faefb12";
--        };
--
--        beamDeps = [ ];
--      };
--
--      swoosh = buildMix rec {
--        name = "swoosh";
--        version = "1.20.0";
--
--        src = fetchHex {
--          pkg = "swoosh";
--          version = "${version}";
--          sha256 = "13e610f709bae54851d68afb6862882aa646e5c974bf49e3bf5edd84a73cf213";
--        };
--
--        beamDeps = [
--          bandit
--          gen_smtp
--          hackney
--          idna
--          jason
--          mime
--          plug
--          telemetry
--        ];
--      };
--
--      telemetry = buildRebar3 rec {
--        name = "telemetry";
--        version = "1.3.0";
--
--        src = fetchHex {
--          pkg = "telemetry";
--          version = "${version}";
--          sha256 = "7015fc8919dbe63764f4b4b87a95b7c0996bd539e0d499be6ec9d7f3875b79e6";
--        };
--
--        beamDeps = [ ];
--      };
--
--      tesla = buildMix rec {
--        name = "tesla";
--        version = "1.15.3";
--
--        src = fetchHex {
--          pkg = "tesla";
--          version = "${version}";
--          sha256 = "98bb3d4558abc67b92fb7be4cd31bb57ca8d80792de26870d362974b58caeda7";
--        };
--
--        beamDeps = [
--          castore
--          hackney
--          jason
--          mime
--          mox
--          telemetry
--        ];
--      };
--
--      thousand_island = buildMix rec {
--        name = "thousand_island";
--        version = "1.4.3";
--
--        src = fetchHex {
--          pkg = "thousand_island";
--          version = "${version}";
--          sha256 = "6e4ce09b0fd761a58594d02814d40f77daff460c48a7354a15ab353bb998ea0b";
--        };
--
--        beamDeps = [ telemetry ];
--      };
--
--      timex = buildMix rec {
--        name = "timex";
--        version = "3.7.13";
--
--        src = fetchHex {
--          pkg = "timex";
--          version = "${version}";
--          sha256 = "09588e0522669328e973b8b4fd8741246321b3f0d32735b589f78b136e6d4c54";
--        };
--
--        beamDeps = [
--          combine
--          gettext
--          tzdata
--        ];
--      };
--
--      tls_certificate_check = buildRebar3 rec {
--        name = "tls_certificate_check";
--        version = "1.31.0";
--
--        src = fetchHex {
--          pkg = "tls_certificate_check";
--          version = "${version}";
--          sha256 = "9d2b41b128d5507bd8ad93e1a998e06d0ab2f9a772af343f4c00bf76c6be1532";
--        };
--
--        beamDeps = [ ssl_verify_fun ];
--      };
--
--      tz_world = buildMix rec {
--        name = "tz_world";
--        version = "1.4.1";
--
--        src = fetchHex {
--          pkg = "tz_world";
--          version = "${version}";
--          sha256 = "9173ba7aa7c5e627e23adfc0c8d001a56a7072d5bdc8d3a94e4cd44e25decba1";
--        };
--
--        beamDeps = [
--          castore
--          certifi
--          geo
--          jason
--        ];
--      };
--
--      tzdata = buildMix rec {
--        name = "tzdata";
--        version = "1.1.3";
--
--        src = fetchHex {
--          pkg = "tzdata";
--          version = "${version}";
--          sha256 = "d4ca85575a064d29d4e94253ee95912edfb165938743dbf002acdf0dcecb0c28";
--        };
--
--        beamDeps = [ hackney ];
--      };
--
--      ueberauth = buildMix rec {
--        name = "ueberauth";
--        version = "0.10.8";
--
--        src = fetchHex {
--          pkg = "ueberauth";
--          version = "${version}";
--          sha256 = "f2d3172e52821375bccb8460e5fa5cb91cfd60b19b636b6e57e9759b6f8c10c1";
--        };
--
--        beamDeps = [ plug ];
--      };
--
--      ueberauth_cas = buildMix rec {
--        name = "ueberauth_cas";
--        version = "2.3.1";
--
--        src = fetchHex {
--          pkg = "ueberauth_cas";
--          version = "${version}";
--          sha256 = "5068ae2b9e217c2f05aa9a67483a6531e21ba0be9a6f6c8749bb7fd1599be321";
--        };
--
--        beamDeps = [
--          httpoison
--          sweet_xml
--          ueberauth
--        ];
--      };
--
--      ueberauth_discord = buildMix rec {
--        name = "ueberauth_discord";
--        version = "0.7.0";
--
--        src = fetchHex {
--          pkg = "ueberauth_discord";
--          version = "${version}";
--          sha256 = "d6f98ef91abb4ddceada4b7acba470e0e68c4d2de9735ff2f24172a8e19896b4";
--        };
--
--        beamDeps = [
--          oauth2
--          ueberauth
--        ];
--      };
--
--      ueberauth_facebook = buildMix rec {
--        name = "ueberauth_facebook";
--        version = "0.10.0";
--
--        src = fetchHex {
--          pkg = "ueberauth_facebook";
--          version = "${version}";
--          sha256 = "bf8ce5d66b1c50da8abff77e8086c1b710bdde63f4acaef19a651ba43a9537a8";
--        };
--
--        beamDeps = [
--          oauth2
--          ueberauth
--        ];
--      };
--
--      ueberauth_github = buildMix rec {
--        name = "ueberauth_github";
--        version = "0.8.3";
--
--        src = fetchHex {
--          pkg = "ueberauth_github";
--          version = "${version}";
--          sha256 = "ae0ab2879c32cfa51d7287a48219b262bfdab0b7ec6629f24160564247493cc6";
--        };
--
--        beamDeps = [
--          oauth2
--          ueberauth
--        ];
--      };
--
--      ueberauth_gitlab_strategy = buildMix rec {
--        name = "ueberauth_gitlab_strategy";
--        version = "0.4.0";
--
--        src = fetchHex {
--          pkg = "ueberauth_gitlab_strategy";
--          version = "${version}";
--          sha256 = "e86e2e794bb063c07c05a6b1301b73f2be3ba9308d8f47ecc4d510ef9226091e";
--        };
--
--        beamDeps = [
--          oauth2
--          ueberauth
--        ];
--      };
--
--      ueberauth_google = buildMix rec {
--        name = "ueberauth_google";
--        version = "0.12.1";
--
--        src = fetchHex {
--          pkg = "ueberauth_google";
--          version = "${version}";
--          sha256 = "7f7deacd679b2b66e3bffb68ecc77aa1b5396a0cbac2941815f253128e458c38";
--        };
--
--        beamDeps = [
--          oauth2
--          ueberauth
--        ];
--      };
--
--      ueberauth_keycloak_strategy = buildMix rec {
--        name = "ueberauth_keycloak_strategy";
--        version = "0.4.0";
--
--        src = fetchHex {
--          pkg = "ueberauth_keycloak_strategy";
--          version = "${version}";
--          sha256 = "c03027937bddcbd9ff499e457f9bb05f79018fa321abf79ebcfed2af0007211b";
--        };
--
--        beamDeps = [
--          oauth2
--          ueberauth
--        ];
--      };
--
--      ueberauth_twitter = buildMix rec {
--        name = "ueberauth_twitter";
--        version = "0.4.1";
--
--        src = fetchHex {
--          pkg = "ueberauth_twitter";
--          version = "${version}";
--          sha256 = "83ca8ea3e1a3f976f1adbebfb323b9ebf53af453fbbf57d0486801a303b16065";
--        };
--
--        beamDeps = [
--          httpoison
--          oauther
--          ueberauth
--        ];
--      };
--
--      unicode_util_compat = buildRebar3 rec {
--        name = "unicode_util_compat";
--        version = "0.7.1";
--
--        src = fetchHex {
--          pkg = "unicode_util_compat";
--          version = "${version}";
--          sha256 = "b3a917854ce3ae233619744ad1e0102e05673136776fb2fa76234f3e03b23642";
--        };
--
--        beamDeps = [ ];
--      };
--
--      unplug = buildMix rec {
--        name = "unplug";
--        version = "1.1.0";
--
--        src = fetchHex {
--          pkg = "unplug";
--          version = "${version}";
--          sha256 = "a3b302125ed60b658a9a7c0dff6941050bfc56dc77a0bca72facdb743159898f";
--        };
--
--        beamDeps = [ plug ];
--      };
--
--      unsafe = buildMix rec {
--        name = "unsafe";
--        version = "1.0.2";
--
--        src = fetchHex {
--          pkg = "unsafe";
--          version = "${version}";
--          sha256 = "b485231683c3ab01a9cd44cb4a79f152c6f3bb87358439c6f68791b85c2df675";
--        };
--
--        beamDeps = [ ];
--      };
--
--      vite_phx = buildMix rec {
--        name = "vite_phx";
--        version = "0.3.2";
--
--        src = fetchHex {
--          pkg = "vite_phx";
--          version = "${version}";
--          sha256 = "43e95d2d80e0cb62c33fc6db4aa6a6135efe1a70395c85a44bdc855da01587ba";
--        };
--
--        beamDeps = [
--          jason
--          phoenix
--        ];
--      };
--
--      websock = buildMix rec {
--        name = "websock";
--        version = "0.5.3";
--
--        src = fetchHex {
--          pkg = "websock";
--          version = "${version}";
--          sha256 = "6105453d7fac22c712ad66fab1d45abdf049868f253cf719b625151460b8b453";
--        };
--
--        beamDeps = [ ];
--      };
--
--      websock_adapter = buildMix rec {
--        name = "websock_adapter";
--        version = "0.5.9";
--
--        src = fetchHex {
--          pkg = "websock_adapter";
--          version = "${version}";
--          sha256 = "5534d5c9adad3c18a0f58a9371220d75a803bf0b9a3d87e6fe072faaeed76a08";
--        };
--
--        beamDeps = [
--          bandit
--          plug
--          websock
--        ];
--      };
--
--      xml_builder = buildMix rec {
--        name = "xml_builder";
--        version = "2.4.0";
--
--        src = fetchHex {
--          pkg = "xml_builder";
--          version = "${version}";
--          sha256 = "833e325bb997f032b5a1b740d2fd6feed3c18ca74627f9f5f30513a9ae1a232d";
--        };
--
--        beamDeps = [ ];
--      };
--    };
--in
--self
+-  "@esbuild/aix-ppc64@npm:0.25.8": "451dc5fd41cf67ccc24b8d1da6f95b1082552b6908f0cb0c78fba3da39a4b6c3669ce37dc3c2c383cc18266ea35c0fcec6696fb24f8a0aaf097b94def035c129",
+-  "@esbuild/android-arm64@npm:0.25.8": "ef542eda68837bd16cdae4ed99c312405673da95ec3fba1d2f0f102cbd983fdd7357acd1504b5a5ef517b952c9978a0c4baa65211626db6cf862e2bf9ebebe49",
+-  "@esbuild/android-arm@npm:0.25.8": "a0a5995ed8ff2c9775e8395d3da0b7d7b9246040db680aedeb8df9ca980891fe322a6b833cf0bc554852de351aa1351b37aff0213113d4d4afd28c638edc74f1",
+-  "@esbuild/android-x64@npm:0.25.8": "afb24505bf544e53c71707456a85dc21bcc26106c1863aad85733eb5d5bd2e334cb58a2fe31973b4311cc08802493c8d920f41c91f88884baf4c6700a04182ec",
+-  "@esbuild/darwin-arm64@npm:0.25.8": "c5bcf68dce1ba9fa111c2da068c50ade5fd74f724bab93058542619a67554b598ef0c47593f4d5cc382f0ac53507e2bc0ac3111824df9d5776c7cd8fe2c28001",
+-  "@esbuild/darwin-x64@npm:0.25.8": "db948746f087aace173b52d08b7085514755cbc5bab7f1e64ff7e075489fb8596c7490038bea9e54337586ba02ca3c9f56365029660e711a380bb30f1dccb41a",
+-  "@esbuild/freebsd-arm64@npm:0.25.8": "faa5a23e4f2e8d1fae84ea0ae424b3b89e8c425e15427e749d0ca9f5a8ca77c6b237886914ce61495ce1f01cb5430b0e55ea61d21a2dc4930be09dffec56059f",
+-  "@esbuild/freebsd-x64@npm:0.25.8": "e5a93cef5e2c6b191f178aa73137d2c44cee60a7a6be8806d630ec82ff1dfc72ccd30297c6b607d2ad715ef20b88068e93abb0fa8e187c8fe2547920eef9b4e7",
+-  "@esbuild/linux-arm64@npm:0.25.8": "deb61aafe7a2cb32d9f43b5030fb070856f45210d2ac8ac9ce527fec4016bb4a58ffea93536834cd386786cd6ec40327e057853b0348b45d7a06e6eeec71a63c",
+-  "@esbuild/linux-arm@npm:0.25.8": "3382c6f8e7b3bb479c5b4a01b0baa78054efdf002241eea1d606c8727b9d2168f0ee1798b5627de6b92285b85904e358c9531a1c0f07ef585845fd7d88696db4",
+-  "@esbuild/linux-ia32@npm:0.25.8": "e32f2fa63c74d6723c876cec9b42c04e6aa5e6d0cd9a7447d0b4b00d7615a484da55ef95b4fcf871492019a007c40defb497ef6075ad94da46b6121828fcf83a",
+-  "@esbuild/linux-loong64@npm:0.25.8": "a55894549cd7e64c2062863eaf697175a1d6f86def565555614ad335b462afbfebf403ec0f1d83bf8dff145d57c4046815b26c70e98f068a9f99317fc37d71e8",
+-  "@esbuild/linux-mips64el@npm:0.25.8": "5c1ef406e07fbb766417be11b859baa3e905587c8bf3465f0f6ffd6cfd54b658ceffc616bfbea0340473deaebd430db6aea33468876796bcad83f05bf1910d9d",
+-  "@esbuild/linux-ppc64@npm:0.25.8": "a5f386bd5b18eb3eb7f240b112595182f450382ca93a7d6cad4c57b82e13830aff22250ff02728dd5b8d65f3b9908ef291f223a6e83d78d64f497d3117a567a1",
+-  "@esbuild/linux-riscv64@npm:0.25.8": "6b624062871ac3bb93af3b560a97fb489eef06cb12f4716c0c7d54fb31d4047fec570bbc9cc2bc9f98e8a4fbd07db6fa542115c02ec3bb66922e8b1988304cc1",
+-  "@esbuild/linux-s390x@npm:0.25.8": "c13f82778a07b14fa50d52322f4b347bea6540a207e0468b060588922fae2278ae1b18a88bbd1cf3656b5d7eb8a84dcf8a237c91e7e0629fa6e56be41db46055",
+-  "@esbuild/linux-x64@npm:0.25.8": "e6483e5c367e7c35899c98bc378e8a37f5617a741297d9b91c59c1d29b9b00f26f9c315a736b41af33f21d9d74a8c648715ce13ac520b3fa7604978a05dedd99",
+-  "@esbuild/netbsd-arm64@npm:0.25.8": "02afba2e5fbf8e8cc4c375edfce673b38015213744f1df05a74ab9de99f5860e50dc26af97b4f0b4f804c461ab45cfa773603ce0e1b0528bd93e7a979eca7682",
+-  "@esbuild/netbsd-x64@npm:0.25.8": "76c43cc94f9b287a6a0d277d51f17e650d168e26008741e86035f2e054b8216d61855feddc2c0b48f989b46c58913168148a30b30fff5b87a1bc08fd78cbd0e7",
+-  "@esbuild/openbsd-arm64@npm:0.25.8": "9c0fbf35b6cefcc46c1c545520c50c65e89d620c65c97a55d47f1440e908cbbe6535073cb78ae69c1e2ba76621f09f3ab0f4bf9d5567660b8726c198a0ebdb0f",
+-  "@esbuild/openbsd-x64@npm:0.25.8": "cd45098a84bcc86d4b1a809cf6e5f9548aa69cdff3a0f63a9bb039d05fdfd0daa2e166e1e30b8fbb71ede895dfc9c371e8368e3d51e7bf0484083f9bb112945a",
+-  "@esbuild/openharmony-arm64@npm:0.25.8": "769c3e589d62648c67cd36306aaee683429e42e7d02608a52929f245c3a42d8036156fe90d59aff7695c2e75712be89ae4d4f06f4249f15a06bdc091ff42908d",
+-  "@esbuild/sunos-x64@npm:0.25.8": "8b3c79794775dce54d8d2c2c87cf876e8708ba2d7ca0ccda41d96c9bf3193237909f148195a20b7fa876c8e07def6db22510948a795156beeace160e9830ab62",
+-  "@esbuild/win32-arm64@npm:0.25.8": "80f13cf66b45a32892f9b433689897362b69042173bc1e47ff333d8dd9df746be27bee031197653ee4e034a1563f61ae34efc44c61160a104dfda6500f6b4936",
+-  "@esbuild/win32-ia32@npm:0.25.8": "e4f0595306b2acbf19b62305c7acf97aa18954acf04f194c3cfd7a5782fab145ec6a551eaf657c3f0d2774cf19bc1fcb7ba76fb10cac32a4c2f48825c955690e",
+-  "@esbuild/win32-x64@npm:0.25.8": "4bf57733c5c4c1409cfceaf19bf5b8ce3c9b9a29705bc8a24fc72652846afd0bd478b14a17db326ae27896574ee346ffb96b2fa043f0716d1a7f30b89f8b3855",
+-  "@nx/nx-darwin-arm64@npm:20.7.1": "fc5f1e310a8b31c030404791fbddcbfdf072e1342dee50c6795d21e807752560b936ccec02609f25d806aeb44f0935d5dae45a224ac44b9e9e679db57a786616",
+-  "@nx/nx-darwin-arm64@npm:21.3.11": "b02f760415cfe1b4803d6aac8fb25dbe7e94c120b2d2d1313561fca92cee8519f826e4cec481268c7c574de892daa38353f1c7812e254239b5385f5d9d2315ff",
+-  "@nx/nx-darwin-x64@npm:20.7.1": "b0f4595a3b4dd62cd5b95b461e74bbec82e02a74bdaade5c7418eb52bbc2204dd613d92f0c860cf5dd473d38c90b8b31d42aab3a1afdd78b1ba89b20155080c1",
+-  "@nx/nx-darwin-x64@npm:21.3.11": "f6f39817f7e409ff4234002a8bac75b8be58d366554c641a12da3d6311fb0270c9915dd29a35edb29e10834693fb2744242f524c87067f1d28ec757259803643",
+-  "@nx/nx-freebsd-x64@npm:20.7.1": "e8b193a009241264426172d82918f7aaf6b47de17e5eb43185a77d4e795b755c70c1d9e60c44f2ab43394105db710386aa2f3b8f3f524e8cd490ab9df5442a61",
+-  "@nx/nx-freebsd-x64@npm:21.3.11": "07a997916a58ea581593cec985144beb801e508a15b924ca92d44d73508a7dc7104065a78cd058a606817856f66b47a53e08add8e68733ce9b86c07ab3484083",
+-  "@nx/nx-linux-arm-gnueabihf@npm:20.7.1": "2b202c359a0812ceb1d7b126016f77909910ba7c4dade3fe2a0f0b772619a93550748a04c7410c26389c82999709cdd1daf774061978ceb918da8a057dd87e38",
+-  "@nx/nx-linux-arm-gnueabihf@npm:21.3.11": "f0549860c4399bf589bd8e769889622f6ee2e3372c26173f45ff44ea46a832abd46ca8c53fa7d1b6287cc3d8e7d6ea78cf6bb5172d4ea92724f4b770d5aa3c6e",
+-  "@nx/nx-linux-arm64-gnu@npm:20.7.1": "17ad19647fd162cf0b18ab370e1937f13277565cc54271caa5d266951482fd79e89ecbd900b46071bc2a7bb83826194c9eab2de2b4df27994f3e5c75edb8392d",
+-  "@nx/nx-linux-arm64-gnu@npm:21.3.11": "784cdb07b35a52110b7cfc8462292b497b87b3eaf7fecedb7f66d9da05ff9feb31d384c06950bc3c5c602fd35d637671404dcd2b1ca9ed2e76e6f52c0ff1b644",
+-  "@nx/nx-linux-arm64-musl@npm:20.7.1": "f234de81327a6ecfd5fce16a616241496e32980e189ed02d012153a440345bcfb946a3ec16ce074af31b985120b1baa7cc0081eead0c20a4de25a7632e297e2d",
+-  "@nx/nx-linux-arm64-musl@npm:21.3.11": "2e0af30c3a4cc91f79a1febd7cb2d1b3f082d4870207ad3790b35b2c0959ebdfac51c4104cbceba7b24d31589b57689b39fb73b9b8c114bbbb07145591cb27e6",
+-  "@nx/nx-linux-x64-gnu@npm:20.7.1": "04170e48dd902df661244153de8a63a1d60b7277a279de3760a439ac2c6bb48ea791ace863d726d2d4e7e9848ca257f9ce162ee08a3d349e3caaa4461ef87b6a",
+-  "@nx/nx-linux-x64-gnu@npm:21.3.11": "ff67dffc04fa63f3df7913b2acb44536798652f999b9959e2bd553ec38dec0060d4f7e29f6a162cd21498e912a968d62ffab35ddea796c96e13a363174ce8ec4",
+-  "@nx/nx-linux-x64-musl@npm:20.7.1": "210314fdbf1c00e3775ea42fa7ef171b81670f9875f2e990e5cfeceee3779114757c40d3663a74cad1e023ddccf526da447027b325dbde740819b0b9e8d91be3",
+-  "@nx/nx-linux-x64-musl@npm:21.3.11": "d1dc84080c92793ee1acfdbaeb63e5531ad5a79f5a0e5c3519530bebdadbe447c469e53463bf774199f6d1fe2c7bc4a674f6b952be81b09051d0ebda4b6f51ed",
+-  "@nx/nx-win32-arm64-msvc@npm:20.7.1": "6a9a9aa25121132350a97f220877d4c6d2acdd419c045d7ed293e0e0744e581bbc6f7dd38e5048ff0688459caf0348377dedb8cd2e105add1f51da737db193cd",
+-  "@nx/nx-win32-arm64-msvc@npm:21.3.11": "62a7c4c02812f821a615f20164190f50330b18415fd68d80b1b5b15458ef16a9a0a0d14ce1a96326f1e4e9dbd317f1da8bee995e85c8aea43ab1b83c98f9699c",
+-  "@nx/nx-win32-x64-msvc@npm:20.7.1": "0ff238e94d4db2fc8bf54b4b393689617738f0a9ed96b6a5c90ea0848d2aa5d6a367d7c92f29f293ff0fe3c37bb27a7c7a0d67b0bcdb478728eac4e49e38dc2c",
+-  "@nx/nx-win32-x64-msvc@npm:21.3.11": "c653c2b4fb8679986afac7443fc557264c9dd4cc22ee5db8f5c0e8d6516d5f4b3cc872a9a7276c1681248877dc46637970aa40e4d2e1fef0451d4c88c9c7b27e",
+-  "@parcel/watcher-android-arm64@npm:2.4.1": "279ac643abaccb2f9c986f35e39478e242b33bdda3128ca9e728ca1429b923d5f1bdc22268946138b0ced130ac3b2294cf2a44ff080b27c06a79062a5bbba13c",
+-  "@parcel/watcher-darwin-arm64@npm:2.4.1": "312fd03aaf7e75824fb84b6b99649caa4db01d55320320d88fb75ad5151bd24876555ae19fe8fdf81f92952bcf01e0a82db7c3bf540e54cee5beb20b85a6a80c",
+-  "@parcel/watcher-darwin-x64@npm:2.4.1": "47d8fd40e17e419459294b75c455ac7ce2a53dfcc578f2c2ab0fb0f59ad1ee6a6e87b6ecb92708139f48ed8568ffdd675fe5e57ed1468abac6a2a650fe490926",
+-  "@parcel/watcher-freebsd-x64@npm:2.4.1": "2f3a48d2f0baf9f70f1904c9288978308ea0632b39a59b0eb2b2ff7a34bf34a8ae31d7bfb1c6ac3c36e010cc1176dd04a6a7603a9b053f6230187a48ed07adc9",
+-  "@parcel/watcher-linux-arm-glibc@npm:2.4.1": "1805d7f98f67b826211a184093d4ec4c280d2f932885b6b886fa02ee60fd7b3bab37ad62cf3ea65b8398aac5c26b7a23fa7634d4d69aede54411847efb5d6546",
+-  "@parcel/watcher-linux-arm64-glibc@npm:2.4.1": "4e305f7a5763ba0dc1efee8de9ee31227a5e31f1124eb7cdbc3278dbc941ae1302bed28e7e53169914a9448c7768a548fa4df844ef4255e6afe95186e8558f27",
+-  "@parcel/watcher-linux-arm64-musl@npm:2.4.1": "fbc03542be07147fe66e84b683f2d05818b5b04d72ec2f4c89e32ce5b02a0c121d20623ae8121fff66dfebd0eb02ef6eca682624f90ed38c9d7969a2cd501065",
+-  "@parcel/watcher-linux-x64-glibc@npm:2.4.1": "4ab81240ba30adfdf360a0c1a62b2a6c1803997d70130b6238d99904d0ded1a71fdd35c0b3f14e5543e37660ad18c178e565e55f7cfd05316488f57a4293d759",
+-  "@parcel/watcher-linux-x64-musl@npm:2.4.1": "b4bf90b17b7e6b79a1ec999924fb2f5ca9a9142debc04c636146013450662ee8dbba5667265091023b930af5feadcdd147bb6358b51c52ab8d335af9bdd27078",
+-  "@parcel/watcher-win32-arm64@npm:2.4.1": "a1395a97d1373dd7075da7234af8996302e45cb9d2507633a0f8188c239e8121e63842dded6fc13613986e0833c88435a8750b3c6b35d86b9e1af2b97430b940",
+-  "@parcel/watcher-win32-ia32@npm:2.4.1": "05a294e24923a02febe852154d8f8dd75fdeb53db8522c3bc87860523f1dc70d41a7507318b3ac93a24feda44526720dba2f1a7e0e20de7ca815c7dd175e3c11",
+-  "@parcel/watcher-win32-x64@npm:2.4.1": "28dc8dc547c4ef8b24193356bab99c4e5aafb2c8097e2d06b875c2ce4d767a9034ff82fbfac34a86fd331f8daea91a3aeee5c179ed69120c02e035f72dd44877",
+-  "@rollup/rollup-android-arm-eabi@npm:4.46.1": "3db36af320f1b9e55faed805583f05ac7bff150c1b350a5bca92fe1930acd692da09aa88e118da623ffe507c6392bff3fc093ce0410017d06584904a60cfd015",
+-  "@rollup/rollup-android-arm64@npm:4.46.1": "416acc45eeb6d531aa71a9d88faae1c10d885e91e8927a11db2a42627443740e770588041e14bb775cbf9ea2e66193b6a5c73919743799d0a73b19cfa080b809",
+-  "@rollup/rollup-darwin-arm64@npm:4.46.1": "4ae2fdd07446b185ecaf00c867155e48b61a3efef8bfabc3a9e89ce78cf6fc1552f5c276679dd95f03b4349805f10c092fc1e8c158bb2a935e4788eb5797dae9",
+-  "@rollup/rollup-darwin-x64@npm:4.46.1": "92362936476c92519f39a194fe0767b8c000f6c6ff2eb910cb6cfd4ad6980a18624f368a1a286238c3fb53cb4842ab11d47bbaabfa9420d5f34ea7895b6fc5a0",
+-  "@rollup/rollup-freebsd-arm64@npm:4.46.1": "ae52a9906031e98b23c4c1ea4838f3811a6a1458665f98243269e2231c087ff8a20987726209ec9b54f90bace9771a4f7209c4d7493015dc8104f2e7d62aeb84",
+-  "@rollup/rollup-freebsd-x64@npm:4.46.1": "8aeaa25e652a3409cbed62a5be329824886512e4997b779e6da5413240024ee4f77f0cd75d9c8e35e2706e79544b505421324b467d91ee3fff2f1321ce0c4240",
+-  "@rollup/rollup-linux-arm-gnueabihf@npm:4.46.1": "27baf0800307cc82f5ba3388f730553d4c30e4cf77dc59c5b90f86b68c9c9193467a37bec64822582a16f3ab59b6fc9c3fe8f6d6d399912a53a3973618583b76",
+-  "@rollup/rollup-linux-arm-musleabihf@npm:4.46.1": "8d74daffca58b5e9599ee3643fbe0cde61f01fb54c890ef25a641e11d23403adaa6374bb4e7f520daeb181b3134bed0c159d25f0aa933ec4d66c43b703b75c3c",
+-  "@rollup/rollup-linux-arm64-gnu@npm:4.46.1": "dc6e777c7fde0a4ec99343e34bb533358af730df0060ba40446dd71fcf83322040aebf6661bb4dfb86f31873d670c42f80fb492ae58e0a251ef510b86566c8cd",
+-  "@rollup/rollup-linux-arm64-musl@npm:4.46.1": "2e1d5d58788f6d9499ef0db653eba8d4de2f29acc1fc6767436122d2d8d67e1516cb5b958b3136f347bb8f416e147bdb92b7dd02a712b1ccb7802a292544c972",
+-  "@rollup/rollup-linux-loongarch64-gnu@npm:4.46.1": "f434514fa5153838cb5d019b1463ac82f2f843e7390220e6567cba9516d791997fecbe6b9242756328f20898d4be6726f7f2a9fbba673b9421300026d9a1e857",
+-  "@rollup/rollup-linux-ppc64-gnu@npm:4.46.1": "6a64579bd64e247e1f92cfe8144669dae803b057913bee580735237e596d54bf70d5abaab3f47916df8db30a0c412b8e7c36b1f679332215239ba63f96f2c7a3",
+-  "@rollup/rollup-linux-riscv64-gnu@npm:4.46.1": "aa52a1bf36877db538a57a94943ce66cc897df5a3ef130a2659b20aa3172c0f41d58e9a7a93a35fdd8ae958fcc261abe3e2d2819353ff5e84cd013466a09950e",
+-  "@rollup/rollup-linux-riscv64-musl@npm:4.46.1": "68f4e4548384fb2c0c9d5f5c33bea8bc900cf3507b6b550d8fecdcb6faaedb8dbf1ae6c4fe55600944d6ef799e8a5aa3dfc7df9055ecd2046455c3e2a9e359d9",
+-  "@rollup/rollup-linux-s390x-gnu@npm:4.46.1": "830338101f2161d450ff6faf3dfcd9f009a36c884d4e2e71a20975a5d6fc459d1c560ca68cb5291f983f497b4cbfe8d0bc5afbd5572c6c6966f7076cc3ceac76",
+-  "@rollup/rollup-linux-x64-gnu@npm:4.46.1": "58fbd1ebf407f9473878a485b1c1e6d3b379346c3b90f53537a2809584cc4907774c8736ce25c9b41960a278ccc813bb052e6246445d1c8c2e6c809de2fc924a",
+-  "@rollup/rollup-linux-x64-musl@npm:4.46.1": "7d7a795ec3f96030c62ae9f4bc59c4e5367de13588fa27e2813787b69b9366706c1b200ef5cdf80c2a3b5b684e5a2567e0b9c293d2a5841fa11b63f57190a3ea",
+-  "@rollup/rollup-win32-arm64-msvc@npm:4.46.1": "eb0203af6adb0b38bb6ffa9cbe64dc95acf92908498df0254df15d8d1f16857da44a584729a8f7a9f2e608d6ec8e2716132186bc27349752b1c049fcfb95ee63",
+-  "@rollup/rollup-win32-ia32-msvc@npm:4.46.1": "37956d2acf2044b1ce45826407571155bdd3cd1f81f8dccf0e476021e4ec05aa0f940b2e81267a76d0d538a766d022958f67eaa12ec807b26bed0591130778f2",
+-  "@rollup/rollup-win32-x64-msvc@npm:4.46.1": "2560ef23f34fd4cb86fbe61366e339509b3c94b1e823484cb601e5913d81667de3cd10b6dafa84bc56b1376861f84b5b518a9158beaff13df72bf67291519f88",
+-  "@swc/core-darwin-arm64@npm:1.13.19": "ba054dfa0f13fecff958c9e59320fa8bc111096ae3c5be20bf41e4ef196429e2a9dd504dff4a6945f812972c7f75ecb04b8b20f4dde40c302f2ce580b6cacc93",
+-  "@swc/core-darwin-arm64@npm:1.13.3": "02e4c06e113dbf57a560c04bdfb0d9abc9eefbf6277a19f8f78fb42be710defd41bfd784f427a94dd23b371ce5c604a8cfae92509fef213c9de427ab3e64b25d",
+-  "@swc/core-darwin-x64@npm:1.13.19": "bd2b180dac41aa829eba5caf0d00b77ac3508fcd809b393b52791a692354f943ab94edcb0a1fd6f5fd4348d3dd23791b00ea230c6b3deb1ddf7ca556d58c46bd",
+-  "@swc/core-darwin-x64@npm:1.13.3": "39ed8633b500b8a32fd507c0a57ecbaed1d4840d75a1dcee9d8cafe36b378029299d9f5552404230800c186b7b972dd476401d7c216cb16f2d87c5f95ff8c58e",
+-  "@swc/core-linux-arm-gnueabihf@npm:1.13.19": "19f814bfd3f976d846a59d9ee95f7fe3ee609a97cd9256f2627839f51b0347cd0b2862f1a83e85988f6686945d494bcdc162d54c3d06ca3528070b4132dc6119",
+-  "@swc/core-linux-arm-gnueabihf@npm:1.13.3": "d3889724b5b787db220a65424b5e5e4b2a587f658582905d5a296e8931f30bd42202c356d05d650cfb649984884b05e1513412edaf4ce97c7a055547e3d26fd0",
+-  "@swc/core-linux-arm64-gnu@npm:1.13.19": "a20a4d7be23aacad36f084d8a0767aa0701c7602f1b35783239b09fd7ef5b213c3bd6a13a274e9f9b9bc8cf5912775084d5fd7c4b5988cebfab9f3a765ded145",
+-  "@swc/core-linux-arm64-gnu@npm:1.13.3": "9ab7ed4e31d4dba8df4b25109248c0225c33573a0046ef7380449fe348a9404dcf4115320e649ba5b5476a38a12dbc52dfe534f7dd7ad92dc5995e9aa9513dba",
+-  "@swc/core-linux-arm64-musl@npm:1.13.19": "58f422659f11499fea51ad3409419b33ca6c0656f54340f3a5abece5bc2bb2d538a171520b8ed69c1a4c22d1be2fb8eb708482db930986664e8aa9cdb20b5366",
+-  "@swc/core-linux-arm64-musl@npm:1.13.3": "39ce1201862d2368ed7a89a9f1960bcbf56da875c353da720894bccc75110d71ab2cb7f99a252518f96e678c5dd42ed2e1a588bf343e175f41a532785c03ffaf",
+-  "@swc/core-linux-x64-gnu@npm:1.13.19": "deb5bceb9a047e10902b67d2fc2308ff19c7f4d617b1853f83ffec13922ba2664b5a7a6e03e36290049767fb0aafa83ea923ccc3e092d93ccf44679177a5650f",
+-  "@swc/core-linux-x64-gnu@npm:1.13.3": "9e7edee322efd9b35a62d8507300adacbbcd53630a26e935cee8ede5ecf8710fac1ae60ce490cd2d6297d27196d8202a9281b6193da223689804ef9afab451c0",
+-  "@swc/core-linux-x64-musl@npm:1.13.19": "b7f33ad8852a0539d9e11763d5fe2923edd8b5e20c59df57d20451b3677f421d69f5ca72690858aa5e77d8ab16fff0b289824d7964b0c11f48782f9c28c57951",
+-  "@swc/core-linux-x64-musl@npm:1.13.3": "89f256a8a7da0317cf0b504846cf6d077695b7f86f3cb85e727deedcc82f00fbd42c36e5ec6ff9ead3a2ab1fda748b4d3fd59d93420b6abd3629e902f5a34828",
+-  "@swc/core-win32-arm64-msvc@npm:1.13.19": "1c864413659c6a75cf36273568173b2beb8e1e7f6536d7b1e67391b39e9f656b1d1b4f6b53e46cb7e12d1b4db9e51bd6c8ee35c5ff51ac931919d3fc425c6e67",
+-  "@swc/core-win32-arm64-msvc@npm:1.13.3": "18929504fef4c53a191512a9bdb5384fe2ef701f4cf43927aaaadd8fab199cf5c970f8ca48b9533e8190c4a88fc514147beb17768cf5232055b6ba075457ae09",
+-  "@swc/core-win32-ia32-msvc@npm:1.13.19": "6d0d6ae6bd04a41aa03b660cfb400c6b0205bc570a5282694768f1036c90d79b8b69f9569ceb4d5e5a196ad36d5a925f9811dc8e34db7ded6f4261952296f3e8",
+-  "@swc/core-win32-ia32-msvc@npm:1.13.3": "0b7d5fc610de99bd24e0bd5430569e5b71dc0e2660a6e17aaffc7671ed0474a5a18096ea23acb83aadaa287fef5ff4c245a544c5ba38cb498ac4d843f7ca2256",
+-  "@swc/core-win32-x64-msvc@npm:1.13.19": "c75303c9b9e4bc8bd6f9bb93fd9cf911a1072be1b20fd59919e0e6732716d7455af9fb4a3620ac1b88fbd88ec3ba0d1c5ce6be00739984a17abf6699e4420170",
+-  "@swc/core-win32-x64-msvc@npm:1.13.3": "632eac6a4997f4299e710f8be1a1d6df862a852beaa3b30dc1dce9ba5acd128d6e93af6ce64f8b39e4c37318b254f4f10d27ad5df1cf5bb493de39d7f205d1b7"
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7fa9facc09ae..dacde93898d8 100644
+index dacde93898d8..626f4a9110c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1843,11 +1843,6 @@ with pkgs;
+@@ -8150,7 +8150,6 @@ with pkgs;
+   freshrss = callPackage ../servers/web-apps/freshrss { };
+   freshrss-extensions = recurseIntoAttrs (callPackage ../servers/web-apps/freshrss/extensions { });
  
-   mkspiffs-presets = recurseIntoAttrs (callPackages ../by-name/mk/mkspiffs/presets.nix { });
+-  grafana = callPackage ../servers/monitoring/grafana { };
+   grafanaPlugins = recurseIntoAttrs (callPackages ../servers/monitoring/grafana/plugins { });
  
--  mobilizon = callPackage ../servers/mobilizon {
--    beamPackages = beam.packages.erlang_27.extend (self: super: { elixir = self.elixir_1_18; });
--    mobilizon-frontend = callPackage ../servers/mobilizon/frontend.nix { };
--  };
--
-   nltk-data = recurseIntoAttrs (callPackage ../tools/text/nltk-data { });
- 
-   seabios-coreboot = seabios.override { ___build-type = "coreboot"; };
+   inherit (callPackage ../servers/hbase { })
