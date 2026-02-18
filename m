@@ -1,74 +1,66 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/44] various: migrate i3 window managers to by-name, modernize derivations
-Date: Wed, 18 Feb 2026 16:32:47 +0000
-Message-ID: <491803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: point various systemd daemons to /etc/static
+Date: Wed, 18 Feb 2026 16:32:48 +0000
+Message-ID: <491802.c3921837653@nixpkgs.nixlore.dev>
+In-Reply-To: <491802@nixpkgs.nixlore.dev>
+References: <491802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491802#issuecomment-3921837653
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors and modernizes the packaging of various i3-related utilities in the Nixpkgs repository. The main focus is on migrating package definitions to a new directory structure, updating to newer Nix packaging conventions, and improving dependency handling for Python and Rust packages. Several hash attributes are also updated for improved consistency.
+This can be tested by applying this patch to a nixpkgs checkout on this branch:
 
-**Migration and Refactoring:**
+```patch
+diff --git i/nixos/modules/module-list.nix w/nixos/modules/module-list.nix
+index d18909171a7f..8266b1707b1a 100644
+--- i/nixos/modules/module-list.nix
++++ w/nixos/modules/module-list.nix
+@@ -2001,4 +2001,5 @@
+       ./image/repart.nix
+     ];
+   }
++  ({pkgs, ... }: { systemd.package = pkgs.systemdTest; })
+ ]
+diff --git i/pkgs/top-level/all-packages.nix w/pkgs/top-level/all-packages.nix
+index 5acfb1d9acda..6ce833e79f1f 100644
+--- i/pkgs/top-level/all-packages.nix
++++ w/pkgs/top-level/all-packages.nix
+@@ -9119,6 +9119,30 @@ with pkgs;
+ 
+   libsysprof-capture = callPackage ../development/tools/profiling/sysprof/capture.nix { };
+ 
++  systemdTest = systemd.overrideAttrs (finalAttrs: previousAttrs: {
++    patches = [
++      ../os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
++      ../os-specific/linux/systemd/0002-Don-t-try-to-unmount-nix-or-nix-store.patch
++      ../os-specific/linux/systemd/0003-Fix-NixOS-containers.patch
++      ../os-specific/linux/systemd/0004-Add-some-NixOS-specific-unit-directories.patch
++      ../os-specific/linux/systemd/0005-Get-rid-of-a-useless-message-in-user-sessions.patch
++      # ../os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch
++      ../os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
++      ../os-specific/linux/systemd/0008-localectl-use-etc-X11-xkb-for-list-x11.patch
++      ../os-specific/linux/systemd/0009-add-rootprefix-to-lookup-dir-paths.patch
++      ../os-specific/linux/systemd/0010-systemd-shutdown-execute-scripts-in-etc-systemd-syst.patch
++      ../os-specific/linux/systemd/0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
++      ../os-specific/linux/systemd/0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
++      ../os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
++      ../os-specific/linux/systemd/0014-core-don-t-taint-on-unmerged-usr.patch
++      ../os-specific/linux/systemd/0015-tpm2_context_init-fix-driver-name-checking.patch
++      ../os-specific/linux/systemd/0016-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
++      ../os-specific/linux/systemd/0017-meson.build-do-not-create-systemdstatedir.patch
++      ../os-specific/linux/systemd/0018-meson-Don-t-link-ssh-dropins.patch
++      ../os-specific/linux/systemd/0019-install-unit_file_exists_full-follow-symlinks.patch
++      ../os-specific/linux/systemd/0020-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
++    ];
++  });
+   systemd = callPackage ../os-specific/linux/systemd {
+     # break some cyclic dependencies
+     util-linux = util-linuxMinimal;
 
-* All i3-related package definitions are moved from `pkgs/applications/window-managers/i3/` to the new `pkgs/by-name/i3/` directory, and files are renamed for consistency.
+```
 
-* Package expressions are updated to use the `finalAttrs` pattern and function application style instead of the older `rec` attribute set style, aligning with modern Nixpkgs best practices.
-
-**Python Packaging Improvements:**
-
-* Python packages now use `python3Packages.buildPythonPackage` or `buildPythonApplication` with the `pyproject` flag and explicit dependency lists, replacing legacy patterns. This makes dependency management clearer and more robust.
-
-**Rust and C Packaging Updates:**
-
-* Rust and C package expressions are modernized to use the `finalAttrs` style and update attribute names from `sha256` to `hash` for source integrity checks.
-
-**Dependency and Build Improvements:**
-
-* Some build inputs and install flags are updated to use values from `finalAttrs`, ensuring correct versioning and reproducibility.
-
-* The `cairo` dependency in `i3lock` is now overridden to enable `xcbSupport`, ensuring proper build functionality.
-
-**Hash Attribute Standardization:**
-
-* All package sources and patches now consistently use the `hash` attribute instead of `sha256`, and values are updated as needed for correctness.
-
-These changes collectively bring the i3-related packaging up to date with current Nixpkgs standards, improve maintainability, and ensure more reliable builds.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/491803
-base-commit: c1829b74d8b9875605d8a9fbd0d7bb815f6f69ed
+`nixosTests.systemd` test that `hostnamectl set-hostname` fails.
