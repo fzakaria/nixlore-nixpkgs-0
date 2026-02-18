@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-02-10 -> 0-unstable-2026-02-18
-Date: Wed, 18 Feb 2026 22:00:00 +0000
-Message-ID: <491777.merged.1771452000@nixpkgs.nixlore.dev>
-In-Reply-To: <491777@nixpkgs.nixlore.dev>
-References: <491777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ion3: drop old package, doesn't build anymore
+Date: Wed, 18 Feb 2026 22:00:46 +0000
+Message-ID: <491845.r3822447837@nixpkgs.nixlore.dev>
+In-Reply-To: <491845@nixpkgs.nixlore.dev>
+References: <491845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491777
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491845#pullrequestreview-3822447837
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e6726d59d26248095dda73811238d4042b8ee8.
+Approved.
+
+16 years without updates, no maintaners
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
