@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pyporscheconnectapi: 0.2.5 -> 0.2.6
-Date: Wed, 18 Feb 2026 11:38:01 +0000
-Message-ID: <491706.merged.1771414681@nixpkgs.nixlore.dev>
-In-Reply-To: <491706@nixpkgs.nixlore.dev>
-References: <491706@nixpkgs.nixlore.dev>
+Subject: haskellPackages: updating Hackage is blocked
+Date: Wed, 18 Feb 2026 11:38:25 +0000
+Message-ID: <491740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491706
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491740
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35e4cf6ce03fd4c019705be232540173759cce32.
+The `update-package-set.sh` needs to update the Hackage pin, before it updates Stackage. The `update-hackage.sh` scripts updates `pkgs/data/misc/hackage/pin.json` to the latest commit of https://github.com/commercialhaskell/all-cabal-hashes/tree/hackage. Unfortunately, the latter is stuck on a commit from February 10th. This means we won't get the latest hackage data from this repo, which in turns means we can't satisfy the requirements for the latest stackage bump:
+
+```
+hackage2nix: constraint hpc-codecov ==0.6.4.0 cannot be resolved in Hackage
+```
+
+cc @NixOS/haskell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/491740
