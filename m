@@ -1,28 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] discordo: 0-unstable-2026-02-01 -> 0-unstable-2026-02-09
-Date: Wed, 18 Feb 2026 22:16:31 +0000
-Message-ID: <491882.c3923498491@nixpkgs.nixlore.dev>
-In-Reply-To: <491882@nixpkgs.nixlore.dev>
-References: <491882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-02-09 -> 0-unstable-2026-02-17
+Date: Wed, 18 Feb 2026 22:17:54 +0000
+Message-ID: <491876.c3923503370@nixpkgs.nixlore.dev>
+In-Reply-To: <491876@nixpkgs.nixlore.dev>
+References: <491876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491882#issuecomment-3923498491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491876#issuecomment-3923503370
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siphc wants to merge this PR.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: siphc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: siphc is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-491876-to-release-25.11 origin/release-25.11
+cd .worktree/backport-491876-to-release-25.11
+git switch --create backport-491876-to-release-25.11
+git cherry-pick -x dcff759d59bd942ab14fd5600a7b1769e6d639d5
+```
