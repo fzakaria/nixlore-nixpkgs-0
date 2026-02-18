@@ -1,39 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/26] cosmic-icons: 1.0.6 -> 1.0.7
-Date: Wed, 18 Feb 2026 10:43:02 +0000
-Message-ID: <491727.patch.42cf6595bd24@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/26] cosmic-idle: 1.0.6 -> 1.0.7
+Date: Wed, 18 Feb 2026 10:43:03 +0000
+Message-ID: <491727.patch.f2c0ff810c40@nixpkgs.nixlore.dev>
 In-Reply-To: <491727@nixpkgs.nixlore.dev>
 References: <491727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491727/commits/42cf6595bd248f723bae2a725416be9bf9c5039f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491727/commits/f2c0ff810c409570c9fe3da4c7d1cfc89cc69684
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-icons/package.nix | 4 ++--
+ pkgs/by-name/co/cosmic-idle/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-index 79b44c435389..1cbae8c1200c 100644
---- a/pkgs/by-name/co/cosmic-icons/package.nix
-+++ b/pkgs/by-name/co/cosmic-icons/package.nix
-@@ -9,14 +9,14 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cosmic-icons";
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+index 727fac41e982..7b4c4476527e 100644
+--- a/pkgs/by-name/co/cosmic-idle/package.nix
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -16,14 +16,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-idle";
 -  version = "1.0.6";
 +  version = "1.0.7";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-icons";
+     repo = "cosmic-idle";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-lbj64wH180UGO3jYW9HhuHIwy/tU2Ka86wXz+Wjde8g=";
-+    hash = "sha256-dLiBao8jvtxxSlENceVkPJNChwEK1Wtf3k5hY97WZoI=";
+-    hash = "sha256-mQnWGYHlY1zKGynCwJSxjMSeHd0iBFYWsY3b1wZEGTs=";
++    hash = "sha256-0tcrOfVT5b57ev3b5F2U78F2QPGFwp94bqFVNyKH0Yk=";
    };
  
-   nativeBuildInputs = [ just ];
+   cargoHash = "sha256-wAjFC6qAC3nllbnZf0KVaZTEztNYo6GTvwcp5FYmXLw=";
