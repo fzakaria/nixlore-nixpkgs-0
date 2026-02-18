@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
-Date: Wed, 18 Feb 2026 09:11:16 +0000
-Message-ID: <462319.rc2821191423@nixpkgs.nixlore.dev>
-In-Reply-To: <462319.patch.ff8fbe16e131@nixpkgs.nixlore.dev>
-References: <462319@nixpkgs.nixlore.dev> <462319.patch.ff8fbe16e131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolblex: init at 0.17
+Date: Wed, 18 Feb 2026 18:06:17 +0000
+Message-ID: <462355.rc2823730997@nixpkgs.nixlore.dev>
+In-Reply-To: <462355.rc2571745128@nixpkgs.nixlore.dev>
+References: <462355@nixpkgs.nixlore.dev> <462355.rc2571745128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#discussion_r2821191423
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462355#discussion_r2823730997
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
-> @@ -164,19 +164,37 @@ let
-> [...]
-> -            original_perms=$(stat -c %a $out/bin/test)
-> -            patchShebangs $out/bin/test
-> -            new_perms=$(stat -c %a $out/bin/test)
-> -            if ! [ "$original_perms" = "$new_perms" ]; then
-> -              echo "Permissions changed from $original_perms to $new_perms"
-> -              exit 1
-> -            fi
-> +            modes=(555 575 755 775 777)
+> diff --git a/pkgs/by-name/to/toolblex/package.nix b/pkgs/by-name/to/toolblex/package.nix
 
-@bmillwood Reading this again, I was thinking maybe the test should be renamed to `preserve-permissions` to reflect it doesn't only test read-only scripts?
+Fixed by updating to 0.15, which includes https://github.com/emericg/toolBLEx/commit/80e88cba69d37ad13811b555bfd6bbe9049aa350
