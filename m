@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
-Date: Wed, 18 Feb 2026 16:36:54 +0000
-Message-ID: <491229.c3921858748@nixpkgs.nixlore.dev>
-In-Reply-To: <491229@nixpkgs.nixlore.dev>
-References: <491229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.53.1 -> 0.54.2
+Date: Wed, 18 Feb 2026 16:43:55 +0000
+Message-ID: <491128.c3921894473@nixpkgs.nixlore.dev>
+In-Reply-To: <491128@nixpkgs.nixlore.dev>
+References: <491128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-3921858748
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491128#issuecomment-3921894473
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,56 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 491229`
-Commit: [`3f9d9b31cdf9b3d9bfeaf454c947825fef2ddbf9`](https://github.com/NixOS/nixpkgs/commit/3f9d9b31cdf9b3d9bfeaf454c947825fef2ddbf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f9d9b31cdf9b3d9bfeaf454c947825fef2ddbf9..pull/491229/head))
-Merge: [`8888a6ea4ea0621e218f528724395e9fd0fb77b5`](https://github.com/NixOS/nixpkgs/commit/8888a6ea4ea0621e218f528724395e9fd0fb77b5)
+Command: `nixpkgs-review pr 491128`
+Commit: [`be9f5c9857bb7d513dba4629f62f9952f42e027e`](https://github.com/NixOS/nixpkgs/commit/be9f5c9857bb7d513dba4629f62f9952f42e027e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be9f5c9857bb7d513dba4629f62f9952f42e027e..pull/491128/head))
+Merge: [`c04f2f50ca67a152100e7fd9ac899a9c3b501631`](https://github.com/NixOS/nixpkgs/commit/c04f2f50ca67a152100e7fd9ac899a9c3b501631)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/22148206515
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/22148437136
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-491128-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/1va6yd1hlgnmw4mw53ckza7b9mx5jada-anytype-heart-0.48.1 \
+  /nix/store/9sm1vz5mpzf7avpymi3bwsnfj46b57w8-anytype-0.54.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-491128-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/4rr2mcc5av0sp3y1vr5arg74vmd4k85d-anytype-0.54.2 \
+  /nix/store/rfjwkayrh99lgxcvaryczbwwjrckqvja-anytype-heart-0.48.1
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- backrest
+- anytype
+- anytype-heart
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- backrest
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 1 package failed to build:
-
-- backrest
+- anytype
+- anytype-heart
 
 ---
-### `aarch64-darwin` (sandbox = false)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :x: 1 package failed to build:
-
-- backrest
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
