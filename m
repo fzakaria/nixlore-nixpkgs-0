@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pyporscheconnectapi: 0.2.5 -> 0.2.6
-Date: Wed, 18 Feb 2026 09:59:48 +0000
-Message-ID: <491706.c3919837318@nixpkgs.nixlore.dev>
-In-Reply-To: <491706@nixpkgs.nixlore.dev>
-References: <491706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.types-awscrt: 0.31.1 -> 0.31.2
+Date: Wed, 18 Feb 2026 09:59:51 +0000
+Message-ID: <491711.c3919837608@nixpkgs.nixlore.dev>
+In-Reply-To: <491711@nixpkgs.nixlore.dev>
+References: <491711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491706#issuecomment-3919837318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491711#issuecomment-3919837608
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491706`
-Commit: `175cb4acbec6fab33f620fd6db98164cd972d61c`
+Command: `nixpkgs-review pr 491711`
+Commit: `c37e3d338ea119b766414202853588a6c8e074d1`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 18 packages built:
 
-- python313Packages.pyporscheconnectapi
-- python313Packages.pyporscheconnectapi.dist
-- python314Packages.pyporscheconnectapi
-- python314Packages.pyporscheconnectapi.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
+- python313Packages.types-awscrt
+- python313Packages.types-awscrt.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.botocore-stubs
+- python314Packages.botocore-stubs.dist
+- python314Packages.types-aiobotocore
+- python314Packages.types-aiobotocore.dist
+- python314Packages.types-awscrt
+- python314Packages.types-awscrt.dist
