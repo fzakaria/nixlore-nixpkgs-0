@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-gr: 1.4.3 -> 1.4.5
-Date: Wed, 18 Feb 2026 11:08:50 +0000
-Message-ID: <491302.c3920189723@nixpkgs.nixlore.dev>
-In-Reply-To: <491302@nixpkgs.nixlore.dev>
-References: <491302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.4.1 -> 1.5.0
+Date: Wed, 18 Feb 2026 11:12:59 +0000
+Message-ID: <491172.r3819264240@nixpkgs.nixlore.dev>
+In-Reply-To: <491172@nixpkgs.nixlore.dev>
+References: <491172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491302#issuecomment-3920189723
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491172#pullrequestreview-3819264240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #491735
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
