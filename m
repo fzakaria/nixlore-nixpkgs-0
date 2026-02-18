@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixos-install-tools.passthru.tests.nixos-install-help
-Date: Wed, 18 Feb 2026 21:34:14 +0000
-Message-ID: <491791.c3923337445@nixpkgs.nixlore.dev>
-In-Reply-To: <491791@nixpkgs.nixlore.dev>
-References: <491791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ccextractor: apply patch for CVE-2026-2245
+Date: Wed, 18 Feb 2026 21:34:17 +0000
+Message-ID: <491605.r3822350723@nixpkgs.nixlore.dev>
+In-Reply-To: <491605@nixpkgs.nixlore.dev>
+References: <491605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491791#issuecomment-3923337445
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491605#pullrequestreview-3822350723
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `troff` error message was introduced in ac63d48eb174f4c176942351fa4714368c851853 with #241870.  I _suspect_ this is just a bad test, though, rather than a problem with either of those two changes.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
