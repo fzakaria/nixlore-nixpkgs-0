@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541pp: 0.20.0 -> 0.21.0
-Date: Wed, 18 Feb 2026 17:06:17 +0000
-Message-ID: <491760.r3821142931@nixpkgs.nixlore.dev>
-In-Reply-To: <491760@nixpkgs.nixlore.dev>
-References: <491760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] koboredux,koboredux-free: fix build with CMake 4
+Date: Wed, 18 Feb 2026 17:07:30 +0000
+Message-ID: <491716.merged.1771434450@nixpkgs.nixlore.dev>
+In-Reply-To: <491716@nixpkgs.nixlore.dev>
+References: <491716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491760#pullrequestreview-3821142931
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491716
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into release-25.11 as f025232048de9d709341a9c3c9534d1da4e0c94a.
