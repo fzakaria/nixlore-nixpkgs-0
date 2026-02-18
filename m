@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-manager-tui: 1.2.0 -> 1.2.2
-Date: Wed, 18 Feb 2026 21:59:20 +0000
-Message-ID: <491795.merged.1771451960@nixpkgs.nixlore.dev>
-In-Reply-To: <491795@nixpkgs.nixlore.dev>
-References: <491795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fortify-headers: 1.1 -> 3.0.1
+Date: Wed, 18 Feb 2026 21:59:25 +0000
+Message-ID: <491567.c3923435005@nixpkgs.nixlore.dev>
+In-Reply-To: <491567@nixpkgs.nixlore.dev>
+References: <491567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491795
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491567#issuecomment-3923435005
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30841d233ce8572439eeb5a618875de321e4b857.
+Awesome, I had no idea there was new development of this.
