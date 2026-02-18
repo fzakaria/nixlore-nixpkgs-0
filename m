@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-hoon: 0-unstable-2024-12-17 -> 0.0.3-unstable-2024-12-17
-Date: Wed, 18 Feb 2026 21:28:28 +0000
-Message-ID: <491621.closed.1771450108@nixpkgs.nixlore.dev>
-In-Reply-To: <491621@nixpkgs.nixlore.dev>
-References: <491621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-csv: 0-unstable-2025-03-13 -> 1.0.0-unstable-2025-03-13
+Date: Wed, 18 Feb 2026 21:28:41 +0000
+Message-ID: <491623.c3923316626@nixpkgs.nixlore.dev>
+In-Reply-To: <491623@nixpkgs.nixlore.dev>
+References: <491623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491623#issuecomment-3923316626
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/491704
