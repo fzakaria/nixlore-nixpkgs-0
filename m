@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "quasi-coherent" <quasi-coherent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patroni: cleanup and split deps into optional-dependencies (among other pre-requisite items)
-Date: Wed, 18 Feb 2026 03:04:53 +0000
-Message-ID: <480738.c3918278395@nixpkgs.nixlore.dev>
-In-Reply-To: <480738@nixpkgs.nixlore.dev>
-References: <480738@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: compiler-rt-libc on x86_64-darwin
+Date: Wed, 18 Feb 2026 17:29:06 +0000
+Message-ID: <480849.c3922162044@nixpkgs.nixlore.dev>
+In-Reply-To: <480849@nixpkgs.nixlore.dev>
+References: <480849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480738#issuecomment-3918278395
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480849#issuecomment-3922162044
+X-GitHub-Login: quasi-coherent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/435951
+Any update on this?
