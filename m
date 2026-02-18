@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.model-bakery: 1.23.2 -> 1.23.3
-Date: Wed, 18 Feb 2026 10:39:31 +0000
-Message-ID: <491699.c3920046551@nixpkgs.nixlore.dev>
-In-Reply-To: <491699@nixpkgs.nixlore.dev>
-References: <491699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.nicegui-highcharts: 3.1.0 -> 3.2.0
+Date: Wed, 18 Feb 2026 10:40:07 +0000
+Message-ID: <491698.c3920049218@nixpkgs.nixlore.dev>
+In-Reply-To: <491698@nixpkgs.nixlore.dev>
+References: <491698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491699#issuecomment-3920046551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491698#issuecomment-3920049218
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,67 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 491699`
-Commit: `14bee8cdf3632cc6f4fdfce359b0ee6bde37d41d`
+Command: `nixpkgs-review pr 491698`
+Commit: `c7c3c28ab2b487c0b2db31691ab008f81c12ef47`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 4 packages built:
 
-- netbox_4_2
-- netbox_4_3
-
-  :white_check_mark: 51 packages built:
-
-- froide-govplan
-- froide-govplan.dist
-- netbox (netbox_4_4)
-- python313Packages.django-mptt
-- python313Packages.django-mptt.dist
-- python313Packages.model-bakery
-- python313Packages.model-bakery.dist
-- python313Packages.netbox-attachments
-- python313Packages.netbox-attachments.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-contract
-- python313Packages.netbox-contract.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-floorplan-plugin
-- python313Packages.netbox-floorplan-plugin.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-napalm-plugin
-- python313Packages.netbox-napalm-plugin.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
-- python313Packages.netbox-topology-views
-- python313Packages.netbox-topology-views.dist
-- python313Packages.strawberry-django
-- python313Packages.strawberry-django.dist
-- python314Packages.django-mptt
-- python314Packages.django-mptt.dist
-- python314Packages.model-bakery
-- python314Packages.model-bakery.dist
-- python314Packages.netbox-bgp
-- python314Packages.netbox-bgp.dist
-- python314Packages.netbox-documents
-- python314Packages.netbox-documents.dist
-- python314Packages.netbox-interface-synchronization
-- python314Packages.netbox-interface-synchronization.dist
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-plugin-prometheus-sd.dist
-- python314Packages.netbox-qrcode
-- python314Packages.netbox-qrcode.dist
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-reorder-rack.dist
-- python314Packages.netbox-routing
-- python314Packages.netbox-routing.dist
+- python313Packages.nicegui-highcharts
+- python313Packages.nicegui-highcharts.dist
+- python314Packages.nicegui-highcharts
+- python314Packages.nicegui-highcharts.dist
