@@ -1,43 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/26] cosmic-edit: 1.0.6 -> 1.0.7
-Date: Wed, 18 Feb 2026 10:42:59 +0000
-Message-ID: <491727.patch.62dc641e79eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/26] cosmic-files: 1.0.6 -> 1.0.7
+Date: Wed, 18 Feb 2026 10:43:00 +0000
+Message-ID: <491727.patch.1500d906e114@nixpkgs.nixlore.dev>
 In-Reply-To: <491727@nixpkgs.nixlore.dev>
 References: <491727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491727/commits/62dc641e79eb63577b3a80a2927c3033dc8721ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491727/commits/1500d906e114e82ec750b9a4175d1d454461a040
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-edit/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-index 58074c80242b..5fb92903b44d 100644
---- a/pkgs/by-name/co/cosmic-edit/package.nix
-+++ b/pkgs/by-name/co/cosmic-edit/package.nix
-@@ -16,17 +16,17 @@
+diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+index 2b09f2655cc5..3b8bb5e01475 100644
+--- a/pkgs/by-name/co/cosmic-files/package.nix
++++ b/pkgs/by-name/co/cosmic-files/package.nix
+@@ -12,17 +12,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-edit";
+   pname = "cosmic-files";
 -  version = "1.0.6";
 +  version = "1.0.7";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-edit";
+     repo = "cosmic-files";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-MaWRzTLJlc7883BVKCegyAT3GXf3OqgZhFWteVI+P6o=";
-+    hash = "sha256-yaDFlnORaPwh/2Zb3Nh1Hr/jA1Z/kQT6Y1zic0eVvwA=";
+-    hash = "sha256-oSCGJAjfCSM9hSr/bsEzFY+E/JjFVrvPAlKlU/Zw57g=";
++    hash = "sha256-kTPPYfga0to19ZC66bGj/ROsMceG8LuELl1OkwKSirU=";
    };
  
--  cargoHash = "sha256-EdKx+ynQBthJp4f3COmYRYp9pTq7/TkxuheyxcDuwV0=";
-+  cargoHash = "sha256-1Q+jdr7uSQTp+3z2fgQIyH33v/Ld9MPER3/WRJ34Mdg=";
+-  cargoHash = "sha256-+Z7ICOBnxhS+I9gAZTnpq6guLzlqXlMAk9+awCIzNCk=";
++  cargoHash = "sha256-tkH9BIeTukdVJhN9yUgFdUUhyfqnx3tTqwu+LAAULog=";
  
-   postPatch = ''
-     substituteInPlace justfile --replace-fail '#!/usr/bin/env' "#!$(command -v env)"
+   nativeBuildInputs = [
+     just
