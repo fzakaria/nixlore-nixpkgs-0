@@ -1,36 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidplayfp: 2.16.0 -> 2.16.1
-Date: Wed, 18 Feb 2026 09:14:09 +0000
-Message-ID: <491547.r3818657948@nixpkgs.nixlore.dev>
-In-Reply-To: <491547@nixpkgs.nixlore.dev>
-References: <491547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update `k3s_1_32`, `k3s_1_33` and `k3s_1_34`
+Date: Wed, 18 Feb 2026 09:18:17 +0000
+Message-ID: <491421.c3919611210@nixpkgs.nixlore.dev>
+In-Reply-To: <491421@nixpkgs.nixlore.dev>
+References: <491421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491547#pullrequestreview-3818657948
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491421#issuecomment-3919611210
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks @maevii, sounds very reasonable and matches my assumptions.
 
-## `nixpkgs-review` result
+The first commit now removes `k3s check-config` from the tests. We could add it back if upstream adapts the check script.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+With this, all tests pass.
 
-Command: `nixpkgs-review pr 491547`
-Commit: `a8f7e2bbc4241ade47ef766de4cc91bc8b286098`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- sidplayfp
-
----
-
-`.passthru.tests` passes, seems to play back files fine. LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+The update of `k3s_1_35` will be done after the next staging cycle.
