@@ -1,10 +1,12 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: 2.6.9 -> 2.6.10
-Date: Wed, 18 Feb 2026 16:43:30 +0000
-Message-ID: <491807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: 2.6.9 -> 2.6.10
+Date: Wed, 18 Feb 2026 16:43:31 +0000
+Message-ID: <491807.patch.afc087222726@nixpkgs.nixlore.dev>
+In-Reply-To: <491807@nixpkgs.nixlore.dev>
+References: <491807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491807/commits/afc087222726116fa5773eedf95c115711c1f363
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/denoland/deno/compare/v2.6.9...v2.6.10
 
 Changelog: https://github.com/denoland/deno/releases/tag/v2.6.10
-
-Resolve issue where upstream renamed integration tests
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491807
-base-commit: 958556a89ccbbb700e669037e02a3f7bb8a7a878
+ pkgs/by-name/de/deno/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index 09adec27a555..6a5c82eb3fb7 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -30,17 +30,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "deno";
+-  version = "2.6.9";
++  version = "2.6.10";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = "deno";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true; # required for tests
+-    hash = "sha256-FSm3X+1cTQURF9V/cCYvjJmPx9udcE/s5J6oRhcDWWU=";
++    hash = "sha256-youaF9YERkGUwN0sg6IzV8OAyahSDbFt0psn/p4iOVY=";
+   };
+ 
+-  cargoHash = "sha256-DgotLiq4xzVH8dhOUA4Fxg0NW0DRnHVCJlxQYVQDaeE=";
++  cargoHash = "sha256-goaqxj8Y5Gqo4et4AkyZ3Uv74Q3M3V0VExUA/AMYNMI=";
+ 
+   patches = [
+     ./patches/0002-tests-replace-hardcoded-paths.patch
+@@ -130,7 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoTestFlags = [
+     "--lib" # unit tests
+-    "--test=integration_tests"
++    "--test=integration_test"
+     # Test targets not included here:
+     # - node_compat: there are tons of network access in them and it's not trivial to skip test cases.
+     # - specs: this target uses a custom test harness that doesn't implement the --skip flag.
