@@ -1,53 +1,71 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] avogadro2: 1.102.1 -> 1.103.0
-Date: Wed, 18 Feb 2026 11:06:37 +0000
-Message-ID: <491734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jkqtplotter: 5.0.0-unstable-2025-10-13 -> 5.0.0-unstable-2025-12-26
+Date: Wed, 18 Feb 2026 11:06:38 +0000
+Message-ID: <491734.patch.0d909b9c489c@nixpkgs.nixlore.dev>
+In-Reply-To: <491734@nixpkgs.nixlore.dev>
+References: <491734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734/commits/0d909b9c489c7fcf3c2ee32e9e11cc130460a305
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Avogadro2 and its dependencies to the latest versions.
-
-AvogadroLibs Changelog: <https://github.com/OpenChemistry/avogadrolibs/releases/tag/1.103.0>
-AvogadroApp Changelog: <https://github.com/OpenChemistry/avogadroapp/releases/tag/1.103.0>
-
-As Avogadro dropped support for Qt5, these packages are now built using Qt6.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491734
-base-commit: b843a8e5f6dbb67c3a65d22a4e99c455188b2ec3
+ pkgs/development/libraries/jkqtplotter/default.nix | 13 ++++++-------
+ pkgs/top-level/all-packages.nix                    |  2 +-
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/jkqtplotter/default.nix b/pkgs/development/libraries/jkqtplotter/default.nix
+index 8699da76be4b..5a9d3440c2a4 100644
+--- a/pkgs/development/libraries/jkqtplotter/default.nix
++++ b/pkgs/development/libraries/jkqtplotter/default.nix
+@@ -4,28 +4,27 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
+-  qttools,
+-  wrapQtAppsHook,
++  qt6,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jkqtplotter";
+-  version = "5.0.0-unstable-2025-10-13";
++  version = "5.0.0-unstable-2025-12-26";
+ 
+   src = fetchFromGitHub {
+     owner = "jkriege2";
+     repo = "JKQtPlotter";
+-    rev = "d243218119b1632987df26baea0d4bc6ccdee533";
+-    hash = "sha256-fLkZGl4LYr9zdGjxxhcU6IZkpXV/Sex4TC9DFPyw43M=";
++    rev = "ff89c53057ab15ac6dd7b9ebfd6713cef0ce9676";
++    hash = "sha256-rx1TWDAXHFo+LgylfkPqWIiHAJ9FKsQ4s9QSFHiBHC8=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+-    wrapQtAppsHook
++    qt6.wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+-    qttools
++    qt6.qttools
+   ];
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70ef90e6905b..3c13c373c0a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2693,7 +2693,7 @@ with pkgs;
+ 
+   jl = haskellPackages.jl;
+ 
+-  jkqtplotter = libsForQt5.callPackage ../development/libraries/jkqtplotter { };
++  jkqtplotter = callPackage ../development/libraries/jkqtplotter { };
+ 
+   jpylyzer = with python3Packages; toPythonApplication jpylyzer;
+ 
