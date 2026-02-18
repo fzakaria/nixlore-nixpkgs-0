@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.glyphslib: 6.12.6 -> 6.12.7
-Date: Wed, 18 Feb 2026 07:38:21 +0000
-Message-ID: <491657.patch.dc258f1510b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.glyphslib: migrate to finalAttrs
+Date: Wed, 18 Feb 2026 07:38:22 +0000
+Message-ID: <491657.patch.c8080e336753@nixpkgs.nixlore.dev>
 In-Reply-To: <491657@nixpkgs.nixlore.dev>
 References: <491657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491657/commits/dc258f1510b3ebe695a7003d873a1f9193e58b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491657/commits/c8080e3367531d400136e0582c61cf3357581564
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glyphslib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/glyphslib/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/glyphslib/default.nix b/pkgs/development/python-modules/glyphslib/default.nix
-index 22ae05de7b6b..3626f61d1090 100644
+index 3626f61d1090..480ea1bd24bd 100644
 --- a/pkgs/development/python-modules/glyphslib/default.nix
 +++ b/pkgs/development/python-modules/glyphslib/default.nix
-@@ -17,7 +17,7 @@
+@@ -15,7 +15,7 @@
+   skia-pathops,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "glyphslib";
--  version = "6.12.6";
-+  version = "6.12.7";
+   version = "6.12.7";
  
-   pyproject = true;
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "googlefonts";
      repo = "glyphsLib";
-     tag = "v${version}";
--    hash = "sha256-okN/+/+5k+KOlcInouiadKP8aJVV8yqHZnmucXkQsGM=";
-+    hash = "sha256-Vqgk5DNy3rKMOi+A6zvYTvcI0K5TdepUJhc5oF9SXbE=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Vqgk5DNy3rKMOi+A6zvYTvcI0K5TdepUJhc5oF9SXbE=";
    };
  
-   build-system = [ setuptools-scm ];
+@@ -54,8 +54,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Bridge from Glyphs source files (.glyphs) to UFOs and Designspace files via defcon and designspaceLib";
+     homepage = "https://github.com/googlefonts/glyphsLib";
+-    changelog = "https://github.com/googlefonts/glyphsLib/releases/tag/${src.tag}";
++    changelog = "https://github.com/googlefonts/glyphsLib/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
