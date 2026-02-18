@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/68] prometheus-influxdb-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:05 +0000
-Message-ID: <491874.patch.93acf5c942cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/68] prometheus-ipmi-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:06 +0000
+Message-ID: <491874.patch.7167274ca197@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/93acf5c942ccdf08eef20742c3c0671ab80eeb7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/7167274ca1973649a76fdbd416945e772f655961
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,120 +14,132 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../prometheus-influxdb-exporter/package.nix  | 42 +++++++++++++++++++
- .../prometheus/influxdb-exporter.nix          | 42 -------------------
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 42 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/influxdb-exporter.nix
+ .../pr/prometheus-ipmi-exporter/package.nix   | 49 +++++++++++++++++++
+ .../monitoring/prometheus/ipmi-exporter.nix   | 49 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 49 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/ipmi-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix b/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix b/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix
 new file mode 100644
-index 000000000000..299d9f1e403c
+index 000000000000..eeb8a2448e55
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
 +  nixosTests,
++  makeWrapper,
++  freeipmi,
 +}:
 +
 +buildGoModule rec {
-+  pname = "influxdb_exporter";
-+  version = "0.12.0";
-+  rev = "v${version}";
++  pname = "ipmi_exporter";
++  version = "1.10.1";
 +
 +  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "prometheus";
-+    repo = "influxdb_exporter";
-+    hash = "sha256-O3cH7fX29tr/rhsovoYnmTL6CE+sZQKGNj4mq1IV/5U=";
++    owner = "prometheus-community";
++    repo = "ipmi_exporter";
++    rev = "v${version}";
++    hash = "sha256-U4vkOKxHKJyfsngn2JqZncq71BohBnGM7Z1hA79YhKA=";
 +  };
 +
-+  vendorHash = "sha256-RCf52lHpF4alljH/CNhCg+zgfvlYbO5WT2rFX63fyyo=";
++  vendorHash = "sha256-8ebarbsaHiufPEghgOlaRMouGdI1c1Yo8pjqG2bPdK8=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/ipmi_exporter --prefix PATH : ${lib.makeBinPath [ freeipmi ]}
++  '';
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) ipmi; };
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
 +    "-X github.com/prometheus/common/version.Version=${version}"
-+    "-X github.com/prometheus/common/version.Revision=${rev}"
++    "-X github.com/prometheus/common/version.Revision=0000000"
 +    "-X github.com/prometheus/common/version.Branch=unknown"
 +    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
 +    "-X github.com/prometheus/common/version.BuildDate=unknown"
 +  ];
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) influxdb; };
-+
 +  meta = {
-+    description = "Prometheus exporter that accepts InfluxDB metrics";
-+    mainProgram = "influxdb_exporter";
-+    homepage = "https://github.com/prometheus/influxdb_exporter";
-+    changelog = "https://github.com/prometheus/influxdb_exporter/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = [ ];
++    description = "IPMI exporter for Prometheus";
++    mainProgram = "ipmi_exporter";
++    homepage = "https://github.com/prometheus-community/ipmi_exporter";
++    changelog = "https://github.com/prometheus-community/ipmi_exporter/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ snaar ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/influxdb-exporter.nix b/pkgs/servers/monitoring/prometheus/influxdb-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/ipmi-exporter.nix b/pkgs/servers/monitoring/prometheus/ipmi-exporter.nix
 deleted file mode 100644
-index 299d9f1e403c..000000000000
---- a/pkgs/servers/monitoring/prometheus/influxdb-exporter.nix
+index eeb8a2448e55..000000000000
+--- a/pkgs/servers/monitoring/prometheus/ipmi-exporter.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
 -  nixosTests,
+-  makeWrapper,
+-  freeipmi,
 -}:
 -
 -buildGoModule rec {
--  pname = "influxdb_exporter";
--  version = "0.12.0";
--  rev = "v${version}";
+-  pname = "ipmi_exporter";
+-  version = "1.10.1";
 -
 -  src = fetchFromGitHub {
--    inherit rev;
--    owner = "prometheus";
--    repo = "influxdb_exporter";
--    hash = "sha256-O3cH7fX29tr/rhsovoYnmTL6CE+sZQKGNj4mq1IV/5U=";
+-    owner = "prometheus-community";
+-    repo = "ipmi_exporter";
+-    rev = "v${version}";
+-    hash = "sha256-U4vkOKxHKJyfsngn2JqZncq71BohBnGM7Z1hA79YhKA=";
 -  };
 -
--  vendorHash = "sha256-RCf52lHpF4alljH/CNhCg+zgfvlYbO5WT2rFX63fyyo=";
+-  vendorHash = "sha256-8ebarbsaHiufPEghgOlaRMouGdI1c1Yo8pjqG2bPdK8=";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/ipmi_exporter --prefix PATH : ${lib.makeBinPath [ freeipmi ]}
+-  '';
+-
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) ipmi; };
 -
 -  ldflags = [
 -    "-s"
 -    "-w"
 -    "-X github.com/prometheus/common/version.Version=${version}"
--    "-X github.com/prometheus/common/version.Revision=${rev}"
+-    "-X github.com/prometheus/common/version.Revision=0000000"
 -    "-X github.com/prometheus/common/version.Branch=unknown"
 -    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
 -    "-X github.com/prometheus/common/version.BuildDate=unknown"
 -  ];
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) influxdb; };
--
 -  meta = {
--    description = "Prometheus exporter that accepts InfluxDB metrics";
--    mainProgram = "influxdb_exporter";
--    homepage = "https://github.com/prometheus/influxdb_exporter";
--    changelog = "https://github.com/prometheus/influxdb_exporter/blob/v${version}/CHANGELOG.md";
--    license = lib.licenses.asl20;
--    maintainers = [ ];
+-    description = "IPMI exporter for Prometheus";
+-    mainProgram = "ipmi_exporter";
+-    homepage = "https://github.com/prometheus-community/ipmi_exporter";
+-    changelog = "https://github.com/prometheus-community/ipmi_exporter/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ snaar ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0c3e357e29a..00d2942dc1f4 100644
+index 00d2942dc1f4..3e4eff775bd8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,9 +8524,6 @@ with pkgs;
+@@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-influxdb-exporter =
--    callPackage ../servers/monitoring/prometheus/influxdb-exporter.nix
--      { };
-   prometheus-ipmi-exporter = callPackage ../servers/monitoring/prometheus/ipmi-exporter.nix { };
+-  prometheus-ipmi-exporter = callPackage ../servers/monitoring/prometheus/ipmi-exporter.nix { };
    prometheus-jitsi-exporter = callPackage ../servers/monitoring/prometheus/jitsi-exporter.nix { };
    prometheus-jmx-httpserver = callPackage ../servers/monitoring/prometheus/jmx-httpserver.nix { };
+   prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
