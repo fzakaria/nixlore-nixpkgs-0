@@ -1,26 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvswitch: 3.6.1 -> 3.7.0
-Date: Wed, 18 Feb 2026 22:50:37 +0000
-Message-ID: <491800.rc2824826949@nixpkgs.nixlore.dev>
-In-Reply-To: <491800.rc2824813061@nixpkgs.nixlore.dev>
-References: <491800@nixpkgs.nixlore.dev> <491800.rc2824813061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.9.2 -> 0.9.47
+Date: Wed, 18 Feb 2026 22:51:05 +0000
+Message-ID: <491893.merged.1771455065@nixpkgs.nixlore.dev>
+In-Reply-To: <491893@nixpkgs.nixlore.dev>
+References: <491893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491800#discussion_r2824826949
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491893
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-> @@ -171,9 +171,6 @@ stdenv.mkDerivation (finalAttrs: {
->      maintainers = with lib.maintainers; [
->        adamcstephens
->        booxter
-> -      kmcopper
-> -      netixx
-> -      xddxdd
->      ];
->      platforms = lib.platforms.linux;
-
-I'm not sure I follow the value in this suggestion.
+Merged into master as bf9c6655e94b7c74c29282f8d7ead7c9e6bf989c.
