@@ -1,50 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Revert multiple pyobjc package bumps
-Date: Wed, 18 Feb 2026 03:03:57 +0000
-Message-ID: <491592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "python3Packages.pyobjc-framework-WebKit: 11.1 -> 12.1"
+Date: Wed, 18 Feb 2026 03:03:58 +0000
+Message-ID: <491592.patch.a6e8ee79491f@nixpkgs.nixlore.dev>
+In-Reply-To: <491592@nixpkgs.nixlore.dev>
+References: <491592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491592/commits/a6e8ee79491f9a53a5dabfe01dcdc35881d0f53e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the hash doesn't work anymore, but even if fixed the thing does not build.
+This reverts commit da498992824f5940894f349d66e088093f1a92c5.
 
-cc #488406
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Hash is somehow invalid and even after fixing it doesn't build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491592
-base-commit: 890fb79b296c87d5c7902a69f218404c60386b5c
+ .../python-modules/pyobjc-framework-WebKit/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix
+index a31db7779b49..9e466395e469 100644
+--- a/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix
++++ b/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyobjc-framework-WebKit";
+-  version = "12.1";
++  version = "11.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ronaldoussoren";
+     repo = "pyobjc";
+     tag = "v${version}";
+-    hash = "sha256-mKrn8p6zP53sGCpFjBEWqGNx5MVXcE9x9nlTrzTdPBM=";
++    hash = "sha256-2qPGJ/1hXf3k8AqVLr02fVIM9ziVG9NMrm3hN1de1Us=";
+   };
+ 
+   sourceRoot = "${src.name}/pyobjc-framework-WebKit";
