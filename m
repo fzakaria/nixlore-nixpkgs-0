@@ -1,46 +1,48 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "ZZBaron" <ZZBaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] calibre: apply fix for CVE-2026-25731 and CVE-2026-25635
-Date: Wed, 18 Feb 2026 02:26:57 +0000
-Message-ID: <491575.c3918140643@nixpkgs.nixlore.dev>
-In-Reply-To: <491575@nixpkgs.nixlore.dev>
-References: <491575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyrite64: init at 0.1.0
+Date: Wed, 18 Feb 2026 02:27:12 +0000
+Message-ID: <491581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491575#issuecomment-3918140643
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491581
+X-GitHub-Login: ZZBaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it helps, here's a bash command that shows the diff between the calibre patch and the one I added to nixpkgs, needs to be run in the working tree of the changes:
-```bash
-diff <(curl https://github.com/kovidgoyal/calibre/commit/f0649b27512e987b95fcab2e1e0a3bcdafc23379.patch) pkgs/by-name/ca/calibre/CVE-2026-25731.patch
-```
-The output of this on my machine was:
-```diff
-< @@ -56,6 +56,7 @@ dependencies = [
-<       "xxhash == 3.6.0",
-<      "tzdata == 2025.2",
-<      "tzlocal == 5.3.1",
+Adding N64 game engine [pyrite64](https://github.com/HailToDodongo/pyrite64).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-> @@ -54,6 +54,7 @@ dependencies = [
->       "PyQt6_WebEngine == 6.8.0",
->       "MacFSEvents == 0.8.4; sys_platform == 'darwin'",
->       "xxhash == 3.3.0",
-54c54
-< @@ -97,7 +98,6 @@ exclude = [
----
-> @@ -94,7 +95,6 @@ exclude = [
-62c62
-< @@ -145,7 +145,7 @@ unfixable = ['PIE794', 'ISC001']
----
-> @@ -142,7 +142,7 @@ unfixable = ['PIE794', 'ISC001']
-71c71
-< @@ -263,7 +263,6 @@ skip = [
----
-> @@ -260,7 +260,6 @@ skip = [
-79c79
-< @@ -279,7 +278,6 @@ exclude = [
----
-> @@ -276,7 +276,6 @@ exclude = [
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/491581
+base-commit: 0db9568a60ae2d5becc10df47046197cc99f858c
