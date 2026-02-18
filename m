@@ -1,46 +1,42 @@
-From: "NikitosKey" <NikitosKey@users.noreply.github.com>
+From: "Morozov Nikita" <nikitwww@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add upstream U-Boot package for Orange Pi 5 Ultra
-Date: Wed, 18 Feb 2026 23:24:09 +0000
-Message-ID: <491907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] uboot: ubootOrangePi5Ultra init
+Date: Wed, 18 Feb 2026 23:24:10 +0000
+Message-ID: <491907.patch.3d4dc1352190@nixpkgs.nixlore.dev>
+In-Reply-To: <491907@nixpkgs.nixlore.dev>
+References: <491907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491907/commits/3d4dc135219069294b1f18ca515abeaa97b4bfa7
 X-GitHub-Login: NikitosKey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491907
-base-commit: a50ddddbb0be02ab890ad0333df6cfe0e4dc4b08
+ pkgs/misc/uboot/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 1c4fab7c75ab..54eaeb042137 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -517,6 +517,19 @@ in
+     ];
+   };
+ 
++  ubootOrangePi5Ultra = buildUBoot {
++    defconfig = "orangepi-5-ultra-rk3588_defconfig";
++    extraMeta.platforms = [ "aarch64-linux" ];
++    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    filesToInstall = [
++      "u-boot.itb"
++      "idbloader.img"
++      "u-boot-rockchip.bin"
++      "u-boot-rockchip-spi.bin"
++    ];
++  };
++
+   ubootOrangePi5Max = buildUBoot {
+     defconfig = "orangepi-5-max-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
