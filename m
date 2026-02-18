@@ -1,21 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] signal-desktop: fix darwin build
-Date: Tue, 17 Feb 2026 19:57:04 +0000
-Message-ID: <438033.r3815882987@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 03:16:52 +0000
+Message-ID: <438033.c3918310797@nixpkgs.nixlore.dev>
 In-Reply-To: <438033@nixpkgs.nixlore.dev>
 References: <438033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438033#pullrequestreview-3815882987
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438033#issuecomment-3918310797
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@dwt I end up creating a separate PR to be able to follow up with this: https://github.com/NixOS/nixpkgs/pull/491588
+Thanks for the help!
 
-`aarch64-linux` is still working, can't test the darwin build.
-
-This will slightly conflict with https://github.com/NixOS/nixpkgs/pull/487711, long term it would be nice to move some of the darwin specific code into the hook.
-
-I would appreciate if someone interested in the darwin build joined the `signal-desktop` maintainers, otherwise it will probably bitrot after few updates.
+*Edit.
+PS. The changes are on the same branch [iamanaws:pkgs/signal-desktop](https://github.com/iamanaws/nixpkgs/tree/pkgs/signal-desktop) if you want to pull them here, though
