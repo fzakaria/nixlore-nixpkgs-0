@@ -1,76 +1,53 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: make it possible to use `impureEnvVars` for username and token
-Date: Wed, 18 Feb 2026 15:23:40 +0000
-Message-ID: <491792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio: make it possible to use `impureEnvVars` for username and token
+Date: Wed, 18 Feb 2026 15:23:41 +0000
+Message-ID: <491792.patch.fc2b06c28c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <491792@nixpkgs.nixlore.dev>
+References: <491792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491792/commits/fc2b06c28c5aa785965648fdc2bedd0d384f7130
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to download Factorio without needing to use overrides or exposing the values in the store.
-
-For testing, do one of the following (Token and Username can be found on https://www.factorio.com/profile) it may require a restart:
-
-Create an env file with the following vars:
-```env
-NIX_FACTORIO_USERNAME=my_factorio_username
-NIX_FACTORIO_TOKEN=my_factorio_token
-```
-And add this to your NixOS config.
-```nix
-{
-  systemd.services."nix-daemon".serviceConfig.EnvironmentFile = "/path/to/env/file";`
-  systemd.services."nix-daemon@".serviceConfig.EnvironmentFile = "/path/to/env/file";`
-}
-```
-Or alternatively, just add this to your NixOS config, but expose secrets in your `nix-store` and NixOS config.
-```nix
-{
-  nix.envVars = {
-    NIX_FACTORIO_USERNAME = "my_factorio_username";
-    NIX_FACTORIO_TOKEN = "my_factorio_token";
-  };
-}
-```
-Or if you have the experimental feature [`configurable-impure-env`](https://nix.dev/manual/nix/2.34/development/experimental-features.html#xp-feature-configurable-impure-env) enabled, add this line to your `nix.conf` (requires the user to be in [trusted-users](https://nix.dev/manual/nix/2.34/command-ref/conf-file.html?highlight=trusted-users#conf-trusted-users))
-```conf
-impure-env = NIX_FACTORIO_USERNAME=my_factorio_username NIX_FACTORIO_TOKEN=my_factorio_token
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-​
-
+This makes it possible to download factorio without needing to use overrides
+or exposing the values in the store
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491792
-base-commit: 283b500bd2150544112f820e8f34a7b5140a95e5
+ pkgs/by-name/fa/factorio/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
+index 5e837a84b1e7..8ebb23e358e1 100644
+--- a/pkgs/by-name/fa/factorio/package.nix
++++ b/pkgs/by-name/fa/factorio/package.nix
+@@ -139,7 +139,12 @@ let
+                 "token@token"
+               ];
+             })
+-            (_: {
++            (prevAttrs: {
++              impureEnvVars = prevAttrs.impureEnvVars or [ ] ++ [
++                "NIX_FACTORIO_USERNAME"
++                "NIX_FACTORIO_TOKEN"
++              ];
++
+               # This preHook hides the credentials from /proc
+               preHook =
+                 if username != "" && token != "" then
+@@ -149,8 +154,12 @@ let
+                   ''
+                 else
+                   ''
+-                    # Deliberately failing since username/token was not provided, so we can't fetch.
+-                    exit 1
++                    if [[ -z "''${NIX_FACTORIO_USERNAME}" || -z "''${NIX_FACTORIO_TOKEN}" ]]; then
++                      # Deliberately failing since username/token was not provided, so we can't fetch.
++                      exit 1
++                    fi
++                    echo -n "$NIX_FACTORIO_USERNAME" >username
++                    echo -n "$NIX_FACTORIO_TOKEN"    >token
+                   '';
+               failureHook = ''
+                 cat <<EOF
