@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
-Date: Wed, 18 Feb 2026 13:55:56 +0000
-Message-ID: <491672.rc2822485873@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 13:56:12 +0000
+Message-ID: <491672.rc2822487056@nixpkgs.nixlore.dev>
 In-Reply-To: <491672.patch.9e4b214d6bbc@nixpkgs.nixlore.dev>
 References: <491672@nixpkgs.nixlore.dev> <491672.patch.9e4b214d6bbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#discussion_r2822485873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#discussion_r2822487056
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/op/openproject/package.nix b/pkgs/by-name/op/openproject/package.nix
 > @@ -0,0 +1,164 @@
 > [...]
-> +  rustPackages = rust.packages.stable;
-> +  rustPlatform = rustPackages.rustPlatform;
 > +
-> +  rubyEnv = bundlerEnv {
-> +    name = "openproject-env-${version}";
+> +  passthru = { inherit rubyEnv openprojectStatePath; };
 > +
-> +    ruby = opf-ruby;
-> +    gemdir = src;
+> +  meta = {
+> +    description = "Open-source project management web application";
+> +    homepage = "https://www.openproject.org";
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ onny ];
 
-... however, the evaluation error comes from here: Hydra forbids IFD and so it pukes when `bundlerEnv` tries to import `gemset.nix` from the patched source.
-
-I imagine bundlerEnv should have some option to get passed a `gemset.nix` directly ... hopefully.
+Feel free to add me as a maintainer.
