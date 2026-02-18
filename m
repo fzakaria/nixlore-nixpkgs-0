@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootdev-cli: 1.22.1 -> 1.24.0
-Date: Wed, 18 Feb 2026 13:51:44 +0000
-Message-ID: <491767.patch.08c7eb7158da@nixpkgs.nixlore.dev>
-In-Reply-To: <491767@nixpkgs.nixlore.dev>
-References: <491767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
+Date: Wed, 18 Feb 2026 13:52:58 +0000
+Message-ID: <491672.rc2822471000@nixpkgs.nixlore.dev>
+In-Reply-To: <491672.patch.9e4b214d6bbc@nixpkgs.nixlore.dev>
+References: <491672@nixpkgs.nixlore.dev> <491672.patch.9e4b214d6bbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491767/commits/08c7eb7158da2311706b2465167123d53dc217d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#discussion_r2822471000
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootdev-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/openproject/package.nix b/pkgs/by-name/op/openproject/package.nix
+> @@ -0,0 +1,164 @@
+> [...]
+> +  version = "17.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "opf";
+> +    repo = "openproject";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-24HuVTSoCqfF1eEpNQuqlyxrAkoqVKJkhz14tvaCcNI=";
+> +  };
 
-diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
-index 42a36a49ad4d..fc3ede6b6bfc 100644
---- a/pkgs/by-name/bo/bootdev-cli/package.nix
-+++ b/pkgs/by-name/bo/bootdev-cli/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bootdev-cli";
--  version = "1.22.1";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "bootdotdev";
-     repo = "bootdev";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eOyJx99TwjG7UWTvzYtelLsN1BwhORZD9zkyA13VYSY=";
-+    hash = "sha256-/vVT2daJCxJDmJr9Xi27POCAKURCS171ORb7UJp/CqU=";
-   };
- 
--  vendorHash = "sha256-jhRoPXgfntDauInD+F7koCaJlX4XDj+jQSe/uEEYIMM=";
-+  vendorHash = "sha256-ZDioEU5uPCkd+kC83cLlpgzyOsnpj2S7N+lQgsQb8uY=";
- 
-   ldflags = [
-     "-s"
+Usage of `src` here seems a bit unclear / redundant with `origSrc`/`src` in let.
+
+Since this got changed with the last force push, my guess is that this was an attempt to fix the evaluation error on hydra ...
