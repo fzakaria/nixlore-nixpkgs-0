@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "30350n" <30350n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: cleanup fetchFromGitLab default value
-Date: Wed, 18 Feb 2026 05:48:57 +0000
-Message-ID: <478670.r3817878255@nixpkgs.nixlore.dev>
-In-Reply-To: <478670@nixpkgs.nixlore.dev>
-References: <478670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: fix pinned marshmallow package
+Date: Wed, 18 Feb 2026 11:42:18 +0000
+Message-ID: <478727.c3920346475@nixpkgs.nixlore.dev>
+In-Reply-To: <478727@nixpkgs.nixlore.dev>
+References: <478727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478670#pullrequestreview-3817878255
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478727#issuecomment-3920346475
+X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+@mweinelt sorry to bug you again, but both auto-assigned reviewers aren't responding. This is a simple one line change that restores previous behavior broken by https://github.com/NixOS/nixpkgs/pull/462746.
