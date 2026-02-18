@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darkice: 1.5 -> 1.6
-Date: Mon, 16 Feb 2026 22:01:33 +0000
-Message-ID: <480307.merged.1771279293@nixpkgs.nixlore.dev>
-In-Reply-To: <480307@nixpkgs.nixlore.dev>
-References: <480307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.mailparse: 3.1.8 -> 3.1.9
+Date: Wed, 18 Feb 2026 14:31:13 +0000
+Message-ID: <480322.c3921165352@nixpkgs.nixlore.dev>
+In-Reply-To: <480322@nixpkgs.nixlore.dev>
+References: <480322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480322#issuecomment-3921165352
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c89a2136b5d802281e223444721619329f9f70fe.
+Successfully created backport PR for `release-25.11`:
+- #491783
