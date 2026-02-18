@@ -1,15 +1,30 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
-Date: Wed, 18 Feb 2026 21:00:37 +0000
-Message-ID: <485742.c3923194356@nixpkgs.nixlore.dev>
-In-Reply-To: <485742@nixpkgs.nixlore.dev>
-References: <485742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tft-cli: init at 0.0.38
+Date: Wed, 18 Feb 2026 21:05:47 +0000
+Message-ID: <485993.rc2824461563@nixpkgs.nixlore.dev>
+In-Reply-To: <485993.patch.961974268bdd@nixpkgs.nixlore.dev>
+References: <485993@nixpkgs.nixlore.dev> <485993.patch.961974268bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3923194356
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485993#discussion_r2824461563
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/481724 setting the `version` attribute made the package unusable. I don't know enough about dotnet to diagnose this.
+> diff --git a/pkgs/by-name/tf/tft-cli/package.nix b/pkgs/by-name/tf/tft-cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    python-dotenv
+> +    keyring
+> +  ];
+> +
+> +  nativeCheckInputs = with python3Packages; [
+> +    pytest
+> +  ];
+> +
+
+```suggestion
+```
+
+Looks like tft-cli has no pytest test files.
