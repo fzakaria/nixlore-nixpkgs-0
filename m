@@ -1,20 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terminusdb: init
-Date: Tue, 17 Feb 2026 21:03:36 +0000
-Message-ID: <483680.c3917078749@nixpkgs.nixlore.dev>
-In-Reply-To: <483680@nixpkgs.nixlore.dev>
-References: <483680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyworktree: add shell completions
+Date: Wed, 18 Feb 2026 06:16:45 +0000
+Message-ID: <484000.c3918948262@nixpkgs.nixlore.dev>
+In-Reply-To: <484000@nixpkgs.nixlore.dev>
+References: <484000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483680#issuecomment-3917078749
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484000#issuecomment-3918948262
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483680`
-Commit: `363acf99ecf8e3d7f3a048365ac1f735ded370ca`
+Superseded by #491646 which includes both the version bump to 1.36.0 and the shell completions.
