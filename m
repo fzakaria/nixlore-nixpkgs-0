@@ -1,16 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outline Affected an Arbitrary File Read via Path Traversal in JSON Import
-Date: Wed, 18 Feb 2026 10:05:19 +0000
-Message-ID: <490703.c3919868030@nixpkgs.nixlore.dev>
-In-Reply-To: <490703@nixpkgs.nixlore.dev>
-References: <490703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 34.0.5 -> 34.0.10
+Date: Wed, 18 Feb 2026 10:05:55 +0000
+Message-ID: <491051.merged.1771409155@nixpkgs.nixlore.dev>
+In-Reply-To: <491051@nixpkgs.nixlore.dev>
+References: <491051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490703#issuecomment-3919868030
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we need to backport it onto older versions, if that's even a thing we do?
-and I've confirmed backport onto 25.11 in #488278
+Merged into master as 31eb306af88909da2d4f3ab37e075cd2011ff8b0.
