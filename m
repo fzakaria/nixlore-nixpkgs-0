@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parfive: 2.2.0 -> 2.3.1
-Date: Wed, 18 Feb 2026 23:37:18 +0000
-Message-ID: <491895.r3822738808@nixpkgs.nixlore.dev>
-In-Reply-To: <491895@nixpkgs.nixlore.dev>
-References: <491895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: remove
+Date: Wed, 18 Feb 2026 23:38:45 +0000
+Message-ID: <491886.r3822742053@nixpkgs.nixlore.dev>
+In-Reply-To: <491886@nixpkgs.nixlore.dev>
+References: <491886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491895#pullrequestreview-3822738808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491886#pullrequestreview-3822742053
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Needs an entry in pkgs/top-level/aliases.nix
