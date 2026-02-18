@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twilio-cli: 6.2.3 -> 6.2.4
+Subject: [PATCH 0/1] [Backport release-25.11] discordo: 0-unstable-2026-02-01 -> 0-unstable-2026-02-09
 Date: Wed, 18 Feb 2026 22:11:25 +0000
-Message-ID: <491677.r3822484706@nixpkgs.nixlore.dev>
-In-Reply-To: <491677@nixpkgs.nixlore.dev>
-References: <491677@nixpkgs.nixlore.dev>
+Message-ID: <491882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491677#pullrequestreview-3822484706
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491882
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #489385.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491882
+base-commit: ccc2834fb0cbbb907c27a36342fe97bd72b0b91e
