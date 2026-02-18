@@ -1,48 +1,38 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlkit: also install smltojs
-Date: Wed, 18 Feb 2026 10:14:57 +0000
-Message-ID: <491717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlkit: also install smltojs
+Date: Wed, 18 Feb 2026 10:14:58 +0000
+Message-ID: <491717.patch.5f0e268db028@nixpkgs.nixlore.dev>
+In-Reply-To: <491717@nixpkgs.nixlore.dev>
+References: <491717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491717/commits/5f0e268db028a14d1fb71971e3ed3d6ec615c857
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smltojs is a part of MLKit that must be installed explicitly by passing extra targets to make, but there is no reason not to do it by default.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+smltojs is a part of MLKit that must be installed explicitly by passing extra
+targets to make, but there is no reason not to do it by default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491717
-base-commit: 16af4bf351f5925ce18c0b86f800d4ea4c5ca4b9
+ pkgs/by-name/ml/mlkit/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ml/mlkit/package.nix b/pkgs/by-name/ml/mlkit/package.nix
+index 2bd381fdd2f4..68fe4302198d 100644
+--- a/pkgs/by-name/ml/mlkit/package.nix
++++ b/pkgs/by-name/ml/mlkit/package.nix
+@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
+   buildFlags = [
+     "mlkit"
+     "mlkit_libs"
++    "smltojs"
++    "smltojs_basislibs"
++  ];
++
++  installTargets = [
++    "install"
++    "install_smltojs"
+   ];
+ 
+   doCheck = true;
