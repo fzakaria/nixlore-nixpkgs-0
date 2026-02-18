@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonar/radarr: fix darwin sandbox build
-Date: Wed, 18 Feb 2026 13:39:20 +0000
-Message-ID: <491217.c3920888226@nixpkgs.nixlore.dev>
-In-Reply-To: <491217@nixpkgs.nixlore.dev>
-References: <491217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.9 -> 2.6.10
+Date: Wed, 18 Feb 2026 14:00:25 +0000
+Message-ID: <491454.c3920992203@nixpkgs.nixlore.dev>
+In-Reply-To: <491454@nixpkgs.nixlore.dev>
+References: <491454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491217#issuecomment-3920888226
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491454#issuecomment-3920992203
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, my `nix` is `lix`, it seems. I'd forgotten about that. Will try switching it back later and try this again, sorry.
+And it literally failed with the error on ofborg, too. Reverting.
