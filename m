@@ -1,16 +1,18 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
-Date: Wed, 18 Feb 2026 07:48:52 +0000
-Message-ID: <488068.c3919238873@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 07:55:04 +0000
+Message-ID: <488068.c3919259985@nixpkgs.nixlore.dev>
 In-Reply-To: <488068@nixpkgs.nixlore.dev>
 References: <488068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3919238873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3919259985
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+No new failures.
 
 ## `nixpkgs-review` result
 
@@ -27,15 +29,13 @@ Commit: `8416e450b85412d0f2b8c2ba41c7dbdb3016890f`
 - clipgrab
 - stremio
 
-  :x: 5 packages failed to build:
+  :x: 3 packages failed to build:
 
-- castero
-- castero.dist
 - documenso
 - kilocode-cli
 - sftool-gui
 
-  :white_check_mark: 280 packages built:
+  :white_check_mark: 282 packages built:
 
 - adl
 - ani-cli
@@ -54,6 +54,8 @@ Commit: `8416e450b85412d0f2b8c2ba41c7dbdb3016890f`
 - bluebubbles.pubcache
 - botamusique
 - bumpp
+- castero
+- castero.dist
 - catt
 - catt.dist
 - cdxgen
@@ -322,28 +324,6 @@ Commit: `8416e450b85412d0f2b8c2ba41c7dbdb3016890f`
 
 Error logs: `x86_64-linux`
 
-castero
-<pre>  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/threading.py&quot;, line 995 in run
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/threading.py&quot;, line 1044 in _bootstrap_inner
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/threading.py&quot;, line 1015 in _bootstrap
-
-Thread 0x00007ffff443e6c0 (most recent call first):
-  File &quot;/nix/store/mdrvf9hd4cf38xq7l484xd6p15b91sm8-python3.13-gevent-25.5.1/lib/python3.13/site-packages/gevent/_threading.py&quot;, line 36 in acquire_with_timeout
-  File &quot;/nix/store/mdrvf9hd4cf38xq7l484xd6p15b91sm8-python3.13-gevent-25.5.1/lib/python3.13/site-packages/gevent/_threading.py&quot;, line 86 in wait
-  File &quot;/nix/store/mdrvf9hd4cf38xq7l484xd6p15b91sm8-python3.13-gevent-25.5.1/lib/python3.13/site-packages/gevent/_threading.py&quot;, line 207 in get
-  File &quot;/nix/store/mdrvf9hd4cf38xq7l484xd6p15b91sm8-python3.13-gevent-25.5.1/lib/python3.13/site-packages/gevent/threadpool.py&quot;, line 195 in run
-
-Thread 0x00007ffff7eb8780 (most recent call first):
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/unittest/mock.py&quot;, line 2193 in _mock_set_magics
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/unittest/mock.py&quot;, line 2169 in __init__
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/unittest/mock.py&quot;, line 1090 in _get_child_mock
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/unittest/mock.py&quot;, line 580 in __get_return_value
-  File &quot;/nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/unittest/mock.py&quot;, line ??? in _execute_mock_call
-  &lt;invalid frame&gt;
-
-Extension modules: greenlet._greenlet, zope.interface._zope_interface_coptimizations, gevent.libev.corecext, gevent._gevent_c_greenlet_primitives, gevent._gevent_c_hub_local, gevent._gevent_c_waiter, gevent._gevent_c_hub_primitives, gevent._gevent_c_ident, gevent._gevent_cgreenlet, gevent._gevent_c_abstract_linkable, gevent._gevent_cevent, gevent._gevent_cqueue, charset_normalizer.md, requests.packages.charset_normalizer.md, requests.packages.chardet.md, gevent._gevent_c_semaphore, gevent._gevent_c_imap, lxml._elementpath, lxml.etree (total: 19)
-/nix/store/zai16nq3b9wphaz278l3kavw81gvf9m2-pytest-check-hook/nix-support/setup-hook: line 23:   317 Segmentation fault         /nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
-
 documenso
 <pre>Configuring npm
 Validating consistency between /build/source/package-lock.json and /nix/store/m4d0hckndwadljinshlbzmbfcbz8xcmg-documenso-1.12.6-npm-deps/package-lock.json
@@ -374,14 +354,14 @@ kilocode-cli
 @kilocode/cli:deps:install: npm error Exit handler never called!
 @kilocode/cli:deps:install: npm error This is an error with npm itself. Please report this error at:
 @kilocode/cli:deps:install: npm error   &lt;https://github.com/npm/cli/issues&gt;
-@kilocode/cli:deps:install: npm error A complete log of this run can be found in: /build/tmp.kHeyQXbgTd/.npm/_logs/2026-02-18T07_45_29_405Z-debug-0.log
+@kilocode/cli:deps:install: npm error A complete log of this run can be found in: /build/tmp.Qy8hI57gHZ/.npm/_logs/2026-02-18T07_52_45_951Z-debug-0.log
 @kilocode/cli:deps:install:  ELIFECYCLE  Command failed with exit code 1.
 @kilocode/cli:deps:install: ERROR: command finished with error: command (/build/source/cli) /nix/store/dimsg0mxvqrc973zq0h477zfnm8mkjqw-pnpm-10.30.0/bin/pnpm run deps:install exited (1)
 @kilocode/cli#deps:install: command (/build/source/cli) /nix/store/dimsg0mxvqrc973zq0h477zfnm8mkjqw-pnpm-10.30.0/bin/pnpm run deps:install exited (1)
 
  Tasks:    11 successful, 12 total
 Cached:    0 cached, 12 total
-  Time:    2m6.427s
+  Time:    1m51.567s
 Failed:    @kilocode/cli#deps:install
 
     ...Finishing writing to cache...
@@ -389,16 +369,16 @@ Failed:    @kilocode/cli#deps:install
  ERROR  run failed: command  exited (1)</pre>
 
 sftool-gui
-<pre>node_modules/.pnpm/node_modules/.bin/vue-demi-fix: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/update-browserslist-db: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/parser: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/yaml: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/rollup: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/glob: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/cssesc: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+<pre>node_modules/.pnpm/node_modules/.bin/nanoid: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
 node_modules/.pnpm/node_modules/.bin/esbuild: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/node_modules/.bin/he: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/cssesc: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/yaml: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/update-browserslist-db: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/glob: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/parser: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/rollup: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
 node_modules/.pnpm/node_modules/.bin/node-which: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/node_modules/.bin/he: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/sh&quot;
 Finished pnpmConfigHook
 Running phase: buildPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
