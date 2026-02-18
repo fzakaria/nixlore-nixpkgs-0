@@ -1,46 +1,39 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
-Date: Wed, 18 Feb 2026 18:11:00 +0000
-Message-ID: <488068.c3922372708@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 21:09:38 +0000
+Message-ID: <488068.r3822255200@nixpkgs.nixlore.dev>
 In-Reply-To: <488068@nixpkgs.nixlore.dev>
 References: <488068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3922372708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#pullrequestreview-3822255200
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the new JSON response has a `unsavedDependencies` field, which I'm guessing is safe to ignore.
+Approved.
 
-@gepbird can you apply this patch?
-```diff
-diff --git a/pkgs/by-name/pr/prisma_6/package.nix b/pkgs/by-name/pr/prisma_6/package.nix
-index d552a05422ffb1..55123fb74da3c5 100644
---- a/pkgs/by-name/pr/prisma_6/package.nix
-+++ b/pkgs/by-name/pr/prisma_6/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+## `nixpkgs-review` result
 
-     # Fetch CLI workspace dependencies
-     deps_json=$(pnpm list --filter ./packages/cli --prod --depth Infinity --json)
--    deps=$(jq -r '[.. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
-+    deps=$(jq -r '[del(.. | .unsavedDependencies?) | .. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-     # Remove unnecessary external dependencies
-     find . -name node_modules -type d -prune -exec rm -rf {} +
-diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
-index 68cd556f5b2510..97060cda953c4d 100644
---- a/pkgs/by-name/pr/prisma_7/package.nix
-+++ b/pkgs/by-name/pr/prisma_7/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+Command: `nixpkgs-review pr 488068 --package prisma_6 --package prisma_7.tests --package umami.tests --package prisma_7 --package linkwarden --package ghostfolio --package umami --package prisma_6.tests --package linkwarden.tests`
+Commit: `5a341beed031a9858c3297769a1a29173bd6846e`
 
-     # Fetch CLI workspace dependencies
-     deps_json=$(pnpm list --filter ./packages/cli --prod --depth Infinity --json)
--    deps=$(jq -r '[.. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
-+    deps=$(jq -r '[del(.. | .unsavedDependencies?) | .. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
+---
+### `x86_64-linux`
 
-     # Remove unnecessary external dependencies
-     find . -name node_modules -type d -prune -exec rm -rf {} +
-```
-I've built `prisma_7.tests`, `prisma_6.tests`, and `umami.tests` and everything was successful.
+  :white_check_mark: 9 packages built:
+
+- ghostfolio
+- linkwarden
+- linkwarden.tests.linkwarden
+- prisma_6
+- prisma_6.tests.cli
+- prisma_7
+- prisma_7.tests.cli
+- umami
+- umami.tests.umami
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
