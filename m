@@ -1,15 +1,15 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "akrantz01" <akrantz01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: muse-sounds-manager: aborts upon selecting custom muse sounds installation location
-Date: Wed, 18 Feb 2026 17:03:38 +0000
-Message-ID: <490591.c3922009499@nixpkgs.nixlore.dev>
-In-Reply-To: <490591@nixpkgs.nixlore.dev>
-References: <490591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.4
+Date: Wed, 18 Feb 2026 19:17:44 +0000
+Message-ID: <490694.c3922699411@nixpkgs.nixlore.dev>
+In-Reply-To: <490694@nixpkgs.nixlore.dev>
+References: <490694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490591#issuecomment-3922009499
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490694#issuecomment-3922699411
+X-GitHub-Login: akrantz01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so you know that I've confirmed the bug, but yet to find a viable solution. Hang tight!
+Tried deploying this on my servers. It appears to be working as expected
