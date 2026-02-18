@@ -1,68 +1,59 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebox: 0.22.3 -> 0.23.1
-Date: Wed, 18 Feb 2026 10:22:34 +0000
-Message-ID: <491719.patch.e954e2b68155@nixpkgs.nixlore.dev>
-In-Reply-To: <491719@nixpkgs.nixlore.dev>
-References: <491719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.39 -> 2.1.45
+Date: Wed, 18 Feb 2026 10:23:30 +0000
+Message-ID: <491718.c3919959429@nixpkgs.nixlore.dev>
+In-Reply-To: <491718@nixpkgs.nixlore.dev>
+References: <491718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491719/commits/e954e2b681557765f5316bdd52af605f95000292
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491718#issuecomment-3919959429
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebox/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-index bbb118a4c691..c5345c606f6f 100644
---- a/pkgs/by-name/ho/homebox/package.nix
-+++ b/pkgs/by-name/ho/homebox/package.nix
-@@ -6,31 +6,31 @@
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nodejs,
--  go_1_24,
-+  go_1_25,
-   git,
-   cacert,
-   nixosTests,
- }:
- let
-   pname = "homebox";
--  version = "0.22.3";
-+  version = "0.23.1";
-   src = fetchFromGitHub {
-     owner = "sysadminsmedia";
-     repo = "homebox";
-     tag = "v${version}";
--    hash = "sha256-0/pf7jShuoME6it8GPXJ7ugoRLVfpEzu2uaUW0XFwJg=";
-+    hash = "sha256-bKPlaiAJUwEQbHKBRnUvwuPB4sTlgltUm426LsSQ7yQ=";
-   };
- in
- buildGoModule {
-   inherit pname version src;
- 
--  vendorHash = "sha256-pAMWPMZV5U7hIKNNFgRyyqZEH3wjUCplo7cQfKh1A6g=";
-+  vendorHash = "sha256-bHrpZ/zrXl/zjDgn8aETDZZBUQAfVgi6WLDUxFUSmiQ=";
-   modRoot = "backend";
-   # the goModules derivation inherits our buildInputs and buildPhases
-   # Since we do pnpm thing in those it fails if we don't explicitly remove them
-   overrideModAttrs = _: {
-     nativeBuildInputs = [
--      go_1_24
-+      go_1_25
-       git
-       cacert
-     ];
-@@ -42,7 +42,7 @@ buildGoModule {
-     src = "${src}/frontend";
-     pnpm = pnpm_9;
-     fetcherVersion = 1;
--    hash = "sha256-5AEwgI5rQzp/36USr+QEzjgllZkKhhIvlzl+9ZVfGM4=";
-+    hash = "sha256-MG2IzSOjdGIjuKOtbDlI6UY+67+6/AAsnBscFvs2V4o=";
-   };
-   pnpmRoot = "../frontend";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491718`
+Commit: [`09005710f43e0b508b8eaa56a300f3173c87b368`](https://github.com/NixOS/nixpkgs/commit/09005710f43e0b508b8eaa56a300f3173c87b368) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09005710f43e0b508b8eaa56a300f3173c87b368..pull/491718/head))
+Merge: [`c7877af4e8d95d2084cc45c51ddacde17ce4ce55`](https://github.com/NixOS/nixpkgs/commit/c7877af4e8d95d2084cc45c51ddacde17ce4ce55)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/22135567564
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
