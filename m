@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add assertion preventing DynamicUser and user at the same time
-Date: Wed, 18 Feb 2026 22:27:47 +0000
-Message-ID: <491875.c3923541465@nixpkgs.nixlore.dev>
-In-Reply-To: <491875@nixpkgs.nixlore.dev>
-References: <491875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tuttieee.emacs-mcx: 0.107.1 -> 0.107.2
+Date: Wed, 18 Feb 2026 22:27:49 +0000
+Message-ID: <491840.merged.1771453669@nixpkgs.nixlore.dev>
+In-Reply-To: <491840@nixpkgs.nixlore.dev>
+References: <491840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491875#issuecomment-3923541465
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491840
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont know if this assertion is needed. iirc the documented behaviour of DynamicUser is that it disables if User points to an existing user.
-
-This turned out to be broken but that was recently fixed https://github.com/systemd/systemd/issues/40228
+Merged into master as 121f9f5e433ac6a0eb021f284847d9634450938f.
