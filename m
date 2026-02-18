@@ -1,17 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyemu: comply with freedesktop icon specification
-Date: Wed, 18 Feb 2026 21:36:35 +0000
-Message-ID: <491528.c3923346612@nixpkgs.nixlore.dev>
-In-Reply-To: <491528@nixpkgs.nixlore.dev>
-References: <491528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prpll: init at 0.15
+Date: Wed, 18 Feb 2026 21:36:38 +0000
+Message-ID: <491543.rc2824582224@nixpkgs.nixlore.dev>
+In-Reply-To: <491543.patch.20f869c791fe@nixpkgs.nixlore.dev>
+References: <491543@nixpkgs.nixlore.dev> <491543.patch.20f869c791fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491528#issuecomment-3923346612
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491543#discussion_r2824582224
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmmmmm, the highest I've seen is 1024 otherwise, which I hadn't touched, but that size is at least attested across a decent number of packages. I'm not sure what the right call is, the spec itself doesn't mention a maximum, but hicolor's index.theme seems to only list through to 512, but I'm not sure if that actually stops higher ones from being utilized though, nix itself installs 1024 ones too so you'd think this is for a sensible reason.
+> diff --git a/pkgs/by-name/pr/prpll/package.nix b/pkgs/by-name/pr/prpll/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    substituteInPlace src/common.h \
+> +      --replace-fail "__float128" "_Float128"
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 build-release/prpll $out/bin/prpll
 
-someone more knowledgeable about this should probably weigh in, but for the record I'm fine running a second treewide to resize "too large" icons, if we just want to leave that as a future thing to sort out. It'll be much easier to catch after these PRs anyway, plus I doubt there will be many of them in comparison to this treewide.
+nit: `installBin` is probably preferred, here.
