@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.stanza: modernize and remove dependencies
-Date: Wed, 18 Feb 2026 16:31:31 +0000
-Message-ID: <491614.c3921830997@nixpkgs.nixlore.dev>
-In-Reply-To: <491614@nixpkgs.nixlore.dev>
-References: <491614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.astral-sh.ty: init at 2026.14.0
+Date: Wed, 18 Feb 2026 16:32:04 +0000
+Message-ID: <491775.c3921833855@nixpkgs.nixlore.dev>
+In-Reply-To: <491775@nixpkgs.nixlore.dev>
+References: <491775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491614#issuecomment-3921830997
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491775#issuecomment-3921833855
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I can reproduce with nixpkg-review. This seems to be related to https://github.com/NixOS/nixpkgs/pull/491060, so I'm trying a rebase.
+The extension is architecture-related. There is a error in the honepage.
