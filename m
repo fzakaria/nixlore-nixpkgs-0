@@ -1,40 +1,199 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devede: 4.21.0 -> 4.21.1
-Date: Wed, 18 Feb 2026 19:26:22 +0000
-Message-ID: <491844.patch.b4cff50a7005@nixpkgs.nixlore.dev>
-In-Reply-To: <491844@nixpkgs.nixlore.dev>
-References: <491844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.9 -> 2.6.10
+Date: Wed, 18 Feb 2026 19:27:03 +0000
+Message-ID: <491807.c3922740030@nixpkgs.nixlore.dev>
+In-Reply-To: <491807@nixpkgs.nixlore.dev>
+References: <491807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491844/commits/b4cff50a7005b100b5729542f79c82ae15a11eb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491807#issuecomment-3922740030
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devede/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/devede/package.nix b/pkgs/by-name/de/devede/package.nix
-index 999c413e1d46..130b4e638b7a 100644
---- a/pkgs/by-name/de/devede/package.nix
-+++ b/pkgs/by-name/de/devede/package.nix
-@@ -26,7 +26,7 @@ let
- in
- buildPythonApplication (finalAttrs: {
-   pname = "devede";
--  version = "4.21.0";
-+  version = "4.21.1";
-   format = "setuptools";
-   namePrefix = "";
- 
-@@ -34,7 +34,7 @@ buildPythonApplication (finalAttrs: {
-     owner = "rastersoft";
-     repo = "devedeng";
-     rev = finalAttrs.version;
--    hash = "sha256-sLJkIKw0ciX6spugbdO0eZ1dIkoHfuu5e/f2XwA70a0=";
-+    hash = "sha256-ZOXoxK43yYzq3C4dIlW2xx/xjVIKr/v9k478TvrUbF8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491807`
+Commit: `afc087222726116fa5773eedf95c115711c1f363`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 173 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- auto-editor
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+- botamusique
+- castero
+- castero.dist
+- catt
+- catt.dist
+- celluloid
+- clapper
+- clapper-enhancers
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- delfin
+- deno
+- dmlive
+- dra-cla
+- era
+- feishin
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gleam
+- gonic
+- gophertube
+- gpodder
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- invidtui
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jellyfin-tui
+- jellytui
+- jftui
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kikoplay
+- klipperscreen
+- kodiPackages.sendtokodi
+- linux-wallpaperengine
+- liquidsoap
+- lollypop
+- memento
+- minitube
+- mkchromecast
+- mkchromecast.dist
+- monophony
+- monophony.dist
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-handler
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- nixpkgs-manual
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pinchflat
+- pipe-viewer
+- pipe-viewer.devdoc
+- pipeline
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider.dist
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist
+- python313Packages.yark
+- python313Packages.yark.dist
+- yt-dlp (python313Packages.yt-dlp)
+- yt-dlp.dist (python313Packages.yt-dlp.dist)
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider.dist
+- python314Packages.mpv
+- python314Packages.mpv.dist
+- python314Packages.tubeup
+- python314Packages.tubeup.dist
+- python314Packages.yark
+- python314Packages.yark.dist
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp.dist
+- qimgv
+- qtgreet
+- quarto
+- quartoMinimal
+- radiance-vj
+- radio-cli
+- radioboat
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sharedown
+- shira
+- shira.dist
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- somafm-cli
+- spotdl
+- spotdl.dist
+- subtitleedit
+- svp
+- switchfin
+- szurubooru.server
+- szurubooru.server.dist
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tests.home-assistant-component-tests.media_extractor
+- tomato-c
+- tuba
+- varia
+- vidcutter
+- vidcutter.dist
+- video-downloader
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-fuzzy
+- vimPlugins.ddc-source-around
+- vimPlugins.ddc-source-file
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.peek-nvim
+- vimPlugins.vim-pluto
+- windmill
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdl-sub
+- ytdl-sub.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist
+- ytui-music
