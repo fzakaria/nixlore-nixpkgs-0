@@ -1,389 +1,119 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/44] i3: migrate to by-name
-Date: Wed, 18 Feb 2026 16:32:50 +0000
-Message-ID: <491803.patch.d6ae1aeff5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/44] i3altlayout: migrate to by-name
+Date: Wed, 18 Feb 2026 16:32:51 +0000
+Message-ID: <491803.patch.4cbbcc90c456@nixpkgs.nixlore.dev>
 In-Reply-To: <491803@nixpkgs.nixlore.dev>
 References: <491803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/d6ae1aeff5da40c68ce25df93ea11d71c5fee43b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803/commits/4cbbcc90c4567c0b3075715212d35b85d047c31d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/i3/default.nix            | 171 ------------------
- pkgs/by-name/i3/i3/package.nix                | 171 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 171 insertions(+), 173 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/i3/default.nix
- create mode 100644 pkgs/by-name/i3/i3/package.nix
+ .../window-managers/i3/altlayout.nix          | 36 -------------------
+ pkgs/by-name/i3/i3altlayout/package.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/i3/altlayout.nix
+ create mode 100644 pkgs/by-name/i3/i3altlayout/package.nix
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+diff --git a/pkgs/applications/window-managers/i3/altlayout.nix b/pkgs/applications/window-managers/i3/altlayout.nix
 deleted file mode 100644
-index 7a2432747630..000000000000
---- a/pkgs/applications/window-managers/i3/default.nix
+index 4e324c8cb7ef..000000000000
+--- a/pkgs/applications/window-managers/i3/altlayout.nix
 +++ /dev/null
-@@ -1,171 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
--  fetchFromGitHub,
 -  lib,
--  stdenv,
--  pkg-config,
--  makeWrapper,
--  meson,
--  ninja,
--  installShellFiles,
--  libxcb,
--  libxcb-keysyms,
--  libxcb-util,
--  libxcb-wm,
--  xcbutilxrm,
--  libstartup_notification,
--  libx11,
--  pcre2,
--  libev,
--  yajl,
--  libxcb-cursor,
--  perl,
--  pango,
--  perlPackages,
--  libxkbcommon,
--  xorg-server,
--  xvfb-run,
--  xdotool,
--  xrandr,
--  setxkbmap,
--  which,
--  asciidoc,
--  xmlto,
--  docbook_xml_dtd_45,
--  docbook_xsl,
--  findXMLCatalogs,
--  nixosTests,
--  nix-update-script,
+-  python3Packages,
+-  fetchPypi,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "i3";
--  version = "4.24";
+-python3Packages.buildPythonApplication rec {
+-  pname = "i3altlayout";
+-  version = "0.3";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "i3";
--    repo = "i3";
--    tag = finalAttrs.version;
--    hash = "sha256-2tuhfB/SMN+osCBfZtw/yDPhNNEhBH4Qo6dexpqVWYk=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1h0phf3s6ljffxw0bs73k041wildaz01h37iv5mxhami41wrh4qf";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--    makeWrapper
--    meson
--    ninja
--    installShellFiles
--    perl
--    asciidoc
--    xmlto
--    docbook_xml_dtd_45
--    docbook_xsl
--    findXMLCatalogs
+-  pythonRemoveDeps = [ "enum-compat" ];
+-
+-  pythonPath = with python3Packages; [
+-    i3ipc
+-    docopt
 -  ];
 -
--  mesonFlags = [
--    (lib.mesonBool "docs" true)
--    (lib.mesonBool "mans" true)
--  ];
+-  doCheck = false;
 -
--  buildInputs = [
--    libxcb
--    libxcb-keysyms
--    libxcb-util
--    libxcb-wm
--    xcbutilxrm
--    libxkbcommon
--    libstartup_notification
--    libx11
--    pcre2
--    libev
--    yajl
--    libxcb-cursor
--    perl
--    pango
--    perlPackages.AnyEventI3
--    perlPackages.X11XCB
--    perlPackages.IPCRun
--    perlPackages.ExtUtilsPkgConfig
--    perlPackages.InlineC
--  ];
--
--  postPatch = ''
--    patchShebangs .
--
--    # This testcase generates a Perl executable file with a shebang, and
--    # patchShebangs can't replace a shebang in the middle of a file.
--    if [ -f testcases/t/318-i3-dmenu-desktop.t ]; then
--      substituteInPlace testcases/t/318-i3-dmenu-desktop.t \
--        --replace-fail "#!/usr/bin/env perl" "#!${lib.getExe perl}"
--    fi
--  '';
--
--  # xvfb-run is available only on Linux
--  doCheck = stdenv.hostPlatform.isLinux;
--
--  nativeCheckInputs = lib.optionals finalAttrs.finalPackage.doCheck [
--    xorg-server
--    xvfb-run
--    xdotool
--    setxkbmap
--    xrandr
--    which
--  ];
--
--  checkPhase = ''
--    runHook preCheck
--
--    test_failed=
--    # "| cat" disables fancy progress reporting which makes the log unreadable.
--    ./complete-run.pl -p 1 --keep-xserver-output | cat || test_failed="complete-run.pl returned $?"
--    if [ -z "$test_failed" ]; then
--      # Apparently some old versions of `complete-run.pl` did not return a
--      # proper exit code, so check the log for signs of errors too.
--      grep -q '^not ok' latest/complete-run.log && test_failed="test log contains errors" ||:
--    fi
--    if [ -n "$test_failed" ]; then
--      echo "***** Error: $test_failed"
--      echo "===== Test log ====="
--      cat latest/complete-run.log
--      echo "===== End of test log ====="
--      false
--    fi
--
--    runHook postCheck
--  '';
--
--  postInstall = ''
--    wrapProgram "$out/bin/i3-save-tree" --prefix PERL5LIB ":" "$PERL5LIB"
--    for program in $out/bin/i3-sensible-*; do
--      sed -i 's/which/command -v/' $program
--    done
--
--    installManPage man/*.1
--  '';
--
--  separateDebugInfo = true;
--
--  passthru = {
--    updateScript = nix-update-script { };
--    tests = {
--      inherit (nixosTests) i3wm;
--    };
--  };
+-  pythonImportsCheck = [ "i3altlayout" ];
 -
 -  meta = {
--    description = "Tiling window manager";
--    homepage = "https://i3wm.org";
--    maintainers = with lib.maintainers; [ fpletz ];
--    mainProgram = "i3";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
--
--    longDescription = ''
--      A tiling window manager primarily targeted at advanced users and
--      developers. Based on a tree as data structure, supports tiling,
--      stacking, and tabbing layouts, handled dynamically, as well as
--      floating windows. Configured via plain text file. Multi-monitor.
--      UTF-8 clean.
--    '';
+-    maintainers = with lib.maintainers; [ magnetophon ];
+-    description = "Helps you handle more efficiently your screen real estate in i3wm by auto-splitting windows on their longest side";
+-    mainProgram = "i3altlayout";
+-    homepage = "https://github.com/deadc0de6/i3altlayout";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.linux;
 -  };
--})
-diff --git a/pkgs/by-name/i3/i3/package.nix b/pkgs/by-name/i3/i3/package.nix
+-}
+diff --git a/pkgs/by-name/i3/i3altlayout/package.nix b/pkgs/by-name/i3/i3altlayout/package.nix
 new file mode 100644
-index 000000000000..7a2432747630
+index 000000000000..4e324c8cb7ef
 --- /dev/null
-+++ b/pkgs/by-name/i3/i3/package.nix
-@@ -0,0 +1,171 @@
++++ b/pkgs/by-name/i3/i3altlayout/package.nix
+@@ -0,0 +1,36 @@
 +{
-+  fetchFromGitHub,
 +  lib,
-+  stdenv,
-+  pkg-config,
-+  makeWrapper,
-+  meson,
-+  ninja,
-+  installShellFiles,
-+  libxcb,
-+  libxcb-keysyms,
-+  libxcb-util,
-+  libxcb-wm,
-+  xcbutilxrm,
-+  libstartup_notification,
-+  libx11,
-+  pcre2,
-+  libev,
-+  yajl,
-+  libxcb-cursor,
-+  perl,
-+  pango,
-+  perlPackages,
-+  libxkbcommon,
-+  xorg-server,
-+  xvfb-run,
-+  xdotool,
-+  xrandr,
-+  setxkbmap,
-+  which,
-+  asciidoc,
-+  xmlto,
-+  docbook_xml_dtd_45,
-+  docbook_xsl,
-+  findXMLCatalogs,
-+  nixosTests,
-+  nix-update-script,
++  python3Packages,
++  fetchPypi,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "i3";
-+  version = "4.24";
++python3Packages.buildPythonApplication rec {
++  pname = "i3altlayout";
++  version = "0.3";
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "i3";
-+    repo = "i3";
-+    tag = finalAttrs.version;
-+    hash = "sha256-2tuhfB/SMN+osCBfZtw/yDPhNNEhBH4Qo6dexpqVWYk=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1h0phf3s6ljffxw0bs73k041wildaz01h37iv5mxhami41wrh4qf";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+    meson
-+    ninja
-+    installShellFiles
-+    perl
-+    asciidoc
-+    xmlto
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    findXMLCatalogs
++  pythonRemoveDeps = [ "enum-compat" ];
++
++  pythonPath = with python3Packages; [
++    i3ipc
++    docopt
 +  ];
 +
-+  mesonFlags = [
-+    (lib.mesonBool "docs" true)
-+    (lib.mesonBool "mans" true)
-+  ];
++  doCheck = false;
 +
-+  buildInputs = [
-+    libxcb
-+    libxcb-keysyms
-+    libxcb-util
-+    libxcb-wm
-+    xcbutilxrm
-+    libxkbcommon
-+    libstartup_notification
-+    libx11
-+    pcre2
-+    libev
-+    yajl
-+    libxcb-cursor
-+    perl
-+    pango
-+    perlPackages.AnyEventI3
-+    perlPackages.X11XCB
-+    perlPackages.IPCRun
-+    perlPackages.ExtUtilsPkgConfig
-+    perlPackages.InlineC
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs .
-+
-+    # This testcase generates a Perl executable file with a shebang, and
-+    # patchShebangs can't replace a shebang in the middle of a file.
-+    if [ -f testcases/t/318-i3-dmenu-desktop.t ]; then
-+      substituteInPlace testcases/t/318-i3-dmenu-desktop.t \
-+        --replace-fail "#!/usr/bin/env perl" "#!${lib.getExe perl}"
-+    fi
-+  '';
-+
-+  # xvfb-run is available only on Linux
-+  doCheck = stdenv.hostPlatform.isLinux;
-+
-+  nativeCheckInputs = lib.optionals finalAttrs.finalPackage.doCheck [
-+    xorg-server
-+    xvfb-run
-+    xdotool
-+    setxkbmap
-+    xrandr
-+    which
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    test_failed=
-+    # "| cat" disables fancy progress reporting which makes the log unreadable.
-+    ./complete-run.pl -p 1 --keep-xserver-output | cat || test_failed="complete-run.pl returned $?"
-+    if [ -z "$test_failed" ]; then
-+      # Apparently some old versions of `complete-run.pl` did not return a
-+      # proper exit code, so check the log for signs of errors too.
-+      grep -q '^not ok' latest/complete-run.log && test_failed="test log contains errors" ||:
-+    fi
-+    if [ -n "$test_failed" ]; then
-+      echo "***** Error: $test_failed"
-+      echo "===== Test log ====="
-+      cat latest/complete-run.log
-+      echo "===== End of test log ====="
-+      false
-+    fi
-+
-+    runHook postCheck
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/i3-save-tree" --prefix PERL5LIB ":" "$PERL5LIB"
-+    for program in $out/bin/i3-sensible-*; do
-+      sed -i 's/which/command -v/' $program
-+    done
-+
-+    installManPage man/*.1
-+  '';
-+
-+  separateDebugInfo = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      inherit (nixosTests) i3wm;
-+    };
-+  };
++  pythonImportsCheck = [ "i3altlayout" ];
 +
 +  meta = {
-+    description = "Tiling window manager";
-+    homepage = "https://i3wm.org";
-+    maintainers = with lib.maintainers; [ fpletz ];
-+    mainProgram = "i3";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+
-+    longDescription = ''
-+      A tiling window manager primarily targeted at advanced users and
-+      developers. Based on a tree as data structure, supports tiling,
-+      stacking, and tabbing layouts, handled dynamically, as well as
-+      floating windows. Configured via plain text file. Multi-monitor.
-+      UTF-8 clean.
-+    '';
++    maintainers = with lib.maintainers; [ magnetophon ];
++    description = "Helps you handle more efficiently your screen real estate in i3wm by auto-splitting windows on their longest side";
++    mainProgram = "i3altlayout";
++    homepage = "https://github.com/deadc0de6/i3altlayout";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1315f6b51ac5..f41ea6c65ba7 100644
+index f41ea6c65ba7..60589db564c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9505,8 +9505,6 @@ with pkgs;
- 
-   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
- 
--  i3 = callPackage ../applications/window-managers/i3 { };
--
-   i3-auto-layout = callPackage ../applications/window-managers/i3/auto-layout.nix { };
+@@ -9509,8 +9509,6 @@ with pkgs;
  
    i3-rounded = callPackage ../applications/window-managers/i3/rounded.nix { };
+ 
+-  i3altlayout = callPackage ../applications/window-managers/i3/altlayout.nix { };
+-
+   i3-balance-workspace =
+     python3Packages.callPackage ../applications/window-managers/i3/balance-workspace.nix
+       { };
