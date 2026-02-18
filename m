@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sonarsource.sonarlint-vscode: 4.42.0 -> 4.43.0
-Date: Wed, 18 Feb 2026 21:45:07 +0000
-Message-ID: <491571.merged.1771451107@nixpkgs.nixlore.dev>
-In-Reply-To: <491571@nixpkgs.nixlore.dev>
-References: <491571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.functions-framework: 3.10.0 -> 3.10.1
+Date: Wed, 18 Feb 2026 21:45:29 +0000
+Message-ID: <491780.r3822391252@nixpkgs.nixlore.dev>
+In-Reply-To: <491780@nixpkgs.nixlore.dev>
+References: <491780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491780#pullrequestreview-3822391252
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e28e21cf10e8020b2eecf400b30efd299535f6a8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
