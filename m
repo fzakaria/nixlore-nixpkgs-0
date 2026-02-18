@@ -1,15 +1,15 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: livekit: Support for turn_server credentials
-Date: Wed, 18 Feb 2026 22:50:27 +0000
-Message-ID: <480214.c3923617125@nixpkgs.nixlore.dev>
-In-Reply-To: <480214@nixpkgs.nixlore.dev>
-References: <480214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-typify: 0.1.0 -> 0.5.0
+Date: Wed, 18 Feb 2026 23:53:26 +0000
+Message-ID: <480203.c3923882335@nixpkgs.nixlore.dev>
+In-Reply-To: <480203@nixpkgs.nixlore.dev>
+References: <480203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480214#issuecomment-3923617125
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480203#issuecomment-3923882335
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be very useful to have a better support of matrix RTC using livekit + coturn. With the discord enshitification, it may be interesting to some people self-hosting an alternative
+done! i wanted to rebase from master, but it seems that was too many objects for git to handle (my `git fetch upstream` was hanging). I had to re-create a new branch, and re-make a commit
