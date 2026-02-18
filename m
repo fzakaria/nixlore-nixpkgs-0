@@ -1,32 +1,19 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.2
-Date: Wed, 18 Feb 2026 08:36:20 +0000
-Message-ID: <485482.rc2821026198@nixpkgs.nixlore.dev>
-In-Reply-To: <485482.patch.702e4ef699b2@nixpkgs.nixlore.dev>
-References: <485482@nixpkgs.nixlore.dev> <485482.patch.702e4ef699b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.27 -> LTS 24.29
+Date: Wed, 18 Feb 2026 08:36:23 +0000
+Message-ID: <485516.c3919432412@nixpkgs.nixlore.dev>
+In-Reply-To: <485516@nixpkgs.nixlore.dev>
+References: <485516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482#discussion_r2821026198
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516#issuecomment-3919432412
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mouser/default.nix b/pkgs/development/python-modules/mouser/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +  pythonImportsCheck = [ "mouser" ];
-> +  # Search tests require an API key and network access
-> +  disabledTests = [
-> +    "search"
-> +  ];
+We currently don't have an open haskell-updates PR (it's my turn right now, and I plan to open one soon), so I'm posting here:
 
-```suggestion
-  disabledTests = [
-    # Search tests require an API key and network access
-    "search"
-  ];
-```
+@mdaniels5757 I see you have been fixing the automatic merge for haskell-updates a few times in the last couple of days - thank you. However, I now noticed 3 times in a row, that after the merge the haskell-updates branch has broken treefmt or eval and I had to fix it manually.
+
+Please make sure to run `treefmt` and `nix-build ci -A eval.baseline` locally before pushing to the haskell-updates branch after fixing conflicts - and fixing any errors in the merge commit itself.
