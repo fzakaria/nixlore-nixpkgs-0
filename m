@@ -1,27 +1,15 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
-Date: Wed, 18 Feb 2026 15:59:32 +0000
-Message-ID: <488395.rc2823102703@nixpkgs.nixlore.dev>
-In-Reply-To: <488395.rc2822908209@nixpkgs.nixlore.dev>
-References: <488395@nixpkgs.nixlore.dev> <488395.rc2822908209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] convertall: re-init at 1.0.2
+Date: Wed, 18 Feb 2026 16:09:03 +0000
+Message-ID: <488372.c3921707326@nixpkgs.nixlore.dev>
+In-Reply-To: <488372@nixpkgs.nixlore.dev>
+References: <488372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2823102703
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488372#issuecomment-3921707326
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -273,6 +273,16 @@ in
-> [...]
-> +        default = false;
-> +        description = ''
-> +          Whether to generate the manual page index caches at runtime using
-> +          a systemd service. Note that this is currently only supported by the
-> +          man-db module.
-> +        '';
-> +      };
-> +
-
-Maybe, if [fdaa84f](https://github.com/NixOS/nixpkgs/pull/488395/commits/fdaa84f14353b747af0cf2728bfef115585835f6) looks fine, then I'll reorder this so it doesn't introduce a new option and immediately renames it.
+If you really need it, that's fine. Another thing is that our current documentation still requires a specific Flutter version.
