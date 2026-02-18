@@ -1,15 +1,17 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: disable C++ bindings for static FreeBSD cross builds
-Date: Wed, 18 Feb 2026 18:36:30 +0000
-Message-ID: <485688.merged.1771439790@nixpkgs.nixlore.dev>
-In-Reply-To: <485688@nixpkgs.nixlore.dev>
-References: <485688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spideroak: 7.5.0 -> 7.5.2
+Date: Wed, 18 Feb 2026 20:53:19 +0000
+Message-ID: <486024.rc2824404574@nixpkgs.nixlore.dev>
+In-Reply-To: <486024.patch.549dfae91415@nixpkgs.nixlore.dev>
+References: <486024@nixpkgs.nixlore.dev> <486024.patch.549dfae91415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485688
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486024#discussion_r2824404574
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f84d6f6cd5f17d594439710f40349ba7d0706f4b.
+> diff --git a/pkgs/by-name/sp/spideroak/package.nix b/pkgs/by-name/sp/spideroak/package.nix
+
+`sha256` hash should be also updated here.
