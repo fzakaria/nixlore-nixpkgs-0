@@ -1,15 +1,17 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.39 -> 2.1.45
-Date: Wed, 18 Feb 2026 10:17:00 +0000
-Message-ID: <491718.c3919927883@nixpkgs.nixlore.dev>
-In-Reply-To: <491718@nixpkgs.nixlore.dev>
-References: <491718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.moshfeu.compare-folders: 0.25.3 -> 0.27.0
+Date: Wed, 18 Feb 2026 10:17:01 +0000
+Message-ID: <491714.r3818994193@nixpkgs.nixlore.dev>
+In-Reply-To: <491714@nixpkgs.nixlore.dev>
+References: <491714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491718#issuecomment-3919927883
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491714#pullrequestreview-3818994193
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #490550
+Approved.
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
