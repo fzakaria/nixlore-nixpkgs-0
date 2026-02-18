@@ -1,19 +1,32 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.11.4 -> 4.8.14.1
-Date: Wed, 18 Feb 2026 14:14:17 +0000
-Message-ID: <488067.c3921072027@nixpkgs.nixlore.dev>
-In-Reply-To: <488067@nixpkgs.nixlore.dev>
-References: <488067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
+Date: Wed, 18 Feb 2026 15:27:22 +0000
+Message-ID: <488395.rc2822908209@nixpkgs.nixlore.dev>
+In-Reply-To: <488395.patch.5d7f64409495@nixpkgs.nixlore.dev>
+References: <488395@nixpkgs.nixlore.dev> <488395.patch.5d7f64409495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488067#issuecomment-3921072027
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2822908209
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just ran nixpkgs-review again and for me the error doesn't show up.
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -273,6 +273,16 @@ in
+> [...]
+> +        default = false;
+> +        description = ''
+> +          Whether to generate the manual page index caches at runtime using
+> +          a systemd service. Note that this is currently only supported by the
+> +          man-db module.
+> +        '';
+> +      };
+> +
 
-Probably you need to register a vpn config. It fails on the 'home' page.
-'Welcome' page is also working for me
-https://github.com/user-attachments/assets/85cfa469-1472-4685-899b-077c56d929c8
+Maybe it should even be:
+
+```nix
+  man.cache.enable
+  man.cache.generateAtRuntime
+```
