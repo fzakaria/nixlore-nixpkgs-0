@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Woynert" <Woynert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuttl: 0.24.0 -> 0.25.0
-Date: Wed, 18 Feb 2026 13:56:24 +0000
-Message-ID: <491768.patch.b65bc25db77a@nixpkgs.nixlore.dev>
-In-Reply-To: <491768@nixpkgs.nixlore.dev>
-References: <491768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] boomer: init at 0-unstable-2024-02-08
+Date: Wed, 18 Feb 2026 13:58:31 +0000
+Message-ID: <491769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491768/commits/b65bc25db77a741b5ebb5161e17163582fdb6fde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491769
+X-GitHub-Login: Woynert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kuttl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Boomer is a X11 tool for zooming in the screen, useful for graphics programmer to inspect pixels from close or as a general tool for accessibility to read small text.
 
-diff --git a/pkgs/by-name/ku/kuttl/package.nix b/pkgs/by-name/ku/kuttl/package.nix
-index 1ab982a7b184..40feb7b5ddb0 100644
---- a/pkgs/by-name/ku/kuttl/package.nix
-+++ b/pkgs/by-name/ku/kuttl/package.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kuttl";
--  version = "0.24.0";
-+  version = "0.25.0";
-   cli = "kubectl-kuttl";
- 
-   src = fetchFromGitHub {
-     owner = "kudobuilder";
-     repo = "kuttl";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Hkq1VukyImRLSQrOtH7IJyt2S8Zl+SNiWJfX4HpiOI4=";
-+    sha256 = "sha256-ptF6T83PZY3avFnFeMdS6voZXRYVXFDxER03rNEX+s0=";
-   };
- 
--  vendorHash = "sha256-et/52c++8pgVgguCbPidVg0zFm9p7SVYI97N8sQ2KYQ=";
-+  vendorHash = "sha256-UgFf+iKtJDeBxILCfshgqTU9ecALLyJwwOULsTKcjjk=";
- 
-   subPackages = [ "cmd/kubectl-kuttl" ];
- 
+Homepage: https://github.com/tsoding/boomer
+
+Video:
+
+https://github.com/user-attachments/assets/a140be75-832b-4763-a644-7f256f334a32
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491769
+base-commit: 958556a89ccbbb700e669037e02a3f7bb8a7a878
