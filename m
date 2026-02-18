@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emulated-roku: 0.4.0 -> 0.5.1
-Date: Wed, 18 Feb 2026 23:27:43 +0000
-Message-ID: <491870.merged.1771457263@nixpkgs.nixlore.dev>
-In-Reply-To: <491870@nixpkgs.nixlore.dev>
-References: <491870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] various: move prometheus packages to pkgs/by-name
+Date: Wed, 18 Feb 2026 23:29:48 +0000
+Message-ID: <491874.r3822721965@nixpkgs.nixlore.dev>
+In-Reply-To: <491874@nixpkgs.nixlore.dev>
+References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491870
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874#pullrequestreview-3822721965
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7257c3f540ea0c9169870b29841b9c5b85586cd7.
+Approved.
+
+Thanks, looks good!
+
+> should i request reviews of all 42 maintainers of these packages?
+
+No, for a rather trivial change that would be excessive. I think pinging the core prometheus maintainers is enough (I'd also ping the prometheus exporters NixOS test maintainers if there were any).
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
