@@ -1,8 +1,8 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: pass --preserve-env to sudo calls
-Date: Wed, 18 Feb 2026 19:36:37 +0000
-Message-ID: <491848.closed.1771443397@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 19:36:55 +0000
+Message-ID: <491848.reopened.1771443415@nixpkgs.nixlore.dev>
 In-Reply-To: <491848@nixpkgs.nixlore.dev>
 References: <491848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
