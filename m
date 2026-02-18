@@ -1,76 +1,124 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests/nix-daemon-unprivileged: Add test for non-root nix daemon
-Date: Wed, 18 Feb 2026 16:51:18 +0000
-Message-ID: <491809.patch.795c26dca5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <491809@nixpkgs.nixlore.dev>
-References: <491809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvswitch: 3.6.1 -> 3.7.0
+Date: Wed, 18 Feb 2026 16:53:31 +0000
+Message-ID: <491800.c3921943812@nixpkgs.nixlore.dev>
+In-Reply-To: <491800@nixpkgs.nixlore.dev>
+References: <491800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491809/commits/795c26dca5d17874fc0a08899776f48b33e6cf4c
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491800#issuecomment-3921943812
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix               |  1 +
- nixos/tests/nix-daemon-unprivileged.nix | 38 +++++++++++++++++++++++++
- 2 files changed, 39 insertions(+)
- create mode 100644 nixos/tests/nix-daemon-unprivileged.nix
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a4c56e474fba..bff977f16733 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1099,6 +1099,7 @@ in
-   nix-channel = pkgs.callPackage ../modules/config/nix-channel/test.nix { };
-   nix-config = runTest ./nix-config.nix;
-   nix-daemon-firewall = runTest ./nix-daemon-firewall.nix;
-+  nix-daemon-unprivileged = runTest ./nix-daemon-unprivileged.nix;
-   nix-ld = runTest ./nix-ld.nix;
-   nix-misc = handleTest ./nix/misc.nix { };
-   nix-required-mounts = runTest ./nix-required-mounts;
-diff --git a/nixos/tests/nix-daemon-unprivileged.nix b/nixos/tests/nix-daemon-unprivileged.nix
-new file mode 100644
-index 000000000000..34aa3d8b83ce
---- /dev/null
-+++ b/nixos/tests/nix-daemon-unprivileged.nix
-@@ -0,0 +1,38 @@
-+{ lib, pkgs, ... }:
-+{
-+  name = "nix-daemon-unprivileged";
-+  meta.maintainers = with lib.maintainers; [ artemist ];
-+
-+  nodes.machine = {
-+    users.groups.nix-daemon = { };
-+    users.users.nix-daemon = {
-+      isSystemUser = true;
-+      group = "nix-daemon";
-+    };
-+
-+    nix = {
-+      package = pkgs.nixVersions.git;
-+      daemonUser = "nix-daemon";
-+      daemonGroup = "nix-daemon";
-+      settings.experimental-features = [
-+        "local-overlay-store"
-+        "auto-allocate-uids"
-+      ];
-+    };
-+
-+    # Easiest way to get a file onto the machine
-+    environment.etc."test.nix".text = ''
-+      derivation {
-+        name = "test";
-+        builder = "/bin/sh";
-+        args = [ "-c" "echo succeeded > $out" ];
-+        system = "${pkgs.stdenv.hostPlatform.system}";
-+      }
-+    '';
-+  };
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("sockets.target")
-+    machine.succeed("NIX_REMOTE=daemon nix-build /etc/test.nix")
-+  '';
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491800 --additional-package openvswitch.tests`
+Commit: `10df8255341fa151cd634c4be6e6458e40b6511c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 79 packages built:
+
+- appvm
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- gnome-boxes
+- kraft
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt
+- ocamlPackages_latest.ocaml_libvirt
+- openvswitch
+- openvswitch-dpdk
+- openvswitch-dpdk.dev
+- openvswitch-dpdk.lib
+- openvswitch-dpdk.man
+- openvswitch-dpdk.tools
+- openvswitch.dev
+- openvswitch.lib
+- openvswitch.man
+- openvswitch.tests.default
+- openvswitch.tests.incus
+- openvswitch.tools
+- ovn
+- ovn.dev
+- ovn.lib
+- ovn.man
+- ovn.tools
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- perlPackages.SysVirt.devdoc (perl5Packages.SysVirt.devdoc)
+- pipework
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- xen (python313Packages.xen)
+- xen.boot (python313Packages.xen.boot)
+- xen.dev (python313Packages.xen.dev)
+- xen.doc (python313Packages.xen.doc)
+- xen.man (python313Packages.xen.man)
+- python314Packages.guestfs
+- python314Packages.guestfs.guestfsd
+- python314Packages.libvirt
+- python314Packages.libvirt.dist
+- python314Packages.xen
+- python314Packages.xen.boot
+- python314Packages.xen.dev
+- python314Packages.xen.doc
+- python314Packages.xen.man
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
+- rubyPackages_3_4.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- xen-guest-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- openvswitch
+- openvswitch.dev
+- openvswitch.lib
+- openvswitch.man
+- openvswitch.tests.default
+- openvswitch.tests.incus
+- openvswitch.tools
+- ovn
+- ovn.dev
+- ovn.lib
+- ovn.man
+- ovn.tools
+- pipework
