@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-install-tools: handle spaces in mount paths
-Date: Wed, 18 Feb 2026 14:08:03 +0000
-Message-ID: <491739.closed.1771423683@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 14:08:05 +0000
+Message-ID: <491739.reopened.1771423685@nixpkgs.nixlore.dev>
 In-Reply-To: <491739@nixpkgs.nixlore.dev>
 References: <491739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
