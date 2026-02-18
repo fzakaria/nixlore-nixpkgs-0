@@ -1,27 +1,28 @@
-From: "squishykid" <squishykid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] entire: add maintainer squishykid and fixup
-Date: Wed, 18 Feb 2026 09:32:41 +0000
-Message-ID: <491408.rc2821288058@nixpkgs.nixlore.dev>
-In-Reply-To: <491408.rc2818954510@nixpkgs.nixlore.dev>
-References: <491408@nixpkgs.nixlore.dev> <491408.rc2818954510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.9 -> 2.6.10
+Date: Wed, 18 Feb 2026 09:34:41 +0000
+Message-ID: <491454.c3919691573@nixpkgs.nixlore.dev>
+In-Reply-To: <491454@nixpkgs.nixlore.dev>
+References: <491454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491408#discussion_r2821288058
-X-GitHub-Login: squishykid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491454#issuecomment-3919691573
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/entire/package.nix b/pkgs/by-name/en/entire/package.nix
-> @@ -29,8 +29,14 @@ buildGoModule (finalAttrs: {
-> [...]
->      "-w"
-> +    "-X=github.com/entireio/cli/cmd/entire/cli/buildinfo.Version=${finalAttrs.version}"
-> +    "-X=github.com/entireio/cli/cmd/entire/cli/buildinfo.Commit=${finalAttrs.src.rev}"
->    ];
->  
-> +  preCheck = ''
-> +    export HOME=$TMPDIR
-> +  '';
+@06kellyjac wants to merge this PR.
 
-Thanks for the tip!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: 06kellyjac is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 06kellyjac is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
