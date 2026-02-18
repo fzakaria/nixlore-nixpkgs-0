@@ -1,17 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] COSMIC stable 1.0.7
-Date: Wed, 18 Feb 2026 21:43:58 +0000
-Message-ID: <491727.r3822385907@nixpkgs.nixlore.dev>
-In-Reply-To: <491727@nixpkgs.nixlore.dev>
-References: <491727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaml-language-server: 1.19.2 -> 1.20.0
+Date: Wed, 18 Feb 2026 21:44:14 +0000
+Message-ID: <491560.merged.1771451054@nixpkgs.nixlore.dev>
+In-Reply-To: <491560@nixpkgs.nixlore.dev>
+References: <491560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491727#pullrequestreview-3822385907
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491560
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+Merged into master as 11f8f2e2b80c5ac50e9c8ccda9d4fe27e78869ca.
