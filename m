@@ -1,103 +1,53 @@
-From: "Diego" <diego@strebel.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prst: init at 13.3
-Date: Wed, 18 Feb 2026 23:24:47 +0000
-Message-ID: <491908.patch.739c33a313e7@nixpkgs.nixlore.dev>
-In-Reply-To: <491908@nixpkgs.nixlore.dev>
-References: <491908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 145.0.7632.75/76 -> 145.0.7632.109/110
+Date: Wed, 18 Feb 2026 23:25:30 +0000
+Message-ID: <491909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491908/commits/739c33a313e7e12b52d6b22ab8a0b53fd3c8040a
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491909
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prst/package.nix | 78 ++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/pr/prst/package.nix
+Changelog: https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_18.html
 
-diff --git a/pkgs/by-name/pr/prst/package.nix b/pkgs/by-name/pr/prst/package.nix
-new file mode 100644
-index 000000000000..865387dcfe3e
---- /dev/null
-+++ b/pkgs/by-name/pr/prst/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gmp,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "prst";
-+  version = "13.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "patnashev";
-+    repo = "prst";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-J+45JwkA/z3HmzO9J6RVVXutUAVSzOXDMkyUR3zSh9E=";
-+    fetchSubmodules = true;
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  strictDeps = true;
-+
-+  buildInputs = [ gmp ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  # add #include <cstdint>
-+  # remove static flag
-+  postPatch = ''
-+    for f in framework/arithmetic/*.h; do
-+      sed -i '1i #include <cstdint>' "$f"
-+    done
-+
-+    substituteInPlace src/linux64/Makefile \
-+      --replace-fail "-static" "" \
-+  '';
-+
-+  makeFlags = [
-+    "-C"
-+    "src/linux64"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installBin src/linux64/prst
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = "-v";
-+
-+  meta = {
-+    description = "Primality testing utility written in C++";
-+    longDescription = ''
-+      This utility is best used for systematic searches of large prime numbers, either by public distributed projects or by private individuals.
-+      It can handle numbers of many popular forms like Proth numbers, Thabit numbers, generalized Fermat numbers, factorials, primorials and arbitrary numbers.
-+      Mersenne numbers are better handled by GIMPS.
-+      It is assumed that input candiates are previously sieved by a sieving utility best suited for the specific form of numbers.
-+    '';
-+    homepage = "https://github.com/patnashev/prst";
-+    maintainers = with lib.maintainers; [ dstremur ];
-+    license = lib.licenses.unfree;
-+    # PRST links against gwnum.a which is part of the proprietary gwnum library,
-+    # making the resulting binary unfree even though the PRST source code itself
-+    # may have different licensing terms.
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "prst";
-+  };
-+})
+Fixes:
+CVE-2026-2648
+CVE-2026-2649
+CVE-2026-2650
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491909
+base-commit: a50ddddbb0be02ab890ad0333df6cfe0e4dc4b08
