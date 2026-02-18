@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/68] prometheus-nextcloud-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:20 +0000
-Message-ID: <491874.patch.a1d2d78d1650@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/68] prometheus-nginx-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:21 +0000
+Message-ID: <491874.patch.fb17bac1ec1e@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/a1d2d78d1650758cf2d7d20a5f841cde210c7d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/fb17bac1ec1e4f4915e85f86a0d850453fdc16fb
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,96 +14,128 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../prometheus-nextcloud-exporter/package.nix | 30 +++++++++++++++++++
- .../prometheus/nextcloud-exporter.nix         | 30 -------------------
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 30 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
+ .../pr/prometheus-nginx-exporter/package.nix  | 47 +++++++++++++++++++
+ .../monitoring/prometheus/nginx-exporter.nix  | 47 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 47 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/nginx-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix b/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix b/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
 new file mode 100644
-index 000000000000..856a881ac8b1
+index 000000000000..12d9aa7bd9d2
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildGoModule,
++  fetchFromGitHub,
 +  nixosTests,
 +}:
 +
 +buildGoModule rec {
-+  pname = "prometheus-nextcloud-exporter";
-+  version = "0.9.0";
++  pname = "nginx_exporter";
++  version = "1.5.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "xperimental";
-+    repo = "nextcloud-exporter";
++    owner = "nginxinc";
++    repo = "nginx-prometheus-exporter";
 +    rev = "v${version}";
-+    sha256 = "sha256-S8r9WXWKneik+r6gdwWdDOWXpNkqr9aVem76Jmdligg=";
++    sha256 = "sha256-BJf5gL+bkT6g28OVhGM29IwuLfFz3HPAo/DZzg5Eoqk=";
 +  };
 +
-+  vendorHash = "sha256-isT/ntUnixB76WxnMm/5TUd9JeaCy7vkCwVtkc95o2M=";
++  vendorHash = "sha256-lMLJvfB85kGAaPffRd7fz+PAFddSnVS2kzJHRKdnGH4=";
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) nextcloud; };
++  ldflags =
++    let
++      t = "github.com/prometheus/common/version";
++    in
++    [
++      "-s"
++      "-w"
++      "-X ${t}.Version=${version}"
++      "-X ${t}.Branch=unknown"
++      "-X ${t}.BuildUser=nix@nixpkgs"
++      "-X ${t}.BuildDate=unknown"
++    ];
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) nginx; };
 +
 +  meta = {
-+    description = "Prometheus exporter for Nextcloud servers";
-+    homepage = "https://github.com/xperimental/nextcloud-exporter";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    mainProgram = "nextcloud-exporter";
++    description = "NGINX Prometheus Exporter for NGINX and NGINX Plus";
++    mainProgram = "nginx-prometheus-exporter";
++    homepage = "https://github.com/nginxinc/nginx-prometheus-exporter";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      benley
++      fpletz
++      globin
++    ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
 deleted file mode 100644
-index 856a881ac8b1..000000000000
---- a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
+index 12d9aa7bd9d2..000000000000
+--- a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,47 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
 -  buildGoModule,
+-  fetchFromGitHub,
 -  nixosTests,
 -}:
 -
 -buildGoModule rec {
--  pname = "prometheus-nextcloud-exporter";
--  version = "0.9.0";
+-  pname = "nginx_exporter";
+-  version = "1.5.1";
 -
 -  src = fetchFromGitHub {
--    owner = "xperimental";
--    repo = "nextcloud-exporter";
+-    owner = "nginxinc";
+-    repo = "nginx-prometheus-exporter";
 -    rev = "v${version}";
--    sha256 = "sha256-S8r9WXWKneik+r6gdwWdDOWXpNkqr9aVem76Jmdligg=";
+-    sha256 = "sha256-BJf5gL+bkT6g28OVhGM29IwuLfFz3HPAo/DZzg5Eoqk=";
 -  };
 -
--  vendorHash = "sha256-isT/ntUnixB76WxnMm/5TUd9JeaCy7vkCwVtkc95o2M=";
+-  vendorHash = "sha256-lMLJvfB85kGAaPffRd7fz+PAFddSnVS2kzJHRKdnGH4=";
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) nextcloud; };
+-  ldflags =
+-    let
+-      t = "github.com/prometheus/common/version";
+-    in
+-    [
+-      "-s"
+-      "-w"
+-      "-X ${t}.Version=${version}"
+-      "-X ${t}.Branch=unknown"
+-      "-X ${t}.BuildUser=nix@nixpkgs"
+-      "-X ${t}.BuildDate=unknown"
+-    ];
+-
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) nginx; };
 -
 -  meta = {
--    description = "Prometheus exporter for Nextcloud servers";
--    homepage = "https://github.com/xperimental/nextcloud-exporter";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--    mainProgram = "nextcloud-exporter";
+-    description = "NGINX Prometheus Exporter for NGINX and NGINX Plus";
+-    mainProgram = "nginx-prometheus-exporter";
+-    homepage = "https://github.com/nginxinc/nginx-prometheus-exporter";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      benley
+-      fpletz
+-      globin
+-    ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ddcb199659d7..fa44ba210fe2 100644
+index fa44ba210fe2..5cd08a5a3b70 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,9 +8524,6 @@ with pkgs;
+@@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-nextcloud-exporter =
--    callPackage ../servers/monitoring/prometheus/nextcloud-exporter.nix
--      { };
-   prometheus-nginx-exporter = callPackage ../servers/monitoring/prometheus/nginx-exporter.nix { };
+-  prometheus-nginx-exporter = callPackage ../servers/monitoring/prometheus/nginx-exporter.nix { };
    prometheus-nginxlog-exporter =
      callPackage ../servers/monitoring/prometheus/nginxlog-exporter.nix
+       { };
