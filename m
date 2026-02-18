@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: pass --preserve-env to sudo calls
-Date: Wed, 18 Feb 2026 23:30:30 +0000
-Message-ID: <491848.merged.1771457430@nixpkgs.nixlore.dev>
-In-Reply-To: <491848@nixpkgs.nixlore.dev>
-References: <491848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.zig-vim: 0-unstable-2026-01-24 -> 0-unstable-2026-02-13
+Date: Wed, 18 Feb 2026 23:31:16 +0000
+Message-ID: <491871.merged.1771457476@nixpkgs.nixlore.dev>
+In-Reply-To: <491871@nixpkgs.nixlore.dev>
+References: <491871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491848
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491871
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 1ee2c9a63e037c9f697880b44af26706d349f811.
+Merged into master as 9762d4c9065a850441ab5e9f718bce1707172248.
