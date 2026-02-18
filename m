@@ -1,31 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tokstat: init at 0.5.0
-Date: Wed, 18 Feb 2026 14:08:50 +0000
-Message-ID: <490997.rc2822549783@nixpkgs.nixlore.dev>
-In-Reply-To: <490997.patch.8856b47851f0@nixpkgs.nixlore.dev>
-References: <490997@nixpkgs.nixlore.dev> <490997.patch.8856b47851f0@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 14:09:59 +0000
+Message-ID: <490997.rc2822555571@nixpkgs.nixlore.dev>
+In-Reply-To: <490997.rc2814312047@nixpkgs.nixlore.dev>
+References: <490997@nixpkgs.nixlore.dev> <490997.rc2814312047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490997#discussion_r2822549783
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490997#discussion_r2822555571
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/to/tokstat/package.nix b/pkgs/by-name/to/tokstat/package.nix
-> @@ -0,0 +1,56 @@
+> @@ -0,0 +1,53 @@
 > [...]
-> +    installShellCompletion --cmd tokstat \
-> +      --bash <($out/bin/tokstat --generate bash 2>/dev/null) \
-> +      --fish <($out/bin/tokstat --generate fish 2>/dev/null) \
-> +      --zsh <($out/bin/tokstat --generate zsh 2>/dev/null)
-> +  '';
+> +    pkg-config
+> +    installShellFiles
+> +  ];
 > +
-> +  meta = {
-> +    description = "A CLI application to monitor token quotas across multiple AI providers";
+> +  buildInputs = [
+> +    openssl
+> +    dbus
+> +  ];
 
-```suggestion
-    description = "CLI application to monitor token quotas across multiple AI providers";
-```
+If it builds it's OK for now I guess. If anyone on Darwin is actually using it I assume I get an issue reported anyway 😊
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
+Thanks a lot for your help!
