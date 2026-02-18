@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] activemq: 6.2.0 -> 6.2.1
-Date: Wed, 18 Feb 2026 12:40:57 +0000
-Message-ID: <491754.patch.a5a9dd28b1be@nixpkgs.nixlore.dev>
-In-Reply-To: <491754@nixpkgs.nixlore.dev>
-References: <491754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] avogadro2: 1.102.1 -> 1.103.0
+Date: Wed, 18 Feb 2026 12:43:43 +0000
+Message-ID: <491734.rc2822147718@nixpkgs.nixlore.dev>
+In-Reply-To: <491734.rc2821894021@nixpkgs.nixlore.dev>
+References: <491734@nixpkgs.nixlore.dev> <491734.rc2821894021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491754/commits/a5a9dd28b1be7f3bd8e8311370a8d02d8bb80bf4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734#discussion_r2822147718
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/activemq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2693,7 +2693,7 @@ with pkgs;
+>  
+>    jl = haskellPackages.jl;
+>  
+> -  jkqtplotter = libsForQt5.callPackage ../development/libraries/jkqtplotter { };
+> +  jkqtplotter = callPackage ../development/libraries/jkqtplotter { };
 
-diff --git a/pkgs/by-name/ac/activemq/package.nix b/pkgs/by-name/ac/activemq/package.nix
-index 2da179ceee57..2e985c226733 100644
---- a/pkgs/by-name/ac/activemq/package.nix
-+++ b/pkgs/by-name/ac/activemq/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "6.2.0";
-+  version = "6.2.1";
- in
- stdenvNoCC.mkDerivation {
-   pname = "activemq";
-@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://apache/activemq/${version}/apache-activemq-${version}-bin.tar.gz";
--    hash = "sha256-J3u/p5LRQPgJvQKm4/1TgZVUuFetWlItcWoUpn9jxpg=";
-+    hash = "sha256-vBbQMLxTykJAZRxl7BPfonLHN8kPx+NFSa3gwLZwdw0=";
-   };
- 
-   installPhase = ''
+Ah ok, then the section below resolves the question.
+If Avogadro2 only builds with Qt6, then your version is correct.
+
+
+```
+Packages supporting multiple Qt versions 
+If your package is a library that can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (qtbase, qtdeclarative etc.), and invoke the package from pkgs/top-level/qt5-packages.nix or pkgs/top-level/qt6-packages.nix using the respective callPackage functions.
+
+Applications should generally be built with upstream’s preferred Qt version.
+```
