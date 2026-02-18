@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-rdm: comply with freedesktop icon specification
-Date: Wed, 18 Feb 2026 21:39:43 +0000
-Message-ID: <491353.merged.1771450783@nixpkgs.nixlore.dev>
-In-Reply-To: <491353@nixpkgs.nixlore.dev>
-References: <491353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prpll: init at 0.15
+Date: Wed, 18 Feb 2026 21:39:56 +0000
+Message-ID: <491543.rc2824594188@nixpkgs.nixlore.dev>
+In-Reply-To: <491543.patch.20f869c791fe@nixpkgs.nixlore.dev>
+References: <491543@nixpkgs.nixlore.dev> <491543.patch.20f869c791fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491353
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491543#discussion_r2824594188
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12766febf2f2db3f540fef0a98017a169e21bb30.
+> diff --git a/pkgs/by-name/pr/prpll/package.nix b/pkgs/by-name/pr/prpll/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "prpll";
+> +  version = "0.15";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "preda";
+> +    repo = "gpuowl";
+> +    tag = "v/prpll/${finalAttrs.version}";
+
+this is the strangest tag i've ever seen lol. i didn't know git supported slashes in tags? TIL
