@@ -1,28 +1,27 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.33.0 -> 2.34.0
-Date: Wed, 18 Feb 2026 19:42:16 +0000
-Message-ID: <491639.c3922812617@nixpkgs.nixlore.dev>
-In-Reply-To: <491639@nixpkgs.nixlore.dev>
-References: <491639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.2.0 -> 1.3.0
+Date: Wed, 18 Feb 2026 19:47:57 +0000
+Message-ID: <491847.rc2824148914@nixpkgs.nixlore.dev>
+In-Reply-To: <491847.rc2824099292@nixpkgs.nixlore.dev>
+References: <491847@nixpkgs.nixlore.dev> <491847.rc2824099292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491639#issuecomment-3922812617
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491847#discussion_r2824148914
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/stoat-desktop/package.nix b/pkgs/by-name/st/stoat-desktop/package.nix
+> @@ -20,20 +20,19 @@ let
+> [...]
+> +    hash = "sha256-vMXnBniA0wyoK7Pe13h/yHtf8ky59ts4VQb9k7KuUCE=";
+>    };
+>  
+>    postPatch = ''
+>      # Disable auto-updates
+> -    substituteInPlace src/main.ts \
+> -      --replace-fail "updateElectronApp();" ""
+> +    sed -i '/updateElectronApp([^)]*)/d' src/main.ts
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491639 --package unpoller --package unpoller.passthru.tests`
-Commit: `13164f3542aa8467978a85cecd5e8d4db643ae57`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- unpoller
-- unpoller.passthru.tests.unpoller
+Makes sense. lgtm.
