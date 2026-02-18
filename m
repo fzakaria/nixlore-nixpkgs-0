@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-25.11] openvswitch: 3.6.1 -> 3.6.2
-Date: Wed, 18 Feb 2026 16:19:04 +0000
-Message-ID: <489828.closed.1771431544@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 16:19:06 +0000
+Message-ID: <489828.reopened.1771431546@nixpkgs.nixlore.dev>
 In-Reply-To: <489828@nixpkgs.nixlore.dev>
 References: <489828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
