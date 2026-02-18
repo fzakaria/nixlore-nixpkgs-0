@@ -1,30 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdownlint-cli2: 0.20.0 -> 0.21.0
-Date: Wed, 18 Feb 2026 20:24:31 +0000
-Message-ID: <491857.rc2824295697@nixpkgs.nixlore.dev>
-In-Reply-To: <491857.patch.80daab0f292c@nixpkgs.nixlore.dev>
-References: <491857@nixpkgs.nixlore.dev> <491857.patch.80daab0f292c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.4.31 -> 2.5.17
+Date: Wed, 18 Feb 2026 20:24:58 +0000
+Message-ID: <491597.c3923025906@nixpkgs.nixlore.dev>
+In-Reply-To: <491597@nixpkgs.nixlore.dev>
+References: <491597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491857#discussion_r2824295697
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491597#issuecomment-3923025906
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/markdownlint-cli2/package-lock.json b/pkgs/by-name/ma/markdownlint-cli2/package-lock.json
-
-```
-$ trivy filesystem pkgs/by-name/ma/markdownlint-cli2/package-lock.json 
-
-Report Summary
-
-┌───────────────────┬──────┬─────────────────┬─────────┐
-│      Target       │ Type │ Vulnerabilities │ Secrets │
-├───────────────────┼──────┼─────────────────┼─────────┤
-│ package-lock.json │ npm  │        0        │    -    │
-└───────────────────┴──────┴─────────────────┴─────────┘
-Legend:
-- '-': Not scanned
-- '0': Clean (no security findings detected)
-```
+@NixOS/nixpkgs-merge-bot merge
