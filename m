@@ -1,39 +1,17 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] xdg-desktop-portal-cosmic: 1.0.6 -> 1.0.7
-Date: Wed, 18 Feb 2026 10:43:20 +0000
-Message-ID: <491727.patch.c7ce6306383f@nixpkgs.nixlore.dev>
-In-Reply-To: <491727@nixpkgs.nixlore.dev>
-References: <491727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.39 -> 2.1.45
+Date: Wed, 18 Feb 2026 10:44:11 +0000
+Message-ID: <491718.r3819125702@nixpkgs.nixlore.dev>
+In-Reply-To: <491718@nixpkgs.nixlore.dev>
+References: <491718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491727/commits/c7ce6306383f425a274a7eb1ce927277e1e323de
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491718#pullrequestreview-3819125702
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index d06710549e2e..890b03153145 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -17,14 +17,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-aFS9At51o4OYLggXscgFo22VViwd6skB63iNPSPoWro=";
-+    hash = "sha256-gsX2J6dae33uclXTnIw7mB2kPdVFXWn94XOvfu0/qUc=";
-   };
- 
-   cargoHash = "sha256-99MGWfZrDOav77SRI7c5V21JTfkq7ejC7x+ZiQ5J0Yw=";
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
