@@ -1,32 +1,44 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: set pname and version
-Date: Wed, 18 Feb 2026 09:41:46 +0000
-Message-ID: <491705.patch.bfac8372f5b2@nixpkgs.nixlore.dev>
-In-Reply-To: <491705@nixpkgs.nixlore.dev>
-References: <491705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: avoid overriding env
+Date: Wed, 18 Feb 2026 09:43:46 +0000
+Message-ID: <491694.c3919744036@nixpkgs.nixlore.dev>
+In-Reply-To: <491694@nixpkgs.nixlore.dev>
+References: <491694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491705/commits/bfac8372f5b2c0fb48f14471a6d69874ebc6491a
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491694#issuecomment-3919744036
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-synapse/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-synapse/package.nix b/pkgs/by-name/ma/matrix-synapse/package.nix
-index 38609ee1ba2d..391a46d8b4f7 100644
---- a/pkgs/by-name/ma/matrix-synapse/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse/package.nix
-@@ -23,7 +23,8 @@ let
-   searchPath = "${pythonEnv}/${matrix-synapse-unwrapped.python.sitePackages}";
- in
- stdenv.mkDerivation {
--  name = (lib.appendToName "wrapped" matrix-synapse-unwrapped).name;
-+  pname = (lib.appendToName "wrapped" matrix-synapse-unwrapped).pname;
-+  inherit (matrix-synapse-unwrapped) version;
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491694`
+Commit: `31697159c3bff932c3f09f6ec73ec3b5d440133e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- aks-mcp-server
+- chart-testing
+- gefyra
+- gsctl
+- holos
+- kns
+- kubecolor
+- kubectl
+- kubectl-convert (kubectl-convert.convert, kubectl-convert.man, kubectl.convert)
+- kubectl.man
+- kubernetes
+- kubernetes.man
+- kubernetes.pause
+- kubetail
+- kubie
+- litmusctl
+- nuv
+- tubekit
