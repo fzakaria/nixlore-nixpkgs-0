@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] git-gr: 1.4.3 -> 1.4.5
-Date: Wed, 18 Feb 2026 18:06:25 +0000
-Message-ID: <491735.merged.1771437985@nixpkgs.nixlore.dev>
-In-Reply-To: <491735@nixpkgs.nixlore.dev>
-References: <491735@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixVersions.git:_2.34pre20251217_=E2=86=92_2.34?= =?utf-8?q?pre20260217?=
+Date: Wed, 18 Feb 2026 18:15:36 +0000
+Message-ID: <491822.merged.1771438536@nixpkgs.nixlore.dev>
+In-Reply-To: <491822@nixpkgs.nixlore.dev>
+References: <491822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491822
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d23d76faadac2b8201224d0fee7503128fbbd835.
+Merged into master as 742c43323b01979ee3adf4a10a2b649eff53d616.
