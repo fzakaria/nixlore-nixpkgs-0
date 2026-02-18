@@ -1,32 +1,51 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] avogadro2: 1.102.1 -> 1.103.0
-Date: Wed, 18 Feb 2026 12:43:43 +0000
-Message-ID: <491734.rc2822147718@nixpkgs.nixlore.dev>
-In-Reply-To: <491734.rc2821894021@nixpkgs.nixlore.dev>
-References: <491734@nixpkgs.nixlore.dev> <491734.rc2821894021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.52.0 -> 0.53.0
+Date: Wed, 18 Feb 2026 12:45:17 +0000
+Message-ID: <491732.c3920641140@nixpkgs.nixlore.dev>
+In-Reply-To: <491732@nixpkgs.nixlore.dev>
+References: <491732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491734#discussion_r2822147718
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491732#issuecomment-3920641140
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2693,7 +2693,7 @@ with pkgs;
->  
->    jl = haskellPackages.jl;
->  
-> -  jkqtplotter = libsForQt5.callPackage ../development/libraries/jkqtplotter { };
-> +  jkqtplotter = callPackage ../development/libraries/jkqtplotter { };
+## `nixpkgs-review` result
 
-Ah ok, then the section below resolves the question.
-If Avogadro2 only builds with Qt6, then your version is correct.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
+Command: `nixpkgs-review pr 491732`
+Commit: [`ffcbfc383c02be6bd7985af9a0f76c581f33275c`](https://github.com/NixOS/nixpkgs/commit/ffcbfc383c02be6bd7985af9a0f76c581f33275c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffcbfc383c02be6bd7985af9a0f76c581f33275c..pull/491732/head))
+Merge: [`3c9f3e8fbd597cb546b35bc6e47be3b6d09e68d2`](https://github.com/NixOS/nixpkgs/commit/3c9f3e8fbd597cb546b35bc6e47be3b6d09e68d2)
 
-```
-Packages supporting multiple Qt versions 
-If your package is a library that can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (qtbase, qtdeclarative etc.), and invoke the package from pkgs/top-level/qt5-packages.nix or pkgs/top-level/qt6-packages.nix using the respective callPackage functions.
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/22138504852
 
-Applications should generally be built with upstream’s preferred Qt version.
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
