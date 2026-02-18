@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch2pr: 0.41.0 -> 0.42.0
-Date: Wed, 18 Feb 2026 22:10:09 +0000
-Message-ID: <491667.r3822480190@nixpkgs.nixlore.dev>
-In-Reply-To: <491667@nixpkgs.nixlore.dev>
-References: <491667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 5.8.15 -> 5.8.16
+Date: Wed, 18 Feb 2026 22:10:33 +0000
+Message-ID: <491668.r3822481560@nixpkgs.nixlore.dev>
+In-Reply-To: <491668@nixpkgs.nixlore.dev>
+References: <491668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491667#pullrequestreview-3822480190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491668#pullrequestreview-3822481560
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
