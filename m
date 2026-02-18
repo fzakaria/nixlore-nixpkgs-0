@@ -1,22 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "bonsairobo" <bonsairobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] signal-desktop: add darwin support
-Date: Wed, 18 Feb 2026 03:46:23 +0000
-Message-ID: <491588.c3918399163@nixpkgs.nixlore.dev>
-In-Reply-To: <491588@nixpkgs.nixlore.dev>
-References: <491588@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services/matrix-tuwunel: `registration_token_file` option is not implemented
+Date: Wed, 18 Feb 2026 03:48:17 +0000
+Message-ID: <491599.c3918407829@nixpkgs.nixlore.dev>
+In-Reply-To: <491599@nixpkgs.nixlore.dev>
+References: <491599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#issuecomment-3918399163
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491599#issuecomment-3918407829
+X-GitHub-Login: bonsairobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's generally not appropriate to create a duplicate PR when the original PR is still actively being responded to/addressed, was this discussed with @dwt?
-
-He made the initial implementation, but since I ended up putting together the last bits recently, I'm not sure if he wants to address the PR comments, and he previously asked if I preferred creating a new PR. So, I just addressed the review changes here
-
-> @iamanaws how do you want to proceed from here? I could pull in your contributions to this pull request, or I could close it and you reopen a new one. What do you prefer?
-
-
-But I'm okay whichever it is. I'm just trying to keep this going
+Actually, I think I've resolved a permissions issue on my end. Still not sure how the settings plumbing works in this module, but I'll close since it's working.
