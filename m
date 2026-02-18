@@ -1,48 +1,39 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jjui: 0.9.11 -> 0.9.12
-Date: Wed, 18 Feb 2026 03:50:50 +0000
-Message-ID: <491606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jjui: 0.9.11 -> 0.9.12
+Date: Wed, 18 Feb 2026 03:50:51 +0000
+Message-ID: <491606.patch.c031190d4b46@nixpkgs.nixlore.dev>
+In-Reply-To: <491606@nixpkgs.nixlore.dev>
+References: <491606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491606/commits/c031190d4b464d3acee1dba4874fe5f70a7fb66c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/idursun/jjui/releases/tag/v0.9.12
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491606
-base-commit: 239a9bdc24e8faa6b406a9b28a87fdf0c062c716
+ pkgs/by-name/jj/jjui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
+index 520a847ecf23..6a16cc41066c 100644
+--- a/pkgs/by-name/jj/jjui/package.nix
++++ b/pkgs/by-name/jj/jjui/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "jjui";
+-  version = "0.9.11";
++  version = "0.9.12";
+ 
+   src = fetchFromGitHub {
+     owner = "idursun";
+     repo = "jjui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WkUMDIzVW6n5Zp1r7rp1GgkcgswatmgNYdSpkmz5VWs=";
++    hash = "sha256-CBNMoVALCLWQ9bsrQilnx8djLufLNt8p9iK+HnpUPgc=";
+   };
+ 
+   vendorHash = "sha256-nXUaqkCz3QERqevwGk94sRrrPgJoJOPWXYc7iBOMAdY=";
