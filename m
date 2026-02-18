@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3007.11 -> 3007.12
-Date: Wed, 18 Feb 2026 05:51:09 +0000
-Message-ID: <489311.c3918847977@nixpkgs.nixlore.dev>
-In-Reply-To: <489311@nixpkgs.nixlore.dev>
-References: <489311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: use finalAttrs instead of rec, part 1
+Date: Wed, 18 Feb 2026 06:37:05 +0000
+Message-ID: <489110.r3818044849@nixpkgs.nixlore.dev>
+In-Reply-To: <489110@nixpkgs.nixlore.dev>
+References: <489110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489311#issuecomment-3918847977
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489110#pullrequestreview-3818044849
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-489311-to-release-25.11 origin/release-25.11
-cd .worktree/backport-489311-to-release-25.11
-git switch --create backport-489311-to-release-25.11
-git cherry-pick -x 9653e2061b1e0b6c5720c82f55216efc857ec699
-```
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
