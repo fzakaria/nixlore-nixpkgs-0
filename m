@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/68] prometheus-systemd-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:43 +0000
-Message-ID: <491874.patch.5f4a2220a272@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/68] prometheus-unbound-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:44 +0000
+Message-ID: <491874.patch.b444c2fc99c5@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/5f4a2220a272b98202bf406d041092156b074acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/b444c2fc99c5bf48041f07ac0fdb3d3c426979ce
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../prometheus-systemd-exporter/package.nix   | 40 +++++++++++++++++++
- .../prometheus/systemd-exporter.nix           | 40 -------------------
+ .../prometheus-unbound-exporter/package.nix   | 36 +++++++++++++++++++
+ .../prometheus/unbound-exporter.nix           | 36 -------------------
  pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 40 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-systemd-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+ 3 files changed, 36 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-unbound-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/unbound-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-systemd-exporter/package.nix b/pkgs/by-name/pr/prometheus-systemd-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-unbound-exporter/package.nix b/pkgs/by-name/pr/prometheus-unbound-exporter/package.nix
 new file mode 100644
-index 000000000000..69e73407b3af
+index 000000000000..ac0a4e2e934c
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-systemd-exporter/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/pr/prometheus-unbound-exporter/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildGoModule,
@@ -34,45 +34,41 @@ index 000000000000..69e73407b3af
 +  nixosTests,
 +}:
 +
-+buildGoModule rec {
-+  pname = "systemd_exporter";
-+  version = "0.7.0";
-+
-+  vendorHash = "sha256-4hsQ1417jLNOAqGkfCkzrmEtYR4YLLW2j0CiJtPg6GI=";
++let
++  version = "0.5.0";
++in
++buildGoModule {
++  pname = "unbound_exporter";
++  inherit version;
 +
 +  src = fetchFromGitHub {
-+    owner = "prometheus-community";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-wWXtAyQ48fsh/9BBo2tHXf4QS3Pbsmj6rha28TdBRWI=";
++    owner = "letsencrypt";
++    repo = "unbound_exporter";
++    tag = "v${version}";
++    hash = "sha256-xVc6xES3YdKIaP6rwAzI0/RLoer7bcq7VAmfjYii8VI=";
 +  };
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/prometheus/common/version.Version=${version}"
-+    "-X github.com/prometheus/common/version.Revision=unknown"
-+    "-X github.com/prometheus/common/version.Branch=unknown"
-+    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
-+    "-X github.com/prometheus/common/version.BuildDate=unknown"
-+  ];
++  vendorHash = "sha256-6ZiBXQRsmlUU7h9Dvlb5WHnYAjrrhbw0rypP5ChoKPs=";
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) systemd; };
++  passthru.tests = {
++    inherit (nixosTests.prometheus-exporters) unbound;
++  };
 +
 +  meta = {
-+    description = "Exporter for systemd unit metrics";
-+    mainProgram = "systemd_exporter";
-+    homepage = "https://github.com/prometheus-community/systemd_exporter";
++    changelog = "https://github.com/letsencrypt/unbound_exporter/releases/tag/v${version}";
++    description = "Prometheus exporter for Unbound DNS resolver";
++    mainProgram = "unbound_exporter";
++    homepage = "https://github.com/letsencrypt/unbound_exporter/tree/main";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ chkno ];
++    maintainers = with lib.maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/unbound-exporter.nix b/pkgs/servers/monitoring/prometheus/unbound-exporter.nix
 deleted file mode 100644
-index 69e73407b3af..000000000000
---- a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+index ac0a4e2e934c..000000000000
+--- a/pkgs/servers/monitoring/prometheus/unbound-exporter.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
@@ -80,48 +76,44 @@ index 69e73407b3af..000000000000
 -  nixosTests,
 -}:
 -
--buildGoModule rec {
--  pname = "systemd_exporter";
--  version = "0.7.0";
--
--  vendorHash = "sha256-4hsQ1417jLNOAqGkfCkzrmEtYR4YLLW2j0CiJtPg6GI=";
+-let
+-  version = "0.5.0";
+-in
+-buildGoModule {
+-  pname = "unbound_exporter";
+-  inherit version;
 -
 -  src = fetchFromGitHub {
--    owner = "prometheus-community";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-wWXtAyQ48fsh/9BBo2tHXf4QS3Pbsmj6rha28TdBRWI=";
+-    owner = "letsencrypt";
+-    repo = "unbound_exporter";
+-    tag = "v${version}";
+-    hash = "sha256-xVc6xES3YdKIaP6rwAzI0/RLoer7bcq7VAmfjYii8VI=";
 -  };
 -
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/prometheus/common/version.Version=${version}"
--    "-X github.com/prometheus/common/version.Revision=unknown"
--    "-X github.com/prometheus/common/version.Branch=unknown"
--    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
--    "-X github.com/prometheus/common/version.BuildDate=unknown"
--  ];
+-  vendorHash = "sha256-6ZiBXQRsmlUU7h9Dvlb5WHnYAjrrhbw0rypP5ChoKPs=";
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) systemd; };
+-  passthru.tests = {
+-    inherit (nixosTests.prometheus-exporters) unbound;
+-  };
 -
 -  meta = {
--    description = "Exporter for systemd unit metrics";
--    mainProgram = "systemd_exporter";
--    homepage = "https://github.com/prometheus-community/systemd_exporter";
+-    changelog = "https://github.com/letsencrypt/unbound_exporter/releases/tag/v${version}";
+-    description = "Prometheus exporter for Unbound DNS resolver";
+-    mainProgram = "unbound_exporter";
+-    homepage = "https://github.com/letsencrypt/unbound_exporter/tree/main";
 -    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ chkno ];
+-    maintainers = with lib.maintainers; [ hexa ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d6273c39fd8..d9d9dec2282c 100644
+index d9d9dec2282c..fc0d5c95a515 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8524,7 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-systemd-exporter = callPackage ../servers/monitoring/prometheus/systemd-exporter.nix { };
-   prometheus-unbound-exporter = callPackage ../servers/monitoring/prometheus/unbound-exporter.nix { };
+-  prometheus-unbound-exporter = callPackage ../servers/monitoring/prometheus/unbound-exporter.nix { };
    prometheus-v2ray-exporter = callPackage ../servers/monitoring/prometheus/v2ray-exporter.nix { };
    prometheus-varnish-exporter = callPackage ../servers/monitoring/prometheus/varnish-exporter.nix { };
+   prometheus-wireguard-exporter =
