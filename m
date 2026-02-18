@@ -1,44 +1,50 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.caugi: fix build
-Date: Wed, 18 Feb 2026 21:55:54 +0000
-Message-ID: <491879.patch.4bf605a455e7@nixpkgs.nixlore.dev>
-In-Reply-To: <491879@nixpkgs.nixlore.dev>
-References: <491879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop c0bw3b
+Date: Wed, 18 Feb 2026 21:56:07 +0000
+Message-ID: <491880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491879/commits/4bf605a455e72c8d56e306a2712323c3da2784c5
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491880
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Ac0bw3b) since July 2024 despite over 80 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2024-08-01+user-review-requested%3Ac0bw3b+). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 24d38d6599f0..252fb06276c4 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -839,6 +839,10 @@ let
-       cargo
-       rustc
-     ];
-+    caugi = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     sdcTable = with pkgs; [
-       gmp
-       glpk
-@@ -1915,6 +1919,10 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
-+    caugi = old.caugi.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     enderecobr = old.enderecobr.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-       nativeBuildInputs = attrs.nativeBuildInputs ++ [
+@c0bw3b if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491880
+base-commit: bf4307065bf874d7fd478c8485375c3640fb0965
