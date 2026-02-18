@@ -1,63 +1,64 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.mailparse: 3.1.8 -> 3.1.9
-Date: Wed, 18 Feb 2026 14:46:55 +0000
-Message-ID: <491783.c3921247020@nixpkgs.nixlore.dev>
-In-Reply-To: <491783@nixpkgs.nixlore.dev>
-References: <491783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: handle spaces in mount paths
+Date: Wed, 18 Feb 2026 14:48:05 +0000
+Message-ID: <491739.c3921254049@nixpkgs.nixlore.dev>
+In-Reply-To: <491739@nixpkgs.nixlore.dev>
+References: <491739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491783#issuecomment-3921247020
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491739#issuecomment-3921254049
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#491783](https://github.com/NixOS/nixpkgs/pull/491783)
+Test status, all on x86_64-linux.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+:white_check_mark: Successfully built (28/40)
 
-Command: `nixpkgs-review pr 491783`
-Commit: [`ab72e08da9617d767d330390177254c155fbe642`](https://github.com/NixOS/nixpkgs/commit/ab72e08da9617d767d330390177254c155fbe642) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab72e08da9617d767d330390177254c155fbe642..pull/491783/head))
-Merge: [`ca181875eaee0c498e9d9d2e3bfcb69851ab9db6`](https://github.com/NixOS/nixpkgs/commit/ca181875eaee0c498e9d9d2e3bfcb69851ab9db6)
+- `nixos-install-tools`
+- `tests.nixos-functions.nixos-test`
+- `nixos-install-tools.passthru.tests.nixos-tests.bcache`
+- `nixos-install-tools.passthru.tests.nixos-tests.bcachefsEncrypted`
+- `nixos-install-tools.passthru.tests.nixos-tests.bcachefsMulti`
+- `nixos-install-tools.passthru.tests.nixos-tests.bcachefsSimple`
+- `nixos-install-tools.passthru.tests.nixos-tests.btrfsSimple`
+- `nixos-install-tools.passthru.tests.nixos-tests.btrfsSubvolDefault`
+- `nixos-install-tools.passthru.tests.nixos-tests.btrfsSubvolEscape`
+- `nixos-install-tools.passthru.tests.nixos-tests.btrfsSubvols`
+- `nixos-install-tools.passthru.tests.nixos-tests.encryptedFSWithKeyfile`
+- `nixos-install-tools.passthru.tests.nixos-tests.luksroot`
+- `nixos-install-tools.passthru.tests.nixos-tests.luksroot-format1`
+- `nixos-install-tools.passthru.tests.nixos-tests.luksroot-format2`
+- `nixos-install-tools.passthru.tests.nixos-tests.lvm`
+- `nixos-install-tools.passthru.tests.nixos-tests.separateBoot`
+- `nixos-install-tools.passthru.tests.nixos-tests.separateBootFat`
+- `nixos-install-tools.passthru.tests.nixos-tests.separateBootZfs`
+- `nixos-install-tools.passthru.tests.nixos-tests.simple`
+- `nixos-install-tools.passthru.tests.nixos-tests.simpleLabels`
+- `nixos-install-tools.passthru.tests.nixos-tests.simpleProvided`
+- `nixos-install-tools.passthru.tests.nixos-tests.simpleSpecialised`
+- `nixos-install-tools.passthru.tests.nixos-tests.simpleUefiGrub`
+- `nixos-install-tools.passthru.tests.nixos-tests.simpleUefiGrubSpecialisation`
+- `nixos-install-tools.passthru.tests.nixos-tests.simpleUefiSystemdBoot`
+- `nixos-install-tools.passthru.tests.nixos-tests.switchToFlake`
+- `nixos-install-tools.passthru.tests.nixos-tests.swraid`
+- `nixos-install-tools.passthru.tests.nixos-tests.zfsroot`
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/22144030354
+:stop_sign: Already failing before my changes (12/40)
 
----
-### `x86_64-linux`
+- `nixos-install-tools.passthru.tests.nixos-install-help` (see #491791 and #492030)
+- `nixos-install-tools.passthru.tests.nixos-tests.clevis*` (see #491314):
 
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.mailparse
-- php83Extensions.mailparse
-- phpExtensions.mailparse (php84Extensions.mailparse)
-- php85Extensions.mailparse
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.mailparse
-- php83Extensions.mailparse
-- phpExtensions.mailparse (php84Extensions.mailparse)
-- php85Extensions.mailparse
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.mailparse
-- php83Extensions.mailparse
-- phpExtensions.mailparse (php84Extensions.mailparse)
-- php85Extensions.mailparse
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.mailparse
-- php83Extensions.mailparse
-- phpExtensions.mailparse (php84Extensions.mailparse)
-- php85Extensions.mailparse
+- `clevisBcachefs`
+- `clevisBcachefsFallback`
+- `clevisLuks`
+- `clevisLuksFallback`
+- `clevisZfs`
+- `clevisZfsFallback`
+- `clevisZfsParentDataset`
+- `clevisZfsParentDatasetFallback`
+- `nixos-install-tools.passthru.tests.nixos-tests.fullDiskEncryption` (see #492611)
+- `nixos-install-tools.passthru.tests.nixos-tests.switch*` (see #492510):
+- `switchFromByAttrToFlake`
+- `switchToByAttr`
