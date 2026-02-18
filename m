@@ -1,31 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
-Date: Wed, 18 Feb 2026 20:15:22 +0000
-Message-ID: <478074.rc2824258559@nixpkgs.nixlore.dev>
-In-Reply-To: <478074.patch.5b9f225f2141@nixpkgs.nixlore.dev>
-References: <478074@nixpkgs.nixlore.dev> <478074.patch.5b9f225f2141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hypothesis-jsonschema: init at 0.23.1
+Date: Wed, 18 Feb 2026 20:34:36 +0000
+Message-ID: <478136.rc2824333474@nixpkgs.nixlore.dev>
+In-Reply-To: <478136.patch.6476fcee9432@nixpkgs.nixlore.dev>
+References: <478136@nixpkgs.nixlore.dev> <478136.patch.6476fcee9432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#discussion_r2824258559
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478136#discussion_r2824333474
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/pretix-banktool/package.nix b/pkgs/by-name/pr/pretix-banktool/package.nix
-> @@ -4,7 +4,27 @@
-> [...]
-> +    });
-> +  };
-> +  python = python3Packages.python.override (prevAttrs: {
-> +    self = python3Packages.python;
-> +    packageOverrides = lib.composeExtensions (prevAttrs.packageOverrides or (_: _: { })
-> +    ) packageOverrides;
-> +  });
-> +  pythonPackages = python.pkgs;
+> diff --git a/pkgs/development/python-modules/hypothesis-jsonschema/default.nix b/pkgs/development/python-modules/hypothesis-jsonschema/default.nix
 
+I think it should be `disabledTestPaths`
 ```suggestion
-  pythonPackages = python3Packages.overrideScope (self: super: {
-    fints = self.fints_4;
-  });
+  disabledTestPaths = [
 ```
