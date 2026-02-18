@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-sam-cli: 1.163.0 -> 1.165.0
-Date: Wed, 18 Feb 2026 13:46:42 +0000
-Message-ID: <491766.patch.15876b4f307d@nixpkgs.nixlore.dev>
-In-Reply-To: <491766@nixpkgs.nixlore.dev>
-References: <491766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.39 -> 2.1.45
+Date: Wed, 18 Feb 2026 13:50:17 +0000
+Message-ID: <491718.c3920943379@nixpkgs.nixlore.dev>
+In-Reply-To: <491718@nixpkgs.nixlore.dev>
+References: <491718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491766/commits/15876b4f307df3506024cdd0b38baf9f8be03adb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491718#issuecomment-3920943379
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-sam-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/aws-sam-cli/package.nix b/pkgs/by-name/aw/aws-sam-cli/package.nix
-index bddeaeb6d778..6498cfcb1a28 100644
---- a/pkgs/by-name/aw/aws-sam-cli/package.nix
-+++ b/pkgs/by-name/aw/aws-sam-cli/package.nix
-@@ -11,14 +11,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "aws-sam-cli";
--  version = "1.163.0";
-+  version = "1.165.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sam-cli";
-     tag = "v${version}";
--    hash = "sha256-ydyuQHdLWet5+HkPCmHiKqTFY8+nVOXTlPFfOckzOXE=";
-+    hash = "sha256-tEsKNhEAMQCsFemsb2Epnc6pVd2kDvOEceMhldqNZn4=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491718`
+Commit: `09005710f43e0b508b8eaa56a300f3173c87b368`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
