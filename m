@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/68] prometheus-nginx-exporter: move to pkgs/by-name
-Date: Wed, 18 Feb 2026 21:40:21 +0000
-Message-ID: <491874.patch.fb17bac1ec1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/68] prometheus-nginxlog-exporter: move to pkgs/by-name
+Date: Wed, 18 Feb 2026 21:40:22 +0000
+Message-ID: <491874.patch.cfa443e68b81@nixpkgs.nixlore.dev>
 In-Reply-To: <491874@nixpkgs.nixlore.dev>
 References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/fb17bac1ec1e4f4915e85f86a0d850453fdc16fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874/commits/cfa443e68b81edff437565de8a891fab9f5e6ef6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../pr/prometheus-nginx-exporter/package.nix  | 47 +++++++++++++++++++
- .../monitoring/prometheus/nginx-exporter.nix  | 47 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 47 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
- delete mode 100644 pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+ .../prometheus-nginxlog-exporter/package.nix  | 32 +++++++++++++++++++
+ .../prometheus/nginxlog-exporter.nix          | 32 -------------------
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 32 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prometheus-nginxlog-exporter/package.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix b/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-nginxlog-exporter/package.nix b/pkgs/by-name/pr/prometheus-nginxlog-exporter/package.nix
 new file mode 100644
-index 000000000000..12d9aa7bd9d2
+index 000000000000..4bae006319c4
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-nginx-exporter/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/pr/prometheus-nginxlog-exporter/package.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  buildGoModule,
@@ -35,51 +35,36 @@ index 000000000000..12d9aa7bd9d2
 +}:
 +
 +buildGoModule rec {
-+  pname = "nginx_exporter";
-+  version = "1.5.1";
++  pname = "nginxlog_exporter";
++  version = "1.11.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "nginxinc";
-+    repo = "nginx-prometheus-exporter";
++    owner = "martin-helmich";
++    repo = "prometheus-nginxlog-exporter";
 +    rev = "v${version}";
-+    sha256 = "sha256-BJf5gL+bkT6g28OVhGM29IwuLfFz3HPAo/DZzg5Eoqk=";
++    sha256 = "sha256-UkXrVHHHZ9mEgsMUcHu+wI6NZFw4h3X4atDBjpBcz8E=";
 +  };
 +
-+  vendorHash = "sha256-lMLJvfB85kGAaPffRd7fz+PAFddSnVS2kzJHRKdnGH4=";
++  vendorHash = "sha256-RzqfmP1d3zqageiGSr+CxSJQxAXmOKRCwj/7KO2f3EE=";
 +
-+  ldflags =
-+    let
-+      t = "github.com/prometheus/common/version";
-+    in
-+    [
-+      "-s"
-+      "-w"
-+      "-X ${t}.Version=${version}"
-+      "-X ${t}.Branch=unknown"
-+      "-X ${t}.BuildUser=nix@nixpkgs"
-+      "-X ${t}.BuildDate=unknown"
-+    ];
++  subPackages = [ "." ];
 +
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) nginx; };
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) nginxlog; };
 +
 +  meta = {
-+    description = "NGINX Prometheus Exporter for NGINX and NGINX Plus";
-+    mainProgram = "nginx-prometheus-exporter";
-+    homepage = "https://github.com/nginxinc/nginx-prometheus-exporter";
++    description = "Export metrics from Nginx access log files to Prometheus";
++    mainProgram = "prometheus-nginxlog-exporter";
++    homepage = "https://github.com/martin-helmich/prometheus-nginxlog-exporter";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      benley
-+      fpletz
-+      globin
-+    ];
++    maintainers = with lib.maintainers; [ mmahut ];
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+diff --git a/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix b/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix
 deleted file mode 100644
-index 12d9aa7bd9d2..000000000000
---- a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+index 4bae006319c4..000000000000
+--- a/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,32 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
@@ -88,54 +73,41 @@ index 12d9aa7bd9d2..000000000000
 -}:
 -
 -buildGoModule rec {
--  pname = "nginx_exporter";
--  version = "1.5.1";
+-  pname = "nginxlog_exporter";
+-  version = "1.11.0";
 -
 -  src = fetchFromGitHub {
--    owner = "nginxinc";
--    repo = "nginx-prometheus-exporter";
+-    owner = "martin-helmich";
+-    repo = "prometheus-nginxlog-exporter";
 -    rev = "v${version}";
--    sha256 = "sha256-BJf5gL+bkT6g28OVhGM29IwuLfFz3HPAo/DZzg5Eoqk=";
+-    sha256 = "sha256-UkXrVHHHZ9mEgsMUcHu+wI6NZFw4h3X4atDBjpBcz8E=";
 -  };
 -
--  vendorHash = "sha256-lMLJvfB85kGAaPffRd7fz+PAFddSnVS2kzJHRKdnGH4=";
+-  vendorHash = "sha256-RzqfmP1d3zqageiGSr+CxSJQxAXmOKRCwj/7KO2f3EE=";
 -
--  ldflags =
--    let
--      t = "github.com/prometheus/common/version";
--    in
--    [
--      "-s"
--      "-w"
--      "-X ${t}.Version=${version}"
--      "-X ${t}.Branch=unknown"
--      "-X ${t}.BuildUser=nix@nixpkgs"
--      "-X ${t}.BuildDate=unknown"
--    ];
+-  subPackages = [ "." ];
 -
--  passthru.tests = { inherit (nixosTests.prometheus-exporters) nginx; };
+-  passthru.tests = { inherit (nixosTests.prometheus-exporters) nginxlog; };
 -
 -  meta = {
--    description = "NGINX Prometheus Exporter for NGINX and NGINX Plus";
--    mainProgram = "nginx-prometheus-exporter";
--    homepage = "https://github.com/nginxinc/nginx-prometheus-exporter";
+-    description = "Export metrics from Nginx access log files to Prometheus";
+-    mainProgram = "prometheus-nginxlog-exporter";
+-    homepage = "https://github.com/martin-helmich/prometheus-nginxlog-exporter";
 -    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      benley
--      fpletz
--      globin
--    ];
+-    maintainers = with lib.maintainers; [ mmahut ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa44ba210fe2..5cd08a5a3b70 100644
+index 5cd08a5a3b70..5ea31a8b1727 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8524,7 +8524,6 @@ with pkgs;
+@@ -8524,9 +8524,6 @@ with pkgs;
    postgres-websockets = haskellPackages.postgres-websockets.bin;
    postgrest = haskellPackages.postgrest.bin;
  
--  prometheus-nginx-exporter = callPackage ../servers/monitoring/prometheus/nginx-exporter.nix { };
-   prometheus-nginxlog-exporter =
-     callPackage ../servers/monitoring/prometheus/nginxlog-exporter.nix
-       { };
+-  prometheus-nginxlog-exporter =
+-    callPackage ../servers/monitoring/prometheus/nginxlog-exporter.nix
+-      { };
+   prometheus-nut-exporter = callPackage ../servers/monitoring/prometheus/nut-exporter.nix { };
+   prometheus-pgbouncer-exporter =
+     callPackage ../servers/monitoring/prometheus/pgbouncer-exporter.nix
