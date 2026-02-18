@@ -1,15 +1,41 @@
-From: "akrantz01" <akrantz01@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.3
-Date: Wed, 18 Feb 2026 19:07:27 +0000
-Message-ID: <485210.closed.1771441647@nixpkgs.nixlore.dev>
-In-Reply-To: <485210@nixpkgs.nixlore.dev>
-References: <485210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: fix build for structuredAttrs
+Date: Wed, 18 Feb 2026 20:28:19 +0000
+Message-ID: <485397.c3923047182@nixpkgs.nixlore.dev>
+In-Reply-To: <485397@nixpkgs.nixlore.dev>
+References: <485397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485210
-X-GitHub-Login: akrantz01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485397#issuecomment-3923047182
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485397`
+Commit: `22c1cb381b0042c32b209c374117b7c1b9e1bd7c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- quodlibet
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-without-gst-plugins
+- quodlibet-without-gst-plugins.dist
+- quodlibet-without-gst-plugins.doc
+- quodlibet-xine
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- quodlibet-xine.dist
+- quodlibet-xine.doc
+- quodlibet.dist
+- quodlibet.doc
