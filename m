@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
-Date: Wed, 18 Feb 2026 10:04:59 +0000
-Message-ID: <475019.c3919866302@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 15:04:42 +0000
+Message-ID: <475019.c3921341428@nixpkgs.nixlore.dev>
 In-Reply-To: <475019@nixpkgs.nixlore.dev>
 References: <475019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#issuecomment-3919866302
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#issuecomment-3921341428
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2812
+I've been looking for such a solution for a while so this is good news.
+Trying to make this work and realized that the service failed to start because the port 8080 was already in use here. Would be nice to be able to pass a different port like many services do.
+Also I wonder if you wouldn't prefer (or complementarily) exposing this module via the flake ? this way it can evolve without nixpkgs involvement (but make it harder to setup for the casual user).
