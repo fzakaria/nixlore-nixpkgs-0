@@ -1,15 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] openvswitch: 3.6.1 -> 3.6.2
-Date: Wed, 18 Feb 2026 01:48:48 +0000
-Message-ID: <489828.c3918040496@nixpkgs.nixlore.dev>
-In-Reply-To: <489828@nixpkgs.nixlore.dev>
-References: <489828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyrr: drop
+Date: Wed, 18 Feb 2026 02:29:43 +0000
+Message-ID: <489607.rc2820014309@nixpkgs.nixlore.dev>
+In-Reply-To: <489607.rc2801714095@nixpkgs.nixlore.dev>
+References: <489607@nixpkgs.nixlore.dev> <489607.rc2801714095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489828#issuecomment-3918040496
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489607#discussion_r2820014309
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.7.0 was released, maybe worth picking it up instead.
+> diff --git a/pkgs/development/python-modules/pyrr/default.nix b/pkgs/development/python-modules/pyrr/default.nix
+> @@ -2,27 +2,63 @@
+> [...]
+>      multipledispatch
+>      numpy
+>    ];
+>  
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  disabledTests = [
+> +    # Incompatible with NumPy 2.0+ (numpy.math removed) and multipledispatch
+
+Cant drop, friture depends on it
