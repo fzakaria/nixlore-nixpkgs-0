@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/remark42: add module and test
-Date: Wed, 18 Feb 2026 15:24:50 +0000
-Message-ID: <489715.c3921449443@nixpkgs.nixlore.dev>
-In-Reply-To: <489715@nixpkgs.nixlore.dev>
-References: <489715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: build from source, darwin support, 1.1.12 -> 1.2.0
+Date: Wed, 18 Feb 2026 16:04:09 +0000
+Message-ID: <489913.c3921680544@nixpkgs.nixlore.dev>
+In-Reply-To: <489913@nixpkgs.nixlore.dev>
+References: <489913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489715#issuecomment-3921449443
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489913#issuecomment-3921680544
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6431
+I don't have a Darwin machine so I can't debug much @qweered 
+Can you look into it yourself to see what actually needs to be copied?
