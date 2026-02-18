@@ -1,46 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.245.0 -> 1.245.1
-Date: Wed, 18 Feb 2026 16:28:21 +0000
-Message-ID: <491801.patch.7e9992643ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <491801@nixpkgs.nixlore.dev>
-References: <491801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd: point various systemd daemons to /etc/static
+Date: Wed, 18 Feb 2026 16:31:26 +0000
+Message-ID: <491802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491801/commits/7e9992643ee3ea7b4a5729fd160d705fafcf0275
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491802
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is done in preparation for removing [0006-hostnamed-localed-timedated-disable-methods-that-cha.patch](https://github.com/NixOS/nixpkgs/pull/488508/files#diff-9a0e55cd73b60842ba9bff7a2752e7e509577f93a85eba3353227fc5c747972d) as part of https://github.com/NixOS/nixpkgs/pull/488508
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index 37ed34f5bf70..124a474ab3ab 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasm-tools";
--  version = "1.245.0";
-+  version = "1.245.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hGWKDy84Ok7uwzuMA2lg+Osd9JomMUXqInVSl4j+C94=";
-+    hash = "sha256-0x3RcGd8OB/XNvKnHihvc0DOnCqB3gxTQAxLK7HIWMI=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-K7b6Ine3/reAjQc6WwWXWHK2gR74u8MaY4rE0jDjFVs=";
-+  cargoHash = "sha256-5CIKmfa/hqR1Ge7reiTzyx0D4JMjBsxg2xqxzzZxl4s=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491802
+base-commit: 34d23326178ead38a973a8a28ef3dad9379f0194
