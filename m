@@ -1,15 +1,17 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircd-hybrid: rename from ircdHybrid
-Date: Wed, 18 Feb 2026 11:00:05 +0000
-Message-ID: <488293.merged.1771412405@nixpkgs.nixlore.dev>
-In-Reply-To: <488293@nixpkgs.nixlore.dev>
-References: <488293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-ota: refactor and rename from arduinoOTA
+Date: Wed, 18 Feb 2026 11:00:42 +0000
+Message-ID: <488353.r3819208093@nixpkgs.nixlore.dev>
+In-Reply-To: <488353@nixpkgs.nixlore.dev>
+References: <488353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488353#pullrequestreview-3819208093
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8ab436da19d9248c6d635119ae3e7875f1fd65c.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
