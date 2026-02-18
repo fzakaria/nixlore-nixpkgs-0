@@ -1,30 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Retropex" <Retropex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.docling-core: relax typer constraint
-Date: Wed, 18 Feb 2026 18:24:09 +0000
-Message-ID: <491830.patch.924d60085321@nixpkgs.nixlore.dev>
-In-Reply-To: <491830@nixpkgs.nixlore.dev>
-References: <491830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin-knots-bip110: init at 29.3.knots20260210+bip110-v0.3
+Date: Wed, 18 Feb 2026 18:26:24 +0000
+Message-ID: <491785.r3821532828@nixpkgs.nixlore.dev>
+In-Reply-To: <491785@nixpkgs.nixlore.dev>
+References: <491785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491830/commits/924d600853213c90be7b90ab17ca9502d297fd86
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491785#pullrequestreview-3821532828
+X-GitHub-Login: Retropex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docling-core/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-index d50320e3f4d1..e19e098dcbde 100644
---- a/pkgs/development/python-modules/docling-core/default.nix
-+++ b/pkgs/development/python-modules/docling-core/default.nix
-@@ -64,6 +64,7 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "pillow"
-+    "typer"
-   ];
- 
-   pythonImportsCheck = [
+Reviewed-by: Retropex <Retropex@users.noreply.github.com>
