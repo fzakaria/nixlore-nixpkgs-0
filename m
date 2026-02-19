@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix-tlspol: 1.8.25 -> 1.8.26
-Date: Thu, 19 Feb 2026 19:25:41 +0000
-Message-ID: <492219.patch.88aecfed3ee4@nixpkgs.nixlore.dev>
-In-Reply-To: <492219@nixpkgs.nixlore.dev>
-References: <492219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librelane: 3.0.0.dev50 -> 3.0.0.dev52
+Date: Thu, 19 Feb 2026 19:30:25 +0000
+Message-ID: <492220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492219/commits/88aecfed3ee4a24ff56881cb15713f6a3d31da8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492220
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postfix-tlspol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/librelane/librelane/compare/3.0.0.dev50...3.0.0.dev52
 
-diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
-index c59118e77735..b676a3576041 100644
---- a/pkgs/by-name/po/postfix-tlspol/package.nix
-+++ b/pkgs/by-name/po/postfix-tlspol/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "postfix-tlspol";
--  version = "1.8.25";
-+  version = "1.8.26";
- 
-   src = fetchFromGitHub {
-     owner = "Zuplu";
-     repo = "postfix-tlspol";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-33kIgPQT/AXP+ZjBKcO+Ulzcxa5FbD4+Y3QHoHnzu10=";
-+    hash = "sha256-H8T/AsAsynLlGcAyx/2aH2ZRZOKrgzMav9E4kJnDXBY=";
-   };
- 
-   vendorHash = null;
+Depends on #492208.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+
+- [x] Smoke test passes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492220
+base-commit: 6b500fb2db8229b4d92399573d10cdbfb03ddd69
