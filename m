@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/27] exifprobe: move CFLAGS into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:25:12 +0000
-Message-ID: <492201.patch.5efdb8a0420d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/27] fcrackzip: move CFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:25:13 +0000
+Message-ID: <492201.patch.c0dcb7837a77@nixpkgs.nixlore.dev>
 In-Reply-To: <492201@nixpkgs.nixlore.dev>
 References: <492201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/5efdb8a0420df53a146e7105f9f2161dc937977d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/c0dcb7837a7791ca6717f094e7e4b33e00932d4c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/exifprobe/package.nix | 2 +-
+ pkgs/by-name/fc/fcrackzip/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ex/exifprobe/package.nix b/pkgs/by-name/ex/exifprobe/package.nix
-index b1d5b1cf412c..584eb2abf667 100644
---- a/pkgs/by-name/ex/exifprobe/package.nix
-+++ b/pkgs/by-name/ex/exifprobe/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
-     sha256 = "1c1fhc0v1m452lgnfcijnvrc0by06qfbhn3zkliqi60kv8l2isbp";
+diff --git a/pkgs/by-name/fc/fcrackzip/package.nix b/pkgs/by-name/fc/fcrackzip/package.nix
+index 4d89ece7d0ca..b90f8b92565f 100644
+--- a/pkgs/by-name/fc/fcrackzip/package.nix
++++ b/pkgs/by-name/fc/fcrackzip/package.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0l1qsk949vnz18k4vjf3ppq8p497966x4c7f2yx18x8pk35whn2a";
    };
  
--  CFLAGS = [ "-O2" ];
-+  env.CFLAGS = toString [ "-O2" ];
+-  CFLAGS = "-std=gnu89";
++  env.CFLAGS = "-std=gnu89";
  
-   installFlags = [ "DESTDIR=$(out)" ];
- 
+   # 'fcrackzip --use-unzip' cannot deal with file names containing a single quote
+   # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=430387
