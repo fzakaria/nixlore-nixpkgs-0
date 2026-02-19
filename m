@@ -1,15 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparsePackages: init at 7.12.1
-Date: Thu, 19 Feb 2026 09:03:08 +0000
-Message-ID: <486083.c3925753549@nixpkgs.nixlore.dev>
-In-Reply-To: <486083@nixpkgs.nixlore.dev>
-References: <486083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages: move env variables into env for structuredAttrs
+Date: Thu, 19 Feb 2026 12:59:58 +0000
+Message-ID: <486111.r3825751872@nixpkgs.nixlore.dev>
+In-Reply-To: <486111@nixpkgs.nixlore.dev>
+References: <486111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486083#issuecomment-3925753549
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486111#pullrequestreview-3825751872
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker I hope to push this pr forward. Do you have time reviewing this.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
