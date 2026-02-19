@@ -1,48 +1,44 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval: only evaluate the NixOS test on Linux
-Date: Thu, 19 Feb 2026 16:09:02 +0000
-Message-ID: <492148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval: only evaluate the NixOS test on Linux
+Date: Thu, 19 Feb 2026 16:09:03 +0000
+Message-ID: <492148.patch.82ef104d8efa@nixpkgs.nixlore.dev>
+In-Reply-To: <492148@nixpkgs.nixlore.dev>
+References: <492148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492148/commits/82ef104d8efa4b7b5202646dacab2b450f4a4947
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does evaluate for macOS – at least when I’m not busy adding a warning to `x86_64-darwin` – but Darwin‐only changes to the test driver won’t cause rebuilds on Hydra anyway.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It does evaluate for macOS – at least when I’m not busy adding a
+warning to `x86_64-darwin` – but Darwin‐only changes to the test
+driver won’t cause rebuilds on Hydra anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492148
-base-commit: 0d277785644f520373389444238e64079bc2221c
+ ci/eval/outpaths.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
+index 9abe08e1b165..9dfcb224a222 100755
+--- a/ci/eval/outpaths.nix
++++ b/ci/eval/outpaths.nix
+@@ -67,7 +67,9 @@ let
+ 
+   nixosJobs = import (path + "/nixos/release.nix") {
+     inherit attrNamesOnly;
+-    supportedSystems = if systems == null then [ builtins.currentSystem ] else systems;
++    supportedSystems = lib.filter (lib.hasSuffix "-linux") (
++      if systems == null then [ builtins.currentSystem ] else systems
++    );
+   };
+ 
+   recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
+@@ -101,6 +103,6 @@ in
+ tweak (
+   (removeAttrs nixpkgsJobs blacklist)
+   // {
+-    nixosTests.simple = nixosJobs.tests.simple;
++    nixosTests = lib.filterAttrs (name: _: name == "simple") nixosJobs.tests;
+   }
+ )
