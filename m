@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] treewide: move env variable(s) into env for structuredAttrs (D-E)
-Date: Thu, 19 Feb 2026 12:46:29 +0000
-Message-ID: <490379.merged.1771505189@nixpkgs.nixlore.dev>
-In-Reply-To: <490379@nixpkgs.nixlore.dev>
-References: <490379@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.pkgsBuildHost.ocaml-ng.ocamlPackages_{4_{09,10,11,12,13,14},5_{0,1,3}}.ocaml
+Date: Thu, 19 Feb 2026 13:11:06 +0000
+Message-ID: <490310.c3927209416@nixpkgs.nixlore.dev>
+In-Reply-To: <490310@nixpkgs.nixlore.dev>
+References: <490310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490379
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490310#issuecomment-3927209416
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2067105d5171abd17b1aad148d92d8bce3145c2.
+i don't get why ocamlPackages* needs/needed a separate attrset tho
+e.g. like https://github.com/NixOS/nixpkgs/pull/492090
