@@ -1,19 +1,29 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avdump3: fix runtime on .NET 8
-Date: Thu, 19 Feb 2026 04:51:38 +0000
-Message-ID: <491267.c3924679603@nixpkgs.nixlore.dev>
-In-Reply-To: <491267@nixpkgs.nixlore.dev>
-References: <491267@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 04:58:39 +0000
+Message-ID: <491267.rc2825687104@nixpkgs.nixlore.dev>
+In-Reply-To: <491267.rc2822552366@nixpkgs.nixlore.dev>
+References: <491267@nixpkgs.nixlore.dev> <491267.rc2822552366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#issuecomment-3924679603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491267#discussion_r2825687104
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That makes sense, thanks for the context. I hadn't thought about it from the "AniDB needs deterministic codec strings" angle, but that explains both the prerelease status and why the module is shipped prebuilt.
+> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
+> @@ -17,21 +19,38 @@ stdenv.mkDerivation {
+> [...]
+> +    # The app targets net6.0, which is EOL. Allow roll-forward to whatever
+> +    # major version dotnet-runtime provides.
+> +    substituteInPlace $out/share/avdump3/AVDump3CL.runtimeconfig.json \
+> +      --replace-fail '"framework"' '"rollForward": "major", "framework"'
+> +
+> +    # Create symlinks for native libraries so .NET's DllImport can find them
+> +    ln -s $out/share/avdump3/AVDump3NativeLib-x64.so $out/share/avdump3/AVDump3NativeLib.so
+> +    ln -s $out/share/avdump3/MediaInfo-x64.so $out/share/avdump3/MediaInfo.so
 
-@zeromind apologies for the framing in my earlier comment. I should have asked on IRC or filed an issue before assuming. I'll know where to go next time.
+You're right, the symlinks aren't needed. [The custom resolver][1] handles the suffixed names fine. I was carrying them over from an earlier iteration where the directory layout was different. Removed.
 
-We've landed on the `rollForward` approach for now: patch the B8293 `runtimeconfig.json` so it runs on .NET 8 instead of requiring the EOL .NET 6. Same binaries, same MediaInfo version, same AniDB module. We'll keep an eye on the upstream repo for when a stable release lands and update then.
+[1]: https://github.com/DvdKhl/AVDump3/blob/master/AVDump3Lib/Misc/Utils.cs
