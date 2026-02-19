@@ -1,22 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: facilitate using mainProgram on darwin
-Date: Thu, 19 Feb 2026 19:43:13 +0000
-Message-ID: <491451.rc2829814029@nixpkgs.nixlore.dev>
-In-Reply-To: <491451.rc2829807767@nixpkgs.nixlore.dev>
-References: <491451@nixpkgs.nixlore.dev> <491451.rc2829807767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.6.7 -> 3.6.8
+Date: Thu, 19 Feb 2026 19:46:28 +0000
+Message-ID: <491315.c3929539015@nixpkgs.nixlore.dev>
+In-Reply-To: <491315@nixpkgs.nixlore.dev>
+References: <491315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451#discussion_r2829814029
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491315#issuecomment-3929539015
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-> @@ -281,6 +283,7 @@ buildNpmPackage (finalAttrs: {
->      # Copy package contents
->      mkdir -p $out/Applications
->      cp -r app/staging/Zotero.app $out/Applications/
-> +    makeWrapper $out/Applications/Zotero.app/Contents/MacOS/zotero $out/bin/zotero
-
-[As noted above](https://github.com/NixOS/nixpkgs/pull/491451#issuecomment-3916634888) was just taking the most popular approach. Happy to make the change.
+error: hash mismatch in fixed-output derivation '/nix/store/415ghv98ir3x748ncyrcgmi6scf86d95-traefik-3.6.8-go-modules.drv':
+         specified: sha256-zFJyTjq25Pj72ZmmRffP/FA/g7NRstpYJP1Iie26TRQ=
+            got:    sha256-ZvAVsyET2g9Y+N7pPn+JG8th2I385wgp5hTgEG9d26o=
