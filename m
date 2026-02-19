@@ -1,16 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.mathcomp-bigenough: init at 1.0.4
-Date: Thu, 19 Feb 2026 13:42:11 +0000
-Message-ID: <492074.c3927392924@nixpkgs.nixlore.dev>
-In-Reply-To: <492074@nixpkgs.nixlore.dev>
-References: <492074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phan: 6.0.0 -> 6.0.1
+Date: Thu, 19 Feb 2026 13:42:40 +0000
+Message-ID: <492077.merged.1771508560@nixpkgs.nixlore.dev>
+In-Reply-To: <492077@nixpkgs.nixlore.dev>
+References: <492077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492074#issuecomment-3927392924
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492077
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/423
-(sorry for the size of the diff, nixfmt is nice but sometime requires a lot of reindenting)
+Merged into master as fe34b3c6c11d0e1e5f1a920c9602785bbc86792c.
