@@ -1,42 +1,35 @@
-From: "codyhahn" <codyhahn@users.noreply.github.com>
+From: "codyhahn" <codyhahn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vintagestory-pre: init at 1.22.pre.3
-Date: Thu, 19 Feb 2026 22:28:51 +0000
-Message-ID: <492277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add codyhahn
+Date: Thu, 19 Feb 2026 22:28:52 +0000
+Message-ID: <492277.patch.d84a1020be8e@nixpkgs.nixlore.dev>
+In-Reply-To: <492277@nixpkgs.nixlore.dev>
+References: <492277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492277/commits/d84a1020be8eb918896023392c5c813ad32b883c
 X-GitHub-Login: codyhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new package, `vintagestory-pre`, which provides the latest pre-release (unstable) version of the game.
-
-Uses pname `vintagestory-pre` because `vintagestory` is used by the stable package. This also allows both the stable and pre-release versions to be installed concurrently, if desired.
-
-Home page: https://www.vintagestory.at/
-Latest pre-release notes: https://info.vintagestory.at/v1dot22#pre3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492277
-base-commit: 7e90f7312e76a19dd2f3f351475a5639e26f88bf
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e0b32d63f94..555577a48948 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5201,6 +5201,12 @@
+     githubId = 27779510;
+     keys = [ { fingerprint = "FDF5 EF67 8CC1 FE22 1845  6A22 CF7B BB5B C756 1BD3"; } ];
+   };
++  codyhahn = {
++    name = "Cody Hahn";
++    github = "codyhahn";
++    githubId = 137955581;
++    email = "codyhahn@proton.me";
++  };
+   codyopel = {
+     email = "codyopel@gmail.com";
+     github = "codyopel";
