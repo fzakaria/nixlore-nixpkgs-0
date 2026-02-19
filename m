@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hyprwhspr-rs: init at 0.3.20
-Date: Thu, 19 Feb 2026 22:00:57 +0000
-Message-ID: <486473.rc2830370770@nixpkgs.nixlore.dev>
-In-Reply-To: <486473.rc2798677047@nixpkgs.nixlore.dev>
-References: <486473@nixpkgs.nixlore.dev> <486473.rc2798677047@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 22:01:17 +0000
+Message-ID: <486473.rc2830371940@nixpkgs.nixlore.dev>
+In-Reply-To: <486473.patch.5775f3d6d3ab@nixpkgs.nixlore.dev>
+References: <486473@nixpkgs.nixlore.dev> <486473.patch.5775f3d6d3ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486473#discussion_r2830370770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486473#discussion_r2830371940
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/hy/hyprwhspr-rs/package.nix b/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    libxkbcommon
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/hyprwhspr-rs \
-> +      --prefix PATH : ${lib.makeBinPath [ whisper-cpp ]}
-> +    # default voice activation sounds
-> +    install -Dm644 assets/* --target-directory $out/share/assets
+> @@ -0,0 +1,68 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  openssl,
+> +  pkg-config,
+> +  alsa-lib,
+> +  systemdMinimal,
 
-> i saw another maintainer saying that explicit flags were preferred over single letter ones...
-
-That's would be news to me. I don't know, I marked it with a nit, do whatever with it.
+```suggestion
+  systemdLibs,
+```
