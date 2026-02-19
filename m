@@ -1,51 +1,48 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 8.0.1 -> 8.0.2
-Date: Thu, 19 Feb 2026 22:44:47 +0000
-Message-ID: <492274.c3930575730@nixpkgs.nixlore.dev>
-In-Reply-To: <492274@nixpkgs.nixlore.dev>
-References: <492274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] kernel updates for 2026-02-19
+Date: Thu, 19 Feb 2026 22:45:35 +0000
+Message-ID: <492285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492274#issuecomment-3930575730
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492285
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 492274`
-Commit: [`fd821cec7cd706c23e6e33ca4f5decd1121b9947`](https://github.com/NixOS/nixpkgs/commit/fd821cec7cd706c23e6e33ca4f5decd1121b9947) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd821cec7cd706c23e6e33ca4f5decd1121b9947..pull/492274/head))
-Merge: [`b8fd5b1ad18e7d0eec29930f862db5eb7324b04a`](https://github.com/NixOS/nixpkgs/commit/b8fd5b1ad18e7d0eec29930f862db5eb7324b04a)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22202845046
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+cc @NixOS/linux-kernel
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fly
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fly
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fly
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fly
+GitHub: https://github.com/NixOS/nixpkgs/pull/492285
+base-commit: da562dd0d9c824fae3eb6ac902f47870b9fb2b33
