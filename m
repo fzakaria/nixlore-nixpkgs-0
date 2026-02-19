@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
-Date: Thu, 19 Feb 2026 00:38:23 +0000
-Message-ID: <488395.rc2825100936@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 07:31:40 +0000
+Message-ID: <488395.rc2826098201@nixpkgs.nixlore.dev>
 In-Reply-To: <488395.rc2822908209@nixpkgs.nixlore.dev>
 References: <488395@nixpkgs.nixlore.dev> <488395.rc2822908209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2825100936
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2826098201
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +
 
-> Maybe, if [fdaa84f](https://github.com/NixOS/nixpkgs/pull/488395/commits/fdaa84f14353b747af0cf2728bfef115585835f6) looks fine, then I'll reorder this so it doesn't introduce a new option and immediately renames it.
-
-Thanks for implementing quickly. I'd like to hear @rnhmjoj 's opinion on the rename.
+I think the rename makes sense. While we're at it, I would also update the fish module to use `man.cache.generateAtRuntime`, which will solve the grievances reported in the [forum](https://discourse.nixos.org/t/slow-build-at-building-man-cache/52365).
