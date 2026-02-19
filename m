@@ -1,50 +1,98 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] godot_4_6: 4.6-stable -> 4.6.1-stable
-Date: Thu, 19 Feb 2026 14:01:58 +0000
-Message-ID: <492109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot_4_6: 4.6-stable -> 4.6.1-stable
+Date: Thu, 19 Feb 2026 14:01:59 +0000
+Message-ID: <492109.patch.b0b08b875b03@nixpkgs.nixlore.dev>
+In-Reply-To: <492109@nixpkgs.nixlore.dev>
+References: <492109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492109/commits/b0b08b875b034d33e2dc07ce307cb0050ec036b7
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-godot_4_6: 4.6-stable -> 4.6.1-stable
+https://godotengine.org/article/maintenance-release-godot-4-6-1/
 
-(manual cherry-pick from #491826)
+https://github.com/godotengine/godot/releases/tag/4.6.1-stable
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://godotengine.github.io/godot-interactive-changelog/#4.6.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492109
-base-commit: 202ee4db135f82197897df676e8c3cf949472bc6
+ pkgs/development/tools/godot/4.6/default.nix |  8 ++--
+ pkgs/development/tools/godot/common.nix      | 43 ++++++++++++++------
+ 2 files changed, 34 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/4.6/default.nix b/pkgs/development/tools/godot/4.6/default.nix
+index 39613ff06e5b..a0ac2cbb947a 100644
+--- a/pkgs/development/tools/godot/4.6/default.nix
++++ b/pkgs/development/tools/godot/4.6/default.nix
+@@ -1,11 +1,11 @@
+ {
+-  version = "4.6-stable";
+-  hash = "sha256-lK9KQsmrNZLx7yP3PwbN93otwkWq2H+nWt85WH/u8oI=";
++  version = "4.6.1-stable";
++  hash = "sha256-C3AX+Gl6a3nX/k0TP6FYjYCK9AbKmtku+1ilYBu0R74=";
+   default = {
+-    exportTemplatesHash = "sha256-OzCsjBdy8l9d+l9lkiyrCpDnuWAXaJEjfFdyUV68zEY=";
++    exportTemplatesHash = "sha256-5tNyr9T9+q6VceteNWivzZbObbmlaSRANBVPrwrGmHU=";
+   };
+   mono = {
+-    exportTemplatesHash = "sha256-RgVug5TNHx+FzPqr3f/Bpn9ZW/2Z+9ps1ir6dR2/xRk=";
++    exportTemplatesHash = "sha256-V5JmHtCJVQNX4OEJVK9pWEa+CjLtdJT6QKAAnjtaPqk=";
+     nugetDeps = ./deps.json;
+   };
+ }
+diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+index 30505bac5956..b0fd519c0cda 100644
+--- a/pkgs/development/tools/godot/common.nix
++++ b/pkgs/development/tools/godot/common.nix
+@@ -414,19 +414,36 @@ let
+ 
+         strictDeps = true;
+ 
+-        patches = [
+-          ./Linux-fix-missing-library-with-builtin_glslang-false.patch
+-        ]
+-        ++ lib.optionals (lib.versionOlder version "4.4") [
+-          (fetchpatch {
+-            name = "wayland-header-fix.patch";
+-            url = "https://github.com/godotengine/godot/commit/6ce71f0fb0a091cffb6adb4af8ab3f716ad8930b.patch";
+-            hash = "sha256-hgAtAtCghF5InyGLdE9M+9PjPS1BWXWGKgIAyeuqkoU=";
+-          })
+-          # Fix a crash in the mono test project build. It no longer seems to
+-          # happen in 4.4, but an existing fix couldn't be identified.
+-          ./CSharpLanguage-fix-crash-in-reload_assemblies-after-.patch
+-        ];
++        patches =
++          lib.optionals (lib.versionOlder version "4.6") [
++            ./Linux-fix-missing-library-with-builtin_glslang-false.patch
++          ]
++          ++ lib.optionals (lib.versionAtLeast version "4.6") [
++            # https://github.com/godotengine/godot/pull/115450
++            (fetchpatch {
++              name = "fix-tls-handshake-fail-preventing-assetlib-use.patch";
++              url = "https://github.com/godotengine/godot/commit/29acd734c71f06268d6ef4715d7df70b14731f48.patch";
++              hash = "sha256-wxkr6jPtutUTG+mYrXoxcDcWIIZghlSJ79XqhFh/0P4=";
++            })
++          ]
++          ++ lib.optionals (lib.versionOlder version "4.4") [
++            (fetchpatch {
++              name = "wayland-header-fix.patch";
++              url = "https://github.com/godotengine/godot/commit/6ce71f0fb0a091cffb6adb4af8ab3f716ad8930b.patch";
++              hash = "sha256-hgAtAtCghF5InyGLdE9M+9PjPS1BWXWGKgIAyeuqkoU=";
++            })
++            (fetchpatch {
++              name = "thorvg-header-fix.patch";
++              url = "https://github.com/godotengine/godot/commit/1823460787a6c1bb8e4eaf21ac2a3f90d24d5ee0.patch";
++              hash = "sha256-PcHEMXd0v2c3j6Eitxt5uWi6cD+OmsBAn3TNMNRNPog=";
++            })
++            # Fix a crash in the mono test project build. It no longer seems to
++            # happen in 4.4, but an existing fix couldn't be identified.
++            ./CSharpLanguage-fix-crash-in-reload_assemblies-after-.patch
++          ]
++          ++ lib.optional (
++            stdenv.hostPlatform.isDarwin && lib.versionAtLeast version "4.4"
++          ) ./fix-moltenvk-detection.patch;
+ 
+         postPatch = ''
+           # this stops scons from hiding e.g. NIX_CFLAGS_COMPILE
