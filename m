@@ -1,54 +1,46 @@
-From: "eljojo" <eljojo@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add assertion preventing DynamicUser and user at the same time
-Date: Thu, 19 Feb 2026 00:13:00 +0000
-Message-ID: <491875.c3923944680@nixpkgs.nixlore.dev>
-In-Reply-To: <491875@nixpkgs.nixlore.dev>
-References: <491875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jing-trang: add env variable to env for structuredAttrs
+Date: Thu, 19 Feb 2026 00:14:25 +0000
+Message-ID: <491922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491875#issuecomment-3923944680
-X-GitHub-Login: eljojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491922
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> iirc the documented behaviour of DynamicUser is that it disables if User points to an existing user.
+## Things done
 
-The problem is not so much on systemd, but the resulting interaction that happens as a result of it:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-Service with DynamicUser=yes + User=root
-   → systemd registers "root" in io.systemd.DynamicUser
-   → userdb returns { homeDirectory: "/" } for "root"
-   → pam_systemd (or nss-systemd in the login path) picks up this record
-   → HOME=/ is set in the PAM/session environment
-   → OpenSSH merges PAM environment, overwriting its own correct HOME=/root
-   → user gets HOME=/
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-if I have a system configured with "the bug" mentioned in the PR description, when I ssh into the machine as root, the home of it will be set to `/`, instead of `/root`.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Systemd will be OK with it, but the entry it adds on `userdb` will cause issues.
-
-nelly is a system without the bug, willie has the bug:
-
-```
-❯ ssh nelly.eljojo.dev -lroot
-Last login: Fri Feb 13 16:24:11 2026 from 10.4.10.203
-
-[root@nelly:~]# cd
-
-[root@nelly:~]#
-logout
-Connection to nelly.eljojo.dev closed.
-❯ ssh willie.eljojo.casa -lroot
-Last login: Wed Feb 18 15:35:52 2026 from 10.4.10.110
-
-[root@willie:/root]# cd
-
-[root@willie:/]#
-logout
-Connection to willie.eljojo.casa closed.
-```
-
-notice how, for willie, it starts with `/root`, if I do a `cd` as root, it'll take me to `/` instead.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491922
+base-commit: b72c950e5c366830ff9984858caea9621df3e7d0
