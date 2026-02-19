@@ -1,25 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passes: use buildPackages to fix crosscompiling
-Date: Thu, 19 Feb 2026 12:58:55 +0000
-Message-ID: <491759.rc2827739412@nixpkgs.nixlore.dev>
-In-Reply-To: <491759.patch.ffd77e0d0629@nixpkgs.nixlore.dev>
-References: <491759@nixpkgs.nixlore.dev> <491759.patch.ffd77e0d0629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-bin: 1.16.0 -> 1.16.1
+Date: Thu, 19 Feb 2026 12:59:12 +0000
+Message-ID: <492021.c3927141499@nixpkgs.nixlore.dev>
+In-Reply-To: <492021@nixpkgs.nixlore.dev>
+References: <492021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491759#discussion_r2827739412
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492021#issuecomment-3927141499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
+@znaniye wants to merge this PR.
 
-Actually let's instead do this in `postPatch`
-```nix
-substituteInPlace ./src/meson.build \
-  --replace-fail "conf.set('PYTHON', python.find_installation('python3').full_path())" "conf.set('PYTHON', '${
-    lib.getExe (python3.withPackages (pp: [ pp.pygobject3 ]))
-  }')"
-```
-And remove the changes you did and python from nativeBuildInputs
-https://github.com/pablo-s/passes/blob/e80b468bf8cc8a10c0b965882be5379de3f1955f/src/meson.build#L45
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: znaniye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: znaniye is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
