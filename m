@@ -1,35 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/45] professor: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 16:37:06 +0000
-Message-ID: <492165.patch.aa9895ef8ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/45] routino: move env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 16:37:07 +0000
+Message-ID: <492165.patch.044366e19ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <492165@nixpkgs.nixlore.dev>
 References: <492165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492165/commits/aa9895ef8ffdcf5bfc0155f94063a29bbc3350f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492165/commits/044366e19ae4e4c7bb00fd9e2155557d6bae4712
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/professor/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ro/routino/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/professor/package.nix b/pkgs/by-name/pr/professor/package.nix
-index 3c9765514cb0..63221b12a055 100644
---- a/pkgs/by-name/pr/professor/package.nix
-+++ b/pkgs/by-name/pr/professor/package.nix
-@@ -49,8 +49,10 @@ stdenv.mkDerivation {
-     yoda
+diff --git a/pkgs/by-name/ro/routino/package.nix b/pkgs/by-name/ro/routino/package.nix
+index 1eca5a57a1f9..f237c5246024 100644
+--- a/pkgs/by-name/ro/routino/package.nix
++++ b/pkgs/by-name/ro/routino/package.nix
+@@ -46,7 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
    ];
  
--  CPPFLAGS = [ "-I${eigen}/include/eigen3" ];
--  PREFIX = placeholder "out";
-+  env = {
-+    CPPFLAGS = toString [ "-I${eigen}/include/eigen3" ];
-+    PREFIX = placeholder "out";
+-  CLANG = lib.optionalString stdenv.cc.isClang "1";
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    CLANG = "1";
 +  };
  
-   postInstall = ''
-     for prog in "$out"/bin/*; do
+   makeFlags = [ "prefix=$(out)" ];
+ 
