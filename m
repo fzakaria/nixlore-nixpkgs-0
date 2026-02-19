@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.78.2 -> 0.78.3
-Date: Thu, 19 Feb 2026 12:46:35 +0000
-Message-ID: <492087.patch.fd7a1e003459@nixpkgs.nixlore.dev>
-In-Reply-To: <492087@nixpkgs.nixlore.dev>
-References: <492087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: add Darwin to `badPlatforms` again
+Date: Thu, 19 Feb 2026 12:47:15 +0000
+Message-ID: <492078.r3825674862@nixpkgs.nixlore.dev>
+In-Reply-To: <492078@nixpkgs.nixlore.dev>
+References: <492078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492087/commits/fd7a1e0034595c31fdd89af30ff339532ec58820
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492078#pullrequestreview-3825674862
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnsproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dn/dnsproxy/package.nix b/pkgs/by-name/dn/dnsproxy/package.nix
-index baf1d4b3723b..72ab9fd67a09 100644
---- a/pkgs/by-name/dn/dnsproxy/package.nix
-+++ b/pkgs/by-name/dn/dnsproxy/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnsproxy";
--  version = "0.78.2";
-+  version = "0.78.3";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "dnsproxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BZ9yiw5EoSLTZux/MC8MJLV9eifQYnz+ZBzAPZaxOPI=";
-+    hash = "sha256-R/TBsge+Jd11EvDEx3B9FD/bHdi2BQZTpXLNlvEyERk=";
-   };
- 
-   vendorHash = "sha256-NS7MsK7QXg8tcAytYd9FGvaYZcReYkO5ESPpLbzL0IQ=";
+Sounds good for short-term mitigation, and fixes the `qt6.qtbase` build on aarch64-darwin for me.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
