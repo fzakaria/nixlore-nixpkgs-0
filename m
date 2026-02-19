@@ -1,31 +1,67 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pipewire: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 22:54:50 +0000
-Message-ID: <492288.patch.9d56ee512e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pfsshell: 1.1.1 -> 1.1.1-unstable-2025-07-13
+Date: Thu, 19 Feb 2026 22:54:51 +0000
+Message-ID: <492288.patch.10b726cf79d7@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/9d56ee512e700b0af453f92cce42c43baad10942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/10b726cf79d727a2e8a8e50f415fbdcb2467b623
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+remove disabled hardening and build pfsfuse to mount ps2 pfs images as a file system
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 46b954d74d8c..c85d46a34a36 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -240,7 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
+1.1.1 release is almost 5 years old but development has continued
+---
+ pkgs/by-name/pf/pfsshell/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/pf/pfsshell/package.nix b/pkgs/by-name/pf/pfsshell/package.nix
+index 88373f689c6f..b1356ef647af 100644
+--- a/pkgs/by-name/pf/pfsshell/package.nix
++++ b/pkgs/by-name/pf/pfsshell/package.nix
+@@ -1,30 +1,34 @@
+ {
++  cmake,
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fuse,
+   meson,
+   ninja,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.1.1";
++  version = "1.1.1-unstable-2025-07-13";
+   pname = "pfsshell";
+ 
+   src = fetchFromGitHub {
+-    owner = "uyjulian";
++    owner = "ps2homebrew";
+     repo = "pfsshell";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "0cr91al3knsbfim75rzl7rxdsglcc144x0nizn7q4jx5cad3zbn8";
++    rev = "8192de3907a05bb1844afcb1ae490179a38d4ed6";
++    fetchSubmodules = true;
++    hash = "sha256-drQNnCIqwM+Lnix5LewkD2ov8G6Mbu60xVKQKvCFbPY=";
+   };
+ 
+   nativeBuildInputs = [
++    fuse
+     meson
+     ninja
++    pkg-config
    ];
  
-   # Fontconfig error: Cannot load default config file
--  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+-  # Build errors since 1.1.1 when format hardening is enabled:
+-  #   cc1: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
+-  hardeningDisable = [ "format" ];
++  mesonFlags = [ (lib.mesonBool "enable_pfsfuse" true) ];
  
-   doCheck = true;
-   doInstallCheck = true;
+   meta = {
+     inherit (finalAttrs.src.meta) homepage;
