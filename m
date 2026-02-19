@@ -1,61 +1,54 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ccl: use hash instead of sha256
-Date: Thu, 19 Feb 2026 00:11:17 +0000
-Message-ID: <491921.patch.073c7527075e@nixpkgs.nixlore.dev>
-In-Reply-To: <491921@nixpkgs.nixlore.dev>
-References: <491921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add assertion preventing DynamicUser and user at the same time
+Date: Thu, 19 Feb 2026 00:13:00 +0000
+Message-ID: <491875.c3923944680@nixpkgs.nixlore.dev>
+In-Reply-To: <491875@nixpkgs.nixlore.dev>
+References: <491875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491921/commits/073c7527075e87dd5ec4565cd41579e837fe096b
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491875#issuecomment-3923944680
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ccl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> iirc the documented behaviour of DynamicUser is that it disables if User points to an existing user.
 
-diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
-index 27112bb15512..33bbba1bb930 100644
---- a/pkgs/development/compilers/ccl/default.nix
-+++ b/pkgs/development/compilers/ccl/default.nix
-@@ -14,25 +14,25 @@ let
-     # TODO: there are also FreeBSD and Windows versions
-     x86_64-linux = {
-       arch = "linuxx86";
--      sha256 = "sha256-cAae50xvBoXfg+tiJM4i8+eRnheyM0dseE5EDWDia/E=";
-+      hash = "sha256-cAae50xvBoXfg+tiJM4i8+eRnheyM0dseE5EDWDia/E=";
-       runtime = "lx86cl64";
-       kernel = "linuxx8664";
-     };
-     i686-linux = {
-       arch = "linuxx86";
--      sha256 = x86_64-linux.sha256;
-+      hash = x86_64-linux.hash;
-       runtime = "lx86cl";
-       kernel = "linuxx8632";
-     };
-     armv7l-linux = {
-       arch = "linuxarm";
--      sha256 = "sha256-iyUMTDuHbyfEAxAAhjXANjh6HhpLkWG5+diXI6aFUUc=";
-+      hash = "sha256-iyUMTDuHbyfEAxAAhjXANjh6HhpLkWG5+diXI6aFUUc=";
-       runtime = "armcl";
-       kernel = "linuxarm";
-     };
-     x86_64-darwin = {
-       arch = "darwinx86";
--      sha256 = "sha256-r+OhkU0b+QDgoZpZb0Xpc3V0yRq8GBKcNLt2IzeOSdE=";
-+      hash = "sha256-r+OhkU0b+QDgoZpZb0Xpc3V0yRq8GBKcNLt2IzeOSdE=";
-       runtime = "dx86cl64";
-       kernel = "darwinx8664";
-     };
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/Clozure/ccl/releases/download/v${finalAttrs.version}/ccl-${finalAttrs.version}-${cfg.arch}.tar.gz";
--    sha256 = cfg.sha256;
-+    hash = cfg.hash;
-   };
- 
-   buildInputs =
+The problem is not so much on systemd, but the resulting interaction that happens as a result of it:
+
+```
+Service with DynamicUser=yes + User=root
+   → systemd registers "root" in io.systemd.DynamicUser
+   → userdb returns { homeDirectory: "/" } for "root"
+   → pam_systemd (or nss-systemd in the login path) picks up this record
+   → HOME=/ is set in the PAM/session environment
+   → OpenSSH merges PAM environment, overwriting its own correct HOME=/root
+   → user gets HOME=/
+```
+
+if I have a system configured with "the bug" mentioned in the PR description, when I ssh into the machine as root, the home of it will be set to `/`, instead of `/root`.
+
+Systemd will be OK with it, but the entry it adds on `userdb` will cause issues.
+
+nelly is a system without the bug, willie has the bug:
+
+```
+❯ ssh nelly.eljojo.dev -lroot
+Last login: Fri Feb 13 16:24:11 2026 from 10.4.10.203
+
+[root@nelly:~]# cd
+
+[root@nelly:~]#
+logout
+Connection to nelly.eljojo.dev closed.
+❯ ssh willie.eljojo.casa -lroot
+Last login: Wed Feb 18 15:35:52 2026 from 10.4.10.110
+
+[root@willie:/root]# cd
+
+[root@willie:/]#
+logout
+Connection to willie.eljojo.casa closed.
+```
+
+notice how, for willie, it starts with `/root`, if I do a `cd` as root, it'll take me to `/` instead.
