@@ -1,27 +1,29 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] skywalking-eyes: init at 0.8.0
-Date: Thu, 19 Feb 2026 19:12:54 +0000
-Message-ID: <486953.c3929371550@nixpkgs.nixlore.dev>
-In-Reply-To: <486953@nixpkgs.nixlore.dev>
-References: <486953@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 19:14:40 +0000
+Message-ID: <486953.rc2829700099@nixpkgs.nixlore.dev>
+In-Reply-To: <486953.patch.ae6e4f2feb8e@nixpkgs.nixlore.dev>
+References: <486953@nixpkgs.nixlore.dev> <486953.patch.ae6e4f2feb8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486953#issuecomment-3929371550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486953#discussion_r2829700099
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sk/skywalking-eyes/package.nix b/pkgs/by-name/sk/skywalking-eyes/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      --zsh <($out/bin/license-eye completion zsh) \
+> +      --fish <($out/bin/license-eye completion fish)
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Full-featured license tool to check and fix license headers and resolve dependencies' licenses";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486953`
-Commit: `720a7d1ccba900769b7bfe9496fb4564a2634f08`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- skywalking-eyes
+```suggestion
+    description = "Check and fix license headers and resolve dependencies' licenses";
+```
