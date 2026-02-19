@@ -1,46 +1,39 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] treewide: move CGO_* env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 17:51:08 +0000
-Message-ID: <492191@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] avalanche-cli: move CGO_* env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 17:51:09 +0000
+Message-ID: <492191.patch.13f278513a0b@nixpkgs.nixlore.dev>
+In-Reply-To: <492191@nixpkgs.nixlore.dev>
+References: <492191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492191/commits/13f278513a0be83c35bd078b7048f13a42ec3b6a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492191
-base-commit: f2531c1077ade453cb185984c69679c7f0a7f268
+ pkgs/by-name/av/avalanche-cli/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/av/avalanche-cli/package.nix b/pkgs/by-name/av/avalanche-cli/package.nix
+index f2d83a65fe1a..959786285291 100644
+--- a/pkgs/by-name/av/avalanche-cli/package.nix
++++ b/pkgs/by-name/av/avalanche-cli/package.nix
+@@ -26,10 +26,12 @@ buildGoModule (finalAttrs: {
+   proxyVendor = true;
+   vendorHash = "sha256-0+YwlCHjiU46y333RSuaha4pLKFTYlj+M9+TFAALamY=";
+ 
+-  # Fix error: 'Caught SIGILL in blst_cgo_init'
+-  # https://github.com/bnb-chain/bsc/issues/1521
+-  CGO_CFLAGS = "-O -D__BLST_PORTABLE__";
+-  CGO_CFLAGS_ALLOW = "-O -D__BLST_PORTABLE__";
++  env = {
++    # Fix error: 'Caught SIGILL in blst_cgo_init'
++    # https://github.com/bnb-chain/bsc/issues/1521
++    CGO_CFLAGS = "-O -D__BLST_PORTABLE__";
++    CGO_CFLAGS_ALLOW = "-O -D__BLST_PORTABLE__";
++  };
+ 
+   ldflags = [
+     "-s"
