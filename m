@@ -1,33 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] eflite: move CFLAGS into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:25:11 +0000
-Message-ID: <492201.patch.d8beb46b66c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/27] exifprobe: move CFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:25:12 +0000
+Message-ID: <492201.patch.5efdb8a0420d@nixpkgs.nixlore.dev>
 In-Reply-To: <492201@nixpkgs.nixlore.dev>
 References: <492201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/d8beb46b66c58fab3f65c241964d809b5e150bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/5efdb8a0420df53a146e7105f9f2161dc937977d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ef/eflite/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ex/exifprobe/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ef/eflite/package.nix b/pkgs/by-name/ef/eflite/package.nix
-index a6aa478947e8..c797057b331f 100644
---- a/pkgs/by-name/ef/eflite/package.nix
-+++ b/pkgs/by-name/ef/eflite/package.nix
-@@ -44,7 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ./format.patch
-   ];
+diff --git a/pkgs/by-name/ex/exifprobe/package.nix b/pkgs/by-name/ex/exifprobe/package.nix
+index b1d5b1cf412c..584eb2abf667 100644
+--- a/pkgs/by-name/ex/exifprobe/package.nix
++++ b/pkgs/by-name/ex/exifprobe/package.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     sha256 = "1c1fhc0v1m452lgnfcijnvrc0by06qfbhn3zkliqi60kv8l2isbp";
+   };
  
--  CFLAGS = lib.optionalString debug " -DDEBUG=2";
-+  env = lib.optionalAttrs debug {
-+    CFLAGS = " -DDEBUG=2";
-+  };
+-  CFLAGS = [ "-O2" ];
++  env.CFLAGS = toString [ "-O2" ];
  
-   meta = {
-     homepage = "https://eflite.sourceforge.net";
+   installFlags = [ "DESTDIR=$(out)" ];
+ 
