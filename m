@@ -1,16 +1,18 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.triton: move env vars into env for structuredAttrs
+Subject: [PATCH 0/1] i3-volume: 3.9.0 -> 4.0.0
 Date: Thu, 19 Feb 2026 22:10:50 +0000
-Message-ID: <492269@nixpkgs.nixlore.dev>
+Message-ID: <492270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492269
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492270
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diff looks like the conditional is lost, but the variable is moved inside a `lib.optionalAttrs cudaSupport`.
+Diff: https://github.com/hastinbe/i3-volume/compare/v3.9.0...v4.0.0
+
+Resolves: https://github.com/NixOS/nixpkgs/issues/492241
 
 ## Things done
 
@@ -44,5 +46,5 @@ The diff looks like the conditional is lost, but the variable is moved inside a 
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492269
-base-commit: 213d86cb545950abb0ea24b7283c9309b920abf0
+GitHub: https://github.com/NixOS/nixpkgs/pull/492270
+base-commit: 3ced91661adcf04d030867712cb457350e72cdf9
