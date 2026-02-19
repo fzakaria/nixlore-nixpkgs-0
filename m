@@ -1,17 +1,27 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-post-build-hook-queue: init at 1.1.0
-Date: Thu, 19 Feb 2026 19:30:52 +0000
-Message-ID: <490792.r3828080152@nixpkgs.nixlore.dev>
-In-Reply-To: <490792@nixpkgs.nixlore.dev>
-References: <490792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.requests-hardened: init at 1.2.0
+Date: Thu, 19 Feb 2026 20:14:33 +0000
+Message-ID: <490605.rc2829946240@nixpkgs.nixlore.dev>
+In-Reply-To: <490605.rc2826551864@nixpkgs.nixlore.dev>
+References: <490605@nixpkgs.nixlore.dev> <490605.rc2826551864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490792#pullrequestreview-3828080152
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490605#discussion_r2829946240
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pproxy/default.nix b/pkgs/development/python-modules/pproxy/default.nix
+> @@ -12,14 +12,14 @@
+> [...]
+> -  version = "2.7.9";
+> +  version = "2.7.9-unstable-2024-11-16";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "qwj";
+>      repo = "python-proxy";
+> -    rev = "7fccf8dd62204f34b0aa3a70fc568fd6ddff7728";
 
-Reviewed-by: N4CH723HR3R <N4CH723HR3R@users.noreply.github.com>
+Fixed the pinned version and it still builds.
