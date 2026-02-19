@@ -1,17 +1,15 @@
-From: "rpqt" <rpqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.httpcats: 0.1.0 -> 0.2.0
-Date: Thu, 19 Feb 2026 22:57:00 +0000
-Message-ID: <492096.r3828965592@nixpkgs.nixlore.dev>
-In-Reply-To: <492096@nixpkgs.nixlore.dev>
-References: <492096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 8.0.1 -> 8.0.2
+Date: Thu, 19 Feb 2026 22:57:47 +0000
+Message-ID: <492274.merged.1771541867@nixpkgs.nixlore.dev>
+In-Reply-To: <492274@nixpkgs.nixlore.dev>
+References: <492274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492096#pullrequestreview-3828965592
-X-GitHub-Login: rpqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rpqt <rpqt@users.noreply.github.com>
+Merged into master as 7e90f7312e76a19dd2f3f351475a5639e26f88bf.
