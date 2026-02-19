@@ -1,57 +1,87 @@
-From: "Vuks69" <51289041+Vuks69@users.noreply.github.com>
+From: "LeFaucheur0769" <kali.lefaucheur@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] kiro: 0.9.47 -> 0.10.0
-Date: Thu, 19 Feb 2026 22:54:21 +0000
-Message-ID: <492288.patch.a8c1f7a51646@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] rustfetch: init at 0.2.0
+Date: Thu, 19 Feb 2026 22:54:22 +0000
+Message-ID: <492288.patch.390455cdecac@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/a8c1f7a51646ec01f42283505acf453f90d93b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/390455cdecac28c439b75c73f0d9f17a3f077926
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kiro/package.nix  |  2 +-
- pkgs/by-name/ki/kiro/sources.json | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+rustfetch: init at 0.2.0
 
-diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-index fec52abf278c..78786443a763 100644
---- a/pkgs/by-name/ki/kiro/package.nix
-+++ b/pkgs/by-name/ki/kiro/package.nix
-@@ -14,7 +14,7 @@ in
-   inherit useVSCodeRipgrep;
-   commandLineArgs = extraCommandLineArgs;
- 
--  version = "0.9.47";
-+  version = "0.10.0";
-   pname = "kiro";
- 
-   # You can find the current VSCode version in the About dialog:
-diff --git a/pkgs/by-name/ki/kiro/sources.json b/pkgs/by-name/ki/kiro/sources.json
-index 27ddca4b561c..4b4299655054 100644
---- a/pkgs/by-name/ki/kiro/sources.json
-+++ b/pkgs/by-name/ki/kiro/sources.json
-@@ -1,14 +1,14 @@
- {
-   "x86_64-linux": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/0.9.47/tar/kiro-ide-0.9.47-stable-linux-x64.tar.gz",
--    "hash": "sha256-30hUVXqudiwKAKQp8BtVBpjniGEMEH6CafPbjH5x+30="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/0.10.0/tar/kiro-ide-0.10.0-stable-linux-x64.tar.gz",
-+    "hash": "sha256-P9s/9l+y44tZ3QRKWDqA9G4N3Z2NErp/f6SYo3ztrAQ="
-   },
-   "x86_64-darwin": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/0.9.47/kiro-ide-0.9.47-stable-darwin-x64.dmg",
--    "hash": "sha256-K78V0LTO1HlQSW8+Ot0ysYvDm9O4wRghBw89MlpQbMg="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/0.10.0/kiro-ide-0.10.0-stable-darwin-x64.dmg",
-+    "hash": "sha256-fFvBOuxlaIpH7A2v6i4s8Qgly8zAJ6VEHvlkWGNZ1oo="
-   },
-   "aarch64-darwin": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/0.9.47/kiro-ide-0.9.47-stable-darwin-arm64.dmg",
--    "hash": "sha256-ovEsvLyfb8iI7hlrSyFjkJrzPxX5F/eltDcROKZfw2M="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/0.10.0/kiro-ide-0.10.0-stable-darwin-arm64.dmg",
-+    "hash": "sha256-gnqAj2rgF20zCl/718RvnWrIdw3kR5JSVLATsxFyzNY="
-   }
- }
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Fix changelog URL formatting in package.nix
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+
+Update pkgs/by-name/ru/rustfetch/package.nix
+
+Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
+---
+ pkgs/by-name/ru/rustfetch/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rustfetch/package.nix
+
+diff --git a/pkgs/by-name/ru/rustfetch/package.nix b/pkgs/by-name/ru/rustfetch/package.nix
+new file mode 100644
+index 000000000000..a79134cb102e
+--- /dev/null
++++ b/pkgs/by-name/ru/rustfetch/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rustfetch";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "lemuray";
++    repo = "rustfetch";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iGcxDKl36kbEi+OiH4gB2+HxP37bpqAMZguIXDzq3Jw=";
++  };
++  cargoHash = "sha256-87wfFczmgCft4ke/RQKi54wvqFKGRJMtqhkwQgDCedg=";
++
++  meta = {
++    description = "CLI tool designed to fetch system information in the fastest and safest way possible";
++    homepage = "https://github.com/lemuray/rustfetch";
++    changelog = "https://github.com/lemuray/rustfetch/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ lefaucheur0769 ];
++    mainProgram = "rustfetch";
++  };
++})
