@@ -1,22 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.argostranslate: modernize, update, and enable tests
-Date: Thu, 19 Feb 2026 19:07:27 +0000
-Message-ID: <491472.c3929339234@nixpkgs.nixlore.dev>
-In-Reply-To: <491472@nixpkgs.nixlore.dev>
-References: <491472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ansible-language-server: init at 1.2.4
+Date: Thu, 19 Feb 2026 19:08:52 +0000
+Message-ID: <491443.c3929348236@nixpkgs.nixlore.dev>
+In-Reply-To: <491443@nixpkgs.nixlore.dev>
+References: <491443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472#issuecomment-3929339234
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491443#issuecomment-3929348236
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken on Darwin:
-
-```sh
-Check whether the following modules can be imported: argostranslate argostranslate.translate
-/nix/store/qzgxkh5rnlswnj5ywhag0djwvn83kr3r-python3-3.13.11/bin/python3.13: No module named pip
-```
-
-I suspect `pip` is listed in the requirements; it shouldn't be. If so, you can use `pythonRemoveDeps`
+Thanks for this addition and a warm welcome as a new maintainer! :tada: 
+If you need help with incorporating the `yarnBerryConfigHook` like mentioned in https://github.com/NixOS/nixpkgs/pull/491443/changes#r2829109931 feel free to ping me.
+Otherwise I'd like to join as a maintainer as well, being one for ansible already :nerd_face:
