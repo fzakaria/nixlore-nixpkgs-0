@@ -1,55 +1,49 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caido: split into caido-cli and caido-desktop
-Date: Thu, 19 Feb 2026 18:04:07 +0000
-Message-ID: <492185.c3928944892@nixpkgs.nixlore.dev>
-In-Reply-To: <492185@nixpkgs.nixlore.dev>
-References: <492185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zlib: switch to CMake
+Date: Thu, 19 Feb 2026 18:05:30 +0000
+Message-ID: <492194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492185#issuecomment-3928944892
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492194
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- **WIP: zlib: switch to CMake**
+- **fixup! WIP: zlib: switch to CMake**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 492185`
-Commit: [`d92b25079f657852085ba2341145a1ee1baa8668`](https://github.com/NixOS/nixpkgs/commit/d92b25079f657852085ba2341145a1ee1baa8668) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d92b25079f657852085ba2341145a1ee1baa8668..pull/492185/head))
-Merge: [`d26912c37235937a37a1a802ef0566f72fcae72d`](https://github.com/NixOS/nixpkgs/commit/d26912c37235937a37a1a802ef0566f72fcae72d)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/22193521451
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- caido-cli
-- caido-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- caido-cli
-- caido-desktop
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- caido-cli
-- caido-desktop
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- caido-cli
-- caido-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/492194
+base-commit: 213d86cb545950abb0ea24b7283c9309b920abf0
