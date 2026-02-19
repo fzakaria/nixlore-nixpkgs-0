@@ -1,31 +1,18 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "GitMensch" <GitMensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 16:45:18 +0000
-Message-ID: <492167.patch.9d56ee512e70@nixpkgs.nixlore.dev>
-In-Reply-To: <492167@nixpkgs.nixlore.dev>
-References: <492167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnuCOBOL package cleanup
+Date: Thu, 19 Feb 2026 16:46:40 +0000
+Message-ID: <492075.c3928464895@nixpkgs.nixlore.dev>
+In-Reply-To: <492075@nixpkgs.nixlore.dev>
+References: <492075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492167/commits/9d56ee512e700b0af453f92cce42c43baad10942
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492075#issuecomment-3928464895
+X-GitHub-Login: GitMensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Sure, I can do that, keeping them only makes sense if the same recipe should conditionally build a VCS version from git/svn.
+Depending on the question if that's not supported by other packages (or those are duplicates with a suffix like "nightly" or similar) I'd force-push or make a second commit out of this change.
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 46b954d74d8c..c85d46a34a36 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -240,7 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   # Fontconfig error: Cannot load default config file
--  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
- 
-   doCheck = true;
-   doInstallCheck = true;
+@techknowlogick Do you see the rest as reasonable?
