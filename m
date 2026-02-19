@@ -1,46 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncurses*: move CFLAGS into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:21:22 +0000
-Message-ID: <492199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncurses*: move CFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:21:23 +0000
+Message-ID: <492199.patch.f707cb7ff67c@nixpkgs.nixlore.dev>
+In-Reply-To: <492199@nixpkgs.nixlore.dev>
+References: <492199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492199/commits/f707cb7ff67cf48f6b21f1c37ae2856f86b3c2ad
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492199
-base-commit: d90914bdd02445fd221d5c74e95418ef0a6bd022
+ pkgs/development/libraries/ncurses/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 798be764047c..1161d2dafd5c 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -123,7 +123,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+-  CFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
++  env = lib.optionalAttrs stdenv.hostPlatform.isSunOS {
++    CFLAGS = "-D_XOPEN_SOURCE_EXTENDED";
++  };
+ 
+   strictDeps = true;
+ 
