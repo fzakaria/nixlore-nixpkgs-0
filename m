@@ -1,36 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] pragha: move CFLAGS into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:25:24 +0000
-Message-ID: <492201.patch.9d1b31976364@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/27] qbootctl: move CFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:25:25 +0000
+Message-ID: <492201.patch.c3001111fbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <492201@nixpkgs.nixlore.dev>
 References: <492201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/9d1b31976364c9dce9d5886ad6d5536730090b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/c3001111fbcb3689b4fc1790fa76845ffd6f090d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pragha/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/qb/qbootctl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/pragha/package.nix b/pkgs/by-name/pr/pragha/package.nix
-index e4d45b2e43c1..c6acc17d9575 100644
---- a/pkgs/by-name/pr/pragha/package.nix
-+++ b/pkgs/by-name/pr/pragha/package.nix
-@@ -103,9 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
-   # ++ lib.optional withRygel rygel
-   ;
+diff --git a/pkgs/by-name/qb/qbootctl/package.nix b/pkgs/by-name/qb/qbootctl/package.nix
+index d7f8607fb5c0..aace7b25fe1a 100644
+--- a/pkgs/by-name/qb/qbootctl/package.nix
++++ b/pkgs/by-name/qb/qbootctl/package.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     linuxHeaders
+   ];
  
--  CFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
--
--  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
-+  env = {
-+    CFLAGS = toString [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
-+    NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
-+  };
+-  CFLAGS = [ "-I${linuxHeaders}/include" ];
++  env.CFLAGS = toString [ "-I${linuxHeaders}/include" ];
  
-   postInstall = ''
-     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   passthru.updateScript = nix-update-script { };
+ 
