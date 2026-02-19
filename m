@@ -1,17 +1,15 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: enable plugin updates
-Date: Thu, 19 Feb 2026 14:09:52 +0000
-Message-ID: <489516.c3927541257@nixpkgs.nixlore.dev>
-In-Reply-To: <489516@nixpkgs.nixlore.dev>
-References: <489516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: move env variable(s) into env for structuredAttrs (N-O)
+Date: Thu, 19 Feb 2026 14:55:46 +0000
+Message-ID: <489376.c3927801252@nixpkgs.nixlore.dev>
+In-Reply-To: <489376@nixpkgs.nixlore.dev>
+References: <489376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489516#issuecomment-3927541257
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489376#issuecomment-3927801252
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mirkolenz I think just someone with committer rights to merge for us, which I unfortunately do not have.
-
-@andresilva, since I've seen you merge several `claude-code` related changes would you be willing to give this a look? Thank you!
+Rebased, fixed merge conflict for `isso` (it was moved to `by-name`).
