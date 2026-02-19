@@ -1,52 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apko: 1.1.6 -> 1.1.9
-Date: Thu, 19 Feb 2026 08:05:11 +0000
-Message-ID: <492007.patch.22b580284c88@nixpkgs.nixlore.dev>
-In-Reply-To: <492007@nixpkgs.nixlore.dev>
-References: <492007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.93.2 -> 3.93.3
+Date: Thu, 19 Feb 2026 08:06:33 +0000
+Message-ID: <491985.merged.1771488393@nixpkgs.nixlore.dev>
+In-Reply-To: <491985@nixpkgs.nixlore.dev>
+References: <491985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492007/commits/22b580284c88aeed7a99189970154f1d5be8f290
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chainguard-dev/apko/releases/tag/v1.1.7
-
-https://github.com/chainguard-dev/apko/releases/tag/v1.1.8
-
-https://github.com/chainguard-dev/apko/releases/tag/v1.1.9
----
- pkgs/by-name/ap/apko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index 188e0a1c2456..7fd9433743b1 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "apko";
--  version = "1.1.6";
-+  version = "1.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "apko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7WNWbTs+r3L2O6ixK1yEElwdFfRPqx2yX+nPRy3nSEM=";
-+    hash = "sha256-gYLLKejvyQTbDEua51RxxQy1aSUsp8EJrg/7b5xrEBs=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-mSnEga9JtS1ObMJpS0uo1RZs2ubpTwsErtmD8rMe5gg=";
-+  vendorHash = "sha256-Iv9aRb4soepckHl0cQMb3TqHjiNn19QLFCprTunWiO8=";
- 
-   excludedPackages = [
-     "internal/gen-jsonschema"
+Merged into master as bfcff21db107b9fcf49f87dc8fc1923ce9ff59ae.
