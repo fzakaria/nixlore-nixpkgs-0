@@ -1,31 +1,32 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-doc: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 16:46:52 +0000
-Message-ID: <492168.patch.1e143fbc70b2@nixpkgs.nixlore.dev>
-In-Reply-To: <492168@nixpkgs.nixlore.dev>
-References: <492168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.claude-agent-sdk: 0.1.37 -> 0.1.38
+Date: Thu, 19 Feb 2026 16:47:34 +0000
+Message-ID: <492144.c3928469830@nixpkgs.nixlore.dev>
+In-Reply-To: <492144@nixpkgs.nixlore.dev>
+References: <492144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492168/commits/1e143fbc70b23ad33927eb1cf531c9c2a4bdcea1
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492144#issuecomment-3928469830
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/htmldocs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
-index af43f3162783..5f5ce7c94e8c 100644
---- a/pkgs/os-specific/linux/kernel/htmldocs.nix
-+++ b/pkgs/os-specific/linux/kernel/htmldocs.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
-       tools/net/ynl/pyynl/ynl_gen_rst.py
-   '';
- 
--  FONTCONFIG_FILE = makeFontsConf {
-+  env.FONTCONFIG_FILE = makeFontsConf {
-     fontDirectories = [ ];
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492144`
+Commit: `15d1b55fe7e4744ea8ef79e5e413bc43c1bf646c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python313Packages.claude-agent-sdk
+- python313Packages.claude-agent-sdk.dist
+- python314Packages.claude-agent-sdk
+- python314Packages.claude-agent-sdk.dist
