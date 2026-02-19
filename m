@@ -1,70 +1,28 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot*: move env variable to env for structuredAttrs
-Date: Thu, 19 Feb 2026 11:12:39 +0000
-Message-ID: <491924.c3926558300@nixpkgs.nixlore.dev>
-In-Reply-To: <491924@nixpkgs.nixlore.dev>
-References: <491924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.0.2 -> 13.0.5
+Date: Thu, 19 Feb 2026 11:12:49 +0000
+Message-ID: <491966.c3926559119@nixpkgs.nixlore.dev>
+In-Reply-To: <491966@nixpkgs.nixlore.dev>
+References: <491966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491924#issuecomment-3926558300
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491966#issuecomment-3926559119
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@patka-123 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 491924`
-Commit: `f61bd4942a1c6336b8e520fd9f00b8bb2199fa82`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 44 packages built:
-
-- arrow
-- find-billy
-- godot (godotPackages.godot, godotPackages_4.godot, godotPackages_4_6.godot, godot_4, godot_4_6)
-- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_6.godot-mono, godot_4-mono, godot_4_6-mono)
-- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_6.godot-mono.debug, godot_4-mono.debug, godot_4_6-mono.debug)
-- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_6.godot-mono.man, godot_4-mono.man, godot_4_6-mono.man)
-- godot.debug (godotPackages.godot.debug, godotPackages_4.godot.debug, godotPackages_4_6.godot.debug, godot_4.debug, godot_4_6.debug)
-- godot.man (godotPackages.godot.man, godotPackages_4.godot.man, godotPackages_4_6.godot.man, godot_4.man, godot_4_6.man)
-- godotPackages.export-template (godotPackages_4.export-template, godotPackages_4_6.export-template)
-- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_6.export-template-mono)
-- godotPackages.export-template-mono.debug (godotPackages_4.export-template-mono.debug, godotPackages_4_6.export-template-mono.debug)
-- godotPackages.export-template.debug (godotPackages_4.export-template.debug, godotPackages_4_6.export-template.debug)
-- godotPackages_4_3.export-template
-- godotPackages_4_3.export-template-mono
-- godotPackages_4_3.export-template-mono.debug
-- godotPackages_4_3.export-template.debug
-- godot_4_3 (godotPackages_4_3.godot)
-- godot_4_3-mono (godotPackages_4_3.godot-mono)
-- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
-- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
-- godot_4_3.debug (godotPackages_4_3.godot.debug)
-- godot_4_3.man (godotPackages_4_3.godot.man)
-- godotPackages_4_4.export-template
-- godotPackages_4_4.export-template-mono
-- godotPackages_4_4.export-template-mono.debug
-- godotPackages_4_4.export-template.debug
-- godot_4_4 (godotPackages_4_4.godot)
-- godot_4_4-mono (godotPackages_4_4.godot-mono)
-- godot_4_4-mono.debug (godotPackages_4_4.godot-mono.debug)
-- godot_4_4-mono.man (godotPackages_4_4.godot-mono.man)
-- godot_4_4.debug (godotPackages_4_4.godot.debug)
-- godot_4_4.man (godotPackages_4_4.godot.man)
-- godotPackages_4_5.export-template
-- godotPackages_4_5.export-template-mono
-- godotPackages_4_5.export-template-mono.debug
-- godotPackages_4_5.export-template.debug
-- godot_4_5 (godotPackages_4_5.godot)
-- godot_4_5-mono (godotPackages_4_5.godot-mono)
-- godot_4_5-mono.debug (godotPackages_4_5.godot-mono.debug)
-- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
-- godot_4_5.debug (godotPackages_4_5.godot.debug)
-- godot_4_5.man (godotPackages_4_5.godot.man)
-- opengamepadui
-- pixelorama
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
