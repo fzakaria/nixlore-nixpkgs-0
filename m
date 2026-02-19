@@ -1,19 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Rixxc" <Rixxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-25.11] apko: 0.30.22 -> 1.1.9
-Date: Thu, 19 Feb 2026 20:23:41 +0000
-Message-ID: <492071.r3828333930@nixpkgs.nixlore.dev>
-In-Reply-To: <492071@nixpkgs.nixlore.dev>
-References: <492071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Healthchecks: update django version
+Date: Thu, 19 Feb 2026 20:23:42 +0000
+Message-ID: <492231.c3929774292@nixpkgs.nixlore.dev>
+In-Reply-To: <492231@nixpkgs.nixlore.dev>
+References: <492231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492071#pullrequestreview-3828333930
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492231#issuecomment-3929774292
+X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+@mweinelt, do you like to be added as a maintainer for django 6, as well? I'm asking since you are listed as the maintainer for django 4 and 5. I didn't want to add you without your knowledge.
