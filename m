@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
-Date: Wed, 18 Feb 2026 23:04:20 +0000
-Message-ID: <488068.c3923660626@nixpkgs.nixlore.dev>
-In-Reply-To: <488068@nixpkgs.nixlore.dev>
-References: <488068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
+Date: Thu, 19 Feb 2026 00:38:23 +0000
+Message-ID: <488395.rc2825100936@nixpkgs.nixlore.dev>
+In-Reply-To: <488395.rc2822908209@nixpkgs.nixlore.dev>
+References: <488395@nixpkgs.nixlore.dev> <488395.rc2822908209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3923660626
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2825100936
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -273,6 +273,16 @@ in
+> [...]
+> +        default = false;
+> +        description = ''
+> +          Whether to generate the manual page index caches at runtime using
+> +          a systemd service. Note that this is currently only supported by the
+> +          man-db module.
+> +        '';
+> +      };
+> +
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-488068-to-release-25.11 origin/release-25.11
-cd .worktree/backport-488068-to-release-25.11
-git switch --create backport-488068-to-release-25.11
-git cherry-pick -x 3ba65637004bb8f7f39e8406d77133b36288bf8e 5a341beed031a9858c3297769a1a29173bd6846e
-```
+> Maybe, if [fdaa84f](https://github.com/NixOS/nixpkgs/pull/488395/commits/fdaa84f14353b747af0cf2728bfef115585835f6) looks fine, then I'll reorder this so it doesn't introduce a new option and immediately renames it.
+
+Thanks for implementing quickly. I'd like to hear @rnhmjoj 's opinion on the rename.
