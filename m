@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: 3.0.4 -> 3.0.5
-Date: Thu, 19 Feb 2026 22:55:45 +0000
-Message-ID: <492289.patch.236e3b8938a1@nixpkgs.nixlore.dev>
-In-Reply-To: <492289@nixpkgs.nixlore.dev>
-References: <492289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.yandex-cloud_yandex: 0.185.0 -> 0.187.0
+Date: Thu, 19 Feb 2026 22:55:55 +0000
+Message-ID: <492122.merged.1771541755@nixpkgs.nixlore.dev>
+In-Reply-To: <492122@nixpkgs.nixlore.dev>
+References: <492122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492289/commits/236e3b8938a1354b0ae41e4cf64f11d9e0164b6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492122
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosign/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/cosign/package.nix b/pkgs/by-name/co/cosign/package.nix
-index 318af8026f0f..add283296bb6 100644
---- a/pkgs/by-name/co/cosign/package.nix
-+++ b/pkgs/by-name/co/cosign/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cosign";
--  version = "3.0.4";
-+  version = "3.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "cosign";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Ddq9MJNRZ+ywJwxIUP4nhag8UZIH/hOYnF71P3+gI/0=";
-+    hash = "sha256-YYssI+fPw6drMZqAwRk3ubh0l/RgEN8b0eoEunihjlw=";
-   };
- 
-   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && pivKeySupport) (lib.getDev pcsclite);
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-     installShellFiles
-   ];
- 
--  vendorHash = "sha256-TuA3LwZFAKjZ4aoX92tYd7eziG5N1vDOTsEgwhg5n6w=";
-+  vendorHash = "sha256-xC+Wfj1OTLhQAuJlyOB6KPaUXuzOxC2oLCqI5O/6znI=";
- 
-   subPackages = [
-     "cmd/cosign"
+Merged into master as 4e2e9076d0c39f1a8164d98966acd350e4aa64eb.
