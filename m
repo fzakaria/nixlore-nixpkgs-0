@@ -1,53 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.11] melange: 0.31.8 -> 0.40.5
-Date: Thu, 19 Feb 2026 11:57:44 +0000
-Message-ID: <492073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] melange: 0.31.8 -> 0.33.0
+Date: Thu, 19 Feb 2026 11:57:45 +0000
+Message-ID: <492073.patch.58dc60e2fc42@nixpkgs.nixlore.dev>
+In-Reply-To: <492073@nixpkgs.nixlore.dev>
+References: <492073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492073/commits/58dc60e2fc425759a3ef1c4d0b9e436c1c2931cf
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #487267 / CVE-2026-25145
-Fixes #487264 / CVE-2026-24843
-Fixes #487290 / CVE-2026-25143
-Fixes #487267 / CVE-2026-25145
-
-Did not spot breaking changes in the release notes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9343b51aa3cef16d4f3e392a4ec19148f936e579)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492073
-base-commit: 2e650ff8505a53da748ddde8b1673bdc9ec78c20
+ pkgs/by-name/me/melange/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/me/melange/package.nix b/pkgs/by-name/me/melange/package.nix
+index 0f053f6cecc5..9ec8edcbf4b2 100644
+--- a/pkgs/by-name/me/melange/package.nix
++++ b/pkgs/by-name/me/melange/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   pname = "melange";
+-  version = "0.31.8";
++  version = "0.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "chainguard-dev";
+     repo = "melange";
+     rev = "v${version}";
+-    hash = "sha256-oj9yXUX5eByCif6JUvixAKZaxH8ExsyXjJ+hYEOXIKc=";
++    hash = "sha256-0wSOk+e0RWBB/R8Pxl4Op1Ej+eA5djhmijDxEBRN7o4=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -27,7 +27,7 @@ buildGoModule rec {
+     '';
+   };
+ 
+-  vendorHash = "sha256-6LG+By5grybkyvySQf2PUvRSKY/c/wUrJEiBUU4JCgY=";
++  vendorHash = "sha256-ErgX9umuYp83tGYKKDuWMG0ZOP1BcNBueP98IpxOZII=";
+ 
+   subPackages = [ "." ];
+ 
