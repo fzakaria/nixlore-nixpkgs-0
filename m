@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.89.0 -> 7.90.0
-Date: Thu, 19 Feb 2026 20:14:09 +0000
-Message-ID: <491856.c3929702454@nixpkgs.nixlore.dev>
-In-Reply-To: <491856@nixpkgs.nixlore.dev>
-References: <491856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: move env variables into env, fix optional string
+Date: Thu, 19 Feb 2026 20:28:36 +0000
+Message-ID: <491920.merged.1771532916@nixpkgs.nixlore.dev>
+In-Reply-To: <491920@nixpkgs.nixlore.dev>
+References: <491920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491856#issuecomment-3929702454
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491920
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-491856-to-release-25.11 origin/release-25.11
-cd .worktree/backport-491856-to-release-25.11
-git switch --create backport-491856-to-release-25.11
-git cherry-pick -x 35b99d8e37823809acade45a6572e71abf62d0fd
-```
+Merged into master as 7dcb3e94131ee7d63c2929ead8b4e0334b2004e5.
