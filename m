@@ -1,34 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.webdav4: 0.10.0 -> 0.11.0
-Date: Thu, 19 Feb 2026 20:45:19 +0000
-Message-ID: <492212.c3929883085@nixpkgs.nixlore.dev>
-In-Reply-To: <492212@nixpkgs.nixlore.dev>
-References: <492212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: add warning for `x86_64-darwin` deprecation
+Date: Thu, 19 Feb 2026 20:45:25 +0000
+Message-ID: <492100.rc2830077134@nixpkgs.nixlore.dev>
+In-Reply-To: <492100.r3828427041@nixpkgs.nixlore.dev>
+References: <492100@nixpkgs.nixlore.dev> <492100.r3828427041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492212#issuecomment-3929883085
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492100#discussion_r2830077134
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
+> @@ -33,6 +33,9 @@ let
+>              allowVariants = !attrNamesOnly;
+>              checkMeta = true;
+>  
+> +            # Silence the `x86_64-darwin` deprecation warning.
+> +            allowDeprecatedx86_64Darwin = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492212`
-Commit: `9f8f12bb7c22438b42085cc2720d3c0dbe2f473f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.dvc-webdav
-- python313Packages.dvc-webdav.dist
-- python313Packages.webdav4
-- python313Packages.webdav4.dist
-- python314Packages.dvc-webdav
-- python314Packages.dvc-webdav.dist
-- python314Packages.webdav4
-- python314Packages.webdav4.dist
+I think it'd be fine to backport a stub `allowDeprecatedx86_64Darwin` option to 25.11, so that this CI code can be backported.
