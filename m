@@ -1,30 +1,33 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] rPackages.PKbioanalysis: fix build
-Date: Thu, 19 Feb 2026 22:54:37 +0000
-Message-ID: <492288.patch.c9f7982decb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] rPackages.MethScope: fix build
+Date: Thu, 19 Feb 2026 22:54:38 +0000
+Message-ID: <492288.patch.0161fb25d526@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/c9f7982decb373e349f867e8f5a29ac32c39f358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/0161fb25d526364015cd64a09e5ffd5bcc1a7f14
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 49e4c1f55d4d..2f95bebb45db 100644
+index 2f95bebb45db..fa14a24f398e 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1749,6 +1749,7 @@ let
-     "teal_code"
-     "TreeTools"
-     "TreeSearch"
-+    "PKbioanalysis"
-     "ACNE"
-     "APAlyzer"
-     "BAT"
+@@ -1544,6 +1544,10 @@ let
+     psbcGroup = [ pkgs.gsl.dev ];
+     rrd = [ pkgs.rrdtool ];
+     flowWorkspace = [ pkgs.zlib.dev ];
++    MethScope = with pkgs; [
++      ncurses
++      zlib.dev
++    ];
+     RITCH = [ pkgs.zlib.dev ];
+     RcppMeCab = [ pkgs.mecab ];
+     PING = [ pkgs.gsl ];
