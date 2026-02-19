@@ -1,46 +1,123 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {ci/eval,release}: migrate supported systems to `top-level`
-Date: Thu, 19 Feb 2026 13:51:46 +0000
-Message-ID: <492103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {ci/eval,release}: migrate supported systems to `top-level`
+Date: Thu, 19 Feb 2026 13:51:47 +0000
+Message-ID: <492103.patch.24d5ac84b356@nixpkgs.nixlore.dev>
+In-Reply-To: <492103@nixpkgs.nixlore.dev>
+References: <492103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492103/commits/24d5ac84b356cf9c3fa0e9028b946b82dfeb1c9a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The supported systems can differ across release branches. The original
+file is kept until the GitHub CI is migrated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492103
-base-commit: 53e9b88e0e9ce1ad5f1f450535400832e1a83c0c
+ ci/eval/README.md                             | 4 ++--
+ ci/eval/default.nix                           | 5 +++--
+ ci/eval/outpaths.nix                          | 4 +++-
+ pkgs/top-level/release-haskell.nix            | 2 +-
+ pkgs/top-level/release-supported-systems.json | 6 ++++++
+ pkgs/top-level/release.nix                    | 2 +-
+ 6 files changed, 16 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/top-level/release-supported-systems.json
+
+diff --git a/ci/eval/README.md b/ci/eval/README.md
+index 9a7aace26851..c9bd2d20aa7d 100644
+--- a/ci/eval/README.md
++++ b/ci/eval/README.md
+@@ -10,14 +10,14 @@ nix-build ci -A eval.baseline
+ 
+ The two most important arguments are:
+ - `--arg evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
+-  Defaults to the four official platforms (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`).
++  Defaults to the [supported systems](../../pkgs/top-level/release-supported-systems.json) for the branch.
+   Example: `--arg evalSystems '["x86_64-linux" "aarch64-darwin"]'`
+ - `--arg quickTest`: Enables testing a single chunk of the current system only for quick iteration.
+   Example: `--arg quickTest true`
+ 
+ The following arguments can be used to fine-tune performance:
+ - `--max-jobs`: The maximum number of derivations to run at the same time.
+-  Only each [supported system](../supportedSystems.json) gets a separate derivation, so it doesn't make sense to set this higher than that number.
++  Only each supported system gets a separate derivation, so it doesn't make sense to set this higher than that number.
+ - `--cores`: The number of cores to use for each job.
+   Recommended to set this to the number of cores on your system divided by `--max-jobs`.
+ - `--arg chunkSize`: The number of attributes that are evaluated simultaneously on a single core.
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index b8d3d3224a04..7c0a2e9f3139 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -38,7 +38,6 @@ let
+       fileset = unions (
+         map (lib.path.append ../..) [
+           ".version"
+-          "ci/supportedSystems.json"
+           "ci/eval/attrpaths.nix"
+           "ci/eval/chunk.nix"
+           "ci/eval/outpaths.nix"
+@@ -53,7 +52,9 @@ let
+       );
+     };
+ 
+-  supportedSystems = builtins.fromJSON (builtins.readFile ../supportedSystems.json);
++  supportedSystems = builtins.fromJSON (
++    builtins.readFile ../../pkgs/top-level/release-supported-systems.json
++  );
+ 
+   attrpathsSuperset =
+     {
+diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
+index cd26b75ec493..3a8259b8f48c 100755
+--- a/ci/eval/outpaths.nix
++++ b/ci/eval/outpaths.nix
+@@ -10,7 +10,9 @@
+   attrNamesOnly ? false,
+ 
+   # Set this to `null` to build for builtins.currentSystem only
+-  systems ? builtins.fromJSON (builtins.readFile ../supportedSystems.json),
++  systems ? builtins.fromJSON (
++    builtins.readFile (path + "/pkgs/top-level/release-supported-systems.json")
++  ),
+ 
+   # Customize the config used to evaluate nixpkgs
+   extraNixpkgsConfig ? { },
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 69f212340c29..1515645fb40e 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -10,7 +10,7 @@
+   $ hydra-eval-jobs -I . pkgs/top-level/release-haskell.nix
+ */
+ {
+-  supportedSystems ? builtins.fromJSON (builtins.readFile ../../ci/supportedSystems.json),
++  supportedSystems ? builtins.fromJSON (builtins.readFile ./release-supported-systems.json),
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release-supported-systems.json b/pkgs/top-level/release-supported-systems.json
+new file mode 100644
+index 000000000000..44c18f1abf0e
+--- /dev/null
++++ b/pkgs/top-level/release-supported-systems.json
+@@ -0,0 +1,6 @@
++[
++  "aarch64-linux",
++  "aarch64-darwin",
++  "x86_64-linux",
++  "x86_64-darwin"
++]
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 2d0c24ba761b..1ea39f2ce68e 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -19,7 +19,7 @@
+   system ? builtins.currentSystem,
+   officialRelease ? false,
+   # The platform doubles for which we build Nixpkgs.
+-  supportedSystems ? builtins.fromJSON (builtins.readFile ../../ci/supportedSystems.json),
++  supportedSystems ? builtins.fromJSON (builtins.readFile ./release-supported-systems.json),
+   # The platform triples for which we build bootstrap tools.
+   bootstrapConfigs ? [
+     "arm64-apple-darwin"
