@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
-Date: Thu, 19 Feb 2026 23:52:54 +0000
-Message-ID: <489528.rc2830699459@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 23:53:08 +0000
+Message-ID: <489528.rc2830700175@nixpkgs.nixlore.dev>
 In-Reply-To: <489528.patch.b1c4304dfef3@nixpkgs.nixlore.dev>
 References: <489528@nixpkgs.nixlore.dev> <489528.patch.b1c4304dfef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#discussion_r2830699459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#discussion_r2830700175
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/co/comodoro/package.nix b/pkgs/by-name/co/comodoro/package.nix
 > @@ -1,55 +1,105 @@
 > [...]
-> -      installManPage $out/man/*
-> +    lib.optionalString (lib.hasInfix "wine" emulator) ''
-> +      export WINEPREFIX="''${WINEPREFIX:-$(mktemp -d)}"
-> +      mkdir -p $WINEPREFIX
-> +    ''
-> +    + ''
-> +      mkdir -p $out/share/{completions,man}
-> +      ${emulator} "$out"/bin/comodoro${exe} manuals "$out"/share/man
+>      + lib.optionalString installShellCompletions ''
+>        installShellCompletion --cmd comodoro \
+> -        --bash <($out/bin/comodoro completion bash) \
+> -        --fish <($out/bin/comodoro completion fish) \
+> -        --zsh <($out/bin/comodoro completion zsh)
+> +        --bash "$out"/share/completions/comodoro.bash \
+> +        --fish "$out"/share/completions/comodoro.fish \
+> +        --zsh "$out"/share/completions/_comodoro
 
-```suggestion
-      ${emulator} "$out"/bin/comodoro${exe} manuals man/
-```
+Same as for the man pages.
