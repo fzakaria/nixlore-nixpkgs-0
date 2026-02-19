@@ -1,27 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonar/radarr: fix darwin sandbox build
-Date: Thu, 19 Feb 2026 16:51:36 +0000
-Message-ID: <491217.c3928490248@nixpkgs.nixlore.dev>
-In-Reply-To: <491217@nixpkgs.nixlore.dev>
-References: <491217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ansible-language-server: init at 1.2.4
+Date: Thu, 19 Feb 2026 17:18:47 +0000
+Message-ID: <491443.rc2829109931@nixpkgs.nixlore.dev>
+In-Reply-To: <491443.patch.42d38666ca8e@nixpkgs.nixlore.dev>
+References: <491443@nixpkgs.nixlore.dev> <491443.patch.42d38666ca8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491217#issuecomment-3928490248
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491443#discussion_r2829109931
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2026-02-19 15:18:06.996 E  kernel[0:31e45d] (Sandbox) Sandbox: dotnet(55019) deny(1) network-bind /private/tmp/nix-shell.mxSzhd/dotnet-diagnostic-55019-1771514286-socket
-```
+> diff --git a/pkgs/development/tools/language-servers/ansible-language-server/default.nix b/pkgs/development/tools/language-servers/ansible-language-server/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +    owner = "ansible";
+> +    repo = "vscode-ansible";
+> +    tag = "v${version}";
+> +    hash = "sha256-DsEW3xP8Fa9nwPuyEFVqG6rvAZgr4TDB6jhyixdvqt8=";
+> +  };
+> +
+> +  # Fixed-output derivation to fetch yarn berry dependencies
+> +  offlineCache = pkgs.stdenvNoCC.mkDerivation {
 
-This is interesting, but likely unrelated.  Why are unix sockets being denied?  That seems like it would break a lot of things.
-
-```
-2026-02-19 15:18:07.037 E  kernel[0:31e45d] (Sandbox) Sandbox: dotnet(55019) deny(1) network-outbound remote:*:60739
-```
-
-This is likely the culprit.  Unfortunately the log sandboxing system doesn't deal with addresses other than local/remote */localhost.  It looks like a randomly assigned port, so I assume it would have different values per-run?
-
-Perhaps you could find out more about what it's doing with tcpdump?
+This should not be using its own derivation, but the dependencies fetcher we already have in nixpkgs. See https://nixos.org/manual/nixpkgs/stable/#javascript-yarn-v3-v4, which should also remove the need for doing manual cache setup via `yarnBerryConfigHook`.
