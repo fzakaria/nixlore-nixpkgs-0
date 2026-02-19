@@ -1,53 +1,67 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vtk: fix build with boost 1.89
-Date: Thu, 19 Feb 2026 20:41:02 +0000
-Message-ID: <492238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vtk: fix build with boost 1.89
+Date: Thu, 19 Feb 2026 20:41:03 +0000
+Message-ID: <492238.patch.03273f6ad1b6@nixpkgs.nixlore.dev>
+In-Reply-To: <492238@nixpkgs.nixlore.dev>
+References: <492238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492238/commits/03273f6ad1b633500a605f95095eb3f9e7bace4e
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finding `Boost::system` fails because the stub compiled library of Boost.System, which has been a header-only library since 1.69, [was removed in 1.89](https://www.boost.org/releases/1.89.0/).
+Finding `Boost::system` fails because the stub compiled library of
+Boost.System, which has been a header-only library since 1.69, was
+removed in 1.89 [1].
 
-Also, the link interface of libLAS contains `Boost::serialization` as a dependency, so we need to add that to `boost_components`.
+Also, the link interface of libLAS contains `Boost::serialization`
+as a dependency, so we need to add that to `boost_components`.
 
-Depends on #492224
-Tracking: #485826
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — on top of #492224
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://www.boost.org/releases/1.89.0/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492238
-base-commit: e88108f4336505713c8627c22fe0e824a98b311b
+ pkgs/development/libraries/vtk/boost-1.89.patch | 13 +++++++++++++
+ pkgs/development/libraries/vtk/default.nix      | 10 ++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/vtk/boost-1.89.patch
+
+diff --git a/pkgs/development/libraries/vtk/boost-1.89.patch b/pkgs/development/libraries/vtk/boost-1.89.patch
+new file mode 100644
+index 000000000000..3ca89ec093cd
+--- /dev/null
++++ b/pkgs/development/libraries/vtk/boost-1.89.patch
+@@ -0,0 +1,13 @@
++diff --git a/IO/LAS/CMakeLists.txt b/IO/LAS/CMakeLists.txt
++index aa5b7d6ed4..d67d4326c4 100644
++--- a/IO/LAS/CMakeLists.txt
+++++ b/IO/LAS/CMakeLists.txt
++@@ -15,7 +15,7 @@ if (libLAS_VERSION VERSION_LESS "1.8.2" OR
++       iostreams program_options serialization thread)
++   else ()
++     set(boost_components
++-      program_options thread system iostreams filesystem)
+++      program_options thread serialization iostreams filesystem)
++   endif ()
++   vtk_module_find_package(PRIVATE_IF_SHARED
++     PACKAGE Boost
+diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
+index 43a54152f3da..4649fc300125 100644
+--- a/pkgs/development/libraries/vtk/default.nix
++++ b/pkgs/development/libraries/vtk/default.nix
+@@ -9,5 +9,15 @@ in
+   vtk_9_5 = mkVtk {
+     version = "9.5.2";
+     sourceSha256 = "sha256-zuZLmNJw/3MC2vHvE0WN/11awey0XUdyODX399ViyYk=";
++    patches = [
++      # Finding `Boost::system` fails because the stub compiled library of
++      # Boost.System, which has been a header-only library since 1.69, was
++      # removed in 1.89.
++      # See https://www.boost.org/releases/1.89.0/ for details.
++      #
++      # Also, the link interface of libLAS contains `Boost::serialization`
++      # as a dependency, so we need to add that to `boost_components`.
++      ./boost-1.89.patch
++    ];
+   };
+ }
