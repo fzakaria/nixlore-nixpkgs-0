@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccl: move env variables into env, modernize
-Date: Thu, 19 Feb 2026 22:10:03 +0000
-Message-ID: <491921.merged.1771539003@nixpkgs.nixlore.dev>
-In-Reply-To: <491921@nixpkgs.nixlore.dev>
-References: <491921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fortify-headers: 1.1 -> 3.0.1
+Date: Thu, 19 Feb 2026 22:17:18 +0000
+Message-ID: <491567.c3930458123@nixpkgs.nixlore.dev>
+In-Reply-To: <491567@nixpkgs.nixlore.dev>
+References: <491567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491921
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491567#issuecomment-3930458123
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8325ecbf97a5cf645fd71ae393ed015d72f9483e.
+> It will only trap non-conformant programs. This means that fortify level 2 is treated in the same way as level 1.
+
+Wow that's weird - they still won't support level 2, so it means 1 and 3 are supported, and `tests.hardeningFlags` confirms this.
