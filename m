@@ -1,32 +1,106 @@
 From: "Anderson Torres" <anderson.torres.8519@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emacs: Add update-from-overlay.py
-Date: Thu, 19 Feb 2026 09:48:34 +0000
-Message-ID: <492029.patch.3f416189c5ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] [wip] emacs update bundle
+Date: Thu, 19 Feb 2026 09:48:35 +0000
+Message-ID: <492029.patch.93923f4055e0@nixpkgs.nixlore.dev>
 In-Reply-To: <492029@nixpkgs.nixlore.dev>
 References: <492029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492029/commits/3f416189c5eec26590a8daac3f87a9d02a4d5a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492029/commits/93923f4055e0e84eb1a810d58a1ffe9d6db1a02e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a new script written in Python 3 that fetches, checks and commits the
-elisp package sets from nix-community/emacs-overlay.
 ---
- .../elisp-packages/update-from-overlay.py     | 243 ++++++++++++++++++
- 1 file changed, 243 insertions(+)
- create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+ .../elisp-packages/bulk-generate-local.nix    |  68 ++++++++++
+ .../elisp-packages/bulk-generate-local.py     | 124 ++++++++++++++++++
+ 2 files changed, 192 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.py
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
-new file mode 100755
-index 000000000000..de05832abc71
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.nix b/pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.nix
+new file mode 100644
+index 000000000000..16f26e8058a0
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
-@@ -0,0 +1,243 @@
++++ b/pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.nix
+@@ -0,0 +1,68 @@
++let
++  pkgs = import ../../../../.. { };
++
++  emacs2nix-source = pkgs.fetchFromGitHub {
++    owner = "nix-community";
++    repo = "emacs2nix";
++    rev = "9458961fc433a6c4cd91e7763f0aa1ef15f7b4aa";
++    hash = "sha256-NJVKrYSF/22hrUJNJ3/znbcfHi/FtTePQ8Xzfp2eKAk=";
++    fetchSubmodules = true;
++  };
++
++  emacsEnv = pkgs.emacs.pkgs.withPackages (
++    epkgs:
++    let
++
++      promise = epkgs.melpaBuild {
++        pname = "promise";
++        version = "0-unstable-2019-06-07";
++
++        src = pkgs.fetchFromGitHub {
++          owner = "bendlas";
++          repo = "emacs-promise";
++          rev = "4da97087c5babbd8429b5ce62a8323b9b03c6022";
++          hash = "sha256-XsvPsA/lUzPWyJAdJg9XtD/vLDtk7guG7p+8ZOQ8Nno=";
++        };
++
++        packageRequires = [ epkgs.async ];
++      };
++
++      semaphore = epkgs.melpaBuild {
++        pname = "semaphore";
++        version = "0-unstable-2019-06-07";
++
++        src = pkgs.fetchFromGitHub {
++          owner = "webnf";
++          repo = "semaphore.el";
++          rev = "93802cb093073bc6a6ccd797328dafffcef248e0";
++          hash = "sha256-o6B5oaGGxwQOCoTIXrQre4veT6Mwqw7I2LqMesT17iY=";
++        };
++
++        packageRequires = [ promise ];
++      };
++
++    in
++    [
++      promise
++      semaphore
++    ]
++  );
++
++in
++pkgs.mkShell {
++  packages = [
++    emacsEnv
++    pkgs.bash
++    pkgs.git
++    pkgs.nix
++    pkgs.nix-prefetch-git
++    pkgs.nix-prefetch-hg
++    pkgs.nixfmt
++    pkgs.python
++  ];
++
++  shellHook = ''
++    export EMACS2NIX=${emacs2nix-source}
++    export PATH=$PATH:${emacs2nix-source}
++  '';
++}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.py b/pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.py
+new file mode 100644
+index 000000000000..68bfef948bc3
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/bulk-generate-local.py
+@@ -0,0 +1,124 @@
 +#!/usr/bin/env nix-shell
-+#! nix-shell -i python3 -p nix git
++#! nix-shell ./emacs-update-bundle.nix -i python3
 +
 +import argparse
 +import contextlib
@@ -35,72 +109,68 @@ index 000000000000..de05832abc71
 +import logging
 +import os
 +import pathlib
-+import shutil
 +import subprocess
-+import sys
-+import urllib.request
 +
-+@dataclasses.dataclass
-+class EmacsOverlay:
-+    git_url = f'https://github.com/nix-community/emacs-overlay'
-+    raw_url = f'https://raw.githubusercontent.com/nix-community/emacs-overlay'
-+    elisp_packages_set = {
-+        'elpa': {
-+            'location': 'repos/elpa',
-+            'basename': 'elpa-generated.nix',
-+            'nix_attrs': ['elpaPackages']
-+        },
-+        'elpa-devel': {
-+            'location': 'repos/elpa',
-+            'basename': 'elpa-devel-generated.nix',
-+            'nix_attrs': ['elpaDevelPackages']
-+        },
-+        'melpa': {
-+            'location': 'repos/melpa',
-+            'basename': 'recipes-archive-melpa.json',
-+            'nix_attrs': ['melpaPackages',
-+                          'melpaStablePackages']
-+        },
-+        'nongnu': {
-+            'location': 'repos/nongnu',
-+            'basename': 'nongnu-generated.nix',
-+            'nix_attrs': ['nongnuPackages']
-+        },
-+        'nongnu-devel': {
-+            'location': 'repos/nongnu',
-+            'basename': 'nongnu-devel-generated.nix',
-+            'nix_attrs': ['nongnuDevelPackages']
-+        },
-+    }
++# Merge all update-* scripts in one huge Python one!
 +
-+    def master_sha (self):
-+        '''Return the SHA of current master tip.'''
-+        cmdline = ['git', 'ls-remote', '--branches', self.git_url, 'refs/heads/master']
-+        result = subprocess.run(cmdline, capture_output = True, text = True)
-+        return result.stdout.split()[0]
-+
++emacs2nix = os.getenv("EMACS2NIX")
 +
 +@dataclasses.dataclass
 +class HereDirectory:
 +    path = pathlib.Path('.').resolve()
 +
-+    def git_root(self):
-+        '''Returns the root directory of Git repository.'''
-+        cmdline = ['git', 'rev-parse', '--show-toplevel']
-+        result = subprocess.run(cmdline, capture_output = True, text = True)
++@dataclasses.dataclass
++class ElispGenerator:
++    elisp_package_sets = {
++        'elpa': {
++            'generate': ['elpa-packages.sh',
++                         '--names', f'{emacs2nix}/names.nix',
++                         '-o', 'elpa-generated.nix'],
++            'fmt': ['nixfmt', 'elpa-generated.nix'],
++        },
++        'elpa-devel': {
++            'generate': ['elpa-devel-packages.sh', 
++                         '--names', f'{emacs2nix}/names.nix', 
++                         '-o', 'elpa-devel-generated.nix'],
++            'fmt': ['nixfmt', 'elpa-devel-generated.nix'],
++        },
++        'nongnu': {
++            'generate': ['nongnu-packages.sh', 
++                         '--names', f'{emacs2nix}/names.nix', 
++                         '-o', 'nongnu-generated.nix'],
++            'fmt': ['nixfmt', 'nongnu-generated.nix'],
++        },
++        'nongnu-devel': {
++            'generate': ['nongnu-devel-packages.sh', 
++                         '--names', f'{emacs2nix}/names.nix', 
++                         '-o', 'nongnu-devel-generated.nix'],
++            'fmt': ['nixfmt', 'nongnu-devel-generated.nix'],
++        },
++        'melpa': {
++            'generate': ['emacs', '--fg-daemon=updater', '--quick',
++                         '-l', f'{heredir}/update-melpa.el',
++                         '-f', 'run-updater'],
++            'fmt': ['true'],
++        },
++        'dummy': {
++            'generate': ['echo', 'DUMMY-UPDATE'],
++            'fmt': ['echo', 'DUMMY-ECHO'],
++        }
++    }
 +
-+        return pathlib.Path(result.stdout.rstrip()).resolve()
++    def generate(self, package_set, logger):
++        result = subprocess.run(self.elisp_package_sets[pkgset]['generate'],
++                                capture_output=True, text=True)
 +
-+def main (emacs_overlay, here_directory, argument_parser):
-+    '''The entry point.'''
++    def fmt(self, package_set, logger):
++        result = subprocess.run(self.elisp_package_sets[pkgset]['update'],
++                                capture_output=True, text=True)
++# end ElispGenerator
++
++def main(elisp_generator, here_directory, argument_parser):
 +
 +    args = argument_parser.parse_args()
-+
-+    if args.commit == None:
-+        sha = emacs_overlay.master_sha()
-+    else:
-+        sha = args.commit
-+
++    
 +    match args.loglevel.lower():
 +        case 'debug':
 +            loglevel = logging.DEBUG
@@ -109,40 +179,18 @@ index 000000000000..de05832abc71
 +        case _:
 +            loglevel = logging.INFO
 +
-+    logger = get_logger(loglevel = loglevel)
-+
-+    datestring = datetime.datetime.today().strftime('%Y-%m-%d')
-+
-+    # The loops are decoupled because each phase interferes with the next ones;
-+    # e.g. it is pretty possible that an Elisp package updated in fetch_fileset
-+    # breaks the check because of another Elisp package.
-+    for name in emacs_overlay.elisp_packages_set:
-+        fetch_fileset(name, sha,
-+                      emacs_overlay = emacs_overlay,
-+                      here_directory = here_directory,
-+                      logger = logger)
-+
-+    for name in emacs_overlay.elisp_packages_set:
-+        check_fileset(name,
-+                      emacs_overlay = emacs_overlay,
-+                      here_directory = here_directory,
-+                      logger = logger)
-+
-+    for name in emacs_overlay.elisp_packages_set:
-+        commit_fileset(name, sha, datestring = datestring,
-+                       emacs_overlay = emacs_overlay,
-+                       here_directory = here_directory,
-+                       logger = logger)
++    pass
 +
 +def get_argument_parser():
 +    '''Returns a getopt-style parser for command-line arguments.'''
 +    parser = argparse.ArgumentParser(
-+        description = 'Fetch and commit Elisp package sets from nix-community/emacs-overlay',
++        description = 'Generate Elisp package sets locally via nix-community/emacs2nix scripts.',
 +    )
 +    parser.add_argument(
-+        '--commit',
-+        help = 'Commit to be fetched, in SHA format. If not specified, retrieve the master tip.',
-+        default = None
++        '--packagesets',
++        help = f'Package set to be generated. Accepted values: all, any of f{", ".join(list(elisp_package_sets.keys()))}',
++        nargs='?',
++        default = 'all'
 +    )
 +    parser.add_argument(
 +        '--loglevel',
@@ -169,102 +217,9 @@ index 000000000000..de05832abc71
 +
 +    return logger
 +
-+def fetch_fileset (name, sha,
-+                   emacs_overlay, here_directory, logger):
-+    '''Fetch a fileset from emacs overlay.
-+
-+    Arguments:
-+    name -- The name of fileset.
-+    sha -- The commit SHA of emacs-overlay from which the files are retrieved.
-+    '''
-+    logger.debug('BEGIN')
-+
-+    location = emacs_overlay.elisp_packages_set[name]['location']
-+    basename = emacs_overlay.elisp_packages_set[name]['basename']
-+    url = f'{emacs_overlay.raw_url}/{sha}/{location}/{basename}'
-+
-+    destination = pathlib.Path(here_directory.path, basename).resolve()
-+
-+    logger.debug(f'Getting {url}')
-+
-+    with urllib.request.urlopen (url) as input_stream, open(destination, 'wb') as output_file:
-+        logger.info(f'Installing {destination}')
-+        shutil.copyfileobj(input_stream, output_file)
-+
-+    logger.debug('END')
-+
-+def check_fileset (name,
-+                   emacs_overlay, here_directory, logger):
-+    '''Smoke-tests the fileset.
-+
-+    Arguments:
-+    name -- The name of fileset.
-+    '''
-+    logger.debug('BEGIN')
-+
-+    for nix_attr in emacs_overlay.elisp_packages_set[name]['nix_attrs']:
-+
-+        cmdline = ['nix-instaniate', '--show-trace', here_directory.git_root(),
-+                   '-A', f'emacsPackages.{nix_attr}']
-+        environment = os.environ
-+        environment['NIXPKGS_ALLOW_BROKEN'] = '1'
-+
-+        logger.info(f'Testing {nix_attr}')
-+        # TODO: capture the output (to put it in the logfile).
-+        result = subprocess.run(cmdline, capture_output = True, text = True)
-+        logger.debug(f'''
-+Shell Command: {result.args}
-+Output:
-+{result.stdout}''')
-+
-+    logger.debug('END')
-+
-+def commit_fileset (name, sha, datestring,
-+                    emacs_overlay, here_directory, logger):
-+    '''Commits the fileset.
-+
-+    Arguments:
-+    name -- The name of fileset.
-+    sha -- The commit SHA of emacs-overlay from which the files are retrieved.
-+    datestring -- The date to be written on commit message. If None, use the current time.
-+    '''
-+    logger.debug('BEGIN')
-+
-+    nix_attrs = emacs_overlay.elisp_packages_set[name]['nix_attrs']
-+    basename = emacs_overlay.elisp_packages_set[name]['basename']
-+
-+    if datestring == None:
-+        datestring = datetime.datetime.today().strftime('%Y-%m-%d')
-+        logger.debug(f'Date string not provided, using {datestring}')
-+    else:
-+        logger.debug(f'Date string was provided: {datestring}')
-+
-+    cmdline_verify = ['git', 'diff', '--exit-code', '--quiet', '--', basename]
-+    result_verify = subprocess.run(cmdline_verify)
-+
-+    if result_verify.returncode != 0:
-+        attrs = ', '.join(nix_attrs)
-+        commit_message = f'''{attrs}: Updated at {datestring} (from emacs-overlay)
-+
-+emacs-overlay commit: {sha}
-+'''
-+        cmdline_commit = ['git', 'commit', '--message', commit_message, '--', basename]
-+        result_commit = subprocess.run(cmdline_commit, capture_output = True, text = True)
-+        logger.info(f'File {basename} committed')
-+        logger.debug(f'''
-+Shell Command: {result_commit.args}
-+Output:
-+{result_commit.stdout}''')
-+    else:
-+        logger.info(f'File {basename} not modified, skipping')
-+
-+    logger.debug('END')
-+
 +if __name__ == '__main__':
-+    emacs_overlay = EmacsOverlay()
 +    here_directory = HereDirectory()
 +    argument_parser = get_argument_parser()
 +    with contextlib.chdir(here_directory.path):
-+        main(emacs_overlay = emacs_overlay,
-+             here_directory = here_directory,
++        main(here_directory = here_directory,
 +             argument_parser = argument_parser)
