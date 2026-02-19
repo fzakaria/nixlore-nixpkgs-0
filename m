@@ -1,10 +1,12 @@
-From: "Jasper-Ben" <Jasper-Ben@users.noreply.github.com>
+From: "Jasper Orschulko" <jasper@fancydomain.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terragrunt: 0.97.0 -> 0.99.3
-Date: Thu, 19 Feb 2026 12:20:08 +0000
-Message-ID: <492080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terragrunt: 0.97.0 -> 0.99.3
+Date: Thu, 19 Feb 2026 12:20:09 +0000
+Message-ID: <492080.patch.3a7eda5f17d0@nixpkgs.nixlore.dev>
+In-Reply-To: <492080@nixpkgs.nixlore.dev>
+References: <492080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492080/commits/3a7eda5f17d02fa6c281e68705b787e634015972
 X-GitHub-Login: Jasper-Ben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,53 @@ Content-Transfer-Encoding: 8bit
 - Bump version to 0.99.3
 - Add nix-update-script
 - Fix build failing by excluding sub packages
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492080
-base-commit: 5649c3b5c63c58d6b5f167649b35d38815309cd4
+ pkgs/by-name/te/terragrunt/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
+index 9b3b3a016568..bdc5e4179cbf 100644
+--- a/pkgs/by-name/te/terragrunt/package.nix
++++ b/pkgs/by-name/te/terragrunt/package.nix
+@@ -4,16 +4,18 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   mockgen,
++  nix-update-script,
+ }:
++
+ buildGo125Module (finalAttrs: {
+   pname = "terragrunt";
+-  version = "0.97.0";
++  version = "0.99.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gruntwork-io";
+     repo = "terragrunt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LJGc85oCDEW/z9I4Mcr9Pyv9MLqqN4Zu/nJK1LTD9mk=";
++    hash = "sha256-ueiGJHd9IcqG7tv7O8+x9TOd1+MnNObKnGLkUw3pdb4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -26,9 +28,10 @@ buildGo125Module (finalAttrs: {
+     make generate-mocks
+   '';
+ 
+-  vendorHash = "sha256-BXFtw7+f9Isnk6EB3U4eLlho5B3rTnofmWBDbbbroUs=";
++  vendorHash = "sha256-4j6qrYtIHkgQGHvWUt/+Mvwdzwnnkg2GAsQB1qgeJmw=";
+ 
+   doCheck = false;
++  subPackages = [ "." ];
+ 
+   ldflags = [
+     "-s"
+@@ -42,6 +45,8 @@ buildGo125Module (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://terragrunt.gruntwork.io";
+     changelog = "https://github.com/gruntwork-io/terragrunt/releases/tag/v${finalAttrs.version}";
