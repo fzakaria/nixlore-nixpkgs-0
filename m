@@ -1,118 +1,36 @@
-From: "Theodor Johanson" <theo.johanson@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] freeipa: Add support for subUIDs and subGIDs
-Date: Thu, 19 Feb 2026 18:16:09 +0000
-Message-ID: <492197.patch.51aa58dceb30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] cljfmt: 0.15.6 -> 0.16.0
+Date: Thu, 19 Feb 2026 18:16:10 +0000
+Message-ID: <492197.patch.7b40831cda8d@nixpkgs.nixlore.dev>
 In-Reply-To: <492197@nixpkgs.nixlore.dev>
 References: <492197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492197/commits/51aa58dceb30bf36cce703145629fd8673d0c317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492197/commits/7b40831cda8dccdecff4d688ed031c3436544007
 X-GitHub-Login: KoalaV2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/nsswitch.nix    | 29 ++++++++++++++++++++++++++++
- nixos/modules/security/ipa.nix       |  1 +
- nixos/modules/services/misc/sssd.nix | 14 ++++++++++++++
- 3 files changed, 44 insertions(+)
+ pkgs/by-name/cl/cljfmt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 354c506e0ae8..797d2422e27c 100644
---- a/nixos/modules/config/nsswitch.nix
-+++ b/nixos/modules/config/nsswitch.nix
-@@ -97,6 +97,30 @@
-         '';
-         default = [ ];
-       };
-+
-+      subuid = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        description = ''
-+          List of subuid entries to configure in {file}`/etc/nsswitch.conf`.
-+
-+          Note that "files" is always prepended.
-+
-+          This option only takes effect if nscd is enabled.
-+        '';
-+        default = [ ];
-+      };
-+
-+      subgid = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        description = ''
-+          List of subgid entries to configure in {file}`/etc/nsswitch.conf`.
-+
-+          Note that "files" is always prepended.
-+
-+          This option only takes effect if nscd is enabled.
-+        '';
-+        default = [ ];
-+      };
-     };
+diff --git a/pkgs/by-name/cl/cljfmt/package.nix b/pkgs/by-name/cl/cljfmt/package.nix
+index 6513a016ad04..a4f8361f2ea2 100644
+--- a/pkgs/by-name/cl/cljfmt/package.nix
++++ b/pkgs/by-name/cl/cljfmt/package.nix
+@@ -8,11 +8,11 @@
+ 
+ buildGraalvmNativeImage (finalAttrs: {
+   pname = "cljfmt";
+-  version = "0.15.6";
++  version = "0.16.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/weavejester/cljfmt/releases/download/${finalAttrs.version}/cljfmt-${finalAttrs.version}-standalone.jar";
+-    hash = "sha256-/ihm/b/B9cSay2Zgshie7D0KwaKuIjiNI5FOnWOHfOw=";
++    hash = "sha256-56llKSnJJzjv9mf33ir7b3gk8Jp+jxyuax6vEXj0xDk=";
    };
  
-@@ -133,6 +157,9 @@
-       services:  ${lib.concatStringsSep " " config.system.nssDatabases.services}
-       protocols: files
-       rpc:       files
-+
-+      subuid:    ${lib.concatStringsSep " " config.system.nssDatabases.subuid}
-+      subgid:    ${lib.concatStringsSep " " config.system.nssDatabases.subgid}
-     '';
- 
-     system.nssDatabases = {
-@@ -145,6 +172,8 @@
-         (lib.mkOrder 1499 [ "dns" ])
-       ];
-       services = lib.mkBefore [ "files" ];
-+      subuid = lib.mkBefore [ "files" ];
-+      subgid = lib.mkBefore [ "files" ];
-     };
-   };
- }
-diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
-index b9ed5ff36bf7..0951cc0d262d 100644
---- a/nixos/modules/security/ipa.nix
-+++ b/nixos/modules/security/ipa.nix
-@@ -307,6 +307,7 @@ in
-           allowed_uids = lib.concatStringsSep ", " cfg.ifpAllowedUids;
-         };
-       };
-+      subIDsIntegration = true;
-     };
- 
-     networking.timeServers = lib.optional cfg.useAsTimeserver cfg.server;
-diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-index 05351a040916..5a4c3a3f45ca 100644
---- a/nixos/modules/services/misc/sssd.nix
-+++ b/nixos/modules/services/misc/sssd.nix
-@@ -93,6 +93,15 @@ in
-           Kerberos will be configured to cache credentials in SSS.
-         '';
-       };
-+
-+      subIDsIntegration = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Whether to use SSS as a source for subuid and subgid.
-+        '';
-+      };
-+
-       environmentFile = lib.mkOption {
-         type = lib.types.nullOr lib.types.path;
-         default = null;
-@@ -246,6 +255,11 @@ in
-       services.openssh.authorizedKeysCommand = "/etc/ssh/authorized_keys_command";
-       services.openssh.authorizedKeysCommandUser = "nobody";
-     })
-+
-+    (lib.mkIf cfg.subIDsIntegration {
-+      system.nssDatabases.subuid = [ "sss" ];
-+      system.nssDatabases.subgid = [ "sss" ];
-+    })
-   ];
- 
-   meta.maintainers = with lib.maintainers; [ bbigras ];
+   extraNativeImageBuildArgs = [
