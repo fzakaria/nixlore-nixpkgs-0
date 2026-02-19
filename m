@@ -1,30 +1,40 @@
-From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Dele=C5=84kec?= <lotte@chir.rs>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsb_release: unbreak
-Date: Thu, 19 Feb 2026 09:50:12 +0000
-Message-ID: <492031.patch.8638aa8b7377@nixpkgs.nixlore.dev>
-In-Reply-To: <492031@nixpkgs.nixlore.dev>
-References: <492031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Jenkins_2.550_and_earlier,_LTS_2.541.1_and_earlier_accepts_Run_?= =?utf-8?q?=E2=80=A6?=
+Date: Thu, 19 Feb 2026 09:54:06 +0000
+Message-ID: <492032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492031/commits/8638aa8b73776a3d6ae61d187ae7a920421c224c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492032
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lsb-release/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+- [CVE-2026-27100](https://nvd.nist.gov/vuln/detail/CVE-2026-27100)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0272)
 
-diff --git a/pkgs/by-name/ls/lsb-release/package.nix b/pkgs/by-name/ls/lsb-release/package.nix
-index 46c6d2839022..4e5f82c2c8ab 100644
---- a/pkgs/by-name/ls/lsb-release/package.nix
-+++ b/pkgs/by-name/ls/lsb-release/package.nix
-@@ -7,6 +7,7 @@
- }:
- 
- replaceVarsWith {
-+  name = "lsb_release"; # Needed for lsb_release script name
-   pname = "lsb_release";
-   version = lib.trivial.release;
- 
+## Description
+
+Jenkins 2.550 and earlier, LTS 2.541.1 and earlier accepts Run Parameter values that refer to builds the user submitting the build does not have access to, allowing attackers with Item/Build and Item/Configure permission to obtain information about the existence of jobs, the existence of builds, and if a specified build exists, its display name.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+
+Affected packages
+- `jenkins` (2.541.1@nixos-25.11, 2.541.1@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://www.jenkins.io/security/advisory/2026-02-18/
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/492032
