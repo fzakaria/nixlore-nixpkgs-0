@@ -1,47 +1,124 @@
-From: "Leha44581" <Leha44581@users.noreply.github.com>
+From: "leha44581" <leha55481@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ksa: init at 2026.5.7.4397
-Date: Thu, 19 Feb 2026 20:52:08 +0000
-Message-ID: <492242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] KSA: init at 2026.5.7.4397
+Date: Thu, 19 Feb 2026 20:52:09 +0000
+Message-ID: <492242.patch.670a36178e0a@nixpkgs.nixlore.dev>
+In-Reply-To: <492242@nixpkgs.nixlore.dev>
+References: <492242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492242/commits/670a36178e0aac8fc085f133ae6470f47c021686
 X-GitHub-Login: Leha44581
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Opening as draft for now, until the game becomes more stable.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492242
-base-commit: 154fede95d6a98f18dde855df1093bc7bf6002d6
+ pkgs/by-name/ks/ksa/package.nix | 99 +++++++++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/ks/ksa/package.nix
+
+diff --git a/pkgs/by-name/ks/ksa/package.nix b/pkgs/by-name/ks/ksa/package.nix
+new file mode 100644
+index 000000000000..6093f6afab50
+--- /dev/null
++++ b/pkgs/by-name/ks/ksa/package.nix
+@@ -0,0 +1,99 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  callPackage,
++  makeBinaryWrapper,
++  autoPatchelfHook,
++  gcc,
++  libgcc,
++  icu,
++  libx11,
++  libxcursor,
++  libxinerama,
++  libxi,
++  libxrandr,
++  libGL,
++  libglvnd,
++  libxkbcommon,
++  wayland,
++  alsa-lib,
++  vulkan-loader,
++  vulkan-validation-layers,
++  libpulseaudio,
++  dotnet-runtime_10,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  version = "2026.5.7.4397"; # Bump to update
++  pname = "ksa";
++  src = fetchurl {
++    url = "https://ksa-linux.ahwoo.com/download?file=setup_ksa_v${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-wruBBkxmri0nJdF9lFW/aWWZfmvLft68r1CjnyaovJ0=";
++  };
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    libgcc
++    icu
++    wayland
++    libx11
++    libxcursor
++    libxinerama
++    libxi
++    libxrandr
++    libGL
++    libglvnd
++    libxkbcommon
++    alsa-lib
++    vulkan-loader
++    vulkan-validation-layers
++    libpulseaudio
++    dotnet-runtime_10
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/ksa
++    cp -a * $out/share/ksa
++    chmod +x $out/share/ksa/KSA
++    chmod +x $out/share/ksa/Brutal.Monitor.Subprocess
++
++    makeBinaryWrapper "$out/share/ksa/KSA" "$out/bin/KSA" \
++      --unset WAYLAND_DISPLAY \
++      --unset WAYLAND_SOCKET \
++      --set XDG_SESSION_TYPE "x11" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
++      --prefix VK_LAYER_PATH : "${vulkan-validation-layers}/share/vulkan/explicit_layer.d" \
++      --prefix PATH : "${dotnet-runtime_10}" \
++      --set DOTNET_ROOT "${dotnet-runtime_10}/share/dotnet" \
++      --set DOTNET_ROOT_X64 "${dotnet-runtime_10}/share/dotnet" \
++      --chdir $out/share/ksa
++
++    runHook postInstall
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://ksa.ahwoo.com";
++    description = "Mission to create the spaceflight game that inspires the next generation of space explorers";
++    #changelog = ""; # Space intentionally left blank, at the moment of writing, changelogs are only published in the game's discord
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "KSA";
++    maintainers = with lib.maintainers; [
++      leha44581
++      maevii
++    ];
++  };
++})
