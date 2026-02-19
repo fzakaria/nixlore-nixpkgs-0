@@ -1,200 +1,384 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.tensorflow: move env variables into env for structuredAttrs
-Date: Thu, 19 Feb 2026 17:08:13 +0000
-Message-ID: <492178.patch.897ac68c7eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] uboot: move env variables into env for structuredAttrs
+Date: Thu, 19 Feb 2026 17:08:14 +0000
+Message-ID: <492178.patch.828711399740@nixpkgs.nixlore.dev>
 In-Reply-To: <492178@nixpkgs.nixlore.dev>
 References: <492178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492178/commits/897ac68c7eb1174e0d2bc96258d8ee032cf72c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492178/commits/82871139974077ba7ccfbf00803be636ed71be59
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow/default.nix     | 164 +++++++++---------
- 1 file changed, 83 insertions(+), 81 deletions(-)
+ pkgs/misc/uboot/default.nix | 146 +++++++++++++++++++++++-------------
+ 1 file changed, 93 insertions(+), 53 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 75cd0d771d71..22f2220d30c2 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -344,84 +344,89 @@ let
-     ++ lib.optionals mklSupport [ mkl ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ nsync ];
- 
--    # arbitrarily set to the current latest bazel version, overly careful
--    TF_IGNORE_MAX_BAZEL_VERSION = true;
--
--    LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
--
--    # Take as many libraries from the system as possible. Keep in sync with
--    # list of valid syslibs in
--    # https://github.com/tensorflow/tensorflow/blob/master/third_party/systemlibs/syslibs_configure.bzl
--    TF_SYSTEM_LIBS = lib.concatStringsSep "," (
--      [
--        "absl_py"
--        "astor_archive"
--        "astunparse_archive"
--        "boringssl"
--        "com_google_absl"
--        # Not packaged in nixpkgs
--        # "com_github_googleapis_googleapis"
--        # "com_github_googlecloudplatform_google_cloud_cpp"
--        "com_github_grpc_grpc"
--        "com_google_protobuf"
--        # Fails with the error: external/org_tensorflow/tensorflow/core/profiler/utils/tf_op_utils.cc:46:49: error: no matching function for call to 're2::RE2::FullMatch(absl::lts_2020_02_25::string_view&, re2::RE2&)'
--        # "com_googlesource_code_re2"
--        "curl"
--        "cython"
--        "dill_archive"
--        "double_conversion"
--        "flatbuffers"
--        "functools32_archive"
--        "gast_archive"
--        "gif"
--        "hwloc"
--        "icu"
--        "jsoncpp_git"
--        "libjpeg_turbo"
--        "nasm"
--        "opt_einsum_archive"
--        "org_sqlite"
--        "pasta"
--        "png"
--        "pybind11"
--        "six_archive"
--        "snappy"
--        "tblib_archive"
--        "termcolor_archive"
--        "typing_extensions_archive"
--        "wrapt"
--        "zlib"
--      ]
--      ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
--        "nsync" # fails to build on darwin
--      ]
--    );
--
--    INCLUDEDIR = "${includes_joined}/include";
--
--    # This is needed for the Nix-provided protobuf dependency to work,
--    # as otherwise the rule `link_proto_files` tries to create the links
--    # to `/usr/include/...` which results in build failures.
--    PROTOBUF_INCLUDE_PATH = "${protobuf-core}/include";
--
--    PYTHON_BIN_PATH = pythonEnv.interpreter;
--
--    TF_NEED_GCP = true;
--    TF_NEED_HDFS = true;
--    TF_ENABLE_XLA = tfFeature xlaSupport;
--
--    CC_OPT_FLAGS = " ";
--
--    # https://github.com/tensorflow/tensorflow/issues/14454
--    TF_NEED_MPI = tfFeature cudaSupport;
--
--    TF_NEED_CUDA = tfFeature cudaSupport;
--    TF_CUDA_PATHS = lib.optionalString cudaSupport "${cudatoolkitDevMerged},${cudnnMerged},${lib.getLib nccl}";
--    TF_CUDA_COMPUTE_CAPABILITIES = lib.concatStringsSep "," cudaCapabilities;
--
--    # Needed even when we override stdenv: e.g. for ar
--    GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin";
--    GCC_HOST_COMPILER_PATH = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin/cc";
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 1c4fab7c75ab..78abd41049ac 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -261,8 +261,10 @@ in
+   ubootBananaPim64 = buildUBoot {
+     defconfig = "bananapi_m64_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
 +    env = {
-+      # arbitrarily set to the current latest bazel version, overly careful
-+      TF_IGNORE_MAX_BAZEL_VERSION = true;
-+
-+      LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
-+
-+      # Take as many libraries from the system as possible. Keep in sync with
-+      # list of valid syslibs in
-+      # https://github.com/tensorflow/tensorflow/blob/master/third_party/systemlibs/syslibs_configure.bzl
-+      TF_SYSTEM_LIBS = lib.concatStringsSep "," (
-+        [
-+          "absl_py"
-+          "astor_archive"
-+          "astunparse_archive"
-+          "boringssl"
-+          "com_google_absl"
-+          # Not packaged in nixpkgs
-+          # "com_github_googleapis_googleapis"
-+          # "com_github_googlecloudplatform_google_cloud_cpp"
-+          "com_github_grpc_grpc"
-+          "com_google_protobuf"
-+          # Fails with the error: external/org_tensorflow/tensorflow/core/profiler/utils/tf_op_utils.cc:46:49: error: no matching function for call to 're2::RE2::FullMatch(absl::lts_2020_02_25::string_view&, re2::RE2&)'
-+          # "com_googlesource_code_re2"
-+          "curl"
-+          "cython"
-+          "dill_archive"
-+          "double_conversion"
-+          "flatbuffers"
-+          "functools32_archive"
-+          "gast_archive"
-+          "gif"
-+          "hwloc"
-+          "icu"
-+          "jsoncpp_git"
-+          "libjpeg_turbo"
-+          "nasm"
-+          "opt_einsum_archive"
-+          "org_sqlite"
-+          "pasta"
-+          "png"
-+          "pybind11"
-+          "six_archive"
-+          "snappy"
-+          "tblib_archive"
-+          "termcolor_archive"
-+          "typing_extensions_archive"
-+          "wrapt"
-+          "zlib"
-+        ]
-+        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+          "nsync" # fails to build on darwin
-+        ]
-+      );
-+
-+      INCLUDEDIR = "${includes_joined}/include";
-+
-+      # This is needed for the Nix-provided protobuf dependency to work,
-+      # as otherwise the rule `link_proto_files` tries to create the links
-+      # to `/usr/include/...` which results in build failures.
-+      PROTOBUF_INCLUDE_PATH = "${protobuf-core}/include";
-+
-+      PYTHON_BIN_PATH = pythonEnv.interpreter;
-+
-+      TF_NEED_GCP = true;
-+      TF_NEED_HDFS = true;
-+      TF_ENABLE_XLA = tfFeature xlaSupport;
-+
-+      CC_OPT_FLAGS = " ";
-+
-+      # https://github.com/tensorflow/tensorflow/issues/14454
-+      TF_NEED_MPI = tfFeature cudaSupport;
-+
-+      TF_NEED_CUDA = tfFeature cudaSupport;
-+      TF_CUDA_PATHS = lib.optionalString cudaSupport "${cudatoolkitDevMerged},${cudnnMerged},${lib.getLib nccl}";
-+      TF_CUDA_COMPUTE_CAPABILITIES = lib.concatStringsSep "," cudaCapabilities;
-+
-+      # Needed even when we override stdenv: e.g. for ar
-+      GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin";
-+      GCC_HOST_COMPILER_PATH = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin/cc";
-+
-+      # https://github.com/tensorflow/tensorflow/pull/39470
-+      NIX_CFLAGS_COMPILE = toString [ "-Wno-stringop-truncation" ];
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
 +    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
  
-     patches = [
-       "${gentoo-patches}/0002-systemlib-Latest-absl-LTS-has-split-cord-libs.patch"
-@@ -453,9 +458,6 @@ let
-       sed -i '/tensorboard ~=/d' tensorflow/tools/pip_package/setup.py
+@@ -276,8 +278,10 @@ in
+   ubootCM3588NAS = buildUBoot {
+     defconfig = "cm3588-nas-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -377,7 +381,7 @@ in
+       platforms = [ "aarch64-linux" ];
+       license = lib.licenses.unfreeRedistributableFirmware;
+     };
+-    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -391,8 +395,10 @@ in
+   ubootNanoPCT6 = buildUBoot {
+     defconfig = "nanopc-t6-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -404,8 +410,10 @@ in
+   ubootNanoPiR5S = buildUBoot {
+     defconfig = "nanopi-r5s-rk3568_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = rkbin.BL31_RK3568;
+-    ROCKCHIP_TPL = rkbin.TPL_RK3568;
++    env = {
++      BL31 = rkbin.BL31_RK3568;
++      ROCKCHIP_TPL = rkbin.TPL_RK3568;
++    };
+     filesToInstall = [
+       "idbloader.img"
+       "u-boot.itb"
+@@ -490,25 +498,31 @@ in
+   ubootOlimexA64Olinuxino = buildUBoot {
+     defconfig = "a64-olinuxino-emmc_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootOlimexA64Teres1 = buildUBoot {
+     defconfig = "teres_i_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    # Using /dev/null here is upstream-specified way that disables the inclusion of crust-firmware as it's not yet packaged and without which the build will fail -- https://docs.u-boot.org/en/latest/board/allwinner/sunxi.html#building-the-crust-management-processor-firmware
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      # Using /dev/null here is upstream-specified way that disables the inclusion of crust-firmware as it's not yet packaged and without which the build will fail -- https://docs.u-boot.org/en/latest/board/allwinner/sunxi.html#building-the-crust-management-processor-firmware
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootOrangePi5 = buildUBoot {
+     defconfig = "orangepi-5-rk3588s_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -520,8 +534,10 @@ in
+   ubootOrangePi5Max = buildUBoot {
+     defconfig = "orangepi-5-max-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -533,8 +549,10 @@ in
+   ubootOrangePi5Plus = buildUBoot {
+     defconfig = "orangepi-5-plus-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -552,8 +570,10 @@ in
+   ubootOrangePiZeroPlus2H5 = buildUBoot {
+     defconfig = "orangepi_zero_plus2_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+@@ -566,7 +586,7 @@ in
+   ubootOrangePiZero2 = buildUBoot {
+     defconfig = "orangepi_zero2_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
++    env.BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+@@ -576,23 +596,27 @@ in
+     # According to https://linux-sunxi.org/H616 the H618 "is a minor update with a larger (1MB) L2 cache" (compared to the H616)
+     # but "does require extra support in U-Boot, TF-A and sunxi-fel. Support for that has been merged in mainline releases."
+     # But no extra support seems to be in TF-A.
+-    BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
++    env.BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootOrangePi3 = buildUBoot {
+     defconfig = "orangepi_3_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinnerH6}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinnerH6}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootOrangePi3B = buildUBoot {
+     defconfig = "orangepi-3b-rk3566_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    ROCKCHIP_TPL = rkbin.TPL_RK3568;
+-    BL31 = rkbin.BL31_RK3568;
++    env = {
++      ROCKCHIP_TPL = rkbin.TPL_RK3568;
++      BL31 = rkbin.BL31_RK3568;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -610,31 +634,37 @@ in
+   ubootPine64 = buildUBoot {
+     defconfig = "pine64_plus_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootPine64LTS = buildUBoot {
+     defconfig = "pine64-lts_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootPinebook = buildUBoot {
+     defconfig = "pinebook_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootPinebookPro = buildUBoot {
+     defconfig = "pinebook-pro-rk3399_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -689,8 +719,10 @@ in
+   ubootQuartz64B = buildUBoot {
+     defconfig = "quartz64-b-rk3566_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3566;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3566;
++    };
+     filesToInstall = [
+       "idbloader.img"
+       "idbloader-spi.img"
+@@ -703,8 +735,10 @@ in
+   ubootRadxaZero3W = buildUBoot {
+     defconfig = "radxa-zero-3-rk3566_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3566;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3566;
++    };
+     filesToInstall = [
+       "idbloader.img"
+       "u-boot.itb"
+@@ -757,7 +791,7 @@ in
+   ubootRock4CPlus = buildUBoot {
+     defconfig = "rock-4c-plus-rk3399_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -767,8 +801,10 @@ in
+   ubootRock5ModelB = buildUBoot {
+     defconfig = "rock5b-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -780,7 +816,7 @@ in
+   ubootRock64 = buildUBoot {
+     defconfig = "rock64-rk3328_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -805,7 +841,7 @@ in
      '';
+     defconfig = "rock64-rk3328_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -816,7 +852,7 @@ in
+   ubootRockPiE = buildUBoot {
+     defconfig = "rock-pi-e-rk3328_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -827,7 +863,7 @@ in
+   ubootRockPro64 = buildUBoot {
+     defconfig = "rockpro64-rk3399_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -842,7 +878,7 @@ in
+       "u-boot.itb"
+       "idbloader.img"
+     ];
+-    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+   };
  
--    # https://github.com/tensorflow/tensorflow/pull/39470
--    env.NIX_CFLAGS_COMPILE = toString [ "-Wno-stringop-truncation" ];
--
-     preConfigure =
-       let
-         opt_flags =
+   ubootSheevaplug = buildUBoot {
+@@ -857,16 +893,20 @@ in
+   ubootSopine = buildUBoot {
+     defconfig = "sopine_baseboard_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
+-    SCP = "/dev/null";
++    env = {
++      BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
++      SCP = "/dev/null";
++    };
+     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
+   };
+ 
+   ubootTuringRK1 = buildUBoot {
+     defconfig = "turing-rk1-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
+-    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
+@@ -896,7 +936,7 @@ in
+   ubootVisionFive2 = buildUBoot {
+     defconfig = "starfive_visionfive2_defconfig";
+     extraMeta.platforms = [ "riscv64-linux" ];
+-    OPENSBI = "${opensbi}/share/opensbi/lp64/generic/firmware/fw_dynamic.bin";
++    env.OPENSBI = "${opensbi}/share/opensbi/lp64/generic/firmware/fw_dynamic.bin";
+     filesToInstall = [
+       "spl/u-boot-spl.bin.normal.out"
+       "u-boot.itb"
+@@ -915,7 +955,7 @@ in
+   ubootRockPi4 = buildUBoot {
+     defconfig = "rock-pi-4-rk3399_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+-    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
++    env.BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+     filesToInstall = [
+       "u-boot.itb"
+       "idbloader.img"
