@@ -1,59 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/45] update-systemd-resolved: move env vars into env, use finalAttrs
-Date: Thu, 19 Feb 2026 16:37:20 +0000
-Message-ID: <492165.patch.d82e9a004a95@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/45] python3Packages.rainbowstream: move env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 16:37:21 +0000
+Message-ID: <492165.patch.70fab8bfa736@nixpkgs.nixlore.dev>
 In-Reply-To: <492165@nixpkgs.nixlore.dev>
 References: <492165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492165/commits/d82e9a004a954880123bf428c49e41bc982de418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492165/commits/70fab8bfa7360fcce5b5a24b61dfe5cc7a1c3bde
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/openvpn/update-systemd-resolved.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/rainbowstream/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/openvpn/update-systemd-resolved.nix b/pkgs/tools/networking/openvpn/update-systemd-resolved.nix
-index 51ce93de31aa..a39e6db754c3 100644
---- a/pkgs/tools/networking/openvpn/update-systemd-resolved.nix
-+++ b/pkgs/tools/networking/openvpn/update-systemd-resolved.nix
-@@ -9,7 +9,7 @@
-   util-linux,
- }:
+diff --git a/pkgs/development/python-modules/rainbowstream/default.nix b/pkgs/development/python-modules/rainbowstream/default.nix
+index a99caaf67a2c..ef28ecfe3b36 100644
+--- a/pkgs/development/python-modules/rainbowstream/default.nix
++++ b/pkgs/development/python-modules/rainbowstream/default.nix
+@@ -57,7 +57,7 @@ buildPythonPackage {
+     sed -i 's/requests.*"/requests"/' setup.py
+   '';
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "update-systemd-resolved";
-   # when updating this, check if additional binaries need injecting into PATH
-   version = "1.3.0";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "jonathanio";
-     repo = "update-systemd-resolved";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-lYJTR3oBmpENcqNHa9PFXsw7ly6agwjBWf4UXf1d8Kc=";
-   };
- 
-@@ -26,10 +26,10 @@ stdenv.mkDerivation rec {
-     ./update-systemd-resolved.patch
-   ];
- 
--  PREFIX = "${placeholder "out"}/libexec/openvpn";
-+  env.PREFIX = "${placeholder "out"}/libexec/openvpn";
+-  LC_ALL = "en_US.UTF-8";
++  env.LC_ALL = "en_US.UTF-8";
  
    postInstall = ''
--    substituteInPlace ${PREFIX}/update-systemd-resolved \
-+    substituteInPlace ${finalAttrs.env.PREFIX}/update-systemd-resolved \
-       --subst-var-by PATH ${
-         lib.makeBinPath [
-           coreutils
-@@ -48,4 +48,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ eadwu ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+     mkdir -p $out/lib
