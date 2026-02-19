@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacu: 1.6.1 -> 1.6.2
-Date: Thu, 19 Feb 2026 15:56:39 +0000
-Message-ID: <492013.r3826800822@nixpkgs.nixlore.dev>
-In-Reply-To: <492013@nixpkgs.nixlore.dev>
-References: <492013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modelscan: 0.8.5 -> 0.8.8
+Date: Thu, 19 Feb 2026 15:57:01 +0000
+Message-ID: <491988.r3826803095@nixpkgs.nixlore.dev>
+In-Reply-To: <491988@nixpkgs.nixlore.dev>
+References: <491988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492013#pullrequestreview-3826800822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491988#pullrequestreview-3826803095
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
