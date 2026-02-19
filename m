@@ -1,19 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stb: 0-unstable-2023-01-29 -> 0-unstable-2025-10-26
-Date: Thu, 19 Feb 2026 02:24:49 +0000
-Message-ID: <491159.r3823187306@nixpkgs.nixlore.dev>
-In-Reply-To: <491159@nixpkgs.nixlore.dev>
-References: <491159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.73.0 -> 1.73.1
+Date: Thu, 19 Feb 2026 02:49:07 +0000
+Message-ID: <491532.merged.1771469347@nixpkgs.nixlore.dev>
+In-Reply-To: <491532@nixpkgs.nixlore.dev>
+References: <491532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491159#pullrequestreview-3823187306
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491532
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Full rebuild of the affected packages didn't yield any new failures and the binaries still seem to run.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+Merged into master as 88a318cb8c58d78d1db78a9dc75a221e9334c7e7.
