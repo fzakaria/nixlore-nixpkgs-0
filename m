@@ -1,19 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: add setting keepBootedSystemEntry
-Date: Thu, 19 Feb 2026 10:17:39 +0000
-Message-ID: <487895.r3824750798@nixpkgs.nixlore.dev>
-In-Reply-To: <487895@nixpkgs.nixlore.dev>
-References: <487895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.maestral / maestral-qt: modernize, fix for structuredAttrs
+Date: Thu, 19 Feb 2026 13:10:05 +0000
+Message-ID: <487964.r3825816588@nixpkgs.nixlore.dev>
+In-Reply-To: <487964@nixpkgs.nixlore.dev>
+References: <487964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487895#pullrequestreview-3824750798
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487964#pullrequestreview-3825816588
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-works very well on my machine
-
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
