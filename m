@@ -1,17 +1,17 @@
-From: "JulHee" <JulHee@users.noreply.github.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stb: 0-unstable-2023-01-29 -> 0-unstable-2025-10-26
-Date: Thu, 19 Feb 2026 01:04:20 +0000
-Message-ID: <491159.c3924097048@nixpkgs.nixlore.dev>
-In-Reply-To: <491159@nixpkgs.nixlore.dev>
-References: <491159@nixpkgs.nixlore.dev>
+Subject: Re: xcircuit: fails to start TK window properly
+Date: Thu, 19 Feb 2026 01:47:38 +0000
+Message-ID: <491122.c3924206787@nixpkgs.nixlore.dev>
+In-Reply-To: <491122@nixpkgs.nixlore.dev>
+References: <491122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491159#issuecomment-3924097048
-X-GitHub-Login: JulHee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491122#issuecomment-3924206787
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any reason to leave the old version around? Do things not build with newer ones?
+Hmm, I'm on GNOME and don't have an easy way to try on another desktop right now.  It's starting to look like maybe it's GNOME specific... I'll try to find someone else with another GNOME computer to see if they can reproduce it.
 
-[Gamescope](https://github.com/ValveSoftware/gamescope/pull/981)  pins the old version before  `stb_image_resize.h` was deprecated in favor of `stb_image_resize2.h`.
+Thanks for trying on Plasma and Hyprland.
