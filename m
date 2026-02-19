@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: 6.4.48 -> 6.4.62, use strictDeps
-Date: Thu, 19 Feb 2026 20:20:42 +0000
-Message-ID: <487512.c3929751846@nixpkgs.nixlore.dev>
-In-Reply-To: <487512@nixpkgs.nixlore.dev>
-References: <487512@nixpkgs.nixlore.dev>
+Subject: Re: apko affected by potential unbounded resource consumption in expandapk.ExpandApk on attacker-controlled .apk streams
+Date: Thu, 19 Feb 2026 20:35:09 +0000
+Message-ID: <487279.closed.1771533309@nixpkgs.nixlore.dev>
+In-Reply-To: <487279@nixpkgs.nixlore.dev>
+References: <487279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487512#issuecomment-3929751846
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487279
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumped the version, should be ready now
+Closed.
