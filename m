@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: zlib: switch to CMake
-Date: Thu, 19 Feb 2026 19:22:42 +0000
-Message-ID: <491862.c3929428224@nixpkgs.nixlore.dev>
-In-Reply-To: <491862@nixpkgs.nixlore.dev>
-References: <491862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: changing my name: fettgoenner -> pmeinhold
+Date: Thu, 19 Feb 2026 19:38:27 +0000
+Message-ID: <492052.merged.1771529907@nixpkgs.nixlore.dev>
+In-Reply-To: <492052@nixpkgs.nixlore.dev>
+References: <492052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491862#issuecomment-3929428224
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492052
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we manage to get the CMake build working then we will drop the static output. It was only created because it was not possible to disable building static lib with the old configure script. CMake doesn't easily support installing static libraries into a separate output.
+Merged into master as 384ed15935e3d28902c8e8c3672a839ef8602be7.
