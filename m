@@ -1,15 +1,18 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "kr-nn" <kr-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] codex: 0.92.0 -> 0.103.0
-Date: Thu, 19 Feb 2026 18:13:05 +0000
-Message-ID: <491863.c3928997645@nixpkgs.nixlore.dev>
-In-Reply-To: <491863@nixpkgs.nixlore.dev>
-References: <491863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware.displaylink: fix unknown driver assertion
+Date: Thu, 19 Feb 2026 18:25:10 +0000
+Message-ID: <491981.c3929057992@nixpkgs.nixlore.dev>
+In-Reply-To: <491981@nixpkgs.nixlore.dev>
+References: <491981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491863#issuecomment-3928997645
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981#issuecomment-3929057992
+X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #486323 and why that PR is still open https://github.com/NixOS/nixpkgs/pull/486323#issuecomment-3901246959.
+I performed a nixos-rebuild boot --override-input
+No code changes to my flake, same flake.lock as when I reported the bug.
+
+It appears to be working. If you want any logs let me know.
