@@ -1,36 +1,17 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hardware.displaylink: add displaylink to xserver.externallyConfiguredDrivers
-Date: Thu, 19 Feb 2026 05:24:11 +0000
-Message-ID: <491981.patch.71f94c224a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <491981@nixpkgs.nixlore.dev>
-References: <491981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.scheduler: init at 3.3.8; home-assistant-custom-lovelace-modules.scheduler-card: init at 4.0.13
+Date: Thu, 19 Feb 2026 05:29:49 +0000
+Message-ID: <491979.rc2825754984@nixpkgs.nixlore.dev>
+In-Reply-To: <491979.patch.ad11b7968bdf@nixpkgs.nixlore.dev>
+References: <491979@nixpkgs.nixlore.dev> <491979.patch.ad11b7968bdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981/commits/71f94c224a0f1bf22121b75fe95087174fbc4e28
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491979#discussion_r2825754984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add "displaylink" to `services.xserver.externallyConfiguredDrivers`  to
-let the xserver module know that said driver has already been configured
-out-of-band.
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/scheduler-card/package-lock.json b/pkgs/servers/home-assistant/custom-lovelace-modules/scheduler-card/package-lock.json
 
-Fixes #491861
----
- nixos/modules/hardware/video/displaylink.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/hardware/video/displaylink.nix b/nixos/modules/hardware/video/displaylink.nix
-index d8284e85ae45..bee931da1806 100644
---- a/nixos/modules/hardware/video/displaylink.nix
-+++ b/nixos/modules/hardware/video/displaylink.nix
-@@ -23,6 +23,8 @@ in
-     boot.extraModulePackages = [ evdi ];
-     boot.kernelModules = [ "evdi" ];
- 
-+    services.xserver.externallyConfiguredDrivers = [ "displaylink" ];
-+
-     environment.etc."X11/xorg.conf.d/40-displaylink.conf".text = ''
-       Section "OutputClass"
-         Identifier  "DisplayLink"
+They don't want it upstream https://github.com/nielsfaber/scheduler-card/pull/799 ...
