@@ -1,43 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] newsboat: move env variable(s) into env for structuredAttrs
+Subject: pkg/tree-sitter-grammars.tree-sitter-quint: Build Failure due to hash mismatch in fetcher
 Date: Thu, 19 Feb 2026 17:08:36 +0000
-Message-ID: <492178.patch.5f89e0dfde1e@nixpkgs.nixlore.dev>
-In-Reply-To: <492178@nixpkgs.nixlore.dev>
-References: <492178@nixpkgs.nixlore.dev>
+Message-ID: <492179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492178/commits/5f89e0dfde1e11cb065cc52e3b1815223c9ba364
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492179
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newsboat/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/81102a500602ed7c0a6bd744070058241208076b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix#L2119
 
-diff --git a/pkgs/by-name/ne/newsboat/package.nix b/pkgs/by-name/ne/newsboat/package.nix
-index a2e87e041013..bd821281dcfe 100644
---- a/pkgs/by-name/ne/newsboat/package.nix
-+++ b/pkgs/by-name/ne/newsboat/package.nix
-@@ -66,12 +66,14 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-   ];
- 
--  # https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-703100014 . We set
--  # these for all platforms, since upstream's gettext crate behavior might
--  # change in the future.
--  GETTEXT_LIB_DIR = "${lib.getLib gettext}/lib";
--  GETTEXT_INCLUDE_DIR = "${lib.getDev gettext}/include";
--  GETTEXT_BIN_DIR = "${lib.getBin gettext}/bin";
-+  env = {
-+    # https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-703100014 . We set
-+    # these for all platforms, since upstream's gettext crate behavior might
-+    # change in the future.
-+    GETTEXT_LIB_DIR = "${lib.getLib gettext}/lib";
-+    GETTEXT_INCLUDE_DIR = "${lib.getDev gettext}/include";
-+    GETTEXT_BIN_DIR = "${lib.getBin gettext}/bin";
-+  };
- 
-   makeFlags = [ "prefix=$(out)" ];
-   enableParallelBuilding = true;
+```sh
+nix build github:nixos/nixpkgs/nixos-unstable#tree-sitter-grammars.tree-sitter-quint                                              🖥️ 2 ─╯
+
+error: hash mismatch in fixed-output derivation '/nix/store/hidqvh9256qlr2sg4l6pwpqi1hvq17gz-source.drv':
+           likely URL: (unknown)
+            specified: sha256-Eo9jvIhiRlMvNYSqQVS9/sIIkmIWpDJfenqObTWgy40=
+                  got: sha256-WVSRFaj+X/S4DgyA6nWmRO+99iWG9Tr5hVrj53VB8E4=
+        expected path: /nix/store/npfwk18gzyrhlzxjsz9nsnj2pn17xx1l-source
+             got path: /nix/store/4nhrkbr2iqcxr2d5v9bvmmf6fx32pbii-source
+error: 1 dependencies of derivation '/nix/store/idbfy6mjwnysdqwivdq0j410y2phjbm2-tree-sitter-quint-0-unstable-2025-04-09.drv' failed to build
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/492179
