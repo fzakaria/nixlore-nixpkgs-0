@@ -1,49 +1,48 @@
-From: "pmeinhold" <pmeinhold@users.noreply.github.com>
+From: "fettgoenner" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: changing my name: fettgoenner -> pmeinhold
-Date: Thu, 19 Feb 2026 10:46:04 +0000
-Message-ID: <492052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: fettgoenner -> pmeinhold
+Date: Thu, 19 Feb 2026 10:46:05 +0000
+Message-ID: <492052.patch.4077dc14f42d@nixpkgs.nixlore.dev>
+In-Reply-To: <492052@nixpkgs.nixlore.dev>
+References: <492052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492052/commits/4077dc14f42ddd8a2613bffc311302440c8d31e3
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- changed my github name so I updated this in `maintainers-list.nix`.
-- updated the `scipopt-*` packages I maintain accordingly
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492052
-base-commit: 3c7281865879ea49f6a711a9c69595197a83ceda
+ maintainers/maintainer-list.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fdba52e7b39f..a133d8c1901b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8637,12 +8637,6 @@
+     githubId = 5198058;
+     name = "Udo Sauer";
+   };
+-  fettgoenner = {
+-    email = "paulmatti@protonmail.com";
+-    github = "fettgoenner";
+-    githubId = 92429150;
+-    name = "Paul Meinhold";
+-  };
+   feyorsh = {
+     email = "george@feyor.sh";
+     github = "Feyorsh";
+@@ -21140,6 +21134,12 @@
+     githubId = 103822;
+     name = "Patrick Mahoney";
+   };
++  pmeinhold = {
++    email = "paulmatti@protonmail.com";
++    github = "pmeinhold";
++    githubId = 92429150;
++    name = "Paul Meinhold";
++  };
+   pmenke = {
+     email = "nixos@pmenke.de";
+     github = "pmenke-de";
