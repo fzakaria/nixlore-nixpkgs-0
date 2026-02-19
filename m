@@ -1,84 +1,87 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caido: split into caido-cli and caido-desktop
-Date: Thu, 19 Feb 2026 17:46:00 +0000
-Message-ID: <492185.c3928842248@nixpkgs.nixlore.dev>
-In-Reply-To: <492185@nixpkgs.nixlore.dev>
-References: <492185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzim: 9.3.0 -> 9.5.0
+Date: Thu, 19 Feb 2026 17:46:06 +0000
+Message-ID: <492158.c3928842888@nixpkgs.nixlore.dev>
+In-Reply-To: <492158@nixpkgs.nixlore.dev>
+References: <492158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492185#issuecomment-3928842248
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492158#issuecomment-3928842888
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 492185`
-Commit: [`135a55521652094a652edaa3470cb3149bbe0871`](https://github.com/NixOS/nixpkgs/commit/135a55521652094a652edaa3470cb3149bbe0871) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/135a55521652094a652edaa3470cb3149bbe0871..pull/492185/head))
-Merge: [`599eee6a755adc529f2082dd76c61238ea1207e0`](https://github.com/NixOS/nixpkgs/commit/599eee6a755adc529f2082dd76c61238ea1207e0)
-
-Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/22193026554
+Command: `nixpkgs-review pr 492158`
+Commit: `8e45822a8a67da1869287cdc6397380cb0cdf1a5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 4 packages failed to build:
 
-- caido-cli
-- caido-desktop
+- kiwix
+- kiwix-tools
+- libkiwix
+- zim-tools
 
----
-### `aarch64-linux`
+  :white_check_mark: 6 packages built:
 
-  :white_check_mark: 2 packages built:
-
-- caido-cli
-- caido-desktop
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- caido-desktop
-
-  :white_check_mark: 1 package built:
-
-- caido-cli
+- goldendict-ng
+- libzim
+- libzim-glib
+- libzim-glib.dev
+- slobdict
+- web-archives
 
 ---
 
-Error logs: `x86_64-darwin`
+Error logs: `x86_64-linux`
 
-caido-desktop
-<pre>  timestamp: 2026-02-04 16:35:23.222651240
-  last_xid: 2
-modified_by[0]: apfs_kext (2236.141.1)
-  timestamp: 2026-02-04 16:35:27.628854203
-  last_xid: 7
-}
+libkiwix
+<pre>[17/81] Compiling C++ object test/i18n.p/i18n.cpp.o
+[18/81] Compiling C++ object src/libkiwix.so.14.0.0.p/libxml_dumper.cpp.o
+[19/81] Compiling C++ object test/manager.p/manager.cpp.o
+[20/81] Compiling C++ object test/name_mapper.p/name_mapper.cpp.o
+[21/81] Compiling C++ object src/libkiwix.so.14.0.0.p/library_dumper.cpp.o
+[22/81] Compiling C++ object test/stringTools.p/stringTools.cpp.o
+[23/81] Compiling C++ object test/server_helper.p/server_helper.cpp.o
+[24/81] Compiling C++ object src/libkiwix.so.14.0.0.p/downloader.cpp.o
+[25/81] Compiling C++ object src/libkiwix.so.14.0.0.p/server.cpp.o
+[26/81] Compiling C++ object test/pathTools.p/pathTools.cpp.o
+[27/81] Compiling C++ object test/lrucache.p/lrucache.cpp.o
+[28/81] Compiling C++ object src/libkiwix.so.14.0.0.p/opds_dumper.cpp.o
+[29/81] Compiling C++ object src/libkiwix.so.14.0.0.p/html_dumper.cpp.o
+[30/81] Compiling C++ object test/otherTools.p/otherTools.cpp.o
+[31/81] Compiling C++ object src/libkiwix.so.14.0.0.p/library.cpp.o
+[32/81] Compiling C++ object test/library.p/library.cpp.o
+[33/81] Compiling C++ object test/library_server.p/library_server.cpp.o
+[34/81] Compiling C++ object test/server_search.p/server_search.cpp.o
+[35/81] Compiling C++ object test/server.p/server.cpp.o
+ninja: build stopped: subcommand failed.</pre>
 
-  0%      3% 38         8% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     12% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     16% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     20% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     24% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     29% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     34% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     41% 86 - Caido.app/Contents/Resources/bin/caido-cli                                                     44% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           47% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           51% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           54% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           58% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           61% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           66% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           71% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           78% 152 - Caido.app/Contents/Frameworks/ . /Versions/A/Electron Framework                                                                           82% 170         84% 195 - Caido.app/Contents/Frameworks/E . Versions/A/Resources/icudtl.dat                                                                             85% 215         86% 233         86% 254         87% 266         87% 277         87% 288         88% 299         88% 310 - Caido.app/Contents/Frameworks/ . pak:com.apple.cs.CodeDirectory                                                                           88% 321         89% 333         89% 344         89% 353         90% 364         90% 376         92% 424         97% 581 - Caido.app/Contents/Frameworks/E . braries/libvk_swiftshader.dylib                                                                            Everything is Ok
-
-Archives with Warnings: 1
-
-Warnings: 1
-Folders: 175
-Files: 131
-Alternate Streams: 326
-Alternate Streams Size: 646316
-Size:       463688116
-Compressed: 175211857
-find: &#x27;Caido 0.55.3/Caido.app&#x27;: No such file or directory
-chmod: cannot access &#x27;Caido 0.55.3/Caido.app&#x27;: No such file or directory</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- caido-cli
-- caido-desktop
+zim-tools
+<pre>/nix/store/1rkdkzli4h7vnd85zd4vgmbnw6dyvkil-libzim-9.5.0/include/zim/archive.h:373:41: note: declared here
+  373 |       DEPRECATED std::set&lt;unsigned int&gt; getIllustrationSizes() const;
+      |                                         ^~~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors
+[44/51] Compiling C++ object test/zimcheck-test.p/.._src_metadata.cpp.o
+[45/51] Compiling C++ object test/zimcheck-test.p/.._src_zimcheck_checks.cpp.o
+FAILED: [code=1] test/zimcheck-test.p/.._src_zimcheck_checks.cpp.o
+g++ -Itest/zimcheck-test.p -Itest -I../test -I/nix/store/sxbd05cr4ckhdvmqmz38851am9mg3fr5-gtest-1.17.0-dev/include -I/nix/store/1rkdkzli4h7vnd85zd4vgmbnw6dyvkil-libzim-9.5.0/include -I/nix/store/y3b549nnjrn2apah7mfwzz6zwnidpflq-icu4c-76.1-dev/include -I/nix/store/i88nzhn2flw3kmh6kknz367nqi1l2rwc-docopt.cpp-0.6.3/include/docopt -I/nix/store/wjxggaqw2rdj40hans33adclw8khmk2c-gumbo-0.13.2/include -I/nix/store/ikl1b9wr9b5bcr08sb76xhxpimadx47y-file-5.45-dev/include -I/nix/store/wlafyp4d5mjdfvkj88m4l2a84fzcxjfv-zlib-1.3.1-dev/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Werror -std=c++17 &#x27;-DVERSION=&quot;3.6.0&quot;&#x27; -DGTEST_HAS_PTHREAD=1 -MD -MQ test/zimcheck-test.p/.._src_zimcheck_checks.cpp.o -MF test/zimcheck-test.p/.._src_zimcheck_checks.cpp.o.d -o test/zimcheck-test.p/.._src_zimcheck_checks.cpp.o -c ../src/zimcheck/checks.cpp
+../src/zimcheck/checks.cpp: In function &#x27;void test_favicon(const zim::Archive&amp;, ErrorLogger&amp;)&#x27;:
+../src/zimcheck/checks.cpp:270:64: error: &#x27;std::set&lt;unsigned int&gt; zim::Archive::getIllustrationSizes() const&#x27; is deprecated [-Werror=deprecated-declarations]
+  270 |     const auto illustrationSizes = archive.getIllustrationSizes();
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from ../src/zimcheck/checks.cpp:17:
+/nix/store/1rkdkzli4h7vnd85zd4vgmbnw6dyvkil-libzim-9.5.0/include/zim/archive.h:373:41: note: declared here
+  373 |       DEPRECATED std::set&lt;unsigned int&gt; getIllustrationSizes() const;
+      |                                         ^~~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors
+[46/51] Compiling C++ object test/zimwriterfs-zimcreatorfs.p/.._src_zimwriterfs_zimcreatorfs.cpp.o
+[47/51] Compiling C++ object test/tools-test.p/.._src_zimwriterfs_zimcreatorfs.cpp.o
+ninja: build stopped: subcommand failed.</pre>
