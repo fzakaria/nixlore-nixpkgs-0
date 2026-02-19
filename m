@@ -1,32 +1,19 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubioath-flutter: move icon to spec-compliant location
-Date: Thu, 19 Feb 2026 19:48:05 +0000
-Message-ID: <492226.patch.026e1914ac0f@nixpkgs.nixlore.dev>
-In-Reply-To: <492226@nixpkgs.nixlore.dev>
-References: <492226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages.@tailwindcss/*: drop
+Date: Thu, 19 Feb 2026 19:58:21 +0000
+Message-ID: <492192.r3828207252@nixpkgs.nixlore.dev>
+In-Reply-To: <492192@nixpkgs.nixlore.dev>
+References: <492192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492226/commits/026e1914ac0f94e72774462c235f6a4ba3edb033
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492192#pullrequestreview-3828207252
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yu/yubioath-flutter/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/yu/yubioath-flutter/package.nix b/pkgs/by-name/yu/yubioath-flutter/package.nix
-index f3a4b4725e9c..466db47d6abc 100644
---- a/pkgs/by-name/yu/yubioath-flutter/package.nix
-+++ b/pkgs/by-name/yu/yubioath-flutter/package.nix
-@@ -54,8 +54,7 @@ flutter335.buildFlutterApplication rec {
-     ln -fs "${passthru.helper}/bin/authenticator-helper" "$out/app/$pname/helper/authenticator-helper"
- 
-     # Move the icon.
--    mkdir $out/share/pixmaps
--    mv $out/app/$pname/linux_support/com.yubico.yubioath.png $out/share/pixmaps
-+    install -Dm444 $out/app/$pname/linux_support/com.yubico.yubioath.png $out/share/icons/hicolor/128x128/apps/com.yubico.yubioath.png
- 
-     # Cleanup.
-     rm -rf \
+Yay!!!
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
