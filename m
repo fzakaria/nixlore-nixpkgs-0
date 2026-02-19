@@ -1,15 +1,65 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] godot_4_6: 4.6-stable -> 4.6.1-stable
-Date: Thu, 19 Feb 2026 15:14:05 +0000
-Message-ID: <492109.closed.1771514045@nixpkgs.nixlore.dev>
-In-Reply-To: <492109@nixpkgs.nixlore.dev>
-References: <492109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [25.11] prisma_7, prisma-engines_7: init at 7.2.0
+Date: Thu, 19 Feb 2026 15:17:19 +0000
+Message-ID: <492116.c3927927597@nixpkgs.nixlore.dev>
+In-Reply-To: <492116@nixpkgs.nixlore.dev>
+References: <492116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492109
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492116#issuecomment-3927927597
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492116`
+Commit: `3b2f6ad700b8830341bbf064667c6407ddc89738`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pingvin-share.backend
+
+  :white_check_mark: 9 packages built:
+
+- documenso
+- ghostfolio
+- linkwarden
+- prisma-engines_6
+- prisma-engines_7
+- prisma_6
+- prisma_7
+- umami
+- zipline
+
+---
+
+Error logs: `x86_64-linux`
+
+pingvin-share.backend
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing npmBuildHook
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+prisma:warn Prisma failed to detect the libssl/openssl version to use, and may not work as expected. Defaulting to &quot;openssl-1.1.x&quot;.
+Please manually install OpenSSL and try installing Prisma again.
+Environment variables loaded from prisma/.env
+prisma:warn Prisma failed to detect the libssl/openssl version to use, and may not work as expected. Defaulting to &quot;openssl-1.1.x&quot;.
+Please manually install OpenSSL and try installing Prisma again.
+Prisma schema loaded from prisma/schema.prisma
+Error:
+Cannot find module &#x27;/build/backend/node_modules/@prisma/client/runtime/query_engine_bg.sqlite.wasm-base64.js&#x27;
+Require stack:
+- /nix/store/2rbjia99cy8iz1x2fga3f54svv17ky16-prisma_6-6.18.0/lib/prisma/packages/cli/build/index.js
+
+</pre>
