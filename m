@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.pkgsBuildHost.ocaml-ng.ocamlPackages_{4_{09,10,11,12,13,14},5_{0,1,3}}.ocaml
-Date: Thu, 19 Feb 2026 13:26:04 +0000
-Message-ID: <490310.c3927308043@nixpkgs.nixlore.dev>
-In-Reply-To: <490310@nixpkgs.nixlore.dev>
-References: <490310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tpm2: create tss user and group if either is required
+Date: Thu, 19 Feb 2026 14:55:25 +0000
+Message-ID: <490284.c3927799260@nixpkgs.nixlore.dev>
+In-Reply-To: <490284@nixpkgs.nixlore.dev>
+References: <490284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490310#issuecomment-3927308043
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490284#issuecomment-3927799260
+X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t know neither.
+Yeah, I'd fix the existing interface before doing anything else, but happy to discuss a change in the interface if you'd like.
