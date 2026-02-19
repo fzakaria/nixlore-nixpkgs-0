@@ -1,17 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: disable S3 tests needing Minio
-Date: Thu, 19 Feb 2026 17:03:32 +0000
-Message-ID: <492170.r3827184390@nixpkgs.nixlore.dev>
-In-Reply-To: <492170@nixpkgs.nixlore.dev>
-References: <492170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cljfmt: 0.15.6 -> 0.16.0
+Date: Thu, 19 Feb 2026 17:04:15 +0000
+Message-ID: <492115.merged.1771520655@nixpkgs.nixlore.dev>
+In-Reply-To: <492115@nixpkgs.nixlore.dev>
+References: <492115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492170#pullrequestreview-3827184390
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Merged into master as ff246e499c33164ff8c27d820035d56b95eff4ca.
