@@ -1,48 +1,31 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veloren: move icon to spec-compliant location
-Date: Thu, 19 Feb 2026 02:53:10 +0000
-Message-ID: <491958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veloren: move icon to spec-compliant location
+Date: Thu, 19 Feb 2026 02:53:11 +0000
+Message-ID: <491958.patch.afa660029c25@nixpkgs.nixlore.dev>
+In-Reply-To: <491958@nixpkgs.nixlore.dev>
+References: <491958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491958/commits/afa660029c250a33727bb6740925c6878ab137dc
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491958
-base-commit: 88a318cb8c58d78d1db78a9dc75a221e9334c7e7
+ pkgs/by-name/ve/veloren/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+index 8de755084a98..4eee6402290b 100644
+--- a/pkgs/by-name/ve/veloren/package.nix
++++ b/pkgs/by-name/ve/veloren/package.nix
+@@ -110,7 +110,7 @@ rustPlatform.buildRustPackage {
+   postInstall = ''
+     # Icons
+     install -Dm644 assets/voxygen/net.veloren.veloren.desktop -t "$out/share/applications"
+-    install -Dm644 assets/voxygen/net.veloren.veloren.png -t "$out/share/pixmaps"
++    install -Dm644 assets/voxygen/net.veloren.veloren.png -t "$out/share/icons/hicolor/256x256/apps"
+     install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml -t "$out/share/metainfo"
+     # Assets directory
+     mkdir -p "$out/share/veloren"; cp -ar assets "$out/share/veloren/"
