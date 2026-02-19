@@ -1,42 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.banks: 2.4.0 -> 2.4.1
-Date: Thu, 19 Feb 2026 16:05:15 +0000
-Message-ID: <492145.patch.1668073dfb49@nixpkgs.nixlore.dev>
-In-Reply-To: <492145@nixpkgs.nixlore.dev>
-References: <492145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.mypy-boto3-*: updates
+Date: Thu, 19 Feb 2026 16:05:25 +0000
+Message-ID: <492146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492145/commits/1668073dfb49182c5fe792b541632297a448f299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492146
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/masci/banks/compare/v2.4.0...v2.4.1
+## Things done
 
-Changelog: https://github.com/masci/banks/releases/tag/v2.4.1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/banks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
-index d4feaeaaf940..9798a2f50f93 100644
---- a/pkgs/development/python-modules/banks/default.nix
-+++ b/pkgs/development/python-modules/banks/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "banks";
--  version = "2.4.0";
-+  version = "2.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "masci";
-     repo = "banks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rIN90R/olhBvOUlgh9KUV/1MxO814g561gTJam98Ny0=";
-+    hash = "sha256-wa3refEIYQIPmtl8NGtoyg2PTY3zQt6R4EgXUbcUgrk=";
-   };
- 
-   SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+GitHub: https://github.com/NixOS/nixpkgs/pull/492146
+base-commit: 5a2694bcf3d9ab159f73aede69cfade0b7257bb4
