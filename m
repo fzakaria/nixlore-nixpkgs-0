@@ -1,28 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.547 -> 4.2.564
-Date: Thu, 19 Feb 2026 22:58:58 +0000
-Message-ID: <492155.c3930623846@nixpkgs.nixlore.dev>
-In-Reply-To: <492155@nixpkgs.nixlore.dev>
-References: <492155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop atila
+Date: Thu, 19 Feb 2026 22:59:14 +0000
+Message-ID: <492291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492155#issuecomment-3930623846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492291
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zh4ngx wants to merge this PR.
+## Reasons
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zh4ngx is a maintainer of all touched packages.
+- Last commented in [October 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3AAtilaSaraiva)
+- Hasn't created any PRs / Issues since [November 2024](https://github.com/NixOS/nixpkgs/issues?q=author%3AAtilaSaraiva)
+- About 300 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3AAtilaSaraiva%20-commenter%3AAtilaSaraiva%20-author%3AAtilaSaraiva%20-reviewed-by%3AAtilaSaraiva%20created%3A%3E%40today-2y) PRs / Issues
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+See [lossing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this.
+
+## Packages 
+
+Those packages only have them as their maintainer and are looking for at least one new maintainer.
+
+- [ ] borg-sans-mono
+- [ ] distrobox
+- [ ] droidmote
+- [ ] kompute
+- [ ] mendeley
+- [ ] mpvpaper
+- [ ] oil-buku
+- [ ] subnetcalc
+- [ ] swaytools
+- [ ] pythonPackages.archspec
+- [ ] pythonPackages.codepy
+- [ ] pythonPackages.contexttimer
+- [ ] pythonPackages.devito
+- [ ] pythonPackages.hpccm
+- [ ] pythonPackages.pyrevolve
+- [ ] pythonPackages.tiler
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492291
+base-commit: 7e90f7312e76a19dd2f3f351475a5639e26f88bf
