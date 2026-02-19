@@ -1,15 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: zlib: switch to CMake
-Date: Thu, 19 Feb 2026 14:09:53 +0000
-Message-ID: <491862.c3927541359@nixpkgs.nixlore.dev>
-In-Reply-To: <491862@nixpkgs.nixlore.dev>
-References: <491862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 145.0.7632.75 -> 145.0.7632.109
+Date: Thu, 19 Feb 2026 14:09:54 +0000
+Message-ID: <491934.merged.1771510194@nixpkgs.nixlore.dev>
+In-Reply-To: <491934@nixpkgs.nixlore.dev>
+References: <491934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491862#issuecomment-3927541359
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491934
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a fix in flight for these failing tests by restoring the `zlib.static` sub-package on non-Windows targets. I'll submit a PR against your branch if my local tests work out.
+Merged into release-25.11 as bd7a75a6c2a0166afd2bf5dbb29223b46eac1054.
