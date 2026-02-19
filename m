@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.541.1 -> 2.541.2
-Date: Thu, 19 Feb 2026 11:12:53 +0000
-Message-ID: <492014.c3926559399@nixpkgs.nixlore.dev>
-In-Reply-To: <492014@nixpkgs.nixlore.dev>
-References: <492014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccl: move env variables into env, modernize
+Date: Thu, 19 Feb 2026 11:14:31 +0000
+Message-ID: <491921.r3825126679@nixpkgs.nixlore.dev>
+In-Reply-To: <491921@nixpkgs.nixlore.dev>
+References: <491921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492014#issuecomment-3926559399
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491921#pullrequestreview-3825126679
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
+builds and runs fine
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
