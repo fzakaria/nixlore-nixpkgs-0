@@ -1,28 +1,31 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: pkg/tree-sitter-grammars.tree-sitter-quint: Build Failure due to hash mismatch in fetcher
-Date: Thu, 19 Feb 2026 17:08:36 +0000
-Message-ID: <492179@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] nostui: move env variable(s) into env for structuredAttrs
+Date: Thu, 19 Feb 2026 17:08:37 +0000
+Message-ID: <492178.patch.c3b2cd03f310@nixpkgs.nixlore.dev>
+In-Reply-To: <492178@nixpkgs.nixlore.dev>
+References: <492178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492179
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492178/commits/c3b2cd03f310a24c7a973bc0fbeb977299870768
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/81102a500602ed7c0a6bd744070058241208076b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix#L2119
-
-```sh
-nix build github:nixos/nixpkgs/nixos-unstable#tree-sitter-grammars.tree-sitter-quint                                              🖥️ 2 ─╯
-
-error: hash mismatch in fixed-output derivation '/nix/store/hidqvh9256qlr2sg4l6pwpqi1hvq17gz-source.drv':
-           likely URL: (unknown)
-            specified: sha256-Eo9jvIhiRlMvNYSqQVS9/sIIkmIWpDJfenqObTWgy40=
-                  got: sha256-WVSRFaj+X/S4DgyA6nWmRO+99iWG9Tr5hVrj53VB8E4=
-        expected path: /nix/store/npfwk18gzyrhlzxjsz9nsnj2pn17xx1l-source
-             got path: /nix/store/4nhrkbr2iqcxr2d5v9bvmmf6fx32pbii-source
-error: 1 dependencies of derivation '/nix/store/idbfy6mjwnysdqwivdq0j410y2phjbm2-tree-sitter-quint-0-unstable-2025-04-09.drv' failed to build
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/492179
+ pkgs/by-name/no/nostui/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/no/nostui/package.nix b/pkgs/by-name/no/nostui/package.nix
+index ee987669e91e..d7a113a01d9b 100644
+--- a/pkgs/by-name/no/nostui/package.nix
++++ b/pkgs/by-name/no/nostui/package.nix
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-7i76JPg6MAk4/sO8/JI4ody4iYFJPeLkD2SWncFhT4o=";
+   };
+ 
+-  GIT_HASH = "000000000000000000000000000000000000000000000000000";
++  env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
+ 
+   checkFlags = [
+     # skip failing test due to nix build timestamps
