@@ -1,17 +1,19 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-server: 6.15.0 -> 6.17.0
-Date: Thu, 19 Feb 2026 10:18:31 +0000
-Message-ID: <469865.rc2826851065@nixpkgs.nixlore.dev>
-In-Reply-To: <469865.rc2824795572@nixpkgs.nixlore.dev>
-References: <469865@nixpkgs.nixlore.dev> <469865.rc2824795572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixieditor: add darwin support
+Date: Thu, 19 Feb 2026 12:30:28 +0000
+Message-ID: <469953.r3825574326@nixpkgs.nixlore.dev>
+In-Reply-To: <469953@nixpkgs.nixlore.dev>
+References: <469953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469865#discussion_r2826851065
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469953#pullrequestreview-3825574326
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+Approved.
 
-all done.
+Tested on aarch64-darwin, I think this is ready to go :)
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
