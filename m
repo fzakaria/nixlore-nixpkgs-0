@@ -1,21 +1,51 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tclPackages_9_0.expect: init at 5.45.4
-Date: Thu, 19 Feb 2026 00:11:47 +0000
-Message-ID: <490930.c3923940728@nixpkgs.nixlore.dev>
-In-Reply-To: <490930@nixpkgs.nixlore.dev>
-References: <490930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csmith: modernize package derivations
+Date: Thu, 19 Feb 2026 01:18:46 +0000
+Message-ID: <490816.c3924136867@nixpkgs.nixlore.dev>
+In-Reply-To: <490816@nixpkgs.nixlore.dev>
+References: <490816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490930#issuecomment-3923940728
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490816#issuecomment-3924136867
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz 
+## `nixpkgs-review` result
 
-During more testing, I found a bug, which I've now corrected.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-However this got me worried, so I've added a 126 more tests, which did uncover more issues.  These are now corrected.
+Command: `nixpkgs-review pr 490816`
+Commit: [`cdb9c88e1b1035b47d337353d7e32f76278cfac7`](https://github.com/NixOS/nixpkgs/commit/cdb9c88e1b1035b47d337353d7e32f76278cfac7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdb9c88e1b1035b47d337353d7e32f76278cfac7..pull/490816/head))
+Merge: [`99a8c554d77c32957afa721ca2270dbe450ff256`](https://github.com/NixOS/nixpkgs/commit/99a8c554d77c32957afa721ca2270dbe450ff256)
 
-The tests do try to focus on 32 v 64 bit changes.
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22164438388
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csmith
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csmith
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- csmith
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- csmith
