@@ -1,24 +1,26 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: fix trace+docker failure by reverting trace_cmd bash path
-Date: Thu, 19 Feb 2026 05:36:08 +0000
-Message-ID: <491967.r3823590316@nixpkgs.nixlore.dev>
-In-Reply-To: <491967@nixpkgs.nixlore.dev>
-References: <491967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware.displaylink: fix unknown driver assertion
+Date: Thu, 19 Feb 2026 05:37:12 +0000
+Message-ID: <491981.rc2825770790@nixpkgs.nixlore.dev>
+In-Reply-To: <491981.patch.71f94c224a0f@nixpkgs.nixlore.dev>
+References: <491981@nixpkgs.nixlore.dev> <491981.patch.71f94c224a0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491967#pullrequestreview-3823590316
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981#discussion_r2825770790
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/hardware/video/displaylink.nix b/nixos/modules/hardware/video/displaylink.nix
+> @@ -23,6 +23,16 @@ in
+>      boot.extraModulePackages = [ evdi ];
+>      boot.kernelModules = [ "evdi" ];
+>  
+> +    services.xserver.drivers = [
+> +      {
+> +        name = "displaylink";
+> +        # We configure the driver here instead of letting the xserver module do it.
+> +        ignore = true;
 
-LGTM. I run `nix build -L github:mulatta/nixpkgs/fix-nextflow#nixosTests.nextflow` and it went fine.
-
-I personally prefer a `/usr/bin/env -S bash`-based version because a) it's mandated by POSIX and I have yet to see a system that does not have `/usr/bin/env` (including docker containers) and b) maintainability of our patch is easier.
-
-
-EDIT: clarification about docker
-
-Reviewed-by: rollf <rollf@users.noreply.github.com>
+I'm happy to bikeshed on the name. E.g., "externallyConfigured", or something like that?
