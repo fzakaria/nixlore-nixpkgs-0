@@ -1,296 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] subversion: fix formatting
-Date: Thu, 19 Feb 2026 18:31:54 +0000
-Message-ID: <492203.patch.7cc1f8c1ef9a@nixpkgs.nixlore.dev>
-In-Reply-To: <492203@nixpkgs.nixlore.dev>
-References: <492203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz*: move CPPFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:33:38 +0000
+Message-ID: <492204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492203/commits/7cc1f8c1ef9a8cbf3642d5714565629b480d7b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492204
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/subversion/default.nix | 266 +++++++++---------
- 1 file changed, 132 insertions(+), 134 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index adf079a84f4b..5e0b96969a82 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -42,141 +42,139 @@ let
-       sha256,
-       extraPatches ? [ ],
-     }:
--    stdenv.mkDerivation (
--      rec {
--        inherit version;
--        pname = "subversion${lib.optionalString (!bdbSupport && perlBindings && pythonBindings) "-client"}";
--
--        src = fetchurl {
--          url = "mirror://apache/subversion/subversion-${version}.tar.bz2";
--          inherit sha256;
--        };
--
--        # Can't do separate $lib and $bin, as libs reference bins
--        outputs = [
--          "out"
--          "dev"
--          "man"
--        ];
--
--        nativeBuildInputs = [
--          autoconf
--          libtool
--          python3
--        ];
--
--        buildInputs = [
--          zlib
--          apr
--          aprutil
--          sqlite
--          openssl
--          lz4
--          utf8proc
--        ]
--        ++ lib.optional httpSupport serf
--        ++ lib.optionals pythonBindings [
--          python3
--          py3c
--        ]
--        ++ lib.optional perlBindings perl
--        ++ lib.optional saslSupport sasl;
--
--        patches = [ ./apr-1.patch ] ++ extraPatches;
--
--        # remove vendored swig-3 files as these will shadow the swig provided
--        # ones and result in compile errors
--        postPatch = ''
--          rm subversion/bindings/swig/proxy/{perlrun.swg,pyrun.swg,python.swg,rubydef.swg,rubyhead.swg,rubytracking.swg,runtime.swg,swigrun.swg}
--        '';
--
--        env = {
--          # We are hitting the following issue even with APR 1.6.x
--          # -> https://issues.apache.org/jira/browse/SVN-4813
--          # "-P" CPPFLAG is needed to build Python bindings and subversionClient
--          CPPFLAGS = toString [ "-P" ];
--        }
--        // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--          CXX = "clang++";
--          CC = "clang";
--          CPP = "clang -E";
--          CXXCPP = "clang++ -E";
--        };
--
--        preConfigure = ''
--          ./autogen.sh
--        '';
--
--        configureFlags = [
--          (lib.withFeature bdbSupport "berkeley-db")
--          (lib.withFeatureAs httpServer "apxs" "${apacheHttpd.dev}/bin/apxs")
--          (lib.withFeatureAs (pythonBindings || perlBindings) "swig" swig)
--          (lib.withFeatureAs saslSupport "sasl" sasl)
--          (lib.withFeatureAs httpSupport "serf" serf)
--          "--with-zlib=${zlib.dev}"
--          "--with-sqlite=${sqlite.dev}"
--          "--with-apr=${apr.dev}"
--          "--with-apr-util=${aprutil.dev}"
--        ]
--        ++ lib.optionals javahlBindings [
--          "--enable-javahl"
--          "--with-jdk=${jdk}"
--        ];
--
--        preBuild = ''
--          makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
--        '';
--
--        postInstall = ''
--          if test -n "$pythonBindings"; then
--              make swig-py swig_pydir=$(toPythonPath $out)/libsvn swig_pydir_extra=$(toPythonPath $out)/svn
--              make install-swig-py swig_pydir=$(toPythonPath $out)/libsvn swig_pydir_extra=$(toPythonPath $out)/svn
--          fi
--
--          if test -n "$perlBindings"; then
--              make swig-pl-lib
--              make install-swig-pl-lib
--              cd subversion/bindings/swig/perl/native
--              perl Makefile.PL PREFIX=$out
--              make install
--              cd -
--          fi
--
--          mkdir -p $out/share/bash-completion/completions
--          cp tools/client-side/bash_completion $out/share/bash-completion/completions/subversion
--
--          for f in $out/lib/*.la $out/lib/python*/site-packages/*/*.la; do
--            substituteInPlace $f \
--              --replace "${expat.dev}/lib" "${expat.out}/lib" \
--              --replace "${zlib.dev}/lib" "${zlib.out}/lib" \
--              --replace "${sqlite.dev}/lib" "${sqlite.out}/lib" \
--              --replace "${openssl.dev}/lib" "${lib.getLib openssl}/lib"
--          done
--        '';
--
--        inherit perlBindings pythonBindings;
--
--        enableParallelBuilding = true;
--        # Missing install dependencies:
--        # libtool:   error: error: relink 'libsvn_ra_serf-1.la' with the above command before installing it
--        # make: *** [build-outputs.mk:1316: install-serf-lib] Error 1
--        enableParallelInstalling = false;
--
--        nativeCheckInputs = [ python3 ];
--        doCheck = false; # fails 10 out of ~2300 tests
--
--        passthru.tests = { inherit (nixosTests) svnserve; };
--
--        meta = {
--          description = "Version control system intended to be a compelling replacement for CVS in the open source community";
--          license = lib.licenses.asl20;
--          homepage = "https://subversion.apache.org/";
--          mainProgram = "svn";
--          maintainers = with lib.maintainers; [ lovek323 ];
--          platforms = lib.platforms.linux ++ lib.platforms.darwin;
--        };
-+    stdenv.mkDerivation rec {
-+      inherit version;
-+      pname = "subversion${lib.optionalString (!bdbSupport && perlBindings && pythonBindings) "-client"}";
-+
-+      src = fetchurl {
-+        url = "mirror://apache/subversion/subversion-${version}.tar.bz2";
-+        inherit sha256;
-+      };
-+
-+      # Can't do separate $lib and $bin, as libs reference bins
-+      outputs = [
-+        "out"
-+        "dev"
-+        "man"
-+      ];
-+
-+      nativeBuildInputs = [
-+        autoconf
-+        libtool
-+        python3
-+      ];
-+
-+      buildInputs = [
-+        zlib
-+        apr
-+        aprutil
-+        sqlite
-+        openssl
-+        lz4
-+        utf8proc
-+      ]
-+      ++ lib.optional httpSupport serf
-+      ++ lib.optionals pythonBindings [
-+        python3
-+        py3c
-+      ]
-+      ++ lib.optional perlBindings perl
-+      ++ lib.optional saslSupport sasl;
-+
-+      patches = [ ./apr-1.patch ] ++ extraPatches;
-+
-+      # remove vendored swig-3 files as these will shadow the swig provided
-+      # ones and result in compile errors
-+      postPatch = ''
-+        rm subversion/bindings/swig/proxy/{perlrun.swg,pyrun.swg,python.swg,rubydef.swg,rubyhead.swg,rubytracking.swg,runtime.swg,swigrun.swg}
-+      '';
-+
-+      env = {
-+        # We are hitting the following issue even with APR 1.6.x
-+        # -> https://issues.apache.org/jira/browse/SVN-4813
-+        # "-P" CPPFLAG is needed to build Python bindings and subversionClient
-+        CPPFLAGS = toString [ "-P" ];
-       }
--    );
-+      // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+        CXX = "clang++";
-+        CC = "clang";
-+        CPP = "clang -E";
-+        CXXCPP = "clang++ -E";
-+      };
-+
-+      preConfigure = ''
-+        ./autogen.sh
-+      '';
-+
-+      configureFlags = [
-+        (lib.withFeature bdbSupport "berkeley-db")
-+        (lib.withFeatureAs httpServer "apxs" "${apacheHttpd.dev}/bin/apxs")
-+        (lib.withFeatureAs (pythonBindings || perlBindings) "swig" swig)
-+        (lib.withFeatureAs saslSupport "sasl" sasl)
-+        (lib.withFeatureAs httpSupport "serf" serf)
-+        "--with-zlib=${zlib.dev}"
-+        "--with-sqlite=${sqlite.dev}"
-+        "--with-apr=${apr.dev}"
-+        "--with-apr-util=${aprutil.dev}"
-+      ]
-+      ++ lib.optionals javahlBindings [
-+        "--enable-javahl"
-+        "--with-jdk=${jdk}"
-+      ];
-+
-+      preBuild = ''
-+        makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
-+      '';
-+
-+      postInstall = ''
-+        if test -n "$pythonBindings"; then
-+            make swig-py swig_pydir=$(toPythonPath $out)/libsvn swig_pydir_extra=$(toPythonPath $out)/svn
-+            make install-swig-py swig_pydir=$(toPythonPath $out)/libsvn swig_pydir_extra=$(toPythonPath $out)/svn
-+        fi
-+
-+        if test -n "$perlBindings"; then
-+            make swig-pl-lib
-+            make install-swig-pl-lib
-+            cd subversion/bindings/swig/perl/native
-+            perl Makefile.PL PREFIX=$out
-+            make install
-+            cd -
-+        fi
-+
-+        mkdir -p $out/share/bash-completion/completions
-+        cp tools/client-side/bash_completion $out/share/bash-completion/completions/subversion
-+
-+        for f in $out/lib/*.la $out/lib/python*/site-packages/*/*.la; do
-+          substituteInPlace $f \
-+            --replace "${expat.dev}/lib" "${expat.out}/lib" \
-+            --replace "${zlib.dev}/lib" "${zlib.out}/lib" \
-+            --replace "${sqlite.dev}/lib" "${sqlite.out}/lib" \
-+            --replace "${openssl.dev}/lib" "${lib.getLib openssl}/lib"
-+        done
-+      '';
-+
-+      inherit perlBindings pythonBindings;
-+
-+      enableParallelBuilding = true;
-+      # Missing install dependencies:
-+      # libtool:   error: error: relink 'libsvn_ra_serf-1.la' with the above command before installing it
-+      # make: *** [build-outputs.mk:1316: install-serf-lib] Error 1
-+      enableParallelInstalling = false;
-+
-+      nativeCheckInputs = [ python3 ];
-+      doCheck = false; # fails 10 out of ~2300 tests
-+
-+      passthru.tests = { inherit (nixosTests) svnserve; };
-+
-+      meta = {
-+        description = "Version control system intended to be a compelling replacement for CVS in the open source community";
-+        license = lib.licenses.asl20;
-+        homepage = "https://subversion.apache.org/";
-+        mainProgram = "svn";
-+        maintainers = with lib.maintainers; [ lovek323 ];
-+        platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+      };
-+    };
- 
- in
- {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492204
+base-commit: 213d86cb545950abb0ea24b7283c9309b920abf0
