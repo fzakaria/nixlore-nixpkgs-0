@@ -1,50 +1,41 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3-volume: 3.9.0 -> 4.0.0
-Date: Thu, 19 Feb 2026 21:23:42 +0000
-Message-ID: <492251@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] signal-desktop-bin(aarch64-linux): 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 21:23:43 +0000
+Message-ID: <492250.patch.2afbdcfea035@nixpkgs.nixlore.dev>
+In-Reply-To: <492250@nixpkgs.nixlore.dev>
+References: <492250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492251
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492250/commits/2afbdcfea035a7cf3737c8ef7f6df36780e8a1dd
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hastinbe/i3-volume/compare/v3.9.0...v4.0.0
-
-Resolves: https://github.com/NixOS/nixpkgs/issues/492241
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5da14019fe1fc8335f18b8820ab3287d08b983bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492251
-base-commit: c747386e51f427bdb3e8150d66a0e02595209816
+ .../si/signal-desktop-bin/signal-desktop-aarch64.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
+index 24bb7dece09d..9a8ff69c487b 100644
+--- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
++++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
+@@ -1,7 +1,7 @@
+ { callPackage, commandLineArgs }:
+ callPackage ./generic.nix { inherit commandLineArgs; } {
+   pname = "signal-desktop-bin";
+-  version = "7.89.0";
++  version = "7.90.0";
+ 
+   libdir = "usr/lib64/signal-desktop";
+   bindir = "usr/bin";
+@@ -10,6 +10,6 @@ callPackage ./generic.nix { inherit commandLineArgs; } {
+     bsdtar -xf $downloadedFile -C "$out"
+   '';
+ 
+-  url = "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/10118373-signal-desktop/signal-desktop-7.89.0-1.fc42.aarch64.rpm";
+-  hash = "sha256-cqGdY5CEWK5T04Pa9ZAyOqmlsO476vGXkos6gdWahcU=";
++  url = "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/10149422-signal-desktop/signal-desktop-7.90.0-1.fc42.aarch64.rpm";
++  hash = "sha256-+6aIB/UF7oZ7I4MtDsYCOhQxiaTpIyXGZ5WLdJto7Us=";
+ }
