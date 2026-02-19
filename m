@@ -1,52 +1,52 @@
 From: "Romain Paquet" <rpqt@rpqt.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] ocamlPackages.yocaml_runtime: init at 3.0.0
-Date: Thu, 19 Feb 2026 14:21:05 +0000
-Message-ID: <492114.patch.1850d073cf93@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] ocamlPackages.yocaml_unix: init at 3.0.0
+Date: Thu, 19 Feb 2026 14:21:06 +0000
+Message-ID: <492114.patch.90f1c230bafa@nixpkgs.nixlore.dev>
 In-Reply-To: <492114@nixpkgs.nixlore.dev>
 References: <492114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114/commits/1850d073cf934c77bfa21ea06952001da6e17a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114/commits/90f1c230bafa00fd8eacbd5dc77cf3899648f65a
 X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/yocaml/runtime.nix          | 37 +++++++++++++++++++
+ .../development/ocaml-modules/yocaml/unix.nix | 37 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/yocaml/runtime.nix
+ create mode 100644 pkgs/development/ocaml-modules/yocaml/unix.nix
 
-diff --git a/pkgs/development/ocaml-modules/yocaml/runtime.nix b/pkgs/development/ocaml-modules/yocaml/runtime.nix
+diff --git a/pkgs/development/ocaml-modules/yocaml/unix.nix b/pkgs/development/ocaml-modules/yocaml/unix.nix
 new file mode 100644
-index 000000000000..5f32b419ea0e
+index 000000000000..82e73d37910a
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/yocaml/runtime.nix
++++ b/pkgs/development/ocaml-modules/yocaml/unix.nix
 @@ -0,0 +1,37 @@
 +{
 +  buildDunePackage,
-+  yocaml,
 +  mdx,
-+  fmt,
-+  digestif,
++  httpcats,
++  yocaml,
++  yocaml_runtime,
 +  logs,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "yocaml_runtime";
++  pname = "yocaml_unix";
++
 +  inherit (yocaml)
-+    src
 +    version
++    src
 +    ;
 +
 +  minimalOCamlVersion = "5.1.1";
 +
 +  propagatedBuildInputs = [
-+    digestif
-+    fmt
-+    logs
++    httpcats
 +    yocaml
++    yocaml_runtime
 +  ];
 +
 +  doCheck = true;
@@ -58,18 +58,18 @@ index 000000000000..5f32b419ea0e
 +  ];
 +
 +  meta = yocaml.meta // {
-+    description = "Tool for describing runtimes (using Logs and Digestif)";
++    description = "The Unix runtime for YOCaml";
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index fca717894d0e..76e5989fe75a 100644
+index 76e5989fe75a..25ce47137330 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2253,6 +2253,8 @@ let
+@@ -2255,6 +2255,8 @@ let
  
-         yocaml = callPackage ../development/ocaml-modules/yocaml { };
+         yocaml_runtime = callPackage ../development/ocaml-modules/yocaml/runtime.nix { };
  
-+        yocaml_runtime = callPackage ../development/ocaml-modules/yocaml/runtime.nix { };
++        yocaml_unix = callPackage ../development/ocaml-modules/yocaml/unix.nix { };
 +
          yojson = callPackage ../development/ocaml-modules/yojson { };
  
