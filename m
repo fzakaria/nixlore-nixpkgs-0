@@ -1,65 +1,55 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] apko: 0.30.27 -> 0.30.31
-Date: Thu, 19 Feb 2026 11:49:31 +0000
-Message-ID: <492071.patch.77ad01da7285@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] apko: 0.30.31 -> 0.30.34
+Date: Thu, 19 Feb 2026 11:49:32 +0000
+Message-ID: <492071.patch.faee83bdd50e@nixpkgs.nixlore.dev>
 In-Reply-To: <492071@nixpkgs.nixlore.dev>
 References: <492071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492071/commits/77ad01da72857eb0725bcaeb9b21aa3af0232218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492071/commits/faee83bdd50e628934fc11f07afe0cf77d80cef7
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chainguard-dev/apko/releases/tag/v0.30.31
-https://github.com/chainguard-dev/apko/releases/tag/v0.30.30
-https://github.com/chainguard-dev/apko/releases/tag/v0.30.29
-https://github.com/chainguard-dev/apko/releases/tag/v0.30.28
+https://github.com/chainguard-dev/apko/releases/tag/v0.30.32
 
-diff: https://github.com/chainguard-dev/apko/compare/v0.30.27...v0.30.31
-(cherry picked from commit 708b47e9f3fe49490aed11d86f89a7c62f32916c)
+https://github.com/chainguard-dev/apko/releases/tag/v0.30.33
+
+https://github.com/chainguard-dev/apko/releases/tag/v0.30.34
+
+diff: https://github.com/chainguard-dev/apko/compare/v0.30.31...v0.30.34
+(cherry picked from commit c00fe4838ac0030bef811b6400ec4b3361240013)
 ---
- pkgs/by-name/ap/apko/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ap/apko/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index c4c83a74d3f1..5bc0e2d4c6b6 100644
+index 5bc0e2d4c6b6..f8065398b1f5 100644
 --- a/pkgs/by-name/ap/apko/package.nix
 +++ b/pkgs/by-name/ap/apko/package.nix
 @@ -11,13 +11,13 @@
  
  buildGoModule (finalAttrs: {
    pname = "apko";
--  version = "0.30.27";
-+  version = "0.30.31";
+-  version = "0.30.31";
++  version = "0.30.34";
  
    src = fetchFromGitHub {
      owner = "chainguard-dev";
      repo = "apko";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-lter7nuNM62J1+unCgnkG7pU6lvNK3LjXS6FaW8NDjY=";
-+    hash = "sha256-/XxG6UadYaeeusgH53NVFjuEriUxkf5A9h2wGdps0NQ=";
+-    hash = "sha256-/XxG6UadYaeeusgH53NVFjuEriUxkf5A9h2wGdps0NQ=";
++    hash = "sha256-kKYjy3Z5Irel+P2B2Ri6hyPJZ+UuWg7vJypOSN0Rdqw=";
      # populate values that require us to use git. By doing this in postFetch we
      # can delete .git afterwards and maintain better reproducibility of the src.
      leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-1VKvW34w88Xc5/2h3WrutZK1ziGaLLgwf9bTSSIDF/A=";
-+  vendorHash = "sha256-+rgkyTmuD3OMil5vO9xDcAvNl19JfvqPz3zotDiGPCU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -60,8 +60,8 @@ buildGoModule (finalAttrs: {
-   '';
+@@ -61,7 +61,7 @@ buildGoModule (finalAttrs: {
  
    checkFlags = [
--    # requires networking (apk.chainreg.biz)
--    "-skip=TestInitDB_ChainguardDiscovery"
-+    # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
-+    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage"
+     # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
+-    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage"
++    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover"
    ];
  
    postInstall =
