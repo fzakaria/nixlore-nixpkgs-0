@@ -1,29 +1,29 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocqPackages.mathcomp-bigenough: init at 1.0.4
-Date: Thu, 19 Feb 2026 12:00:08 +0000
-Message-ID: <492074.patch.6d859f6a8a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocqPackages.mathcomp-finmap: init at 2.2.2
+Date: Thu, 19 Feb 2026 12:00:09 +0000
+Message-ID: <492074.patch.0344418644b3@nixpkgs.nixlore.dev>
 In-Reply-To: <492074@nixpkgs.nixlore.dev>
 References: <492074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492074/commits/6d859f6a8a1485030d79d11582b45fc5337bfddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492074/commits/0344418644b3b5e1507e93f0e61dbbbfbd7f6aa6
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mathcomp-bigenough/default.nix            | 68 +++++++++++--------
- .../mathcomp-bigenough/default.nix            | 37 ++++++++++
- pkgs/top-level/rocq-packages.nix              |  1 +
- 3 files changed, 77 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/rocq-modules/mathcomp-bigenough/default.nix
+ .../coq-modules/mathcomp-finmap/default.nix   | 124 ++++++++++--------
+ .../rocq-modules/mathcomp-finmap/default.nix  |  45 +++++++
+ pkgs/top-level/rocq-packages.nix              |   1 +
+ 3 files changed, 113 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-finmap/default.nix
 
-diff --git a/pkgs/development/coq-modules/mathcomp-bigenough/default.nix b/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
-index 0d890af79364..15bf8d24756d 100644
---- a/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
-@@ -6,37 +6,47 @@
+diff --git a/pkgs/development/coq-modules/mathcomp-finmap/default.nix b/pkgs/development/coq-modules/mathcomp-finmap/default.nix
+index 3aab002a5897..9c6b4b2bd49f 100644
+--- a/pkgs/development/coq-modules/mathcomp-finmap/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-finmap/default.nix
+@@ -6,64 +6,74 @@
    version ? null,
  }:
  
@@ -35,77 +35,132 @@ index 0d890af79364..15bf8d24756d 100644
 -    "coq"
 -    "mathcomp"
 -  ];
--  pname = "bigenough";
+-  pname = "finmap";
 -  owner = "math-comp";
+-  inherit version;
+-  defaultVersion =
+-    let
+-      case = coq: mc: out: {
+-        cases = [
+-          coq
+-          mc
+-        ];
+-        inherit out;
+-      };
+-    in
+-    with lib.versions;
+-    lib.switch
+-      [ coq.coq-version mathcomp-boot.version ]
+-      [
+-        (case (range "8.20" "9.1") (range "2.3" "2.5") "2.2.2")
+-        (case (range "8.20" "9.1") (range "2.3" "2.4") "2.2.0")
+-        (case (range "8.16" "9.0") (range "2.0" "2.3") "2.1.0")
+-        (case (range "8.16" "8.18") (range "2.0" "2.1") "2.0.0")
+-        (case (range "8.13" "8.20") (range "1.12" "1.19") "1.5.2")
+-        (case (isGe "8.10") (range "1.11" "1.17") "1.5.1")
+-        (case (range "8.7" "8.11") "1.11.0" "1.5.0")
+-        (case (isEq "8.11") (range "1.8" "1.10") "1.4.0+coq-8.11")
+-        (case (range "8.7" "8.11.0") (range "1.8" "1.10") "1.4.0")
+-        (case (range "8.7" "8.11.0") (range "1.8" "1.10") "1.3.4")
+-        (case (range "8.7" "8.9") "1.7.0" "1.1.0")
+-        (case (range "8.6" "8.7") (range "1.6.1" "1.7") "1.0.0")
+-      ]
+-      null;
+-  release = {
+-    "2.2.2".sha256 = "sha256-G5fSdx4MhOXtQ2H8lpyK5FuIbWAZNc7vRL3hcYmGA2o=";
+-    "2.2.0".sha256 = "sha256-oDQEZOutrJxmN8FvzovUIhqw0mwc8Ej7thrieJrW8BY=";
+-    "2.1.0".sha256 = "sha256-gh0cnhdVDyo+D5zdtxLc10kGKQLQ3ITzHnMC45mCtpY=";
+-    "2.0.0".sha256 = "sha256-0Wr1ZUYVuZH74vawO4EZlZ+K3kq+s1xEz/BfzyKj+wk=";
+-    "1.5.2".sha256 = "sha256-0KmmSjc2AlUo6BKr9RZ4FjL9wlGISlTGU0X1Eu7l4sw=";
+-    "1.5.1".sha256 = "0ryfml4pf1dfya16d8ma80favasmrygvspvb923n06kfw9v986j7";
+-    "1.5.0".sha256 = "0vx9n1fi23592b3hv5p5ycy7mxc8qh1y5q05aksfwbzkk5zjkwnq";
+-    "1.4.1".sha256 = "0kx4nx24dml1igk0w0qijmw221r5bgxhwhl5qicnxp7ab3c35s8p";
+-    "1.4.0+coq-8.11".sha256 = "1fd00ihyx0kzq5fblh9vr8s5mr1kg7p6pk11c4gr8svl1n69ppmb";
+-    "1.4.0".sha256 = "0mp82mcmrs424ff1vj3cvd8353r9vcap027h3p0iprr1vkkwjbzd";
+-    "1.3.4".sha256 = "0f5a62ljhixy5d7gsnwd66gf054l26k3m79fb8nz40i2mgp6l9ii";
+-    "1.2.1".sha256 = "0jryb5dq8js3imbmwrxignlk5zh8gwfb1wr4b1s7jbwz410vp7zf";
+-    "1.1.0".sha256 = "05df59v3na8jhpsfp7hq3niam6asgcaipg2wngnzxzqnl86srp2a";
+-    "1.0.0".sha256 = "0sah7k9qm8sw17cgd02f0x84hki8vj8kdz7h15i7rmz08rj0whpa";
+-  };
 +    namePrefix = [
 +      "coq"
 +      "mathcomp"
 +    ];
-+    pname = "bigenough";
++    pname = "finmap";
 +    owner = "math-comp";
- 
--  release = {
--    "1.0.0".sha256 = "10g0gp3hk7wri7lijkrqna263346wwf6a3hbd4qr9gn8hmsx70wg";
--    "1.0.1".sha256 = "sha256:02f4dv4rz72liciwxb2k7acwx6lgqz4381mqyq5854p3nbyn06aw";
--    "1.0.2".sha256 = "sha256-fJ/5xr91VtvpIoaFwb3PlnKl6UHG6GEeBRVGZrVLMU0=";
--    "1.0.3".sha256 = "sha256-9ObUoaavnninL72r5iqkLz7lJBpcKXXi8LXKGhgx/N4=";
--  };
--  inherit version;
--  defaultVersion =
--    let
--      case = case: out: { inherit case out; };
--    in
--    with lib.versions;
--    lib.switch coq.coq-version [
--      (case (range "8.10" "9.1") "1.0.3")
--      (case (range "8.10" "9.1") "1.0.2")
--      (case (range "8.5" "8.14") "1.0.0")
--    ] null;
-+    release = {
-+      "1.0.0".sha256 = "10g0gp3hk7wri7lijkrqna263346wwf6a3hbd4qr9gn8hmsx70wg";
-+      "1.0.1".sha256 = "sha256:02f4dv4rz72liciwxb2k7acwx6lgqz4381mqyq5854p3nbyn06aw";
-+      "1.0.2".sha256 = "sha256-fJ/5xr91VtvpIoaFwb3PlnKl6UHG6GEeBRVGZrVLMU0=";
-+      "1.0.3".sha256 = "sha256-9ObUoaavnninL72r5iqkLz7lJBpcKXXi8LXKGhgx/N4=";
-+    };
 +    inherit version;
 +    defaultVersion =
 +      let
-+        case = case: out: { inherit case out; };
++        case = coq: mc: out: {
++          cases = [
++            coq
++            mc
++          ];
++          inherit out;
++        };
 +      in
 +      with lib.versions;
-+      lib.switch coq.coq-version [
-+        (case (range "8.10" "9.1") "1.0.3")
-+        (case (range "8.10" "9.1") "1.0.2")
-+        (case (range "8.5" "8.14") "1.0.0")
-+      ] null;
++      lib.switch
++        [ coq.coq-version mathcomp-boot.version ]
++        [
++          (case (range "8.20" "9.1") (range "2.3" "2.5") "2.2.2")
++          (case (range "8.20" "9.1") (range "2.3" "2.4") "2.2.0")
++          (case (range "8.16" "9.0") (range "2.0" "2.3") "2.1.0")
++          (case (range "8.16" "8.18") (range "2.0" "2.1") "2.0.0")
++          (case (range "8.13" "8.20") (range "1.12" "1.19") "1.5.2")
++          (case (isGe "8.10") (range "1.11" "1.17") "1.5.1")
++          (case (range "8.7" "8.11") "1.11.0" "1.5.0")
++          (case (isEq "8.11") (range "1.8" "1.10") "1.4.0+coq-8.11")
++          (case (range "8.7" "8.11.0") (range "1.8" "1.10") "1.4.0")
++          (case (range "8.7" "8.11.0") (range "1.8" "1.10") "1.3.4")
++          (case (range "8.7" "8.9") "1.7.0" "1.1.0")
++          (case (range "8.6" "8.7") (range "1.6.1" "1.7") "1.0.0")
++        ]
++        null;
++    release = {
++      "2.2.2".sha256 = "sha256-G5fSdx4MhOXtQ2H8lpyK5FuIbWAZNc7vRL3hcYmGA2o=";
++      "2.2.0".sha256 = "sha256-oDQEZOutrJxmN8FvzovUIhqw0mwc8Ej7thrieJrW8BY=";
++      "2.1.0".sha256 = "sha256-gh0cnhdVDyo+D5zdtxLc10kGKQLQ3ITzHnMC45mCtpY=";
++      "2.0.0".sha256 = "sha256-0Wr1ZUYVuZH74vawO4EZlZ+K3kq+s1xEz/BfzyKj+wk=";
++      "1.5.2".sha256 = "sha256-0KmmSjc2AlUo6BKr9RZ4FjL9wlGISlTGU0X1Eu7l4sw=";
++      "1.5.1".sha256 = "0ryfml4pf1dfya16d8ma80favasmrygvspvb923n06kfw9v986j7";
++      "1.5.0".sha256 = "0vx9n1fi23592b3hv5p5ycy7mxc8qh1y5q05aksfwbzkk5zjkwnq";
++      "1.4.1".sha256 = "0kx4nx24dml1igk0w0qijmw221r5bgxhwhl5qicnxp7ab3c35s8p";
++      "1.4.0+coq-8.11".sha256 = "1fd00ihyx0kzq5fblh9vr8s5mr1kg7p6pk11c4gr8svl1n69ppmb";
++      "1.4.0".sha256 = "0mp82mcmrs424ff1vj3cvd8353r9vcap027h3p0iprr1vkkwjbzd";
++      "1.3.4".sha256 = "0f5a62ljhixy5d7gsnwd66gf054l26k3m79fb8nz40i2mgp6l9ii";
++      "1.2.1".sha256 = "0jryb5dq8js3imbmwrxignlk5zh8gwfb1wr4b1s7jbwz410vp7zf";
++      "1.1.0".sha256 = "05df59v3na8jhpsfp7hq3niam6asgcaipg2wngnzxzqnl86srp2a";
++      "1.0.0".sha256 = "0sah7k9qm8sw17cgd02f0x84hki8vj8kdz7h15i7rmz08rj0whpa";
++    };
  
 -  propagatedBuildInputs = [ mathcomp-boot ];
 +    propagatedBuildInputs = [ mathcomp-boot ];
  
 -  meta = {
--    description = "Small library to do epsilon - N reasonning";
+-    description = "Finset and finmap library";
 -    license = lib.licenses.cecill-b;
 +    meta = {
-+      description = "Small library to do epsilon - N reasonning";
++      description = "Finset and finmap library";
 +      license = lib.licenses.cecill-b;
 +    };
    };
 -}
 +in
-+# this is just a wrapper for rocqPackages.mathcomp-bigenough for Rocq >= 9.0
-+if coq.rocqPackages ? mathcomp-bigenough then
-+  coq.rocqPackages.mathcomp-bigenough.override {
++# this is just a wrapper for rocqPackages.mathcomp-finmap for Rocq >= 9.0
++if coq.rocqPackages ? mathcomp-finmap then
++  coq.rocqPackages.mathcomp-finmap.override {
 +    inherit version mathcomp-boot;
 +    inherit (coq.rocqPackages) rocq-core;
 +  }
 +else
 +  derivation
-diff --git a/pkgs/development/rocq-modules/mathcomp-bigenough/default.nix b/pkgs/development/rocq-modules/mathcomp-bigenough/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-finmap/default.nix b/pkgs/development/rocq-modules/mathcomp-finmap/default.nix
 new file mode 100644
-index 000000000000..2643fdda7456
+index 000000000000..5fd9b61f82e4
 --- /dev/null
-+++ b/pkgs/development/rocq-modules/mathcomp-bigenough/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/rocq-modules/mathcomp-finmap/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  rocq-core,
 +  mkRocqDerivation,
@@ -120,38 +175,46 @@ index 000000000000..2643fdda7456
 +    "rocq-core"
 +    "mathcomp"
 +  ];
-+  pname = "bigenough";
++  pname = "finmap";
 +  owner = "math-comp";
-+
-+  release = {
-+    "1.0.4".sha256 = "sha256-cwfDCEFSXWnqV5aIrhTviUti0CXNwmFe6zVbqlD2iZw=";
-+  };
 +  inherit version;
 +  defaultVersion =
 +    let
-+      case = case: out: { inherit case out; };
++      case = rocq: mc: out: {
++        cases = [
++          rocq
++          mc
++        ];
++        inherit out;
++      };
 +    in
 +    with lib.versions;
-+    lib.switch rocq-core.rocq-version [
-+      (case (range "9.0" "9.1") "1.0.4")
-+    ] null;
++    lib.switch
++      [ rocq-core.rocq-version mathcomp-boot.version ]
++      [
++        (case (range "9.0" "9.1") (range "2.3" "2.5") "2.2.2")
++      ]
++      null;
++  release = {
++    "2.2.2".sha256 = "sha256-G5fSdx4MhOXtQ2H8lpyK5FuIbWAZNc7vRL3hcYmGA2o=";
++  };
 +
 +  propagatedBuildInputs = [ mathcomp-boot ];
 +
 +  meta = {
-+    description = "Small library to do epsilon - N reasonning";
++    description = "Finset and finmap library";
 +    license = lib.licenses.cecill-b;
 +  };
 +}
 diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
-index 0ce9d5f897de..9ce17a5314c1 100644
+index 9ce17a5314c1..53f5720c53d9 100644
 --- a/pkgs/top-level/rocq-packages.nix
 +++ b/pkgs/top-level/rocq-packages.nix
-@@ -46,6 +46,7 @@ let
-       mathcomp-solvable = self.mathcomp.solvable;
+@@ -47,6 +47,7 @@ let
        mathcomp-field = self.mathcomp.field;
        mathcomp-character = self.mathcomp.character;
-+      mathcomp-bigenough = callPackage ../development/rocq-modules/mathcomp-bigenough { };
+       mathcomp-bigenough = callPackage ../development/rocq-modules/mathcomp-bigenough { };
++      mathcomp-finmap = callPackage ../development/rocq-modules/mathcomp-finmap { };
        parseque = callPackage ../development/rocq-modules/parseque { };
        relation-algebra = callPackage ../development/rocq-modules/relation-algebra { };
        rocq-elpi = callPackage ../development/rocq-modules/rocq-elpi { };
