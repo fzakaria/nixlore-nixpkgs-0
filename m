@@ -1,21 +1,15 @@
-From: "dtvillafana" <dtvillafana@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ansible-language-server: init at 1.2.4
-Date: Thu, 19 Feb 2026 21:51:30 +0000
-Message-ID: <491443.c3930329613@nixpkgs.nixlore.dev>
-In-Reply-To: <491443@nixpkgs.nixlore.dev>
-References: <491443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-02-03 -> 0.0.27-unstable-2026-02-16
+Date: Thu, 19 Feb 2026 21:57:52 +0000
+Message-ID: <491478.merged.1771538272@nixpkgs.nixlore.dev>
+In-Reply-To: <491478@nixpkgs.nixlore.dev>
+References: <491478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491443#issuecomment-3930329613
-X-GitHub-Login: dtvillafana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491478
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-following these instructions:
-https://nixos.org/manual/nixpkgs/unstable/#javascript-yarnBerry-missing-hashes
-https://nixos.org/manual/nixpkgs/stable/#javascript-yarn-v3-v4
-
-And the helpful review from @pyrox0 
-
-I think we're in better shape
+Merged into master as 03bb9fd3e3d1ef309829f99007a836bcc3ba1fe6.
