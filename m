@@ -1,17 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stb: 0-unstable-2023-01-29 -> 0-unstable-2025-10-26
-Date: Thu, 19 Feb 2026 09:08:12 +0000
-Message-ID: <491159.c3925777344@nixpkgs.nixlore.dev>
-In-Reply-To: <491159@nixpkgs.nixlore.dev>
-References: <491159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode 1.109.2 -> 1.109.4
+Date: Thu, 19 Feb 2026 10:10:51 +0000
+Message-ID: <491445.r3824706462@nixpkgs.nixlore.dev>
+In-Reply-To: <491445@nixpkgs.nixlore.dev>
+References: <491445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491159#issuecomment-3925777344
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491445#pullrequestreview-3824706462
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For someone who is interested to make projects using old image_resize compatible with image_resize2, I found that in an older version of `timg`, I had written some adapter functions for the resize version. Maybe the leftover projects can be patched with similar adapter function(s) ?
-https://github.com/hzeller/timg/blob/52d47bb2346beb6d371173823f9b6474e6ea30f1/src/stb-image-source.cc#L38-L61
-(though I think that should be done in separate PRs)
+Approved.
+
+I am incompetent to review the changes to the update script, but I have tested the new VS Code version and it works fine (on x86-64_linux) and fixes the issue of Copilot-Chat having become incompatible with the current version of VS Code since #489906.
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
