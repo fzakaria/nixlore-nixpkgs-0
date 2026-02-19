@@ -1,38 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "rpqt" <rpqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.6.4 -> 12.7.0
-Date: Thu, 19 Feb 2026 21:41:16 +0000
-Message-ID: <492254.c3930278324@nixpkgs.nixlore.dev>
-In-Reply-To: <492254@nixpkgs.nixlore.dev>
-References: <492254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ocamlPackages.yocaml*: init at 3.0.0
+Date: Thu, 19 Feb 2026 21:41:53 +0000
+Message-ID: <492114.rc2830302206@nixpkgs.nixlore.dev>
+In-Reply-To: <492114.rc2828510535@nixpkgs.nixlore.dev>
+References: <492114@nixpkgs.nixlore.dev> <492114.rc2828510535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492254#issuecomment-3930278324
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114#discussion_r2830302206
+X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/yocaml/default.nix b/pkgs/development/ocaml-modules/yocaml/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  minimalOCamlVersion = "5.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xhtmlboi";
+> +    repo = "yocaml";
+> +    tag = "v" + finalAttrs.version;
+> +    hash = "sha256-wuKPv9bFV2DEV5KwfZxnYavtqaCs8OO/iKI2F3qF+4w=";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492254 --additional-package forgejo-runner.tests`
-Commit: `2d7456bb562619e6df826ca961514a74d02aeecf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- forgejo-runner
-- forgejo-runner.tests.latest
-- forgejo-runner.tests.lts
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- forgejo-runner
-- forgejo-runner.tests.latest
-- forgejo-runner.tests.lts
+Sorry I forgot to update it after changing the version. I'll use the release tarball.
