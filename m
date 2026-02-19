@@ -1,85 +1,48 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "Assistant" <Assistant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3-volume: 3.9.0 -> 4.0.0
-Date: Thu, 19 Feb 2026 22:10:51 +0000
-Message-ID: <492270.patch.d5f634fcdeef@nixpkgs.nixlore.dev>
-In-Reply-To: <492270@nixpkgs.nixlore.dev>
-References: <492270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncplay: 1.7.4 -> 1.7.5
+Date: Thu, 19 Feb 2026 22:11:30 +0000
+Message-ID: <492271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492270/commits/d5f634fcdeef73ba0ec474abc8806cf67b799bbd
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492271
+X-GitHub-Login: Assistant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hastinbe/i3-volume/compare/v3.9.0...v4.0.0
-Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
----
- pkgs/by-name/i3/i3-volume/package.nix | 32 ++++++++++++++++++++++-----
- 1 file changed, 26 insertions(+), 6 deletions(-)
+[Release](https://github.com/Syncplay/syncplay/releases/tag/v1.7.5)
 
-diff --git a/pkgs/by-name/i3/i3-volume/package.nix b/pkgs/by-name/i3/i3-volume/package.nix
-index 281a1d505f4e..030e0d5ce517 100644
---- a/pkgs/by-name/i3/i3-volume/package.nix
-+++ b/pkgs/by-name/i3/i3-volume/package.nix
-@@ -3,9 +3,14 @@
-   stdenv,
-   fetchFromGitHub,
-   gitUpdater,
--  coreutils,
--  bash,
-+  makeWrapper,
-   gawk,
-+  bc,
-+  jq,
-+  wireplumber,
-+  pipewire,
-+  coreutils,
-+  gnugrep,
-   libpulseaudio,
-   alsa-lib,
-   libnotify,
-@@ -13,15 +18,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "i3-volume";
--  version = "3.9.0";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "hastinbe";
-     repo = "i3-volume";
-     rev = "v${version}";
--    hash = "sha256-vmyfEXJ/5TRWIJQCblYcy8owI03F+ARNAEd0ni5ublM=";
-+    hash = "sha256-IuJK03qW/WIK1K2gWJu3V1mVJM1wJx4IAcNKUBxtXf0=";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   buildInputs = [
-     libpulseaudio
-     alsa-lib
-@@ -35,8 +42,21 @@ stdenv.mkDerivation rec {
- 
-     install -Dm755 volume $out/bin/i3-volume
-     mkdir -p $out/share/doc/i3-volume/
--    cp -a i3volume-alsa.conf $out/share/doc/i3-volume/i3volume-alsa.conf
--    cp -a i3volume-pulseaudio.conf $out/share/doc/i3-volume/i3volume-pulseaudio.conf
-+    cp -a lib $out/bin/lib
-+    cp -a example.conf $out/share/doc/i3-volume/example.conf
-+
-+    wrapProgram "$out/bin/i3-volume" \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          gawk
-+          bc
-+          jq
-+          wireplumber
-+          pipewire
-+          coreutils
-+          gnugrep
-+        ]
-+      }
- 
-     runHook postInstall
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492271
+base-commit: 8325ecbf97a5cf645fd71ae393ed015d72f9483e
