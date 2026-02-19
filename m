@@ -1,35 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/50] python3Packages.weasyprint: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 21:40:47 +0000
-Message-ID: <492257.patch.eb51358653ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/50] python3Packages.xgrammar: move env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 21:40:48 +0000
+Message-ID: <492257.patch.ce2a8de138f3@nixpkgs.nixlore.dev>
 In-Reply-To: <492257@nixpkgs.nixlore.dev>
 References: <492257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257/commits/eb51358653cab3bb9721ed9977977823b88232aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257/commits/ce2a8de138f3798593c5c88eef506afaf45f242b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xgrammar/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index bf076964b914..40c26569dc1d 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -103,10 +103,10 @@ buildPythonPackage (finalAttrs: {
-     "test_text_stroke"
+diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
+index fb44ff711e69..adced646dc38 100644
+--- a/pkgs/development/python-modules/xgrammar/default.nix
++++ b/pkgs/development/python-modules/xgrammar/default.nix
+@@ -70,10 +70,12 @@ buildPythonPackage rec {
+     writableTmpDirAsHomeHook
    ];
  
--  FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
-+  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+-  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux (toString [
+-    # xgrammar hardcodes -flto=auto while using static linking, which can cause linker errors without this additional flag.
+-    "-ffat-lto-objects"
+-  ]);
++  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    NIX_CFLAGS_COMPILE = toString [
++      # xgrammar hardcodes -flto=auto while using static linking, which can cause linker errors without this additional flag.
++      "-ffat-lto-objects"
++    ];
++  };
  
-   # Set env variable explicitly for Darwin, but allow overriding when invoking directly
--  makeWrapperArgs = [ "--set-default FONTCONFIG_FILE ${finalAttrs.FONTCONFIG_FILE}" ];
-+  makeWrapperArgs = [ "--set-default FONTCONFIG_FILE ${finalAttrs.env.FONTCONFIG_FILE}" ];
- 
-   pythonImportsCheck = [ "weasyprint" ];
- 
+   disabledTests = [
+     # You are trying to access a gated repo.
