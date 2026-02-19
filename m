@@ -1,19 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tests.*: extend the existing `config`
+Subject: Re: [PATCH 00/13] treewide: move NIX_CFLAGS_LINK vars into env for structuredAttrs
 Date: Thu, 19 Feb 2026 17:23:39 +0000
-Message-ID: <492152.r3827321108@nixpkgs.nixlore.dev>
-In-Reply-To: <492152@nixpkgs.nixlore.dev>
-References: <492152@nixpkgs.nixlore.dev>
+Message-ID: <492176.c3928689855@nixpkgs.nixlore.dev>
+In-Reply-To: <492176@nixpkgs.nixlore.dev>
+References: <492176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492152#pullrequestreview-3827321108
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492176#issuecomment-3928689855
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-An improvement to what we had before, in the long term, we should think of a different way than this. There is also some other stuff that gets lost when reimporting.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Command: `nixpkgs-review pr 492176`
+Commit: `87d79ab310b1f73c74c55c833a51a28461654cc5`
