@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs*: move NIX_CFLAGS_LINK into env for structuredAttrs
-Date: Thu, 19 Feb 2026 17:10:42 +0000
-Message-ID: <492180.patch.d21d5ad038b6@nixpkgs.nixlore.dev>
-In-Reply-To: <492180@nixpkgs.nixlore.dev>
-References: <492180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: 2.9.1 -> 2.11.0
+Date: Thu, 19 Feb 2026 17:11:42 +0000
+Message-ID: <492171.c3928614000@nixpkgs.nixlore.dev>
+In-Reply-To: <492171@nixpkgs.nixlore.dev>
+References: <492171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492180/commits/d21d5ad038b680f72eab9ade9d72c78296e3d86b
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492171#issuecomment-3928614000
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index 8ab888ecc789..ac55f618dccc 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -198,7 +198,7 @@ let
-         ++ optional (buildUser && enablePython) python3;
- 
-       # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
--      NIX_CFLAGS_LINK = "-lgcc_s";
-+      env.NIX_CFLAGS_LINK = "-lgcc_s";
- 
-       hardeningDisable = [
-         "fortify"
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6433
