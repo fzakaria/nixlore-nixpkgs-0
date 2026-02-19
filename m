@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "janezpodhostnik" <janezpodhostnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] skywalking-eyes: init at 0.8.0
-Date: Thu, 19 Feb 2026 19:16:47 +0000
-Message-ID: <486953.r3827991509@nixpkgs.nixlore.dev>
-In-Reply-To: <486953@nixpkgs.nixlore.dev>
-References: <486953@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 21:29:50 +0000
+Message-ID: <486953.rc2830259698@nixpkgs.nixlore.dev>
+In-Reply-To: <486953.rc2829687518@nixpkgs.nixlore.dev>
+References: <486953@nixpkgs.nixlore.dev> <486953.rc2829687518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486953#pullrequestreview-3827991509
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486953#discussion_r2830259698
+X-GitHub-Login: janezpodhostnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/sk/skywalking-eyes/package.nix b/pkgs/by-name/sk/skywalking-eyes/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Full-featured license tool to check and fix license headers and resolve dependencies' licenses";
+> +    homepage = "https://github.com/apache/skywalking-eyes";
+> +    changelog = "https://github.com/apache/skywalking-eyes/releases/tag/v${finalAttrs.version}";
 
-Looks good, just a couple of adjustments. Thank you!
+ah, did not know. TY!
