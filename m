@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: InvoicePlane has a Stored Cross-Site Scripting (XSS) issue
-Date: Thu, 19 Feb 2026 23:35:15 +0000
-Message-ID: <492046.closed.1771544115@nixpkgs.nixlore.dev>
-In-Reply-To: <492046@nixpkgs.nixlore.dev>
-References: <492046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress-full: set pname and version
+Date: Thu, 19 Feb 2026 23:50:52 +0000
+Message-ID: <491676.r3829106069@nixpkgs.nixlore.dev>
+In-Reply-To: <491676@nixpkgs.nixlore.dev>
+References: <491676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492046
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491676#pullrequestreview-3829106069
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thank you for fixing these!
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
