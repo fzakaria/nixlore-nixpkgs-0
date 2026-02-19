@@ -1,46 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl: move env variables into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:19:06 +0000
-Message-ID: <492198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: move env variables into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:19:07 +0000
+Message-ID: <492198.patch.0244d95c51fc@nixpkgs.nixlore.dev>
+In-Reply-To: <492198@nixpkgs.nixlore.dev>
+References: <492198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492198/commits/0244d95c51fc9cc07d8c738dc1364310e5b8951e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492198
-base-commit: d90914bdd02445fd221d5c74e95418ef0a6bd022
+ pkgs/by-name/mu/musl/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
+index 06d79cf6aa6e..b13ea98e18b7 100644
+--- a/pkgs/by-name/mu/musl/package.nix
++++ b/pkgs/by-name/mu/musl/package.nix
+@@ -99,10 +99,19 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://git.musl-libc.org/cgit/musl/commit/?id=fde29c04adbab9d5b081bf6717b5458188647f1c
+     ./stdio-skip-empty-iovec-when-buffering-is-disabled.patch
+   ];
+-  CFLAGS = [
+-    "-fstack-protector-strong"
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isPower "-mlong-double-64";
++
++  env = {
++    CFLAGS = toString (
++      [
++        "-fstack-protector-strong"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isPower [
++        "-mlong-double-64"
++      ]
++    );
++
++    NIX_DONT_SET_RPATH = true;
++  };
+ 
+   configureFlags = [
+     "--enable-shared"
+@@ -122,8 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
+   dontAddStaticConfigureFlags = true;
+   separateDebugInfo = true;
+ 
+-  NIX_DONT_SET_RPATH = true;
+-
+   preBuild = ''
+     ${lib.optionalString (stdenv.targetPlatform.libc == "musl" && stdenv.targetPlatform.isx86_32)
+       "# the -x c flag is required since the file extension confuses gcc
