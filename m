@@ -1,40 +1,70 @@
-From: "manuel-plavsic" <manuel-plavsic@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modemmanager: 1.24.0 -> 1.25.95-dev
-Date: Wed, 18 Feb 2026 22:20:01 +0000
-Message-ID: <476425.c3923511419@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 04:33:34 +0000
+Message-ID: <476425.c3924636896@nixpkgs.nixlore.dev>
 In-Reply-To: <476425@nixpkgs.nixlore.dev>
 References: <476425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476425#issuecomment-3923511419
-X-GitHub-Login: manuel-plavsic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476425#issuecomment-3924636896
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In my case ModemManager seems to fumble my fibocom or something. Can't really speak for it since it's usually designed to work over pcie.
+chatgpt said the firmware was dodgy, in particular the MediaTek T700 firmware doesn't support suspend/resume, and the Windows drivers was hacked to work around this. Not sure if this true or not.
 
-I don't know how much what i am going to share is going to be helpful for you due to your setup without pcie, but I am sharing it here anyway.
+I never had problems connecting which is kind of amazing. Supposedly my provider supports IPv6, and I am only getting IPv4. Probably got a config wrong somewhere. 
 
-For me, setting up the modem for the first time was the hard part. I used ChatGPT to help me there with the commands. There like 20 steps. Mostly use NetworkManager, but some parts require ModemManager. On successive boots, I only had to enter:
+After upgrading to latest nixos 24.11 suddenly it seems that my previous work arounds do not work anymore.
 
+For reference:
+
+1. My first work around was always to disconnect the modem connection before suspend. If trying to suspend without disconnecting modem, then reconnect (as suspend attempt would disconnect), disconnect, and try again. Yes, that seems nonsense. But it worked for a while.
+
+2. Second work around:
+
+```nix
+  systemd.services.disable-wwan-suspend = {
+    description = "Disable WWAN before sleep";
+    wantedBy = [
+      "sleep.target"
+      "suspend.target"
+      "hybrid-sleep.target"
+    ];
+    before = [
+      "sleep.target"
+      "suspend.target"
+      "hybrid-sleep.target"
+    ];
+    script = ''
+      ${pkgs.networkmanager}/bin/nmcli radio wwan off
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = false;
+      User = "root";
+    };
+  };
+
+  # Optional: Create a complementary service to re-enable on resume
+  systemd.services.enable-wwan-resume = {
+    description = "Re-enable WWAN after resume";
+    wantedBy = [ "post-resume.target" ];
+    after = [ "post-resume.target" ];
+    script = ''
+      ${pkgs.networkmanager}/bin/nmcli radio wwan on
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = false;
+      User = "root";
+    };
+  };
 ```
-run0 systemctl start ModemManager
-run0 mmcli -i 0 --pin 123456
-```
 
-and remember to run
+This worked until I updated to latest nixos 25.11 (from early 25.11), then it stopped working.
 
-```
-run0 systemctl stop ModemManager
-```
+3. 3rd work around: use hibernate instead of suspend, so far this has been flawless, not tried it a lot. And of course hibernate is slower then suspend.
 
-before suspend. However, if you add the 2-line snippet i posted in my previous comment to your nixos config, you only have to run
-
-```
-run0 mmcli -i 0 --pin 123456
-```
-
-as soon as you log in case your SIM needs a password; otherwise you can skip this command.
-
-Note that I am using `-i 0` because my modem always gets set to 0. If nothing is found, you can check the SIM index with `mmcli -L` and use that index instead.
+4. 4th work around, will replace my hack with what @manuel-plavsic suggested above.
