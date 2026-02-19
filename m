@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] searxng: 0-unstable-2026-01-30 -> 0-unstable-2026-02-06 -> 0-unstable-2026-02-16
-Date: Thu, 19 Feb 2026 00:22:14 +0000
-Message-ID: <491181.merged.1771460534@nixpkgs.nixlore.dev>
-In-Reply-To: <491181@nixpkgs.nixlore.dev>
-References: <491181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stb: 0-unstable-2023-01-29 -> 0-unstable-2025-10-26
+Date: Thu, 19 Feb 2026 00:23:10 +0000
+Message-ID: <491159.rc2825063733@nixpkgs.nixlore.dev>
+In-Reply-To: <491159.patch.3bb33b543254@nixpkgs.nixlore.dev>
+References: <491159@nixpkgs.nixlore.dev> <491159.patch.3bb33b543254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491159#discussion_r2825063733
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 62666c0d1ae708466a91db8822d5ddda7759394e.
+> diff --git a/pkgs/by-name/st/stb_2023/package.nix b/pkgs/by-name/st/stb_2023/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  copyPkgconfigItems,
+> +  makePkgconfigItem,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "stb_2023";
+
+```suggestion
+  pname = "stb";
+```
