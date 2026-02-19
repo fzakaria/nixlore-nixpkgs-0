@@ -1,18 +1,46 @@
-From: "GitMensch" <GitMensch@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GnuCOBOL package cleanup
-Date: Thu, 19 Feb 2026 16:46:40 +0000
-Message-ID: <492075.c3928464895@nixpkgs.nixlore.dev>
-In-Reply-To: <492075@nixpkgs.nixlore.dev>
-References: <492075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-doc: move env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 16:46:51 +0000
+Message-ID: <492168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492075#issuecomment-3928464895
-X-GitHub-Login: GitMensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492168
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I can do that, keeping them only makes sense if the same recipe should conditionally build a VCS version from git/svn.
-Depending on the question if that's not supported by other packages (or those are duplicates with a suffix like "nightly" or similar) I'd force-push or make a second commit out of this change.
+## Things done
 
-@techknowlogick Do you see the rest as reasonable?
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492168
+base-commit: 81102a500602ed7c0a6bd744070058241208076b
