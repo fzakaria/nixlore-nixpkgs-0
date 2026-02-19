@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 145.0.7632.75/76 -> 145.0.7632.109/110
-Date: Thu, 19 Feb 2026 00:24:08 +0000
-Message-ID: <491925.c3923982445@nixpkgs.nixlore.dev>
-In-Reply-To: <491925@nixpkgs.nixlore.dev>
-References: <491925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dovecot: add missing dependency libxcrypt, set strictDeps to true, fix broken test
+Date: Thu, 19 Feb 2026 00:25:35 +0000
+Message-ID: <491890.c3923987649@nixpkgs.nixlore.dev>
+In-Reply-To: <491890@nixpkgs.nixlore.dev>
+References: <491890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491925#issuecomment-3923982445
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491890#issuecomment-3923987649
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Maybe this is a good opportunity to set `strictDeps = true;` as well?
