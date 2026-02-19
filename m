@@ -1,61 +1,52 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "pnpm_10: 10.28.0 -> 10.30.0"
-Date: Thu, 19 Feb 2026 18:41:54 +0000
-Message-ID: <492206.patch.546dbff73e71@nixpkgs.nixlore.dev>
-In-Reply-To: <492206@nixpkgs.nixlore.dev>
-References: <492206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "pnpm_10: 10.28.0 -> 10.30.0"
+Date: Thu, 19 Feb 2026 18:42:50 +0000
+Message-ID: <492207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492206/commits/546dbff73e716029e4d2959e8458a83a0fd010cd
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492207
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prisma_6/package.nix    | 2 +-
- pkgs/by-name/pr/prisma_7/package.nix    | 2 +-
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 3 files changed, 4 insertions(+), 4 deletions(-)
+This reverts commit 3ba65637004bb8f7f39e8406d77133b36288bf8e.
 
-diff --git a/pkgs/by-name/pr/prisma_6/package.nix b/pkgs/by-name/pr/prisma_6/package.nix
-index 6dbd49fde35e..bf2ac5b5fc27 100644
---- a/pkgs/by-name/pr/prisma_6/package.nix
-+++ b/pkgs/by-name/pr/prisma_6/package.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Fetch CLI workspace dependencies
-     deps_json=$(pnpm list --filter ./packages/cli --prod --depth Infinity --json)
--    deps=$(jq -r '[del(.. | .unsavedDependencies?) | .. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
-+    deps=$(jq -r '[.. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
- 
-     # Remove unnecessary external dependencies
-     find . -name node_modules -type d -prune -exec rm -rf {} +
-diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
-index 93fc219f2092..786df96e015a 100644
---- a/pkgs/by-name/pr/prisma_7/package.nix
-+++ b/pkgs/by-name/pr/prisma_7/package.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Fetch CLI workspace dependencies
-     deps_json=$(pnpm list --filter ./packages/cli --prod --depth Infinity --json)
--    deps=$(jq -r '[del(.. | .unsavedDependencies?) | .. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
-+    deps=$(jq -r '[.. | strings | select(startswith("link:../")) | sub("^link:../"; "")] | unique[]' <<< "$deps_json")
- 
-     # Remove unnecessary external dependencies
-     find . -name node_modules -type d -prune -exec rm -rf {} +
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 161d304739e6..7c108f91c9e3 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -15,8 +15,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.30.0";
--      hash = "sha256-/ePOu9TtDW0UCxmDdDv1dc3UsV5NXlsldCUVLc5bG2o=";
-+      version = "10.28.0";
-+      hash = "sha256-mwsE5ueZRVZpF/hBG7b2X9Lz4VkEJpBOhQDhrMSzNWE=";
-     };
-   };
- 
+This caused runtime crashes for multiple packages.
+
+See https://github.com/NixOS/nixpkgs/pull/488068.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492207
+base-commit: a4f6b5cded7849ff365be8cffc464fa6321e6174
