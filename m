@@ -1,48 +1,35 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upscayl: move icon to spec-compliant location
-Date: Thu, 19 Feb 2026 02:41:34 +0000
-Message-ID: <491955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upscayl: move icon to spec-compliant location
+Date: Thu, 19 Feb 2026 02:41:35 +0000
+Message-ID: <491955.patch.ebde4402e942@nixpkgs.nixlore.dev>
+In-Reply-To: <491955@nixpkgs.nixlore.dev>
+References: <491955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491955/commits/ebde4402e942974248eab7c2732ae0314a0478c9
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491955
-base-commit: 12e0cd2986706b93e536cf9de21af665556501de
+ pkgs/by-name/up/upscayl/linux.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/up/upscayl/linux.nix b/pkgs/by-name/up/upscayl/linux.nix
+index 0eba61244f05..1833aa9b7f9b 100644
+--- a/pkgs/by-name/up/upscayl/linux.nix
++++ b/pkgs/by-name/up/upscayl/linux.nix
+@@ -31,10 +31,8 @@ appimageTools.wrapType2 {
+   ];
+ 
+   extraInstallCommands = ''
+-    mkdir -p $out/share/{applications,pixmaps}
+-
+-    cp ${appimageContents}/upscayl.desktop $out/share/applications/upscayl.desktop
+-    cp ${appimageContents}/upscayl.png $out/share/pixmaps/upscayl.png
++    install -D ${appimageContents}/upscayl.desktop -t $out/share/applications
++    install -D ${appimageContents}/upscayl.png -t $out/share/icons/hicolor/512x512/apps
+ 
+     substituteInPlace $out/share/applications/upscayl.desktop \
+       --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=upscayl'
