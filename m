@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bx-py-utils: 115 -> 116
-Date: Thu, 19 Feb 2026 21:27:05 +0000
-Message-ID: <492253.patch.5129e593ee93@nixpkgs.nixlore.dev>
-In-Reply-To: <492253@nixpkgs.nixlore.dev>
-References: <492253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] signal-desktop-bin: 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 21:28:28 +0000
+Message-ID: <492250.c3930195193@nixpkgs.nixlore.dev>
+In-Reply-To: <492250@nixpkgs.nixlore.dev>
+References: <492250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492253/commits/5129e593ee93895331d0154e00d7b3b7e6cb0e3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492250#issuecomment-3930195193
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bx-py-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@eclairevoyant wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
-index 828fc5644da0..6553e788bd59 100644
---- a/pkgs/development/python-modules/bx-py-utils/default.nix
-+++ b/pkgs/development/python-modules/bx-py-utils/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "bx-py-utils";
--  version = "115";
-+  version = "116";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "boxine";
-     repo = "bx_py_utils";
-     tag = "v${version}";
--    hash = "sha256-CTVjpXlypalhzyFEQOqs5Zf5HMcBX+AyF9QCVe5WbwA=";
-+    hash = "sha256-wrPEwYeM4HjhgRO51XyPx6e/TsX52378bFhPw1NZreM=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eclairevoyant is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eclairevoyant is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
