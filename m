@@ -1,17 +1,23 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nextflow: 24.08.0-edge -> 25.10.2
-Date: Wed, 18 Feb 2026 06:24:36 +0000
-Message-ID: <479574.c3918972163@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 03:18:16 +0000
+Message-ID: <479574.c3924450573@nixpkgs.nixlore.dev>
 In-Reply-To: <479574@nixpkgs.nixlore.dev>
 References: <479574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3918972163
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3924450573
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mulatta On a seconde thought, I have create yet another [branch](https://github.com/NixOS/nixpkgs/compare/master...rollf:nixpkgs:nextflow-env-bash) that fixes the tracing problem in a better way. I think we should go with this approach and did my draft PR from above.
+@rollf Thanks for the detailed analysis and for preparing bot the `nextflow-tests` and `nextflow-env-bash` branches.
 
-(N.B.: The problem with tracing is that one wants to use `${bash}/bin/bash` when tracing but without docker and one does _not_ want to use `${bash}/bin/bash` when tracing but _within_ docker. These are configurations that are not known during compile time (when we patch) so a simple `--replace-fail` doesn't work. In the branch I mentioned above, I opted to go for `/usr/bin/env -S bash` because I believe we will not find a single system where this will not work.)
+I traced the root cause of #350183 through the upstream source. As you mentioned, the issue is that the existing revert logic only cover `launcher` (the command that invokes `.command.run`), but the `trace_cmd`, which is embedded in the `nxf_trace_linux()` function via the `command-trace.txt`template. When `trace_cmd` contains the nix store bash path and runs inside a docker container, it fails because /nix/store/.../bash doesn't exist there.
+
+I considered `/usr/bin/env -S bash` approach, but i think to stay with the nix store bash path and patch `trace_cmd` is better for some reasons.. (bash path non-deterministic, contianer compatibility)
+
+I adopted your test expansion (docker x trace, 4 combinations) from the `nextflow-tests` branch - that' exactly the coverage needs here. I'll open a PR shortly.
+
+Regarding upstream, nextflow-io/nextflow#5696 is still draft after 1+ year. once it lands, we drop all of these patches entirely. Until then, i think extending the current revert approach is the safer path for nixpkgs.
