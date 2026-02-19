@@ -1,17 +1,19 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticket: init at 0.3.2
-Date: Wed, 18 Feb 2026 21:58:19 +0000
-Message-ID: <487500.r3822438716@nixpkgs.nixlore.dev>
-In-Reply-To: <487500@nixpkgs.nixlore.dev>
-References: <487500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgourou: 0.8.7 -> 0.8.8
+Date: Thu, 19 Feb 2026 00:22:15 +0000
+Message-ID: <487433.r3822862107@nixpkgs.nixlore.dev>
+In-Reply-To: <487433@nixpkgs.nixlore.dev>
+References: <487433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487500#pullrequestreview-3822438716
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487433#pullrequestreview-3822862107
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: greydot <greydot@users.noreply.github.com>
+tested it on x86_64-linux
+
+Reviewed-by: xavwe <xavwe@users.noreply.github.com>
