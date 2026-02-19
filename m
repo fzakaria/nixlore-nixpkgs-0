@@ -1,49 +1,43 @@
-From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
+From: "Bakhtiyar Neyman" <bakhtiyarneyman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
-Date: Thu, 19 Feb 2026 09:26:19 +0000
-Message-ID: <492023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
+Date: Thu, 19 Feb 2026 09:26:20 +0000
+Message-ID: <492023.patch.2e7ea6966572@nixpkgs.nixlore.dev>
+In-Reply-To: <492023@nixpkgs.nixlore.dev>
+References: <492023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023/commits/2e7ea69665722a3c9dc10420d9079c8ef9d65d3b
 X-GitHub-Login: bakhtiyarneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Frigate uses this to select appropriate ffmpeg flags for compatibility.
 
-## Things done
-
-Emulate setting LIBAVFORMAT_VERSION_MAJOR from the version printed by `ffmpeg`. This is the same logic used by Docker scripts in `frigate` upstream. This environment variable tells frigate to tailor the flags to a concrete ffmpeg version.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492023
-base-commit: 5a22af774a9d7a16a4e7fd0e274457e86c2a9251
+ nixos/modules/services/video/frigate.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index f8d8f64e55da..82795e50deef 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -699,6 +699,17 @@ in
+       environment = {
+         CONFIG_FILE = "/run/frigate/frigate.yml";
+         HOME = "/var/lib/frigate";
++        # Extract libavformat version in the same way Docker scripts in frigate directory do. This
++        # environment variable changes the flags given to `ffmpeg` improving compatibility.
++        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
++          builtins.readFile (
++            pkgs.runCommandLocal "libavformat-major-version" { } ''
++              ${cfg.settings.ffmpeg.path}/bin/ffmpeg -version 2>&1 \
++                | sed -n 's/.*libavformat[[:space:]]*\([0-9]*\).*/\1/p' \
++                | head -1 > $out
++            ''
++          )
++        );
+         PYTHONPATH = cfg.package.pythonPath;
+       }
+       // optionalAttrs (cfg.vaapiDriver != null) {
