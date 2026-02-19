@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] postfix-tlspol: 1.8.25 -> 1.8.26
-Date: Thu, 19 Feb 2026 22:55:04 +0000
-Message-ID: <492288.patch.88aecfed3ee4@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.plaid-python: migrate to finalAttrs
+Date: Thu, 19 Feb 2026 22:55:05 +0000
+Message-ID: <492288.patch.ae749866c243@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/88aecfed3ee4a24ff56881cb15713f6a3d31da8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/ae749866c243a368dea5b9d34798737b2a897e15
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/postfix-tlspol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/plaid-python/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
-index c59118e77735..b676a3576041 100644
---- a/pkgs/by-name/po/postfix-tlspol/package.nix
-+++ b/pkgs/by-name/po/postfix-tlspol/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
+index b0878c4c3265..a017805efd5f 100644
+--- a/pkgs/development/python-modules/plaid-python/default.nix
++++ b/pkgs/development/python-modules/plaid-python/default.nix
+@@ -8,14 +8,14 @@
+   setuptools,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "postfix-tlspol";
--  version = "1.8.25";
-+  version = "1.8.26";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "plaid-python";
+   version = "38.3.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Zuplu";
-     repo = "postfix-tlspol";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-33kIgPQT/AXP+ZjBKcO+Ulzcxa5FbD4+Y3QHoHnzu10=";
-+    hash = "sha256-H8T/AsAsynLlGcAyx/2aH2ZRZOKrgzMav9E4kJnDXBY=";
+   src = fetchPypi {
+     pname = "plaid_python";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-dNoJ1zZSd1IB4DM2U8eglnjK0c7Zh3vtUQb/EFegWEA=";
    };
  
-   vendorHash = null;
+@@ -38,4 +38,4 @@ buildPythonPackage rec {
+     changelog = "https://github.com/plaid/plaid-python/blob/master/CHANGELOG.md";
+     license = lib.licenses.mit;
+   };
+-}
++})
