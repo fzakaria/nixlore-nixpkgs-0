@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-manual: fix for Linux 6.19
-Date: Thu, 19 Feb 2026 04:52:28 +0000
-Message-ID: <490939.c3924681549@nixpkgs.nixlore.dev>
-In-Reply-To: <490939@nixpkgs.nixlore.dev>
-References: <490939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] xray: 25.10.15 -> 26.2.6
+Date: Thu, 19 Feb 2026 05:36:37 +0000
+Message-ID: <490761.c3924793692@nixpkgs.nixlore.dev>
+In-Reply-To: <490761@nixpkgs.nixlore.dev>
+References: <490761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490939#issuecomment-3924681549
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490761#issuecomment-3924793692
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump
+> @iopq if you are ok with this, we can backport
+
+Yeah, it's a good idea
