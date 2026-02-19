@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 4.5.3 -> 4.6.0
-Date: Thu, 19 Feb 2026 13:45:11 +0000
-Message-ID: <491825.merged.1771508711@nixpkgs.nixlore.dev>
-In-Reply-To: <491825@nixpkgs.nixlore.dev>
-References: <491825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4_6: 4.6-stable -> 4.6.1-stable
+Date: Thu, 19 Feb 2026 13:47:03 +0000
+Message-ID: <491826.c3927421822@nixpkgs.nixlore.dev>
+In-Reply-To: <491826@nixpkgs.nixlore.dev>
+References: <491826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491826#issuecomment-3927421822
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f8d2135798c8b48ac21c33e8548cde7f8d2f0d.
+> Backport failed for release-25.11, because it was unable to cherry-pick the commit(s).
+
+That's annoying.  I feel like this should be backported, but I don't have time to do this right now.  If anyone wants to take a look that would be cool.
