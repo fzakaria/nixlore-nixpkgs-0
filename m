@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.signxml: 4.2.2 -> 4.3.1
-Date: Thu, 19 Feb 2026 15:32:10 +0000
-Message-ID: <492135.patch.06b1f4f2f9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <492135@nixpkgs.nixlore.dev>
-References: <492135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-nocsd: create package and add mrbananaegg as maintainer
+Date: Thu, 19 Feb 2026 15:32:54 +0000
+Message-ID: <492094.rc2828555295@nixpkgs.nixlore.dev>
+In-Reply-To: <492094.patch.1c578d770487@nixpkgs.nixlore.dev>
+References: <492094@nixpkgs.nixlore.dev> <492094.patch.1c578d770487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492135/commits/06b1f4f2f9cc758925a6e280d1c8a74e4b06ced5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492094#discussion_r2828555295
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/signxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gt/gtk-nocsd/package.nix b/pkgs/by-name/gt/gtk-nocsd/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      runHook postInstall
+> +  '';
+> +  meta = {
+> +    description = "An LD_PRELOAD library to disable CSD in GTK3/4, LibHandy, and LibAdwaita apps.";
+> +    homepage = "https://codeberg.org/MorsMortium/GTK-NoCSD.git";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ mrbananaegg ];
+> +    platforms = [
 
-diff --git a/pkgs/development/python-modules/signxml/default.nix b/pkgs/development/python-modules/signxml/default.nix
-index fa4ae55d6465..e1f33a11763e 100644
---- a/pkgs/development/python-modules/signxml/default.nix
-+++ b/pkgs/development/python-modules/signxml/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "signxml";
--  version = "4.2.2";
-+  version = "4.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "XML-Security";
-     repo = "signxml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IZa62HIsCsNiIlHhLgy0GRIq+E3HBnYSdy/LtDvPa/E=";
-+    hash = "sha256-yAqew1y9LBCKGSc4B9r/c/2XtQzQur4lvVQJUExk95E=";
-   };
- 
-   build-system = [
+Is only `i686` and `x86_64` supported, no other architectures? This should probably be `lib.platforms.linux`.
