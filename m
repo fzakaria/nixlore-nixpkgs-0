@@ -1,21 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyemu: comply with freedesktop icon specification
-Date: Thu, 19 Feb 2026 05:22:49 +0000
-Message-ID: <491528.c3924758702@nixpkgs.nixlore.dev>
-In-Reply-To: <491528@nixpkgs.nixlore.dev>
-References: <491528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stb: 0-unstable-2023-01-29 -> 0-unstable-2025-10-26
+Date: Thu, 19 Feb 2026 06:54:02 +0000
+Message-ID: <491159.c3925039431@nixpkgs.nixlore.dev>
+In-Reply-To: <491159@nixpkgs.nixlore.dev>
+References: <491159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491528#issuecomment-3924758702
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491159#issuecomment-3925039431
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/488709#issuecomment-3906376091
-
-existing issue regarding this, I think we should assume only up to 512 is supported. 
-
-I'm not sure what the full best solution is, of course we can resize, but then the question of which sizes to generate comes into question. technically we could generate every multiple down from whatever the largest given is, but that seems silly, and it's a ton of work depending on how many end up too large.
-
-Alternately we could patch hicolor to enumerate higher resolutions in the index.theme :eyes: but that's kind of a ridiculous suggestion. It would certainly future-proof things though, so I'm not sure I'm even opposed, lol. I might raise this as its own issue or PR just to hear some thoughts.
+OK so we're down to two packages. Can we patch them instead of vendoring an old stb?
