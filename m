@@ -1,40 +1,36 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] signal-desktop-bin(aarch64-linux): 7.89.0 -> 7.90.0
-Date: Thu, 19 Feb 2026 11:34:23 +0000
-Message-ID: <492067.patch.5da14019fe1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] signal-desktop-bin(darwin): 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 11:34:24 +0000
+Message-ID: <492067.patch.8bd1546fcf40@nixpkgs.nixlore.dev>
 In-Reply-To: <492067@nixpkgs.nixlore.dev>
 References: <492067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492067/commits/5da14019fe1fc8335f18b8820ab3287d08b983bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492067/commits/8bd1546fcf4026a4857f383e332f5d2e3701d7a7
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../si/signal-desktop-bin/signal-desktop-aarch64.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
-index 24bb7dece09d..9a8ff69c487b 100644
---- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
-@@ -1,7 +1,7 @@
- { callPackage, commandLineArgs }:
- callPackage ./generic.nix { inherit commandLineArgs; } {
+diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
+index f618aef3d511..1e8dab02080b 100644
+--- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
++++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
    pname = "signal-desktop-bin";
 -  version = "7.89.0";
 +  version = "7.90.0";
  
-   libdir = "usr/lib64/signal-desktop";
-   bindir = "usr/bin";
-@@ -10,6 +10,6 @@ callPackage ./generic.nix { inherit commandLineArgs; } {
-     bsdtar -xf $downloadedFile -C "$out"
-   '';
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
+-    hash = "sha256-Y2xUCWDRsb+A2GypvxZPc1VChRX3ElgrPOeeu4w4FRU=";
++    hash = "sha256-61JsAPeGVNJpuUDAv3nA0WNr15C+e5NvsT0ICT2dolc=";
+   };
+   sourceRoot = ".";
  
--  url = "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/10118373-signal-desktop/signal-desktop-7.89.0-1.fc42.aarch64.rpm";
--  hash = "sha256-cqGdY5CEWK5T04Pa9ZAyOqmlsO476vGXkos6gdWahcU=";
-+  url = "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/10149422-signal-desktop/signal-desktop-7.90.0-1.fc42.aarch64.rpm";
-+  hash = "sha256-+6aIB/UF7oZ7I4MtDsYCOhQxiaTpIyXGZ5WLdJto7Us=";
- }
