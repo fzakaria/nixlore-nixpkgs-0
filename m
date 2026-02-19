@@ -1,48 +1,85 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.triton: move env vars into env for structuredAttrs
+Subject: [PATCH 1/1] i3-volume: 3.9.0 -> 4.0.0
 Date: Thu, 19 Feb 2026 22:10:51 +0000
-Message-ID: <492269.patch.26f4ee1e7361@nixpkgs.nixlore.dev>
-In-Reply-To: <492269@nixpkgs.nixlore.dev>
-References: <492269@nixpkgs.nixlore.dev>
+Message-ID: <492270.patch.d5f634fcdeef@nixpkgs.nixlore.dev>
+In-Reply-To: <492270@nixpkgs.nixlore.dev>
+References: <492270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492269/commits/26f4ee1e7361c088015e334d72219ecb738cebf9
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492270/commits/d5f634fcdeef73ba0ec474abc8806cf67b799bbd
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/hastinbe/i3-volume/compare/v3.9.0...v4.0.0
+Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
 ---
- pkgs/development/python-modules/triton/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/i3/i3-volume/package.nix | 32 ++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index fcc9e19d3dc8..8ac1ee801182 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -151,12 +151,6 @@ buildPythonPackage (finalAttrs: {
-     setuptools
-   ];
+diff --git a/pkgs/by-name/i3/i3-volume/package.nix b/pkgs/by-name/i3/i3-volume/package.nix
+index 281a1d505f4e..030e0d5ce517 100644
+--- a/pkgs/by-name/i3/i3-volume/package.nix
++++ b/pkgs/by-name/i3/i3-volume/package.nix
+@@ -3,9 +3,14 @@
+   stdenv,
+   fetchFromGitHub,
+   gitUpdater,
+-  coreutils,
+-  bash,
++  makeWrapper,
+   gawk,
++  bc,
++  jq,
++  wireplumber,
++  pipewire,
++  coreutils,
++  gnugrep,
+   libpulseaudio,
+   alsa-lib,
+   libnotify,
+@@ -13,15 +18,17 @@
  
--  NIX_CFLAGS_COMPILE = lib.optionals cudaSupport [
--    # Pybind11 started generating strange errors since python 3.12. Observed only in the CUDA branch.
--    # https://gist.github.com/SomeoneSerge/7d390b2b1313957c378e99ed57168219#file-gistfile0-txt-L1042
--    "-Wno-stringop-overread"
--  ];
--
-   preConfigure =
-     # Ensure that the build process uses the requested number of cores
-     ''
-@@ -171,6 +165,12 @@ buildPythonPackage (finalAttrs: {
-     CC = lib.getExe' cudaPackages.backendStdenv.cc "cc";
-     CXX = lib.getExe' cudaPackages.backendStdenv.cc "c++";
+ stdenv.mkDerivation rec {
+   pname = "i3-volume";
+-  version = "3.9.0";
++  version = "4.0.0";
  
-+    NIX_CFLAGS_COMPILE = toString [
-+      # Pybind11 started generating strange errors since python 3.12. Observed only in the CUDA branch.
-+      # https://gist.github.com/SomeoneSerge/7d390b2b1313957c378e99ed57168219#file-gistfile0-txt-L1042
-+      "-Wno-stringop-overread"
-+    ];
+   src = fetchFromGitHub {
+     owner = "hastinbe";
+     repo = "i3-volume";
+     rev = "v${version}";
+-    hash = "sha256-vmyfEXJ/5TRWIJQCblYcy8owI03F+ARNAEd0ni5ublM=";
++    hash = "sha256-IuJK03qW/WIK1K2gWJu3V1mVJM1wJx4IAcNKUBxtXf0=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
 +
-     # TODO: Unused because of how TRITON_OFFLINE_BUILD currently works (subject to change)
-     TRITON_PTXAS_PATH = lib.getExe' cudaPackages.cuda_nvcc "ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
-     TRITON_CUOBJDUMP_PATH = lib.getExe' cudaPackages.cuda_cuobjdump "cuobjdump";
+   buildInputs = [
+     libpulseaudio
+     alsa-lib
+@@ -35,8 +42,21 @@ stdenv.mkDerivation rec {
+ 
+     install -Dm755 volume $out/bin/i3-volume
+     mkdir -p $out/share/doc/i3-volume/
+-    cp -a i3volume-alsa.conf $out/share/doc/i3-volume/i3volume-alsa.conf
+-    cp -a i3volume-pulseaudio.conf $out/share/doc/i3-volume/i3volume-pulseaudio.conf
++    cp -a lib $out/bin/lib
++    cp -a example.conf $out/share/doc/i3-volume/example.conf
++
++    wrapProgram "$out/bin/i3-volume" \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          gawk
++          bc
++          jq
++          wireplumber
++          pipewire
++          coreutils
++          gnugrep
++        ]
++      }
+ 
+     runHook postInstall
+   '';
