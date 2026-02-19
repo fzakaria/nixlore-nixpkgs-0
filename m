@@ -1,15 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] fastdds: init at 3.4.1
-Date: Wed, 18 Feb 2026 22:40:28 +0000
-Message-ID: <483187.c3923583702@nixpkgs.nixlore.dev>
-In-Reply-To: <483187@nixpkgs.nixlore.dev>
-References: <483187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.vllm: 0.14.0 -> 0.15.1
+Date: Thu, 19 Feb 2026 11:10:11 +0000
+Message-ID: <483505.c3926546902@nixpkgs.nixlore.dev>
+In-Reply-To: <483505@nixpkgs.nixlore.dev>
+References: <483505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483187#issuecomment-3923583702
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483505#issuecomment-3926546902
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to squash the commits -- there's a merge commit right now. Beyond that, not sure. I suspect maybe you need someone to approve the PR first
+This fixes CVE-2026-22778 / https://github.com/NixOS/nixpkgs/issues/488751
+
+Can one of the maintainers take a look at backporting the security fixes to stable branch which is currently using vLLM 0.11.2?
