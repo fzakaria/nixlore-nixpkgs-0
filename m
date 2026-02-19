@@ -1,36 +1,54 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "Vikingnope" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] signal-desktop-bin(darwin): 7.89.0 -> 7.90.0
-Date: Thu, 19 Feb 2026 22:54:45 +0000
-Message-ID: <492288.patch.8bd1546fcf40@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] antigravity: 1.16.5 -> 1.18.3
+Date: Thu, 19 Feb 2026 22:54:46 +0000
+Message-ID: <492288.patch.5c89feaf70ab@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/8bd1546fcf4026a4857f383e332f5d2e3701d7a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/5c89feaf70ab3a5974e25b78caeaea456c7e0b15
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/antigravity/information.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-index f618aef3d511..1e8dab02080b 100644
---- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-@@ -6,11 +6,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signal-desktop-bin";
--  version = "7.89.0";
-+  version = "7.90.0";
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
--    hash = "sha256-Y2xUCWDRsb+A2GypvxZPc1VChRX3ElgrPOeeu4w4FRU=";
-+    hash = "sha256-61JsAPeGVNJpuUDAv3nA0WNr15C+e5NvsT0ICT2dolc=";
-   };
-   sourceRoot = ".";
- 
+diff --git a/pkgs/by-name/an/antigravity/information.json b/pkgs/by-name/an/antigravity/information.json
+index e5c6b4e09f40..69441331d616 100644
+--- a/pkgs/by-name/an/antigravity/information.json
++++ b/pkgs/by-name/an/antigravity/information.json
+@@ -1,22 +1,22 @@
+ {
+-  "version": "1.16.5",
++  "version": "1.18.3",
+   "vscodeVersion": "1.107.0",
+   "sources": {
+     "x86_64-linux": {
+-      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/linux-x64/Antigravity.tar.gz",
+-      "sha256": "1953c62452d32a72e595f7fa832c7a7ed9072d22c9cf99df3a22c249a97f5e97"
++      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.3-4739469533380608/linux-x64/Antigravity.tar.gz",
++      "sha256": "4c7fe48c954e4d255c5d3ea4c74f168a4a7187fd2beedb223423cb57481c9638"
+     },
+     "aarch64-linux": {
+-      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/linux-arm/Antigravity.tar.gz",
+-      "sha256": "b828e4a6e5133283b418a3e2afd2f97111ffc804cc2eef56c0e2327396b8ad97"
++      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.3-4739469533380608/linux-arm/Antigravity.tar.gz",
++      "sha256": "258778041c502e7ce74b39959e9b93d28f5c1d8154e553863f58a365e5a9fca5"
+     },
+     "x86_64-darwin": {
+-      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/darwin-x64/Antigravity.zip",
+-      "sha256": "6d859d2427ac9f4cbd435e1568d6a626186e153f38263c4dd3e1c16672f79005"
++      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.3-4739469533380608/darwin-x64/Antigravity.zip",
++      "sha256": "9e5b9bca3807df01684af506515f7c6f2b3635b2e5a778c170b7d1543dbedf19"
+     },
+     "aarch64-darwin": {
+-      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/darwin-arm/Antigravity.zip",
+-      "sha256": "4b4ece88e76e01ffe7e774a8eadb21134011d0177adb90464ef8f6c2102ff45d"
++      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.3-4739469533380608/darwin-arm/Antigravity.zip",
++      "sha256": "cbd77fd2efe472eb36287feb3212ec7df4e81e49d8801e77fe0fa1c5ee5b30e8"
+     }
+   }
+ }
