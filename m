@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: move env variables into env for structuredAttrs
-Date: Thu, 19 Feb 2026 13:05:19 +0000
-Message-ID: <486111.merged.1771506319@nixpkgs.nixlore.dev>
-In-Reply-To: <486111@nixpkgs.nixlore.dev>
-References: <486111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Thu, 19 Feb 2026 18:55:10 +0000
+Message-ID: <486412.c3929257717@nixpkgs.nixlore.dev>
+In-Reply-To: <486412@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486111
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-3929257717
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54f68e828fee8fbe319fc9dde9044fd29514a641.
+Why is this limited to `x86_64-linux`? There's nothing about such a limit on the homepage nor does the code show any linux dependencies.
+
+Can you drop `meta.platforms`? Please and thank you.
