@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: Inline `supportFlags` in `base.nix`
-Date: Wed, 18 Feb 2026 19:41:43 +0000
-Message-ID: <487848.merged.1771443703@nixpkgs.nixlore.dev>
-In-Reply-To: <487848@nixpkgs.nixlore.dev>
-References: <487848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvproxy: 0.8.7 -> 0.8.8
+Date: Thu, 19 Feb 2026 09:58:01 +0000
+Message-ID: <487632.r3824619593@nixpkgs.nixlore.dev>
+In-Reply-To: <487632@nixpkgs.nixlore.dev>
+References: <487632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487848
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487632#pullrequestreview-3824619593
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f224715bff7b1ded3615925190a5fc260cbfa4d.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
