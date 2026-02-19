@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.mkTclDerivation: move TCLSH into env
-Date: Wed, 18 Feb 2026 23:03:05 +0000
-Message-ID: <488683.c3923656836@nixpkgs.nixlore.dev>
-In-Reply-To: <488683@nixpkgs.nixlore.dev>
-References: <488683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheating-daddy: 0.5.0 -> 0.7.0
+Date: Thu, 19 Feb 2026 10:16:49 +0000
+Message-ID: <488940.merged.1771496209@nixpkgs.nixlore.dev>
+In-Reply-To: <488940@nixpkgs.nixlore.dev>
+References: <488940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488683#issuecomment-3923656836
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488940
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, testing a fix. This is a pattern that I've encountered more of over the last few days but this PR was from before enlightenment :(
-
-https://github.com/NixOS/nixpkgs/pull/491904
+Merged into master as f4f54061a12ebbdd03d7c53eed54d1e135840624.
