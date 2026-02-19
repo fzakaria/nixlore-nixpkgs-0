@@ -1,23 +1,37 @@
-From: "billy4479" <billy4479@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qimgv: update to `1.0.3-unstable-2026-01-19`, add blur support
+Subject: [PATCH 031/100] rPackages.enderecobr: fix build
 Date: Thu, 19 Feb 2026 22:54:06 +0000
-Message-ID: <492063.rc2830548975@nixpkgs.nixlore.dev>
-In-Reply-To: <492063.rc2829547685@nixpkgs.nixlore.dev>
-References: <492063@nixpkgs.nixlore.dev> <492063.rc2829547685@nixpkgs.nixlore.dev>
+Message-ID: <492288.patch.5a9c53e2812d@nixpkgs.nixlore.dev>
+In-Reply-To: <492288@nixpkgs.nixlore.dev>
+References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492063#discussion_r2830548975
-X-GitHub-Login: billy4479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/5a9c53e2812de9755f881b970835ade2f73a387e
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qi/qimgv/package.nix b/pkgs/by-name/qi/qimgv/package.nix
-> @@ -12,13 +12,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "qimgv";
-> -  version = "1.0.3-unstable-2024-10-11";
-> +  version = "1.0.3-unstable-2025-07-21";
+---
+ pkgs/development/r-modules/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Definitely wrong, sorry about that! I got confused with another commit I was testing. I will fix it tomorrow, sorry for the mistake
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index def9c10c335e..f8c502200f3a 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1913,6 +1913,14 @@ let
+       postPatch = "patchShebangs configure";
+     });
+ 
++    enderecobr = old.enderecobr.overrideAttrs (attrs: {
++      postPatch = "patchShebangs configure";
++      nativeBuildInputs = attrs.nativeBuildInputs ++ [
++        pkgs.cargo
++        pkgs.rustc
++      ];
++    });
++
+     h3o = old.h3o.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
+     });
