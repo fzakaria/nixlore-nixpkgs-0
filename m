@@ -1,28 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: InvoicePlane has Stored Cross-Site Scripting Issue in Identifier Formatting
-Date: Thu, 19 Feb 2026 10:13:35 +0000
-Message-ID: <492041@nixpkgs.nixlore.dev>
+Subject: InvoicePlane has Stored XSS via Product Unit Name in Invoice Item List
+Date: Thu, 19 Feb 2026 10:13:37 +0000
+Message-ID: <492042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492042
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-26270](https://nvd.nist.gov/vuln/detail/CVE-2026-26270)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0279)
+- [CVE-2026-25596](https://nvd.nist.gov/vuln/detail/CVE-2026-25596)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0280)
 - affected package maintainers: cc @onny
 
 ## Description
 
-InvoicePlane is a self-hosted open source application for managing invoices, clients, and payments. A Stored Cross-Site Scripting (XSS) vulnerability exists in InvoicePlane (latest version) that allows an authenticated user with permissions to manage Invoice Groups to inject malicious JavaScript into the "Identifier Format" field. This script executes when any user views the invoice list or the main dashboard. Version 1.7.1 patches the issue.
+InvoicePlane is a self-hosted open source application for managing invoices, clients, and payments. A Stored Cross-Site Scripting (XSS) vulnerability exists in InvoicePlane 1.7.0 via the Product Unit Name fields. An authenticated administrator can inject malicious JavaScript that executes when any administrator views an invoice containing a product with the malicious unit. Version 1.7.1 patches the issue.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
+CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): Required (R)
 - Scope (S): Changed (C)
 - Confidentiality (C): Low (L)
@@ -34,8 +34,8 @@ Affected packages
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/InvoicePlane/InvoicePlane/security/advisories/GHSA-432m-jv69-qp5j
+Upstream advisory: https://github.com/InvoicePlane/InvoicePlane/security/advisories/GHSA-3wjq-822q-98f4
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/492041
+GitHub: https://github.com/NixOS/nixpkgs/issues/492042
