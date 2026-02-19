@@ -1,40 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: move icon to spec-compliant location
-Date: Thu, 19 Feb 2026 19:34:48 +0000
-Message-ID: <492222.patch.48b3551b8985@nixpkgs.nixlore.dev>
-In-Reply-To: <492222@nixpkgs.nixlore.dev>
-References: <492222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hip: increase simplifier ticks
+Date: Thu, 19 Feb 2026 19:36:25 +0000
+Message-ID: <492093.c3929489344@nixpkgs.nixlore.dev>
+In-Reply-To: <492093@nixpkgs.nixlore.dev>
+References: <492093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492222/commits/48b3551b898545ba829dd4153a7503ba809a409c
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492093#issuecomment-3929489344
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mochi/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index 99191d5ae593..f8f85c6b3b67 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -1,6 +1,7 @@
- {
-   appimageTools,
-   fetchurl,
-+  imagemagick,
-   lib,
-   makeWrapper,
-   stdenv,
-@@ -27,7 +28,8 @@ let
- 
-     extraInstallCommands = ''
-       install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications/
--      install -Dm444 ${appimageContents}/${pname}.png -t $out/share/pixmaps/
-+      ${lib.getExe imagemagick} ${appimageContents}/${pname}.png -resize 512x512 ${pname}_512.png
-+      install -Dm444 ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
-       substituteInPlace $out/share/applications/${pname}.desktop \
-         --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=${pname}'
-     '';
+`perceptual-hash` is broken because of `avif`, which is broken because of #478368 . Irrelevant to this PR.
