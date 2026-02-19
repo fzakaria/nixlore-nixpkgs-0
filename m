@@ -1,87 +1,85 @@
-From: "LeFaucheur0769" <kali.lefaucheur@gmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] rustfetch: init at 0.2.0
-Date: Thu, 19 Feb 2026 22:54:22 +0000
-Message-ID: <492288.patch.390455cdecac@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] p4: move env variables into env, fix optional string
+Date: Thu, 19 Feb 2026 22:54:23 +0000
+Message-ID: <492288.patch.f5136486e346@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/390455cdecac28c439b75c73f0d9f17a3f077926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/f5136486e346697f849affe36bacc1f3dee729bb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rustfetch: init at 0.2.0
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
-
-Fix changelog URL formatting in package.nix
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
-
-Update pkgs/by-name/ru/rustfetch/package.nix
-
-Co-authored-by: mana-byte <93316844+mana-byte@users.noreply.github.com>
 ---
- pkgs/by-name/ru/rustfetch/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/ru/rustfetch/package.nix
+ pkgs/by-name/p4/p4/package.nix | 46 ++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rustfetch/package.nix b/pkgs/by-name/ru/rustfetch/package.nix
-new file mode 100644
-index 000000000000..a79134cb102e
---- /dev/null
-+++ b/pkgs/by-name/ru/rustfetch/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rustfetch";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lemuray";
-+    repo = "rustfetch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iGcxDKl36kbEi+OiH4gB2+HxP37bpqAMZguIXDzq3Jw=";
+diff --git a/pkgs/by-name/p4/p4/package.nix b/pkgs/by-name/p4/p4/package.nix
+index 186fd7dfcaec..5e443e93a83a 100644
+--- a/pkgs/by-name/p4/p4/package.nix
++++ b/pkgs/by-name/p4/p4/package.nix
+@@ -39,10 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchurl {
+     # Upstream replaces minor versions, so use archived URL.
+     url = "https://web.archive.org/web/20240526153453id_/https://ftp.perforce.com/perforce/r24.1/bin.tools/p4source.tgz";
+-    sha256 = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
++    hash = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
+   };
+ 
+-  postPatch = lib.optionals stdenv.hostPlatform.isDarwin ''
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # same error as https://github.com/pocoproject/poco/issues/4586
+     substituteInPlace zlib/zutil.h \
+       --replace-fail '#if defined(MACOS) || defined(TARGET_OS_MAC)' '#if defined(MACOS)'
+@@ -79,26 +79,30 @@ stdenv.mkDerivation (finalAttrs: {
+     "-sLIBC++DIR=${lib.getLib stdenv.cc.libcxx}/lib"
+   ];
+ 
+-  CCFLAGS =
+-    # The file contrib/optimizations/slide_hash_neon.h is missing from the
+-    # upstream distribution. It comes from the Android/Chromium sources.
+-    lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ];
++  env = {
++    CCFLAGS = toString (
++      # The file contrib/optimizations/slide_hash_neon.h is missing from the
++      # upstream distribution. It comes from the Android/Chromium sources.
++      lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ]
++    );
+ 
+-  "C++FLAGS" =
+-    # Avoid a compilation error that only occurs for 4-byte longs.
+-    lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
+-    # See the "Header dependency changes" section of
+-    # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
+-    # information on why we need to include these.
+-    ++
+-      lib.optionals
+-        (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
+-        [
+-          "-include"
+-          "limits"
+-          "-include"
+-          "thread"
+-        ];
++    "C++FLAGS" = toString (
++      # Avoid a compilation error that only occurs for 4-byte longs.
++      lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
++      # See the "Header dependency changes" section of
++      # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
++      # information on why we need to include these.
++      ++
++        lib.optionals
++          (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
++          [
++            "-include"
++            "limits"
++            "-include"
++            "thread"
++          ]
++    );
 +  };
-+  cargoHash = "sha256-87wfFczmgCft4ke/RQKi54wvqFKGRJMtqhkwQgDCedg=";
-+
-+  meta = {
-+    description = "CLI tool designed to fetch system information in the fastest and safest way possible";
-+    homepage = "https://github.com/lemuray/rustfetch";
-+    changelog = "https://github.com/lemuray/rustfetch/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ lefaucheur0769 ];
-+    mainProgram = "rustfetch";
-+  };
-+})
+ 
+   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     export MACOSX_SDK=$SDKROOT
