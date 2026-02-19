@@ -1,48 +1,40 @@
-From: "Assistant" <Assistant@users.noreply.github.com>
+From: "Assistant" <assistant.moetron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncplay: 1.7.4 -> 1.7.5
-Date: Thu, 19 Feb 2026 22:11:30 +0000
-Message-ID: <492271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncplay: 1.7.4 -> 1.7.5
+Date: Thu, 19 Feb 2026 22:11:31 +0000
+Message-ID: <492271.patch.d2c5c18913dc@nixpkgs.nixlore.dev>
+In-Reply-To: <492271@nixpkgs.nixlore.dev>
+References: <492271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492271/commits/d2c5c18913dca27708571fcce7ef87305bde0ecb
 X-GitHub-Login: Assistant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release](https://github.com/Syncplay/syncplay/releases/tag/v1.7.5)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492271
-base-commit: 8325ecbf97a5cf645fd71ae393ed015d72f9483e
+ pkgs/by-name/sy/syncplay/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syncplay/package.nix b/pkgs/by-name/sy/syncplay/package.nix
+index a876bb6ec746..84cede3607ff 100644
+--- a/pkgs/by-name/sy/syncplay/package.nix
++++ b/pkgs/by-name/sy/syncplay/package.nix
+@@ -9,7 +9,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "syncplay";
+-  version = "1.7.4";
++  version = "1.7.5";
+ 
+   pyproject = false;
+ 
+@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "Syncplay";
+     repo = "syncplay";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-23OTj+KUmYtrhzIS4A9Gq/tClOLwaeo50+Fcm1tn47M=";
++    sha256 = "sha256-qNkucK7+OuNmTGLuTn4hXxKjMq3WpT4CvGRXoQ2+1Oc=";
+   };
+ 
+   patches = [
