@@ -1,48 +1,144 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextflow: makeWrapper --set NXF_OPTS prevents $USER expansion at runtime
-Date: Thu, 19 Feb 2026 03:46:11 +0000
-Message-ID: <491970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.4.0 -> 5.5.0
+Date: Thu, 19 Feb 2026 03:48:09 +0000
+Message-ID: <491960.c3924532610@nixpkgs.nixlore.dev>
+In-Reply-To: <491960@nixpkgs.nixlore.dev>
+References: <491960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491970
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491960#issuecomment-3924532610
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+## `nixpkgs-review` result
 
-The `nextflow` package wrapper uses `makeWrapper --set NXF_OPTS "-Duser.name=..."` to pass the current username to the JVM. However, `makeWrapper`'s `--set` flag uses Bash `${value@Q}` quoting internally, which single-quotes the value. This prevents `$USER` from being expanded at runtime.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Actual wrapper output
-
-```bash
-export NXF_OPTS='-Duser.name=${USER}'
-```
-
-`${USER}` is a literal string, not expanded.
-
-### Expected wrapper output
-
-```bash
-export NXF_OPTS="-Duser.name=$USER"
-```
-
-`$USER` should expand to the actual username at runtime.
-
-## Impact
-
-Nextflow passes `-Duser.name=${USER}` (literally) to the JVM, meaning `user.name` is set to the string `${USER}` instead of the actual username. This affects any Nextflow functionality that relies on `System.getProperty("user.name")`.
-
-Related to: https://github.com/NixOS/nixpkgs/issues/192396
-
-## Fix
-
-Replace `--set NXF_OPTS` with `--run 'export NXF_OPTS=...'` to allow shell expansion at runtime. This also preserves any existing `NXF_OPTS` the user may have set.
-
-## Metadata
-
-- Maintainer: @Etjean @mulatta
+Command: `nixpkgs-review pr 491960 --additional-package python314Packages.pypdfium2.passthru.tests`
+Commit: `f4608ddf6825ef4712f8b6c9281c3d8332d2b6ee`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/491970
+### `x86_64-linux`
+
+  :white_check_mark: 39 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- pdfding
+- pdfding.dist
+- python313Packages.camelot
+- python313Packages.camelot.dist
+- python313Packages.fpdf2
+- python313Packages.fpdf2.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2
+- python313Packages.pypdfium2.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.camelot
+- python314Packages.camelot.dist
+- python314Packages.fpdf2
+- python314Packages.fpdf2.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
+- python314Packages.pypdfium2
+- python314Packages.pypdfium2.dist
+- python314Packages.pypdfium2.passthru.tests.cross
+- python314Packages.pypdfium2.passthru.tests.cross.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- pdfding
+- pdfding.dist
+- python313Packages.camelot
+- python313Packages.camelot.dist
+- python313Packages.fpdf2
+- python313Packages.fpdf2.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2 (python314Packages.pypdfium2.passthru.tests.cross)
+- python313Packages.pypdfium2.dist (python314Packages.pypdfium2.passthru.tests.cross.dist)
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.camelot
+- python314Packages.camelot.dist
+- python314Packages.fpdf2
+- python314Packages.fpdf2.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
+- python314Packages.pypdfium2
+- python314Packages.pypdfium2.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tocpdf
+- tocpdf.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 35 packages built:
+
+- pdfding
+- pdfding.dist
+- python313Packages.camelot
+- python313Packages.camelot.dist
+- python313Packages.fpdf2
+- python313Packages.fpdf2.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2
+- python313Packages.pypdfium2.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.camelot
+- python314Packages.camelot.dist
+- python314Packages.fpdf2
+- python314Packages.fpdf2.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
+- python314Packages.pypdfium2
+- python314Packages.pypdfium2.dist
+- python314Packages.pypdfium2.passthru.tests.cross
+- python314Packages.pypdfium2.passthru.tests.cross.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
