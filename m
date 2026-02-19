@@ -1,46 +1,85 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p4: move env variables into env, fix optional string
-Date: Thu, 19 Feb 2026 00:05:16 +0000
-Message-ID: <491920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p4: move env variables into env, fix optional string
+Date: Thu, 19 Feb 2026 00:05:17 +0000
+Message-ID: <491920.patch.f5136486e346@nixpkgs.nixlore.dev>
+In-Reply-To: <491920@nixpkgs.nixlore.dev>
+References: <491920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491920/commits/f5136486e346697f849affe36bacc1f3dee729bb
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491920
-base-commit: 07288bc241e9da9dfb63328c2d610aa468ac790c
+ pkgs/by-name/p4/p4/package.nix | 46 ++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/p4/p4/package.nix b/pkgs/by-name/p4/p4/package.nix
+index 186fd7dfcaec..5e443e93a83a 100644
+--- a/pkgs/by-name/p4/p4/package.nix
++++ b/pkgs/by-name/p4/p4/package.nix
+@@ -39,10 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchurl {
+     # Upstream replaces minor versions, so use archived URL.
+     url = "https://web.archive.org/web/20240526153453id_/https://ftp.perforce.com/perforce/r24.1/bin.tools/p4source.tgz";
+-    sha256 = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
++    hash = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
+   };
+ 
+-  postPatch = lib.optionals stdenv.hostPlatform.isDarwin ''
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # same error as https://github.com/pocoproject/poco/issues/4586
+     substituteInPlace zlib/zutil.h \
+       --replace-fail '#if defined(MACOS) || defined(TARGET_OS_MAC)' '#if defined(MACOS)'
+@@ -79,26 +79,30 @@ stdenv.mkDerivation (finalAttrs: {
+     "-sLIBC++DIR=${lib.getLib stdenv.cc.libcxx}/lib"
+   ];
+ 
+-  CCFLAGS =
+-    # The file contrib/optimizations/slide_hash_neon.h is missing from the
+-    # upstream distribution. It comes from the Android/Chromium sources.
+-    lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ];
++  env = {
++    CCFLAGS = toString (
++      # The file contrib/optimizations/slide_hash_neon.h is missing from the
++      # upstream distribution. It comes from the Android/Chromium sources.
++      lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ]
++    );
+ 
+-  "C++FLAGS" =
+-    # Avoid a compilation error that only occurs for 4-byte longs.
+-    lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
+-    # See the "Header dependency changes" section of
+-    # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
+-    # information on why we need to include these.
+-    ++
+-      lib.optionals
+-        (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
+-        [
+-          "-include"
+-          "limits"
+-          "-include"
+-          "thread"
+-        ];
++    "C++FLAGS" = toString (
++      # Avoid a compilation error that only occurs for 4-byte longs.
++      lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
++      # See the "Header dependency changes" section of
++      # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
++      # information on why we need to include these.
++      ++
++        lib.optionals
++          (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
++          [
++            "-include"
++            "limits"
++            "-include"
++            "thread"
++          ]
++    );
++  };
+ 
+   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     export MACOSX_SDK=$SDKROOT
