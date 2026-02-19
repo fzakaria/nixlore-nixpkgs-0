@@ -1,49 +1,53 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.224.5 -> 0.224.6
-Date: Thu, 19 Feb 2026 06:02:44 +0000
-Message-ID: <491984.patch.6dab0e18be0d@nixpkgs.nixlore.dev>
-In-Reply-To: <491984@nixpkgs.nixlore.dev>
-References: <491984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.stanza: modernize and remove dependencies
+Date: Thu, 19 Feb 2026 06:02:54 +0000
+Message-ID: <491614.c3924875157@nixpkgs.nixlore.dev>
+In-Reply-To: <491614@nixpkgs.nixlore.dev>
+References: <491614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491984/commits/6dab0e18be0dd05e71658ba4d27cfd75be599768
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491614#issuecomment-3924875157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/491614
+--------- Report for 'x86_64-linux' ---------
+20 packages built:
+libretranslate libretranslate.dist python313Packages.argos-translate-files python313Packages.argos-translate-files.dist python313Packages.argostranslate python313Packages.argostranslate.dist python313Packages.stanza python313Packages.stanza.dist python313Packages.translatehtml python313Packages.translatehtml.dist python314Packages.argos-translate-files python314Packages.argos-translate-files.dist python314Packages.argostranslate python314Packages.argostranslate.dist python314Packages.libretranslate python314Packages.libretranslate.dist python314Packages.stanza python314Packages.stanza.dist python314Packages.translatehtml python314Packages.translatehtml.dist
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 0f8908ffb574..76889dfef407 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -107,7 +107,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.224.5";
-+  version = "0.224.6";
- 
-   outputs = [
-     "out"
-@@ -120,7 +120,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GXvvj9jFayUDQxnxlDiQqJMTWcy4V8dMKlNNwfHkdb0=";
-+    hash = "sha256-GbTWkD+JVYr+jem9MBQ4bTtPDogIU1XfQy2RmsnY9uI=";
-   };
- 
-   postPatch = ''
-@@ -140,7 +140,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-bROXswYAFuI7aRVoRvO3HhXIPfV19Is/SNtfhIiJ50Y=";
-+  cargoHash = "sha256-FTbxMJrub0l0hL8zisD2Ov9JXIRwZjOuTkzjmrImOd4=";
- 
-   nativeBuildInputs = [
-     cmake
+Logs can be found under:
+/home/runner/.cache/nixpkgs-review/pr-491614/logs
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.cltk
+- python313Packages.cltk.dist
+
+  :white_check_mark: 20 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python314Packages.argos-translate-files
+- python314Packages.argos-translate-files.dist
+- python314Packages.argostranslate
+- python314Packages.argostranslate.dist
+- python314Packages.libretranslate
+- python314Packages.libretranslate.dist
+- python314Packages.stanza
+- python314Packages.stanza.dist
+- python314Packages.translatehtml
+- python314Packages.translatehtml.dist
