@@ -1,27 +1,15 @@
-From: "richiejp" <richiejp@users.noreply.github.com>
+From: "Kritnich" <Kritnich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
-Date: Thu, 19 Feb 2026 09:44:35 +0000
-Message-ID: <475019.rc2826643045@nixpkgs.nixlore.dev>
-In-Reply-To: <475019.rc2825365618@nixpkgs.nixlore.dev>
-References: <475019@nixpkgs.nixlore.dev> <475019.rc2825365618@nixpkgs.nixlore.dev>
+Subject: Re: nixos/scanservjs: settings (host/port) ignored in v3.0.4
+Date: Thu, 19 Feb 2026 15:03:27 +0000
+Message-ID: <475043.c3927845273@nixpkgs.nixlore.dev>
+In-Reply-To: <475043@nixpkgs.nixlore.dev>
+References: <475043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#discussion_r2826643045
-X-GitHub-Login: richiejp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475043#issuecomment-3927845273
+X-GitHub-Login: Kritnich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/accessibility/voxinput.nix b/nixos/modules/services/accessibility/voxinput.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  options.services.voxinput = {
-> +    enable = lib.mkEnableOption "VoxInput speech-to-text daemon";
-> +
-> +    package = lib.mkPackageOption pkgs "voxinput" { };
-> +
-> +    environment = lib.mkOption {
-> +      default = { };
-> +      type = lib.types.attrsOf lib.types.str;
-
-Thanks, I just changed it to lib.types.attrs the same as other modules use for env vars.
+That update not only broke `settings.port` and `settings.host`, it broke configuration of scanservjs via the module entirely.
