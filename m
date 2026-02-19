@@ -1,17 +1,25 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystfel-headless: migrate to by-name
-Date: Thu, 19 Feb 2026 01:18:39 +0000
-Message-ID: <463205.c3924136572@nixpkgs.nixlore.dev>
-In-Reply-To: <463205@nixpkgs.nixlore.dev>
-References: <463205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yafu: init at 3.0
+Date: Thu, 19 Feb 2026 20:12:16 +0000
+Message-ID: <463065.rc2829935597@nixpkgs.nixlore.dev>
+In-Reply-To: <463065.patch.5020bee449be@nixpkgs.nixlore.dev>
+References: <463065@nixpkgs.nixlore.dev> <463065.patch.5020bee449be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463205#issuecomment-3924136572
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463065#discussion_r2829935597
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm all for using by-name, so this is fine with me (the maintainer). I'm not sure about the crystfel-headless alias and this being in another `.nix` file and directory. Is that how you do it with the by-name scheme?
+> diff --git a/pkgs/by-name/ya/yafu/package.nix b/pkgs/by-name/ya/yafu/package.nix
+> @@ -0,0 +1,147 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  makeWrapper,
 
-This pattern is used already in multiple places in by-name
+```suggestion
+  makeBinaryWrapper,
+```
