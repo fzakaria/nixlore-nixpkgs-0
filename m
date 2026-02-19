@@ -1,27 +1,21 @@
 From: "dtvillafana" <dtvillafana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ansible-language-server: init at 1.2.4
-Date: Thu, 19 Feb 2026 21:50:34 +0000
-Message-ID: <491443.rc2830333582@nixpkgs.nixlore.dev>
-In-Reply-To: <491443.rc2830268786@nixpkgs.nixlore.dev>
-References: <491443@nixpkgs.nixlore.dev> <491443.rc2830268786@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 21:51:30 +0000
+Message-ID: <491443.c3930329613@nixpkgs.nixlore.dev>
+In-Reply-To: <491443@nixpkgs.nixlore.dev>
+References: <491443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491443#discussion_r2830333582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491443#issuecomment-3930329613
 X-GitHub-Login: dtvillafana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/ansible-language-server/default.nix b/pkgs/development/tools/language-servers/ansible-language-server/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  nodejs,
-> +  makeWrapper,
-> +  python3,
-> +  writableTmpDirAsHomeHook,
-> +}:
-> +
-> +let
-> +  yarn-berry = yarn-berry_4;
+following these instructions:
+https://nixos.org/manual/nixpkgs/unstable/#javascript-yarnBerry-missing-hashes
+https://nixos.org/manual/nixpkgs/stable/#javascript-yarn-v3-v4
 
-No, other than I was following the nixpkgs reference manual too literally.
+And the helpful review from @pyrox0 
+
+I think we're in better shape
