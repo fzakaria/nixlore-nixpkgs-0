@@ -1,30 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: InvoicePlane has Unauthenticated Path Traversal in Guest Controller
-Date: Thu, 19 Feb 2026 10:13:20 +0000
-Message-ID: <492036@nixpkgs.nixlore.dev>
+Subject: InvoicePlane has a Stored Cross-Site Scripting (XSS) issue
+Date: Thu, 19 Feb 2026 10:13:23 +0000
+Message-ID: <492037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492037
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-23491](https://nvd.nist.gov/vuln/detail/CVE-2026-23491)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0274)
+- [CVE-2026-24745](https://nvd.nist.gov/vuln/detail/CVE-2026-24745)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0275)
 - affected package maintainers: cc @onny
 
 ## Description
 
-InvoicePlane is a self-hosted open source application for managing invoices, clients, and payments. A path traversal vulnerability exists in the `get_file` method of the `Guest` module's `Get` controller in InvoicePlane up to and including through 1.6.3. The vulnerability allows unauthenticated attackers to read arbitrary files on the server by manipulating the input filename. This leads to the disclosure of sensitive information, including configuration files with database credentials. Version 1.6.4 fixes the issue.
+InvoicePlane is a self-hosted open source application for managing invoices, clients, and payments. A Stored Cross-Site Scripting (XSS) vulnerability occurs in the upload Login Logo functions of InvoicePlane version 1.7.0. In the Upload Login Logo, the application allows uploading svg files. Although administrator privileges are required to exploit it, this is still considered a critical vulnerability as it can cause actions such as unauthorized modification of application data, creation of persistent backdoors through stored malicious scripts, and full compromise of the application's integrity. Version 1.7.1 patches the issue.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:L/I:H/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
 
 Affected packages
 - `invoiceplane` (1.7.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/InvoicePlane/InvoicePlane/security/advisories/GHSA-88gq-mv54-v3fc
+Upstream advisory: https://github.com/InvoicePlane/InvoicePlane/security/advisories/GHSA-r9rq-f946-6x54
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/492036
+GitHub: https://github.com/NixOS/nixpkgs/issues/492037
