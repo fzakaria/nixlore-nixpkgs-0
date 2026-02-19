@@ -1,86 +1,64 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] quodlibet: fix build for structuredAttrs
-Date: Thu, 19 Feb 2026 17:08:09 +0000
-Message-ID: <492178.patch.22c1cb381b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] coreutils: move environment variables into env for structuredAttrs
+Date: Thu, 19 Feb 2026 17:08:10 +0000
+Message-ID: <492178.patch.16e2b28230f0@nixpkgs.nixlore.dev>
 In-Reply-To: <492178@nixpkgs.nixlore.dev>
 References: <492178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492178/commits/22c1cb381b0042c32b209c374117b7c1b9e1bd7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492178/commits/16e2b28230f0af67043d67bedc54ff8728d651c9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/quodlibet/default.nix | 50 ++++++++++---------
- 1 file changed, 26 insertions(+), 24 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix | 33 +++++++++++++++------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index d1740db71df6..afade20b517c 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -140,21 +140,6 @@ python3.pkgs.buildPythonApplication rec {
-     pytest-xdist
-   ]);
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 998050399cda..7be6d4b54b5e 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -187,23 +187,26 @@ stdenv.mkDerivation (finalAttrs: {
+     && (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
+     && !stdenv.hostPlatform.isAarch32;
  
--  pytestFlags = [
--    # missing translation strings in potfiles
--    "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
--    # require networking
--    "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
--    "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
--    # upstream does actually not enforce source code linting
--    "--ignore=tests/quality"
--    # marked as flaky, breaks in sandbox
--    "--deselect=tests/test_library_file.py::TWatchedFileLibrary::test_watched_adding"
--  ]
--  ++ lib.optionals (withXineBackend || !withGstPlugins) [
--    "--ignore=tests/plugin/test_replaygain.py"
--  ];
+-  # Prevents attempts of running 'help2man' on cross-built binaries.
+-  PERL = if isCross then "missing" else null;
 -
-   env.LC_ALL = "en_US.UTF-8";
+   enableParallelBuilding = true;
  
-   preCheck = ''
-@@ -162,15 +147,32 @@ python3.pkgs.buildPythonApplication rec {
-     export XDG_DATA_DIRS="$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_ICON_DIRS:$XDG_DATA_DIRS"
-   '';
+-  NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
+-  FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    [ ]
+-    # Work around a bogus warning in conjunction with musl.
+-    ++ optional stdenv.hostPlatform.isMusl "-Wno-error"
+-    ++ optional stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0"
+-    # gnulib does not consider Clang-specific warnings to be bugs:
+-    # https://lists.gnu.org/r/bug-gnulib/2025-06/msg00325.html
+-    # TODO: find out why these are happening on cygwin, which is gcc
+-    ++ optional (stdenv.cc.isClang || stdenv.hostPlatform.isCygwin) "-Wno-error=format-security"
+-  );
++  env = {
++    NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
++    FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
++    NIX_CFLAGS_COMPILE = toString (
++      [ ]
++      # Work around a bogus warning in conjunction with musl.
++      ++ optional stdenv.hostPlatform.isMusl "-Wno-error"
++      ++ optional stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0"
++      # gnulib does not consider Clang-specific warnings to be bugs:
++      # https://lists.gnu.org/r/bug-gnulib/2025-06/msg00325.html
++      # TODO: find out why these are happening on cygwin, which is gcc
++      ++ optional (stdenv.cc.isClang || stdenv.hostPlatform.isCygwin) "-Wno-error=format-security"
++    );
++  }
++  // optionalAttrs isCross {
++    # Prevents attempts of running 'help2man' on cross-built binaries.
++    PERL = "missing";
++  };
  
--  checkPhase = ''
--    runHook preCheck
--
--    xvfb-run -s '-screen 0 1920x1080x24' \
--      dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf \
--      pytest $pytestFlags
--
--    runHook postCheck
--  '';
-+  checkPhase =
-+    let
-+      pytestFlags = [
-+        # missing translation strings in potfiles
-+        "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
-+        # require networking
-+        "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
-+        "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
-+        # upstream does actually not enforce source code linting
-+        "--ignore=tests/quality"
-+        # marked as flaky, breaks in sandbox
-+        "--deselect=tests/test_library_file.py::TWatchedFileLibrary::test_watched_adding"
-+      ]
-+      ++ lib.optionals (withXineBackend || !withGstPlugins) [
-+        "--ignore=tests/plugin/test_replaygain.py"
-+      ];
-+    in
-+    ''
-+      runHook preCheck
-+
-+      xvfb-run -s '-screen 0 1920x1080x24' \
-+        dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf \
-+        pytest ${lib.concatStringsSep " " pytestFlags}
-+
-+      runHook postCheck
-+    '';
- 
-   preFixup = lib.optionalString (kakasi != null) ''
-     gappsWrapperArgs+=(--prefix PATH : ${lib.getBin kakasi})
+   # Works around a bug with 8.26:
+   # Makefile:3440: *** Recursive variable 'INSTALL' references itself (eventually).  Stop.
