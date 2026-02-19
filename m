@@ -1,25 +1,48 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "rpqt" <rpqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: add warning for `x86_64-darwin` deprecation
-Date: Thu, 19 Feb 2026 14:20:31 +0000
-Message-ID: <492100.c3927600168@nixpkgs.nixlore.dev>
-In-Reply-To: <492100@nixpkgs.nixlore.dev>
-References: <492100@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] ocamlPackages.yocaml*: init at 3.0.0
+Date: Thu, 19 Feb 2026 14:21:03 +0000
+Message-ID: <492114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492100#issuecomment-3927600168
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114
+X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I already adjusted `ci/eval/outpaths.nix` (and the release checks). 
+[YOCaml](https://github.com/xhtmlboi/yocaml) is a framework used to describe build systems in OCaml, with an API suited for creating static site generators. This adds the core library and multiple common plugins from the main repository.
 
-My bad
+## Things done
 
-> Hydra already gets [tons of warnings](https://hydra.nixos.org/jobset/nixpkgs/unstable#tabs-errors) every eval and is fine, so I backed out changes to `release.nix` that I had locally, and it doesn’t look like the `packages-config.nix` consumers should be broken by a warning. 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Ahh, yeah the CI jobs that made use of those where for `x86_64-linux` only
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> But unfortunately there are things in Nixpkgs that like to re‐import Nixpkgs, so I expect to have to do a little digging before CI passes, yeah.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-We should really reduce the amount we re-import `nixpkgs`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492114
+base-commit: c4c6a8dea4a441e4cb2bdb5bc4266a6a9cce3859
