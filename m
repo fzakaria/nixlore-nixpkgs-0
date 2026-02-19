@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adriconf: remove unused pcre dependency
-Date: Thu, 19 Feb 2026 21:19:59 +0000
-Message-ID: <482226.r3828600660@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 21:51:58 +0000
+Message-ID: <482226.merged.1771537918@nixpkgs.nixlore.dev>
 In-Reply-To: <482226@nixpkgs.nixlore.dev>
 References: <482226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482226#pullrequestreview-3828600660
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482226
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as 18ce5bf7ce32985ee24c5d12fad890e1a531c7dd.
