@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github-backup: 0.61.3 -> 0.61.5
-Date: Thu, 19 Feb 2026 21:02:15 +0000
-Message-ID: <492239.closed.1771534935@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 21:02:21 +0000
+Message-ID: <492239.reopened.1771534941@nixpkgs.nixlore.dev>
 In-Reply-To: <492239@nixpkgs.nixlore.dev>
 References: <492239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
