@@ -1,38 +1,49 @@
-From: "Mr.Banana Egg" <183596302+Mr-Banana-Egg@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fix-format
-Date: Thu, 19 Feb 2026 04:24:41 +0000
-Message-ID: <491971.patch.470e17eb12a3@nixpkgs.nixlore.dev>
-In-Reply-To: <491971@nixpkgs.nixlore.dev>
-References: <491971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.kanidm: 1.2.0 -> 1.3.0
+Date: Thu, 19 Feb 2026 04:28:29 +0000
+Message-ID: <491972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491971/commits/470e17eb12a373c5031cc305fe35aaab4ed0f14e
-X-GitHub-Login: Mr-Banana-Egg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491972
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtk-nocsd/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+no real release notes, here's what we have:
+https://github.com/kanidm/kanidm/commit/d9a952b8816054b6f10be564dcd43a7202a2ef02 https://github.com/kanidm/kanidm/pull/4149
 
-diff --git a/pkgs/by-name/gt/gtk-nocsd/package.nix b/pkgs/by-name/gt/gtk-nocsd/package.nix
-index 40fcccf6f0be..58e0178a79fa 100644
---- a/pkgs/by-name/gt/gtk-nocsd/package.nix
-+++ b/pkgs/by-name/gt/gtk-nocsd/package.nix
-@@ -29,12 +29,9 @@ stdenv.mkDerivation {
-     gobject-introspection
-   ];
-   buildPhase = ''
--      runHook preBuild
--    $CC -fPIC -shared ./Source/GTK-NoCSD.c -o libgtk-nocsd.so.0 \
--    	-Wl,-soname,libgtk-nocsd.so.0 \
--    	$(pkg-config --cflags libadwaita-1) \
--    	$(pkg-config --cflags --libs gobject-2.0 gio-2.0)
--      runHook postBuild
-+    runHook preBuild
-+    gcc -fPIC -shared ./Source/GTK-NoCSD.c -o libgtk-nocsd.so.0 -Wl,-soname,libgtk-nocsd.so.0 $(pkg-config --cflags libadwaita-1) $(pkg-config --cflags --libs gobject-2.0 gio-2.0)
-+    runHook postBuild
-   '';
-   installPhase = ''
-     runHook preInstall
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/491972
+base-commit: 041e1c037ad934ab5e7917d6b9705407a745a169
