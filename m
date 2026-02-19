@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contour: remove unused pcre dependency
-Date: Thu, 19 Feb 2026 19:00:12 +0000
-Message-ID: <483543.c3929293383@nixpkgs.nixlore.dev>
-In-Reply-To: <483543@nixpkgs.nixlore.dev>
-References: <483543@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ciscoPacketTracer8
+Date: Thu, 19 Feb 2026 20:36:03 +0000
+Message-ID: <483113.c3929829739@nixpkgs.nixlore.dev>
+In-Reply-To: <483113@nixpkgs.nixlore.dev>
+References: <483113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483543#issuecomment-3929293383
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483113#issuecomment-3929829739
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Cisco Packet Tracer is proprietary software which can't be downloaded automatically, you can download it from www.netacad.com by creating an account and signing up for a free course.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6434
+The Cisco Packet Tracer package needs to be updated as starting with version 9.0.0, the program is distributed as a deb file containing an appimage, you can extract this appimage and run it using appimage-run.
