@@ -1,40 +1,68 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whois: 5.6.5 -> 5.6.6
-Date: Thu, 19 Feb 2026 21:49:21 +0000
-Message-ID: <492260.patch.04e47512e933@nixpkgs.nixlore.dev>
-In-Reply-To: <492260@nixpkgs.nixlore.dev>
-References: <492260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.76 -> 1.0.77
+Date: Thu, 19 Feb 2026 21:50:53 +0000
+Message-ID: <492173.c3930326672@nixpkgs.nixlore.dev>
+In-Reply-To: <492173@nixpkgs.nixlore.dev>
+References: <492173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492260/commits/04e47512e93333be7e9ce2cf3b5ee2d908d3396e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492173#issuecomment-3930326672
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/rfc1036/whois/compare/v5.6.5...v5.6.6
----
- pkgs/by-name/wh/whois/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wh/whois/package.nix b/pkgs/by-name/wh/whois/package.nix
-index c95394a97f82..4503732b8681 100644
---- a/pkgs/by-name/wh/whois/package.nix
-+++ b/pkgs/by-name/wh/whois/package.nix
-@@ -11,14 +11,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "5.6.5";
-+  version = "5.6.6";
-   pname = "whois";
- 
-   src = fetchFromGitHub {
-     owner = "rfc1036";
-     repo = "whois";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zCaM3fMittoEzuMRELqc1ES8QPgZRXVjyHUfMsS5tJA=";
-+    hash = "sha256-RKiXQJoyy3wd/KXphhgjikdmIHl8nmjEzibjk5FKpBQ=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492173`
+Commit: `533d5ddf0096bd64b806719f29eddf6bdc462ada`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+- python314Packages.sagemaker-core
+- python314Packages.sagemaker-core.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+- python314Packages.sagemaker-core
+- python314Packages.sagemaker-core.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+- python314Packages.sagemaker-core
+- python314Packages.sagemaker-core.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+- python314Packages.sagemaker-core
+- python314Packages.sagemaker-core.dist
