@@ -1,123 +1,27 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.2
-Date: Thu, 19 Feb 2026 00:15:46 +0000
-Message-ID: <485482.c3923954095@nixpkgs.nixlore.dev>
-In-Reply-To: <485482@nixpkgs.nixlore.dev>
-References: <485482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] eden: init at 0.1.1
+Date: Thu, 19 Feb 2026 03:53:07 +0000
+Message-ID: <485097.rc2825556924@nixpkgs.nixlore.dev>
+In-Reply-To: <485097.rc2751400430@nixpkgs.nixlore.dev>
+References: <485097@nixpkgs.nixlore.dev> <485097.rc2751400430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482#issuecomment-3923954095
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485097#discussion_r2825556924
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
+> @@ -0,0 +1,229 @@
+> [...]
+> +    (lib.cmakeBool "ENABLE_QT_TRANSLATION" true)
+> +
+> +    # We dont want to bother upstream with potentially outdated compat reports
+> +    (lib.cmakeBool "YUZU_ENABLE_COMPATIBILITY_REPORTING" false)
+> +
+> +    (lib.cmakeFeature "TITLE_BAR_FORMAT_IDLE" "${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) {}")
+> +    (lib.cmakeFeature "TITLE_BAR_FORMAT_RUNNING" "${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) | {}")
+> +  ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 485482`
-Commit: [`e11a8386e6533c5e366a68faf8121d3029faa738`](https://github.com/NixOS/nixpkgs/commit/e11a8386e6533c5e366a68faf8121d3029faa738) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e11a8386e6533c5e366a68faf8121d3029faa738..pull/485482/head))
-Merge: [`897aabff58f98f138afd2c8c381acc870fb3f2a7`](https://github.com/NixOS/nixpkgs/commit/897aabff58f98f138afd2c8c381acc870fb3f2a7)
-
-Logs: https://github.com/Gigahawk/nixpkgs-review-gha/actions/runs/22162944447
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- inventree-part-import
-- inventree-part-import.dist
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.isocodes
-- python313Packages.isocodes.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.isocodes
-- python314Packages.isocodes.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- inventree-part-import
-- inventree-part-import.dist
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.isocodes
-- python313Packages.isocodes.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.isocodes
-- python314Packages.isocodes.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
+Well it does say not recommended on Windows and that UNIX should use thin, is there a way to use thin?
