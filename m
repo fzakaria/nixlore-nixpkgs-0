@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rkdeveloptool: move CPPFLAGS into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:46:53 +0000
-Message-ID: <492209.patch.b143dd9c69a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sooperlooper: move CPPFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:46:54 +0000
+Message-ID: <492209.patch.d4af80cb4be4@nixpkgs.nixlore.dev>
 In-Reply-To: <492209@nixpkgs.nixlore.dev>
 References: <492209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492209/commits/b143dd9c69a07675501b9eb6e7f20c6e09502f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492209/commits/d4af80cb4be478086b3b78cc1288d4e85b66353a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rk/rkdeveloptool/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/so/sooperlooper/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/rk/rkdeveloptool/package.nix b/pkgs/by-name/rk/rkdeveloptool/package.nix
-index 2439b6136eb3..1799adfc7b29 100644
---- a/pkgs/by-name/rk/rkdeveloptool/package.nix
-+++ b/pkgs/by-name/rk/rkdeveloptool/package.nix
-@@ -26,9 +26,10 @@ stdenv.mkDerivation {
-   buildInputs = [ libusb1 ];
+diff --git a/pkgs/by-name/so/sooperlooper/package.nix b/pkgs/by-name/so/sooperlooper/package.nix
+index c849da803959..0644d475067a 100644
+--- a/pkgs/by-name/so/sooperlooper/package.nix
++++ b/pkgs/by-name/so/sooperlooper/package.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   # main.cpp:1568:36: error: '%s' directive output may be truncated writing up to 557 bytes into a region of size 5
--  CPPFLAGS =
-+  env.CPPFLAGS = toString (
-     lib.optionals stdenv.cc.isGNU [ "-Wno-error=format-truncation" ]
--    ++ lib.optionals stdenv.isDarwin [ "-Wno-error=vla-cxx-extension" ];
-+    ++ lib.optionals stdenv.isDarwin [ "-Wno-error=vla-cxx-extension" ]
-+  );
+   # see https://bugs.gentoo.org/925275
+-  CPPFLAGS = "-fpermissive";
++  env.CPPFLAGS = "-fpermissive";
  
-   meta = {
-     homepage = "https://github.com/rockchip-linux/rkdeveloptool";
+   enableParallelBuilding = true;
+ 
