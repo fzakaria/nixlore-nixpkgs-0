@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: 23.2.31 -> 24.0.2
-Date: Thu, 19 Feb 2026 11:38:49 +0000
-Message-ID: <492028.merged.1771501129@nixpkgs.nixlore.dev>
-In-Reply-To: <492028@nixpkgs.nixlore.dev>
-References: <492028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 9.0.5 -> 9.2.0
+Date: Thu, 19 Feb 2026 11:44:56 +0000
+Message-ID: <492022.c3926731462@nixpkgs.nixlore.dev>
+In-Reply-To: <492022@nixpkgs.nixlore.dev>
+References: <492022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492028
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492022#issuecomment-3926731462
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2f2cd689b9301da88a4594f9b92ce5e19482c41.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/491896.
