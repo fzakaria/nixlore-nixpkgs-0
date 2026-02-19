@@ -1,18 +1,19 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustfetch: init at 0.2.0
-Date: Thu, 19 Feb 2026 10:52:07 +0000
-Message-ID: <491498.c3926442634@nixpkgs.nixlore.dev>
-In-Reply-To: <491498@nixpkgs.nixlore.dev>
-References: <491498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chickenPackages_{4,5}.eggDerivation: move env variables into env
+Date: Thu, 19 Feb 2026 12:33:29 +0000
+Message-ID: <491384.r3825592560@nixpkgs.nixlore.dev>
+In-Reply-To: <491384@nixpkgs.nixlore.dev>
+References: <491384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491498#issuecomment-3926442634
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491384#pullrequestreview-3825592560
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Usually i'm working on my personnal projects so i tend to rarelly use branches but great idea i'll do it next time
-Is it a good idea to also make a branch when I'll need to update the package ?
+Approved.
 
-Yes, always. Name it with an explicit name like `update/rustfetch`
+Thanks
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
