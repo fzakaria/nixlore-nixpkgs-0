@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbmate: 2.30.0 -> 2.31.0
+Subject: [PATCH 21/27] pragha: move CFLAGS into env for structuredAttrs
 Date: Thu, 19 Feb 2026 18:25:24 +0000
-Message-ID: <492128.c3929059427@nixpkgs.nixlore.dev>
-In-Reply-To: <492128@nixpkgs.nixlore.dev>
-References: <492128@nixpkgs.nixlore.dev>
+Message-ID: <492201.patch.9d1b31976364@nixpkgs.nixlore.dev>
+In-Reply-To: <492201@nixpkgs.nixlore.dev>
+References: <492201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492128#issuecomment-3929059427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/9d1b31976364c9dce9d5886ad6d5536730090b1c
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec wants to merge this PR.
+---
+ pkgs/by-name/pr/pragha/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sarahec is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/pr/pragha/package.nix b/pkgs/by-name/pr/pragha/package.nix
+index e4d45b2e43c1..c6acc17d9575 100644
+--- a/pkgs/by-name/pr/pragha/package.nix
++++ b/pkgs/by-name/pr/pragha/package.nix
+@@ -103,9 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # ++ lib.optional withRygel rygel
+   ;
+ 
+-  CFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
++  env = {
++    CFLAGS = toString [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
++    NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
++  };
+ 
+   postInstall = ''
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
