@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomore403: 1.0.1 -> 1.1.8
-Date: Thu, 19 Feb 2026 21:21:59 +0000
-Message-ID: <492247.c3930143037@nixpkgs.nixlore.dev>
-In-Reply-To: <492247@nixpkgs.nixlore.dev>
-References: <492247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop-bin: 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 21:23:04 +0000
+Message-ID: <492067.merged.1771536184@nixpkgs.nixlore.dev>
+In-Reply-To: <492067@nixpkgs.nixlore.dev>
+References: <492067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492247#issuecomment-3930143037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492247`
-Commit: `7b3e88494f769668d5388f206f96cb5cb1bcb09e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nomore403
+Merged into master as fde8047b5258923a62bbe474d4f0f9500e8a0755.
