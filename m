@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602181 -> 0.1.202602191
-Date: Thu, 19 Feb 2026 17:46:47 +0000
-Message-ID: <492026.merged.1771523207@nixpkgs.nixlore.dev>
-In-Reply-To: <492026@nixpkgs.nixlore.dev>
-References: <492026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.10.3 -> 12.10.4
+Date: Thu, 19 Feb 2026 17:49:23 +0000
+Message-ID: <491846.r3827500181@nixpkgs.nixlore.dev>
+In-Reply-To: <491846@nixpkgs.nixlore.dev>
+References: <491846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491846#pullrequestreview-3827500181
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2531c1077ade453cb185984c69679c7f0a7f268.
+Approved.
+
+Smoke-tested, looks good.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
