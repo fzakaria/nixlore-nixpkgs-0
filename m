@@ -1,15 +1,16 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: fix UB causing SIGTRAP on aarch64-darwin MPS
-Date: Thu, 19 Feb 2026 15:51:42 +0000
-Message-ID: <489817.c3928143107@nixpkgs.nixlore.dev>
-In-Reply-To: <489817@nixpkgs.nixlore.dev>
-References: <489817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradia: 1.11.1 -> 1.11.3
+Date: Thu, 19 Feb 2026 15:59:14 +0000
+Message-ID: <489845.c3928187276@nixpkgs.nixlore.dev>
+In-Reply-To: <489845@nixpkgs.nixlore.dev>
+References: <489845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489817#issuecomment-3928143107
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489845#issuecomment-3928187276
+X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-issue fixed: pytorch/pytorch#175315
+it's all good man dw, for the changelog i'll just remove it, it's really not that important anyway.
+For the version, well accoding to gradia [flatpak manifest](https://github.com/flathub/be.alexandervanhee.gradia/blob/8c1c180ef98d1cdc900b27dee924e334e6bfdbe0/be.alexandervanhee.gradia.json#L93) from flathub, the commit i used should be the correct one so I pretty sure it'll be fine to merge
