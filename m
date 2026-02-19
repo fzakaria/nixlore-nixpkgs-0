@@ -1,48 +1,88 @@
-From: "rpqt" <rpqt@users.noreply.github.com>
+From: "Romain Paquet" <rpqt@rpqt.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] ocamlPackages.yocaml*: init at 3.0.0
-Date: Thu, 19 Feb 2026 14:21:03 +0000
-Message-ID: <492114@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] ocamlPackages.yocaml: init at 3.0.0
+Date: Thu, 19 Feb 2026 14:21:04 +0000
+Message-ID: <492114.patch.eb8d232d92ca@nixpkgs.nixlore.dev>
+In-Reply-To: <492114@nixpkgs.nixlore.dev>
+References: <492114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114/commits/eb8d232d92ca205f928288425b6d2c7bcfea2ace
 X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[YOCaml](https://github.com/xhtmlboi/yocaml) is a framework used to describe build systems in OCaml, with an API suited for creating static site generators. This adds the core library and multiple common plugins from the main repository.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492114
-base-commit: c4c6a8dea4a441e4cb2bdb5bc4266a6a9cce3859
+ .../ocaml-modules/yocaml/default.nix          | 49 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/yocaml/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/yocaml/default.nix b/pkgs/development/ocaml-modules/yocaml/default.nix
+new file mode 100644
+index 000000000000..b8c738ece300
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/yocaml/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  fetchurl,
++  buildDunePackage,
++  logs,
++  fmt,
++  alcotest,
++  qcheck,
++  qcheck-alcotest,
++  ppx_expect,
++  mdx,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "yocaml";
++  version = "3.0.0";
++
++  minimalOCamlVersion = "5.1.1";
++
++  src = fetchurl {
++    url = "https://github.com/xhtmlboi/yocaml/releases/download/v${finalAttrs.version}/yocaml-${finalAttrs.version}.tbz";
++    hash = "sha256-xSN8XzRfdsgp/Z9OxfzQUFHm9DcrJOz3mKSMJknOmg4=";
++  };
++
++  propagatedBuildInputs = [
++    logs
++  ];
++
++  doCheck = true;
++  nativeCheckInputs = [
++    mdx.bin
++  ];
++  checkInputs = [
++    alcotest
++    fmt
++    (mdx.override { inherit logs; })
++    ppx_expect
++    qcheck-alcotest
++    qcheck
++  ];
++
++  meta = {
++    homepage = "https://github.com/xhtmlboi/yocaml";
++    description = "Framework for creating static site generators";
++    changelog = "https://github.com/xhtmlboi/yocaml/blob/main/CHANGES.md";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ rpqt ];
++  };
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0247134879da..fca717894d0e 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -2251,6 +2251,8 @@ let
+ 
+         yaml-sexp = callPackage ../development/ocaml-modules/yaml/yaml-sexp.nix { };
+ 
++        yocaml = callPackage ../development/ocaml-modules/yocaml { };
++
+         yojson = callPackage ../development/ocaml-modules/yojson { };
+ 
+         yojson_2 = yojson.overrideAttrs (_: {
