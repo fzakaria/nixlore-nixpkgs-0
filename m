@@ -1,28 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartz-wm: fix build on darwin
-Date: Thu, 19 Feb 2026 01:04:12 +0000
-Message-ID: <491935.c3924096726@nixpkgs.nixlore.dev>
-In-Reply-To: <491935@nixpkgs.nixlore.dev>
-References: <491935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: remove
+Date: Thu, 19 Feb 2026 01:04:36 +0000
+Message-ID: <491886.r3822964473@nixpkgs.nixlore.dev>
+In-Reply-To: <491886@nixpkgs.nixlore.dev>
+References: <491886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491935#issuecomment-3924096726
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491886#pullrequestreview-3822964473
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491935`
-Commit: `59db8b663c9c0d9936b5ce73372c50540aee1357`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- quartz-wm
-- xquartz
+Reviewed-by: qweered <qweered@users.noreply.github.com>
