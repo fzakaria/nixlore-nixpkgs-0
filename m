@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cpyparsing: 2.4.7.2.4.2 -> 2.4.7.2.4.3
-Date: Thu, 19 Feb 2026 07:10:58 +0000
-Message-ID: <491996.patch.8b2429ee8022@nixpkgs.nixlore.dev>
-In-Reply-To: <491996@nixpkgs.nixlore.dev>
-References: <491996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3007.12 -> 3007.13
+Date: Thu, 19 Feb 2026 07:11:04 +0000
+Message-ID: <491810.c3925090532@nixpkgs.nixlore.dev>
+In-Reply-To: <491810@nixpkgs.nixlore.dev>
+References: <491810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491996/commits/8b2429ee80223ca02340db9215cc261cb820325a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491810#issuecomment-3925090532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cpyparsing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Flakebi wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
-index 187599508e7c..270a1e765961 100644
---- a/pkgs/development/python-modules/cpyparsing/default.nix
-+++ b/pkgs/development/python-modules/cpyparsing/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "cpyparsing";
--  version = "2.4.7.2.4.2";
-+  version = "2.4.7.2.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bmoHri14gWvTekgoScA1v0qVhre+08aRwx0V6AvfPdQ=";
-+    hash = "sha256-5pSZ+fhMiUIe1kLAvlyyfmcKWxtO2m0h9kQY2LrxOjg=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Flakebi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Flakebi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
