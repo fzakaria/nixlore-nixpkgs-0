@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freeipa: Add support for subUIDs and subGIDs
-Date: Thu, 19 Feb 2026 18:39:36 +0000
-Message-ID: <492202.closed.1771526376@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 18:39:39 +0000
+Message-ID: <492202.reopened.1771526379@nixpkgs.nixlore.dev>
 In-Reply-To: <492202@nixpkgs.nixlore.dev>
 References: <492202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
