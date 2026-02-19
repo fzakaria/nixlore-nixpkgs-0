@@ -1,32 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: move CGO_* env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:03:57 +0000
-Message-ID: <492191.c3928943704@nixpkgs.nixlore.dev>
-In-Reply-To: <492191@nixpkgs.nixlore.dev>
-References: <492191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caido: split into caido-cli and caido-desktop
+Date: Thu, 19 Feb 2026 18:04:07 +0000
+Message-ID: <492185.c3928944892@nixpkgs.nixlore.dev>
+In-Reply-To: <492185@nixpkgs.nixlore.dev>
+References: <492185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492191#issuecomment-3928943704
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492185#issuecomment-3928944892
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 492191`
-Commit: `77446a7ffb6daff1b8c40b13bd4df82185a6d33f`
+Command: `nixpkgs-review pr 492185`
+Commit: [`d92b25079f657852085ba2341145a1ee1baa8668`](https://github.com/NixOS/nixpkgs/commit/d92b25079f657852085ba2341145a1ee1baa8668) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d92b25079f657852085ba2341145a1ee1baa8668..pull/492185/head))
+Merge: [`d26912c37235937a37a1a802ef0566f72fcae72d`](https://github.com/NixOS/nixpkgs/commit/d26912c37235937a37a1a802ef0566f72fcae72d)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/22193521451
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- mautrix-signal
+- caido-cli
+- caido-desktop
+
+---
+### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- netcap
-- netcap-nodpi
+- caido-cli
+- caido-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
