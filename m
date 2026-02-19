@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Thu, 19 Feb 2026 18:08:54 +0000
-Message-ID: <491271.c3928972415@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 18:08:55 +0000
+Message-ID: <491271.c3928972512@nixpkgs.nixlore.dev>
 In-Reply-To: <491271@nixpkgs.nixlore.dev>
 References: <491271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#issuecomment-3928972415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271#issuecomment-3928972512
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 491271`
 Commit: `e60e61c600300b9e9a806cb973ad2cb32afaf846`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 20 packages built:
 
