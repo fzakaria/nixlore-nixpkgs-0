@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stestrCheckHook: init
-Date: Thu, 19 Feb 2026 22:15:19 +0000
-Message-ID: <489221.rc2830418293@nixpkgs.nixlore.dev>
-In-Reply-To: <489221.patch.3e0e730e1362@nixpkgs.nixlore.dev>
-References: <489221@nixpkgs.nixlore.dev> <489221.patch.3e0e730e1362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
+Date: Thu, 19 Feb 2026 23:47:57 +0000
+Message-ID: <489528.rc2830686543@nixpkgs.nixlore.dev>
+In-Reply-To: <489528.patch.b1c4304dfef3@nixpkgs.nixlore.dev>
+References: <489528@nixpkgs.nixlore.dev> <489528.patch.b1c4304dfef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489221#discussion_r2830418293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#discussion_r2830686543
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
-> @@ -51,37 +56,73 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/co/comodoro/package.nix b/pkgs/by-name/co/comodoro/package.nix
+> @@ -1,55 +1,105 @@
 > [...]
-> +    "heatclient.tests.unit.test_shell.ShellTestToken.test_stack_create_param_file"
-> +    "heatclient.tests.unit.test_template_utils.TestGetTemplateContents.test_get_template_contents_parse_error"
-> +    "heatclient.tests.unit.test_utils.TestURLFunctions.test_normalise_file_path_to_url_absolute"
-> +    "heatclient.tests.unit.test_shell.ShellTestUserPass.test_stack_create_only_param_file"
-> +    "heatclient.tests.unit.test_template_utils.ShellEnvironmentTest.test_process_environment_file"
-> +    "heatclient.tests.unit.test_shell.ShellTestToken.test_stack_create_only_param_file"
-> +    "heatclient.tests.unit.test_template_utils.ShellEnvironmentTest.test_process_environment_relative_file"
-> +    "heatclient.tests.unit.test_template_utils.ShellEnvironmentTest.test_process_environment_relative_file_up"
+> -  fetchFromGitHub,
+>    stdenv,
+> -  installShellFiles,
+> -  installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+> -  installManPages ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+> -  withTcp ? true,
+> -}:
+> +  ...
 
-eg: does line 94 already cover 95 here? if so, can we avoid this?
+```suggestion
+```
