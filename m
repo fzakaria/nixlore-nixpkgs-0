@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] signal-desktop: 7.89.0 -> 7.90.0
-Date: Thu, 19 Feb 2026 21:24:46 +0000
-Message-ID: <492232.c3930165458@nixpkgs.nixlore.dev>
-In-Reply-To: <492232@nixpkgs.nixlore.dev>
-References: <492232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-ui-canonical: 0.19.5 -> 0.19.6
+Date: Thu, 19 Feb 2026 21:25:30 +0000
+Message-ID: <492244.merged.1771536330@nixpkgs.nixlore.dev>
+In-Reply-To: <492244@nixpkgs.nixlore.dev>
+References: <492244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492232#issuecomment-3930165458
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492244
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a system running stable hence don't have a good way to test this atm.
+Merged into master as 462bf23d713868cf3410f7d9820dfe9bd4376b3f.
