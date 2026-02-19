@@ -1,67 +1,28 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ettercap: add versionCheckHook
-Date: Thu, 19 Feb 2026 08:01:11 +0000
-Message-ID: <492005.patch.af990ed1f042@nixpkgs.nixlore.dev>
-In-Reply-To: <492005@nixpkgs.nixlore.dev>
-References: <492005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.93.2 -> 3.93.3
+Date: Thu, 19 Feb 2026 08:01:22 +0000
+Message-ID: <491985.c3925313907@nixpkgs.nixlore.dev>
+In-Reply-To: <491985@nixpkgs.nixlore.dev>
+References: <491985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492005/commits/af990ed1f0429083f54fd5e5501c8827608a2c1c
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491985#issuecomment-3925313907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also remove obsolete NIX_CFLAGS_COMPILE
----
- pkgs/by-name/et/ettercap/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+@sarcasticadmin wants to merge this PR.
 
-diff --git a/pkgs/by-name/et/ettercap/package.nix b/pkgs/by-name/et/ettercap/package.nix
-index d7d001ba6b33..fc5377e5190f 100644
---- a/pkgs/by-name/et/ettercap/package.nix
-+++ b/pkgs/by-name/et/ettercap/package.nix
-@@ -19,6 +19,7 @@
-   pango,
-   pcre2,
-   pkg-config,
-+  versionCheckHook,
-   zlib,
- }:
- 
-@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     flex
-     pkg-config
-+    versionCheckHook
-   ];
- 
-   buildInputs = [
-@@ -59,6 +61,9 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   preConfigure = ''
-     substituteInPlace CMakeLists.txt \
-       --replace-fail /etc \$\{INSTALL_PREFIX\}/etc \
-@@ -70,9 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DGTK3_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
-   ];
- 
--  # TODO: Remove after the next release (0.8.4 should work without this):
--  env.NIX_CFLAGS_COMPILE = toString [ "-I${harfbuzz.dev}/include/harfbuzz" ];
--
-   meta = {
-     description = "Comprehensive suite for man in the middle attacks";
-     longDescription = ''
-@@ -86,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/Ettercap/ettercap/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-+    mainProgram = "ettercap";
-     maintainers = with lib.maintainers; [
-       pSub
-       makefu
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
