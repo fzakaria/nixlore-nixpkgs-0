@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: move icon to spec-compliant location
-Date: Thu, 19 Feb 2026 12:33:08 +0000
-Message-ID: <491965.c3926994352@nixpkgs.nixlore.dev>
-In-Reply-To: <491965@nixpkgs.nixlore.dev>
-References: <491965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 147.0.3-2 -> 147.0.4-1
+Date: Thu, 19 Feb 2026 12:36:11 +0000
+Message-ID: <492017.c3927011563@nixpkgs.nixlore.dev>
+In-Reply-To: <492017@nixpkgs.nixlore.dev>
+References: <492017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491965#issuecomment-3926994352
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492017#issuecomment-3927011563
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 1.22 update will move to a png anyways I think, reviewing later.
+Thanks for taking care of it :)
