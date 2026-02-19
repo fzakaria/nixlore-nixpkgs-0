@@ -1,49 +1,32 @@
-From: "Emily" <vcs@emily.moe>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.scikit-build-core: backport upstream patch for Darwin
-Date: Thu, 19 Feb 2026 12:42:23 +0000
-Message-ID: <492085.patch.cea1222a92bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.scikit-build-core: avoid rebuilds on linux
+Date: Thu, 19 Feb 2026 12:42:24 +0000
+Message-ID: <492085.patch.b9377a648392@nixpkgs.nixlore.dev>
 In-Reply-To: <492085@nixpkgs.nixlore.dev>
 References: <492085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492085/commits/cea1222a92bf03fe002b52cb6a833cbfba6683cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492085/commits/b9377a648392f6bc72a9c78251a4ff93b8977052
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For now.  We'll clean this up on staging.
 ---
- .../python-modules/scikit-build-core/default.nix     | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/scikit-build-core/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index a436bb78aa32..5e2e86cca1d8 100644
+index 5e2e86cca1d8..b91e36b4fac8 100644
 --- a/pkgs/development/python-modules/scikit-build-core/default.nix
 +++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
+@@ -49,6 +49,8 @@ buildPythonPackage rec {
+     })
+   ];
  
-   # build-system
-   hatch-vcs,
-@@ -37,7 +39,15 @@ buildPythonPackage rec {
-     hash = "sha256-zBTDacTkeclz+/X0SUl1xkxLz4zsfeLOD4Ew0V1Y1iU=";
-   };
- 
--  postPatch = "";
-+  # TODO: Rebuild avoidance; clean up on `staging`.
-+  ${if stdenv.hostPlatform.isDarwin then "patches" else null} = [
-+    # Backport an upstream commit to fix the tests on Darwin.
-+    (fetchpatch {
-+      url = "https://github.com/scikit-build/scikit-build-core/commit/c30f52a3b2bd01dc05f23d3b89332c213006afe0.patch";
-+      excludes = [ ".github/workflows/ci.yml" ];
-+      hash = "sha256-5E9QfF5UcSNY1wzHzieEEHEPYzPjUTb66CKCodYb9vo=";
-+    })
-+  ];
- 
++  postPatch = "";
++
    build-system = [
      hatch-vcs
+     hatchling
