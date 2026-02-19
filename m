@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nirius: 0.6.1 -> 0.7.0
-Date: Thu, 19 Feb 2026 18:16:14 +0000
-Message-ID: <492197.patch.a4a6266b9361@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python313Packages.iamdata: 0.1.202602181 -> 0.1.202602191
+Date: Thu, 19 Feb 2026 18:16:15 +0000
+Message-ID: <492197.patch.bfa03d431e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <492197@nixpkgs.nixlore.dev>
 References: <492197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492197/commits/a4a6266b9361a0a02436019eeb78f230ec1b9654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492197/commits/bfa03d431e3adecaef46530f1e9754ab0ddc1a94
 X-GitHub-Login: KoalaV2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nirius/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202602181...v0.1.202602191
 
-diff --git a/pkgs/by-name/ni/nirius/package.nix b/pkgs/by-name/ni/nirius/package.nix
-index 30fc65aa9a72..d55ec4204e99 100644
---- a/pkgs/by-name/ni/nirius/package.nix
-+++ b/pkgs/by-name/ni/nirius/package.nix
-@@ -6,16 +6,16 @@
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202602191
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 19f83ae76045..6f41f95fdb7e 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nirius";
--  version = "0.6.1";
-+  version = "0.7.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202602181";
++  version = "0.1.202602191";
+   pyproject = true;
  
-   src = fetchFromSourcehut {
-     owner = "~tsdh";
-     repo = "nirius";
-     rev = "nirius-${finalAttrs.version}";
--    hash = "sha256-KAh45AcNB9Y4ahxamtI6/z3l1xg6yf17h4rnZl3w89I=";
-+    hash = "sha256-e/3FOlA29u214gs8Y4Tvk+XJUhT5Bn4GLrptbqrDRw8=";
+   src = fetchFromGitHub {
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6HLwpTFTqS3T6VQ9jwr7+wVv8ARLDbh9a/68txWMvJU=";
++    hash = "sha256-yvfJith7JfwO6lO57K3y98vqGHkEiEzmfM0WAktufck=";
    };
  
--  cargoHash = "sha256-p123QvlB/j0b5kFjICcTI/5ZKL8pzGfIvH80doAhqFA=";
-+  cargoHash = "sha256-4tdPm4+ykEjGeYpQxR3M8Zh84VMDkkQXAaWlehunZ8c=";
- 
-   meta = {
-     description = "Utility commands for the niri wayland compositor";
+   __darwinAllowLocalNetworking = true;
