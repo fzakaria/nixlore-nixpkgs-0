@@ -1,18 +1,23 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
-Date: Thu, 19 Feb 2026 12:38:53 +0000
-Message-ID: <475318.c3927026276@nixpkgs.nixlore.dev>
+Date: Thu, 19 Feb 2026 12:46:36 +0000
+Message-ID: <475318.c3927067037@nixpkgs.nixlore.dev>
 In-Reply-To: <475318@nixpkgs.nixlore.dev>
 References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3927026276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3927067037
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebGPU and Webgl seem to work fine for me..? What I find funny is that the with the normal `firefox` package from `nixpkgs` WebGPU does not work for me but with the `waterfox` package it does? I'm running on an AMD card.  I'm not very experienced with it though, so I could've tested something else.
+WebGPU isn't actually officially supported by Firefox on Linux yet but can be enabled from what I've just read online.
 
-The left one is Waterfox, the right one is vanilla Firefox.
-https://github.com/user-attachments/assets/836fbace-b6c7-4d75-badc-7a173b77d9ed
+> WebGPU is available on Windows as of Firefox 141.
+> WebGPU is available in macOS Tahoe 26 on ARM64 machines, as of Firefox 145.
+> Support for Linux, Android, and Intel-based Macs is in progress.
+
+If I set the config option, WebGPU work son firefox too now.
+
+https://github.com/user-attachments/assets/0b095fb9-02fc-4d54-bf2c-464a98a58905
