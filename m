@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sacremoses: 0.0.35 -> 0.1.1
-Date: Thu, 19 Feb 2026 18:14:32 +0000
-Message-ID: <491271.merged.1771524872@nixpkgs.nixlore.dev>
-In-Reply-To: <491271@nixpkgs.nixlore.dev>
-References: <491271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: mark package as insecure
+Date: Thu, 19 Feb 2026 18:46:13 +0000
+Message-ID: <491337.reopened.1771526773@nixpkgs.nixlore.dev>
+In-Reply-To: <491337@nixpkgs.nixlore.dev>
+References: <491337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491271
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c47edbb534328c38a08864dbcb76160a1fa352b.
+Reopened.
