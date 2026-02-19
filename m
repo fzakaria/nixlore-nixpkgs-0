@@ -1,17 +1,24 @@
-From: "cureforpain" <cureforpain@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-hls-client: 1.6.1 -> 1.6.2
-Date: Thu, 19 Feb 2026 20:13:41 +0000
-Message-ID: <491976.r3828278816@nixpkgs.nixlore.dev>
-In-Reply-To: <491976@nixpkgs.nixlore.dev>
-References: <491976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 20:14:09 +0000
+Message-ID: <491856.c3929702454@nixpkgs.nixlore.dev>
+In-Reply-To: <491856@nixpkgs.nixlore.dev>
+References: <491856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491976#pullrequestreview-3828278816
-X-GitHub-Login: cureforpain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491856#issuecomment-3929702454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: cureforpain <cureforpain@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-491856-to-release-25.11 origin/release-25.11
+cd .worktree/backport-491856-to-release-25.11
+git switch --create backport-491856-to-release-25.11
+git cherry-pick -x 35b99d8e37823809acade45a6572e71abf62d0fd
+```
