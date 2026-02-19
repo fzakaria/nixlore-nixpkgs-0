@@ -1,33 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_5_10: 5.10.250 -> 5.10.251
-Date: Thu, 19 Feb 2026 22:45:42 +0000
-Message-ID: <492285.patch.aef5481c5966@nixpkgs.nixlore.dev>
-In-Reply-To: <492285@nixpkgs.nixlore.dev>
-References: <492285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-olde: init at 0.2.3
+Date: Thu, 19 Feb 2026 22:46:39 +0000
+Message-ID: <492280.c3930583307@nixpkgs.nixlore.dev>
+In-Reply-To: <492280@nixpkgs.nixlore.dev>
+References: <492280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492285/commits/aef5481c59662a24f75923610e59abb0548dd5e2
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492280#issuecomment-3930583307
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e1e01630b223..0dd8cc79f635 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.250",
--        "hash": "sha256:0afmjzlkx5ry8w01p7mafy3zq0xf9md5fpdy2ywn9wm94fi4sxa7",
-+        "version": "5.10.251",
-+        "hash": "sha256:00ac9gzidby7b82s2prq4c3w99a077f5li4v4yq8gdg3zqjpd1g6",
-         "lts": true
-     },
-     "6.6": {
+cc @trofi as an author of the app
