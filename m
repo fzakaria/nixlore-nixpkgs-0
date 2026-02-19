@@ -1,39 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/50] python3Packages.grpcio: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 21:40:18 +0000
-Message-ID: <492257.patch.2ba5b34ed838@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/50] python3Packages.ifcopenshell: move env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 21:40:19 +0000
+Message-ID: <492257.patch.6da45f70bc2c@nixpkgs.nixlore.dev>
 In-Reply-To: <492257@nixpkgs.nixlore.dev>
 References: <492257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257/commits/2ba5b34ed8389d79c3b8617883e2b3692a57e2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257/commits/6da45f70bc2c39320c8494e33a8fa72a154d4f66
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ifcopenshell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index 722d3990eafe..a7c59f6a2c4f 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -64,10 +64,12 @@ buildPythonPackage rec {
-     unset AR
-   '';
+diff --git a/pkgs/development/python-modules/ifcopenshell/default.nix b/pkgs/development/python-modules/ifcopenshell/default.nix
+index 37988bb8452e..09a67f05d542 100644
+--- a/pkgs/development/python-modules/ifcopenshell/default.nix
++++ b/pkgs/development/python-modules/ifcopenshell/default.nix
+@@ -130,7 +130,7 @@ buildPythonPackage rec {
  
--  GRPC_BUILD_WITH_BORING_SSL_ASM = "";
--  GRPC_PYTHON_BUILD_SYSTEM_OPENSSL = 1;
--  GRPC_PYTHON_BUILD_SYSTEM_ZLIB = 1;
--  GRPC_PYTHON_BUILD_SYSTEM_CARES = 1;
-+  env = {
-+    GRPC_BUILD_WITH_BORING_SSL_ASM = "";
-+    GRPC_PYTHON_BUILD_SYSTEM_OPENSSL = 1;
-+    GRPC_PYTHON_BUILD_SYSTEM_ZLIB = 1;
-+    GRPC_PYTHON_BUILD_SYSTEM_CARES = 1;
-+  };
+   pythonImportsCheck = [ "ifcopenshell" ];
  
-   # does not contain any tests
-   doCheck = false;
+-  PYTHONUSERBASE = ".";
++  env.PYTHONUSERBASE = ".";
+ 
+   # We still build with python to generate ifcopenshell_wrapper.py and ifcopenshell_wrapper.so
+   cmakeFlags = [
