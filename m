@@ -1,31 +1,28 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsoup_3: add .meta.changelog
-Date: Thu, 19 Feb 2026 10:22:24 +0000
-Message-ID: <492048.patch.53d5b5cbcde5@nixpkgs.nixlore.dev>
-In-Reply-To: <492048@nixpkgs.nixlore.dev>
-References: <492048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.155 -> 0.3.156
+Date: Thu, 19 Feb 2026 10:25:04 +0000
+Message-ID: <491936.c3926261443@nixpkgs.nixlore.dev>
+In-Reply-To: <491936@nixpkgs.nixlore.dev>
+References: <491936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492048/commits/53d5b5cbcde5aa30ab05c651b9c9bbe6007c8b23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491936#issuecomment-3926261443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular, this will simplify reviewing automatic update PRs.
----
- pkgs/development/libraries/libsoup/3.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+@chrjabs wants to merge this PR.
 
-diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
-index 3e57d8cb47ec..81a11f4cc0da 100644
---- a/pkgs/development/libraries/libsoup/3.x.nix
-+++ b/pkgs/development/libraries/libsoup/3.x.nix
-@@ -112,6 +112,7 @@ stdenv.mkDerivation rec {
-     description = "HTTP client/server library for GNOME";
-     homepage = "https://gitlab.gnome.org/GNOME/libsoup";
-     license = lib.licenses.lgpl2Plus;
-+    changelog = "https://gitlab.gnome.org/GNOME/libsoup/-/blob/${version}/NEWS";
-     inherit (glib.meta) maintainers platforms teams;
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chrjabs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chrjabs is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
