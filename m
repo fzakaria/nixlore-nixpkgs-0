@@ -1,59 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] netcap: move CGO_* env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 17:51:17 +0000
-Message-ID: <492191.patch.d75513badd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] prometheus-dcgm-exporter: move CGO_* env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 17:51:18 +0000
+Message-ID: <492191.patch.d5177e96a244@nixpkgs.nixlore.dev>
 In-Reply-To: <492191@nixpkgs.nixlore.dev>
 References: <492191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492191/commits/d75513badd0903e2d67258b0b511ef3e4e0219de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492191/commits/d5177e96a2440f0cac7ab3d25f59465871553745
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netcap/package.nix | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ pkgs/by-name/pr/prometheus-dcgm-exporter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/netcap/package.nix b/pkgs/by-name/ne/netcap/package.nix
-index f08dfe02bcfa..92768c3334e3 100644
---- a/pkgs/by-name/ne/netcap/package.nix
-+++ b/pkgs/by-name/ne/netcap/package.nix
-@@ -40,22 +40,27 @@ buildGoModule (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/pr/prometheus-dcgm-exporter/package.nix b/pkgs/by-name/pr/prometheus-dcgm-exporter/package.nix
+index 5016e1ae3b7e..ea877b581c35 100644
+--- a/pkgs/by-name/pr/prometheus-dcgm-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-dcgm-exporter/package.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     hash = "sha256-NafQWP1NxHTwmOND8ovy3oVia7qq0rCwZYE3VNlMBKQ=";
+   };
  
-   ldflags = [
--    "-s -w"
-+    "-s"
-+    "-w"
-   ];
+-  CGO_LDFLAGS = "-ldcgm";
++  env.CGO_LDFLAGS = "-ldcgm";
  
-   tags = lib.optionals (!withDpi) [
-     "nodpi"
-   ];
- 
--  CGO_LDFLAGS = lib.optionalString withDpi ''
--    -L${ndpi}/lib -lndpi
--    -L${libprotoident}/lib -lndpi
--  '';
-+  env = lib.optionalAttrs withDpi {
-+    CGO_LDFLAGS = toString [
-+      "-L${ndpi}/lib"
-+      "-lndpi"
-+      "-L${libprotoident}/lib"
-+      "-lndpi"
-+    ];
- 
--  CGO_CFLAGS = lib.optionalString withDpi ''
--    -I${ndpi}/include
--    -I${libprotoident}/include
--  '';
-+    CGO_CFLAGS = toString [
-+      "-I${ndpi}/include"
-+      "-I${libprotoident}/include"
-+    ];
-+  };
- 
-   postInstall = ''
-     mv $out/bin/cmd $out/bin/net
+   buildInputs = [
+     dcgm
