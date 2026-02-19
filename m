@@ -1,49 +1,48 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nextcloud33, nextcloud33Packages: init at 33.0.0; nextcloud31*: drop
-Date: Thu, 19 Feb 2026 15:45:29 +0000
-Message-ID: <492137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nextcloud33: init at 33.0.0
+Date: Thu, 19 Feb 2026 15:45:30 +0000
+Message-ID: <492137.patch.1e427dce4420@nixpkgs.nixlore.dev>
+In-Reply-To: <492137@nixpkgs.nixlore.dev>
+References: <492137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492137/commits/1e427dce44208e2f6652c9f90924571d6e337f21
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://nextcloud.com/changelog/#latest33
-- Dropping nextcloud31* because its EOL https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule#eol-versions
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492137
-base-commit: 003988303cb031eb0e8b40e0c4b5ef5743303a3d
+ pkgs/servers/nextcloud/default.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix    | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 59d08dab8ef3..c9db8e6cf6e7 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -64,6 +64,12 @@ in
+     packages = nextcloud32Packages;
+   };
+ 
++  nextcloud33 = generic {
++    version = "33.0.0";
++    hash = "sha256-b3cwkCJpyHn58q1KoKInyxa1QI7kbwk/aL0yYz90Gr8=";
++    packages = nextcloud33Packages;
++  };
++
+   # tip: get the sha with:
+   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c425e76621f7..f2a45e88afd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3039,6 +3039,7 @@ with pkgs;
+   inherit (callPackages ../servers/nextcloud { })
+     nextcloud31
+     nextcloud32
++    nextcloud33
+     ;
+ 
+   nextcloud31Packages = callPackage ../servers/nextcloud/packages { ncVersion = "31"; };
