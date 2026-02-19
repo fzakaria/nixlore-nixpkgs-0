@@ -1,38 +1,50 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] signal-desktop-bin: 7.89.0 -> 7.90.0
+Subject: [PATCH 0/1] i3-volume: 3.9.0 -> 4.0.0
 Date: Thu, 19 Feb 2026 21:23:42 +0000
-Message-ID: <492250.patch.36ee3828b8f9@nixpkgs.nixlore.dev>
-In-Reply-To: <492250@nixpkgs.nixlore.dev>
-References: <492250@nixpkgs.nixlore.dev>
+Message-ID: <492251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492250/commits/36ee3828b8f938283ca28afd4e844451b1d7168d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492251
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fbda7c48684de3fb4416cdaf26a12af662aa1d9)
----
- pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/hastinbe/i3-volume/compare/v3.9.0...v4.0.0
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
-index eb88c0016db0..3a5c5b3d8f2d 100644
---- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
-@@ -1,12 +1,12 @@
- { callPackage, commandLineArgs }:
- callPackage ./generic.nix { inherit commandLineArgs; } rec {
-   pname = "signal-desktop-bin";
--  version = "7.89.0";
-+  version = "7.90.0";
- 
-   libdir = "opt/Signal";
-   bindir = libdir;
-   extractPkg = "dpkg-deb -x $downloadedFile $out";
- 
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-qGzQ+ZtOCKu69EBEoxVjR5PzgtlrSNBW6SBZ9eG3ooU=";
-+  hash = "sha256-m9tBldv1WvfdLrORIuJQYBQ72rBRHgXSAk0PrwZtAB4=";
- }
+Resolves: https://github.com/NixOS/nixpkgs/issues/492241
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492251
+base-commit: c747386e51f427bdb3e8150d66a0e02595209816
