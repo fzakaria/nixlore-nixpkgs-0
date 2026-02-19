@@ -1,85 +1,98 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] p4: move env variables into env, fix optional string
-Date: Thu, 19 Feb 2026 22:54:23 +0000
-Message-ID: <492288.patch.f5136486e346@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] ccl: move env variables into env, use finalAttrs
+Date: Thu, 19 Feb 2026 22:54:24 +0000
+Message-ID: <492288.patch.60c6ce0d0997@nixpkgs.nixlore.dev>
 In-Reply-To: <492288@nixpkgs.nixlore.dev>
 References: <492288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/f5136486e346697f849affe36bacc1f3dee729bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492288/commits/60c6ce0d0997bf0303497a849115fe8350a80138
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/p4/p4/package.nix | 46 ++++++++++++++++++----------------
- 1 file changed, 25 insertions(+), 21 deletions(-)
+ pkgs/development/compilers/ccl/default.nix | 28 ++++++++++++----------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/p4/p4/package.nix b/pkgs/by-name/p4/p4/package.nix
-index 186fd7dfcaec..5e443e93a83a 100644
---- a/pkgs/by-name/p4/p4/package.nix
-+++ b/pkgs/by-name/p4/p4/package.nix
-@@ -39,10 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+index bfa830112008..27112bb15512 100644
+--- a/pkgs/development/compilers/ccl/default.nix
++++ b/pkgs/development/compilers/ccl/default.nix
+@@ -43,12 +43,12 @@ let
+       or (throw "missing source url for platform ${stdenv.hostPlatform.system}");
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ccl";
+   version = "1.13";
+ 
    src = fetchurl {
-     # Upstream replaces minor versions, so use archived URL.
-     url = "https://web.archive.org/web/20240526153453id_/https://ftp.perforce.com/perforce/r24.1/bin.tools/p4source.tgz";
--    sha256 = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
-+    hash = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
+-    url = "https://github.com/Clozure/ccl/releases/download/v${version}/ccl-${version}-${cfg.arch}.tar.gz";
++    url = "https://github.com/Clozure/ccl/releases/download/v${finalAttrs.version}/ccl-${finalAttrs.version}-${cfg.arch}.tar.gz";
+     sha256 = cfg.sha256;
    };
  
--  postPatch = lib.optionals stdenv.hostPlatform.isDarwin ''
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # same error as https://github.com/pocoproject/poco/issues/4586
-     substituteInPlace zlib/zutil.h \
-       --replace-fail '#if defined(MACOS) || defined(TARGET_OS_MAC)' '#if defined(MACOS)'
-@@ -79,26 +79,30 @@ stdenv.mkDerivation (finalAttrs: {
-     "-sLIBC++DIR=${lib.getLib stdenv.cc.libcxx}/lib"
-   ];
+@@ -64,13 +64,15 @@ stdenv.mkDerivation rec {
+         m4
+       ];
  
--  CCFLAGS =
--    # The file contrib/optimizations/slide_hash_neon.h is missing from the
--    # upstream distribution. It comes from the Android/Chromium sources.
--    lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ];
+-  CCL_RUNTIME = cfg.runtime;
+-  CCL_KERNEL = cfg.kernel;
 +  env = {
-+    CCFLAGS = toString (
-+      # The file contrib/optimizations/slide_hash_neon.h is missing from the
-+      # upstream distribution. It comes from the Android/Chromium sources.
-+      lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ]
-+    );
- 
--  "C++FLAGS" =
--    # Avoid a compilation error that only occurs for 4-byte longs.
--    lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
--    # See the "Header dependency changes" section of
--    # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
--    # information on why we need to include these.
--    ++
--      lib.optionals
--        (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
--        [
--          "-include"
--          "limits"
--          "-include"
--          "thread"
--        ];
-+    "C++FLAGS" = toString (
-+      # Avoid a compilation error that only occurs for 4-byte longs.
-+      lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
-+      # See the "Header dependency changes" section of
-+      # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
-+      # information on why we need to include these.
-+      ++
-+        lib.optionals
-+          (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
-+          [
-+            "-include"
-+            "limits"
-+            "-include"
-+            "thread"
-+          ]
-+    );
++    CCL_RUNTIME = cfg.runtime;
++    CCL_KERNEL = cfg.kernel;
 +  };
  
-   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     export MACOSX_SDK=$SDKROOT
+   postPatch =
+     if stdenv.hostPlatform.isDarwin then
+       ''
+-        substituteInPlace lisp-kernel/${CCL_KERNEL}/Makefile \
++        substituteInPlace lisp-kernel/${finalAttrs.env.CCL_KERNEL}/Makefile \
+           --replace "M4 = gm4"   "M4 = m4" \
+           --replace "dtrace"     "/usr/sbin/dtrace" \
+           --replace "/bin/rm"    "${coreutils}/bin/rm" \
+@@ -81,7 +83,7 @@ stdenv.mkDerivation rec {
+       ''
+     else
+       ''
+-        substituteInPlace lisp-kernel/${CCL_KERNEL}/Makefile \
++        substituteInPlace lisp-kernel/${finalAttrs.env.CCL_KERNEL}/Makefile \
+           --replace "/bin/rm"    "${coreutils}/bin/rm" \
+           --replace "/bin/echo"  "${coreutils}/bin/echo"
+ 
+@@ -90,10 +92,10 @@ stdenv.mkDerivation rec {
+       '';
+ 
+   buildPhase = ''
+-    make -C lisp-kernel/${CCL_KERNEL} clean
+-    make -C lisp-kernel/${CCL_KERNEL} all
++    make -C lisp-kernel/${finalAttrs.env.CCL_KERNEL} clean
++    make -C lisp-kernel/${finalAttrs.env.CCL_KERNEL} all
+ 
+-    ./${CCL_RUNTIME} -n -b -e '(ccl:rebuild-ccl :full t)' -e '(ccl:quit)'
++    ./${finalAttrs.env.CCL_RUNTIME} -n -b -e '(ccl:rebuild-ccl :full t)' -e '(ccl:quit)'
+   '';
+ 
+   installPhase = ''
+@@ -101,9 +103,9 @@ stdenv.mkDerivation rec {
+     cp -r .  "$out/share/ccl-installation"
+ 
+     mkdir -p "$out/bin"
+-    echo -e '#!${runtimeShell}\n'"$out/share/ccl-installation/${CCL_RUNTIME}"' "$@"\n' > "$out"/bin/"${CCL_RUNTIME}"
+-    chmod a+x "$out"/bin/"${CCL_RUNTIME}"
+-    ln -s "$out"/bin/"${CCL_RUNTIME}" "$out"/bin/ccl
++    echo -e '#!${runtimeShell}\n'"$out/share/ccl-installation/${finalAttrs.env.CCL_RUNTIME}"' "$@"\n' > "$out"/bin/"${finalAttrs.env.CCL_RUNTIME}"
++    chmod a+x "$out"/bin/"${finalAttrs.env.CCL_RUNTIME}"
++    ln -s "$out"/bin/"${finalAttrs.env.CCL_RUNTIME}" "$out"/bin/ccl
+   '';
+ 
+   hardeningDisable = [ "format" ];
+@@ -118,4 +120,4 @@ stdenv.mkDerivation rec {
+     teams = [ lib.teams.lisp ];
+     platforms = lib.attrNames options;
+   };
+-}
++})
