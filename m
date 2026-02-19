@@ -1,39 +1,43 @@
 From: "Romain Paquet" <rpqt@rpqt.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] ocamlPackages.yocaml_yaml: init at 3.0.0
-Date: Thu, 19 Feb 2026 14:21:08 +0000
-Message-ID: <492114.patch.22110bcc9e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] ocamlPackages.yocaml_syndication: init at 3.0.0
+Date: Thu, 19 Feb 2026 14:21:09 +0000
+Message-ID: <492114.patch.4648884eb7d1@nixpkgs.nixlore.dev>
 In-Reply-To: <492114@nixpkgs.nixlore.dev>
 References: <492114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114/commits/22110bcc9e788b667abea5d583547d1755a4fa98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114/commits/4648884eb7d1e49c1aea7a9d54d46bcaf151e0c8
 X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/yocaml/yaml.nix | 35 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/yocaml/yaml.nix
+ .../ocaml-modules/yocaml/syndication.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/yocaml/syndication.nix
 
-diff --git a/pkgs/development/ocaml-modules/yocaml/yaml.nix b/pkgs/development/ocaml-modules/yocaml/yaml.nix
+diff --git a/pkgs/development/ocaml-modules/yocaml/syndication.nix b/pkgs/development/ocaml-modules/yocaml/syndication.nix
 new file mode 100644
-index 000000000000..cebdad8d2b91
+index 000000000000..40aea463c789
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/yocaml/yaml.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/ocaml-modules/yocaml/syndication.nix
+@@ -0,0 +1,43 @@
 +{
 +  buildDunePackage,
 +  mdx,
 +  yocaml,
-+  yaml,
++  fmt,
++  alcotest,
++  ppx_expect,
++  qcheck,
++  qcheck-alcotest,
 +  logs,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "yocaml_yaml";
++  pname = "yocaml_syndication";
 +
 +  inherit (yocaml)
 +    version
@@ -44,7 +48,6 @@ index 000000000000..cebdad8d2b91
 +
 +  propagatedBuildInputs = [
 +    yocaml
-+    yaml
 +  ];
 +
 +  doCheck = true;
@@ -53,22 +56,27 @@ index 000000000000..cebdad8d2b91
 +  ];
 +  checkInputs = [
 +    (mdx.override { inherit logs; })
++    fmt
++    alcotest
++    ppx_expect
++    qcheck
++    qcheck-alcotest
 +  ];
 +
 +  meta = yocaml.meta // {
-+    description = "Yocaml plugin for dealing with Yaml as metadata provider";
++    description = "Yocaml plugin for dealing with RSS and Atom feed";
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 87c5d84f9a39..e9d9acc608a1 100644
+index e9d9acc608a1..29fa89508cbd 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2259,6 +2259,8 @@ let
+@@ -2257,6 +2257,8 @@ let
  
+         yocaml_runtime = callPackage ../development/ocaml-modules/yocaml/runtime.nix { };
+ 
++        yocaml_syndication = callPackage ../development/ocaml-modules/yocaml/syndication.nix { };
++
          yocaml_unix = callPackage ../development/ocaml-modules/yocaml/unix.nix { };
  
-+        yocaml_yaml = callPackage ../development/ocaml-modules/yocaml/yaml.nix { };
-+
-         yojson = callPackage ../development/ocaml-modules/yojson { };
- 
-         yojson_2 = yojson.overrideAttrs (_: {
+         yocaml_yaml = callPackage ../development/ocaml-modules/yocaml/yaml.nix { };
