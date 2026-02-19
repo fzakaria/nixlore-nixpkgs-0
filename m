@@ -1,31 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] dumpasn1: move CFLAGS into env for structuredAttrs
-Date: Thu, 19 Feb 2026 18:25:10 +0000
-Message-ID: <492201.patch.3efe5fd4dfd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] eflite: move CFLAGS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 18:25:11 +0000
+Message-ID: <492201.patch.d8beb46b66c5@nixpkgs.nixlore.dev>
 In-Reply-To: <492201@nixpkgs.nixlore.dev>
 References: <492201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/3efe5fd4dfd6edb3d2f015ad0aa531f51b4891de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492201/commits/d8beb46b66c58fab3f65c241964d809b5e150bfa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dumpasn1/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ef/eflite/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/du/dumpasn1/package.nix b/pkgs/by-name/du/dumpasn1/package.nix
-index f9a878f711b5..cf7a526589bc 100644
---- a/pkgs/by-name/du/dumpasn1/package.nix
-+++ b/pkgs/by-name/du/dumpasn1/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-r40czSLdjCYbt73zK7exCoP/kMq6+pyJfz9LKJLLaXM=";
-   };
+diff --git a/pkgs/by-name/ef/eflite/package.nix b/pkgs/by-name/ef/eflite/package.nix
+index a6aa478947e8..c797057b331f 100644
+--- a/pkgs/by-name/ef/eflite/package.nix
++++ b/pkgs/by-name/ef/eflite/package.nix
+@@ -44,7 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ./format.patch
+   ];
  
--  CFLAGS = ''-DDUMPASN1_CONFIG_PATH='"$(out)/etc/"' '';
-+  env.CFLAGS = ''-DDUMPASN1_CONFIG_PATH='"$(out)/etc/"' '';
+-  CFLAGS = lib.optionalString debug " -DDEBUG=2";
++  env = lib.optionalAttrs debug {
++    CFLAGS = " -DDEBUG=2";
++  };
  
-   makeFlags = [ "prefix=$(out)" ];
- 
+   meta = {
+     homepage = "https://eflite.sourceforge.net";
