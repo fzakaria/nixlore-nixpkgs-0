@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1oom: 1.11.7 -> 1.11.8
-Date: Thu, 19 Feb 2026 20:05:56 +0000
-Message-ID: <492049.c3929646562@nixpkgs.nixlore.dev>
-In-Reply-To: <492049@nixpkgs.nixlore.dev>
-References: <492049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 20:12:48 +0000
+Message-ID: <491856.merged.1771531968@nixpkgs.nixlore.dev>
+In-Reply-To: <491856@nixpkgs.nixlore.dev>
+References: <491856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492049#issuecomment-3929646562
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491856
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as e62797cd03ba1e85cb569aef8e40d001730eb4b7.
