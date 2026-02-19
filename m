@@ -1,20 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {coq,rocq}Packages.mk{Coq,Rocq}Derivation: move env variables into env for structuredAttrs
-Date: Thu, 19 Feb 2026 16:15:21 +0000
-Message-ID: <492142.c3928284916@nixpkgs.nixlore.dev>
-In-Reply-To: <492142@nixpkgs.nixlore.dev>
-References: <492142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-hack: 0.6.42 -> 0.6.43
+Date: Thu, 19 Feb 2026 16:16:14 +0000
+Message-ID: <492140.merged.1771517774@nixpkgs.nixlore.dev>
+In-Reply-To: <492140@nixpkgs.nixlore.dev>
+References: <492140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492142#issuecomment-3928284916
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492140
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492142`
-Commit: `cb9287924a2ae9f6218bcdcddcaf8b661d97311c`
+Merged into master as 9fbd840433f7563e48dfbc33840dcca3634f4e3c.
