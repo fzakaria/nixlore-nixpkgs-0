@@ -1,112 +1,113 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] Revert "neovim: set provider configuration to initrc"
-Date: Thu, 19 Feb 2026 18:16:11 +0000
-Message-ID: <492197.patch.8fd30b043e38@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.python-kadmin-rs: 0.6.3 -> 0.7.0
+Date: Thu, 19 Feb 2026 18:16:12 +0000
+Message-ID: <492197.patch.f897d479aca8@nixpkgs.nixlore.dev>
 In-Reply-To: <492197@nixpkgs.nixlore.dev>
 References: <492197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492197/commits/8fd30b043e384b795fa9ba9f7f9434c7f44a9613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492197/commits/f897d479aca87e8073f5ad2410b773512a3bea91
 X-GitHub-Login: KoalaV2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2605.section.md         |  2 -
- pkgs/applications/editors/neovim/wrapper.nix | 48 ++++++++++----------
- 2 files changed, 25 insertions(+), 25 deletions(-)
+ .../python-kadmin-rs/default.nix              | 55 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index 10802b054ec7..2bbb2d565864 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -187,8 +187,6 @@
- - `openrgb` was updated to 1.0rc2, which now uses Plugin API version 4.
-   Some existing OpenRGB plugins may be incompatible or require updates.
- 
--- the `neovim` wrapper sets provider-related configuration in its generated config rather than as wrapper arguments. It should not affect configuration unless you set `wrapRc` to false.
+diff --git a/pkgs/development/python-modules/python-kadmin-rs/default.nix b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+index 7694ed48dc34..35ccf09e80dc 100644
+--- a/pkgs/development/python-modules/python-kadmin-rs/default.nix
++++ b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+@@ -5,56 +5,69 @@
+   rustPlatform,
+   pythonImportsCheckHook,
+   buildPythonPackage,
 -
- - We now use the upstream wrapper script for Gradle, supporting both the `JAVA_HOME` and `GRADLE_OPTS` environment variables.
+-  cargo,
+-  rustc,
+   pkg-config,
+-  sccache,
+-  setuptools,
+-  setuptools-rust,
+-  setuptools-scm,
++  heimdal,
+ }:
+-
+ buildPythonPackage rec {
+   pname = "python-kadmin-rs";
+-  version = "0.6.3";
++  version = "0.7.0";
+   pyproject = true;
  
- ## Nixpkgs Library {#sec-nixpkgs-release-26.05-lib}
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index 6c97a6f22377..e8f04ad30fc3 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -104,16 +104,13 @@ let
-         packpathDirs.myNeovimPackages = vimPackageInfo.vimPackage;
-         finalPackdir = neovimUtils.packDir packpathDirs;
+   src = fetchFromGitHub {
+     owner = "authentik-community";
+     repo = "kadmin-rs";
+     rev = "kadmin/version/${version}";
+-    hash = "sha256-ofoxgaTflem/QG/aQc6M5oxrUl/YoLHzDWlNyeVr0H8=";
++    hash = "sha256-7aRbpQblRFoCmuZJgm2mrGoUNL0BBcIpzlKblCnHVPc=";
+   };
  
--        rcContent = lib.concatStringsSep "\n" (
--          [
--            providerLuaRc
--          ]
--          ++ lib.optional (luaRcContent != "") luaRcContent
--          ++ lib.optional (neovimRcContent' != "") ''
--            vim.cmd.source "${writeText "init.vim" neovimRcContent'}"
--          ''
--          ++ lib.optionals autoconfigure vimPackageInfo.pluginAdvisedLua
--        );
-+        rcContent = ''
-+          ${luaRcContent}
-+        ''
-+        + lib.optionalString (neovimRcContent' != "") ''
-+          vim.cmd.source "${writeText "init.vim" neovimRcContent'}"
-+        ''
-+        + lib.optionalString autoconfigure (lib.concatStringsSep "\n" vimPackageInfo.pluginAdvisedLua);
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-mSwuR8TCljPYgVhguZiu2fXprCl+IEyZxE7ML+FBI98=";
++    hash = "sha256-dzTcB5GfeUbgikznq4YFEzZ75z0zvz4I1/+5UCQ0e2o=";
+   };
  
-         python3Env =
-           lib.warnIf (attrs ? python3Env)
-@@ -128,7 +125,12 @@ let
++  # The include directories of krb5 and heimdal contain overlapping paths.
++  # Only add one and set the other required paths via environment variables.
+   buildInputs = [
+     pkgs.krb5
+   ];
  
-         wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
++  env = {
++    KADMIN_MIT_CLIENT_INCLUDES = "${pkgs.krb5.dev}/include";
++    KADMIN_MIT_SERVER_INCLUDES = "${pkgs.krb5.dev}/include";
++    KADMIN_HEIMDAL_CLIENT_INCLUDES = "${heimdal.dev}/include";
++    KADMIN_HEIMDAL_SERVER_INCLUDES = "${heimdal.dev}/include";
++    KADMIN_MIT_CLIENT_KRB5_CONFIG = "${pkgs.krb5.dev}/bin/krb5-config";
++    KADMIN_MIT_SERVER_KRB5_CONFIG = "${pkgs.krb5.dev}/bin/krb5-config";
++    KADMIN_HEIMDAL_CLIENT_KRB5_CONFIG = "${heimdal.dev}/bin/krb5-config";
++    KADMIN_HEIMDAL_SERVER_KRB5_CONFIG = "${heimdal.dev}/bin/krb5-config";
++
++    K5TEST_MIT_KDB5_UTIL = "${pkgs.krb5}/bin/kdb5_util";
++    K5TEST_MIT_KRB5KDC = "${pkgs.krb5}/bin/krb5kdc";
++    K5TEST_MIT_KADMIN = "${pkgs.krb5}/bin/kadmin";
++    K5TEST_MIT_KADMIN_LOCAL = "${pkgs.krb5}/bin/kadmin.local";
++    K5TEST_MIT_KADMIND = "${pkgs.krb5}/bin/kadmind";
++    K5TEST_MIT_KPROP = "${pkgs.krb5}/bin/kprop";
++    K5TEST_MIT_KINIT = "${pkgs.krb5}/bin/kinit";
++    K5TEST_MIT_KLIST = "${pkgs.krb5}/bin/klist";
++
++    K5TEST_HEIMDAL_KDC = "${heimdal}/libexec/kdc";
++    K5TEST_HEIMDAL_KADMIN = "${heimdal}/bin/kadmin";
++    K5TEST_HEIMDAL_KADMIND = "${heimdal}/libexec/kadmind";
++    K5TEST_HEIMDAL_KINIT = "${heimdal}/bin/kinit";
++    K5TEST_HEIMDAL_KLIST = "${heimdal}/bin/klist";
++    K5TEST_HEIMDAL_KTUTIL = "${heimdal}/bin/ktutil";
++  };
++
+   nativeBuildInputs = [
+-    sccache
+     pkg-config
+     pythonImportsCheckHook
+     rustPlatform.bindgenHook
+     rustPlatform.cargoSetupHook
+-    cargo
+-    rustc
+-  ];
+-
+-  build-system = [
+-    setuptools
+-    setuptools-rust
+-    setuptools-scm
++    rustPlatform.maturinBuildHook
+   ];
  
--        generatedWrapperArgs =
-+        generatedWrapperArgs = [
-+          # vim accepts a limited number of commands so we join all the provider ones
-+          "--add-flags"
-+          ''--cmd "lua ${providerLuaRc}"''
-+        ]
-+        ++
-           lib.optionals
-             (
-               finalAttrs.packpathDirs.myNeovimPackages.start != [ ]
-@@ -140,17 +142,17 @@ let
-               "--add-flags"
-               ''--cmd "set rtp^=${finalPackdir}"''
-             ]
--          ++ lib.optionals finalAttrs.withRuby [
--            "--set"
--            "GEM_HOME"
--            "${rubyEnv}/${rubyEnv.ruby.gemPath}"
--          ]
--          ++ lib.optionals (finalAttrs.runtimeDeps != [ ]) [
--            "--suffix"
--            "PATH"
--            ":"
--            (lib.makeBinPath finalAttrs.runtimeDeps)
--          ];
-+        ++ lib.optionals finalAttrs.withRuby [
-+          "--set"
-+          "GEM_HOME"
-+          "${rubyEnv}/${rubyEnv.ruby.gemPath}"
-+        ]
-+        ++ lib.optionals (finalAttrs.runtimeDeps != [ ]) [
-+          "--suffix"
-+          "PATH"
-+          ":"
-+          (lib.makeBinPath finalAttrs.runtimeDeps)
-+        ];
+   pythonImportsCheck = [
+     "kadmin"
+-    "kadmin_local"
+   ];
  
-         providerLuaRc = neovimUtils.generateProviderRc {
-           inherit (finalAttrs)
-@@ -179,7 +181,7 @@ let
-         ++ lib.optionals finalAttrs.wrapRc [
-           "--set-default"
-           "VIMINIT"
--          "lua dofile('${writeText "init.lua" finalAttrs.luaRcContent}')"
-+          "lua dofile('${writeText "init.lua" rcContent}')"
-         ]
-         ++ finalAttrs.generatedWrapperArgs;
- 
+   meta = {
