@@ -1,46 +1,31 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.alpaka: add version prefix to unstable version
-Date: Thu, 19 Feb 2026 10:57:55 +0000
-Message-ID: <492055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.alpaka: add version prefix to unstable version
+Date: Thu, 19 Feb 2026 10:57:56 +0000
+Message-ID: <492055.patch.6e91f21312c9@nixpkgs.nixlore.dev>
+In-Reply-To: <492055@nixpkgs.nixlore.dev>
+References: <492055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492055/commits/6e91f21312c9b3f4a241573c096ecf19b9209eec
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492055
-base-commit: ff005e77c2f58a4261ba5b6c024691a3e261f173
+ pkgs/kde/misc/alpaka/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/kde/misc/alpaka/default.nix b/pkgs/kde/misc/alpaka/default.nix
+index 3b3c1828a8e1..a19a4ac91836 100644
+--- a/pkgs/kde/misc/alpaka/default.nix
++++ b/pkgs/kde/misc/alpaka/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkKdeDerivation {
+   pname = "alpaka";
+-  version = "unstable-2024-02-27";
++  version = "0-unstable-2024-02-27";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
