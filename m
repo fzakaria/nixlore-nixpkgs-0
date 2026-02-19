@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jing-trang: add env variable to env for structuredAttrs
-Date: Thu, 19 Feb 2026 05:57:30 +0000
-Message-ID: <491922.merged.1771480650@nixpkgs.nixlore.dev>
-In-Reply-To: <491922@nixpkgs.nixlore.dev>
-References: <491922@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.1.1_=E2=86=92_1.1.2?=
+Date: Thu, 19 Feb 2026 05:59:09 +0000
+Message-ID: <491867.c3924858651@nixpkgs.nixlore.dev>
+In-Reply-To: <491867@nixpkgs.nixlore.dev>
+References: <491867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491922
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491867#issuecomment-3924858651
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a2ff66147b96561e835be57b186a7ac547d1b4f.
+I can’t since Cmdliner 2.x isn’t at the default branch yet.
