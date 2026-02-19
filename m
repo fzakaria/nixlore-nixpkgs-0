@@ -1,15 +1,22 @@
-From: "cassandracomar" <cassandracomar@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntpd-rs: set default log-level to warn
-Date: Thu, 19 Feb 2026 17:34:31 +0000
-Message-ID: <482149.c3928765533@nixpkgs.nixlore.dev>
-In-Reply-To: <482149@nixpkgs.nixlore.dev>
-References: <482149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
+Date: Thu, 19 Feb 2026 17:43:27 +0000
+Message-ID: <482329.rc2829253803@nixpkgs.nixlore.dev>
+In-Reply-To: <482329.rc2778355493@nixpkgs.nixlore.dev>
+References: <482329@nixpkgs.nixlore.dev> <482329.rc2778355493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482149#issuecomment-3928765533
-X-GitHub-Login: cassandracomar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r2829253803
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, haven't had a chance to get back to this PR/fix it. I'll get this updated in the next couple of days.
+> diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
+> @@ -409,6 +414,7 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>  
+>        preStart = ''
+> +        ln -sf ${manage} lasuite-docs-manage
+
+Done.
