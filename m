@@ -1,43 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-hostname: 0-unstable-2026-02-10 -> 0-unstable-2026-02-17
-Date: Thu, 19 Feb 2026 11:03:06 +0000
-Message-ID: <492059.patch.156783079a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <492059@nixpkgs.nixlore.dev>
-References: <492059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lobster: 2025.3 -> 2026.1
+Date: Thu, 19 Feb 2026 11:04:02 +0000
+Message-ID: <492060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492059/commits/156783079a0c553ad96596149e26f45c86391948
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492060
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-hostname/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Fixes:
+* CVE-2026-2259 / https://github.com/NixOS/nixpkgs/issues/489348
+* CVE-2026-2258 / https://github.com/NixOS/nixpkgs/issues/489346
 
-diff --git a/pkgs/by-name/uu/uutils-hostname/package.nix b/pkgs/by-name/uu/uutils-hostname/package.nix
-index a4153183bce2..e3abcfc6bb5b 100644
---- a/pkgs/by-name/uu/uutils-hostname/package.nix
-+++ b/pkgs/by-name/uu/uutils-hostname/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-hostname";
--  version = "0-unstable-2026-02-10";
-+  version = "0-unstable-2026-02-17";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "hostname";
--    rev = "217d1bce696197b13beab7a60dbb99609933a179";
--    hash = "sha256-E50v5IQQNdBiejxrJPwnoBR/V3Qrm8eg+hki2qadlxQ=";
-+    rev = "c047799a57c09ee3878d78dc9134248747e6f677";
-+    hash = "sha256-41+QCRWJ1kUDkGxuTs8M+l96VhPtq25VPEqI58Arn7A=";
-   };
- 
--  cargoHash = "sha256-aE/XXf+tIRSiiixdLmAxPgRVwBsbk4L2grwOFlydMx4=";
-+  cargoHash = "sha256-gt1cC06Viu0trXL1+0/EToybSAJwFL3KVSltqUtpGj0=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
+Changes:
+https://github.com/aardappel/lobster/compare/v2025.3...v2026.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492060`
+Commit: `18cc6be0fc2b70695f9a92d782be1e823cf15a1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lobster
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492060
+base-commit: ff005e77c2f58a4261ba5b6c024691a3e261f173
