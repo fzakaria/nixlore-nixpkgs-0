@@ -1,28 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-bin: 1.16.0 -> 1.16.1
-Date: Thu, 19 Feb 2026 12:59:12 +0000
-Message-ID: <492021.c3927141499@nixpkgs.nixlore.dev>
-In-Reply-To: <492021@nixpkgs.nixlore.dev>
-References: <492021@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: microsoft-edge
+Date: Thu, 19 Feb 2026 13:03:21 +0000
+Message-ID: <492012.c3927164657@nixpkgs.nixlore.dev>
+In-Reply-To: <492012@nixpkgs.nixlore.dev>
+References: <492012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492021#issuecomment-3927141499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492012#issuecomment-3927164657
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@znaniye wants to merge this PR.
+It looks like other distributions and the AUR are facing the same issue. The download URL on the Microsoft website is also broken:
+See https://github.com/NixOS/nixpkgs/pull/490349#issuecomment-3926897197
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: znaniye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: znaniye is a maintainer of all touched packages.
+[Version 145.0.3800.58: February 14, 2026 (Stable)](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel#version-1450380058-february-14-2026-stable)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+For some reason, instead of releasing version .65, the .deb file for .58 was removed from their servers.
+
+[Version 145.0.3800.65: February 17, 2026 (Stable)](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel#version-1450380065-february-17-2026-stable)
