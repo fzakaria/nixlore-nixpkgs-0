@@ -1,31 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] openspades: move NIX_CFLAGS_LINK vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 17:06:02 +0000
-Message-ID: <492176.patch.87d79ab310b1@nixpkgs.nixlore.dev>
-In-Reply-To: <492176@nixpkgs.nixlore.dev>
-References: <492176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colmena: move NIX_EVAL_JOBS into env for structuredAttrs
+Date: Thu, 19 Feb 2026 17:07:06 +0000
+Message-ID: <492177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492176/commits/87d79ab310b1f73c74c55c833a51a28461654cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492177
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openspades/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/openspades/package.nix b/pkgs/by-name/op/openspades/package.nix
-index 4379fbe12e2c..6eebb66c8429 100644
---- a/pkgs/by-name/op/openspades/package.nix
-+++ b/pkgs/by-name/op/openspades/package.nix
-@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
-     cp $notoFont $out/share/games/openspades/Resources/
-   '';
- 
--  NIX_CFLAGS_LINK = "-lopenal";
-+  env.NIX_CFLAGS_LINK = "-lopenal";
- 
-   meta = {
-     description = "Compatible client of Ace of Spades 0.75";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492177
+base-commit: ff246e499c33164ff8c27d820035d56b95eff4ca
