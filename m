@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supermariowar: 2024-unstable-2025-06-18 -> 2025-unstable-2026-02-18
-Date: Thu, 19 Feb 2026 08:52:16 +0000
-Message-ID: <492018.patch.b37a2e4ad14e@nixpkgs.nixlore.dev>
-In-Reply-To: <492018@nixpkgs.nixlore.dev>
-References: <492018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: fix merge order of env attributes
+Date: Thu, 19 Feb 2026 08:55:57 +0000
+Message-ID: <492019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492018/commits/b37a2e4ad14e225de1737bf6d53d37a736b110de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492019
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supermariowar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This way the caller of the function can provide / overwrite env variables without jumping through hoops.
 
-diff --git a/pkgs/by-name/su/supermariowar/package.nix b/pkgs/by-name/su/supermariowar/package.nix
-index 507b94324f89..8525e18149e0 100644
---- a/pkgs/by-name/su/supermariowar/package.nix
-+++ b/pkgs/by-name/su/supermariowar/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "supermariowar";
--  version = "2024-unstable-2025-06-18";
-+  version = "2025-unstable-2026-02-18";
- 
-   src = fetchFromGitHub {
-     owner = "mmatyas";
-     repo = "supermariowar";
--    rev = "71383b07b99a52b57be79cf371ab718337365019";
--    hash = "sha256-PjweE8cGAp8V4LY0/6QzLekQ80Q1qbwDiiSzDirA29s=";
-+    rev = "15db68afc814e393a5af631f0860d77dc5b8cb30";
-+    hash = "sha256-5gvI8Udx7VKsdBsZuq+A6UpC1uqCfTv0k7vQDI0VSro=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492019
+base-commit: 1d27f00d42c84a94061142577aa61fdc74ce823c
