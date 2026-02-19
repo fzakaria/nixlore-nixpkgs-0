@@ -1,31 +1,15 @@
-From: "Manuel F. Schmid" <3769324+mfsch@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] edopro: fix build with premake v5.0.0-beta8
-Date: Thu, 19 Feb 2026 21:24:34 +0000
-Message-ID: <492252.patch.2d4713043d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <492252@nixpkgs.nixlore.dev>
-References: <492252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] signal-desktop: 7.89.0 -> 7.90.0
+Date: Thu, 19 Feb 2026 21:24:46 +0000
+Message-ID: <492232.c3930165458@nixpkgs.nixlore.dev>
+In-Reply-To: <492232@nixpkgs.nixlore.dev>
+References: <492232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492252/commits/2d4713043d9fba7b09b4fd08b3c03f5c6944dcdf
-X-GitHub-Login: mfsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492232#issuecomment-3930165458
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edopro/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
-index de7b73e63a7a..b1cbf4532474 100644
---- a/pkgs/by-name/ed/edopro/package.nix
-+++ b/pkgs/by-name/ed/edopro/package.nix
-@@ -232,7 +232,7 @@ let
-     # (can't use --prebuilt-core or let it build a core on its own without making core updates impossible)
-     postPatch = ''
-       substituteInPlace premake5.lua \
--        --replace-fail 'flags "LinkTimeOptimization"' 'removeflags "LinkTimeOptimization"'
-+        --replace-fail 'flags "LinkTimeOptimization"' 'linktimeoptimization "Off"'
- 
-       substituteInPlace gframe/game.cpp \
-         --replace-fail 'ocgcore = LoadOCGcore(Utils::GetWorkingDirectory())' 'ocgcore = LoadOCGcore("${lib.getLib ocgcore}/lib/")'
+I don't have a system running stable hence don't have a good way to test this atm.
