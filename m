@@ -1,34 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: Document npmHooks and nodejs hooks
-Date: Thu, 19 Feb 2026 09:54:40 +0000
-Message-ID: <487075.rc2826703912@nixpkgs.nixlore.dev>
-In-Reply-To: <487075.patch.240a7b8804c8@nixpkgs.nixlore.dev>
-References: <487075@nixpkgs.nixlore.dev> <487075.patch.240a7b8804c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] qt5: facelift
+Date: Thu, 19 Feb 2026 11:49:55 +0000
+Message-ID: <487372.c3926757702@nixpkgs.nixlore.dev>
+In-Reply-To: <487372@nixpkgs.nixlore.dev>
+References: <487372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075#discussion_r2826703912
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487372#issuecomment-3926757702
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/npm-build-hook.section.md b/doc/hooks/npm-build-hook.section.md
-> @@ -0,0 +1,93 @@
-> [...]
-> +  npmFlags = [
-> +    "--ignore-scripts"
-> +  ];
-> +
-> +  fetchNpmDeps = {
-> +    inherit (finalAttrs) src;
-> +    hash = "...";
-> +  };
+Here are the 2 first commits of this PR, targeting `master` and should be very easy to agree upon and merge, because they cause no rebuilds:
 
-`fetchNpmDeps` not the key used by `npmConfigHook`.
+- https://github.com/NixOS/nixpkgs/pull/492070
 
-```suggestion
-  npmDeps = fetchNpmDeps {
-    inherit (finalAttrs) src;
-    hash = "...";
-  };
-```
+Of course @eryngion is the committer there :).
