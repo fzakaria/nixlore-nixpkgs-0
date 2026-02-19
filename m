@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/50] python3Packages.jax: move env vars into env for structuredAttrs
-Date: Thu, 19 Feb 2026 21:40:20 +0000
-Message-ID: <492257.patch.6eb3cdb860b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/50] python3Packages.kaldi-active-grammar: move env vars into env for structuredAttrs
+Date: Thu, 19 Feb 2026 21:40:21 +0000
+Message-ID: <492257.patch.7155c32bbef5@nixpkgs.nixlore.dev>
 In-Reply-To: <492257@nixpkgs.nixlore.dev>
 References: <492257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257/commits/6eb3cdb860b1d61bed30cfbbd3e89273cf28a9fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257/commits/7155c32bbef5de4b0198bfc5783abcd45effa86e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jax/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/kaldi-active-grammar/default.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-index 97876cc1148f..d310e737c433 100644
---- a/pkgs/development/python-modules/jax/default.nix
-+++ b/pkgs/development/python-modules/jax/default.nix
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/kaldi-active-grammar/default.nix b/pkgs/development/python-modules/kaldi-active-grammar/default.nix
+index 192e48ab78f1..38c00df1b2db 100644
+--- a/pkgs/development/python-modules/kaldi-active-grammar/default.nix
++++ b/pkgs/development/python-modules/kaldi-active-grammar/default.nix
+@@ -34,8 +34,10 @@ buildPythonPackage rec {
+     sha256 = "sha256-VyVshIEVp/ep4Ih7Kj66GF02JEZ4nwgJOtgR2DarzdY=";
+   };
  
-   # The version is automatically set to ".dev" if this variable is not set.
-   # https://github.com/google/jax/commit/e01f2617b85c5bdffc5ffb60b3d8d8ca9519a1f3
--  JAX_RELEASE = "1";
-+  env.JAX_RELEASE = "1";
+-  KALDI_BRANCH = "foo";
+-  KALDIAG_SETUP_RAW = "1";
++  env = {
++    KALDI_BRANCH = "foo";
++    KALDIAG_SETUP_RAW = "1";
++  };
  
-   dependencies = [
-     jaxlib
+   patches = [
+     # Makes sure scikit-build doesn't try to build the dependencies for us
