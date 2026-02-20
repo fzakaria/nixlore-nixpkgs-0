@@ -1,69 +1,51 @@
-From: "Jason Odoom" <jasonodoom@riseup.net>
+From: "philschatz" <philschatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjxl: 0.11.1 -> 0.11.2
-Date: Fri, 20 Feb 2026 06:24:33 +0000
-Message-ID: <492373.patch.2b56137231a8@nixpkgs.nixlore.dev>
-In-Reply-To: <492373@nixpkgs.nixlore.dev>
-References: <492373@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mindustry:_154.3_=E2=86=92_155.4?=
+Date: Fri, 20 Feb 2026 06:26:55 +0000
+Message-ID: <492374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492373/commits/2b56137231a8e16f6cd27b97ef8e4d9edda51ee2
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492374
+X-GitHub-Login: philschatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libjxl/libjxl/releases/tag/v0.11.2
+1. Removed SDL2 patch because it was no longer necessary
+1. Added `substituteInPlace` to fix Gradle 8 duplicate class issue
+1. Updated the directory that built files were in changed
+1. Regenerated `deps.json`
 
-Fixes: CVE-2025-12474
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/li/libjxl/package.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/by-name/li/libjxl/package.nix b/pkgs/by-name/li/libjxl/package.nix
-index baafab3033bf..040b1d7a0bef 100644
---- a/pkgs/by-name/li/libjxl/package.nix
-+++ b/pkgs/by-name/li/libjxl/package.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   brotli,
-   cmake,
-   ctestCheckHook,
-@@ -32,7 +31,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libjxl";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   outputs = [
-     "out"
-@@ -43,7 +42,7 @@ stdenv.mkDerivation rec {
-     owner = "libjxl";
-     repo = "libjxl";
-     tag = "v${version}";
--    hash = "sha256-ORwhKOp5Nog366UkLbuWpjz/6sJhxUO6+SkoJGH+3fE=";
-+    hash = "sha256-L4/BY68ZBCpebQxryR7D1CxrsneYvw8B8EvW2mkF7bA=";
-     # There are various submodules in `third_party/`.
-     fetchSubmodules = true;
-   };
-@@ -145,17 +144,6 @@ stdenv.mkDerivation rec {
-     rm -rf third_party/!(sjpeg)/
-     shopt -u extglob
- 
--    # Fix the build with CMake 4.
--    #
--    # See:
--    #
--    # * <https://github.com/webmproject/sjpeg/commit/9990bdceb22612a62f1492462ef7423f48154072>
--    # * <https://github.com/webmproject/sjpeg/commit/94e0df6d0f8b44228de5be0ff35efb9f946a13c9>
--    substituteInPlace third_party/sjpeg/CMakeLists.txt \
--      --replace-fail \
--        'cmake_minimum_required(VERSION 2.8.7)' \
--        'cmake_minimum_required(VERSION 3.5...3.10)'
--
-     substituteInPlace plugins/gdk-pixbuf/jxl.thumbnailer \
-       --replace '/usr/bin/gdk-pixbuf-thumbnailer' "$out/libexec/gdk-pixbuf-thumbnailer-jxl"
-     substituteInPlace CMakeLists.txt \
+GitHub: https://github.com/NixOS/nixpkgs/pull/492374
+base-commit: ce994f1a7f2add534dec7e83217ed6f5c5a16d1d
