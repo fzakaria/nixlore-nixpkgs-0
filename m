@@ -1,32 +1,29 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-02-19
-Date: Fri, 20 Feb 2026 09:43:15 +0000
-Message-ID: <492378.c3932715675@nixpkgs.nixlore.dev>
-In-Reply-To: <492378@nixpkgs.nixlore.dev>
-References: <492378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-nocsd: create package and add mrbananaegg as maintainer
+Date: Fri, 20 Feb 2026 09:46:05 +0000
+Message-ID: <492094.rc2832317555@nixpkgs.nixlore.dev>
+In-Reply-To: <492094.rc2828536804@nixpkgs.nixlore.dev>
+References: <492094@nixpkgs.nixlore.dev> <492094.rc2828536804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492378#issuecomment-3932715675
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492094#discussion_r2832317555
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gt/gtk-nocsd/package.nix b/pkgs/by-name/gt/gtk-nocsd/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    gtk3
+> +    libadwaita
+> +    glib
+> +    gobject-introspection
+> +  ];
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    gcc -fPIC -shared ./Source/GTK-NoCSD.c -o libgtk-nocsd.so.0 \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The makefile should just be used by the default `buildPhase`.  You shouldn't need to set it at all.
 
-Command: `nixpkgs-review --package linux_xanmod --package linux_xanmod_latest`
-Commit: `44b17b76a701ff0df627f10c1eca4010c6e3a484`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+Looking at the upstream makefile, it seems like it uses `cc`, not `gcc` which should be fine.
