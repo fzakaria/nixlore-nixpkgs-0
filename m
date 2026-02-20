@@ -1,19 +1,15 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open5gs: add patch for CVE-2025-15528
-Date: Fri, 20 Feb 2026 15:49:04 +0000
-Message-ID: <485748.c3935691964@nixpkgs.nixlore.dev>
-In-Reply-To: <485748@nixpkgs.nixlore.dev>
-References: <485748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codecov-cli: 10.4.0 -> 11.2.6
+Date: Fri, 20 Feb 2026 18:16:43 +0000
+Message-ID: <485958.c3936394858@nixpkgs.nixlore.dev>
+In-Reply-To: <485958@nixpkgs.nixlore.dev>
+References: <485958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485748#issuecomment-3935691964
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485958#issuecomment-3936394858
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I resolved the conflicts in the patch here: [blitz@30a8c3b](https://github.com/blitz/nixpkgs/commit/30a8c3bcb2be7249544880afc53a1073ed64815b)
-> 
-> Beyond compiling, I have not tested this.
-
-Thanks so much for doing this!
+Well, it was mostly complaint on my part. The fact is that this PR really has nothing to do with me. I have not used or maintained codecov-cli. For reasons unknown to me, whilst fast-forwarding my fork of nixpkgs, all the commits were committed by me rather than the original committers. Since the merge commits link to the original PRs, GitHub produced the reference above.
