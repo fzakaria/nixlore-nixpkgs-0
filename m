@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fladder: 0.9.0 -> 0.10.1; add desktop entries
-Date: Fri, 20 Feb 2026 16:41:41 +0000
-Message-ID: <482229.c3935943817@nixpkgs.nixlore.dev>
-In-Reply-To: <482229@nixpkgs.nixlore.dev>
-References: <482229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: copy config instead of symlinking to nix store
+Date: Fri, 20 Feb 2026 22:10:14 +0000
+Message-ID: <482534.c3937396475@nixpkgs.nixlore.dev>
+In-Reply-To: <482534@nixpkgs.nixlore.dev>
+References: <482534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482229#issuecomment-3935943817
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482534#issuecomment-3937396475
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks. In another PR of mine I received feedback that tmpfiles is preferred over install/cp: https://github.com/NixOS/nixpkgs/pull/483956#discussion_r2812776172. 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6440
+Same applies here I assume. Probably tmpfiles can simply be changed from symlinking to copying?
