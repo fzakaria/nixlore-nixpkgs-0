@@ -1,27 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2025.16.0 -> 2026.2.0
-Date: Thu, 19 Feb 2026 23:56:24 +0000
-Message-ID: <463077.c3930793933@nixpkgs.nixlore.dev>
-In-Reply-To: <463077@nixpkgs.nixlore.dev>
-References: <463077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tuned: add recommend option, fix ppdSupport, minor refactor
+Date: Fri, 20 Feb 2026 08:31:03 +0000
+Message-ID: <463443.rc2832032204@nixpkgs.nixlore.dev>
+In-Reply-To: <463443.rc2830678459@nixpkgs.nixlore.dev>
+References: <463443@nixpkgs.nixlore.dev> <463443.rc2830678459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463077#issuecomment-3930793933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463443#discussion_r2832032204
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jraygauthier wants to merge this PR.
+> diff --git a/nixos/modules/services/hardware/tuned.nix b/nixos/modules/services/hardware/tuned.nix
+> @@ -61,66 +103,23 @@ let
+> [...]
+> -
+>  {
+>    options.services.tuned = {
+>      enable = lib.mkEnableOption "TuneD";
+>  
+>      package = lib.mkPackageOption pkgs "tuned" { };
+>  
+> -    settings = lib.mkOption {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jraygauthier is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+It's not removed, but moved to line 180
