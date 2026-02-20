@@ -1,60 +1,50 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sile.tests: fix the eval
-Date: Fri, 20 Feb 2026 22:31:56 +0000
-Message-ID: <492601.patch.e9b71a479c92@nixpkgs.nixlore.dev>
-In-Reply-To: <492601@nixpkgs.nixlore.dev>
-References: <492601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ty: 0.0.17 -> 0.0.18
+Date: Fri, 20 Feb 2026 22:34:28 +0000
+Message-ID: <492602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492601/commits/e9b71a479c928386809c39aa83a5adb0277d958b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492602
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the chnage the eval fails on `master` as:
+Diff: https://github.com/astral-sh/ty/compare/0.0.17...0.0.18
 
-    $ nix build --no-link -f. sile.tests
-    error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Changelog: https://github.com/astral-sh/ty/blob/0.0.18/CHANGELOG.md
 
-       … while evaluating derivation 'sile-test'
-         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:536:13
+## Things done
 
-       … while evaluating attribute 'FONTCONFIG_FILE' of derivation 'sile-test'
-         at pkgs/by-name/si/sile/package.nix:164:32:
-          163|           ];
-          164|           inherit (finalAttrs) FONTCONFIG_FILE;
-             |                                ^
-          165|         }
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       error: attribute 'FONTCONFIG_FILE' missing
-       at pkgs/by-name/si/sile/package.nix:164:32:
-          163|           ];
-          164|           inherit (finalAttrs) FONTCONFIG_FILE;
-             |                                ^
-          165|         }
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Co-authored-by: Jo <jopejoe1@missing.ninja>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/si/sile/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
-index 3d8b5c8f60e5..7981bc0ee861 100644
---- a/pkgs/by-name/si/sile/package.nix
-+++ b/pkgs/by-name/si/sile/package.nix
-@@ -161,7 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
-             poppler-utils
-             finalAttrs.finalPackage
-           ];
--          inherit (finalAttrs) FONTCONFIG_FILE;
-+          env.FONTCONFIG_FILE = finalAttrs.env.FONTCONFIG_FILE;
-         }
-         ''
-           output=$(mktemp -t selfcheck-XXXXXX.pdf)
+GitHub: https://github.com/NixOS/nixpkgs/pull/492602
+base-commit: b5e7ee1123a7855fe0680598422d07b860758799
