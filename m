@@ -1,56 +1,47 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "ddcutil: 2.2.3 -> 2.2.5"
-Date: Fri, 20 Feb 2026 14:28:21 +0000
-Message-ID: <492476.c3935198836@nixpkgs.nixlore.dev>
-In-Reply-To: <492476@nixpkgs.nixlore.dev>
-References: <492476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] claude-code: 2.1.47 -> 2.1.49
+Date: Fri, 20 Feb 2026 14:28:22 +0000
+Message-ID: <492480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492476#issuecomment-3935198836
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492480
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2149
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review`
-Commit: `078ae115aa6e37c9d308b6590a46df03446258d0`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- clight
-- clightd
-- ddcui
-- ddcutil
-- ddcutil-service
-- enlightenment.enlightenment
-- fastfetch
-- fastfetch.man
-- gnomeExtensions.brightness-control-using-ddcutil
-- gummy
-- kdePackages.kdeplasma-addons
-- kdePackages.kdeplasma-addons.debug
-- kdePackages.kdeplasma-addons.dev
-- kdePackages.kdeplasma-addons.devtools
-- kdePackages.plasma-desktop
-- kdePackages.plasma-desktop.debug
-- kdePackages.plasma-desktop.dev
-- kdePackages.plasma-desktop.devtools
-- kdePackages.plasma-setup
-- kdePackages.plasma-setup.debug
-- kdePackages.plasma-setup.dev
-- kdePackages.plasma-setup.devtools
-- kdePackages.powerdevil
-- kdePackages.powerdevil.debug
-- kdePackages.powerdevil.dev
-- kdePackages.powerdevil.devtools
-- luminance
-- noctalia-shell
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
+GitHub: https://github.com/NixOS/nixpkgs/pull/492480
+base-commit: 5397d052d2a9c929e16f0657ab0d3cc8eef2c7f5
