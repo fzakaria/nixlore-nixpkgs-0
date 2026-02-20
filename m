@@ -1,65 +1,48 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wlroots: fix build on FreeBSD
-Date: Fri, 20 Feb 2026 17:13:22 +0000
-Message-ID: <492527.patch.cebe295fc87c@nixpkgs.nixlore.dev>
-In-Reply-To: <492527@nixpkgs.nixlore.dev>
-References: <492527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/atticd: use `garage` in the test instead of `minio`
+Date: Fri, 20 Feb 2026 17:15:39 +0000
+Message-ID: <492528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492527/commits/cebe295fc87cd27c517635fca17cd00a4c0b123e
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492528
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wlroots/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Related #490996, `minio` is not supported upstream anymore.
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index 88b6304871ed..d59d4fcb5c57 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -27,6 +27,7 @@
-   libliftoff,
-   libdisplay-info,
-   lcms2,
-+  evdev-proto,
-   nixosTests,
-   testers,
- 
-@@ -88,7 +89,6 @@ let
-         libliftoff
-         libdisplay-info
-         libGL
--        libcap
-         libxkbcommon
-         libgbm
-         pixman
-@@ -102,11 +102,17 @@ let
-         libxcb-render-util
-         libxcb-wm
-       ]
-+      ++ lib.optional stdenv.hostPlatform.isLinux libcap
-+      ++ lib.optional stdenv.hostPlatform.isFreeBSD evdev-proto
-       ++ lib.optional finalAttrs.enableXWayland xwayland
-       ++ extraBuildInputs;
- 
-       mesonFlags = [
-         (lib.mesonEnable "xwayland" finalAttrs.enableXWayland)
-+      ]
-+      # The other allocator, udmabuf, is a linux-specific API
-+      ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
-+        (lib.mesonOption "allocators" "gbm")
-       ];
- 
-       postFixup = ''
-@@ -138,7 +144,7 @@ let
-         inherit (finalAttrs.src.meta) homepage;
-         changelog = "https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/${version}";
-         license = lib.licenses.mit;
--        platforms = lib.platforms.linux;
-+        platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-         maintainers = with lib.maintainers; [
-           synthetica
-           wineee
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492528
+base-commit: 874b630a74554e47c6a14fb40804398b83ea2071
