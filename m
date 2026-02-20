@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update gomuks-web (0.2025.11-unstable-2025-11-01 -> 0.2602.0)
-Date: Fri, 20 Feb 2026 17:51:36 +0000
-Message-ID: <492524.closed.1771609896@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 17:51:37 +0000
+Message-ID: <492524.reopened.1771609897@nixpkgs.nixlore.dev>
 In-Reply-To: <492524@nixpkgs.nixlore.dev>
 References: <492524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
