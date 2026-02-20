@@ -1,48 +1,42 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Boris Nagaev" <bnagaev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] balanceofsatoshis: 19.4.14 -> 20.0.4, add maintainer starius
-Date: Fri, 20 Feb 2026 18:58:52 +0000
-Message-ID: <492554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] balanceofsatoshis: 19.4.14 -> 20.0.4
+Date: Fri, 20 Feb 2026 18:58:53 +0000
+Message-ID: <492554.patch.91833cf394a4@nixpkgs.nixlore.dev>
+In-Reply-To: <492554@nixpkgs.nixlore.dev>
+References: <492554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492554/commits/91833cf394a402af80db32f938307a3282605041
 X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alexbosworth/balanceofsatoshis/blob/master/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492554
-base-commit: 7ce7d3412dbda3c9c8f64b9e7f2b642eac55784e
+ pkgs/by-name/ba/balanceofsatoshis/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ba/balanceofsatoshis/package.nix b/pkgs/by-name/ba/balanceofsatoshis/package.nix
+index bac4fa027759..c98bfb89d12f 100644
+--- a/pkgs/by-name/ba/balanceofsatoshis/package.nix
++++ b/pkgs/by-name/ba/balanceofsatoshis/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "balanceofsatoshis";
+-  version = "19.4.14";
++  version = "20.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "alexbosworth";
+     repo = "balanceofsatoshis";
+     tag = "v${version}";
+-    hash = "sha256-lXwE7/7ZWO6GD4SY0BPh/QXNpxkCYJS00Gjna0DkOE0=";
++    hash = "sha256-2nM+B/e/FSP2rTC2Yktw4mkw7McqL32xTnEYPh/gPAA=";
+   };
+ 
+-  npmDepsHash = "sha256-WKpbYzNd0srD8yVB7Xa4v4qF9qHBiHHtKrYitnqEPTM=";
++  npmDepsHash = "sha256-B77A+HPSDo5Y60TJk7N/8taGdWAZjf72Lvv7t3ziMbI=";
+ 
+   nativeBuildInputs = [ python3 ];
+ 
