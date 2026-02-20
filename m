@@ -1,48 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: match after condition to requires
-Date: Fri, 20 Feb 2026 01:10:53 +0000
-Message-ID: <492319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: match after condition to requires
+Date: Fri, 20 Feb 2026 01:10:54 +0000
+Message-ID: <492319.patch.9d90b62cc86a@nixpkgs.nixlore.dev>
+In-Reply-To: <492319@nixpkgs.nixlore.dev>
+References: <492319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492319/commits/9d90b62cc86a45525247695c2e92919bad422819
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #446408
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492319
-base-commit: bce58f13e40e9a21a273ab3eb5712bc839f58010
+ nixos/modules/services/misc/gitea.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 80f70173bb35..4fc141f03d03 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -783,8 +783,8 @@ in
+       after = [
+         "network.target"
+       ]
+-      ++ optional usePostgresql "postgresql.target"
+-      ++ optional useMysql "mysql.service";
++      ++ optional (cfg.database.createDatabase && usePostgresql) "postgresql.target"
++      ++ optional (cfg.database.createDatabase && useMysql) "mysql.service";
+       requires =
+         optional (cfg.database.createDatabase && usePostgresql) "postgresql.target"
+         ++ optional (cfg.database.createDatabase && useMysql) "mysql.service";
