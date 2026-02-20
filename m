@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-the-package-names: 2.0.2355 -> 2.0.2363
-Date: Fri, 20 Feb 2026 15:20:30 +0000
-Message-ID: <492493.patch.8592404bea0d@nixpkgs.nixlore.dev>
-In-Reply-To: <492493@nixpkgs.nixlore.dev>
-References: <492493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbiton: 2.71.0 -> 2.72.1
+Date: Fri, 20 Feb 2026 15:20:56 +0000
+Message-ID: <492470.c3935561357@nixpkgs.nixlore.dev>
+In-Reply-To: <492470@nixpkgs.nixlore.dev>
+References: <492470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492493/commits/8592404bea0d309f1edfba9f339d3ef3419b4e6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492470#issuecomment-3935561357
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/all-the-package-names/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
-index d9b8dc2fbb2e..bbc8c5f44916 100644
---- a/pkgs/by-name/al/all-the-package-names/package.nix
-+++ b/pkgs/by-name/al/all-the-package-names/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "all-the-package-names";
--  version = "2.0.2355";
-+  version = "2.0.2363";
- 
-   src = fetchFromGitHub {
-     owner = "nice-registry";
-     repo = "all-the-package-names";
-     tag = "v${version}";
--    hash = "sha256-0uJ7r5pqZlv102EOVQd1KQOWzR52DVjmhCmGAyIogpk=";
-+    hash = "sha256-hUgtfqZW5ISrcvXw74PrFxU9vGJTLEml4GdNdXIdtkk=";
-   };
- 
--  npmDepsHash = "sha256-JcRE4TpXFA8LWGJLWCnyEX5jXxnxC4s7HbYAs183JZs=";
-+  npmDepsHash = "sha256-hBycOA6+NLVacN7tPRgzViFFP1LDWcVLub2xhxIJMQw=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492470`
+Commit: [`e49f8015f7fea6435533e0ba4f363ce794530e7a`](https://github.com/NixOS/nixpkgs/commit/e49f8015f7fea6435533e0ba4f363ce794530e7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e49f8015f7fea6435533e0ba4f363ce794530e7a..pull/492470/head))
+Merge: [`dfa0220f5615210c584012f8ae4da999b18ecfb0`](https://github.com/NixOS/nixpkgs/commit/dfa0220f5615210c584012f8ae4da999b18ecfb0)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22229518130
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- orbiton
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- orbiton
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- orbiton
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- orbiton
