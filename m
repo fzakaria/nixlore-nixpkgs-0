@@ -1,8 +1,8 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [25.11] bazarr: 1.5.3 -> 1.5.5, add diogotcorreia as maintainer
-Date: Fri, 20 Feb 2026 16:29:28 +0000
-Message-ID: <492440.closed.1771604968@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 16:29:33 +0000
+Message-ID: <492440.reopened.1771604973@nixpkgs.nixlore.dev>
 In-Reply-To: <492440@nixpkgs.nixlore.dev>
 References: <492440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
