@@ -1,19 +1,15 @@
-From: "coyotoid" <coyotoid@users.noreply.github.com>
+From: "TesseractCat" <TesseractCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.60.0 -> 0.60.3
-Date: Fri, 20 Feb 2026 16:44:24 +0000
-Message-ID: <488091.c3935956292@nixpkgs.nixlore.dev>
-In-Reply-To: <488091@nixpkgs.nixlore.dev>
-References: <488091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] slippi-launcher: init at 2.13.3
+Date: Fri, 20 Feb 2026 16:45:03 +0000
+Message-ID: <488107.c3935959389@nixpkgs.nixlore.dev>
+In-Reply-To: <488107@nixpkgs.nixlore.dev>
+References: <488107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488091#issuecomment-3935956292
-X-GitHub-Login: coyotoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488107#issuecomment-3935959389
+X-GitHub-Login: TesseractCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel I see, wrt backports.
-
-> Are you saying that 0.59.0 is broken in stable or that's just the last version that works in stable?
-
-It's broken in stable.
+Tested on my NixOS system: Launcher launches successfully, however clicking 'play' to launch dolphin gives the error `Required libraries for launching Dolphin may be missing`. I believe that the Slippi AppImage assumes that you have certain libraries present that it doesn't bundle, so we'll need to bundle those as well.
