@@ -1,15 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline: move CFLAGS into env for structuredAttrs
-Date: Fri, 20 Feb 2026 11:45:55 +0000
-Message-ID: <492200.merged.1771587955@nixpkgs.nixlore.dev>
-In-Reply-To: <492200@nixpkgs.nixlore.dev>
-References: <492200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: move CGO_* env vars into env for structuredAttrs
+Date: Fri, 20 Feb 2026 11:46:06 +0000
+Message-ID: <492191.merged.1771587966@nixpkgs.nixlore.dev>
+In-Reply-To: <492191@nixpkgs.nixlore.dev>
+References: <492191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492191
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4903a6f9d5dcee5175dca14ef0ce737e673a7fa2.
+Merged into master as 2f6fc84a03c163b908bde2f20b2f11f23c0758ca.
