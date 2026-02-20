@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: run pytest unit tests
-Date: Tue, 17 Feb 2026 03:50:44 +0000
-Message-ID: <475943.merged.1771300244@nixpkgs.nixlore.dev>
-In-Reply-To: <475943@nixpkgs.nixlore.dev>
-References: <475943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: some buttons not working because JavaFX version
+Date: Fri, 20 Feb 2026 11:39:18 +0000
+Message-ID: <475932.c3933435707@nixpkgs.nixlore.dev>
+In-Reply-To: <475932@nixpkgs.nixlore.dev>
+References: <475932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475943
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475932#issuecomment-3933435707
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b386e319d1e3d57a3e8c8f810f5ddd4de2c2f61.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6439
