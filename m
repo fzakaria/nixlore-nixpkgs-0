@@ -1,48 +1,33 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: Fix build on FreeBSD
-Date: Fri, 20 Feb 2026 16:58:01 +0000
-Message-ID: <492522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: Fix build on FreeBSD
+Date: Fri, 20 Feb 2026 16:58:02 +0000
+Message-ID: <492522.patch.1bcbf5c5b609@nixpkgs.nixlore.dev>
+In-Reply-To: <492522@nixpkgs.nixlore.dev>
+References: <492522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492522/commits/1bcbf5c5b60943c0b19943c2e1e40969d462563d
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-gtk3 doesn't like to build on FreeBSD without x11 or wayland. We will need those anyway, so enable them as they are on linux.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492522
-base-commit: ebe821115d3d5d34bf13f4b21f4eedc5a6e59a67
+ pkgs/by-name/gt/gtk3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk3/package.nix b/pkgs/by-name/gt/gtk3/package.nix
+index 1037bdd50e65..98e575145d7d 100644
+--- a/pkgs/by-name/gt/gtk3/package.nix
++++ b/pkgs/by-name/gt/gtk3/package.nix
+@@ -47,8 +47,8 @@
+   sassc,
+   trackerSupport ? stdenv.hostPlatform.isLinux && (stdenv.buildPlatform == stdenv.hostPlatform),
+   tinysparql,
+-  x11Support ? stdenv.hostPlatform.isLinux,
+-  waylandSupport ? stdenv.hostPlatform.isLinux,
++  x11Support ? stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isFreeBSD,
++  waylandSupport ? stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isFreeBSD,
+   libGL,
+   wayland,
+   wayland-protocols,
