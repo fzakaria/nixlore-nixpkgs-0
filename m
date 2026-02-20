@@ -1,17 +1,15 @@
-From: "Compile-Time" <Compile-Time@users.noreply.github.com>
+From: "rosebeats" <rosebeats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
-Date: Fri, 20 Feb 2026 15:28:52 +0000
-Message-ID: <490382.c3935597962@nixpkgs.nixlore.dev>
-In-Reply-To: <490382@nixpkgs.nixlore.dev>
-References: <490382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixos-generate-config: Find LUKS devices recursively
+Date: Fri, 20 Feb 2026 15:49:34 +0000
+Message-ID: <490157.c3935694267@nixpkgs.nixlore.dev>
+In-Reply-To: <490157@nixpkgs.nixlore.dev>
+References: <490157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#issuecomment-3935597962
-X-GitHub-Login: Compile-Time
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490157#issuecomment-3935694267
+X-GitHub-Login: rosebeats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated package request for upstream changes:
-* `versionCheckHook` is now used for a simple binary test.
-* The patch for the `pgrep` command to correctly find the driver binary is now obsolete - upstream adjusted the command to account for this.
+Pinging @basvandijk since they're marked as the maintainer for the unit tests
