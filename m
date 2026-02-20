@@ -1,50 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
-Date: Fri, 20 Feb 2026 03:00:48 +0000
-Message-ID: <492341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] shairport-sync: add enableAvahi and enableTinySVCmDNS options
+Date: Fri, 20 Feb 2026 03:00:49 +0000
+Message-ID: <492341.patch.7797b66e3ac5@nixpkgs.nixlore.dev>
+In-Reply-To: <492341@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341/commits/7797b66e3ac5c3da052741fca1d532af3ac5b86c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I am still in procurement for the right hardware to test this 🙈~~
-
-Closes #482345
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492341
-base-commit: c207940c56176cf7b7d5b523a86a2cfb364b9957
+ pkgs/by-name/sh/shairport-sync/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shairport-sync/package.nix b/pkgs/by-name/sh/shairport-sync/package.nix
+index 7e4ef2aec05a..10951c7864e3 100644
+--- a/pkgs/by-name/sh/shairport-sync/package.nix
++++ b/pkgs/by-name/sh/shairport-sync/package.nix
+@@ -27,6 +27,7 @@
+   soxr,
+   alac,
+   sndio,
++  enableAvahi ? true,
+   enableAirplay2 ? false,
+   enableStdout ? true,
+   enableAlsa ? true,
+@@ -45,6 +46,7 @@
+   enableAlac ? true,
+   enableConvolution ? true,
+   enableLibdaemon ? false,
++  enableTinySVCmDNS ? true,
+ }:
+ 
+ let
+@@ -78,10 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     openssl
+-    avahi
+     popt
+     libconfig
+   ]
++  ++ optional enableAvahi avahi
+   ++ optional enableLibdaemon libdaemon
+   ++ optional enableAlsa alsa-lib
+   ++ optional enableSndio sndio
+@@ -115,8 +117,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "--sysconfdir=/etc"
+     "--with-ssl=openssl"
+     "--with-stdout"
+-    "--with-avahi"
+   ]
++  ++ optional enableAvahi "--with-avahi"
+   ++ optional enablePulse "--with-pa"
+   ++ optional enablePipewire "--with-pw"
+   ++ optional enableAlsa "--with-alsa"
+@@ -133,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optional enableMetadata "--with-metadata"
+   ++ optional enableMpris "--with-mpris-interface"
+   ++ optional enableMqttClient "--with-mqtt-client"
++  ++ optional enableTinySVCmDNS "--with-tinysvcmdns"
+   ++ optional enableLibdaemon "--with-libdaemon"
+   ++ optional enableAirplay2 "--with-airplay-2";
+ 
