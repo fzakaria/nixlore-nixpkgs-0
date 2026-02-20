@@ -1,15 +1,27 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 2.58.2 -> 3.8.3-snapshot.20261103.72d5a61
-Date: Thu, 19 Feb 2026 12:36:17 +0000
-Message-ID: <471040.c3927012031@nixpkgs.nixlore.dev>
-In-Reply-To: <471040@nixpkgs.nixlore.dev>
-References: <471040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g3proxy: fix cargo build flags to restore g3proxy tools
+Date: Fri, 20 Feb 2026 11:50:50 +0000
+Message-ID: <470861.rc2832840118@nixpkgs.nixlore.dev>
+In-Reply-To: <470861.rc2619197209@nixpkgs.nixlore.dev>
+References: <470861@nixpkgs.nixlore.dev> <470861.rc2619197209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471040#issuecomment-3927012031
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470861#discussion_r2832840118
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGMT. Program seems to function :+1:
+> diff --git a/pkgs/by-name/g3/g3proxy/package.nix b/pkgs/by-name/g3/g3proxy/package.nix
+> @@ -28,6 +28,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    "g3mkcert"
+> +    "-p"
+> +    "g3fcgen"
+> +    "-p"
+> +    "g3iploc"
+> +    "-p"
+> +    "g3statsd"
+>    ];
+
+Yep.
