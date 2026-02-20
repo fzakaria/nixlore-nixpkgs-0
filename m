@@ -1,81 +1,110 @@
 From: "caverav" <camilo@fvv.cl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.opentelemetry-instrumentation-threading: init at 0.55b0
-Date: Fri, 20 Feb 2026 15:09:14 +0000
-Message-ID: <492489.patch.934f40ee8732@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] semgrep: 1.145.0 -> 1.152.0
+Date: Fri, 20 Feb 2026 15:09:15 +0000
+Message-ID: <492489.patch.97a61859ab20@nixpkgs.nixlore.dev>
 In-Reply-To: <492489@nixpkgs.nixlore.dev>
 References: <492489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492489/commits/934f40ee87321f25b15f1652dbaa51fdd22fdca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492489/commits/97a61859ab2031e72300a5241332991aff509c40
 X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package opentelemetry-instrumentation-threading from the opentelemetry-python-contrib source tree.
+- run update.sh to refresh source, wheel, and submodule hashes
+- add missing runtime deps required by 1.152.0: semantic-version and opentelemetry-instrumentation-threading
 
-Required by semgrep 1.152.0 runtime dependencies.
+https://github.com/semgrep/semgrep/releases/tag/v1.152.0
 ---
- .../default.nix                               | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
+ .../python-modules/semgrep/common.nix            | 16 ++++++++--------
+ .../python-modules/semgrep/default.nix           |  4 ++++
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
-new file mode 100644
-index 000000000000..0521aa192c3d
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  buildPythonPackage,
-+  hatchling,
-+  opentelemetry-api,
-+  opentelemetry-instrumentation,
-+  opentelemetry-test-utils,
-+  pytestCheckHook,
-+  wrapt,
-+}:
-+
-+buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-threading";
-+  pyproject = true;
-+
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-threading";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    wrapt
-+  ];
-+
-+  nativeCheckInputs = [
-+    opentelemetry-test-utils
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.threading" ];
-+
-+  meta = opentelemetry-instrumentation.meta // {
-+    description = "Thread context propagation support for OpenTelemetry";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-threading";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86e17acd313e..c50431f774fc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11630,6 +11630,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy
-       { };
+diff --git a/pkgs/development/python-modules/semgrep/common.nix b/pkgs/development/python-modules/semgrep/common.nix
+index 6ff3fd04259b..d77ec89cf6fe 100644
+--- a/pkgs/development/python-modules/semgrep/common.nix
++++ b/pkgs/development/python-modules/semgrep/common.nix
+@@ -1,9 +1,9 @@
+ { lib }:
  
-+  opentelemetry-instrumentation-threading =
-+    callPackage ../development/python-modules/opentelemetry-instrumentation-threading
-+      { };
-+
-   opentelemetry-instrumentation-urllib3 =
-     callPackage ../development/python-modules/opentelemetry-instrumentation-urllib3
-       { };
+ rec {
+-  version = "1.145.0";
++  version = "1.152.0";
+ 
+-  srcHash = "sha256-yeTToWfCchGHGsSx/Ly3FQmj7K8iW66qItYs0MVtJvo=";
++  srcHash = "sha256-CwF9URo3nUfkIWP277y03Bq9P6FUC4CQLjuiYwCPR6M=";
+ 
+   # submodule dependencies
+   # these are fetched so we:
+@@ -13,8 +13,8 @@ rec {
+     "cli/src/semgrep/semgrep_interfaces" = {
+       owner = "semgrep";
+       repo = "semgrep-interfaces";
+-      rev = "e5da9678488bc24e0d5c27a4de71ad67d375cc58";
+-      hash = "sha256-9ilDZQmKYD2JN+CQ8VVyNyrjKYXttF+3KspRPHhuPF8=";
++      rev = "76ce6450aba3422c297b35a16e38b9fd740fc860";
++      hash = "sha256-hU76aICQEI7n4tWwZX2fRjgiVw811E4UDkfqQqxX8c0=";
+     };
+   };
+ 
+@@ -25,19 +25,19 @@ rec {
+   core = {
+     x86_64-linux = {
+       platform = "musllinux_1_0_x86_64.manylinux2014_x86_64";
+-      hash = "sha256-W6qWqGiuqOJcBAvTIbTCj4aMLMiAhabJ22lldu3cAR4=";
++      hash = "sha256-XFZfCxvfCSAs2NxCCbmIU2uN0StNwEPSGaTmaHpYMPo=";
+     };
+     aarch64-linux = {
+       platform = "musllinux_1_0_aarch64.manylinux2014_aarch64";
+-      hash = "sha256-WM2aq4PpYSNqB8PONJAqrYAzQNhIoK1MQvqoJri4S/Q=";
++      hash = "sha256-XdmzHKizsxrls1Ry7pW40f4BRjA6HEayhDUXuxDHoWk=";
+     };
+     x86_64-darwin = {
+       platform = "macosx_10_14_x86_64";
+-      hash = "sha256-cpE+GBOZnWsNKRTFzpAQCl+JaqPl0bgLvW4GFdwnMQc=";
++      hash = "sha256-4ZVFhsN5VyDE/VTnzfellv2dHQIT2nCTKd/54UBRPw0=";
+     };
+     aarch64-darwin = {
+       platform = "macosx_11_0_arm64";
+-      hash = "sha256-FAjHtlrGLOGxE7c0/Qd+SpX6NTIh09zDbVAbxQHCDKc=";
++      hash = "sha256-rEK6kAEKdwIOcmdMhyjTn5MIXbEwLPqrZV3pg3cQINk=";
+     };
+   };
+ 
+diff --git a/pkgs/development/python-modules/semgrep/default.nix b/pkgs/development/python-modules/semgrep/default.nix
+index 8f1bc81e0b2e..7b5adc161094 100644
+--- a/pkgs/development/python-modules/semgrep/default.nix
++++ b/pkgs/development/python-modules/semgrep/default.nix
+@@ -21,6 +21,7 @@
+   opentelemetry-api,
+   opentelemetry-exporter-otlp-proto-http,
+   opentelemetry-instrumentation-requests,
++  opentelemetry-instrumentation-threading,
+   opentelemetry-sdk,
+   mcp,
+   packaging,
+@@ -32,6 +33,7 @@
+   requests,
+   rich,
+   ruamel-yaml,
++  semantic-version,
+   tomli,
+   tqdm,
+   types-freezegun,
+@@ -94,6 +96,7 @@ buildPythonPackage rec {
+     requests
+     rich
+     ruamel-yaml
++    semantic-version
+     tqdm
+     packaging
+     jsonschema
+@@ -109,6 +112,7 @@ buildPythonPackage rec {
+     opentelemetry-sdk
+     opentelemetry-exporter-otlp-proto-http
+     opentelemetry-instrumentation-requests
++    opentelemetry-instrumentation-threading
+   ];
+ 
+   doCheck = true;
