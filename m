@@ -1,15 +1,19 @@
-From: "Trivaris" <Trivaris@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add millennium package
-Date: Fri, 20 Feb 2026 11:59:44 +0000
-Message-ID: <487045.c3933652462@nixpkgs.nixlore.dev>
-In-Reply-To: <487045@nixpkgs.nixlore.dev>
-References: <487045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terragrunt: 0.97.0 -> 0.99.1
+Date: Fri, 20 Feb 2026 18:34:55 +0000
+Message-ID: <486647.r3833649081@nixpkgs.nixlore.dev>
+In-Reply-To: <486647@nixpkgs.nixlore.dev>
+References: <486647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3933652462
-X-GitHub-Login: Trivaris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486647#pullrequestreview-3833649081
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 is there anything else I should change?
+Approved.
+
+There seem to be some breaking changes in `v0.99.0` so this might need a release note entry? Other than that the changes LGTM 👍
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
