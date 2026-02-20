@@ -1,55 +1,21 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.5 -> 1.2.9
-Date: Fri, 20 Feb 2026 10:43:52 +0000
-Message-ID: <492415.c3933008488@nixpkgs.nixlore.dev>
-In-Reply-To: <492415@nixpkgs.nixlore.dev>
-References: <492415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblas: 1.8.1 -> 1.8.1-unstable-2025-11-08
+Date: Fri, 20 Feb 2026 10:44:05 +0000
+Message-ID: <492224.c3933009851@nixpkgs.nixlore.dev>
+In-Reply-To: <492224@nixpkgs.nixlore.dev>
+References: <492224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492415#issuecomment-3933008488
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492224#issuecomment-3933009851
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+vtk find boost component according to libLAS_VERSION. 
+See also https://gitlab.kitware.com/vtk/vtk/-/blob/master/IO/LAS/CMakeLists.txt#L11-L20
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 492415`
-Commit: [`e49444ff4c5d88e6bbe989f938e9c74a99b2b290`](https://github.com/NixOS/nixpkgs/commit/e49444ff4c5d88e6bbe989f938e9c74a99b2b290) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e49444ff4c5d88e6bbe989f938e9c74a99b2b290..pull/492415/head))
-Merge: [`83dd37ce0df5eb4e4ec6d0510f7d6a4d955a2145`](https://github.com/NixOS/nixpkgs/commit/83dd37ce0df5eb4e4ec6d0510f7d6a4d955a2145)
-
-Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/22220070714
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+For boost 1.89 compatible libLAS, we need a develop version of libLAS after 
+https://github.com/libLAS/libLAS/pull/225
+https://github.com/libLAS/libLAS/pull/221
+https://github.com/libLAS/libLAS/commit/54c27adf400fe3a080c6a1be4b60a50e8b4bfe18
