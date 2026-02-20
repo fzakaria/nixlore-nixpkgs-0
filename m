@@ -1,24 +1,29 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: fix patch release version regex
-Date: Fri, 20 Feb 2026 13:11:34 +0000
-Message-ID: <492315.rc2833137814@nixpkgs.nixlore.dev>
-In-Reply-To: <492315.rc2831700953@nixpkgs.nixlore.dev>
-References: <492315@nixpkgs.nixlore.dev> <492315.rc2831700953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] prisma_7, prisma-engines_7: 7.2.0 -> 7.3.0
+Date: Fri, 20 Feb 2026 13:11:47 +0000
+Message-ID: <492446.r3831963200@nixpkgs.nixlore.dev>
+In-Reply-To: <492446@nixpkgs.nixlore.dev>
+References: <492446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492315#discussion_r2833137814
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492446#pullrequestreview-3831963200
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-> @@ -104,7 +104,8 @@ rustPlatform.buildRustPackage rec {
->      updateScript = nix-update-script {
->        extraArgs = [
->          # Ignore subcrate releases (fox, aqua-registry)
-> -        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9])$"
-> +        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-> +
+## `nixpkgs-review` result
 
-done!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492446 --additional-package prisma_7.tests`
+Commit: `70d8b23666788c520a614d00abf83980a8aad29d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- prisma-engines_7
+- prisma_7
+- prisma_7.tests.cli
