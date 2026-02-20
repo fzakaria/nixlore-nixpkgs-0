@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lexy: 0.5.2 -> 0.5.3
-Date: Fri, 20 Feb 2026 02:14:44 +0000
-Message-ID: <492335.patch.c6224429ed75@nixpkgs.nixlore.dev>
-In-Reply-To: <492335@nixpkgs.nixlore.dev>
-References: <492335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sddm-astronaut: refactor, update, reduce closure size, add qweered as a maintainer
+Date: Fri, 20 Feb 2026 02:19:01 +0000
+Message-ID: <492325.c3931207730@nixpkgs.nixlore.dev>
+In-Reply-To: <492325@nixpkgs.nixlore.dev>
+References: <492325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492335/commits/c6224429ed7553d3833408a7a4ec6a9c19a90761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492325#issuecomment-3931207730
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lexy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lexy/package.nix b/pkgs/by-name/le/lexy/package.nix
-index 97a2d11c7320..da9f80a5879d 100644
---- a/pkgs/by-name/le/lexy/package.nix
-+++ b/pkgs/by-name/le/lexy/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "lexy";
--  version = "0.5.2";
-+  version = "0.5.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antoniorodr";
-     repo = "lexy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ff+4QymAAxLK61Zdic26TcUzFEvH1A8X6puynMivKaY=";
-+    hash = "sha256-mw8ZldWmo0p/58dVpkTiKnmEKFcPco/axYD3jD2Wbto=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492325`
+Commit: [`f05295674ba68ce2ea091b63075ee2f8bc310e57`](https://github.com/NixOS/nixpkgs/commit/f05295674ba68ce2ea091b63075ee2f8bc310e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f05295674ba68ce2ea091b63075ee2f8bc310e57..pull/492325/head))
+Merge: [`9b4a779426e422932c19e375c87655684ae1ecef`](https://github.com/NixOS/nixpkgs/commit/9b4a779426e422932c19e375c87655684ae1ecef)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22208623001
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sddm-astronaut
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sddm-astronaut
