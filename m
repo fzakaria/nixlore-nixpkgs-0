@@ -1,16 +1,19 @@
-From: "aaronsox" <aaronsox@users.noreply.github.com>
+From: "erooke" <erooke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
-Date: Fri, 20 Feb 2026 01:53:04 +0000
-Message-ID: <489510.c3931123755@nixpkgs.nixlore.dev>
-In-Reply-To: <489510@nixpkgs.nixlore.dev>
-References: <489510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulip-term: 0.7.0-unstable-2025-05-19 -> 0.7.0-unstable-2026-02-10
+Date: Fri, 20 Feb 2026 03:21:38 +0000
+Message-ID: <489256.c3931379995@nixpkgs.nixlore.dev>
+In-Reply-To: <489256@nixpkgs.nixlore.dev>
+References: <489256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#issuecomment-3931123755
-X-GitHub-Login: aaronsox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489256#issuecomment-3931379995
+X-GitHub-Login: erooke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xai-sdk: 1.6.1 → 1.7.0
-https://github.com/xai-org/xai-sdk-python/releases/tag/v1.7.0
+> > I don't know what the etiquette is for adding oneself to the maintainers list but I would be willing to help maintain this one if y'all wanted.
+> 
+> Please go ahead!
+
+Done, I think this is ready to merge as soon as ci is convinced.
