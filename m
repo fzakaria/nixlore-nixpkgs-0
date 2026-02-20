@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphicsmagick: add jxl support and add ambossmann as maintainer
-Date: Fri, 20 Feb 2026 00:00:41 +0000
-Message-ID: <485611.merged.1771545641@nixpkgs.nixlore.dev>
-In-Reply-To: <485611@nixpkgs.nixlore.dev>
-References: <485611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open5gs: add patch for CVE-2025-15528
+Date: Fri, 20 Feb 2026 11:35:16 +0000
+Message-ID: <485748.c3933394863@nixpkgs.nixlore.dev>
+In-Reply-To: <485748@nixpkgs.nixlore.dev>
+References: <485748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485611
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485748#issuecomment-3933394863
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f72778a5801d11c47c79823387e707a532a86cf7.
+I resolved the conflicts in the patch here: https://github.com/blitz/nixpkgs/commit/30a8c3bcb2be7249544880afc53a1073ed64815b
+
+Beyond compiling, I have not tested this.
