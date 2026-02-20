@@ -1,47 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3.pkgs.zarr: 3.1.1 -> 3.1.5
-Date: Fri, 20 Feb 2026 14:07:31 +0000
-Message-ID: <492477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] zarr: reenable bulk updates
+Date: Fri, 20 Feb 2026 14:07:32 +0000
+Message-ID: <492477.patch.b19f4100e3e8@nixpkgs.nixlore.dev>
+In-Reply-To: <492477@nixpkgs.nixlore.dev>
+References: <492477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492477/commits/b19f4100e3e8040c6b6911cf76649c65dac67187
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not sure exactly how bulk updates got disabled after
+https://github.com/NixOS/nixpkgs/pull/380002 and
+https://github.com/NixOS/nixpkgs/pull/373248
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492477
-base-commit: 6077527412d8618f4a30a121223687698fe6be25
+ pkgs/development/python-modules/zarr/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index 755d64cc780d..3031229cc769 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -61,9 +61,6 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "zarr" ];
+ 
+-  # FIXME remove once zarr's reverse dependencies support v3
+-  passthru.skipBulkUpdate = true;
+-
+   meta = {
+     description = "Implementation of chunked, compressed, N-dimensional arrays for Python";
+     homepage = "https://github.com/zarr-developers/zarr";
