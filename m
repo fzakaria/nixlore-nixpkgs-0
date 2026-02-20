@@ -1,63 +1,28 @@
-From: "mikaeladev" <100416544+mikaeladev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nvibrant: init at 1.1.0
-Date: Fri, 20 Feb 2026 10:50:56 +0000
-Message-ID: <492430.patch.05fda05ad3a5@nixpkgs.nixlore.dev>
-In-Reply-To: <492430@nixpkgs.nixlore.dev>
-References: <492430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droidcam: 2.1.4 -> 2.1.5
+Date: Fri, 20 Feb 2026 10:54:10 +0000
+Message-ID: <492311.c3933057251@nixpkgs.nixlore.dev>
+In-Reply-To: <492311@nixpkgs.nixlore.dev>
+References: <492311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492430/commits/05fda05ad3a53336e694c48e2693cc477a489d66
-X-GitHub-Login: mikaeladev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492311#issuecomment-3933057251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvibrant/package.nix | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvibrant/package.nix
+@suhr wants to merge this PR.
 
-diff --git a/pkgs/by-name/nv/nvibrant/package.nix b/pkgs/by-name/nv/nvibrant/package.nix
-new file mode 100644
-index 000000000000..afabbff94736
---- /dev/null
-+++ b/pkgs/by-name/nv/nvibrant/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nvibrant";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Tremeschin";
-+    repo = "nvibrant";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-RZIi1V3hcwZdaI84Nd0YSQOjDng9/ZDg7aqfTL7GJIU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  mesonBuildType = "release";
-+
-+  meta = with lib; {
-+    description = "Configure NVIDIA's Digital Vibrance on Wayland";
-+    homepage = "https://github.com/Tremeschin/nvibrant";
-+    license = licenses.gpl3Only;
-+    maintainers = [ maintainers.mikaeladev ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "nvibrant";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: suhr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: suhr is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
