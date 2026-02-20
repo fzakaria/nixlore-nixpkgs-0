@@ -1,35 +1,35 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat-matrix-rs: init at 0-unstable-2025-10-09
-Date: Fri, 20 Feb 2026 00:11:50 +0000
-Message-ID: <491595.rc2830750282@nixpkgs.nixlore.dev>
-In-Reply-To: <491595.patch.e2607465548e@nixpkgs.nixlore.dev>
-References: <491595@nixpkgs.nixlore.dev> <491595.patch.e2607465548e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
+Date: Fri, 20 Feb 2026 00:12:33 +0000
+Message-ID: <491672.rc2830752635@nixpkgs.nixlore.dev>
+In-Reply-To: <491672.rc2830207644@nixpkgs.nixlore.dev>
+References: <491672@nixpkgs.nixlore.dev> <491672.rc2830207644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491595#discussion_r2830750282
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#discussion_r2830752635
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weechat-matrix-rs/package.nix b/pkgs/by-name/we/weechat-matrix-rs/package.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/by-name/op/openproject/package.nix b/pkgs/by-name/op/openproject/package.nix
+> @@ -0,0 +1,203 @@
 > [...]
-> +  openssl,
-> +  sqlite,
-> +  runCommand,
-> +}:
+> +    export DATABASE_URL=nulldb://db
+> +    export SECRET_KEY_BASE=1
 > +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "weechat-matrix-rs";
-> +  version = "0.1.0-unstable-2026-02-17";
+> +    bundle exec rails openproject:plugins:register_frontend assets:precompile
+> +
+> +    rm -r docker files frontend log nix packaging tmp
+> +    ln -s ${openprojectStatePath}/tmp tmp
+> +    ln -s ${openprojectStatePath}/files files
 
-This project doesn't have a tag/release yet, so `version` should start with `0-unstable-`
+Just to be clear what you're saying here: You're not saying that openproject has made these configurable, so that `$out/tmp` and `$out/files` aren't still hardcoded, but you're proposing the target of the softlinks should be changed?
 
-Also:
+I'm buying the argument with the config change, however, wouldn't `OPENPROJECT_ATTACHMENTS__STORAGE__PATH` have the same problem?
 
-> If a package is a commit from a repository without a version assigned, then the `version` attribute should be the latest upstream version preceding that commit, followed by `-unstable-` and the **date of the (fetched) commit**.
+How about we link these folders to `/run/openproject/{tmp,files}` and set up a second level of softlinks in there? That would avoid the rebuild on config change ...
 
-The date of the fetched commit is 2025-10-09.
+> In any case, I'm in favour of removing all `/tmp/openproject` defaults for the `statePath`
 
-See [pkgs/README.md#versioning](https://github.com/NixOS/nixpkgs/blob/73d9a1c6ec12965be0fdfae4d160ea6cdb88add9/pkgs/README.md#versioning).
+I'm not sure what you're saying here. Could you rephrase that?
