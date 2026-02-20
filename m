@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
-Date: Fri, 20 Feb 2026 15:15:53 +0000
-Message-ID: <492490.reopened.1771600553@nixpkgs.nixlore.dev>
-In-Reply-To: <492490@nixpkgs.nixlore.dev>
-References: <492490@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_cloud-hypervisor:_49.0?= =?utf-8?q?_=E2=86=92_50.1?=
+Date: Fri, 20 Feb 2026 15:16:23 +0000
+Message-ID: <492424.r3832609741@nixpkgs.nixlore.dev>
+In-Reply-To: <492424@nixpkgs.nixlore.dev>
+References: <492424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492424#pullrequestreview-3832609741
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
