@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.42.0 -> 0.43.2
-Date: Fri, 20 Feb 2026 14:31:16 +0000
-Message-ID: <492438.c3935222221@nixpkgs.nixlore.dev>
-In-Reply-To: <492438@nixpkgs.nixlore.dev>
-References: <492438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ddcutil: 2.2.3 -> 2.2.5"
+Date: Fri, 20 Feb 2026 14:31:29 +0000
+Message-ID: <492476.merged.1771597889@nixpkgs.nixlore.dev>
+In-Reply-To: <492476@nixpkgs.nixlore.dev>
+References: <492476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492438#issuecomment-3935222221
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492476
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DaVinci42 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DaVinci42 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 4dbaa978465f455bcee55919888280fb6bc02dac.
