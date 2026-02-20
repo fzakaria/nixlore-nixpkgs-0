@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "x45iq" <x45iq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txtpbfmt: 0-unstable-2025-11-24 -> 0-unstable-2026-02-17
-Date: Fri, 20 Feb 2026 19:31:27 +0000
-Message-ID: <492562.patch.65fc62db73cd@nixpkgs.nixlore.dev>
-In-Reply-To: <492562@nixpkgs.nixlore.dev>
-References: <492562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lycheeslicer: fix desktop file Exec path
+Date: Fri, 20 Feb 2026 19:31:40 +0000
+Message-ID: <492563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492562/commits/65fc62db73cdbeefcaf3d7030fe9d0ec0ffe1753
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492563
+X-GitHub-Login: x45iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tx/txtpbfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The .desktop file used `Exec=lychee`, but the actual binary is named `lycheeslicer`. This prevented launching the application from the desktop environment. Change to the correct executable name.
 
-diff --git a/pkgs/by-name/tx/txtpbfmt/package.nix b/pkgs/by-name/tx/txtpbfmt/package.nix
-index 855aa5aae6e0..066be2f86b60 100644
---- a/pkgs/by-name/tx/txtpbfmt/package.nix
-+++ b/pkgs/by-name/tx/txtpbfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "txtpbfmt";
--  version = "0-unstable-2025-11-24";
-+  version = "0-unstable-2026-02-17";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "txtpbfmt";
--    rev = "fcb97cc64c7b79be3b13acde32afe2e1ab7563cf";
--    hash = "sha256-cDNMMAEYOqEjX9UFX13YfGMZJFfwaaqkgpXkCvFx/L8=";
-+    rev = "a481f6a22f9426d6c2cc3d4be185b28d156886e4";
-+    hash = "sha256-5dX1hEq1VzzZdXaoxkyy/gCbB8u/wlwy8g9kScVmJZs=";
-   };
- 
-   vendorHash = "sha256-aeYa7a/oKH2dxXHRkkqyh7f04citRDGQxAaKQTJst4o=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (launched application from desktop entry)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module
+  - [ ] Module update: when the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492563
+base-commit: 94be6daef840e4c9ee5ea35bb8acdfb033340155
