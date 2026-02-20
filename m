@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stalwart Mail Server has Out-of-Memory Denial of Service via Malformed Nested MIME Messages
-Date: Fri, 20 Feb 2026 17:39:37 +0000
-Message-ID: <492397.c3936243800@nixpkgs.nixlore.dev>
-In-Reply-To: <492397@nixpkgs.nixlore.dev>
-References: <492397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdisplay-info: fix build for FreeBSD
+Date: Fri, 20 Feb 2026 17:40:24 +0000
+Message-ID: <492507.c3936246901@nixpkgs.nixlore.dev>
+In-Reply-To: <492507@nixpkgs.nixlore.dev>
+References: <492507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492397#issuecomment-3936243800
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492507#issuecomment-3936246901
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stable is still vulnerable though, right?
+Just a formatting change, I'll merge it if it passes
