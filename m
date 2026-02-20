@@ -1,30 +1,17 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Go Ethereum affected by DoS via malicious p2p message
-Date: Fri, 20 Feb 2026 07:43:42 +0000
-Message-ID: <492394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysnmplib: disable on python >=3.12
+Date: Fri, 20 Feb 2026 07:44:02 +0000
+Message-ID: <492283.c3932210810@nixpkgs.nixlore.dev>
+In-Reply-To: <492283@nixpkgs.nixlore.dev>
+References: <492283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492394
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492283#issuecomment-3932210810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-26313](https://nvd.nist.gov/vuln/detail/CVE-2026-26313)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0288)
-- affected package maintainers: cc @asymmetric, @RaghavSood
+> Seems to be broken for "python >=3.12", so I think we should exclude it from future builds.
 
-## Description
-
-go-ethereum (geth) is a golang execution layer implementation of the Ethereum protocol. Prior to version 1.17.0, an attacker can cause high memory usage by sending a specially-crafted p2p message. The issue is resolved in the v1.17.0 release.
-
-Affected packages
-- `go-ethereum` (1.16.5@nixos-25.11, 1.16.8@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/ethereum/go-ethereum/security/advisories/GHSA-689v-6xwf-5jf3
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/492394
+Not according to Hydra: https://hydra.nixos.org/eval/1823014?filter=pysnmplib&compare=1823009&full=
