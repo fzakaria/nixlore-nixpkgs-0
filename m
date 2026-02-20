@@ -1,30 +1,15 @@
-From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/41] nixos/programs/fish: enable documentation.man.cache.generateAtRuntime by default
-Date: Fri, 20 Feb 2026 00:32:24 +0000
-Message-ID: <492308.patch.8a81ac8bdd07@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/41] nixos/man-db: add option to generate cache at runtime (#488395)
+Date: Fri, 20 Feb 2026 00:32:25 +0000
+Message-ID: <492308.patch.25707f469328@nixpkgs.nixlore.dev>
 In-Reply-To: <492308@nixpkgs.nixlore.dev>
 References: <492308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492308/commits/8a81ac8bdd078a39feb0379cc9ef3d753aaf9bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492308/commits/25707f469328eaf9a42824bbdbf905ebbba9de67
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/fish.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index 39b715369bb6..13c00237906e 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -170,6 +170,7 @@ in
- 
-     # Required for man completions
-     documentation.man.cache.enable = lib.mkDefault true;
-+    documentation.man.cache.generateAtRuntime = lib.mkDefault true;
- 
-     environment = lib.mkMerge [
-       (lib.mkIf cfg.useBabelfish {
+[nixlore: commit 25707f469328eaf9a42824bbdbf905ebbba9de67 is a merge and has no patch of its own.]
