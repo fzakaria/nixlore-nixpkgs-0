@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfsshell: 1.1.1 -> 1.1.1-unstable-2025-07-13
-Date: Thu, 19 Feb 2026 19:56:10 +0000
-Message-ID: <465645.merged.1771530970@nixpkgs.nixlore.dev>
-In-Reply-To: <465645@nixpkgs.nixlore.dev>
-References: <465645@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: iana-etc 20250505 -> 20251120
+Date: Fri, 20 Feb 2026 17:02:41 +0000
+Message-ID: <465586.c3936055565@nixpkgs.nixlore.dev>
+In-Reply-To: <465586@nixpkgs.nixlore.dev>
+References: <465586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465645
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465586#issuecomment-3936055565
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b22cbbafefebf76d7d84703765f341e3addd330.
+Resolved by https://github.com/NixOS/nixpkgs/pull/466658
