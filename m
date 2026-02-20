@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: init at 0.4.12
-Date: Fri, 20 Feb 2026 16:03:40 +0000
-Message-ID: <483031.c3935760859@nixpkgs.nixlore.dev>
-In-Reply-To: <483031@nixpkgs.nixlore.dev>
-References: <483031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 4.1.4 -> 4.2
+Date: Fri, 20 Feb 2026 20:16:08 +0000
+Message-ID: <482882.r3834041029@nixpkgs.nixlore.dev>
+In-Reply-To: <482882@nixpkgs.nixlore.dev>
+References: <482882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483031#issuecomment-3935760859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482882#pullrequestreview-3834041029
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nix-ngi-repath-studio-packaged-for-ngipkgs-and-nixpkgs/75497/1
+Tested, works great on x86_64-linux
+
+Reviewed-by: numkem <numkem@users.noreply.github.com>
