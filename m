@@ -1,17 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Fri, 20 Feb 2026 20:08:35 +0000
-Message-ID: <489947.c3936889370@nixpkgs.nixlore.dev>
-In-Reply-To: <489947@nixpkgs.nixlore.dev>
-References: <489947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop nek0
+Date: Fri, 20 Feb 2026 21:43:30 +0000
+Message-ID: <489825.merged.1771623810@nixpkgs.nixlore.dev>
+In-Reply-To: <489825@nixpkgs.nixlore.dev>
+References: <489825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489947#issuecomment-3936889370
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489825
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, I was wondering if there is a possibility of having an alias in the linux kernel packages which would point to the latest linux kernel that works with the nvidia driver?
-
-_I also am wondering the same thing, since it's basically the only element breaking in either stable or unstable in any of my workflows; I wish for NixOS stable to be even more rock stable than something like Debian, and this is almost the last issue standing_
+Merged into master as 08f765a0f6c159fdf1d1cb68cd82346cb75ba66a.
