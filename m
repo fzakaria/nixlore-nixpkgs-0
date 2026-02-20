@@ -1,17 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "rwyattwalker" <rwyattwalker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bombsquad: no icon
-Date: Fri, 20 Feb 2026 20:51:40 +0000
-Message-ID: <488709.c3937103157@nixpkgs.nixlore.dev>
-In-Reply-To: <488709@nixpkgs.nixlore.dev>
-References: <488709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elastic-agent
+Date: Fri, 20 Feb 2026 21:55:43 +0000
+Message-ID: <488750.rc2835247769@nixpkgs.nixlore.dev>
+In-Reply-To: <488750.rc2830844030@nixpkgs.nixlore.dev>
+References: <488750@nixpkgs.nixlore.dev> <488750.rc2830844030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488709#issuecomment-3937103157
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2835247769
+X-GitHub-Login: rwyattwalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Each icon theme has an index.theme file which enumerates all the directories libraries have to search icons in. For hicolor, index.theme is here: https://gitlab.freedesktop.org/xdg/default-icon-theme/-/blob/master/index.theme. I see 512x512@2 in there but not 1024x1024.
+> diff --git a/pkgs/by-name/el/elastic-agent/package.nix b/pkgs/by-name/el/elastic-agent/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +      }
+> +      .${stdenv.hostPlatform.system};
+> +    hash =
+> +      {
+> +        x86_64-linux = "sha256-NR+86/mss/Kol1AQX1orNHjI6GouHWg8UkQj4xO65qo=";
+> +        aarch64-linux = "sha256-cN3yEyD/aKp5kvNF2zr1gfSrQo0ZBWuZq3mJftzfgbo=";
+> +      }
+> +      .${stdenv.hostPlatform.system};
 
-This has inspired me to run a second treewide to go along with the main $out/share/pixmaps fixes, I'll be going through as many of these with huge icons, to give them 512x512 size ones.  So, hopefully this won't be near as much of an issue soon.
+Added
