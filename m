@@ -1,15 +1,30 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stown: 1.2.0 -> 1.2.1
-Date: Thu, 19 Feb 2026 22:15:59 +0000
-Message-ID: <490974.c3930451113@nixpkgs.nixlore.dev>
-In-Reply-To: <490974@nixpkgs.nixlore.dev>
-References: <490974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgtcalc: init at 0-unstable-2025-10-11
+Date: Fri, 20 Feb 2026 00:46:10 +0000
+Message-ID: <490759.rc2830837709@nixpkgs.nixlore.dev>
+In-Reply-To: <490759.patch.2576304f74c5@nixpkgs.nixlore.dev>
+References: <490759@nixpkgs.nixlore.dev> <490759.patch.2576304f74c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490974#issuecomment-3930451113
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490759#discussion_r2830837709
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thank you for merging.
+> diff --git a/pkgs/by-name/cg/cgtcalc/package.nix b/pkgs/by-name/cg/cgtcalc/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  configurePhase = generated.configure;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    binPath="$(swiftpmBinPath)"
+> +    mkdir -p $out/bin
+> +    cp $binPath/${finalAttrs.pname} $out/bin/
+
+```suggestion
+    mkdir -p $out/bin
+    cp $(swiftpmBinPath)/cgtcalc $out/bin/
+```
