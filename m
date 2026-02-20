@@ -1,15 +1,52 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg-323: 1.1.0 -> 1.1.1
-Date: Fri, 20 Feb 2026 20:25:39 +0000
-Message-ID: <492558.c3936989693@nixpkgs.nixlore.dev>
-In-Reply-To: <492558@nixpkgs.nixlore.dev>
-References: <492558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.28.2 -> 0.29.5
+Date: Fri, 20 Feb 2026 20:35:04 +0000
+Message-ID: <492564.c3937039865@nixpkgs.nixlore.dev>
+In-Reply-To: <492564@nixpkgs.nixlore.dev>
+References: <492564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492558#issuecomment-3936989693
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492564#issuecomment-3937039865
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492564`
+Commit: `3a4b8352bd1b4cbcb5bbfd3cdb978fa02b524975`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
