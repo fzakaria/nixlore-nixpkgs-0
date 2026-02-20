@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rubyPackages.faraday: 2.14.0 -> 2.14.1
-Date: Fri, 20 Feb 2026 12:51:26 +0000
-Message-ID: <492452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.faraday: 2.14.0 -> 2.14.1
+Date: Fri, 20 Feb 2026 12:51:27 +0000
+Message-ID: <492452.patch.a1d3bf5f4716@nixpkgs.nixlore.dev>
+In-Reply-To: <492452@nixpkgs.nixlore.dev>
+References: <492452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492452/commits/a1d3bf5f47168bdf1281fc9ef1c34ba5eed3957b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #492061.
+Fixes CVE-2026-25765 / https://github.com/lostisland/faraday/security/advisories/GHSA-33mh-2634-fwr2
+Fixes #489340
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes:
+https://github.com/lostisland/faraday/releases/tag/v2.14.1
+(cherry picked from commit 67dbf90e678b54a3e9de0587a4eb311fb85ac226)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492452
-base-commit: 6b0eb91077596b0af22754c21268790e4b3a9b4e
+ pkgs/top-level/ruby-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index ab8da86f2c5c..ffce4b086b1a 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -1302,10 +1302,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1ka175ci0q9ylpcy651pjj580diplkaskycn4n7jcmbyv7jwz6c6";
++      sha256 = "077n5ss3z3ds4vj54w201kd12smai853dp9c9n7ii7g3q7nwwg54";
+       type = "gem";
+     };
+-    version = "2.14.0";
++    version = "2.14.1";
+   };
+   faraday-net_http = {
+     dependencies = [ "net-http" ];
