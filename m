@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelflasher: 8.14.3.1 -> 9.1.5.0
-Date: Fri, 20 Feb 2026 13:31:41 +0000
-Message-ID: <492462.patch.2d4daee216dc@nixpkgs.nixlore.dev>
-In-Reply-To: <492462@nixpkgs.nixlore.dev>
-References: <492462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma_7, prisma-engines_7: 7.3.0 -> 7.5.0
+Date: Fri, 20 Feb 2026 13:31:52 +0000
+Message-ID: <492456.r3832044754@nixpkgs.nixlore.dev>
+In-Reply-To: <492456@nixpkgs.nixlore.dev>
+References: <492456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492462/commits/2d4daee216dcc914442c5e1087ec9b00c67451f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492456#pullrequestreview-3832044754
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixelflasher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
-index 40a3d08663fc..e3b2902cd90a 100644
---- a/pkgs/by-name/pi/pixelflasher/package.nix
-+++ b/pkgs/by-name/pi/pixelflasher/package.nix
-@@ -10,14 +10,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pixelflasher";
--  version = "8.14.3.1";
-+  version = "9.1.5.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "badabing2005";
-     repo = "PixelFlasher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ey6wUl/9OaXxnQ17PvnhpBFB21++WbUsRhkGlrr7Yuk=";
-+    hash = "sha256-SAo6od26CULyoxufSpMbkLPm+qx+XNak3irQLep5Ubw=";
-   };
- 
-   desktopItems = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492456 --additional-package prisma_7.tests`
+Commit: `f421039b8ae5b79f7e099efbf2a9193d5aa9bbac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- prisma-engines_7
+- prisma_7
+- prisma_7.tests.cli
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
