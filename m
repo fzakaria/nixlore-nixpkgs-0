@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.429.0 -> 1.430.0
-Date: Fri, 20 Feb 2026 05:40:03 +0000
-Message-ID: <492368.patch.46a685cfca66@nixpkgs.nixlore.dev>
-In-Reply-To: <492368@nixpkgs.nixlore.dev>
-References: <492368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_rgrc:_0.6.9_=E2=86=92_0.6.12,_enable_embed-conf?= =?utf-8?q?igs_feature?=
+Date: Fri, 20 Feb 2026 05:44:06 +0000
+Message-ID: <492367.c3931798452@nixpkgs.nixlore.dev>
+In-Reply-To: <492367@nixpkgs.nixlore.dev>
+References: <492367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492368/commits/46a685cfca66f0a49360ceb3d40a8c16a2f4c2ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492367#issuecomment-3931798452
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index 457c99d4cf6a..d052a906ca19 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.429.0";
-+  version = "1.430.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-msqySCQxAySQTEAToUF/JV+IH4B/NKxymCouofEt9Ic=";
-+    hash = "sha256-b2NMh+9JcPrMu0JHL2vdWOJhUA+PoCmj7M21rS9MS3o=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492367`
+Commit: [`bd8c98f6ccf4891d00ef0d34342c24f8c7e1462a`](https://github.com/NixOS/nixpkgs/commit/bd8c98f6ccf4891d00ef0d34342c24f8c7e1462a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd8c98f6ccf4891d00ef0d34342c24f8c7e1462a..pull/492367/head))
+Merge: [`88eaf9797148e68f218699894611fa8016b9a960`](https://github.com/NixOS/nixpkgs/commit/88eaf9797148e68f218699894611fa8016b9a960)
+
+Logs: https://github.com/sedlund/nixpkgs-review-gha/actions/runs/22212705044
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rgrc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rgrc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rgrc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rgrc
