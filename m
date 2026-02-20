@@ -1,28 +1,24 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.8.2-> 0.8.3
-Date: Fri, 20 Feb 2026 03:09:42 +0000
-Message-ID: <492340.c3931348580@nixpkgs.nixlore.dev>
-In-Reply-To: <492340@nixpkgs.nixlore.dev>
-References: <492340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxPackages.openafs: Patch for Linux kernel 6.19
+Date: Fri, 20 Feb 2026 03:11:56 +0000
+Message-ID: <492343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492340#issuecomment-3931348580
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492343
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #490253.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 492340`
-Commit: `3416bbb5188ffee2e2ea8d2e5d97f694d750998a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- open-webui
-- open-webui.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/492343
+base-commit: adcd3f4ca3f16307452bfe6224a89165cf0807b4
