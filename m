@@ -1,28 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-02-12 -> 0-unstable-2026-02-18
-Date: Fri, 20 Feb 2026 23:55:05 +0000
-Message-ID: <492379.c3937689973@nixpkgs.nixlore.dev>
-In-Reply-To: <492379@nixpkgs.nixlore.dev>
-References: <492379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typesetter: 0.10.0 -> 0.10.1
+Date: Fri, 20 Feb 2026 23:57:56 +0000
+Message-ID: <492505.c3937695818@nixpkgs.nixlore.dev>
+In-Reply-To: <492505@nixpkgs.nixlore.dev>
+References: <492505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492379#issuecomment-3937689973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492505#issuecomment-3937695818
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qubitnano wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: qubitnano is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 492505`
+Commit: `0499dc10df2a7aa32174a17e2c4a1a2dfcb8f17e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
