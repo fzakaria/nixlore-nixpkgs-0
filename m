@@ -1,43 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.315 -> 0.13.316
-Date: Fri, 20 Feb 2026 23:41:27 +0000
-Message-ID: <492616.patch.bb451cf9e7f7@nixpkgs.nixlore.dev>
-In-Reply-To: <492616@nixpkgs.nixlore.dev>
-References: <492616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.17 -> 0.0.18
+Date: Fri, 20 Feb 2026 23:42:20 +0000
+Message-ID: <492602.c3937661959@nixpkgs.nixlore.dev>
+In-Reply-To: <492602@nixpkgs.nixlore.dev>
+References: <492602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492616/commits/bb451cf9e7f7c6a3feee4817346f292d4cd9cb91
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492602#issuecomment-3937661959
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.315...0.13.316
+## `nixpkgs-review` result
 
-Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.316/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492602`
+Commit: `0ddab5584cbc23c65a2d3d49c4f522e05f0cbfec`
+
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index a3bd9f5ffcad..914ff97a29f3 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.315";
-+  version = "0.13.316";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     tag = version;
--    hash = "sha256-Ce+yUUgWqyY3ltcwwpkquD+EEiBmLmsZRcGqqDHZ+hI=";
-+    hash = "sha256-wsL/85klBl6tHOZ0fq/AaUskIsqvKIJQ8fEtnQDZnF0=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- ty
