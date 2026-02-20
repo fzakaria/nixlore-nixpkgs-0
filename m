@@ -1,50 +1,82 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: Add support for FreeBSD
-Date: Fri, 20 Feb 2026 15:19:48 +0000
-Message-ID: <492492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: Add support for FreeBSD
+Date: Fri, 20 Feb 2026 15:19:49 +0000
+Message-ID: <492492.patch.69d085682ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <492492@nixpkgs.nixlore.dev>
+References: <492492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492492/commits/69d085682ab9ca4f58449dc635ac6867c52c0c70
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add support for libinput on FreeBSD with a compatibility layer.
-This PR relies on https://github.com/NixOS/nixpkgs/pull/489869
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd (cross from x86_64-linux)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492492
-base-commit: 613a7dc8a7bd7c4d2b5fe391f17a7583decd0b4d
+ .../development/libraries/libinput/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 2d474b660a1d..7da2a96338ca 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -9,7 +9,7 @@
+   libevdev,
+   mtdev,
+   udev,
+-  wacomSupport ? true,
++  wacomSupport ? stdenv.hostPlatform.isLinux,
+   libwacom,
+   documentationSupport ? false,
+   doxygen,
+@@ -26,6 +26,8 @@
+   nixosTests,
+   wayland-scanner,
+   udevCheckHook,
++  epoll-shim,
++  libudev-devd,
+ }:
+ 
+ let
+@@ -95,6 +97,9 @@ stdenv.mkDerivation rec {
+       ]
+     ))
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++    epoll-shim
++  ]
+   ++ lib.optionals wacomSupport [
+     libwacom
+   ]
+@@ -106,9 +111,9 @@ stdenv.mkDerivation rec {
+     wayland-scanner
+   ];
+ 
+-  propagatedBuildInputs = [
+-    udev
+-  ];
++  propagatedBuildInputs =
++    lib.optional stdenv.hostPlatform.isLinux udev
++    ++ lib.optional stdenv.hostPlatform.isFreeBSD libudev-devd;
+ 
+   nativeCheckInputs = [
+     check
+@@ -122,6 +127,9 @@ stdenv.mkDerivation rec {
+     (mkFlag wacomSupport "libwacom")
+     "--sysconfdir=/etc"
+     "--libexecdir=${placeholder "bin"}/libexec"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isBSD [
++    "-Depoll-dir=${epoll-shim}"
+   ];
+ 
+   doCheck = testsSupport && stdenv.hostPlatform == stdenv.buildPlatform;
+@@ -152,7 +160,7 @@ stdenv.mkDerivation rec {
+     mainProgram = "libinput";
+     homepage = "https://www.freedesktop.org/wiki/Software/libinput/";
+     license = lib.licenses.mit;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+     maintainers = [ ];
+     teams = [ lib.teams.freedesktop ];
+     changelog = "https://gitlab.freedesktop.org/libinput/libinput/-/releases/${version}";
