@@ -1,52 +1,112 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfire: update ecosystem to 0.11.0
-Date: Fri, 20 Feb 2026 22:08:45 +0000
-Message-ID: <492535.rc2835299812@nixpkgs.nixlore.dev>
-In-Reply-To: <492535.patch.c4412d5c82d1@nixpkgs.nixlore.dev>
-References: <492535@nixpkgs.nixlore.dev> <492535.patch.c4412d5c82d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: use dart-source in linux
+Date: Fri, 20 Feb 2026 22:09:11 +0000
+Message-ID: <492235.c3937393362@nixpkgs.nixlore.dev>
+In-Reply-To: <492235@nixpkgs.nixlore.dev>
+References: <492235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492535#discussion_r2835299812
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492235#issuecomment-3937393362
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
-> @@ -12,7 +12,8 @@ lib.makeScope pkgs.newScope (
->    {
->      wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
->      wcm = callPackage ./wcm.nix { };
-> -    wf-shell = callPackage ./wf-shell.nix { };
-> +    wf-shell = callPackage ./wf-shell { };
-> +    pixdecor = callPackage ./pixdecor.nix { };
+## `nixpkgs-review` result
 
-This could cause some issue since  `wayfire-plugins-extra` also includes `pixdecor`.
-Files from later plugins don't overwrite already existing ones, but there are no warning about conflicts during rebuilds (nix does log something when building `wayfire-wrapped`, but this is easily missed).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So this would use the newer pixdecor:
-```nix
-programs.wayfire = {
-  enable = true;
-  plugins = with pkgs.wayfirePlugins; [
-    pixdecor
-    wayfire-plugins-extra
-  ];
-};
-```
-But this one wouldn't:
-```nix
-programs.wayfire = {
-  enable = true;
-  plugins = with pkgs.wayfirePlugins; [
-    wayfire-plugins-extra
-    pixdecor
-  ];
-};
-```
+Command: `nixpkgs-review pr 492235`
+Commit: `9a2382c7f43ceedfe20e3e16cb7def6a7fc0e10c`
 
-I'd prefer if we'd push for the open PR in wayfire-plugins-extra to be merged/updated: https://github.com/WayfireWM/wayfire-plugins-extra/pull/312
+---
+### `aarch64-linux`
 
-(Or patch the submodule to use a newer pixdecor version.)
+  :x: 3 packages failed to build:
 
-I'm generally unsure about using an unstable Wayfire version in nixpkgs because this would mean dealing more with plugin conflicts (what if someone wants Wayfire from commit XY because it adds support for a useful Wayland protocol, but some plugins aren't compatible with the development version yet?)
+- discourse
+- discourseAllPlugins
+- voicevox
+
+  :white_check_mark: 54 packages built:
+
+- adw-gtk3
+- ags
+- bitwarden-desktop
+- cosmic-settings-daemon
+- dart-sass
+- dart-sass.pubcache
+- domine
+- domine.pubcache
+- feishin
+- flutterPackages-source.v3_41 (flutterPackages-source.stable)
+- flutterPackages-source.v3_32
+- flutterPackages-source.v3_35
+- flutterPackages-source.v3_38
+- fvm
+- fvm.pubcache
+- gitbutler
+- gitlab
+- gitlab-ee
+- homer
+- hyprpanel
+- jekyll
+- jsonnet
+- jsonnet.doc
+- mealie
+- mealie.dist
+- melos
+- melos.pubcache
+- peertube
+- peertube.cli
+- peertube.runner
+- protoc-gen-dart
+- protoc-gen-dart.pubcache
+- quarto
+- quartoMinimal
+- r2modman
+- redisinsight
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- rustdesk-flutter
+- rustdesk-flutter.debug
+- rustdesk-flutter.pubcache
+- serverpod_cli
+- serverpod_cli.pubcache
+- shopware-cli
+- tuliprox
+- unsure
+- unsure.pubcache
+- vaultwarden-webvault
+- vikunja
+- vikunja-desktop
+- vscode-runner
+- vscode-runner.pubcache
+
+---
+
+Error logs: `aarch64-linux`
+
+voicevox
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+ WARN  Unsupported engine: wanted: {&quot;node&quot;:&quot;&gt;=22.14.0 &lt;23&quot;} (current: {&quot;node&quot;:&quot;v24.13.0&quot;,&quot;pnpm&quot;:&quot;10.28.0&quot;})
+
+&gt; voicevox@0.25.1 electron:build:compile /build/source
+&gt; cross-env VITE_TARGET=electron vite build
+
+failed to load config from /build/source/vite.config.ts
+error during build:
+Error: Command failed: /nix/store/j80rf2ny4nkn0iz73gjv4dmarsf49dki-electron-38.8.1/bin/electron /build/source/build/getElectronVersion.mjs
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at getElectronTargetVersion (file:///build/source/node_modules/.vite-temp/vite.config.ts.timestamp-1771622036343-cc9ed84bc8521.mjs:186:18)
+    at file:///build/source/node_modules/.vite-temp/vite.config.ts.timestamp-1771622036343-cc9ed84bc8521.mjs:218:46
+    at loadConfigFromFile (file:///build/source/node_modules/.pnpm/vite@6.3.5_@types+node@22.15.24_jiti@2.4.2_sass-embedded@1.89.2_tsx@4.20.3/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:49224:64)
+    at async resolveConfig (file:///build/source/node_modules/.pnpm/vite@6.3.5_@types+node@22.15.24_jiti@2.4.2_sass-embedded@1.89.2_tsx@4.20.3/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:48718:24)
+    at async createBuilder (file:///build/source/node_modules/.pnpm/vite@6.3.5_@types+node@22.15.24_jiti@2.4.2_sass-embedded@1.89.2_tsx@4.20.3/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46707:18)
+    at async CAC.&lt;anonymous&gt; (file:///build/source/node_modules/.pnpm/vite@6.3.5_@types+node@22.15.24_jiti@2.4.2_sass-embedded@1.89.2_tsx@4.20.3/node_modules/vite/dist/node/cli.js:862:23)
+ ELIFECYCLE  Command failed with exit code 1.</pre>
