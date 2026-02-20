@@ -1,45 +1,40 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.6.4 -> 12.7.0
-Date: Fri, 20 Feb 2026 17:34:22 +0000
-Message-ID: <492509.c3936220918@nixpkgs.nixlore.dev>
-In-Reply-To: <492509@nixpkgs.nixlore.dev>
-References: <492509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmlgui: migrate to by-name
+Date: Fri, 20 Feb 2026 17:35:34 +0000
+Message-ID: <492532.c3936226124@nixpkgs.nixlore.dev>
+In-Reply-To: <492532@nixpkgs.nixlore.dev>
+References: <492532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492509#issuecomment-3936220918
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492532#issuecomment-3936226124
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 492509 --additional-package forgejo-runner.tests`
-Commit: `17787ac582664f9b499efcd61bfb6af7b2a9251c`
+Command: `nixpkgs-review pr 492532`
+Commit: [`738d9d4b243005084abf72e59c4c6dd49134350a`](https://github.com/NixOS/nixpkgs/commit/738d9d4b243005084abf72e59c4c6dd49134350a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/738d9d4b243005084abf72e59c4c6dd49134350a..pull/492532/head))
+Merge: [`a6d636be040bb88693c00a2d58c10540a68de2ec`](https://github.com/NixOS/nixpkgs/commit/a6d636be040bb88693c00a2d58c10540a68de2ec)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/22234199743
+
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- forgejo-runner
-- forgejo-runner.tests.latest
-- forgejo-runner.tests.lts
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 3 packages built:
-
-- forgejo-runner
-- forgejo-runner.tests.latest
-- forgejo-runner.tests.lts
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- forgejo-runner
+:white_check_mark: *No rebuilds*
