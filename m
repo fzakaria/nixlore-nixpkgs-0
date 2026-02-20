@@ -1,51 +1,46 @@
 From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] heroic{,-unwrapped}: 2.19.1 -> 2.20.0
-Date: Fri, 20 Feb 2026 23:31:51 +0000
-Message-ID: <492615.patch.8b4c6fdb464f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gogdl: 1.2.0 -> 1.2.1
+Date: Fri, 20 Feb 2026 23:31:52 +0000
+Message-ID: <492615.patch.0be652727737@nixpkgs.nixlore.dev>
 In-Reply-To: <492615@nixpkgs.nixlore.dev>
 References: <492615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492615/commits/8b4c6fdb464fe17a1b60f267b8e4702d3e6b4ff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492615/commits/0be652727737e7807c838ff21c2169b86a51df30
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog:
-https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v2.20.0
+https://github.com/Heroic-Games-Launcher/heroic-gogdl/releases/tag/v1.2.1
 Diff:
-https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/compare/v2.19.1...v2.20.0
+https://github.com/Heroic-Games-Launcher/heroic-gogdl/compare/v1.2.0...v1.2.1
 ---
- pkgs/by-name/he/heroic-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/gogdl/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 888dd21715c4..1168dc3d1c7b 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.19.1";
-+  version = "2.20.0";
+diff --git a/pkgs/by-name/go/gogdl/package.nix b/pkgs/by-name/go/gogdl/package.nix
+index f27bef651e35..8d10143de43d 100644
+--- a/pkgs/by-name/go/gogdl/package.nix
++++ b/pkgs/by-name/go/gogdl/package.nix
+@@ -6,16 +6,15 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gogdl";
+-  version = "1.2.0";
++  version = "1.2.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e+/FRvG9u6ZQsMGD5hqY+yLPjsbLSrjC9Wp0xdxVk6w=";
-+    hash = "sha256-gjQPQ/PwpDlBUfNF1JAlWUDGJa+7hwoQtouihdSCDqI=";
+     repo = "heroic-gogdl";
+-    # two commits after the v1.2.0 tag, because the release messed up submodule fetching
+-    rev = "9759dfb1f50e0c68854f938e9568d84cab59652c";
++    tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-yjiPHEiZjs9TnBRaKzm1TpLcPK0tfIrzM30DX66m+1Y=";
++    hash = "sha256-qYarDcwrVrTpLHQYdWQvXL5+V1wMyL06+n5t6LXKBHI=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-uwJYOm+2wGNRHAiIw1UjCBLBW6kjtj6AFLWihCqtL28=";
-+    hash = "sha256-JLUiPNxcOpwkYaabl2kP73fgr+WFyXQW8y6qDIb5gt4=";
-   };
- 
-   nativeBuildInputs = [
+   build-system = with python3Packages; [
