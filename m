@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] bazarr: 1.5.3 -> 1.5.5, add diogotcorreia as maintainer
-Date: Fri, 20 Feb 2026 11:48:06 +0000
-Message-ID: <492440.c3933530453@nixpkgs.nixlore.dev>
-In-Reply-To: <492440@nixpkgs.nixlore.dev>
-References: <492440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findutils: move CFLAGS into env for structuredAttrs
+Date: Fri, 20 Feb 2026 11:48:31 +0000
+Message-ID: <492205.r3831647407@nixpkgs.nixlore.dev>
+In-Reply-To: <492205@nixpkgs.nixlore.dev>
+References: <492205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492440#issuecomment-3933530453
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492205#pullrequestreview-3831647407
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(last commit hasn't been merged yet)
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
