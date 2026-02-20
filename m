@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] signal-desktop: 7.89.0 -> 7.90.0
-Date: Fri, 20 Feb 2026 15:42:20 +0000
-Message-ID: <492232.merged.1771602140@nixpkgs.nixlore.dev>
-In-Reply-To: <492232@nixpkgs.nixlore.dev>
-References: <492232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
+Date: Fri, 20 Feb 2026 15:44:08 +0000
+Message-ID: <492490.rc2833842928@nixpkgs.nixlore.dev>
+In-Reply-To: <492490.rc2833814305@nixpkgs.nixlore.dev>
+References: <492490@nixpkgs.nixlore.dev> <492490.rc2833814305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492232
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#discussion_r2833842928
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as adbca605ca870b56c30521a0cb44edd9f90775e6.
+> diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+> @@ -51,8 +51,13 @@
+> [...]
+>    ldacbt,
+> +  libldac-dec,
+> +  spandsp,
+>    modemmanager,
+>    libpulseaudio,
+> +  enableDocs ? true,
+> +  onnxruntimeSupport ? false,
+> +  onnxruntime,
+
+According to source code, for noise cancellation filter (filter-chain with ml model)
