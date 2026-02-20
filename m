@@ -1,87 +1,35 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caringcaribou: init at 0.6
-Date: Fri, 20 Feb 2026 13:15:09 +0000
-Message-ID: <492450.c3934456970@nixpkgs.nixlore.dev>
-In-Reply-To: <492450@nixpkgs.nixlore.dev>
-References: <492450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop laurent-f1z1
+Date: Fri, 20 Feb 2026 13:15:33 +0000
+Message-ID: <492459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492450#issuecomment-3934456970
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492459
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#492450](https://github.com/NixOS/nixpkgs/pull/492450)
+Laurent2916 deleted their fork in #490695, where they requested this.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+@Laurent2916 If you do want to remain a maintainer, please say so within a week. Otherwise, please approve this PR.
 
-Command: `nixpkgs-review pr 492450`
-Commit: [`c86c1496a9e12d4c0deeccb970cb8e06342ae0c0`](https://github.com/NixOS/nixpkgs/commit/c86c1496a9e12d4c0deeccb970cb8e06342ae0c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c86c1496a9e12d4c0deeccb970cb8e06342ae0c0..pull/492450/head))
-Merge: [`7ae286406ec28936881e3bae871dc6b88c326475`](https://github.com/NixOS/nixpkgs/commit/7ae286406ec28936881e3bae871dc6b88c326475)
+## Things done
 
-Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/22224925682
+- [x] 0 rebuilds
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 10 packages built:
-
-- caringcaribou
-- caringcaribou.dist
-- python313Packages.doipclient
-- python313Packages.doipclient.dist
-- python313Packages.udsoncan
-- python313Packages.udsoncan.dist
-- python314Packages.doipclient
-- python314Packages.doipclient.dist
-- python314Packages.udsoncan
-- python314Packages.udsoncan.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- caringcaribou
-- caringcaribou.dist
-- python313Packages.doipclient
-- python313Packages.doipclient.dist
-- python313Packages.udsoncan
-- python313Packages.udsoncan.dist
-- python314Packages.doipclient
-- python314Packages.doipclient.dist
-- python314Packages.udsoncan
-- python314Packages.udsoncan.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 10 packages built:
-
-- caringcaribou
-- caringcaribou.dist
-- python313Packages.doipclient
-- python313Packages.doipclient.dist
-- python313Packages.udsoncan
-- python313Packages.udsoncan.dist
-- python314Packages.doipclient
-- python314Packages.doipclient.dist
-- python314Packages.udsoncan
-- python314Packages.udsoncan.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 10 packages built:
-
-- caringcaribou
-- caringcaribou.dist
-- python313Packages.doipclient
-- python313Packages.doipclient.dist
-- python313Packages.udsoncan
-- python313Packages.udsoncan.dist
-- python314Packages.doipclient
-- python314Packages.doipclient.dist
-- python314Packages.udsoncan
-- python314Packages.udsoncan.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/492459
+base-commit: 60caf3d526ad1b3d5f4cb5154ece3aef10c6a004
