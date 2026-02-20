@@ -1,30 +1,36 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sddm-astronaut: add qweered as maintainer
-Date: Fri, 20 Feb 2026 01:33:27 +0000
-Message-ID: <492325.patch.0415b16d1f05@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sddm-astronaut: avoid .dev outputs propagation
+Date: Fri, 20 Feb 2026 01:33:28 +0000
+Message-ID: <492325.patch.f05295674ba6@nixpkgs.nixlore.dev>
 In-Reply-To: <492325@nixpkgs.nixlore.dev>
 References: <492325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492325/commits/0415b16d1f0562b7bfdce74574b29c1b829d07b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492325/commits/f05295674ba68ce2ea091b63075ee2f8bc310e57
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sddm-astronaut/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/sd/sddm-astronaut/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sd/sddm-astronaut/package.nix b/pkgs/by-name/sd/sddm-astronaut/package.nix
-index e9d40df6b35a..47690d708fa5 100644
+index 47690d708fa5..ebee2033d09d 100644
 --- a/pkgs/by-name/sd/sddm-astronaut/package.nix
 +++ b/pkgs/by-name/sd/sddm-astronaut/package.nix
-@@ -57,6 +57,7 @@ stdenvNoCC.mkDerivation {
-     maintainers = with lib.maintainers; [
-       danid3v
-       uxodb
-+      qweered
-     ];
-   };
- }
+@@ -27,9 +27,10 @@ stdenvNoCC.mkDerivation {
+   dontWrapQtApps = true;
+ 
+   propagatedBuildInputs = with kdePackages; [
+-    qtsvg
+-    qtmultimedia
+-    qtvirtualkeyboard
++    # avoid .dev outputs propagation
++    qtsvg.out
++    qtmultimedia.out
++    qtvirtualkeyboard.out
+   ];
+ 
+   installPhase = ''
