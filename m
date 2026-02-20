@@ -1,27 +1,27 @@
 From: "rwyattwalker" <rwyattwalker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] elastic-agent
-Date: Fri, 20 Feb 2026 21:55:43 +0000
-Message-ID: <488750.rc2835247769@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.rc2830844030@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.rc2830844030@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 21:56:06 +0000
+Message-ID: <488750.rc2835249762@nixpkgs.nixlore.dev>
+In-Reply-To: <488750.rc2830848640@nixpkgs.nixlore.dev>
+References: <488750@nixpkgs.nixlore.dev> <488750.rc2830848640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2835247769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2835249762
 X-GitHub-Login: rwyattwalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/elastic-agent/package.nix b/pkgs/by-name/el/elastic-agent/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/services/monitoring/elastic-agent.nix b/nixos/modules/services/monitoring/elastic-agent.nix
+> @@ -0,0 +1,153 @@
 > [...]
-> +      }
-> +      .${stdenv.hostPlatform.system};
-> +    hash =
+> +        };
+> +      };
+> +    };
+> +  };
+> +  config = lib.mkIf cfg.enable {
+> +    assertions = [
 > +      {
-> +        x86_64-linux = "sha256-NR+86/mss/Kol1AQX1orNHjI6GouHWg8UkQj4xO65qo=";
-> +        aarch64-linux = "sha256-cN3yEyD/aKp5kvNF2zr1gfSrQo0ZBWuZq3mJftzfgbo=";
-> +      }
-> +      .${stdenv.hostPlatform.system};
+> +        assertion = !(cfg.fleetServer.enable && cfg.enrollInFleet.enable);
 
-Added
+Updated to use lib.xor
