@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
-Date: Fri, 20 Feb 2026 15:15:51 +0000
-Message-ID: <492490.closed.1771600551@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 15:15:53 +0000
+Message-ID: <492490.reopened.1771600553@nixpkgs.nixlore.dev>
 In-Reply-To: <492490@nixpkgs.nixlore.dev>
 References: <492490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
