@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma_7, prisma-engines_7: 7.2.0 -> 7.3.0
-Date: Fri, 20 Feb 2026 13:10:37 +0000
-Message-ID: <482372.c3934415981@nixpkgs.nixlore.dev>
-In-Reply-To: <482372@nixpkgs.nixlore.dev>
-References: <482372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fladder: 0.9.0 -> 0.10.1; add desktop entries
+Date: Fri, 20 Feb 2026 16:41:41 +0000
+Message-ID: <482229.c3935943817@nixpkgs.nixlore.dev>
+In-Reply-To: <482229@nixpkgs.nixlore.dev>
+References: <482229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482372#issuecomment-3934415981
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482229#issuecomment-3935943817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Daste745 I think it should be fine to backport now and then the automated backport for your PR should work
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6440
