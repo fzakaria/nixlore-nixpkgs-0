@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ov: 0.50.2 -> 0.51.1
-Date: Fri, 20 Feb 2026 08:30:57 +0000
-Message-ID: <492407.patch.c971eead70de@nixpkgs.nixlore.dev>
-In-Reply-To: <492407@nixpkgs.nixlore.dev>
-References: <492407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wordpressPackages.plugins.hcaptcha-for-forms-an?= =?utf-8?q?d-more:_CVE-2026-25315=E2=80=A6?=
+Date: Fri, 20 Feb 2026 08:37:32 +0000
+Message-ID: <492405.c3932427933@nixpkgs.nixlore.dev>
+In-Reply-To: <492405@nixpkgs.nixlore.dev>
+References: <492405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492407/commits/c971eead70dea41bb9e30660e4fa74da39b71b14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492405#issuecomment-3932427933
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/ov/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ov/ov/package.nix b/pkgs/by-name/ov/ov/package.nix
-index 06294835c3b0..0588d876d4fb 100644
---- a/pkgs/by-name/ov/ov/package.nix
-+++ b/pkgs/by-name/ov/ov/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ov";
--  version = "0.50.2";
-+  version = "0.51.1";
- 
-   src = fetchFromGitHub {
-     owner = "noborus";
-     repo = "ov";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tmGOyafVocbeEfHQcvysBuX/LJO62xRuclQ6Xy+Q1Gs=";
-+    hash = "sha256-Wt7XF1/l5WwdlrnFLyJPYoXyaWhE+uF1RAN68iol3qM=";
-   };
- 
--  vendorHash = "sha256-Y+rNTJoSbTccHVPA/TTQGkkYpYr72WB8gqwzWfqPRH0=";
-+  vendorHash = "sha256-rfUE38Wfo29s9GRsg/F/FCIto9yikE4b9QwLxYjvSg8=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492405`
+Commit: [`6a52f49b9ef26ec1ea29710435eab67df0f6aa40`](https://github.com/NixOS/nixpkgs/commit/6a52f49b9ef26ec1ea29710435eab67df0f6aa40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a52f49b9ef26ec1ea29710435eab67df0f6aa40..pull/492405/head))
+Merge: [`3cfbd56375cc91b22b059c8e69b3d8cc74061f92`](https://github.com/NixOS/nixpkgs/commit/3cfbd56375cc91b22b059c8e69b3d8cc74061f92)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22217027114
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wordpressPackages.plugins.hcaptcha-for-forms-and-more
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wordpressPackages.plugins.hcaptcha-for-forms-and-more
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- wordpressPackages.plugins.hcaptcha-for-forms-and-more
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- wordpressPackages.plugins.hcaptcha-for-forms-and-more
