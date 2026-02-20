@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg-323: 1.1.0 -> 1.1.1
-Date: Fri, 20 Feb 2026 20:41:43 +0000
-Message-ID: <492558.c3937067385@nixpkgs.nixlore.dev>
-In-Reply-To: <492558@nixpkgs.nixlore.dev>
-References: <492558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.288.0 -> 0.289.1
+Date: Fri, 20 Feb 2026 20:41:44 +0000
+Message-ID: <492571.c3937067452@nixpkgs.nixlore.dev>
+In-Reply-To: <492571@nixpkgs.nixlore.dev>
+References: <492571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492558#issuecomment-3937067385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492571#issuecomment-3937067452
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+@taranarmo wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: taranarmo is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
