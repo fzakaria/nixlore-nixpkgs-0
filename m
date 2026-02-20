@@ -1,12 +1,12 @@
 From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Fri, 20 Feb 2026 15:41:08 +0000
-Message-ID: <468378.rc2833830048@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 15:43:34 +0000
+Message-ID: <468378.rc2833840657@nixpkgs.nixlore.dev>
 In-Reply-To: <468378.patch.dbdb37908f53@nixpkgs.nixlore.dev>
 References: <468378@nixpkgs.nixlore.dev> <468378.patch.dbdb37908f53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2833830048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2833840657
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +
 > +    ```
-> +    OR :: List -> AttrSet
+> +    WITH :: AttrSet -> AttrSet
 > +    ```
 > +
 > +    # Arguments
 > +
-> +    - [licenses] Possible licenses to chose from
+> +    - [license] License to wich apply an exception
 
 ```suggestion
-    - [licenses] Possible licenses to choose from
+    - [license] License which can be upgraded
 ```
