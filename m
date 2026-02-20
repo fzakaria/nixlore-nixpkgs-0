@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Eoghanmc22" <Eoghanmc22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
-Date: Thu, 19 Feb 2026 22:07:06 +0000
-Message-ID: <487595.c3930407891@nixpkgs.nixlore.dev>
-In-Reply-To: <487595@nixpkgs.nixlore.dev>
-References: <487595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: fix rocm build
+Date: Fri, 20 Feb 2026 00:05:53 +0000
+Message-ID: <487987.c3930830870@nixpkgs.nixlore.dev>
+In-Reply-To: <487987@nixpkgs.nixlore.dev>
+References: <487987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#issuecomment-3930407891
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487987#issuecomment-3930830870
+X-GitHub-Login: Eoghanmc22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we not put this into linphonePackages? linphone is just an alias to linphonePackages.linphone-desktop which now makes this rather confusing. I think we should put this at linphonePackages.linphone-desktop-bin.
+I was trying to get this but i ran into this runtime error when i tried to serve a model:
+
+ImportError: Rocm platform requires upstream flash-attn to be installed. Please install flash-attn first.
+
+I tried to install the flash-attn python package, but the one thats packaged in nixpkgs only seems to support cuda?
