@@ -1,15 +1,26 @@
-From: "realitymolder" <realitymolder@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.53.1 -> 0.54.2
-Date: Fri, 20 Feb 2026 03:40:18 +0000
-Message-ID: <491128.c3931423039@nixpkgs.nixlore.dev>
-In-Reply-To: <491128@nixpkgs.nixlore.dev>
-References: <491128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.spectacle: remove useless parentheses
+Date: Fri, 20 Feb 2026 04:28:54 +0000
+Message-ID: <491386.c3931574681@nixpkgs.nixlore.dev>
+In-Reply-To: <491386@nixpkgs.nixlore.dev>
+References: <491386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491128#issuecomment-3931423039
-X-GitHub-Login: realitymolder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491386#issuecomment-3931574681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems ready to merge :)
+```nix
+  kdePackages = prev.kdePackages.overrideScope (kde-final: kde-prev: {
+    spectacle = kde-prev.spectacle.override {
+      tesseractLanguages = [
+        "deu" # German
+        "eng" # English
+        "equ" # Math / equation detection module
+        "osd" # Orientation and script detection module
+      ];
+    };
+  });
+```
