@@ -1,17 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysnmplib: disable on python >=3.12
-Date: Fri, 20 Feb 2026 07:44:02 +0000
-Message-ID: <492283.c3932210810@nixpkgs.nixlore.dev>
-In-Reply-To: <492283@nixpkgs.nixlore.dev>
-References: <492283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-volume: 3.9.0 -> 4.0.0
+Date: Fri, 20 Feb 2026 07:47:25 +0000
+Message-ID: <492270.c3932222145@nixpkgs.nixlore.dev>
+In-Reply-To: <492270@nixpkgs.nixlore.dev>
+References: <492270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492283#issuecomment-3932210810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492270#issuecomment-3932222145
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems to be broken for "python >=3.12", so I think we should exclude it from future builds.
+wrapProgram "$out/bin/i3-volume" \
+            --prefix PATH : "${
+              prev.lib.makeBinPath [
+                prev.bc
+                prev.coreutils
+                prev.gawk
+                prev.gnugrep
+                prev.jq
+                prev.pipewire
+                prev.wireplumber
+              ]
+            }"
 
-Not according to Hydra: https://hydra.nixos.org/eval/1823014?filter=pysnmplib&compare=1823009&full=
+Maybe worth wrapping with PATH? The script has many dependencies that were not accounted for in the original packaging. This is the list for v4.0.0 that I already tested.
