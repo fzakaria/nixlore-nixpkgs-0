@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.5.3 -> 26.5.4
-Date: Fri, 20 Feb 2026 22:14:50 +0000
-Message-ID: <492475.c3937411081@nixpkgs.nixlore.dev>
-In-Reply-To: <492475@nixpkgs.nixlore.dev>
-References: <492475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Shuffledns: added massdns as a runtime dependency
+Date: Fri, 20 Feb 2026 22:15:45 +0000
+Message-ID: <492327.c3937414007@nixpkgs.nixlore.dev>
+In-Reply-To: <492327@nixpkgs.nixlore.dev>
+References: <492327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492475#issuecomment-3937411081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492327#issuecomment-3937414007
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ap-1 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ap-1 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+[makeWrapper](https://nixos.org/manual/nixpkgs/stable/#fun-makeWrapper) should be used to add the dependency to PATH instead of using propagatedBuildInputs.
