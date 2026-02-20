@@ -1,36 +1,74 @@
-From: "Jonathan Hult" <Jonathan@JonathanHult.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add jhult
-Date: Fri, 20 Feb 2026 22:29:35 +0000
-Message-ID: <492600.patch.f90618c75028@nixpkgs.nixlore.dev>
-In-Reply-To: <492600@nixpkgs.nixlore.dev>
-References: <492600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sile.tests: fix the eval
+Date: Fri, 20 Feb 2026 22:31:55 +0000
+Message-ID: <492601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492600/commits/f90618c750282a0ad2b8d964c952275dd81a6916
-X-GitHub-Login: jhult
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492601
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Without the chnage the eval fails on `master` as:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5d315ef24c2f..8841cb6f4884 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12377,6 +12377,13 @@
-     githubId = 2881268;
-     name = "John Hollowell";
-   };
-+  jhult = {
-+    email = "Jonathan@JonathanHult.com";
-+    github = "jhult";
-+    githubId = 9849069;
-+    name = "Jonathan Hult";
-+    keys = [ { fingerprint = "DEE7 054C 5D43 ABEA C0F9  8BE4 3512 C8F8 2E2F 2A16"; } ];
-+  };
-   jiegec = {
-     name = "Jiajie Chen";
-     email = "c@jia.je";
+    $ nix build --no-link -f. sile.tests
+    error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'sile-test'
+         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:536:13
+
+       … while evaluating attribute 'FONTCONFIG_FILE' of derivation 'sile-test'
+         at pkgs/by-name/si/sile/package.nix:164:32:
+          163|           ];
+          164|           inherit (finalAttrs) FONTCONFIG_FILE;
+             |                                ^
+          165|         }
+
+       error: attribute 'FONTCONFIG_FILE' missing
+       at pkgs/by-name/si/sile/package.nix:164:32:
+          163|           ];
+          164|           inherit (finalAttrs) FONTCONFIG_FILE;
+             |                                ^
+          165|         }
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492601
+base-commit: 48d1de968f28999d34f108297f73d244fc90d5c3
