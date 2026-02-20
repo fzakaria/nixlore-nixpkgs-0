@@ -1,15 +1,53 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: 0.27.1 -> 0.28.0
-Date: Fri, 20 Feb 2026 15:32:38 +0000
-Message-ID: <492298.c3935616016@nixpkgs.nixlore.dev>
-In-Reply-To: <492298@nixpkgs.nixlore.dev>
-References: <492298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weston: 14.0.1 -> 15.0.0
+Date: Fri, 20 Feb 2026 15:33:17 +0000
+Message-ID: <492500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492298#issuecomment-3935616016
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492500
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it's marked as wontfix for the [128 branch on the mozilla bugtracker](https://bugzilla.mozilla.org/show_bug.cgi?id=1982134), so probably not. We'll need to apply that patch manually then.
+- updated to version 15.0.0
+- added option for vulkan and lua support
+- changed the vaapi option (has been deprecated)
+- changed the fetch method, to allow the update-script to work
+
+Weston options: https://gitlab.freedesktop.org/wayland/weston/-/blob/main/meson_options.txt?ref_type=heads
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492500
+base-commit: f85651d2dd5f7aaaef34b6122a44fa05e81479bd
