@@ -1,33 +1,28 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.anthropic.claude-code: 2.1.47 -> 2.1.49
-Date: Fri, 20 Feb 2026 14:28:25 +0000
-Message-ID: <492480.patch.cad216dada8e@nixpkgs.nixlore.dev>
-In-Reply-To: <492480@nixpkgs.nixlore.dev>
-References: <492480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.42.0 -> 0.43.2
+Date: Fri, 20 Feb 2026 14:31:16 +0000
+Message-ID: <492438.c3935222221@nixpkgs.nixlore.dev>
+In-Reply-To: <492438@nixpkgs.nixlore.dev>
+References: <492438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492480/commits/cad216dada8e29b9d003f2e88c75eb8a51bfe81b
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492438#issuecomment-3935222221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@DaVinci42 wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index c6985e8b84c9..9a32fe550626 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.47";
--    hash = "sha256-Hw9SOGaH/NyApySHHy0a8gqGQBNrVvt3nnxi6AerQVo=";
-+    version = "2.1.49";
-+    hash = "sha256-9WwA1TUM/h8kLoZV/ukh/4s3w9DnJ/cVAxypz4jlj6A=";
-   };
- 
-   postInstall = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DaVinci42 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
