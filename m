@@ -1,49 +1,48 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare-signal: 0.18.3 -> 0.18.4
-Date: Fri, 20 Feb 2026 18:49:57 +0000
-Message-ID: <492550.patch.3bc0eba4ae74@nixpkgs.nixlore.dev>
-In-Reply-To: <492550@nixpkgs.nixlore.dev>
-References: <492550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cider-2: remove itsvic-dev from maintainers
+Date: Fri, 20 Feb 2026 18:50:28 +0000
+Message-ID: <492551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492550/commits/3bc0eba4ae74a6c73d6234323b1258d4ba212307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492551
+X-GitHub-Login: itsvic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.18.3...0.18.4
+I no longer use this program, I haven't maintained it in a long while, and I would rather not associate myself with the Cider project anymore in any capacity.
 
-Changelog: https://gitlab.com/schmiddi-on-mobile/flare/-/blob/0.18.4/CHANGELOG.md
-(cherry picked from commit eb91349446703d8e6436361f396af9e2d8bf8128)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fl/flare-signal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flare-signal/package.nix b/pkgs/by-name/fl/flare-signal/package.nix
-index e7237fb2869e..a765e6d66456 100644
---- a/pkgs/by-name/fl/flare-signal/package.nix
-+++ b/pkgs/by-name/fl/flare-signal/package.nix
-@@ -23,19 +23,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare";
--  version = "0.18.3";
-+  version = "0.18.4";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.com";
-     owner = "schmiddi-on-mobile";
-     repo = "flare";
-     tag = finalAttrs.version;
--    hash = "sha256-+25nDG/xw82Iv6gGYWmGHUBf4CbTLBTzrOqKdrCFIMQ=";
-+    hash = "sha256-6a/up/UbaB9WQEiw8fmuh9Xjz73oBxO2k9jKhKwo0mc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-nY+rxWzZJoQRB+Pn4yjof+fCcI2GU2+QFCN73kgRLZ0=";
-+    hash = "sha256-wjm3R43iMbXZeMe4dPyreXNqc+3FrDvaEeJJM+IYtz4=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/492551
+base-commit: 0b06768dce5ebef4d107295cf724f96741153192
