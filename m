@@ -1,33 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcolwell" <adamcolwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.gitlab.gitlab-workflow: 6.69.3 -> 6.71.0
-Date: Fri, 20 Feb 2026 06:28:09 +0000
-Message-ID: <492375.patch.1493bc433b6a@nixpkgs.nixlore.dev>
-In-Reply-To: <492375@nixpkgs.nixlore.dev>
-References: <492375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] larksuite: init at 7.59.12
+Date: Fri, 20 Feb 2026 06:28:37 +0000
+Message-ID: <492376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492375/commits/1493bc433b6af213171d70110f95d24b15f17916
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492376
+X-GitHub-Login: adamcolwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# larksuite: init at 7.59.12
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e2cda36c9e76..e83d6268e5de 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1967,8 +1967,8 @@ let
-         mktplcRef = {
-           name = "gitlab-workflow";
-           publisher = "gitlab";
--          version = "6.69.3";
--          hash = "sha256-u9f743vZar9FYWXam94wdF6wBZxp6/fikZM0rGXfces=";
-+          version = "6.71.0";
-+          hash = "sha256-jOD5VFF9g4BNdpm3ZoCi0LPkkBmLZ7vlXVVHgiCGac8=";
-         };
-         meta = {
-           description = "GitLab extension for Visual Studio Code";
+## Description
+
+This PR adds Larksuite (Lark), a next-generation office suite by ByteDance, to nixpkgs.
+
+Larksuite integrates messaging, schedule management, collaborative documents, video meetings, and various apps in one platform. It is the international version of Feishu (飞书), which is already packaged in nixpkgs.
+
+### Key Features
+- Messaging and collaboration
+- Video conferencing with screen sharing
+- Document editing and collaboration
+- Calendar and scheduling
+- Cross-platform sync
+
+## Packaging Notes
+
+### Wrapped Binaries
+The package wraps three binaries with `wrapProgram`:
+1. **lark** - Main executable
+2. **vulcan/vulcan** - Electron browser used for rendering
+3. **video_conference_sdk** - Video meeting child process
+
+All three need `ELECTRON_DISABLE_SANDBOX=1` to work properly on NixOS due to the setuid sandbox binary not functioning in the Nix store.
+
+### Similar Packages
+- This package is based on the existing `feishu` package structure
+- Feishu is the Chinese version of Larksuite with the same Electron architecture
+
+## Checklist
+
+- [x] Tested locally with `nix-build` (nixos x64)
+- [x] Tested video meeting functionality
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) guidelines
+- [x] Meta information matches the package
+
+## Testing
+```bash
+nix-build -E 'with import <nixpkgs> { config.allowUnfree = true; }; callPackage ./pkgs/by-name/la/larksuite/package.nix {}'
+./result/bin/lark
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492376
+base-commit: cfcca11389b00c161e78b87d867955defe076966
