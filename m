@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.32.0_=E2=86=92_2.33.1?=
-Date: Fri, 20 Feb 2026 05:29:03 +0000
-Message-ID: <488877.c3931756874@nixpkgs.nixlore.dev>
-In-Reply-To: <488877@nixpkgs.nixlore.dev>
-References: <488877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavif: init at 1.6.0
+Date: Fri, 20 Feb 2026 08:17:03 +0000
+Message-ID: <488987.merged.1771575423@nixpkgs.nixlore.dev>
+In-Reply-To: <488987@nixpkgs.nixlore.dev>
+References: <488987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488877#issuecomment-3931756874
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488987
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #492366
+Merged into master as 6b0f198fe0363867d9f8cea387a3b9212b468839.
