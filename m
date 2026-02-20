@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Julien DAUPHANT (DINUM)" <julien.dauphant@numerique.gouv.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] g3proxy: fix cargo build flags to restore g3proxy tools
-Date: Fri, 20 Feb 2026 12:20:41 +0000
-Message-ID: <492442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] g3proxy: fix cargo build flags to restore g3proxy tools
+Date: Fri, 20 Feb 2026 12:20:42 +0000
+Message-ID: <492442.patch.b131419abbd6@nixpkgs.nixlore.dev>
+In-Reply-To: <492442@nixpkgs.nixlore.dev>
+References: <492442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492442/commits/b131419abbd6e47e0a4330ad5e24b7c0172a43f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470861.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7ec11bbe97e7167ce0cd036a81dd204bda7327c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492442
-base-commit: 47dc6443dbee39e1c798f8898f03520d015d2c08
+ pkgs/by-name/g3/g3proxy/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/g3/g3proxy/package.nix b/pkgs/by-name/g3/g3proxy/package.nix
+index c776135ffe49..0f1176e02b27 100644
+--- a/pkgs/by-name/g3/g3proxy/package.nix
++++ b/pkgs/by-name/g3/g3proxy/package.nix
+@@ -28,6 +28,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoBuildFlags = [
+     "-p"
+     "g3proxy"
++    "-p"
++    "g3proxy-ctl"
++    "-p"
++    "g3proxy-lua"
++    "-p"
++    "g3proxy-ftp"
++    "-p"
++    "g3mkcert"
++    "-p"
++    "g3fcgen"
++    "-p"
++    "g3iploc"
++    "-p"
++    "g3statsd"
+   ];
+   cargoTestFlags = finalAttrs.cargoBuildFlags;
+ 
