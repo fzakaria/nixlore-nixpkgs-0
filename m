@@ -1,19 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: handle mount/automount changes more robustly
-Date: Fri, 20 Feb 2026 13:22:05 +0000
-Message-ID: <490859.r3832003902@nixpkgs.nixlore.dev>
-In-Reply-To: <490859@nixpkgs.nixlore.dev>
-References: <490859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Fri, 20 Feb 2026 14:03:00 +0000
+Message-ID: <490985.c3934978880@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490859#pullrequestreview-3832003902
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-3934978880
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm. I Iike the idea to stop parsing `/etc/fstab`  and using the transient units in the future instead
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+@ofborg test traefik
