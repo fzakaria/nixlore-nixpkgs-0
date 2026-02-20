@@ -1,19 +1,28 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.28.2 -> 0.29.5
-Date: Fri, 20 Feb 2026 22:00:39 +0000
-Message-ID: <492564.r3834399062@nixpkgs.nixlore.dev>
-In-Reply-To: <492564@nixpkgs.nixlore.dev>
-References: <492564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: 1.26.1 -> 1.26.2
+Date: Fri, 20 Feb 2026 22:00:49 +0000
+Message-ID: <492583.c3937360925@nixpkgs.nixlore.dev>
+In-Reply-To: <492583@nixpkgs.nixlore.dev>
+References: <492583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492564#pullrequestreview-3834399062
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492583#issuecomment-3937360925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@paperdigits wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paperdigits is a maintainer of all touched packages.
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
