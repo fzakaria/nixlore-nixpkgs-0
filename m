@@ -1,23 +1,28 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: move icon to spec-compliant location
-Date: Fri, 20 Feb 2026 15:50:16 +0000
-Message-ID: <491957.rc2833871311@nixpkgs.nixlore.dev>
-In-Reply-To: <491957.rc2832988819@nixpkgs.nixlore.dev>
-References: <491957@nixpkgs.nixlore.dev> <491957.rc2832988819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: 1.8.10 -> 1.9
+Date: Fri, 20 Feb 2026 15:59:23 +0000
+Message-ID: <491947.c3935740392@nixpkgs.nixlore.dev>
+In-Reply-To: <491947@nixpkgs.nixlore.dev>
+References: <491947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491957#discussion_r2833871311
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491947#issuecomment-3935740392
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-> @@ -160,7 +160,7 @@ stdenv.mkDerivation (finalAttrs: {
->        ln -s "$out/${systemDir}/ut-bin" "$out/bin/ut1999"
->        ln -s "$out/${systemDir}/ucc-bin" "$out/bin/ut1999-ucc"
->  
-> -      install -D "${./ut1999.svg}" "$out/share/pixmaps/ut1999.svg"
-> +      install -D "${./ut1999.svg}" "$out/share/icons/hicolor/scalable/ut1999.svg"
+@jmbaur wants to merge this PR.
 
-it was not! thanks for catching it, oops
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jmbaur is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
