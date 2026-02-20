@@ -1,17 +1,38 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] signal-desktop: add darwin support
-Date: Fri, 20 Feb 2026 01:54:17 +0000
-Message-ID: <491588.c3931127705@nixpkgs.nixlore.dev>
-In-Reply-To: <491588@nixpkgs.nixlore.dev>
-References: <491588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docuseal: 2.2.0 -> 2.3.4
+Date: Fri, 20 Feb 2026 02:36:35 +0000
+Message-ID: <491973.c3931264342@nixpkgs.nixlore.dev>
+In-Reply-To: <491973@nixpkgs.nixlore.dev>
+References: <491973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#issuecomment-3931127705
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491973#issuecomment-3931264342
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is working fine on aarch64-darwin, and I just got it to build on x86_64-darwin
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/fef1ebd0-e3f8-4198-8789-ea04db4ccc1b
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491973 --additional-package docuseal.passthru.tests`
+Commit: `082e9ba48111618577a4ca10a156228be1174655`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- docuseal
+- docuseal.passthru.tests.docuseal-psql
+- docuseal.passthru.tests.docuseal-sqlite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- docuseal
+- docuseal.passthru.tests.docuseal-psql
+- docuseal.passthru.tests.docuseal-sqlite
