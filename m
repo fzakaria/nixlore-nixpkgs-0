@@ -1,27 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jackbhickey" <jackbhickey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
-Date: Fri, 20 Feb 2026 15:37:25 +0000
-Message-ID: <492490.rc2833814305@nixpkgs.nixlore.dev>
-In-Reply-To: <492490.patch.a80abe10cd15@nixpkgs.nixlore.dev>
-References: <492490@nixpkgs.nixlore.dev> <492490.patch.a80abe10cd15@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bento: 1.14.1 -> 1.15.0
+Date: Fri, 20 Feb 2026 15:38:59 +0000
+Message-ID: <492501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#discussion_r2833814305
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492501
+X-GitHub-Login: jackbhickey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
-> @@ -51,8 +51,13 @@
-> [...]
->    ldacbt,
-> +  libldac-dec,
-> +  spandsp,
->    modemmanager,
->    libpulseaudio,
-> +  enableDocs ? true,
-> +  onnxruntimeSupport ? false,
-> +  onnxruntime,
+  https://github.com/warpstreamlabs/bento/releases/tag/v1.15.0
 
-And what is this used for?
+  ## Things done
+
+  - Built on platform:
+    - [x] x86_64-linux
+    - [x] aarch64-linux (cross-compiled via `pkgsCross.aarch64-multiplatform`)
+    - [ ] x86_64-darwin
+    - [x] aarch64-darwin
+  - Tested, as applicable:
+    - [ ] [NixOS tests] in [nixos/tests].
+    - [ ] [Package tests] at `passthru.tests`.
+    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+    - `versionCheckHook` passes (built-in to package)
+  - Nixpkgs Release Notes
+    - [ ] Package update: when the change is major or breaking.
+  - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+  Commit message:
+
+  bento: 1.14.1 -> 1.15.0
+
+  https://github.com/warpstreamlabs/bento/releases/tag/v1.15.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492501
+base-commit: d95e787199fc8d554163eef5484d3dc68d681c2b
