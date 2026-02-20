@@ -1,45 +1,50 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cvc3: modernize derivation
-Date: Fri, 20 Feb 2026 23:00:49 +0000
-Message-ID: <492609.patch.9c5805703ffe@nixpkgs.nixlore.dev>
-In-Reply-To: <492609@nixpkgs.nixlore.dev>
-References: <492609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.87.188 -> 1.87.190
+Date: Fri, 20 Feb 2026 23:01:02 +0000
+Message-ID: <492610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492609/commits/9c5805703ffe44aeae08851b2fc51c7b8693b15b
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492610
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cv/cvc3/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://community.brave.app/t/release-channel-1-87-190/649681
 
-diff --git a/pkgs/by-name/cv/cvc3/package.nix b/pkgs/by-name/cv/cvc3/package.nix
-index e83a7d334332..65e174884043 100644
---- a/pkgs/by-name/cv/cvc3/package.nix
-+++ b/pkgs/by-name/cv/cvc3/package.nix
-@@ -13,13 +13,13 @@ let
-   });
-   stdenv = gccStdenv;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cvc3";
-   version = "2.4.1";
- 
-   src = fetchurl {
--    url = "https://cs.nyu.edu/acsys/cvc3/releases/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1xxcwhz3y6djrycw8sm6xz83wb4hb12rd1n0skvc7fng0rh1snym";
-+    url = "https://cs.nyu.edu/acsys/cvc3/releases/${finalAttrs.version}/cvc3-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-1VsdYAbPusP21MCGlkVYkCw+0O+masSZz7IZPz7krPc=";
-   };
- 
-   buildInputs = [
-@@ -60,4 +60,4 @@ stdenv.mkDerivation rec {
-       downloadPage = "https://cs.nyu.edu/acsys/cvc3/download.html";
-     };
-   };
--}
-+})
+Version bump. Tested web browsing with no issues.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492610
+base-commit: 2e642b6926edfdee3d21a9f62e987bc263ee8108
