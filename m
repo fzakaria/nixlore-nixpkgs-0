@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bazarr: 1.5.4 -> 1.5.5
-Date: Fri, 20 Feb 2026 11:46:33 +0000
-Message-ID: <492440.patch.da6b55fbd672@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bazarr: add diogotcorreia as maintainer
+Date: Fri, 20 Feb 2026 11:46:34 +0000
+Message-ID: <492440.patch.4859e845a4cf@nixpkgs.nixlore.dev>
 In-Reply-To: <492440@nixpkgs.nixlore.dev>
 References: <492440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492440/commits/da6b55fbd6727da5c2c5b9a961e631a419c170f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492440/commits/4859e845a4cf1028c7dcb51ea6d8c1f79631a1a2
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5bca569cb9e7a1f44b380c50d385eccbd34460cd)
+(cherry picked from commit 25a19483f67154d2cc2a9aaaadf555b628099020)
 ---
- pkgs/by-name/ba/bazarr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bazarr/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-index 4f5662d521b6..7b3cc217de58 100644
+index 7b3cc217de58..571b3c2df89f 100644
 --- a/pkgs/by-name/ba/bazarr/package.nix
 +++ b/pkgs/by-name/ba/bazarr/package.nix
-@@ -17,11 +17,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bazarr";
--  version = "1.5.4";
-+  version = "1.5.5";
- 
-   src = fetchzip {
-     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
--    hash = "sha256-NHfEhatHs03DdiyMwpZdJwi55NBHoaPXMmhkq+D1bqE=";
-+    hash = "sha256-YiR/hi+/vptjHxwBYsq/W3QdjT12+pv74AuU1ggM084=";
-     stripRoot = false;
+@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.bazarr.media/";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ diogotcorreia ];
+     mainProgram = "bazarr";
+     platforms = lib.platforms.all;
    };
- 
