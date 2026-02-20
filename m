@@ -1,12 +1,12 @@
 From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Fri, 20 Feb 2026 15:57:44 +0000
-Message-ID: <468378.rc2833907990@nixpkgs.nixlore.dev>
-In-Reply-To: <468378.patch.bb8e1c54e9b9@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev> <468378.patch.bb8e1c54e9b9@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 16:04:44 +0000
+Message-ID: <468378.rc2833938577@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.rc2833881634@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.rc2833881634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2833907990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2833938577
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
 > @@ -0,0 +1,152 @@
 > [...]
-> +    # Arguments
-> +
-> +    - [license] License expression to check if free
+> +    - [permissive] wether to apply checks permissive or reciprocal
+> +    - [license] license expression which to check
 > +  */
-> +  isFree = evaluateProperty (x: x.free) true;
-> +
-> +  /**
-> +    Check wether a license expression is redistributable.
+> +  evaluateProperty =
+> +    predicate: permissive: license:
+> +    let
+> +      OR = if permissive then lib.any else lib.all;
+> +      AND = if permissive then lib.all else lib.any;
 
-```suggestion
-    Check whether a license expression is redistributable.
-```
+It looks like it is needed to implement `containsLicenses` function, but do we need such an interface?
