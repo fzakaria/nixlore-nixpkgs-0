@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.26 -> 3.5.27
-Date: Fri, 20 Feb 2026 22:00:48 +0000
-Message-ID: <492213.c3937360841@nixpkgs.nixlore.dev>
-In-Reply-To: <492213@nixpkgs.nixlore.dev>
-References: <492213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update gomuks-web (0.2025.11-unstable-2025-11-01 -> 0.2602.0)
+Date: Fri, 20 Feb 2026 22:04:39 +0000
+Message-ID: <492524.rc2835288622@nixpkgs.nixlore.dev>
+In-Reply-To: <492524.rc2835242977@nixpkgs.nixlore.dev>
+References: <492524@nixpkgs.nixlore.dev> <492524.rc2835242977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492213#issuecomment-3937360841
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492524#discussion_r2835288622
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan wants to merge this PR.
+> diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
+> @@ -6,57 +6,73 @@
+> [...]
+>    let
+> -    ver = "0.2025.11";
+> -    revDate = "2025-11-01";
+> -    rev = "be0d4487871c196d0c47bb1b6ac7ce9252d424de";
+> -    srcHash = "sha256-x7M7d8obnt8mpH1ZRev8c39PE5ZlgssgusGvrLaF/vg=";
+> -    vendorHash = "sha256-TDvTZ0n324pNPAPMZMhWq0LdDUqFrzBXNVNdfMlxqeQ=";
+> -    npmDepsHash = "sha256-4Ir4uq9Hg6Hwj21P/H7xWdVPzYrDrXiouEtjnLJj4Ko=";
+> +    rev = "5b3942a75ccf3dcf244d0e7e5f8e02896b86bbda";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dtomvan is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Because it wants to know the commit we are building (see line 60), and by that: no, not the only place it's needed
