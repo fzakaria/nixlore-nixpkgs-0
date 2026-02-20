@@ -1,34 +1,30 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_5_10: 5.10.250 -> 5.10.251
-Date: Fri, 20 Feb 2026 00:32:23 +0000
-Message-ID: <492309.patch.65a37d3cba3e@nixpkgs.nixlore.dev>
-In-Reply-To: <492309@nixpkgs.nixlore.dev>
-References: <492309@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/41] nixos/programs/fish: enable documentation.man.cache.generateAtRuntime by default
+Date: Fri, 20 Feb 2026 00:32:24 +0000
+Message-ID: <492308.patch.8a81ac8bdd07@nixpkgs.nixlore.dev>
+In-Reply-To: <492308@nixpkgs.nixlore.dev>
+References: <492308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492309/commits/65a37d3cba3e686324b2ec68f543c00a59608c05
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492308/commits/8a81ac8bdd078a39feb0379cc9ef3d753aaf9bca
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aef5481c59662a24f75923610e59abb0548dd5e2)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/programs/fish.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e1e01630b223..0dd8cc79f635 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.250",
--        "hash": "sha256:0afmjzlkx5ry8w01p7mafy3zq0xf9md5fpdy2ywn9wm94fi4sxa7",
-+        "version": "5.10.251",
-+        "hash": "sha256:00ac9gzidby7b82s2prq4c3w99a077f5li4v4yq8gdg3zqjpd1g6",
-         "lts": true
-     },
-     "6.6": {
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index 39b715369bb6..13c00237906e 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -170,6 +170,7 @@ in
+ 
+     # Required for man completions
+     documentation.man.cache.enable = lib.mkDefault true;
++    documentation.man.cache.generateAtRuntime = lib.mkDefault true;
+ 
+     environment = lib.mkMerge [
+       (lib.mkIf cfg.useBabelfish {
