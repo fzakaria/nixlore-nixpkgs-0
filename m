@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_6.2.0_=E2=86=92_?= =?utf-8?q?6.3.2?=
-Date: Fri, 20 Feb 2026 10:11:14 +0000
-Message-ID: <492245.closed.1771582274@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 10:11:18 +0000
+Message-ID: <492245.reopened.1771582278@nixpkgs.nixlore.dev>
 In-Reply-To: <492245@nixpkgs.nixlore.dev>
 References: <492245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
