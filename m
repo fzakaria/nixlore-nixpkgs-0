@@ -1,24 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal-install: fix build when cross compiling
-Date: Fri, 20 Feb 2026 09:27:46 +0000
-Message-ID: <490936.rc2832244339@nixpkgs.nixlore.dev>
-In-Reply-To: <490936.rc2811242410@nixpkgs.nixlore.dev>
-References: <490936@nixpkgs.nixlore.dev> <490936.rc2811242410@nixpkgs.nixlore.dev>
+Subject: Re: minio: package abandoned by upstream
+Date: Fri, 20 Feb 2026 12:13:31 +0000
+Message-ID: <490996.c3933794274@nixpkgs.nixlore.dev>
+In-Reply-To: <490996@nixpkgs.nixlore.dev>
+References: <490996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490936#discussion_r2832244339
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-3933794274
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1942,7 +1943,7 @@ builtins.intersectAttrs super {
->      ++ old.buildTools or [ ];
->      postInstall = old.postInstall + ''
->        mkdir -p "$out/share/man/man1"
-> -      "$out/bin/cabal" man --raw > "$out/share/man/man1/cabal.1"
-
-> What about disabling when `canExecute` is false
-
-Yes, that.
+Maybe [this trick](https://github.com/lxc/incus/issues/2956#issuecomment-3932964884) proposed by @bachp works for the various tests that use minIO just to have some S3 compatible backend.
