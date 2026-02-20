@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unifont: 16.0.03 -> 17.0.03, add update script
-Date: Fri, 20 Feb 2026 04:26:49 +0000
-Message-ID: <492352.closed.1771561609@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 04:26:51 +0000
+Message-ID: <492352.reopened.1771561611@nixpkgs.nixlore.dev>
 In-Reply-To: <492352@nixpkgs.nixlore.dev>
 References: <492352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
