@@ -1,59 +1,52 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-02-19
-Date: Fri, 20 Feb 2026 07:00:00 +0000
-Message-ID: <492328.r3830350541@nixpkgs.nixlore.dev>
-In-Reply-To: <492328@nixpkgs.nixlore.dev>
-References: <492328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faugus-launcher: 1.14.3 -> 1.14.4
+Date: Fri, 20 Feb 2026 07:12:11 +0000
+Message-ID: <492384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492328#pullrequestreview-3830350541
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492384
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/Faugus/faugus-launcher/compare/1.14.3...1.14.4
 
-## `nixpkgs-review` result for [#492328](https://github.com/NixOS/nixpkgs/pull/492328)
+Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/1.14.4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Resolves: https://github.com/NixOS/nixpkgs/issues/492310
 
-Command: `nixpkgs-review pr 492328`
-Commit: [`5be9035e82e20e6cec315db5ba83c0709628cef5`](https://github.com/NixOS/nixpkgs/commit/5be9035e82e20e6cec315db5ba83c0709628cef5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5be9035e82e20e6cec315db5ba83c0709628cef5..pull/492328/head))
-Merge: [`e7ba3589eac1d47c727877cc4f4b9a471b7e0f56`](https://github.com/NixOS/nixpkgs/commit/e7ba3589eac1d47c727877cc4f4b9a471b7e0f56)
+## Things done
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/22213655388
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.full-border
-- yaziPlugins.projects
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.full-border
-- yaziPlugins.projects
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.full-border
-- yaziPlugins.projects
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.full-border
-- yaziPlugins.projects
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/492384
+base-commit: 61258584a9111e01f5cd051713a2ebae0c9c70bd
