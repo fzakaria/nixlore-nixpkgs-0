@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.67.0 -> 0.68.0
-Date: Fri, 20 Feb 2026 08:06:08 +0000
-Message-ID: <492389.merged.1771574768@nixpkgs.nixlore.dev>
-In-Reply-To: <492389@nixpkgs.nixlore.dev>
-References: <492389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cosign: 3.0.4 -> 3.0.5
+Date: Fri, 20 Feb 2026 08:10:11 +0000
+Message-ID: <492391.merged.1771575011@nixpkgs.nixlore.dev>
+In-Reply-To: <492391@nixpkgs.nixlore.dev>
+References: <492391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492389
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492391
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ced91661adcf04d030867712cb457350e72cdf9.
+Merged into release-25.11 as c217913993d6c6f6805c3b1a3bda5e639adfde6d.
