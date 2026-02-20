@@ -1,19 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 2.33.0 -> 2.34.0
-Date: Fri, 20 Feb 2026 16:13:19 +0000
-Message-ID: <492441.r3832898264@nixpkgs.nixlore.dev>
-In-Reply-To: <492441@nixpkgs.nixlore.dev>
-References: <492441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnuCOBOL package cleanup
+Date: Fri, 20 Feb 2026 16:13:31 +0000
+Message-ID: <492075.c3935807099@nixpkgs.nixlore.dev>
+In-Reply-To: <492075@nixpkgs.nixlore.dev>
+References: <492075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492441#pullrequestreview-3832898264
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492075#issuecomment-3935807099
+X-GitHub-Login: mrdavidlaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+@GitMensch Let me know if I can help with any testing.
