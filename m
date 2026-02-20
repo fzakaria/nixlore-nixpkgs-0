@@ -1,16 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-25.11]_transmission=5F4:_4.0.?= =?utf-8?q?6_=E2=86=92_4.1.0?=
-Date: Fri, 20 Feb 2026 12:49:45 +0000
-Message-ID: <490130.c3934187698@nixpkgs.nixlore.dev>
-In-Reply-To: <490130@nixpkgs.nixlore.dev>
-References: <490130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: build from source
+Date: Fri, 20 Feb 2026 13:04:16 +0000
+Message-ID: <490383.c3934349194@nixpkgs.nixlore.dev>
+In-Reply-To: <490383@nixpkgs.nixlore.dev>
+References: <490383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490130#issuecomment-3934187698
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#issuecomment-3934349194
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  Previous version is banned on some trackers because of a bug that is spamming requests.
-So I would say that this update is required
+> It might be better to use fetcher version 3 here as it ships with more stability and fixes some issues with reproducibility.
+
+changed to pnpm fetcher version 3
