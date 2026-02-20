@@ -1,27 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Fri, 20 Feb 2026 00:51:54 +0000
-Message-ID: <488750.rc2830850621@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-alias: 1.0.5 -> 1.0.6
+Date: Fri, 20 Feb 2026 01:08:43 +0000
+Message-ID: <489005.c3931013450@nixpkgs.nixlore.dev>
+In-Reply-To: <489005@nixpkgs.nixlore.dev>
+References: <489005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2830850621
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489005#issuecomment-3931013450
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/elastic-agent.nix b/nixos/modules/services/monitoring/elastic-agent.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +    services.elastic-agent = {
-> +      enable = lib.mkEnableOption "Elastic Agent";
-> +      package = lib.mkPackageOption pkgs "elastic-agent" { };
-> +      ca = lib.mkOption {
-> +        type = lib.types.path;
-> +        description = "Path to root certificate for server verification used by Elastic Agent and Fleet Server";
-> +      };
-> +      yml = lib.mkOption {
+## `nixpkgs-review` result
 
-yml? Is this not more settings?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489005`
+Commit: [`842365c22eeafda9aeac74cedecc44161d633d4f`](https://github.com/NixOS/nixpkgs/commit/842365c22eeafda9aeac74cedecc44161d633d4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/842365c22eeafda9aeac74cedecc44161d633d4f..pull/489005/head))
+Merge: [`1273f424dda3680adee6336dba6ee3e004876146`](https://github.com/NixOS/nixpkgs/commit/1273f424dda3680adee6336dba6ee3e004876146)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22206920047
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- font-alias
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- font-alias
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- xquartz
+
+  :white_check_mark: 1 package built:
+
+- font-alias
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- xquartz
+
+  :white_check_mark: 1 package built:
+
+- font-alias
