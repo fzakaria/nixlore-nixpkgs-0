@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra: patch to build with .NET 8 (from EOL .NET 6)
-Date: Fri, 20 Feb 2026 15:16:58 +0000
-Message-ID: <490249.merged.1771600618@nixpkgs.nixlore.dev>
-In-Reply-To: <490249@nixpkgs.nixlore.dev>
-References: <490249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
+Date: Fri, 20 Feb 2026 15:28:52 +0000
+Message-ID: <490382.c3935597962@nixpkgs.nixlore.dev>
+In-Reply-To: <490382@nixpkgs.nixlore.dev>
+References: <490382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490249
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#issuecomment-3935597962
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d535bfab192ea9beee962fbd24f1c36207c6c4.
+Updated package request for upstream changes:
+* `versionCheckHook` is now used for a simple binary test.
+* The patch for the `pgrep` command to correctly find the driver binary is now obsolete - upstream adjusted the command to account for this.
