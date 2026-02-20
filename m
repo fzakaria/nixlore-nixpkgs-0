@@ -1,22 +1,16 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtklib-ex: add wrapGAppsHook3
-Date: Fri, 20 Feb 2026 11:07:25 +0000
-Message-ID: <484819.rc2832671146@nixpkgs.nixlore.dev>
-In-Reply-To: <484819.rc2830754678@nixpkgs.nixlore.dev>
-References: <484819@nixpkgs.nixlore.dev> <484819.rc2830754678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.42.2.10156-f737b826c -> 1.43.0.10492-121068a07
+Date: Fri, 20 Feb 2026 16:45:46 +0000
+Message-ID: <484733.c3935962932@nixpkgs.nixlore.dev>
+In-Reply-To: <484733@nixpkgs.nixlore.dev>
+References: <484733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484819#discussion_r2832671146
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484733#issuecomment-3935962932
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtklib-ex/package.nix b/pkgs/by-name/rt/rtklib-ex/package.nix
-> @@ -26,6 +27,7 @@ stdenv.mkDerivation rec {
->      lapack
->      qt6.wrapQtAppsHook
->      qt6.qttools
-> +    wrapGAppsHook3
-
-I don't know how to do that. Do you have an example of another package that does this?
+Thanks for the PR! 
+Could you please bump the version number to 1.43.0.10492?
