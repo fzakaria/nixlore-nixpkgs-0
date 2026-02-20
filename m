@@ -1,32 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bambi: relax sparse dep
-Date: Fri, 20 Feb 2026 12:56:01 +0000
-Message-ID: <492455.patch.43bb25cc12ac@nixpkgs.nixlore.dev>
-In-Reply-To: <492455@nixpkgs.nixlore.dev>
-References: <492455@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_cloud-hypervisor:_49.0?= =?utf-8?q?_=E2=86=92_50.1?=
+Date: Fri, 20 Feb 2026 12:57:38 +0000
+Message-ID: <492424.r3831906950@nixpkgs.nixlore.dev>
+In-Reply-To: <492424@nixpkgs.nixlore.dev>
+References: <492424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492455/commits/43bb25cc12ac4f3fdc4e2827820460b5a77cacd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492424#pullrequestreview-3831906950
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bambi/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
-index 238901ec4cde..1c18a6c6bc9f 100644
---- a/pkgs/development/python-modules/bambi/default.nix
-+++ b/pkgs/development/python-modules/bambi/default.nix
-@@ -41,6 +41,9 @@ buildPythonPackage (finalAttrs: {
-     setuptools-scm
-   ];
- 
-+  pythonRelaxDeps = [
-+    "sparse"
-+  ];
-   dependencies = [
-     arviz-plots
-     formulae
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
