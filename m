@@ -1,51 +1,80 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] prisma_7, prisma-engines_7: 7.2.0 -> 7.3.0
-Date: Fri, 20 Feb 2026 12:42:06 +0000
-Message-ID: <492446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prisma-engines_{6,7}: use finalAttrs construct
+Date: Fri, 20 Feb 2026 12:42:07 +0000
+Message-ID: <492446.patch.014e4d84273f@nixpkgs.nixlore.dev>
+In-Reply-To: <492446@nixpkgs.nixlore.dev>
+References: <492446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492446/commits/014e4d84273f13675f47d6467f81e2a221dbe1b7
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-- https://github.com/NixOS/nixpkgs/pull/482372
-
-Also backports 62928f5547ad9bf033b2e8158dfa99e19b59f751 from https://github.com/NixOS/nixpkgs/pull/476000 which I forgot to do in https://github.com/NixOS/nixpkgs/pull/492116
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 62928f5547ad9bf033b2e8158dfa99e19b59f751)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492446
-base-commit: 6b0eb91077596b0af22754c21268790e4b3a9b4e
+ pkgs/by-name/pr/prisma-engines_6/package.nix | 6 +++---
+ pkgs/by-name/pr/prisma-engines_7/package.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prisma-engines_6/package.nix b/pkgs/by-name/pr/prisma-engines_6/package.nix
+index 99173db42937..edecccffbfee 100644
+--- a/pkgs/by-name/pr/prisma-engines_6/package.nix
++++ b/pkgs/by-name/pr/prisma-engines_6/package.nix
+@@ -10,14 +10,14 @@
+ # Updating this package will force an update for prisma. The
+ # version of prisma-engines and prisma must be the same for them to
+ # function correctly.
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "prisma-engines_6";
+   version = "6.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma-engines";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-p198o8ON5mGPCxK+gE0mW+JVyQlNsCsqwa8D4MNBkpA=";
+   };
+ 
+@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage rec {
+       aqrln
+     ];
+   };
+-}
++})
+ 
+ ### Troubleshooting
+ # Here's an example application using Prisma with Nix: https://github.com/pimeys/nix-prisma-example
+diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
+index fb0d8de22367..91854e23a96e 100644
+--- a/pkgs/by-name/pr/prisma-engines_7/package.nix
++++ b/pkgs/by-name/pr/prisma-engines_7/package.nix
+@@ -9,14 +9,14 @@
+ # Updating this package will force an update for prisma. The
+ # version of prisma-engines and prisma must be the same for them to
+ # function correctly.
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "prisma-engines_7";
+   version = "7.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma-engines";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-1CwpUtNuqxGNjBmmmo/Aet8XrmnCQfDToI7vZaNupDI=";
+   };
+ 
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage rec {
+       aqrln
+     ];
+   };
+-}
++})
+ 
+ ### Troubleshooting
+ # Here's an example application using Prisma with Nix: https://github.com/pimeys/nix-prisma-example
