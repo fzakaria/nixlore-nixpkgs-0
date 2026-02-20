@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xarray-einstats: 0.10.0 -> 0.11.0
-Date: Fri, 20 Feb 2026 15:03:31 +0000
-Message-ID: <492488.patch.271b087c554c@nixpkgs.nixlore.dev>
-In-Reply-To: <492488@nixpkgs.nixlore.dev>
-References: <492488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-02-19
+Date: Fri, 20 Feb 2026 15:04:51 +0000
+Message-ID: <492486.r3832549313@nixpkgs.nixlore.dev>
+In-Reply-To: <492486@nixpkgs.nixlore.dev>
+References: <492486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492488/commits/271b087c554cc76a8fd7800ae190c79cb8814a59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492486#pullrequestreview-3832549313
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xarray-einstats/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xarray-einstats/default.nix b/pkgs/development/python-modules/xarray-einstats/default.nix
-index 754ed5140a12..075870e0d536 100644
---- a/pkgs/development/python-modules/xarray-einstats/default.nix
-+++ b/pkgs/development/python-modules/xarray-einstats/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "xarray-einstats";
--  version = "0.10.0";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "arviz-devs";
-     repo = "xarray-einstats";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-R/CbCaToW9U0+WqayE33gSyx5wKrhlZd7w4kjyxoxrk=";
-+    hash = "sha256-mGRalZ9OSh3CtfhLy2E6LOQVBDoq8c777Q9WnyMtjpU=";
-   };
- 
-   build-system = [ flit-core ];
+The PR's base branch is set to `release-25.11`, and this PR causes 740 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
+If it does not cause a mass rebuild, this message can be ignored.
