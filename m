@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.27 -> LTS 24.29
-Date: Thu, 19 Feb 2026 22:49:44 +0000
-Message-ID: <485516.c3930594559@nixpkgs.nixlore.dev>
-In-Reply-To: <485516@nixpkgs.nixlore.dev>
-References: <485516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtsls: 0.2.9 -> 0.3.0
+Date: Fri, 20 Feb 2026 00:33:14 +0000
+Message-ID: <485067.rc2830804234@nixpkgs.nixlore.dev>
+In-Reply-To: <485067.patch.389d1a8463a7@nixpkgs.nixlore.dev>
+References: <485067@nixpkgs.nixlore.dev> <485067.patch.389d1a8463a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516#issuecomment-3930594559
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485067#discussion_r2830804234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry! Yes, of course.
+> diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
+> @@ -47,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        ;
+>      pnpm = pnpm';
+>      fetcherVersion = 1;
+
+```suggestion
+    fetcherVersion = 3;
+```
+lets update that, too
