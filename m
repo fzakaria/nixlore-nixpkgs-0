@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bentenjamin" <bentenjamin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip-term: 0.7.0-unstable-2025-05-19 -> 0.7.0-unstable-2026-02-10
-Date: Fri, 20 Feb 2026 18:50:03 +0000
-Message-ID: <489256.merged.1771613403@nixpkgs.nixlore.dev>
-In-Reply-To: <489256@nixpkgs.nixlore.dev>
-References: <489256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint: 1.94.9 -> 1.94.10
+Date: Fri, 20 Feb 2026 20:38:51 +0000
+Message-ID: <489065.c3937057305@nixpkgs.nixlore.dev>
+In-Reply-To: <489065@nixpkgs.nixlore.dev>
+References: <489065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489256
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489065#issuecomment-3937057305
+X-GitHub-Login: bentenjamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b06768dce5ebef4d107295cf724f96741153192.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489065`
+Commit: `564c5acdca415032190adcc9d542091d444675a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- dms-shell
+- fprintd
+- fprintd.devdoc
+- libfprint
+- libfprint.devdoc
