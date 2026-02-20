@@ -1,67 +1,67 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.udsoncan: init at 1.25.2
-Date: Fri, 20 Feb 2026 12:48:14 +0000
-Message-ID: <492450.patch.2827062e57e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.doipclient: init at 1.1.8
+Date: Fri, 20 Feb 2026 12:48:15 +0000
+Message-ID: <492450.patch.e5d3647ede76@nixpkgs.nixlore.dev>
 In-Reply-To: <492450@nixpkgs.nixlore.dev>
 References: <492450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492450/commits/2827062e57e0ad07f732070cd3ea347bc5ed9b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492450/commits/e5d3647ede7669ed9e2de495f85027ae35cdae5c
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/udsoncan/default.nix       | 45 +++++++++++++++++++
+ .../python-modules/doipclient/default.nix     | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/udsoncan/default.nix
+ create mode 100644 pkgs/development/python-modules/doipclient/default.nix
 
-diff --git a/pkgs/development/python-modules/udsoncan/default.nix b/pkgs/development/python-modules/udsoncan/default.nix
+diff --git a/pkgs/development/python-modules/doipclient/default.nix b/pkgs/development/python-modules/doipclient/default.nix
 new file mode 100644
-index 000000000000..244f08aa8d3f
+index 000000000000..8b3fdde3837f
 --- /dev/null
-+++ b/pkgs/development/python-modules/udsoncan/default.nix
++++ b/pkgs/development/python-modules/doipclient/default.nix
 @@ -0,0 +1,45 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  setuptools,
++  udsoncan,
 +  pytestCheckHook,
++  pytest-mock,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "udsoncan";
-+  version = "1.25.2";
++  pname = "doipclient";
++  version = "1.1.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pylessard";
-+    repo = "python-udsoncan";
++    owner = "jacobschaer";
++    repo = "python-doipclient";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-71l4bWuFJEUeNGbNylhQg57mTE2oeuhlwBNVPNNrnIQ=";
++    hash = "sha256-Hufp5nKuvURKVFwc0H94PrWg04m6zF+y8gZS0HqQ94g=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
++  dependencies = [
++    udsoncan
++  ];
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-mock
 +  ];
 +
-+  disabledTestPaths = [
-+    # PytestUnhandledThreadExceptionWarning: Exception in thread Thread-853
-+    "test/client"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  pythonImportsCheck = [ "udsoncan" ];
++  pythonImportsCheck = [ "doipclient" ];
 +
 +  meta = {
-+    description = "Implementation of the Unified Diagnostic Services (UDS) protocol defined by ISO-14229";
-+    homepage = "https://udsoncan.readthedocs.io/en/v${finalAttrs.version}/";
-+    changelog = "https://github.com/pylessard/python-udsoncan/releases/tag/v${finalAttrs.version}";
++    description = "Enables Diagnostic over IP communication with automotive ECUs";
++    homepage = "https://github.com/jacobschaer/python-doipclient";
++    changelog = "https://github.com/jacobschaer/python-doipclient/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      mana-byte
@@ -70,15 +70,15 @@ index 000000000000..244f08aa8d3f
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e77a8185f943..ee088d7fca86 100644
+index ee088d7fca86..0fcbfbe8e13f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20031,6 +20031,8 @@ self: super: with self; {
+@@ -4528,6 +4528,8 @@ self: super: with self; {
  
-   udatetime = callPackage ../development/python-modules/udatetime { };
+   dohq-artifactory = callPackage ../development/python-modules/dohq-artifactory { };
  
-+  udsoncan = callPackage ../development/python-modules/udsoncan { };
++  doipclient = callPackage ../development/python-modules/doipclient { };
 +
-   ueagle = callPackage ../development/python-modules/ueagle { };
+   doit = callPackage ../development/python-modules/doit { };
  
-   ueberzug = callPackage ../development/python-modules/ueberzug {
+   doit-py = callPackage ../development/python-modules/doit-py { };
