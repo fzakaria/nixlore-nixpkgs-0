@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: unpin boost, fix build with boost 1.89
-Date: Fri, 20 Feb 2026 21:26:28 +0000
-Message-ID: <492413.merged.1771622788@nixpkgs.nixlore.dev>
-In-Reply-To: <492413@nixpkgs.nixlore.dev>
-References: <492413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: move icon to spec-compliant location
+Date: Fri, 20 Feb 2026 21:37:04 +0000
+Message-ID: <492246.merged.1771623424@nixpkgs.nixlore.dev>
+In-Reply-To: <492246@nixpkgs.nixlore.dev>
+References: <492246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492413
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492246
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as da92ad4ef46fff95e843d11b6a099cafa20e4094.
+Merged into master as c5af9c2d4f2b1e0a15cf508fbc87131d9e211e29.
