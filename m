@@ -1,15 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud33, nextcloud33Packages: init at 33.0.0; nextcloud31*: drop
-Date: Fri, 20 Feb 2026 12:03:53 +0000
-Message-ID: <492137.c3933687564@nixpkgs.nixlore.dev>
-In-Reply-To: <492137@nixpkgs.nixlore.dev>
-References: <492137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.429.0 -> 1.430.0
+Date: Fri, 20 Feb 2026 12:08:45 +0000
+Message-ID: <492368.merged.1771589325@nixpkgs.nixlore.dev>
+In-Reply-To: <492368@nixpkgs.nixlore.dev>
+References: <492368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492137#issuecomment-3933687564
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #492402
+Merged into master as 3872d14c6a5b93ee8ceb05f2632c50f3b0668972.
