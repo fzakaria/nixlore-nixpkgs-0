@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim: 9.1.2109 -> 9.1.2148
-Date: Fri, 20 Feb 2026 09:17:43 +0000
-Message-ID: <492412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim: 9.1.2109 -> 9.1.2148
+Date: Fri, 20 Feb 2026 09:17:44 +0000
+Message-ID: <492412.patch.96e1baee55ad@nixpkgs.nixlore.dev>
+In-Reply-To: <492412@nixpkgs.nixlore.dev>
+References: <492412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492412/commits/96e1baee55ad5a2c08fb5dff3a548d57b88787d8
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,28 @@ https://github.com/vim/vim/security/advisories/GHSA-5w93-4g67-mm43
 https://github.com/vim/vim/security/advisories/GHSA-9w5c-hwr9-hc68
 
 https://github.com/vim/vim/compare/v9.1.2109...v9.1.2148
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492412
-base-commit: c97aa3f2ba6e1913dd794917564df0fb11a20a05
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index e335403a14a0..f5f18a30568e 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "9.1.2109";
++  version = "9.1.2148";
+ 
+   outputs = [
+     "out"
+@@ -11,7 +11,7 @@ rec {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    hash = "sha256-Lglu940Uf0ZOaitoI41XK4Xgk7e1UeXsfdIxOMgNQ18=";
++    hash = "sha256-4ZEbfpffPp6kqSQRp7NFioWGRdG+JsVf7unU0Hqn/Xk=";
+   };
+ 
+   enableParallelBuilding = true;
