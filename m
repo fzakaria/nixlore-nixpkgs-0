@@ -1,10 +1,10 @@
 From: "Leha44581" <Leha44581@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: blivet-gui: fails to launch
-Date: Fri, 20 Feb 2026 21:13:17 +0000
-Message-ID: <492586@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 21:14:33 +0000
+Message-ID: <492587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492587
 X-GitHub-Login: Leha44581
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,7 @@ Install blivet-gui and launch
 
 ### Expected behaviour
 
-It should launch correctly instead.
+It should launch correctly.
 
 ### Screenshots
 
@@ -120,4 +120,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/492586
+GitHub: https://github.com/NixOS/nixpkgs/issues/492587
