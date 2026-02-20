@@ -1,51 +1,49 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volt: init at 1.5.0
-Date: Fri, 20 Feb 2026 04:14:07 +0000
-Message-ID: <492342.c3931512349@nixpkgs.nixlore.dev>
-In-Reply-To: <492342@nixpkgs.nixlore.dev>
-References: <492342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libertine-g: use correct name and version, adopt, prepare for auto-updates
+Date: Fri, 20 Feb 2026 04:23:49 +0000
+Message-ID: <492357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492342#issuecomment-3931512349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492357
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This name and version used by every other repository https://repology.org/project/fonts%3Alinuxlibertine-g/versions
 
-Command: `nixpkgs-review pr 492342`
-Commit: [`5eab35fc5baeae48e794e077105d31c2d957c00d`](https://github.com/NixOS/nixpkgs/commit/5eab35fc5baeae48e794e077105d31c2d957c00d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5eab35fc5baeae48e794e077105d31c2d957c00d..pull/492342/head))
-Merge: [`357d47d7bfffba70a0c11864251c20652d8d4fd8`](https://github.com/NixOS/nixpkgs/commit/357d47d7bfffba70a0c11864251c20652d8d4fd8)
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22210864836
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- volt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- volt
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- volt
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- volt
+GitHub: https://github.com/NixOS/nixpkgs/pull/492357
+base-commit: 78cc7ace5639e3685c4939f664a8f4afcaff71a6
