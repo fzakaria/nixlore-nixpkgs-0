@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: Drop hardcoded default secret
-Date: Fri, 20 Feb 2026 11:54:45 +0000
-Message-ID: <484374.c3933602414@nixpkgs.nixlore.dev>
-In-Reply-To: <484374@nixpkgs.nixlore.dev>
-References: <484374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veloren: 0.17.0 -> 0.18.0
+Date: Fri, 20 Feb 2026 13:16:19 +0000
+Message-ID: <484170.merged.1771593379@nixpkgs.nixlore.dev>
+In-Reply-To: <484170@nixpkgs.nixlore.dev>
+References: <484170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484374#issuecomment-3933602414
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484170
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the error message now is also quite bad, it took some searching to end up here and understand what's going on. Users less familiar with nixpkgs will not understand why their config suddenly broke.
+Merged into master as 4cb6465cc3ad8ac8add2b25fca7135e452614902.
