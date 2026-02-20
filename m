@@ -1,52 +1,76 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Nivayu" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland-run: 0.0.4 -> 0.0.5
-Date: Fri, 20 Feb 2026 08:40:29 +0000
-Message-ID: <492408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland-run: 0.0.4 -> 0.0.5
+Date: Fri, 20 Feb 2026 08:40:30 +0000
+Message-ID: <492408.patch.3436ee0382c8@nixpkgs.nixlore.dev>
+In-Reply-To: <492408@nixpkgs.nixlore.dev>
+References: <492408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492408/commits/3436ee0382c8785fd2b80ae231df961163f340e2
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update to version 0.0.5
-- fix the gnome.mutter usage
-- add test, to make sure the package builds with the optional compositors
-
-Release: https://gitlab.freedesktop.org/ofourdan/xwayland-run/-/releases/0.0.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492408
-base-commit: 6b0f198fe0363867d9f8cea387a3b9212b468839
+ pkgs/by-name/xw/xwayland-run/package.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/xw/xwayland-run/package.nix b/pkgs/by-name/xw/xwayland-run/package.nix
+index f6fc6ff93615..aeb5c2048efb 100644
+--- a/pkgs/by-name/xw/xwayland-run/package.nix
++++ b/pkgs/by-name/xw/xwayland-run/package.nix
+@@ -12,9 +12,12 @@
+   withKwin ? false,
+   kdePackages,
+   withMutter ? false,
+-  gnome,
++  mutter,
+   withDbus ? withMutter,
++  phoc,
++  withPhoc ? false,
+   dbus, # Since 0.0.3, mutter compositors run with their own DBUS sessions
++  xwayland-run,
+ }:
+ let
+   compositors = [
+@@ -22,19 +25,20 @@ let
+   ]
+   ++ lib.optional withCage cage
+   ++ lib.optional withKwin kdePackages.kwin
+-  ++ lib.optional withMutter gnome.mutter
++  ++ lib.optional withMutter mutter
++  ++ lib.optional withPhoc phoc
+   ++ lib.optional withDbus dbus;
+ in
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "xwayland-run";
+-  version = "0.0.4";
++  version = "0.0.5";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "ofourdan";
+     repo = "xwayland-run";
+     rev = finalAttrs.version;
+-    hash = "sha256-FP/2KNPehZEGKXr+fKdVj4DXzRMpfc3x7K6vH6ZsGdo=";
++    hash = "sha256-TVoMbFQ5OIJkTX3/tuwylW+Bdx/gl1omObj0c3JjICM=";
+   };
+ 
+   pyproject = false;
+@@ -71,6 +75,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       }
+   '';
+ 
++  passthru.tests = {
++    build = xwayland-run.override {
++      withCage = true;
++      withKwin = true;
++      withMutter = true;
++      withPhoc = true;
++    };
++  };
++
+   meta = {
+     changelog = "https://gitlab.freedesktop.org/ofourdan/xwayland-run/-/releases/${finalAttrs.src.rev}";
+     description = "Set of small utilities revolving around running Xwayland and various Wayland compositor headless";
