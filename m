@@ -1,27 +1,19 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] signal-desktop: add darwin support
-Date: Fri, 20 Feb 2026 20:53:16 +0000
-Message-ID: <491588.rc2835058768@nixpkgs.nixlore.dev>
-In-Reply-To: <491588.patch.9840a2b3aba3@nixpkgs.nixlore.dev>
-References: <491588@nixpkgs.nixlore.dev> <491588.patch.9840a2b3aba3@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 20:56:11 +0000
+Message-ID: <491588.r3834162484@nixpkgs.nixlore.dev>
+In-Reply-To: <491588@nixpkgs.nixlore.dev>
+References: <491588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#discussion_r2835058768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#pullrequestreview-3834162484
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/webrtc.nix b/pkgs/by-name/si/signal-desktop/webrtc.nix
-> @@ -49,21 +68,45 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    buildInputs = [
->      glib
-> -    alsa-lib
->      pulseaudio
-> +  ]
-> +  ++ lib.optionals stdenv.isDarwin [
-> +    llvmPackages.clang
+Changes requested.
 
-Are you sure we need clang in build inputs? Why would webrtc need to link to the compiler?
+Could you squash `signal-webrtc: fix darwin build` and `signal-webrtc: fix darwin build with nix clang toolchain` and change them to start with `signal-desktop.webrtc: ...`?
+
+Also maybe squash `signal-desktop: build fs-xattr and disable npmRebuild on all platforms` into `signal-desktop: add Darwin packaging support`?
