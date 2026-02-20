@@ -1,102 +1,34 @@
-From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/41] nixos/documentation: rename man.generateCaches to man.cache.enable
+Subject: [PATCH 6/7] linux_5_15: 5.15.200 -> 5.15.201
 Date: Fri, 20 Feb 2026 00:32:22 +0000
-Message-ID: <492308.patch.3fff19ce9c8c@nixpkgs.nixlore.dev>
-In-Reply-To: <492308@nixpkgs.nixlore.dev>
-References: <492308@nixpkgs.nixlore.dev>
+Message-ID: <492309.patch.bea74917d763@nixpkgs.nixlore.dev>
+In-Reply-To: <492309@nixpkgs.nixlore.dev>
+References: <492309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492308/commits/3fff19ce9c8c139ba67d2663b53493139037606e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492309/commits/bea74917d763e2867058d0e9d479e88d4de620cf
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit aea5b74f1ced22b16d007a1c0ed269b2906f0870)
 ---
- nixos/modules/misc/documentation.nix | 6 +++++-
- nixos/modules/misc/man-db.nix        | 4 ++--
- nixos/modules/misc/mandoc.nix        | 4 ++--
- nixos/modules/programs/fish.nix      | 2 +-
- 4 files changed, 10 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index 7dd2a481004a..709bd6d6eb6d 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -228,6 +228,10 @@ in
-     (mkRenamedOptionModule [ "programs" "info" "enable" ] [ "documentation" "info" "enable" ])
-     (mkRenamedOptionModule [ "programs" "man" "enable" ] [ "documentation" "man" "enable" ])
-     (mkRenamedOptionModule [ "services" "nixosManual" "enable" ] [ "documentation" "nixos" "enable" ])
-+    (mkRenamedOptionModule
-+      [ "documentation" "man" "generateCaches" ]
-+      [ "documentation" "man" "cache" "enable" ]
-+    )
-     (mkRemovedOptionModule [
-       "documentation"
-       "nixos"
-@@ -261,7 +265,7 @@ in
-         '';
-       };
- 
--      man.generateCaches = mkOption {
-+      man.cache.enable = mkOption {
-         type = types.bool;
-         default = false;
-         description = ''
-diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
-index bb5a412dc7e0..4e3525d890f7 100644
---- a/nixos/modules/misc/man-db.nix
-+++ b/nixos/modules/misc/man-db.nix
-@@ -39,7 +39,7 @@ in
-         };
-         defaultText = lib.literalMD "all man pages in {option}`config.environment.systemPackages`";
-         description = ''
--          The manual pages to generate caches for if {option}`documentation.man.generateCaches`
-+          The manual pages to generate caches for if {option}`documentation.man.cache.enable`
-           is enabled. Must be a path to a directory with man pages under
-           `/share/man`; see the source for an example.
-           Advanced users can make this a content-addressed derivation to save a few rebuilds.
-@@ -94,7 +94,7 @@ in
-         MANPATH_MAP /run/current-system/sw/bin /run/current-system/sw/share/man
-         MANPATH_MAP /run/wrappers/bin          /run/current-system/sw/share/man
- 
--        ${lib.optionalString config.documentation.man.generateCaches ''
-+        ${lib.optionalString config.documentation.man.cache.enable ''
-           # Generated manual pages cache for NixOS (immutable)
-           MANDB_MAP /run/current-system/sw/share/man ${manualCache}
-         ''}
-diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
-index 694f3137478e..dc8bfae9a6f0 100644
---- a/nixos/modules/misc/mandoc.nix
-+++ b/nixos/modules/misc/mandoc.nix
-@@ -60,7 +60,7 @@ in
-         apply = makeLeadingSlashes;
-         description = ''
-           Change the paths where mandoc {manpage}`makewhatis(8)`generates the
--          manual page index caches. {option}`documentation.man.generateCaches`
-+          manual page index caches. {option}`documentation.man.cache.enable`
-           should be enabled to allow cache generation. This list should only
-           include the paths to manpages installed in the system configuration,
-           i. e. /run/current-system/sw/share/man. {manpage}`makewhatis(8)`
-@@ -215,7 +215,7 @@ in
-       # create mandoc.db for whatis(1), apropos(1) and man(1) -k
-       # TODO(@sternenseemman): fix symlinked directories not getting indexed,
-       # see: https://inbox.vuxu.org/mandoc-tech/20210906171231.GF83680@athene.usta.de/T/#e85f773c1781e3fef85562b2794f9cad7b2909a3c
--      extraSetup = lib.mkIf config.documentation.man.generateCaches ''
-+      extraSetup = lib.mkIf config.documentation.man.cache.enable ''
-         for man_path in ${
-           lib.concatMapStringsSep " " (path: "$out" + lib.escapeShellArg path) cfg.cachePath
-         }
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index 1031a0bd8dc0..39b715369bb6 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -169,7 +169,7 @@ in
-     programs.fish.shellAliases = lib.mapAttrs (name: lib.mkDefault) cfge.shellAliases;
- 
-     # Required for man completions
--    documentation.man.generateCaches = lib.mkDefault true;
-+    documentation.man.cache.enable = lib.mkDefault true;
- 
-     environment = lib.mkMerge [
-       (lib.mkIf cfg.useBabelfish {
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 34b98b3f2db0..e1e01630b223 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -10,8 +10,8 @@
+         "lts": true
+     },
+     "5.15": {
+-        "version": "5.15.200",
+-        "hash": "sha256:16193h91mc51p68gsjs6afaai47krf05hxcgp8r0k248cv4b3r7w",
++        "version": "5.15.201",
++        "hash": "sha256:15hv8rqgr6ca9rnbpb6hvzskqvb4h8x3w6nl4y2npbfsxpxzyajg",
+         "lts": true
+     },
+     "5.10": {
