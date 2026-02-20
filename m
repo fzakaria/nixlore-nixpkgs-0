@@ -1,53 +1,26 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weston: 14.0.1 -> 15.0.0
-Date: Fri, 20 Feb 2026 15:41:02 +0000
-Message-ID: <492500.c3935655461@nixpkgs.nixlore.dev>
-In-Reply-To: <492500@nixpkgs.nixlore.dev>
-References: <492500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
+Date: Fri, 20 Feb 2026 15:41:33 +0000
+Message-ID: <492490.rc2833831660@nixpkgs.nixlore.dev>
+In-Reply-To: <492490.rc2833813556@nixpkgs.nixlore.dev>
+References: <492490@nixpkgs.nixlore.dev> <492490.rc2833813556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492500#issuecomment-3935655461
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#discussion_r2833831660
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#492500](https://github.com/NixOS/nixpkgs/pull/492500)
+> diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+> @@ -51,8 +51,13 @@
+>    fdk_aac,
+>    libopus,
+>    ldacbt,
+> +  libldac-dec,
+> +  spandsp,
+>    modemmanager,
+>    libpulseaudio,
+> +  enableDocs ? true,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 492500`
-Commit: [`d5bab746981b9b9e63bdec7a06dce9269a9791c4`](https://github.com/NixOS/nixpkgs/commit/d5bab746981b9b9e63bdec7a06dce9269a9791c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5bab746981b9b9e63bdec7a06dce9269a9791c4..pull/492500/head))
-Merge: [`1a4b1ce1ef435989bd98d57fbb3b4535eba20936`](https://github.com/NixOS/nixpkgs/commit/1a4b1ce1ef435989bd98d57fbb3b4535eba20936)
-
-Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/22230280806
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- weston
-- westonLite
-- x11docker
-- xwayland-run
-- xwayland-run.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- weston
-- westonLite
-- x11docker
-- xwayland-run
-- xwayland-run.man
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Just for consistency with other derivations, some people may want to disable docs
