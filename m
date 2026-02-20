@@ -1,27 +1,25 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bilibili: build from source
-Date: Fri, 20 Feb 2026 13:09:19 +0000
-Message-ID: <490383.c3934403860@nixpkgs.nixlore.dev>
-In-Reply-To: <490383@nixpkgs.nixlore.dev>
-References: <490383@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 13:17:27 +0000
+Message-ID: <490383.rc2833160073@nixpkgs.nixlore.dev>
+In-Reply-To: <490383.patch.9579bf739971@nixpkgs.nixlore.dev>
+References: <490383@nixpkgs.nixlore.dev> <490383.patch.9579bf739971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#issuecomment-3934403860
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2833160073
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
+> @@ -74,4 +187,4 @@ stdenv.mkDerivation {
+>      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490383`
-Commit: `d0297179179d3b2b5a6b6fa26cbc89078f0d5a1b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bilibili
+```suggestion
+    sourceProvenance = with lib.sourceTypes; [
+        fromSource
+        binaryNativeCode
+   ];
+```
+I think it might be good to still mention that some parts are built from source. I don't know if this is required though, but applications like Wine do the same.
