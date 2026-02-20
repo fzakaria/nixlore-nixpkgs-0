@@ -1,29 +1,19 @@
 From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] claude-code: 2.1.47 -> 2.1.49
-Date: Fri, 20 Feb 2026 17:20:42 +0000
-Message-ID: <492480.c3936161610@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 17:20:43 +0000
+Message-ID: <492480.r3833286402@nixpkgs.nixlore.dev>
 In-Reply-To: <492480@nixpkgs.nixlore.dev>
 References: <492480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492480#issuecomment-3936161610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492480#pullrequestreview-3833286402
 X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 492480`
-Commit: `cad216dada8e29b9d003f2e88c75eb8a51bfe81b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
