@@ -1,27 +1,19 @@
-From: "rwyattwalker" <rwyattwalker@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Fri, 20 Feb 2026 21:59:58 +0000
-Message-ID: <488750.rc2835269347@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.rc2830846828@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.rc2830846828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linode-cli: migrate to by-name, modernize
+Date: Fri, 20 Feb 2026 23:09:36 +0000
+Message-ID: <488924.r3834562967@nixpkgs.nixlore.dev>
+In-Reply-To: <488924@nixpkgs.nixlore.dev>
+References: <488924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2835269347
-X-GitHub-Login: rwyattwalker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488924#pullrequestreview-3834562967
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/elastic-agent.nix b/nixos/modules/services/monitoring/elastic-agent.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +      preStart = ''
-> +
-> +        if [ -f ${stateDir}/fleet.enc ]; then
-> +          echo "elastic-agent:already enrolled (fleet.enc exists), skipping enrollment."
-> +          exit 0
-> +        fi
-> +
-> +        cp -f ${elasticConfig} ${stateDir}/elastic-agent.yml
+Approved.
 
-Updated to use tmpfiles
+Thanks!
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
