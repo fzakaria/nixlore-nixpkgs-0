@@ -1,24 +1,28 @@
-From: "sgiath" <sgiath@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksa: init at 2026.5.7.4397
-Date: Fri, 20 Feb 2026 07:53:03 +0000
-Message-ID: <492242.rc2831884285@nixpkgs.nixlore.dev>
-In-Reply-To: <492242.patch.670a36178e0a@nixpkgs.nixlore.dev>
-References: <492242@nixpkgs.nixlore.dev> <492242.patch.670a36178e0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-02-19
+Date: Fri, 20 Feb 2026 07:53:51 +0000
+Message-ID: <492328.c3932243266@nixpkgs.nixlore.dev>
+In-Reply-To: <492328@nixpkgs.nixlore.dev>
+References: <492328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492242#discussion_r2831884285
-X-GitHub-Login: sgiath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492328#issuecomment-3932243266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ks/ksa/package.nix b/pkgs/by-name/ks/ksa/package.nix
+@matthiasbeyer wants to merge this PR.
 
-I needed to add this in my private package to make it work in Hyprland but I know nothing about Vulkan, Wayland or anything even remotely related so take that with grain of salt. I just know it started working for me, after I added this:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-```suggestion
-      --unset WAYLAND_DISPLAY \
-      --unset WAYLAND_SOCKET \
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
-      --prefix VK_LAYER_PATH : "${vulkan-validation-layers}/share/vulkan/explicit_layer.d" \
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
