@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luks: allow empty passphrases in prompt
-Date: Fri, 20 Feb 2026 16:49:39 +0000
-Message-ID: <491473.c3935982059@nixpkgs.nixlore.dev>
-In-Reply-To: <491473@nixpkgs.nixlore.dev>
-References: <491473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.16.8 -> 1.17.0
+Date: Fri, 20 Feb 2026 17:06:32 +0000
+Message-ID: <491486.c3936077667@nixpkgs.nixlore.dev>
+In-Reply-To: <491486@nixpkgs.nixlore.dev>
+References: <491486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491473#issuecomment-3935982059
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491486#issuecomment-3936077667
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging people from git log: @hugolgst @CyberShadow
+Resolves #492393
+Resolves #492392 
+Resolves #492394
