@@ -1,36 +1,59 @@
-From: "Mr-Banana-Egg" <Mr-Banana-Egg@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk-nocsd: create package and add mrbananaegg as maintainer
-Date: Fri, 20 Feb 2026 03:43:07 +0000
-Message-ID: <492094.rc2831213887@nixpkgs.nixlore.dev>
-In-Reply-To: <492094.rc2828536804@nixpkgs.nixlore.dev>
-References: <492094@nixpkgs.nixlore.dev> <492094.rc2828536804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-alias: cleanup, adopt
+Date: Fri, 20 Feb 2026 03:50:35 +0000
+Message-ID: <492348.c3931447343@nixpkgs.nixlore.dev>
+In-Reply-To: <492348@nixpkgs.nixlore.dev>
+References: <492348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492094#discussion_r2831213887
-X-GitHub-Login: Mr-Banana-Egg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492348#issuecomment-3931447343
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk-nocsd/package.nix b/pkgs/by-name/gt/gtk-nocsd/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    gtk3
-> +    libadwaita
-> +    glib
-> +    gobject-introspection
-> +  ];
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    gcc -fPIC -shared ./Source/GTK-NoCSD.c -o libgtk-nocsd.so.0 \
+## `nixpkgs-review` result
 
-How do you suggest I compile it  without using my custom `buildPhase`.
-I currently changed it to (I assume you meant like this or is there a better way):
-```
-  buildPhase = ''
-    runHook preBuild
-    make
-    runHook postBuild
-  '';
-```
-and the suggested  `$CC` is not used in the makefile it uses `gcc` for compilation (and can not be changed without a patch).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492348`
+Commit: [`f3ce2310e3d4a37d38c8d5cd84bf1094e2fb1021`](https://github.com/NixOS/nixpkgs/commit/f3ce2310e3d4a37d38c8d5cd84bf1094e2fb1021) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3ce2310e3d4a37d38c8d5cd84bf1094e2fb1021..pull/492348/head))
+Merge: [`a235efd2f457d93a8ceabf2548e00fdec3db47c2`](https://github.com/NixOS/nixpkgs/commit/a235efd2f457d93a8ceabf2548e00fdec3db47c2)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22210380928
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- font-alias
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- font-alias
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- xquartz
+
+  :white_check_mark: 1 package built:
+
+- font-alias
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- xquartz
+
+  :white_check_mark: 1 package built:
+
+- font-alias
