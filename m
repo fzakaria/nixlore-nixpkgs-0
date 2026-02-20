@@ -1,34 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.120.1 -> 3.121
-Date: Fri, 20 Feb 2026 10:05:06 +0000
-Message-ID: <492420.patch.92e36770d50b@nixpkgs.nixlore.dev>
-In-Reply-To: <492420@nixpkgs.nixlore.dev>
-References: <492420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_6.2.0_=E2=86=92_?= =?utf-8?q?6.3.2?=
+Date: Fri, 20 Feb 2026 10:05:12 +0000
+Message-ID: <492245.c3932808343@nixpkgs.nixlore.dev>
+In-Reply-To: <492245@nixpkgs.nixlore.dev>
+References: <492245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492420/commits/92e36770d50bba8fa0e5b10ee3e7bd39f3918e5d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492245#issuecomment-3932808343
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_121.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+probably need to hold this off until the cmdliner 2 bump hits master https://nixpkgs-tracker.ocfox.me/?pr=484655
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 03b8f4744d17..ca5abfd8f663 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.120.1";
--  hash = "sha256-of63eISpy2Hzv3/y9FZJWYFG5tcSZdSJGJoWFhZrb1U=";
-+  version = "3.121";
-+  hash = "sha256-zloUvwiaT/ivyhxMrEzPKHOKySgGFUzV1Kr9pEC0g3w=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+```
+┃        > File "compiler/lib-cmdline/arg.ml", line 42, characters 20-41:
+┃        > 42 |     Ok (List.map ~f:Arg.Completion.string l)
+┃        >                          ^^^^^^^^^^^^^^^^^^^^^
+┃        > Error: Unbound module Arg.Completion
+```
+
+https://github.com/ocsigen/js_of_ocaml/blob/6.3.2/js_of_ocaml-compiler.opam#L22
