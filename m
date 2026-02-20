@@ -1,50 +1,44 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "Mark Nipper" <nipsy@bitgnome.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaper: 7.59 -> 7.61
-Date: Fri, 20 Feb 2026 07:12:21 +0000
-Message-ID: <492385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaper: 7.59 -> 7.61
+Date: Fri, 20 Feb 2026 07:12:22 +0000
+Message-ID: <492385.patch.4de32803adc1@nixpkgs.nixlore.dev>
+In-Reply-To: <492385@nixpkgs.nixlore.dev>
+References: <492385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492385/commits/4de32803adc1723f002869fdb014805b170d19c2
 X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Reaper to latest version 7.61.  Tested successfully against my forked branch using an overlay on my own x86-64 NixOS unstable system.  Hashes for all three upstream files generated using ```nix-hash --flat --base64 --type sha256```.
-
-Not sure if it's customary to ping the listed maintainers, but I'm doing that here: @ilian @viraptor 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492385
-base-commit: 61258584a9111e01f5cd051713a2ebae0c9c70bd
+ pkgs/applications/audio/reaper/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+index c5d26cd14a66..aabaeb81aef3 100644
+--- a/pkgs/applications/audio/reaper/default.nix
++++ b/pkgs/applications/audio/reaper/default.nix
+@@ -38,17 +38,17 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "reaper";
+-  version = "7.59";
++  version = "7.61";
+ 
+   src = fetchurl {
+     url = url_for_platform version stdenv.hostPlatform.qemuArch;
+     hash =
+       if stdenv.hostPlatform.isDarwin then
+-        "sha256-S4RAXWss1tPzmO0zzKfkXPrcgBqwNN5EE1jpjEZ5mYk="
++        "sha256-R87hgNTZ5pb1O7D72s58oEUhBO2OL+qJ0CfOHu5cke8="
+       else
+         {
+-          x86_64-linux = "sha256-II2QOv7eHD4JtE5We1uuEuCt5RZmK6VFtZFyLEArUSc=";
+-          aarch64-linux = "sha256-/iDQBnYf+1xYJ+JFFT5ikGWDmQdhe2L1o+lZr8pB+Q0=";
++          x86_64-linux = "sha256-NioXFiUNO2TzJn0xhoQKEWb8OD7HD8O+sHAf4enopxg=";
++          aarch64-linux = "sha256-plQKZI9iyhgHSdyCKbzJTFyrLuaIQ+LAXdEq3F7vh6M=";
+         }
+         .${stdenv.hostPlatform.system};
+   };
