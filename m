@@ -1,15 +1,18 @@
-From: "coyotoid" <coyotoid@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.60.0 -> 0.60.3
-Date: Fri, 20 Feb 2026 14:19:42 +0000
-Message-ID: <488091.c3935133882@nixpkgs.nixlore.dev>
-In-Reply-To: <488091@nixpkgs.nixlore.dev>
-References: <488091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-02-08
+Date: Fri, 20 Feb 2026 14:40:38 +0000
+Message-ID: <488406.c3935298387@nixpkgs.nixlore.dev>
+In-Reply-To: <488406@nixpkgs.nixlore.dev>
+References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488091#issuecomment-3935133882
-X-GitHub-Login: coyotoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406#issuecomment-3935298387
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will this get backported to stable once merged? stable is still on 0.59.0 which fails to build, or is it not possible due to the golang version used by default in stable?
+Two (slightly related) version bumps to leaf packages that apply without merge conflicts on `staging-next`:
+
+- https://github.com/NixOS/nixpkgs/pull/492477
+- https://github.com/NixOS/nixpkgs/pull/492481
