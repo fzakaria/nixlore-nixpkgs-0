@@ -1,17 +1,26 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] signal-desktop: 7.89.0 -> 7.90.0
-Date: Fri, 20 Feb 2026 15:37:11 +0000
-Message-ID: <492232.r3832712188@nixpkgs.nixlore.dev>
-In-Reply-To: <492232@nixpkgs.nixlore.dev>
-References: <492232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
+Date: Fri, 20 Feb 2026 15:37:14 +0000
+Message-ID: <492490.rc2833813556@nixpkgs.nixlore.dev>
+In-Reply-To: <492490.patch.a80abe10cd15@nixpkgs.nixlore.dev>
+References: <492490@nixpkgs.nixlore.dev> <492490.patch.a80abe10cd15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492232#pullrequestreview-3832712188
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#discussion_r2833813556
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+> @@ -51,8 +51,13 @@
+>    fdk_aac,
+>    libopus,
+>    ldacbt,
+> +  libldac-dec,
+> +  spandsp,
+>    modemmanager,
+>    libpulseaudio,
+> +  enableDocs ? true,
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Why do we need this?
