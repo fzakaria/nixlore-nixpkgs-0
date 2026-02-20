@@ -1,71 +1,87 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission_4: 4.1.0 -> 4.1.1
-Date: Fri, 20 Feb 2026 13:11:52 +0000
-Message-ID: <492458.patch.1bafdab7d466@nixpkgs.nixlore.dev>
-In-Reply-To: <492458@nixpkgs.nixlore.dev>
-References: <492458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caringcaribou: init at 0.6
+Date: Fri, 20 Feb 2026 13:15:09 +0000
+Message-ID: <492450.c3934456970@nixpkgs.nixlore.dev>
+In-Reply-To: <492450@nixpkgs.nixlore.dev>
+References: <492450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492458/commits/1bafdab7d4666bf7a3145a456599aae547b4f55e
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492450#issuecomment-3934456970
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/transmission/4.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result for [#492450](https://github.com/NixOS/nixpkgs/pull/492450)
 
-diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-index 518bce1933be..532bfd1f9450 100644
---- a/pkgs/applications/networking/p2p/transmission/4.nix
-+++ b/pkgs/applications/networking/p2p/transmission/4.nix
-@@ -22,7 +22,6 @@
-   fmt,
-   libpsl,
-   miniupnpc,
--  crc32c,
-   dht,
-   libnatpmp,
-   libiconv,
-@@ -48,7 +47,6 @@ let
- 
-   apparmorRules = apparmorRulesFromClosure { name = "transmission-daemon"; } (
-     [
--      crc32c
-       curl
-       libdeflate
-       libevent
-@@ -66,13 +64,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "transmission";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "transmission";
-     repo = "transmission";
-     tag = finalAttrs.version;
--    hash = "sha256-glmwa06+jCyL9G2Rc58Yrvzo+/6Qu3bqwqy02RWgG64=";
-+    hash = "sha256-c3BOQ25xWIj4bLDQDnfzw9ZyuPemyHrK2Ua0jbOSuOw=";
-     fetchSubmodules = true;
-   };
- 
-@@ -99,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Excluding gtest since it is hardcoded to vendored version. The rest of the listed libraries are not packaged.
-     pushd third-party
-     for f in *; do
--        if [[ ! $f =~ googletest|wildmat|wide-integer|jsonsl ]]; then
-+        if [[ ! $f =~ googletest|wildmat|wide-integer|jsonsl|madler-crcany ]]; then
-             rm -r "$f"
-         fi
-     done
-@@ -126,7 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     curl
--    crc32c
-     dht
-     fast-float
-     fmt
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492450`
+Commit: [`c86c1496a9e12d4c0deeccb970cb8e06342ae0c0`](https://github.com/NixOS/nixpkgs/commit/c86c1496a9e12d4c0deeccb970cb8e06342ae0c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c86c1496a9e12d4c0deeccb970cb8e06342ae0c0..pull/492450/head))
+Merge: [`7ae286406ec28936881e3bae871dc6b88c326475`](https://github.com/NixOS/nixpkgs/commit/7ae286406ec28936881e3bae871dc6b88c326475)
+
+Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/22224925682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- caringcaribou
+- caringcaribou.dist
+- python313Packages.doipclient
+- python313Packages.doipclient.dist
+- python313Packages.udsoncan
+- python313Packages.udsoncan.dist
+- python314Packages.doipclient
+- python314Packages.doipclient.dist
+- python314Packages.udsoncan
+- python314Packages.udsoncan.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- caringcaribou
+- caringcaribou.dist
+- python313Packages.doipclient
+- python313Packages.doipclient.dist
+- python313Packages.udsoncan
+- python313Packages.udsoncan.dist
+- python314Packages.doipclient
+- python314Packages.doipclient.dist
+- python314Packages.udsoncan
+- python314Packages.udsoncan.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- caringcaribou
+- caringcaribou.dist
+- python313Packages.doipclient
+- python313Packages.doipclient.dist
+- python313Packages.udsoncan
+- python313Packages.udsoncan.dist
+- python314Packages.doipclient
+- python314Packages.doipclient.dist
+- python314Packages.udsoncan
+- python314Packages.udsoncan.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- caringcaribou
+- caringcaribou.dist
+- python313Packages.doipclient
+- python313Packages.doipclient.dist
+- python313Packages.udsoncan
+- python313Packages.udsoncan.dist
+- python314Packages.doipclient
+- python314Packages.doipclient.dist
+- python314Packages.udsoncan
+- python314Packages.udsoncan.dist
