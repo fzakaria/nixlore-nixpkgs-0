@@ -1,45 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tombi: 0.7.28 -> 0.7.31
-Date: Fri, 20 Feb 2026 10:25:16 +0000
-Message-ID: <492425.patch.43cabde29103@nixpkgs.nixlore.dev>
-In-Reply-To: <492425@nixpkgs.nixlore.dev>
-References: <492425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: fix build with boost 1.89
+Date: Fri, 20 Feb 2026 10:26:19 +0000
+Message-ID: <492238.c3932921439@nixpkgs.nixlore.dev>
+In-Reply-To: <492238@nixpkgs.nixlore.dev>
+References: <492238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492425/commits/43cabde2910304d1c1e6db95dcca2112e9a1310d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492238#issuecomment-3932921439
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tombi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Okay, vtk explicitly find boost component according to libLAS_VERSION, what we want (compatible with boost 1.89 ) is a develop version of libLAS versioned 1.8.2b1.
 
-diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
-index 7fa98e260aec..fb55ddd68a45 100644
---- a/pkgs/by-name/to/tombi/package.nix
-+++ b/pkgs/by-name/to/tombi/package.nix
-@@ -9,19 +9,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tombi";
--  version = "0.7.28";
-+  version = "0.7.31";
- 
-   src = fetchFromGitHub {
-     owner = "tombi-toml";
-     repo = "tombi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K3MB3G/+nN1FgcPiUnQlEArosre5pkZwx5+RgVjOcFM=";
-+    hash = "sha256-1md4NoDoqTcIPXzMK9IdYk8PCf0jcZIUcOViAm7N+90=";
-   };
- 
-   # Tests relies on the presence of network
-   doCheck = false;
-   cargoBuildFlags = [ "--package tombi-cli" ];
--  cargoHash = "sha256-cvFD7Yi2Lu6j8uUlntPapeKgNwiqZkf701JJ3yp3cc0=";
-+  cargoHash = "sha256-a7+M+KOYD3SboIzg1kmNV+kehHsae0/+C6hneBeRFGo=";
- 
-   postPatch = ''
-     substituteInPlace Cargo.toml \
+This worked much better than I expected. Bumping to an unstable commit in https://github.com/NixOS/nixpkgs/pull/492224.
