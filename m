@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 1.0.0
-Date: Thu, 19 Feb 2026 23:53:28 +0000
-Message-ID: <489528.rc2830701251@nixpkgs.nixlore.dev>
-In-Reply-To: <489528.patch.b1c4304dfef3@nixpkgs.nixlore.dev>
-References: <489528@nixpkgs.nixlore.dev> <489528.patch.b1c4304dfef3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
+Date: Fri, 20 Feb 2026 00:22:21 +0000
+Message-ID: <489388.rc2830774435@nixpkgs.nixlore.dev>
+In-Reply-To: <489388.r3829196773@nixpkgs.nixlore.dev>
+References: <489388@nixpkgs.nixlore.dev> <489388.r3829196773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489528#discussion_r2830701251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489388#discussion_r2830774435
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/comodoro/package.nix b/pkgs/by-name/co/comodoro/package.nix
-> @@ -1,55 +1,105 @@
+> diff --git a/pkgs/by-name/td/tdarr-node/package.nix b/pkgs/by-name/td/tdarr-node/package.nix
+> @@ -0,0 +1,163 @@
 > [...]
-> +        --zsh "$out"/share/completions/_comodoro
->      '';
-> 
->    meta = {
-> -    description = "CLI to manage your time";
-> +    description = "CLI to manage timers";
-> +    mainProgram = "comodoro";
->      homepage = "https://github.com/pimalaya/comodoro";
+> +  stdenv,
+> +  fetchzip,
+> +  autoPatchelfHook,
+> +  makeWrapper,
+> +  copyDesktopItems,
+> +  makeDesktopItem,
+> +  ffmpeg,
+> +  handbrake ? null,
 
-Please also update the homepage
+```suggestion
+  handbrake,
+```
+that is not null
