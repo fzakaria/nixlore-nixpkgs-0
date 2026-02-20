@@ -1,17 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_cloud-hypervisor:_49.0?= =?utf-8?q?_=E2=86=92_50.1?=
-Date: Fri, 20 Feb 2026 14:52:16 +0000
-Message-ID: <492424.r3832465178@nixpkgs.nixlore.dev>
-In-Reply-To: <492424@nixpkgs.nixlore.dev>
-References: <492424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.19.7 -> 0.19.9
+Date: Fri, 20 Feb 2026 14:54:53 +0000
+Message-ID: <492471.c3935405371@nixpkgs.nixlore.dev>
+In-Reply-To: <492471@nixpkgs.nixlore.dev>
+References: <492471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492424#pullrequestreview-3832465178
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492471#issuecomment-3935405371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@whispersofthedawn wants to merge this PR.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: whispersofthedawn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: whispersofthedawn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
