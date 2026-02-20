@@ -1,15 +1,28 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdisplay-info: fix build for FreeBSD
-Date: Fri, 20 Feb 2026 17:40:24 +0000
-Message-ID: <492507.c3936246901@nixpkgs.nixlore.dev>
-In-Reply-To: <492507@nixpkgs.nixlore.dev>
-References: <492507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msbuild-structured-log-viewer: 2.3.139 -> 2.3.143
+Date: Fri, 20 Feb 2026 17:45:22 +0000
+Message-ID: <492503.c3936270590@nixpkgs.nixlore.dev>
+In-Reply-To: <492503@nixpkgs.nixlore.dev>
+References: <492503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492507#issuecomment-3936246901
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492503#issuecomment-3936270590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a formatting change, I'll merge it if it passes
+@js6pak wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: js6pak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: js6pak is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
