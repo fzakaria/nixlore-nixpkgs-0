@@ -1,50 +1,53 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdisplay-info: fix build for FreeBSD
-Date: Fri, 20 Feb 2026 16:07:18 +0000
-Message-ID: <492507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdisplay-info: fix build for FreeBSD
+Date: Fri, 20 Feb 2026 16:07:19 +0000
+Message-ID: <492507.patch.a483c619a52b@nixpkgs.nixlore.dev>
+In-Reply-To: <492507@nixpkgs.nixlore.dev>
+References: <492507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492507/commits/a483c619a52b1b4f398eae37281943a97f36436e
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix building on FreeBSD by removing unneeded dependency.
-
-This reorders some nativeBuildInputs, so the derivation is changed for Linux as well.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492507
-base-commit: 183c45f1a8af59ad76183aaad19764a764f458c2
+ pkgs/by-name/li/libdisplay-info/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdisplay-info/package.nix b/pkgs/by-name/li/libdisplay-info/package.nix
+index f67688d1f7fd..566ed182acbb 100644
+--- a/pkgs/by-name/li/libdisplay-info/package.nix
++++ b/pkgs/by-name/li/libdisplay-info/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  buildPackages,
+   fetchFromGitLab,
+   meson,
+   pkg-config,
+@@ -27,9 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     pkg-config
+     ninja
+-    v4l-utils
+     hwdata
+     python3
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.emulatorAvailable buildPackages) [
++    # Only used for tests, which we cannot run without an emulator
++    v4l-utils
+   ];
+ 
+   postPatch = ''
+@@ -41,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "di-edid-decode";
+     homepage = "https://gitlab.freedesktop.org/emersion/libdisplay-info";
+     license = lib.licenses.mit;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+     maintainers = with lib.maintainers; [ pedrohlc ];
+   };
+ })
