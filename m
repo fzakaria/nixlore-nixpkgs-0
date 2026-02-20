@@ -1,17 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] floorp-bin-unwrapped: 12.10.3 -> 12.10.4
-Date: Fri, 20 Feb 2026 19:51:35 +0000
-Message-ID: <492196.r3833951805@nixpkgs.nixlore.dev>
-In-Reply-To: <492196@nixpkgs.nixlore.dev>
-References: <492196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.20.00 -> 0.20.01
+Date: Fri, 20 Feb 2026 19:55:12 +0000
+Message-ID: <492553.merged.1771617312@nixpkgs.nixlore.dev>
+In-Reply-To: <492553@nixpkgs.nixlore.dev>
+References: <492553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492196#pullrequestreview-3833951805
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Merged into master as 3224dc88dbba890038837b7cddd4f2b58f57e33a.
