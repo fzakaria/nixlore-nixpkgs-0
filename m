@@ -1,51 +1,88 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libei: fix build on FreeBSD
-Date: Fri, 20 Feb 2026 15:48:50 +0000
-Message-ID: <492504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libei: fix build on FreeBSD
+Date: Fri, 20 Feb 2026 15:48:51 +0000
+Message-ID: <492504.patch.20415cbfe0bd@nixpkgs.nixlore.dev>
+In-Reply-To: <492504@nixpkgs.nixlore.dev>
+References: <492504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492504/commits/20415cbfe0bd44d668f0234eae890d4f7933d583
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add necessary dependencies and patches for libei on FreeBSD. This should not change any derivations on Linux.
-
-Note that actual build for FreeBSD may rely on other PRs yet to be merged.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [ ] x86_64-freebsd (cross from x86_64-linux)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492504
-base-commit: d95e787199fc8d554163eef5484d3dc68d681c2b
+ pkgs/by-name/li/libei/package.nix | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libei/package.nix b/pkgs/by-name/li/libei/package.nix
+index 6a47e6bc0f54..93e90b41467c 100644
+--- a/pkgs/by-name/li/libei/package.nix
++++ b/pkgs/by-name/li/libei/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchFromGitLab,
++  fetchpatch,
+   libevdev,
+   libxkbcommon,
+   meson,
+@@ -12,6 +13,9 @@
+   protobufc,
+   systemd,
+   buildPackages,
++  epoll-shim,
++  basu,
++  evdev-proto,
+ }:
+ let
+   munit = fetchFromGitHub {
+@@ -33,12 +37,28 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-PqQpJz88tDzjwsBuwxpWcGAWz6Gp6A/oAOS87uxGOGs=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isBSD [
++    # From https://gitlab.freedesktop.org/libinput/libei/-/merge_requests/357
++    (fetchpatch {
++      name = "peercred-bsd.patch";
++      url = "https://gitlab.freedesktop.org/libinput/libei/-/commit/4f11112be0c0a89e8f078c0b4bcc103dbc6ac875.patch";
++      hash = "sha256-Z6oZphzyfHMdAQninbUvEtxr738sx/SQV8o0fkF25iI=";
++    })
++  ];
++
+   buildInputs = [
+     libevdev
+     libxkbcommon
+     protobuf
+     protobufc
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     systemd
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++    basu
++    epoll-shim
++    evdev-proto
+   ];
+   nativeBuildInputs = [
+     meson
+@@ -56,6 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ))
+   ];
+ 
++  mesonFlags = lib.optionals stdenv.hostPlatform.isFreeBSD [
++    "-Dsd-bus-provider=basu"
++  ];
++
+   postPatch = ''
+     ln -s "${munit}" ./subprojects/munit
+     patchShebangs ./proto/ei-scanner
+@@ -67,6 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://gitlab.freedesktop.org/libinput/libei";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.pedrohlc ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+   };
+ })
