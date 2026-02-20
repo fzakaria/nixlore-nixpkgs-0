@@ -1,70 +1,33 @@
-From: "Daniel Hill" <daniel@gluo.nz>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.sbv: fix broken; disable tests
-Date: Fri, 20 Feb 2026 01:13:04 +0000
-Message-ID: <492320.patch.07955454c87a@nixpkgs.nixlore.dev>
-In-Reply-To: <492320@nixpkgs.nixlore.dev>
-References: <492320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: 0.27.1 -> 0.28.0
+Date: Fri, 20 Feb 2026 01:18:55 +0000
+Message-ID: <492298.c3931039914@nixpkgs.nixlore.dev>
+In-Reply-To: <492298@nixpkgs.nixlore.dev>
+References: <492298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492320/commits/07955454c87aa8ef2fa2490036524404b1ba50ed
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492298#issuecomment-3931039914
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream maintainer recommended disabling tests
----
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix        | 3 ---
- 3 files changed, 5 insertions(+), 4 deletions(-)
+Keeps crashing during gameplay every few minutes.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5464ac65bac5..5d5ae61d9be6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1046,6 +1046,11 @@ with haskellLib;
-   rethinkdb = dontCheck super.rethinkdb;
-   Rlang-QQ = dontCheck super.Rlang-QQ;
-   sai-shape-syb = dontCheck super.sai-shape-syb;
-+  # https://github.com/LeventErkok/sbv/pull/772#issuecomment-3930657736
-+  # SBV requires a multitude of external tools, some not packaged with nixpkgs
-+  # for tests to pass, users may only want to use one or two of tools.
-+  # maintainer recomends disabling tests
-+  sbv = dontCheck super.sbv;
-   scp-streams = dontCheck super.scp-streams;
-   sdl2 = dontCheck super.sdl2; # the test suite needs an x server
-   separated = dontCheck super.separated;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 687974063d1e..4d615cd8636d 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5503,7 +5503,6 @@ broken-packages:
-   - satyros # failure in job https://hydra.nixos.org/build/233199726 at 2023-09-02
-   - savage # failure in job https://hydra.nixos.org/build/233213243 at 2023-09-02
-   - sax # failure in job https://hydra.nixos.org/build/233218617 at 2023-09-02
--  - sbv # failure in job https://hydra.nixos.org/build/233210414 at 2023-09-02
-   - sc2-proto # failure in job https://hydra.nixos.org/build/252730301 at 2024-03-16
-   - scale # failure in job https://hydra.nixos.org/build/233222189 at 2023-09-02
-   - scaleimage # failure in job https://hydra.nixos.org/build/233240688 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 0a35479f4d72..d7137cb144c9 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -593231,8 +593231,6 @@ self: {
-       ];
-       description = "SMT Based Verification: Symbolic Haskell theorem prover using SMT solving";
-       license = lib.licensesSpdx."BSD-3-Clause";
--      hydraPlatforms = lib.platforms.none;
--      broken = true;
-     }
-   ) { inherit (pkgs) z3; };
- 
-@@ -593339,7 +593337,6 @@ self: {
-       description = "SMT Based Verification: Symbolic Haskell theorem prover using SMT solving";
-       license = lib.licensesSpdx."BSD-3-Clause";
-       hydraPlatforms = lib.platforms.none;
--      broken = true;
-     }
-   ) { inherit (pkgs) z3; };
- 
+```
+                #0  0x00005649b1424d40 _ZN10IGUIObject5TraceEP8JSTracerPv (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0x87ed40)
+                #1  0x00007f87e7e7edce _ZN2js2gc9GCRuntime18traceRuntimeCommonEP8JSTracerNS1_18TraceOrMarkRuntimeE (libmozjs-128.so + 0x6e6dce)
+                #2  0x00007f87e7e7ef2c _ZN2js2gc9GCRuntime22traceRuntimeForMajorGCEP8JSTracerRNS0_13AutoGCSessionE (libmozjs-128.so + 0x6e6f2c)
+                #3  0x00007f87e7e48ca5 _ZN2js2gc9GCRuntime14beginMarkPhaseERNS0_13AutoGCSessionE (libmozjs-128.so + 0x6b0ca5)
+                #4  0x00007f87e7e5b81a _ZN2js2gc9GCRuntime16incrementalSliceERNS_11SliceBudgetEN2JS8GCReasonEb (libmozjs-128.so + 0x6c381a)
+                #5  0x00007f87e7e5be92 _ZN2js2gc9GCRuntime7gcCycleEbRKNS_11SliceBudgetEN2JS8GCReasonE (libmozjs-128.so + 0x6c3e92)
+                #6  0x00007f87e7e5c14f _ZN2js2gc9GCRuntime7collectEbRKNS_11SliceBudgetEN2JS8GCReasonE (libmozjs-128.so + 0x6c414f)
+                #7  0x00005649b0f4dce6 _ZN13ScriptContext18MaybeIncrementalGCEv (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0x3a7ce6)
+                #8  0x00005649b140eb9b _ZN11CGUIManager11TickObjectsEv (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0x868b9b)
+                #9  0x00005649b0c9d558 _ZL5FramePN2RL9InterfaceEiPN3DAP9InterfaceE (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0xf7558)
+                #10 0x00005649b0ca4408 _ZL14RunGameOrAtlasSt4spanIKPKcLm18446744073709551615EE (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0xfe408)
+                #11 0x00005649b0c93b18 main (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0xedb18)
+                #12 0x00007f87e61a8285 __libc_start_call_main (libc.so.6 + 0x2b285)
+                #13 0x00007f87e61a8338 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x2b338)
+                #14 0x00005649b0c9c125 _start (/nix/store/l15i018a2bx93dd1rln5g46qpn6xi0ms-0ad-0.28.0/bin/0ad + 0xf6125)
+```
