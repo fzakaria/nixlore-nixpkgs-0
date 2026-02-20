@@ -1,16 +1,28 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] treewide: move env vars into env for structuredAttrs
-Date: Fri, 20 Feb 2026 22:32:53 +0000
-Message-ID: <492165.c3937465845@nixpkgs.nixlore.dev>
-In-Reply-To: <492165@nixpkgs.nixlore.dev>
-References: <492165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Fri, 20 Feb 2026 22:40:57 +0000
+Message-ID: <492341.c3937490506@nixpkgs.nixlore.dev>
+In-Reply-To: <492341@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492165#issuecomment-3937465845
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-3937490506
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused minor `sile.tests` eval failure. Proposed the fix as:
-- https://github.com/NixOS/nixpkgs/pull/492601
+Coming from https://github.com/NixOS/nixpkgs/issues/482345 -- thanks for the help. I've continued working on this but keep getting libraop binaries that crashes after a few seconds.
+
+Actually, looks like this one does too:
+
+```
+$ nix build github:SuperSandro2000/nixpkgs/music-assistant-airplay#libraop
+$ ./result/bin/cliraop -alac -secret 'MyPairedSecret' -volume 50 192.168.0.147 /path/to/audio.m4a
+[15:38:17.816] main:480 Binding to 192.168.0.147 [eno1] with mask 0xffffff00
+[15:38:17.816] main:537 Using existing audio source: /path/to/audio.m4a (file)
+[15:38:17.816] raopcl_create:716 [0x55720271dfc0]: using ALAC coding
+Segmentation fault         (core dumped) /result/bin/cliraop -alac -secret 'MyPairedSecret' -volume 50 192.168.0.147 /path/to/audio.m4a
+```
+
+I got a working binary when I built on Arch, but from nixos I get this crash right after `using ALAC coding`.
