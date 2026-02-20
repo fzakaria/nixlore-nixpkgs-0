@@ -1,54 +1,70 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "Daniel Hill" <daniel@gluo.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.sbv: fix broken; disable tests
-Date: Fri, 20 Feb 2026 01:13:03 +0000
-Message-ID: <492320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sbv: fix broken; disable tests
+Date: Fri, 20 Feb 2026 01:13:04 +0000
+Message-ID: <492320.patch.07955454c87a@nixpkgs.nixlore.dev>
+In-Reply-To: <492320@nixpkgs.nixlore.dev>
+References: <492320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492320/commits/07955454c87aa8ef2fa2490036524404b1ba50ed
 X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Upstream maintainer recommended disabling tests
-
-https://github.com/LeventErkok/sbv/pull/772#issuecomment-3930657736
-
-SBV tests needs a dozen different SAT solvers, and some of them aren't available in nixpkgs, so it's best we just disable tests.
-
-- Built on platform:
-  - [x] x86_64-linux (26.05.20251227.3edc4a3)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-@cdepillabout
-@maralorn
-@sternenseemann
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492320
-base-commit: f568b13456f0688c6aa3a3d0892ee8229fc779af
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix        | 3 ---
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5464ac65bac5..5d5ae61d9be6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1046,6 +1046,11 @@ with haskellLib;
+   rethinkdb = dontCheck super.rethinkdb;
+   Rlang-QQ = dontCheck super.Rlang-QQ;
+   sai-shape-syb = dontCheck super.sai-shape-syb;
++  # https://github.com/LeventErkok/sbv/pull/772#issuecomment-3930657736
++  # SBV requires a multitude of external tools, some not packaged with nixpkgs
++  # for tests to pass, users may only want to use one or two of tools.
++  # maintainer recomends disabling tests
++  sbv = dontCheck super.sbv;
+   scp-streams = dontCheck super.scp-streams;
+   sdl2 = dontCheck super.sdl2; # the test suite needs an x server
+   separated = dontCheck super.separated;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 687974063d1e..4d615cd8636d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5503,7 +5503,6 @@ broken-packages:
+   - satyros # failure in job https://hydra.nixos.org/build/233199726 at 2023-09-02
+   - savage # failure in job https://hydra.nixos.org/build/233213243 at 2023-09-02
+   - sax # failure in job https://hydra.nixos.org/build/233218617 at 2023-09-02
+-  - sbv # failure in job https://hydra.nixos.org/build/233210414 at 2023-09-02
+   - sc2-proto # failure in job https://hydra.nixos.org/build/252730301 at 2024-03-16
+   - scale # failure in job https://hydra.nixos.org/build/233222189 at 2023-09-02
+   - scaleimage # failure in job https://hydra.nixos.org/build/233240688 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 0a35479f4d72..d7137cb144c9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -593231,8 +593231,6 @@ self: {
+       ];
+       description = "SMT Based Verification: Symbolic Haskell theorem prover using SMT solving";
+       license = lib.licensesSpdx."BSD-3-Clause";
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { inherit (pkgs) z3; };
+ 
+@@ -593339,7 +593337,6 @@ self: {
+       description = "SMT Based Verification: Symbolic Haskell theorem prover using SMT solving";
+       license = lib.licensesSpdx."BSD-3-Clause";
+       hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { inherit (pkgs) z3; };
+ 
