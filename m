@@ -1,43 +1,17 @@
-From: "James Eapen" <james.eapen@vai.org>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htslib: add libdeflate as a build dependency
-Date: Fri, 20 Feb 2026 18:02:10 +0000
-Message-ID: <492537.patch.75642724eff7@nixpkgs.nixlore.dev>
-In-Reply-To: <492537@nixpkgs.nixlore.dev>
-References: <492537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atticd: use `garage` in the test instead of `minio`
+Date: Fri, 20 Feb 2026 18:02:28 +0000
+Message-ID: <492528.r3833485941@nixpkgs.nixlore.dev>
+In-Reply-To: <492528@nixpkgs.nixlore.dev>
+References: <492528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492537/commits/75642724eff74b689fed49fcc4143ba9568eed3a
-X-GitHub-Login: jamespeapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492528#pullrequestreview-3833485941
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the htslib INSTALL page:
-'libdeflate (optional, but strongly recommended for faster gzip)'
-(https://github.com/samtools/htslib/blob/acc28ac1e52efcdd9a06706aaf0021e1082ef1ba/INSTALL#L41C1-L41C68)
+Approved.
 
-Using libdeflate significantly speeds up tabix query operations.
----
- pkgs/by-name/ht/htslib/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ht/htslib/package.nix b/pkgs/by-name/ht/htslib/package.nix
-index c65baa3ff342..fdb42b4f3c14 100644
---- a/pkgs/by-name/ht/htslib/package.nix
-+++ b/pkgs/by-name/ht/htslib/package.nix
-@@ -7,6 +7,7 @@
-   bzip2,
-   xz,
-   curl,
-+  libdeflate,
-   perl,
- }:
- 
-@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     bzip2
-     xz
-     curl
-+    libdeflate
-   ];
- 
-   configureFlags =
+Reviewed-by: britter <britter@users.noreply.github.com>
