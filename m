@@ -1,28 +1,15 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/blocky: allow socket db connection
-Date: Fri, 20 Feb 2026 09:35:43 +0000
-Message-ID: <492411.c3932674210@nixpkgs.nixlore.dev>
-In-Reply-To: <492411@nixpkgs.nixlore.dev>
-References: <492411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: fix build with boost 1.89
+Date: Fri, 20 Feb 2026 09:38:12 +0000
+Message-ID: <492238.c3932686698@nixpkgs.nixlore.dev>
+In-Reply-To: <492238@nixpkgs.nixlore.dev>
+References: <492238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492411#issuecomment-3932674210
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492238#issuecomment-3932686698
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492411`
-Commit: `a142420c52fe2b23d81af7f9f39385e3e5f8c5db`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Okay, vtk explicitly find boost component according to libLAS_VERSION, what we want (compatible with boost 1.89 ) is a develop version of libLAS versioned 1.8.2b1.
