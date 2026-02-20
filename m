@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rosbags: add missing safelz4 dependency on python >=3.14
-Date: Fri, 20 Feb 2026 05:51:58 +0000
-Message-ID: <477020.rc2831507945@nixpkgs.nixlore.dev>
-In-Reply-To: <477020.patch.1c2fa842627b@nixpkgs.nixlore.dev>
-References: <477020@nixpkgs.nixlore.dev> <477020.patch.1c2fa842627b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_stereotool:_10.71_=E2=86=92_10.72?=
+Date: Fri, 20 Feb 2026 11:57:23 +0000
+Message-ID: <476889.c3933629285@nixpkgs.nixlore.dev>
+In-Reply-To: <476889@nixpkgs.nixlore.dev>
+References: <476889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477020#discussion_r2831507945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476889#issuecomment-3933629285
+X-GitHub-Login: RudiOnTheAir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/safelz4/default.nix b/pkgs/development/python-modules/safelz4/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    hypothesis
-> +    pytestCheckHook
-> +    pytest-benchmark
-> +    setuptools-rust
-> +    xxhash
-
-```suggestion
-    pytestCheckHook
-    xxhash
-```
-those are not truly needed
+I never would have thought that deploying an application would keep running into new problems. Especially since I'm only changing the binaries and hashes...
