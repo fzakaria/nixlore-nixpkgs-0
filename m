@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.pagerduty_pagerduty: 3.30.9 -> 3.31.0
-Date: Fri, 20 Feb 2026 03:33:06 +0000
-Message-ID: <492338.merged.1771558386@nixpkgs.nixlore.dev>
-In-Reply-To: <492338@nixpkgs.nixlore.dev>
-References: <492338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] signal-desktop: 7.89.0 -> 7.90.0
+Date: Fri, 20 Feb 2026 03:34:05 +0000
+Message-ID: <492232.r3829711877@nixpkgs.nixlore.dev>
+In-Reply-To: <492232@nixpkgs.nixlore.dev>
+References: <492232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492338
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492232#pullrequestreview-3829711877
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e59eb33da7bbfaa33272543b3b3d16fc2b6d36c0.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
