@@ -1,15 +1,19 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: fix build with boost 1.89
-Date: Fri, 20 Feb 2026 09:38:12 +0000
-Message-ID: <492238.c3932686698@nixpkgs.nixlore.dev>
-In-Reply-To: <492238@nixpkgs.nixlore.dev>
-References: <492238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: unpin boost, fix build with boost 1.89
+Date: Fri, 20 Feb 2026 09:42:00 +0000
+Message-ID: <492413.r3831035951@nixpkgs.nixlore.dev>
+In-Reply-To: <492413@nixpkgs.nixlore.dev>
+References: <492413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492238#issuecomment-3932686698
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492413#pullrequestreview-3831035951
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, vtk explicitly find boost component according to libLAS_VERSION, what we want (compatible with boost 1.89 ) is a develop version of libLAS versioned 1.8.2b1.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
