@@ -1,33 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-server: 6.15.0 -> 6.19.1
-Date: Fri, 20 Feb 2026 11:29:38 +0000
-Message-ID: <492316.c3933342535@nixpkgs.nixlore.dev>
-In-Reply-To: <492316@nixpkgs.nixlore.dev>
-References: <492316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vm: add a tiny Windows (Validation OS)
+Date: Fri, 20 Feb 2026 11:29:42 +0000
+Message-ID: <492435.c3933343375@nixpkgs.nixlore.dev>
+In-Reply-To: <492435@nixpkgs.nixlore.dev>
+References: <492435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492316#issuecomment-3933342535
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492435#issuecomment-3933343375
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492316`
-Commit: `58e1d5c3720df7db63aacddf46dc5333c92d8b9f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- devpi-client
-- devpi-client.dist
-- devpi-server
-- devpi-server.dist
-- nixpkgs-manual
-- python313Packages.devpi-ldap
-- python313Packages.devpi-ldap.dist
+CC @asw101 Looking for a response if we can do this, I did already email about this, but I am not too sure if we received a response, that's why I am mentioning you here. I also want you to review this an approve this from a stand point if we have approval, if we don't then make a  reject review with a comment.
