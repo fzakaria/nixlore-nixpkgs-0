@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unifont: 16.0.03 -> 17.0.03, add update script
-Date: Fri, 20 Feb 2026 04:10:42 +0000
-Message-ID: <492352.r3829811083@nixpkgs.nixlore.dev>
-In-Reply-To: <492352@nixpkgs.nixlore.dev>
-References: <492352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.hardeningFlags: only inspect `.text` section in `instructionPresenceTest`
+Date: Fri, 20 Feb 2026 04:14:04 +0000
+Message-ID: <492221.r3829821928@nixpkgs.nixlore.dev>
+In-Reply-To: <492221@nixpkgs.nixlore.dev>
+References: <492221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492352#pullrequestreview-3829811083
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492221#pullrequestreview-3829821928
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Approved.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
