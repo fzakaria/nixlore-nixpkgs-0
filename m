@@ -1,34 +1,30 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: Disable pixbuf loader when no emulator is available
-Date: Fri, 20 Feb 2026 18:16:08 +0000
-Message-ID: <492540.patch.a0641de56a72@nixpkgs.nixlore.dev>
-In-Reply-To: <492540@nixpkgs.nixlore.dev>
-References: <492540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-groq: 1.1.1 -> 1.1.2
+Date: Fri, 20 Feb 2026 18:19:49 +0000
+Message-ID: <492539.c3936407255@nixpkgs.nixlore.dev>
+In-Reply-To: <492539@nixpkgs.nixlore.dev>
+References: <492539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492540/commits/a0641de56a72a106ee976dfd1398f069f0b487ce
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492539#issuecomment-3936407255
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librsvg/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librsvg/package.nix b/pkgs/by-name/li/librsvg/package.nix
-index 262b286071dd..627e9230a077 100644
---- a/pkgs/by-name/li/librsvg/package.nix
-+++ b/pkgs/by-name/li/librsvg/package.nix
-@@ -23,8 +23,9 @@
-   gnome,
-   vala,
-   shared-mime-info,
--  # Requires building a cdylib.
--  withPixbufLoader ? !stdenv.hostPlatform.isStatic,
-+  # Requires building a cdylib and running a target binary
-+  withPixbufLoader ?
-+    !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.emulatorAvailable buildPackages,
-   withIntrospection ?
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492539`
+Commit: `5e489137bfeedacf583b535b7fab039362fa2f11`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python314Packages.langchain-groq
+- python314Packages.langchain-groq.dist
