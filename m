@@ -1,17 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: add diogotcorreia as maintainer
-Date: Fri, 20 Feb 2026 14:57:59 +0000
-Message-ID: <492431.r3832507609@nixpkgs.nixlore.dev>
-In-Reply-To: <492431@nixpkgs.nixlore.dev>
-References: <492431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-02-19
+Date: Fri, 20 Feb 2026 14:59:56 +0000
+Message-ID: <492378.merged.1771599596@nixpkgs.nixlore.dev>
+In-Reply-To: <492378@nixpkgs.nixlore.dev>
+References: <492378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492431#pullrequestreview-3832507609
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492378
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Merged into master as 52292ac04fe7cc771c4f5d5c4d0b426f5e0179f4.
