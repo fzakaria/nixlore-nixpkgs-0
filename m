@@ -1,32 +1,21 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/websurfx: init module
-Date: Thu, 19 Feb 2026 09:34:29 +0000
-Message-ID: <471684.rc2826591073@nixpkgs.nixlore.dev>
-In-Reply-To: <471684.rc2825231566@nixpkgs.nixlore.dev>
-References: <471684@nixpkgs.nixlore.dev> <471684.rc2825231566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: 0.2025.11-unstable-2025-11-01 -> 0.2601.0
+Date: Fri, 20 Feb 2026 17:06:32 +0000
+Message-ID: <471679.c3936077715@nixpkgs.nixlore.dev>
+In-Reply-To: <471679@nixpkgs.nixlore.dev>
+References: <471679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#discussion_r2826591073
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471679#issuecomment-3936077715
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/websurfx.nix b/nixos/modules/services/web-apps/websurfx.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +
-> +      # Website
-> +      colorscheme = lib.mkDefault "catppuccin-mocha";
-> +      theme = lib.mkDefault "simple";
-> +      animation = lib.mkDefault "simple-frosted-glow";
-> +
-> +      # Caching
-> +      redis_url = lib.mkDefault "redis://127.0.0.1:8082";
+Sorry for my late reply to this.
 
-You are right, this option wasn't used without the redis-cache feature enabled.
-I've commented it out and added a comment about it.
+I'm currently dealing with some personal difficulties and because of that did not have found the time to look into this earlier.
 
-We might want to add redis support in another pull request.
-The redis_url setting should be managed by the module, not user.
-That's why we shouldn't use lib.mkDefault here, so the user would need to use lib.mkForce to overwrite this option.
+It seems like that i failed to commit every change I've made. I'm sorry for that.
+
+I've opened a new PR to update the package. You can find it here: #492524
