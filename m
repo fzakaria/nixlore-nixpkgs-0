@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k8sgpt: 0.4.8 -> 0.4.28
-Date: Fri, 20 Feb 2026 00:21:39 +0000
-Message-ID: <484871.merged.1771546899@nixpkgs.nixlore.dev>
-In-Reply-To: <484871@nixpkgs.nixlore.dev>
-References: <484871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 5.2.14 -> 5.2.15
+Date: Fri, 20 Feb 2026 07:17:55 +0000
+Message-ID: <484754.c3932121371@nixpkgs.nixlore.dev>
+In-Reply-To: <484754@nixpkgs.nixlore.dev>
+References: <484754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484754#issuecomment-3932121371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bc7ca68375421d39620741becfe85e634066ac5.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-484754-to-release-25.11 origin/release-25.11
+cd .worktree/backport-484754-to-release-25.11
+git switch --create backport-484754-to-release-25.11
+git cherry-pick -x b83caa07ce610927cc9fbdb1fefd69b23ce18486
+```
