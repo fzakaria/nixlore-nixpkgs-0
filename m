@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "psentee" <psentee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erofs-utils: 1.8.10 -> 1.9
-Date: Fri, 20 Feb 2026 15:59:23 +0000
-Message-ID: <491947.c3935740392@nixpkgs.nixlore.dev>
-In-Reply-To: <491947@nixpkgs.nixlore.dev>
-References: <491947@nixpkgs.nixlore.dev>
+Subject: Re: pgloader: Fails to build on darwin
+Date: Fri, 20 Feb 2026 16:01:35 +0000
+Message-ID: <491773.c3935751272@nixpkgs.nixlore.dev>
+In-Reply-To: <491773@nixpkgs.nixlore.dev>
+References: <491773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491947#issuecomment-3935740392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491773#issuecomment-3935751272
+X-GitHub-Login: psentee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmbaur wants to merge this PR.
+I don't understand lisp well enough to know what's the root of the problem, but it coincided with SBCL 2.6 and other bug reports I found for this error message (also without an obvious fix) refer to 2.6. With SBCL 2.5 it builds fine for `aarch64-linux`:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jmbaur is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```nix
+pkgs.pgloader.override {sbcl = pkgs.sbcl_2_5_10;}
+```
