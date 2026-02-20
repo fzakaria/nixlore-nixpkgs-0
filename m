@@ -1,19 +1,33 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangowc: 0.12.1 -> 0.12.3
-Date: Fri, 20 Feb 2026 08:03:59 +0000
-Message-ID: <492381.r3830581130@nixpkgs.nixlore.dev>
-In-Reply-To: <492381@nixpkgs.nixlore.dev>
-References: <492381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cosign: 3.0.4 -> 3.0.5
+Date: Fri, 20 Feb 2026 08:05:20 +0000
+Message-ID: <492391.r3830588903@nixpkgs.nixlore.dev>
+In-Reply-To: <492391@nixpkgs.nixlore.dev>
+References: <492391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492381#pullrequestreview-3830581130
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492391#pullrequestreview-3830588903
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Looks good.
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492391`
+Commit: `849da3d24b25f56e66479071e8f32c5ef61caebd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosign
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
