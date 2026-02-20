@@ -1,15 +1,29 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need `restic` module `extraForget` options
-Date: Fri, 20 Feb 2026 13:17:37 +0000
-Message-ID: <468191.c3934484092@nixpkgs.nixlore.dev>
-In-Reply-To: <468191@nixpkgs.nixlore.dev>
-References: <468191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Fri, 20 Feb 2026 15:36:24 +0000
+Message-ID: <468378.rc2833810465@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.patch.bb8e1c54e9b9@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.patch.bb8e1c54e9b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468191#issuecomment-3934484092
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2833810465
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I've been working on solving this and a bunch of related issues: https://github.com/NixOS/nixpkgs/pull/492460
+> diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
+> @@ -0,0 +1,152 @@
+> [...]
+> +    ```
+> +    evaluateProperty :: Function -> Bool -> AttrSet -> Bool
+> +    ```
+> +
+> +    # Arguments
+> +
+> +    - [predicate] checks for each license included in the license expression
+> +    - [permissive] wether to apply checks permissive or reciprocal
+
+```suggestion
+    - [permissive] whether to apply checks permissive or reciprocal
+```
