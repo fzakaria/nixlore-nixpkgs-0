@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slumber: 4.3.1 -> 5.3.0
-Date: Fri, 20 Feb 2026 23:15:58 +0000
-Message-ID: <492613.patch.32ec24e04e24@nixpkgs.nixlore.dev>
-In-Reply-To: <492613@nixpkgs.nixlore.dev>
-References: <492613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfirefly: 0.1.13 -> 0.1.14
+Date: Fri, 20 Feb 2026 23:20:56 +0000
+Message-ID: <492594.merged.1771629656@nixpkgs.nixlore.dev>
+In-Reply-To: <492594@nixpkgs.nixlore.dev>
+References: <492594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492613/commits/32ec24e04e24a4d13d9cbaa63e2f879e4bc9a758
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492594
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sl/slumber/package.nix b/pkgs/by-name/sl/slumber/package.nix
-index 422777918729..f5d50bec41ca 100644
---- a/pkgs/by-name/sl/slumber/package.nix
-+++ b/pkgs/by-name/sl/slumber/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "slumber";
--  version = "4.3.1";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "LucasPickering";
-     repo = "slumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gO2/rX4AL90+mFlSjmTGedOEOyDJpgODwbAq9IqtHnU=";
-+    hash = "sha256-/ijYOAM8Az/BfUNtkybASuwe9pji0MY68RhySFyVkV8=";
-   };
- 
--  cargoHash = "sha256-vKo1KpDp/+LVx2Ap2GOiGsiBx03qUo5Z4YNoPFTc/3s=";
-+  cargoHash = "sha256-aUwk0Ar/yz/zHZwsjWfjhGii0kamDafbWvlysadzMNY=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Merged into master as e48541fc16c3b196939235c7ae5077db798bed50.
