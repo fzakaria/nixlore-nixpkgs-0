@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.5 -> 1.2.9
-Date: Fri, 20 Feb 2026 21:19:15 +0000
-Message-ID: <492415.r3834254251@nixpkgs.nixlore.dev>
-In-Reply-To: <492415@nixpkgs.nixlore.dev>
-References: <492415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: move ARCH into env for structuredAttrs
+Date: Fri, 20 Feb 2026 21:21:44 +0000
+Message-ID: <492169.merged.1771622504@nixpkgs.nixlore.dev>
+In-Reply-To: <492169@nixpkgs.nixlore.dev>
+References: <492169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492415#pullrequestreview-3834254251
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492169
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 8c1024dc43bddd9dfd8e03d2728a085ac97199aa.
