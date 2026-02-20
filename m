@@ -1,15 +1,16 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-typify: 0.1.0 -> 0.5.0
-Date: Thu, 19 Feb 2026 19:48:28 +0000
-Message-ID: <480203.merged.1771530508@nixpkgs.nixlore.dev>
-In-Reply-To: <480203@nixpkgs.nixlore.dev>
-References: <480203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synology-drive-client: test added
+Date: Fri, 20 Feb 2026 14:30:27 +0000
+Message-ID: <480057.c3935215523@nixpkgs.nixlore.dev>
+In-Reply-To: <480057@nixpkgs.nixlore.dev>
+References: <480057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480203
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480057#issuecomment-3935215523
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bb8805ff6ab4348704823cbab294d54620a0185.
+I removed the integration test for a more light weight alternative.
+Running it does validate, that the background process of the `synology-drive-client` is running.
