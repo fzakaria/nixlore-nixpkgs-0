@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jasonodoom" <jasonodoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.36.2 -> 0.36.4
-Date: Fri, 20 Feb 2026 06:51:47 +0000
-Message-ID: <492382.patch.dde8c7f1d4dc@nixpkgs.nixlore.dev>
-In-Reply-To: <492382@nixpkgs.nixlore.dev>
-References: <492382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] traefik: 3.6.7 -> 3.6.8
+Date: Fri, 20 Feb 2026 06:53:17 +0000
+Message-ID: <492383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492382/commits/dde8c7f1d4dcb89366cb5f5d267956f35cde5261
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492383
+X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocketbase/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport of #491315 to `release-25.11`.
 
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index 841386589a08..1e631626c58d 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pocketbase";
--  version = "0.36.2";
-+  version = "0.36.4";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+gayRZ9iwKSb4xW3LVvd6CFms0koHrv7DF1J5O8FvGY=";
-+    hash = "sha256-C1O6RsQ2fCcnjWbe0DS1AQShrdxTUUyZPKosHdhtkvQ=";
-   };
- 
--  vendorHash = "sha256-OZ2jAOdi/g7yVAPfXTPRxsjBtUi43i8B1k2ANet1SO8=";
-+  vendorHash = "sha256-3SDzoSfF7f2OptRdyHgWdBbJoqhqlkNq0uQ3lCr3/BI=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+Update `traefik` from 3.6.7 to 3.6.8
+
+- Fixes [CVE-2026-25949](https://nvd.nist.gov/vuln/detail/CVE-2026-25949)
+- [GitHub Advisory](https://github.com/advisories/GHSA-89p3-4642-cr2w)
+- [Upstream Patch](https://github.com/traefik/traefik/commit/31e566e9f1d7888ccb6fbc18bfed427203c35678)
+- [Tracker Issue](https://github.com/NixOS/nixpkgs/issues/490704)
+
+Closes https://github.com/NixOS/nixpkgs/issues/490704
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492383
+base-commit: 3a85866f9a7a743b691bf7abb56dca17e1d672da
