@@ -1,107 +1,83 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xla: add aarch64-darwin support
-Date: Sat, 21 Feb 2026 16:33:53 +0000
-Message-ID: <492814.patch.1de1c2d2c805@nixpkgs.nixlore.dev>
-In-Reply-To: <492814@nixpkgs.nixlore.dev>
-References: <492814@nixpkgs.nixlore.dev>
+Subject: Build failure: mldonkey
+Date: Sat, 21 Feb 2026 16:33:58 +0000
+Message-ID: <492815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492814/commits/1de1c2d2c805ae4f325e8a59240963829c93fb52
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492815
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add cctools.libtool for darwin toolchain detection
-- Set macOS deployment target (11.0) to fix availability errors
-- Add per-platform fetchAttrs hash for aarch64-darwin
-- Remove badPlatforms now that darwin builds work
----
- pkgs/by-name/xl/xla/package.nix | 36 ++++++++++++++++++++-------------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/xl/xla/package.nix b/pkgs/by-name/xl/xla/package.nix
-index af80d031e614..85be5651e6a8 100644
---- a/pkgs/by-name/xl/xla/package.nix
-+++ b/pkgs/by-name/xl/xla/package.nix
-@@ -1,6 +1,7 @@
- {
-   bazel_7,
-   buildBazelPackage,
-+  cctools,
-   curl,
-   double-conversion,
-   fetchFromGitHub,
-@@ -18,6 +19,7 @@
-   python3,
-   snappy,
-   sqlite,
-+  stdenv,
-   which,
-   zlib,
- }:
-@@ -71,7 +73,8 @@ in
-     gitMinimal
-     pythonEnv # necessary for some patchShebang'ing
-     which
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin cctools.libtool;
- 
-   buildInputs = [
-     curl
-@@ -136,6 +139,14 @@ in
-     "--host_cxxopt=cstdint"
-     # Exclude mobile/iOS targets that have Bazel incompatibilities
-     "--build_tag_filters=-mobile,-ios"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Set macOS deployment target to suppress availability errors (e.g.
-+    # futimens requires 10.13+) in both target and host-tool builds.
-+    "--copt=-mmacosx-version-min=11.0"
-+    "--host_copt=-mmacosx-version-min=11.0"
-+    "--linkopt=-mmacosx-version-min=11.0"
-+    "--host_linkopt=-mmacosx-version-min=11.0"
-   ];
- 
-   removeRulesCC = false;
-@@ -146,10 +157,16 @@ in
-   removeLocal = false;
- 
-   fetchAttrs = {
--    sha256 = "sha256-OJfSqDlEC+yhWwwMwaD5HGvuHm8OWk+yQxmbH0/gZ88=";
-+    sha256 =
-+      {
-+        x86_64-linux = "sha256-OJfSqDlEC+yhWwwMwaD5HGvuHm8OWk+yQxmbH0/gZ88=";
-+        aarch64-darwin = "sha256-sKxtdgozCV1on1gd+bm8FKyFxP0u70Hs24OdLNA3jh0=";
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
-     preInstall = ''
-       rm -rf $bazelOut/external/{local_config_python,\@local_config_python.marker}
-       rm -rf $bazelOut/external/{local_config_sh,\@local_config_sh.marker}
-+      rm -rf $bazelOut/external/{local_config_xcode,\@local_config_xcode.marker}
-       rm -rf $bazelOut/external/{local_execution_config_python,\@local_execution_config_python.marker}
-       rm -rf $bazelOut/external/{local_jdk,\@local_jdk.marker}
-     '';
-@@ -187,18 +204,9 @@ in
-     homepage = "https://github.com/openxla/xla";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ samuela ];
--    platforms = lib.platforms.unix;
--    badPlatforms = [
--      # ERROR: /build/output/external/local_config_cc/BUILD: no such target
--      # '@@local_config_cc//:cc-compiler-k8': target 'cc-compiler-k8' not declared in package ''
--      # defined by /build/output/external/local_config_cc/BUILD
--      "aarch64-linux"
--
--      # Bazel fails to build on darwin:
--      # ERROR: no such package '@@bazel_tools~xcode_configure_extension~local_config_xcode//':
--      # BUILD file not found in directory '' of external repository @@bazel_tools~xcode_configure_extension~local_config_xcode.
--      # Add a BUILD file to a directory to mark it as a package.
--      lib.systems.inspect.patterns.isDarwin
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-darwin"
-     ];
-   };
- }
+- Unstable (26.05)
+
+### Steps to reproduce
+
+build package with:
+
+`nix-build -A mldonkey`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/319970698
+
+### Relevant log output
+
+```console
+Log output too long for github, see: https://hydra.nixos.org/build/319970698/nixlog/3
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.9-arch1-2, EndeavourOS, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.94.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/guyc/.config/nix/nix.conf:/home/guyc/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/vr4a39d4bw01793jl4qap839rlvmc143-lix-2.94.0/share`
+ - nixpkgs: `/nix/store/gcf1p209bczcpvyd2mwa4prv8znxhx6g-source`
+
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/492815
