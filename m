@@ -1,37 +1,35 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "Skye J" <skye@skyenet.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: add skyethepinkcat
-Date: Sat, 21 Feb 2026 19:38:45 +0000
-Message-ID: <492848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add skyethepinkcat
+Date: Sat, 21 Feb 2026 19:38:46 +0000
+Message-ID: <492848.patch.24284795fa15@nixpkgs.nixlore.dev>
+In-Reply-To: <492848@nixpkgs.nixlore.dev>
+References: <492848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492848/commits/24284795fa15dd9f31209ed7e06949210e6ba655
 X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself as a maintainer and adopt the orphaned package ``augeas``.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492848
-base-commit: b01ac67ad9de0d487c707657640ef3a0bfab2b90
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f3c6fe29eb87..788d825298ff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24773,6 +24773,12 @@
+     github = "Skyb0rg007";
+     githubId = 30806179;
+   };
++  skyethepinkcat = {
++    name = "Skye Jonke";
++    email = "skye@skyenet.online";
++    github = "skyethepinkcat";
++    githubId = 29717600;
++  };
+   skykanin = {
+     github = "skykanin";
+     githubId = 3789764;
