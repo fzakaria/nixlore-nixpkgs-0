@@ -1,34 +1,32 @@
-From: "Nivayu" <nivalux@web.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nn: fix build with gcc15
-Date: Sat, 21 Feb 2026 15:05:36 +0000
-Message-ID: <492802.patch.ef673c353ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <492802@nixpkgs.nixlore.dev>
-References: <492802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whosthere: unskip tests and switch linux -> unix
+Date: Sat, 21 Feb 2026 15:09:46 +0000
+Message-ID: <492762.c3938933920@nixpkgs.nixlore.dev>
+In-Reply-To: <492762@nixpkgs.nixlore.dev>
+References: <492762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492802/commits/ef673c353ec3a0ff0f8271d71ad51accae161199
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492762#issuecomment-3938933920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nn/nn/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@janezpodhostnik wants to merge this PR.
 
-diff --git a/pkgs/by-name/nn/nn/package.nix b/pkgs/by-name/nn/nn/package.nix
-index 792890e5c422..72fa1e817abc 100644
---- a/pkgs/by-name/nn/nn/package.nix
-+++ b/pkgs/by-name/nn/nn/package.nix
-@@ -17,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/nn";
- 
-+  # fixes:
-+  # triangle.c: In function 'triangulate':
-+  # triangle.c:15619:1: error: number of arguments doesn't match prototype
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: janezpodhostnik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: janezpodhostnik is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - matthiasbeyer
+
+:x: Pull Request could not be merged (#305350)
