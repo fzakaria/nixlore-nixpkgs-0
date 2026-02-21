@@ -1,64 +1,48 @@
-From: "eryngion" <eryngion@protonmail.com>
+From: "waltmck" <waltmck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtbase: fix mysql support for cross builds
-Date: Sat, 21 Feb 2026 20:28:49 +0000
-Message-ID: <492858.patch.3d07c38e2f32@nixpkgs.nixlore.dev>
-In-Reply-To: <492858@nixpkgs.nixlore.dev>
-References: <492858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Add missing options to `systemd.network.links.<name>.linkConfig` type checker
+Date: Sat, 21 Feb 2026 20:28:56 +0000
+Message-ID: <492859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492858/commits/3d07c38e2f32122dacaf2bcd29864a9dbf267836
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492859
+X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And fix build with strictDeps enabled
+Adds over 40 missing options to the `systemd.network.links.<name>.linkConfig` type checker, pulled from [here](https://www.freedesktop.org/software/systemd/man/latest/systemd.link.html). Additionally expands the range of `ReceiveQueues` and `TransmitQueues`, since my NIC supports up to 8184.
 
-Co-Authored-By: eryngion <eryngion@protonmail.com>
+I suspect that manually keeping these up to date will not be sustainable in the long term. Therefore, I would propose adding an option `systemd.network.disableTypeChecking` which would act as an escape hatch for those who want to use uncommon options which aren't specifically supported on NixOS. I will submit a second PR if I can figure out a reasonably nice way of implementing this.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix   | 4 ++++
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 9 +--------
- 2 files changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 2e4d3c1b1997..2408c9607ab1 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -49,6 +49,10 @@ let
-         url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/81b14ae4eed038662b53cd20786fd5e0816279ec/community/qt5-qtbase/loongarch64.patch";
-         hash = "sha256-BnpejF6/L73kVVts0R0/OMbVN8G4DXVFwBMJPLU9QbE=";
-       })
-+      (fetchpatch {
-+        url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
-+        hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
-+      })
-     ];
-     qtdeclarative = [
-       ./qtdeclarative.patch
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index a165447c01ae..cf2b8fdf7e27 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -65,8 +65,7 @@
-   # options
-   libGLSupported ? !stdenv.hostPlatform.isDarwin,
-   libGL,
--  # qmake detection for libmysqlclient does not seem to work when cross compiling
--  mysqlSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
-+  mysqlSupport ? true,
-   libmysqlclient,
-   buildExamples ? false,
-   buildTests ? false,
-@@ -534,12 +533,6 @@ stdenv.mkDerivation (
-             "-I"
-             "${cups.dev}/include"
-           ]
--          ++ lib.optionals mysqlSupport [
--            "-L"
--            "${libmysqlclient}/lib"
--            "-I"
--            "${libmysqlclient}/include"
--          ]
-           ++ lib.optionals (qttranslations != null) [
-             "-translationdir"
-             "${qttranslations}/translations"
+GitHub: https://github.com/NixOS/nixpkgs/pull/492859
+base-commit: 700336cd138156d8164f1889b278ff57db98b42e
