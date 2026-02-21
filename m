@@ -1,15 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decent-sampler: move icon to spec-compliant location
-Date: Sat, 21 Feb 2026 12:06:16 +0000
-Message-ID: <492735.c3938681310@nixpkgs.nixlore.dev>
-In-Reply-To: <492735@nixpkgs.nixlore.dev>
-References: <492735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyoxigraph: 0.5.4 -> 0.5.5
+Date: Sat, 21 Feb 2026 12:08:31 +0000
+Message-ID: <492728.r3835514034@nixpkgs.nixlore.dev>
+In-Reply-To: <492728@nixpkgs.nixlore.dev>
+References: <492728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492735#issuecomment-3938681310
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492728#pullrequestreview-3835514034
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: dadada <dadada@users.noreply.github.com>
