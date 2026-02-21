@@ -1,33 +1,27 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cubiomes-viewer: move icon to spec-compliant location
-Date: Sat, 21 Feb 2026 11:44:35 +0000
-Message-ID: <492732.patch.e21b1859521a@nixpkgs.nixlore.dev>
-In-Reply-To: <492732@nixpkgs.nixlore.dev>
-References: <492732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
+Date: Sat, 21 Feb 2026 11:46:01 +0000
+Message-ID: <492722.rc2836115215@nixpkgs.nixlore.dev>
+In-Reply-To: <492722.rc2836087591@nixpkgs.nixlore.dev>
+References: <492722@nixpkgs.nixlore.dev> <492722.rc2836087591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492732/commits/e21b1859521af5efc28d4577b1965985d515a581
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r2836115215
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cubiomes-viewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
+> @@ -141,17 +141,16 @@ in
+>      substituters = {
+>        urls = lib.mkOption {
+>          type = with lib.types; listOf str;
+> -        default = [
+> +        default = [ ];
+> +        defaultText = [
 
-diff --git a/pkgs/by-name/cu/cubiomes-viewer/package.nix b/pkgs/by-name/cu/cubiomes-viewer/package.nix
-index 1978424fedf1..60d2088defae 100644
---- a/pkgs/by-name/cu/cubiomes-viewer/package.nix
-+++ b/pkgs/by-name/cu/cubiomes-viewer/package.nix
-@@ -52,8 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
-         ''
-           cp cubiomes-viewer $out/bin
- 
--          mkdir -p $out/share/{pixmaps,applications}
--          cp rc/icons/map.png $out/share/pixmaps/com.github.cubitect.cubiomes-viewer.png
-+          mkdir -p $out/share/{icons/hicolor/34x29/apps,applications}
-+          cp rc/icons/map.png $out/share/icons/hicolor/34x29/apps/com.github.cubitect.cubiomes-viewer.png
-           cp etc/com.github.cubitect.cubiomes-viewer.desktop $out/share/applications
-         ''
-     }
+i knew `example` could take any serializeable values, like in https://github.com/NixOS/nixpkgs/blob/0182a361324364ae3f436a63005877674cf45efb/nixos/modules/system/boot/networkd.nix#L2175-L2181
+
+but turns out `defaultText` can too:
+https://github.com/user-attachments/assets/42e68adb-fb6b-48b0-ac3a-885df3250440
