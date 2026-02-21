@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
-Date: Sat, 21 Feb 2026 12:04:15 +0000
-Message-ID: <492722.rc2836126875@nixpkgs.nixlore.dev>
-In-Reply-To: <492722.rc2836091141@nixpkgs.nixlore.dev>
-References: <492722@nixpkgs.nixlore.dev> <492722.rc2836091141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decent-sampler: move icon to spec-compliant location
+Date: Sat, 21 Feb 2026 12:05:05 +0000
+Message-ID: <492735.r3835512276@nixpkgs.nixlore.dev>
+In-Reply-To: <492735@nixpkgs.nixlore.dev>
+References: <492735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r2836126875
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492735#pullrequestreview-3835512276
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
-> @@ -160,16 +159,12 @@ in
-> [...]
->            The packaged signing keys from {option}`services.guix.package`.
->          '';
->          example = lib.literalExpression ''
-> -          options.services.guix.substituters.authorizedKeys.default ++ [
-> +          [
->              (builtins.fetchurl {
->                url = "https://guix.example.com/signing-key.pub";
->              })
+Approved.
 
-i guess i'll use `pkgs.fetchurl` here: it must accept a hash, no matter the purity
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
