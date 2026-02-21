@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gatus: 5.34.0 -> 5.35.0
-Date: Sat, 21 Feb 2026 01:56:54 +0000
-Message-ID: <492641.patch.eb0247b5dae1@nixpkgs.nixlore.dev>
-In-Reply-To: <492641@nixpkgs.nixlore.dev>
-References: <492641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylandpp: don't wrap `env.FONTCONFIG_FILE` string in list
+Date: Sat, 21 Feb 2026 01:57:09 +0000
+Message-ID: <492622.rc2835686040@nixpkgs.nixlore.dev>
+In-Reply-To: <492622.patch.b304e9190932@nixpkgs.nixlore.dev>
+References: <492622@nixpkgs.nixlore.dev> <492622.patch.b304e9190932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492641/commits/eb0247b5dae14d4a982b91153352471257163b4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492622#discussion_r2835686040
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gatus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/waylandpp/default.nix b/pkgs/development/libraries/waylandpp/default.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    # Complains about not being able to find the fontconfig config file otherwise
+> -  env.FONTCONFIG_FILE = lib.optional docSupport (makeFontsConf {
+> +  env.FONTCONFIG_FILE = lib.optionalString docSupport (makeFontsConf {
+>      fontDirectories = [ ];
+>    });
 
-diff --git a/pkgs/by-name/ga/gatus/package.nix b/pkgs/by-name/ga/gatus/package.nix
-index 67e9af2ac89e..df40c24b23c7 100644
---- a/pkgs/by-name/ga/gatus/package.nix
-+++ b/pkgs/by-name/ga/gatus/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gatus";
--  version = "5.34.0";
-+  version = "5.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "TwiN";
-     repo = "gatus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+Ulttz13SzPnB+EFsyK2H/bv2vXn+uA/zv6UY9HKrgY=";
-+    hash = "sha256-I1HjeJ4/yLLgcoIEOQCv3WQDNrpIAFhzDvVpz24T7gU=";
-   };
- 
--  vendorHash = "sha256-xN38oaMcErkq4FtWi/Kzp9fhC5dk8CeJYehlwtVgf0M=";
-+  vendorHash = "sha256-PBy/0My0TdlolpagDSdt7r2dPPLJOVHEsU1xaV8RFjg=";
- 
-   subPackages = [ "." ];
- 
+Using `optionalAttrs` would be even better.
+
+```suggestion
+  env = lib.optionalAttrs docSupport {
+    FONTCONFIG_FILE = makeFontsConf {
+      fontDirectories = [ ];
+    };
+  };
+```
