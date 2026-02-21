@@ -1,19 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tytanic: improve package file structure and add maintainers
-Date: Sat, 21 Feb 2026 14:47:17 +0000
-Message-ID: <485667.c3938899926@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 14:57:24 +0000
+Message-ID: <485667.c3938916535@nixpkgs.nixlore.dev>
 In-Reply-To: <485667@nixpkgs.nixlore.dev>
 References: <485667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485667#issuecomment-3938899926
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485667#issuecomment-3938916535
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Because of all this, I want to have at least v0.2.2 and v0.3.3 cached, so that anyone can just use them without building, etc. I will open a new WIP PR after this one is merged, and wait until this version is available in `nixos-unstable`.
+The idea is to not make kernel/Python/etc. multi-version thing, but to just have a cached binary ready to be used, if necessary. That means going to https://search.nixos.org/packages, finding the package, finding the platform, finding the version needed, and using the pinned commit that has the cached binary in whatever Typst-related setup/environment you have.
 
-Keep in mind that, once that second PR (for updating the version, I assume) is merged, tytanic 0.2.2 won't be built by Hydra anymore (and therefore also not cached for later nixpkgs revisions) as soon as anything about its dependencies changes. And we usually only keep multiple versions of the same package around if absolutely necessary.
+You can see the compatibility in https://typst-community.github.io/tytanic/reference/compat.html. Typst v0.13 was the latest version in Q3 2025, so it's not that old yet, and definitely not everyone is switching to the latest right away.
 
-Also, I don't know about version compatibility between tytanic and typst, but does tytanic even support the typst version currently packaged in nixpkgs (0.14.2)? The tytanic 0.3.0 release notes say they "Updated Typst to 0.14.0".
+A lot of packages don't need to migrate to v0.14 from v0.13, so for them Tytanic v0.2.2 would still work fine, and could be actually using the old version of the tool. Which means v0.2.2 is still in "active" use, so to speak.
