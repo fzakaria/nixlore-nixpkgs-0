@@ -1,15 +1,47 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroic{,-unwrapped}: 2.19.1 -> 2.20.0; gogdl: 1.2.0 -> 1.2.1; heroic-unwrapped.legendary: 0.20.39 -> 0.20.41
-Date: Sat, 21 Feb 2026 20:54:08 +0000
-Message-ID: <492615.merged.1771707248@nixpkgs.nixlore.dev>
-In-Reply-To: <492615@nixpkgs.nixlore.dev>
-References: <492615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poezio: replace deprecated builtin pipes with standard-pipes
+Date: Sat, 21 Feb 2026 20:54:17 +0000
+Message-ID: <492863.c3939469050@nixpkgs.nixlore.dev>
+In-Reply-To: <492863@nixpkgs.nixlore.dev>
+References: <492863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492615
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492863#issuecomment-3939469050
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdba86f409f4413535edc5fbaf87c7c36429dce0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492863`
+Commit: [`efba4c79c5e1f00dd06d0be2af4966c3fc9fd36b`](https://github.com/NixOS/nixpkgs/commit/efba4c79c5e1f00dd06d0be2af4966c3fc9fd36b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efba4c79c5e1f00dd06d0be2af4966c3fc9fd36b..pull/492863/head))
+Merge: [`b53c5affc54058abbab08d31d8708e9e901d3bbf`](https://github.com/NixOS/nixpkgs/commit/b53c5affc54058abbab08d31d8708e9e901d3bbf)
+
+Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/22264106040
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- poezio
+- poezio.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- poezio
+- poezio.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
