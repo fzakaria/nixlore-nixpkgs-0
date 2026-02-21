@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: Fixes code generation to use generic arch, not native
-Date: Sat, 21 Feb 2026 23:07:15 +0000
-Message-ID: <491562.merged.1771715235@nixpkgs.nixlore.dev>
-In-Reply-To: <491562@nixpkgs.nixlore.dev>
-References: <491562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] various: move prometheus packages to pkgs/by-name
+Date: Sat, 21 Feb 2026 23:33:34 +0000
+Message-ID: <491874.merged.1771716814@nixpkgs.nixlore.dev>
+In-Reply-To: <491874@nixpkgs.nixlore.dev>
+References: <491874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491562
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491874
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 725e7d2b8a0a293d71a7cc70b6739f8fda1fbc99.
+Merged into master as 0f266b32bcd80610b759db6b63f9a33e240cc9b0.
