@@ -1,21 +1,51 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.telescope-nvim: add plenary-nvim dependency
-Date: Sat, 21 Feb 2026 12:32:30 +0000
-Message-ID: <492746.c3938713289@nixpkgs.nixlore.dev>
-In-Reply-To: <492746@nixpkgs.nixlore.dev>
-References: <492746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.4.3 -> 1.5.1
+Date: Sat, 21 Feb 2026 12:32:44 +0000
+Message-ID: <492749.c3938713647@nixpkgs.nixlore.dev>
+In-Reply-To: <492749@nixpkgs.nixlore.dev>
+References: <492749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492746#issuecomment-3938713289
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492749#issuecomment-3938713647
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR :pray: 
+## `nixpkgs-review` result
 
-`telescope-nvim` is defined in the `luaPackages` package set. It already has `plenary-nvim` as a dependency.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/NixOS/nixpkgs/blob/f4f54061a12ebbdd03d7c53eed54d1e135840624/pkgs/development/lua-modules/generated-packages.nix?plain=1#L5009
+Command: `nixpkgs-review pr 492749`
+Commit: [`d0ba3d3aa924f9e831567799e953b285480763cb`](https://github.com/NixOS/nixpkgs/commit/d0ba3d3aa924f9e831567799e953b285480763cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0ba3d3aa924f9e831567799e953b285480763cb..pull/492749/head))
+Merge: [`94c3706527559392507b96ef1dc2ab86f8fc6905`](https://github.com/NixOS/nixpkgs/commit/94c3706527559392507b96ef1dc2ab86f8fc6905)
 
-The override added by this PR is redundant.
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/22256790698
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
