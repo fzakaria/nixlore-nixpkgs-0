@@ -1,45 +1,48 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.coal: fix build with boost 1.89
-Date: Sat, 21 Feb 2026 00:51:45 +0000
-Message-ID: <492633.patch.eb953e23722c@nixpkgs.nixlore.dev>
-In-Reply-To: <492633@nixpkgs.nixlore.dev>
-References: <492633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tauri_1: fix build
+Date: Sat, 21 Feb 2026 01:00:24 +0000
+Message-ID: <492634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492633/commits/eb953e23722cf5a10d87e9a1b7aaf409488689d7
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492634
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finding `boost_system` fails because the stub compiled library of
-Boost.System, which has been a header-only library since 1.69, was
-removed in 1.89 [1].
+https://hydra.nixos.org/build/321819415
 
-[1] https://www.boost.org/releases/1.89.0/
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/coal/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/coal/default.nix b/pkgs/development/python-modules/coal/default.nix
-index 28a7e1642d4f..30bd354bbdcc 100644
---- a/pkgs/development/python-modules/coal/default.nix
-+++ b/pkgs/development/python-modules/coal/default.nix
-@@ -17,6 +17,17 @@ toPythonModule (
-   coal.overrideAttrs (super: {
-     pname = "py-${super.pname}";
- 
-+    # Finding `boost_system` fails because the stub compiled library of
-+    # Boost.System, which has been a header-only library since 1.69, was
-+    # removed in 1.89.
-+    # See https://www.boost.org/releases/1.89.0/ for details.
-+    postPatch = ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail \
-+          "find_package(Boost REQUIRED COMPONENTS system)" \
-+          "find_package(Boost REQUIRED OPTIONAL_COMPONENTS system)"
-+    '';
-+
-     cmakeFlags = super.cmakeFlags ++ [
-       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" true)
-       (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" buildStandalone)
+GitHub: https://github.com/NixOS/nixpkgs/pull/492634
+base-commit: 7dbf6e6ef95031598982fa0e29fa0120072b8d95
