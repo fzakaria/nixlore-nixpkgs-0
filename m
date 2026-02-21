@@ -1,12 +1,12 @@
 From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-02-14 -> 0-unstable-2026-02-21
-Date: Sat, 21 Feb 2026 12:55:42 +0000
-Message-ID: <492751.c3938739337@nixpkgs.nixlore.dev>
-In-Reply-To: <492751@nixpkgs.nixlore.dev>
-References: <492751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar: 6.9.5 -> 6.9.7
+Date: Sat, 21 Feb 2026 12:57:20 +0000
+Message-ID: <492752.c3938741225@nixpkgs.nixlore.dev>
+In-Reply-To: <492752@nixpkgs.nixlore.dev>
+References: <492752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492751#issuecomment-3938739337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492752#issuecomment-3938741225
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,44 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 492751`
-Commit: [`f2b0bb833c7ec7ea37d3f69f7280ba22bdac6a3f`](https://github.com/NixOS/nixpkgs/commit/f2b0bb833c7ec7ea37d3f69f7280ba22bdac6a3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2b0bb833c7ec7ea37d3f69f7280ba22bdac6a3f..pull/492751/head))
-Merge: [`1be253ce47f64fe1073728f33ab3125b4c2268b8`](https://github.com/NixOS/nixpkgs/commit/1be253ce47f64fe1073728f33ab3125b4c2268b8)
+Command: `nixpkgs-review pr 492752`
+Commit: [`bae1d0a02616535ebba860eec0b65f135a286f07`](https://github.com/NixOS/nixpkgs/commit/bae1d0a02616535ebba860eec0b65f135a286f07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bae1d0a02616535ebba860eec0b65f135a286f07..pull/492752/head))
+Merge: [`6706d71087c865eebb133ad8ee05c70880550b70`](https://github.com/NixOS/nixpkgs/commit/6706d71087c865eebb133ad8ee05c70880550b70)
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/22256840085
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/22257153213
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- models-dev
-- opencode
-- opencode-desktop
+- lunar
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- models-dev
-- opencode
-- opencode-desktop
+- lunar
