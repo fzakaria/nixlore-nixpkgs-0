@@ -1,12 +1,12 @@
 From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: init at 0.4.1b1
-Date: Sat, 21 Feb 2026 18:17:52 +0000
-Message-ID: <492333.rc2836428987@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 18:18:07 +0000
+Message-ID: <492333.rc2836429199@nixpkgs.nixlore.dev>
 In-Reply-To: <492333.rc2836000553@nixpkgs.nixlore.dev>
 References: <492333@nixpkgs.nixlore.dev> <492333.rc2836000553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333#discussion_r2836428987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333#discussion_r2836429199
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ setuptools ];
 
-Could you clarify what this does?
+Is this what makes `pyproject = true` work?
