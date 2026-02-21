@@ -1,36 +1,55 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/52] x2goserver: 4.1.0.3 -> 4.1.0.5
-Date: Sat, 21 Feb 2026 14:27:59 +0000
-Message-ID: <492790.patch.7a6cba3a9dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/52] nixos/roundcube: fix missing pspell dictionaries during setup
+Date: Sat, 21 Feb 2026 14:28:00 +0000
+Message-ID: <492790.patch.2696c545741a@nixpkgs.nixlore.dev>
 In-Reply-To: <492790@nixpkgs.nixlore.dev>
 References: <492790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/7a6cba3a9dd26354d354aacba01b725422ca6641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/2696c545741ae5f6d09fe69f93f1ef6c9144ab2a
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While the ASPELL_CONF is set for phpfpm-roundcube, it is missing from
+the roundcube-setup service, making setup throw a warning.
+This commit ensures the environment variables are aligned between the
+two.
 ---
- pkgs/by-name/x2/x2goserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/mail/roundcube.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/x2/x2goserver/package.nix b/pkgs/by-name/x2/x2goserver/package.nix
-index 37a19b0a063c..70ddc111b241 100644
---- a/pkgs/by-name/x2/x2goserver/package.nix
-+++ b/pkgs/by-name/x2/x2goserver/package.nix
-@@ -29,11 +29,11 @@
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index b979cdd657ba..fe1eacafebbd 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -10,6 +10,10 @@ let
+   localDB = cfg.database.host == "localhost";
+   user = cfg.database.username;
+   phpWithPspell = pkgs.php83.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
++
++  env = {
++    ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
++  };
+ in
+ {
+   options.services.roundcube = {
+@@ -263,7 +267,7 @@ in
+         "catch_workers_output" = true;
+       };
+       phpPackage = phpWithPspell;
+-      phpEnv.ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
++      phpEnv = env;
+     };
+     systemd.services.phpfpm-roundcube.after = [ "roundcube-setup.service" ];
  
- let
-   pname = "x2goserver";
--  version = "4.1.0.3";
-+  version = "4.1.0.5";
+@@ -282,6 +286,8 @@ in
+         after = [ "network-online.target" ];
+         wantedBy = [ "multi-user.target" ];
  
-   src = fetchurl {
-     url = "https://code.x2go.org/releases/source/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "Z3aqo1T1pE40nws8F21JiMiKYYwu30bJijeuicBp3NA=";
-+    hash = "sha256-Q1vbB84iQZ2eRWDf+Kyn+utrNgkdVayrwXZCm5Ia65Y=";
-   };
- 
-   x2go-perl = perlPackages.buildPerlPackage {
++        environment = env;
++
+         path = [
+           (if localDB then config.services.postgresql.package else pkgs.postgresql)
+         ];
