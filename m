@@ -1,46 +1,49 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opencloud: 5.0.2 -> 5.1.0
-Date: Sat, 21 Feb 2026 08:53:08 +0000
-Message-ID: <492703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencloud.web: 5.0.0 -> 5.1.0
+Date: Sat, 21 Feb 2026 08:53:09 +0000
+Message-ID: <492703.patch.91a8187cc8f0@nixpkgs.nixlore.dev>
+In-Reply-To: <492703@nixpkgs.nixlore.dev>
+References: <492703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492703/commits/91a8187cc8f0114f8e981249b6aba1df5398ec52
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/opencloud-eu/web/compare/v5.0.0...v5.1.0
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/opencloud-eu/web/blob/v5.1.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492703
-base-commit: ee4b67d2a6ecb047e79d980fccfbdd20c9b17112
+ pkgs/by-name/op/opencloud/web.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+index b2d5a4a68660..586971f2073b 100644
+--- a/pkgs/by-name/op/opencloud/web.nix
++++ b/pkgs/by-name/op/opencloud/web.nix
+@@ -10,20 +10,20 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencloud-web";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZeIcWeKYa43dyhg8xXdx1vQTPOjqSRPqcoaBRtbnzRc=";
++    hash = "sha256-Xx/uDn4m7Uu+4GMNB9vqsT+CozXhEo+2YGRMaMrjldM=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 1;
+-    hash = "sha256-KRoZOc61cklG2MflfHpCd9I5fOIuHPuiRR+w6sdRa2U=";
++    hash = "sha256-v2XOBO1/BWaJslj2Z2k9RanSS2CsW2Yx72o/lX7Eo2I=";
+   };
+ 
+   nativeBuildInputs = [
