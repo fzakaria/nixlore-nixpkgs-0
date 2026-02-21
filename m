@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libp11: 0.4.17 -> 0.4.18
-Date: Sat, 21 Feb 2026 19:37:57 +0000
-Message-ID: <492847.patch.25471801485e@nixpkgs.nixlore.dev>
-In-Reply-To: <492847@nixpkgs.nixlore.dev>
-References: <492847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add skyethepinkcat
+Date: Sat, 21 Feb 2026 19:38:45 +0000
+Message-ID: <492848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492847/commits/25471801485ec6e5517fadf2723c562195a02ac1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492848
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libp11/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add myself as a maintainer and adopt the orphaned package ``augeas``.
 
-diff --git a/pkgs/by-name/li/libp11/package.nix b/pkgs/by-name/li/libp11/package.nix
-index f6c6e6898026..521534fecd92 100644
---- a/pkgs/by-name/li/libp11/package.nix
-+++ b/pkgs/by-name/li/libp11/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libp11";
--  version = "0.4.17";
-+  version = "0.4.18";
- 
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "libp11";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-ST1st+bktGu4G7m8BXuUk+WsTDBj7BcfNFGiiZt1obU=";
-+    sha256 = "sha256-bvVUiv8y5c0P9fHAFs1JX3V7xsorbKUmm0qt3l2SoQQ=";
-   };
- 
-   configureFlags = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492848
+base-commit: b01ac67ad9de0d487c707657640ef3a0bfab2b90
