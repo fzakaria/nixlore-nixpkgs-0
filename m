@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ismay-tue" <ismay-tue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 3.3.0 -> 3.3.1
-Date: Sat, 21 Feb 2026 15:44:39 +0000
-Message-ID: <492810.patch.406482786fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <492810@nixpkgs.nixlore.dev>
-References: <492810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kara: 0.8.0 -> 0.8.0-unstable-2026-02-20
+Date: Sat, 21 Feb 2026 15:46:02 +0000
+Message-ID: <492805.rc2836295580@nixpkgs.nixlore.dev>
+In-Reply-To: <492805.rc2836291043@nixpkgs.nixlore.dev>
+References: <492805@nixpkgs.nixlore.dev> <492805.rc2836291043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492810/commits/406482786fc42e4e67bd01b912602950ef03c7c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492805#discussion_r2836295580
+X-GitHub-Login: ismay-tue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argocd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ka/kara/package.nix b/pkgs/by-name/ka/kara/package.nix
+> @@ -7,22 +7,41 @@
+> [...]
+> +    "-DKDE_INSTALL_USE_QT_SYS_PATHS=OFF"
+> +  ];
+>  
+> +  installPhase = ''
+> +    runHook preInstall
+> +    cmake --install .
+>      runHook postInstall
+>    '';
 
-diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
-index 0ca10501e6db..6ac44a044363 100644
---- a/pkgs/by-name/ar/argocd/package.nix
-+++ b/pkgs/by-name/ar/argocd/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argocd";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FvN4JCG/5SxpnmdEH9X1sMX5dNlp/x0ALNysv+LWroU=";
-+    hash = "sha256-tk8R1StNqYWNadGKrhUXmjoCxb0bwdMyWjokHFtFWEc=";
-   };
- 
-   ui = stdenv.mkDerivation {
+All right, removed the entire installPhase. Hope I interpreted your suggestion correctly, feel free to reopen if not.
