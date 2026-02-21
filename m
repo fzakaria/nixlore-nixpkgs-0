@@ -1,50 +1,118 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop amiloradovsky
-Date: Sat, 21 Feb 2026 18:52:43 +0000
-Message-ID: <492837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop amiloradovsky
+Date: Sat, 21 Feb 2026 18:52:44 +0000
+Message-ID: <492837.patch.da7a3836d97d@nixpkgs.nixlore.dev>
+In-Reply-To: <492837@nixpkgs.nixlore.dev>
+References: <492837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492837/commits/da7a3836d97d8fd98cfbf5ff8ee0e73148eb1b9f
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Aamiloradovsky) since 2023 despite over 100 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2024-01-01+user-review-requested%3Aamiloradovsky+). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
-
-@amiloradovsky if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492837
-base-commit: 7c49c8e4e9d23d7e0f0233c881fe311bcc9e3f98
+ maintainers/maintainer-list.nix                      | 6 ------
+ pkgs/applications/window-managers/evilwm/default.nix | 2 +-
+ pkgs/by-name/op/opencascade-occt/package.nix         | 2 +-
+ pkgs/by-name/pl/planner/package.nix                  | 2 +-
+ pkgs/by-name/sy/systemc/package.nix                  | 2 +-
+ pkgs/by-name/ve/verilator/package.nix                | 1 -
+ pkgs/by-name/xm/xmagnify/package.nix                 | 2 +-
+ 7 files changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1a5fafe77b21..4f41fcab2880 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1556,12 +1556,6 @@
+     githubId = 1358320;
+     name = "Arie Middelkoop";
+   };
+-  amiloradovsky = {
+-    email = "miloradovsky@gmail.com";
+-    github = "amiloradovsky";
+-    githubId = 20530052;
+-    name = "Andrew Miloradovsky";
+-  };
+   aminechikhaoui = {
+     email = "amine.chikhaoui91@gmail.com";
+     github = "AmineChikhaoui";
+diff --git a/pkgs/applications/window-managers/evilwm/default.nix b/pkgs/applications/window-managers/evilwm/default.nix
+index 0830c3ca4986..29ed99b732cf 100644
+--- a/pkgs/applications/window-managers/evilwm/default.nix
++++ b/pkgs/applications/window-managers/evilwm/default.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+       url = "http://www.6809.org.uk/evilwm/";
+       free = true;
+     }; # like BSD/MIT, but Share-Alike'y; See README.
+-    maintainers = with lib.maintainers; [ amiloradovsky ];
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+     mainProgram = "evilwm";
+   };
+diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+index 18ec7d85ef52..e01148ddb6ef 100644
+--- a/pkgs/by-name/op/opencascade-occt/package.nix
++++ b/pkgs/by-name/op/opencascade-occt/package.nix
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl21; # essentially...
+     # The special exception defined in the file OCCT_LGPL_EXCEPTION.txt
+     # are basically about making the license a little less share-alike.
+-    maintainers = with lib.maintainers; [ amiloradovsky ];
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+ })
+diff --git a/pkgs/by-name/pl/planner/package.nix b/pkgs/by-name/pl/planner/package.nix
+index 9415d7c72a88..7bc0b4887f43 100644
+--- a/pkgs/by-name/pl/planner/package.nix
++++ b/pkgs/by-name/pl/planner/package.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "planner";
+     homepage = "https://gitlab.gnome.org/World/planner";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ amiloradovsky ];
++    maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/sy/systemc/package.nix b/pkgs/by-name/sy/systemc/package.nix
+index 9437afcafed4..d96306d3256e 100644
+--- a/pkgs/by-name/sy/systemc/package.nix
++++ b/pkgs/by-name/sy/systemc/package.nix
+@@ -31,6 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://systemc.org/";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ amiloradovsky ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/ve/verilator/package.nix b/pkgs/by-name/ve/verilator/package.nix
+index 6e416d440fad..8d572f3cce97 100644
+--- a/pkgs/by-name/ve/verilator/package.nix
++++ b/pkgs/by-name/ve/verilator/package.nix
+@@ -103,7 +103,6 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       thoughtpolice
+-      amiloradovsky
+     ];
+   };
+ })
+diff --git a/pkgs/by-name/xm/xmagnify/package.nix b/pkgs/by-name/xm/xmagnify/package.nix
+index 91cec22ef2a6..8e08eb4f0cca 100644
+--- a/pkgs/by-name/xm/xmagnify/package.nix
++++ b/pkgs/by-name/xm/xmagnify/package.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Tiny screen magnifier for X11";
+     homepage = "https://gitlab.com/amiloradovsky/magnify";
+     license = lib.licenses.mit; # or GPL2+, optionally
+-    maintainers = with lib.maintainers; [ amiloradovsky ];
++    maintainers = [ ];
+     mainProgram = "magnify";
+     platforms = lib.platforms.all;
+   };
