@@ -1,19 +1,22 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daggerfall-unity: move icon to spec-compliant location
-Date: Sat, 21 Feb 2026 12:54:45 +0000
-Message-ID: <492734.r3835535663@nixpkgs.nixlore.dev>
-In-Reply-To: <492734@nixpkgs.nixlore.dev>
-References: <492734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.18 -> 2.0.3
+Date: Sat, 21 Feb 2026 12:55:16 +0000
+Message-ID: <492761.rc2836160913@nixpkgs.nixlore.dev>
+In-Reply-To: <492761.patch.afa5b77acea5@nixpkgs.nixlore.dev>
+References: <492761@nixpkgs.nixlore.dev> <492761.patch.afa5b77acea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492734#pullrequestreview-3835535663
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492761#discussion_r2836160913
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
+> @@ -99,23 +105,23 @@ stdenv.mkDerivation {
+>      substitute \
+>        app/pcloud.desktop \
+>        share/applications/pcloud.desktop \
+> -      --replace 'Name=pcloud' 'Name=pCloud' \
 
-LGTM, thanks!
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+It's been fixed upstream, the file now correctly says `Name=pCloud` to begin with.
