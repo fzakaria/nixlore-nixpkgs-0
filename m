@@ -1,37 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octave: 10.3.0 -> 11.1.0
-Date: Sat, 21 Feb 2026 13:26:00 +0000
-Message-ID: <492771.patch.b11c9f1e17a4@nixpkgs.nixlore.dev>
-In-Reply-To: <492771@nixpkgs.nixlore.dev>
-References: <492771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greenback: 1.2.1 -> 1.3.0
+Date: Sat, 21 Feb 2026 13:27:54 +0000
+Message-ID: <492639.c3938778897@nixpkgs.nixlore.dev>
+In-Reply-To: <492639@nixpkgs.nixlore.dev>
+References: <492639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492771/commits/b11c9f1e17a41d456c08414ccea91a875dfe4a29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492639#issuecomment-3938778897
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/octave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index 987a08f478ef..3ff432328427 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -99,12 +99,12 @@ let
-   allPkgs = pkgs;
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "10.3.0";
-+  version = "11.1.0";
-   pname = "octave";
- 
-   src = fetchurl {
-     url = "mirror://gnu/octave/octave-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-L8s43AYuRA8eBsBpu8qEDtRtzI+YPkc+FVj8w4OE7ms=";
-+    sha256 = "sha256-wOfiyRvFcyVkMbLMmJKQub0ThR263VnQrHRxTxM0sOY=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492639`
+Commit: [`a9dbd3c80d22a5110b1d5cd724202e427a39137b`](https://github.com/NixOS/nixpkgs/commit/a9dbd3c80d22a5110b1d5cd724202e427a39137b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9dbd3c80d22a5110b1d5cd724202e427a39137b..pull/492639/head))
+Merge: [`957161f8cee5c22ac83c4193f604f53ddfbde782`](https://github.com/NixOS/nixpkgs/commit/957161f8cee5c22ac83c4193f604f53ddfbde782)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/22257489535
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- python313Packages.greenback
+- python313Packages.greenback.dist
+- python314Packages.greenback
+- python314Packages.greenback.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- python313Packages.greenback
+- python313Packages.greenback.dist
+- python314Packages.greenback
+- python314Packages.greenback.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- python313Packages.greenback
+- python313Packages.greenback.dist
+- python314Packages.greenback
+- python314Packages.greenback.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- python313Packages.greenback
+- python313Packages.greenback.dist
+- python314Packages.greenback
+- python314Packages.greenback.dist
