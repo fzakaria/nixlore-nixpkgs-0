@@ -1,38 +1,24 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Sat, 21 Feb 2026 17:09:07 +0000
-Message-ID: <491124.c3939104292@nixpkgs.nixlore.dev>
-In-Reply-To: <491124@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: prevent emitting warnings when including an extension that is enabled by default
+Date: Sat, 21 Feb 2026 17:09:41 +0000
+Message-ID: <491395.rc2836368907@nixpkgs.nixlore.dev>
+In-Reply-To: <491395.patch.3a268dbb079a@nixpkgs.nixlore.dev>
+References: <491395@nixpkgs.nixlore.dev> <491395.patch.3a268dbb079a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3939104292
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491395#discussion_r2836368907
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -730,9 +730,10 @@ lib.makeScope pkgs.newScope (
+>              {
+>                name = "xml";
+>                buildInputs = [ libxml2 ];
+> -              configureFlags = [
+> -                "--enable-xml"
+> -              ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- voxtype-vulkan
-
-  :white_check_mark: 2 packages built:
-
-- voxtype
-- voxtype-onnx
-
-## error building voxtype-vulkan -
-```
-CMake Error at /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FindPackageHandleStandardArgs.cmake:227 (message):
-  Could NOT find Vulkan (missing: glslc) (found version "1.4.335")
-```
-glslc is the `shaderc` package
+If this is included by default, why do we need this as extension in the first place though?
