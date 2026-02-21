@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat-matrix-rs: init at 0-unstable-2025-10-09
-Date: Sat, 21 Feb 2026 12:19:36 +0000
-Message-ID: <491595.c3938698233@nixpkgs.nixlore.dev>
-In-Reply-To: <491595@nixpkgs.nixlore.dev>
-References: <491595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] inetutils: switch to finalAttrs
+Date: Sat, 21 Feb 2026 13:11:32 +0000
+Message-ID: <491660.c3938758701@nixpkgs.nixlore.dev>
+In-Reply-To: <491660@nixpkgs.nixlore.dev>
+References: <491660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491595#issuecomment-3938698233
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491660#issuecomment-3938758701
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please adjust the PR title to match the updated `version`.
+Fixed backport in #492765 as per the info above.
