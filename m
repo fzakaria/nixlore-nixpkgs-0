@@ -1,19 +1,28 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.30.3 -> 2.30.6
-Date: Sat, 21 Feb 2026 02:46:20 +0000
-Message-ID: <492626.r3834881741@nixpkgs.nixlore.dev>
-In-Reply-To: <492626@nixpkgs.nixlore.dev>
-References: <492626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.19.12 -> 4.19.13
+Date: Sat, 21 Feb 2026 02:49:30 +0000
+Message-ID: <492648.c3938004428@nixpkgs.nixlore.dev>
+In-Reply-To: <492648@nixpkgs.nixlore.dev>
+References: <492648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492626#pullrequestreview-3834881741
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492648#issuecomment-3938004428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@iedame wants to merge this PR.
 
-LGTM, Thanks for your contribution.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
