@@ -1,35 +1,24 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clonehero: move icon to spec-compliant location
-Date: Sat, 21 Feb 2026 11:37:05 +0000
-Message-ID: <492729.patch.31973e1d6fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <492729@nixpkgs.nixlore.dev>
-References: <492729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: 0.10.27 -> 0.10.30
+Date: Sat, 21 Feb 2026 11:37:58 +0000
+Message-ID: <492730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492729/commits/31973e1d6fbcfdc8766d60cfca3e29dd696a5894
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clonehero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #492720.
 
-diff --git a/pkgs/by-name/cl/clonehero/package.nix b/pkgs/by-name/cl/clonehero/package.nix
-index 8133d140a201..9dcdf42391d4 100644
---- a/pkgs/by-name/cl/clonehero/package.nix
-+++ b/pkgs/by-name/cl/clonehero/package.nix
-@@ -76,10 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm755 clonehero "$out/bin/clonehero"
-     install -Dm644 UnityPlayer.so "$out/libexec/clonehero/UnityPlayer.so"
- 
--    mkdir -p "$out/share/pixmaps"
-+    mkdir -p "$out/share/icons/hicolor/128x128/apps"
-     cp -r clonehero_Data "$out/share/clonehero"
-     ln -s "$out/share/clonehero" "$out/bin/clonehero_Data"
--    ln -s "$out/share/clonehero/Resources/UnityPlayer.png" "$out/share/pixmaps/clonehero.png"
-+    ln -s "$out/share/clonehero/Resources/UnityPlayer.png" "$out/share/icons/hicolor/128x128/apps/clonehero.png"
-     install -Dm644 "$desktopItem/share/applications/clonehero.desktop" "$out/share/applications/clonehero.desktop"
- 
-     mkdir -p "$doc/share/doc/clonehero"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492730
+base-commit: fef5f9900448b65d254ab378d6b107e9dec4dd56
