@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] althttpd: 0-unstable-2025-08-22 -> 0-unstable-2026-01-27
-Date: Sat, 21 Feb 2026 06:03:38 +0000
-Message-ID: <492673.merged.1771653818@nixpkgs.nixlore.dev>
-In-Reply-To: <492673@nixpkgs.nixlore.dev>
-References: <492673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus: 5.34.0 -> 5.35.0
+Date: Sat, 21 Feb 2026 06:06:39 +0000
+Message-ID: <492641.merged.1771653999@nixpkgs.nixlore.dev>
+In-Reply-To: <492641@nixpkgs.nixlore.dev>
+References: <492641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492673
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6068e7f427b02d179f909ace85c5f7559e52fad0.
+Merged into master as 48d1de968f28999d34f108297f73d244fc90d5c3.
