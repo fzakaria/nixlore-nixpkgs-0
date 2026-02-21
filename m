@@ -1,17 +1,28 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] websurfx: cleanup, websurfx: 1.24.47 -> 1.24.48
-Date: Sat, 21 Feb 2026 07:36:10 +0000
-Message-ID: <492663.r3835274275@nixpkgs.nixlore.dev>
-In-Reply-To: <492663@nixpkgs.nixlore.dev>
-References: <492663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbyak: 7.31 -> 7.33.3
+Date: Sat, 21 Feb 2026 07:47:19 +0000
+Message-ID: <492671.c3938398208@nixpkgs.nixlore.dev>
+In-Reply-To: <492671@nixpkgs.nixlore.dev>
+References: <492671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492663#pullrequestreview-3835274275
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492671#issuecomment-3938398208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ryand56 wants to merge this PR.
 
-Thank you for your help!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
