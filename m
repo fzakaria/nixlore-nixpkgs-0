@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copywrite: 0.24.0 -> 0.25.0
-Date: Sat, 21 Feb 2026 23:43:44 +0000
-Message-ID: <492888.patch.5885f5b3bcce@nixpkgs.nixlore.dev>
-In-Reply-To: <492888@nixpkgs.nixlore.dev>
-References: <492888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tinygrad: skip failing test on x86_64-darwin
+Date: Sat, 21 Feb 2026 23:47:36 +0000
+Message-ID: <492886.c3939718767@nixpkgs.nixlore.dev>
+In-Reply-To: <492886@nixpkgs.nixlore.dev>
+References: <492886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492888/commits/5885f5b3bcce40f68d760faee52f9447667773f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492886#issuecomment-3939718767
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copywrite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copywrite/package.nix b/pkgs/by-name/co/copywrite/package.nix
-index 507068a1ac1e..809d3943dba1 100644
---- a/pkgs/by-name/co/copywrite/package.nix
-+++ b/pkgs/by-name/co/copywrite/package.nix
-@@ -9,18 +9,18 @@
- }:
- 
- let
--  commitHash = "be318748da098346a52133c0f7d4a4104a56efc5"; # matches tag release
-+  commitHash = "42a6ce343e0ae13bd2e2c1dabbefafdd362c78a3"; # matches tag release
-   shortCommitHash = builtins.substring 0 7 commitHash;
- in
- buildGoModule (finalAttrs: {
-   pname = "copywrite";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "copywrite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gw5i50fHshyRrSU3/M4HWM/J82HawGXPHHg9nKIRBkQ=";
-+    hash = "sha256-ZIzFDQkqHNyU/ylGtuiDnenfAf1HbriEBvmxFGolH74=";
-   };
- 
-   vendorHash = "sha256-607qlAhrk+1SdrIeE9eYBW3qJKq9i7hEzObvKH66Dfk=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492886`
+Commit: `64ec55768f48f2128dee0ad7af2b0db82ad719f5`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
+- python314Packages.tinygrad
+- python314Packages.tinygrad.dist
