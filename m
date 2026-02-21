@@ -1,27 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cine: init at 1.0.9
-Date: Sat, 21 Feb 2026 12:13:17 +0000
-Message-ID: <492664.rc2836133019@nixpkgs.nixlore.dev>
-In-Reply-To: <492664.patch.0e957e0933ee@nixpkgs.nixlore.dev>
-References: <492664@nixpkgs.nixlore.dev> <492664.patch.0e957e0933ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decent-sampler: move icon to spec-compliant location
+Date: Sat, 21 Feb 2026 12:14:55 +0000
+Message-ID: <492735.c3938692018@nixpkgs.nixlore.dev>
+In-Reply-To: <492735@nixpkgs.nixlore.dev>
+References: <492735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492664#discussion_r2836133019
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492735#issuecomment-3938692018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cine/package.nix b/pkgs/by-name/ci/cine/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  gtk4,
-> +  libadwaita,
-> +  libGL,
-> +  pkg-config,
-> +  python3,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
+@chewblacka wants to merge this PR.
 
-Using `python3Packages.buildPythonApplication` may be better as it handles python hook better. The only difference is putting python dependencies in `dependencies` and set `pyproject = false`. You can take https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/mo/mousam/package.nix#L52 as an example.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
