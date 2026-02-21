@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indilib: 2.1.6 -> 2.1.9; indi-3rdparty: 2.1.6.2 -> 2.1.9
-Date: Fri, 20 Feb 2026 22:36:30 +0000
-Message-ID: <472825.merged.1771626990@nixpkgs.nixlore.dev>
-In-Reply-To: <472825@nixpkgs.nixlore.dev>
-References: <472825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-compare: 20250928 -> 20260214
+Date: Sat, 21 Feb 2026 19:58:31 +0000
+Message-ID: <472600.merged.1771703911@nixpkgs.nixlore.dev>
+In-Reply-To: <472600@nixpkgs.nixlore.dev>
+References: <472600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472825
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472600
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e642b6926edfdee3d21a9f62e987bc263ee8108.
+Merged into master as 397d974ebee2cea57bfa71c3260b079cf8b6bfd1.
