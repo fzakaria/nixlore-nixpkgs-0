@@ -1,25 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
-Date: Sat, 21 Feb 2026 09:13:06 +0000
-Message-ID: <492490.rc2836007884@nixpkgs.nixlore.dev>
-In-Reply-To: <492490.rc2835989618@nixpkgs.nixlore.dev>
-References: <492490@nixpkgs.nixlore.dev> <492490.rc2835989618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblas: 1.8.1 -> 1.8.1-unstable-2025-11-08
+Date: Sat, 21 Feb 2026 09:17:07 +0000
+Message-ID: <492224.c3938498115@nixpkgs.nixlore.dev>
+In-Reply-To: <492224@nixpkgs.nixlore.dev>
+References: <492224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#discussion_r2836007884
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492224#issuecomment-3938498115
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
-> @@ -249,8 +265,9 @@ stdenv.mkDerivation (finalAttrs: {
->      patchShebangs doc/*.py
->      patchShebangs doc/input-filter-h.sh
->  
-> -    # Remove installed-test that runs forever
-> +    # Remove problematic installed-tests
->      sed -i -e "/test-pipewire-alsa-stress/d" pipewire-alsa/tests/meson.build
-> +    sed -i -e "/benchmark-aec/d" spa/tests/meson.build
-
-Its failing for me in vm, and for @c6rg0 too
+I now fixed `python3Packages.ifcopenshell` which was blocking e.g. freecad.
