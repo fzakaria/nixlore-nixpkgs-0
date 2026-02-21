@@ -1,17 +1,27 @@
-From: "vicgeentor" <vicgeentor@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
-Date: Sat, 21 Feb 2026 20:14:34 +0000
-Message-ID: <489388.c3939369409@nixpkgs.nixlore.dev>
-In-Reply-To: <489388@nixpkgs.nixlore.dev>
-References: <489388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stestrCheckHook: init
+Date: Sat, 21 Feb 2026 21:23:51 +0000
+Message-ID: <489221.rc2836663670@nixpkgs.nixlore.dev>
+In-Reply-To: <489221.rc2830418293@nixpkgs.nixlore.dev>
+References: <489221@nixpkgs.nixlore.dev> <489221.rc2830418293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489388#issuecomment-3939369409
-X-GitHub-Login: vicgeentor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489221#discussion_r2836663670
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested everything locally. Building works perfectly and running an actual flow in a library with multiple video files worked! During my first run of `tdarr-node` and `tdarr-server` the flow wouldn't execute. But the second time around everything worked fine, so it is probably not related to this derivation.
+> diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
+> @@ -51,37 +56,73 @@ buildPythonPackage rec {
+> [...]
+> +    "heatclient.tests.unit.test_shell.ShellTestToken.test_stack_create_param_file"
+> +    "heatclient.tests.unit.test_template_utils.TestGetTemplateContents.test_get_template_contents_parse_error"
+> +    "heatclient.tests.unit.test_utils.TestURLFunctions.test_normalise_file_path_to_url_absolute"
+> +    "heatclient.tests.unit.test_shell.ShellTestUserPass.test_stack_create_only_param_file"
+> +    "heatclient.tests.unit.test_template_utils.ShellEnvironmentTest.test_process_environment_file"
+> +    "heatclient.tests.unit.test_shell.ShellTestToken.test_stack_create_only_param_file"
+> +    "heatclient.tests.unit.test_template_utils.ShellEnvironmentTest.test_process_environment_relative_file"
+> +    "heatclient.tests.unit.test_template_utils.ShellEnvironmentTest.test_process_environment_relative_file_up"
 
-Well done and thanks for the hard work! Looking forward to the service module(s) :)!
+Fixed by splitting `disabledTests` and `disabledTestsRegex` :smile:
