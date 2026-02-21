@@ -1,46 +1,213 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mercury: move to by-name
-Date: Sat, 21 Feb 2026 09:58:35 +0000
-Message-ID: <492714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercury: move to by-name
+Date: Sat, 21 Feb 2026 09:58:36 +0000
+Message-ID: <492714.patch.b021b23f9642@nixpkgs.nixlore.dev>
+In-Reply-To: <492714@nixpkgs.nixlore.dev>
+References: <492714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492714/commits/b021b23f9642283d900375b1b8f836f5c9764629
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492714
-base-commit: 054a330ccd5cbb7eeddf571d0552b3534ebfdd41
+ pkgs/by-name/me/mercury/package.nix           | 82 +++++++++++++++++++
+ .../development/compilers/mercury/default.nix | 82 -------------------
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 82 insertions(+), 86 deletions(-)
+ create mode 100644 pkgs/by-name/me/mercury/package.nix
+ delete mode 100644 pkgs/development/compilers/mercury/default.nix
+
+diff --git a/pkgs/by-name/me/mercury/package.nix b/pkgs/by-name/me/mercury/package.nix
+new file mode 100644
+index 000000000000..10a1d8b570c0
+--- /dev/null
++++ b/pkgs/by-name/me/mercury/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gcc,
++  flex,
++  bison,
++  texinfo,
++  openjdk8_headless,
++  erlang,
++  makeWrapper,
++  readline,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mercury";
++  version = "22.01.8";
++
++  src = fetchurl {
++    url = "https://dl.mercurylang.org/release/mercury-srcdist-${version}.tar.gz";
++    sha256 = "sha256-oJfozI7KAVLtlSfByvc+XJyD9q2h0xOiW4D+eQcvutg=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [
++    gcc
++    flex
++    bison
++    texinfo
++    openjdk8_headless
++    erlang
++    readline
++  ];
++
++  patchPhase = ''
++    # Fix calls to programs in /bin
++    for p in uname pwd ; do
++      for f in $(egrep -lr /bin/$p *) ; do
++        sed -i 's@/bin/'$p'@'$p'@g' $f ;
++      done
++    done
++  '';
++
++  preConfigure = ''
++    mkdir -p $out/lib/mercury/cgi-bin ;
++    configureFlags="--enable-deep-profiler=$out/lib/mercury/cgi-bin";
++  '';
++
++  preBuild = ''
++    # Mercury buildsystem does not take -jN directly.
++    makeFlags="PARALLEL=-j$NIX_BUILD_CORES" ;
++  '';
++
++  postInstall = ''
++    # Wrap with compilers for the different targets.
++    for e in $(ls $out/bin) ; do
++      wrapProgram $out/bin/$e \
++        --prefix PATH ":" "${gcc}/bin" \
++        --prefix PATH ":" "${openjdk8_headless}/bin" \
++        --prefix PATH ":" "${erlang}/bin"
++    done
++  '';
++
++  meta = {
++    description = "Pure logic programming language";
++    longDescription = ''
++      Mercury is a logic/functional programming language which combines the
++      clarity and expressiveness of declarative programming with advanced
++      static analysis and error detection features.  Its highly optimized
++      execution algorithm delivers efficiency far in excess of existing logic
++      programming systems, and close to conventional programming systems.
++      Mercury addresses the problems of large-scale program development,
++      allowing modularity, separate compilation, and numerous optimization/time
++      trade-offs.
++    '';
++    homepage = "https://mercurylang.org/";
++    changelog = "https://dl.mercurylang.org/release/release-notes-${version}.html";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ vieta ];
++  };
++}
+diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
+deleted file mode 100644
+index 9e8cd70bc075..000000000000
+--- a/pkgs/development/compilers/mercury/default.nix
++++ /dev/null
+@@ -1,82 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  gcc,
+-  flex,
+-  bison,
+-  texinfo,
+-  jdk_headless,
+-  erlang,
+-  makeWrapper,
+-  readline,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mercury";
+-  version = "22.01.8";
+-
+-  src = fetchurl {
+-    url = "https://dl.mercurylang.org/release/mercury-srcdist-${version}.tar.gz";
+-    sha256 = "sha256-oJfozI7KAVLtlSfByvc+XJyD9q2h0xOiW4D+eQcvutg=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [
+-    gcc
+-    flex
+-    bison
+-    texinfo
+-    jdk_headless
+-    erlang
+-    readline
+-  ];
+-
+-  patchPhase = ''
+-    # Fix calls to programs in /bin
+-    for p in uname pwd ; do
+-      for f in $(egrep -lr /bin/$p *) ; do
+-        sed -i 's@/bin/'$p'@'$p'@g' $f ;
+-      done
+-    done
+-  '';
+-
+-  preConfigure = ''
+-    mkdir -p $out/lib/mercury/cgi-bin ;
+-    configureFlags="--enable-deep-profiler=$out/lib/mercury/cgi-bin";
+-  '';
+-
+-  preBuild = ''
+-    # Mercury buildsystem does not take -jN directly.
+-    makeFlags="PARALLEL=-j$NIX_BUILD_CORES" ;
+-  '';
+-
+-  postInstall = ''
+-    # Wrap with compilers for the different targets.
+-    for e in $(ls $out/bin) ; do
+-      wrapProgram $out/bin/$e \
+-        --prefix PATH ":" "${gcc}/bin" \
+-        --prefix PATH ":" "${jdk_headless}/bin" \
+-        --prefix PATH ":" "${erlang}/bin"
+-    done
+-  '';
+-
+-  meta = {
+-    description = "Pure logic programming language";
+-    longDescription = ''
+-      Mercury is a logic/functional programming language which combines the
+-      clarity and expressiveness of declarative programming with advanced
+-      static analysis and error detection features.  Its highly optimized
+-      execution algorithm delivers efficiency far in excess of existing logic
+-      programming systems, and close to conventional programming systems.
+-      Mercury addresses the problems of large-scale program development,
+-      allowing modularity, separate compilation, and numerous optimization/time
+-      trade-offs.
+-    '';
+-    homepage = "https://mercurylang.org/";
+-    changelog = "https://dl.mercurylang.org/release/release-notes-${version}.html";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ vieta ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1172693508bf..db8615277228 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4580,10 +4580,6 @@ with pkgs;
+     mkLLVMPackages
+     ;
+ 
+-  mercury = callPackage ../development/compilers/mercury {
+-    jdk_headless = openjdk8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-  };
+-
+   mitschemeX11 = mitscheme.override {
+     enableX11 = true;
+   };
