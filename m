@@ -1,28 +1,27 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devede: 4.21.0 -> 4.21.3.1
-Date: Sat, 21 Feb 2026 17:47:39 +0000
-Message-ID: <492536.c3939160214@nixpkgs.nixlore.dev>
-In-Reply-To: <492536@nixpkgs.nixlore.dev>
-References: <492536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: init at 0.4.1b1
+Date: Sat, 21 Feb 2026 18:16:10 +0000
+Message-ID: <492333.rc2836427802@nixpkgs.nixlore.dev>
+In-Reply-To: <492333.rc2835998885@nixpkgs.nixlore.dev>
+References: <492333@nixpkgs.nixlore.dev> <492333.rc2835998885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492536#issuecomment-3939160214
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333#discussion_r2836427802
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/onepassword-sdk/default.nix b/pkgs/development/python-modules/onepassword-sdk/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  # dependencies
+> +  pydantic,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "onepassword-sdk";
+> +  version = "0.4.1b1";
+> +  format = "setuptools";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492536`
-Commit: `2ac0b1ff7b89e30a312a80936cef76fdd218f023`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- devede
-- devede.dist
+It won't work with that. They are using `setup.py`, no `pyproject.toml`.
