@@ -1,46 +1,225 @@
-From: "XiangpengHao" <XiangpengHao@users.noreply.github.com>
+From: "XiangpengHao" <me@xiangpeng.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] probex: init at 0.1.17
-Date: Sat, 21 Feb 2026 04:03:33 +0000
-Message-ID: <492661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] probex: init at 0.1.17
+Date: Sat, 21 Feb 2026 04:03:34 +0000
+Message-ID: <492661.patch.02148bad671d@nixpkgs.nixlore.dev>
+In-Reply-To: <492661@nixpkgs.nixlore.dev>
+References: <492661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492661/commits/02148bad671dc2bce115a0f1ac374418840f60c4
 X-GitHub-Login: XiangpengHao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492661
-base-commit: 8e311a3cfc08077bcecbcda0492c37f1951578d2
+ maintainers/maintainer-list.nix    |   6 +
+ pkgs/by-name/pr/probex/package.nix | 181 +++++++++++++++++++++++++++++
+ 2 files changed, 187 insertions(+)
+ create mode 100644 pkgs/by-name/pr/probex/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a133d8c1901b..90b3827646de 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29098,6 +29098,12 @@
+     github = "peterablehmann";
+     githubId = 36541313;
+   };
++  xiangpenghao = {
++    name = "Xiangpeng Hao";
++    email = "me@xiangpeng.systems";
++    github = "XiangpengHao";
++    githubId = 6504314;
++  };
+   xiangpingjiang = {
+     email = "xiangpingjiang1998@gmail.com";
+     github = "xiangpingjiang";
+diff --git a/pkgs/by-name/pr/probex/package.nix b/pkgs/by-name/pr/probex/package.nix
+new file mode 100644
+index 000000000000..a1bb5a59cdf0
+--- /dev/null
++++ b/pkgs/by-name/pr/probex/package.nix
+@@ -0,0 +1,181 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  rustc,
++  cargo,
++  bpf-linker,
++  dioxus-cli,
++  wasm-bindgen-cli_0_2_108,
++  binaryen,
++  tailwindcss_4,
++  lld,
++  fetchurl,
++}:
++
++let
++  version = "0.1.17";
++
++  src = fetchFromGitHub {
++    owner = "XiangpengHao";
++    repo = "probex";
++    rev = "v${version}";
++    hash = "sha256-yMWnL55jvPMeE6XhepBksujVz33nYJvzHTSChtNdvDw=";
++  };
++
++  cargoVendorHash = "sha256-iRBps3ghGt4IRhPRp2aywwvaFNxa2fQcEAKK72xxbPs=";
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    hash = cargoVendorHash;
++  };
++
++  # daisyUI vendor files
++  daisyui-bundle = fetchurl {
++    url = "https://github.com/saadeghi/daisyui/releases/download/v5.5.14/daisyui.mjs";
++    sha256 = "sha256-ZhCaZQYZiADXoO3UwaAqv3cxiYu87LEiZuonefopRUw=";
++  };
++  daisyui-theme-bundle = fetchurl {
++    url = "https://github.com/saadeghi/daisyui/releases/download/v5.5.14/daisyui-theme.mjs";
++    sha256 = "sha256-PPO2fLQ7eB+ROYnpmK5q2LHIoWUE+EcxYmvjC+gzgSw=";
++  };
++
++  # Phase 1: Build eBPF binary
++  # nixpkgs rustc ships with precompiled BPF targets (since NixOS/nixpkgs#382166),
++  # so no nightly or -Z build-std=core needed.
++  probex-ebpf-binary = stdenv.mkDerivation {
++    pname = "probex-ebpf-binary";
++    inherit version src;
++
++    nativeBuildInputs = [
++      rustc
++      cargo
++      bpf-linker
++    ];
++
++    dontConfigure = true;
++    doCheck = false;
++
++    buildPhase = ''
++      runHook preBuild
++
++      mkdir -p .cargo
++      cat > .cargo/config.toml <<EOF
++      [source.crates-io]
++      replace-with = "vendored-sources"
++
++      [source.vendored-sources]
++      directory = "${cargoDeps}"
++      EOF
++
++      RUSTC_BOOTSTRAP=1 \
++      CARGO_ENCODED_RUSTFLAGS=$'--cfg=bpf_target_arch="x86_64"\x1f-Cdebuginfo=2\x1f-Clink-arg=--btf' \
++        cargo build \
++          --package probex-ebpf \
++          --bins \
++          --release \
++          --target bpfel-unknown-none \
++          --offline
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out
++      cp target/bpfel-unknown-none/release/probex $out/probex
++      runHook postInstall
++    '';
++  };
++
++  # Phase 2: Build viewer assets
++  probex-viewer-assets = stdenv.mkDerivation {
++    pname = "probex-viewer-assets";
++    inherit version src;
++
++    nativeBuildInputs = [
++      rustc
++      cargo
++      bpf-linker
++      dioxus-cli
++      wasm-bindgen-cli_0_2_108
++      binaryen
++      tailwindcss_4
++      lld
++    ];
++
++    dontConfigure = true;
++    doCheck = false;
++
++    buildPhase = ''
++      runHook preBuild
++
++      mkdir -p .cargo
++      cat > .cargo/config.toml <<EOF
++      [source.crates-io]
++      replace-with = "vendored-sources"
++
++      [source.vendored-sources]
++      directory = "${cargoDeps}"
++      EOF
++
++      mkdir -p vendor
++      cp -f ${daisyui-bundle} vendor/daisyui.mjs
++      cp -f ${daisyui-theme-bundle} vendor/daisyui-theme.mjs
++
++      dx bundle --release --platform web -p probex-viewer
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out
++      cp -a target/dx/probex-viewer/release/web/public/. $out/
++      runHook postInstall
++    '';
++  };
++in
++# Phase 3: Build probex binary with pre-built assets
++rustPlatform.buildRustPackage {
++  pname = "probex";
++  inherit version src;
++
++  cargoHash = cargoVendorHash;
++
++  nativeBuildInputs = [ bpf-linker ];
++
++  env = {
++    PROBEX_SKIP_EBPF_BUILD = "1";
++    PROBEX_SKIP_FRONTEND_BUNDLE = "1";
++  };
++
++  postPatch = ''
++    mkdir -p probex/assets/ebpf/x86_64
++    cp ${probex-ebpf-binary}/probex probex/assets/ebpf/x86_64/probex
++
++    rm -rf probex/assets/viewer
++    mkdir -p probex/assets/viewer
++    cp -a ${probex-viewer-assets}/. probex/assets/viewer/
++  '';
++
++  cargoBuildFlags = [
++    "-p"
++    "probex"
++  ];
++
++  doCheck = false;
++
++  meta = {
++    description = "The missing Linux profiler — low-friction, easy to use, works out of the box";
++    homepage = "https://github.com/XiangpengHao/probex";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ xiangpenghao ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "probex";
++  };
++}
