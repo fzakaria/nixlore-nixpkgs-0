@@ -1,47 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] mautrix-signal: 26.01 -> 26.02
-Date: Sat, 21 Feb 2026 14:24:28 +0000
-Message-ID: <492789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsignal-ffi: 0.86.12 -> 0.87.1
+Date: Sat, 21 Feb 2026 14:24:29 +0000
+Message-ID: <492789.patch.c482a4062c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <492789@nixpkgs.nixlore.dev>
+References: <492789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492789/commits/c482a4062c1b428ec73e20706e72af3b9f294d36
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/491150
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 21b2e9e8b989d21007a3c31677f4947c5e2e79e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492789
-base-commit: 83f49b8ee530326033ad9258e066eae2e2644ba7
+ pkgs/by-name/li/libsignal-ffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
+index a9fabb98beb8..7168e427a9f6 100644
+--- a/pkgs/by-name/li/libsignal-ffi/package.nix
++++ b/pkgs/by-name/li/libsignal-ffi/package.nix
+@@ -21,14 +21,14 @@ rustPlatform.buildRustPackage rec {
+   pname = "libsignal-ffi";
+   # must match the version used in mautrix-signal
+   # see https://github.com/mautrix/signal/issues/401
+-  version = "0.86.12";
++  version = "0.87.1";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+     owner = "signalapp";
+     repo = "libsignal";
+     tag = "v${version}";
+-    hash = "sha256-XVq1fvhUF0WqSs1lJRCBRuhOW4idY6Nm21UdX4/6TE8=";
++    hash = "sha256-yr2+yM7RmUQ7mNDMCcaM5cCpudof14JuO5J6D944k0U=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+   env.BORING_BSSL_PATH = "${boringssl-wrapper}";
+   env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+ 
+-  cargoHash = "sha256-vat7vjL9HDY/m7CLUJNpU3NZ79nCVHxLO5tEtaEDBnE=";
++  cargoHash = "sha256-rqxp+RZuuT+nFudNeCgA8g04C9KT1Qi59K4b2avL5u4=";
+ 
+   cargoBuildFlags = [
+     "-p"
