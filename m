@@ -1,37 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.standardwebhooks: 1.0.0 -> 1.0.1
-Date: Sat, 21 Feb 2026 17:46:19 +0000
-Message-ID: <492827.patch.c63a36f4007f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.standardwebhooks: migrate to finalAttrs
+Date: Sat, 21 Feb 2026 17:46:20 +0000
+Message-ID: <492827.patch.9241e4f210ab@nixpkgs.nixlore.dev>
 In-Reply-To: <492827@nixpkgs.nixlore.dev>
 References: <492827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492827/commits/c63a36f4007fb1631d021e0b9fde4808be8979dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492827/commits/9241e4f210ab9360a221a3fb8e96f4b8542417b5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/standardwebhooks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/standardwebhooks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/standardwebhooks/default.nix b/pkgs/development/python-modules/standardwebhooks/default.nix
-index 889fd1dc7548..2cdc15003009 100644
+index 2cdc15003009..d2d248a51d7c 100644
 --- a/pkgs/development/python-modules/standardwebhooks/default.nix
 +++ b/pkgs/development/python-modules/standardwebhooks/default.nix
-@@ -14,12 +14,12 @@
+@@ -12,13 +12,13 @@
+   types-python-dateutil,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "standardwebhooks";
--  version = "1.0.0";
-+  version = "1.0.1";
+   version = "1.0.1";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2UuZwNzqhBVuA62tlPjboy1UVMxo4S7CyCQFG1W7Z/8=";
-+    hash = "sha256-tVe7LksWraF5pRfsD+bL7FrPl2xWGZIr8pxFf4mkUb0=";
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-tVe7LksWraF5pRfsD+bL7FrPl2xWGZIr8pxFf4mkUb0=";
    };
  
-   build-system = [ setuptools ];
+@@ -43,4 +43,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
