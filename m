@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.6.0 -> 0.6.1
-Date: Sat, 21 Feb 2026 19:15:25 +0000
-Message-ID: <492839.r3835824364@nixpkgs.nixlore.dev>
-In-Reply-To: <492839@nixpkgs.nixlore.dev>
-References: <492839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: fix bug where SSH_ASKPASS is an empty string instead of unset
+Date: Sat, 21 Feb 2026 19:19:58 +0000
+Message-ID: <492840.closed.1771701598@nixpkgs.nixlore.dev>
+In-Reply-To: <492840@nixpkgs.nixlore.dev>
+References: <492840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492839#pullrequestreview-3835824364
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Closed without merging.
