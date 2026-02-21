@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2026-02-19
-Date: Sat, 21 Feb 2026 12:42:38 +0000
-Message-ID: <492330.merged.1771677758@nixpkgs.nixlore.dev>
-In-Reply-To: <492330@nixpkgs.nixlore.dev>
-References: <492330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blocky: allow socket db connection
+Date: Sat, 21 Feb 2026 13:27:04 +0000
+Message-ID: <492411.c3938777834@nixpkgs.nixlore.dev>
+In-Reply-To: <492411@nixpkgs.nixlore.dev>
+References: <492411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492330
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492411#issuecomment-3938777834
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f13028085392b49d49a266e9f5fc5b1bde78487c.
+What makes you think this is LLM written? I do not know the module very well and just wanted to add the option to connect to a socket with as little changes as possible while not allowing it by default. And you are right, just modifying the service is probably the easiest solution, didn't think about that at the time. Feel free to close the pr if you think that is the best way forward.
