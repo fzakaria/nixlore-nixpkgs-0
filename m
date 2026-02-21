@@ -1,99 +1,28 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] anytype: 0.53.1 -> 0.54.2
-Date: Sat, 21 Feb 2026 17:14:33 +0000
-Message-ID: <492818.c3939111770@nixpkgs.nixlore.dev>
-In-Reply-To: <492818@nixpkgs.nixlore.dev>
-References: <492818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 145.0.3800.58 -> 145.0.3800.70
+Date: Sat, 21 Feb 2026 17:19:08 +0000
+Message-ID: <492811.c3939118570@nixpkgs.nixlore.dev>
+In-Reply-To: <492811@nixpkgs.nixlore.dev>
+References: <492811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492818#issuecomment-3939111770
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492811#issuecomment-3939118570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iedame wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 492818`
-Commit: [`b80cdd0e6228e64d83b9de5aedf94316843178fa`](https://github.com/NixOS/nixpkgs/commit/b80cdd0e6228e64d83b9de5aedf94316843178fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b80cdd0e6228e64d83b9de5aedf94316843178fa..pull/492818/head))
-Merge: [`6a01ed7a3b3a1877947cbdac5fe4d2f8295a780c`](https://github.com/NixOS/nixpkgs/commit/6a01ed7a3b3a1877947cbdac5fe4d2f8295a780c)
-
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/22260772051
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- anytype
-- anytype-heart
-
----
-
-Error logs: `x86_64-linux`
-
-anytype-heart
-<pre>go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
-go: downloading lukechampine.com/blake3 v1.4.1
-go: downloading github.com/mailru/easyjson v0.7.7
-go: downloading github.com/go-playground/locales v0.14.1
-go: downloading github.com/go-logr/logr v1.4.3
-go: downloading go.opentelemetry.io/otel/metric v1.38.0
-go: downloading github.com/polydawn/refmt v0.89.0
-go: downloading github.com/josharian/intern v1.0.0
-go: downloading github.com/go-logr/stdr v1.2.2
-go: downloading go.opentelemetry.io/auto/sdk v1.2.1
-# github.com/anyproto/anytype-heart/cmd/grpcserver
-/nix/store/qpblhiv8rdnw45j0ghbbswcckcgsa6i0-go-1.25.6/share/go/pkg/tool/linux_amd64/link: running g++ failed: exit status 1
-/nix/store/x45d95acx6rybkb5cidrxxffval9k2pg-gcc-wrapper-14.3.0/bin/g++ -m64 -o $WORK/b001/exe/a.out -Wl,--export-dynamic-symbol=_cgo_panic -Wl,--export-dynamic-symbol=_cgo_topofstack -Wl,--export-dynamic-symbol=authorizerTrampoline -Wl,--export-dynamic-symbol=callbackTrampoline -Wl,--export-dynamic-symbol=commitHookTrampoline -Wl,--export-dynamic-symbol=compareTrampoline -Wl,--export-dynamic-symbol=crosscall2 -Wl,--export-dynamic-symbol=doneTrampoline -Wl,--export-dynamic-symbol=preUpdateHookTrampoline -Wl,--export-dynamic-symbol=rollbackHookTrampoline -Wl,--export-dynamic-symbol=secp256k1GoPanicError -Wl,--export-dynamic-symbol=secp256k1GoPanicIllegal -Wl,--export-dynamic-symbol=stepTrampoline -Wl,--export-dynamic-symbol=updateHookTrampoline -Wl,--compress-debug-sections=zlib /build/go-link-2235294372/go.o /build/go-link-2235294372/000000.o /build/go-link-2235294372/000001.o /build/go-link-2235294372/000002.o /build/go-link-2235294372/000003.o /build/go-link-2235294372/000004.o /build/go-link-2235294372/000005.o /build/go-link-2235294372/000006.o /build/go-link-2235294372/000007.o /build/go-link-2235294372/000008.o /build/go-link-2235294372/000009.o /build/go-link-2235294372/000010.o /build/go-link-2235294372/000011.o /build/go-link-2235294372/000012.o /build/go-link-2235294372/000013.o /build/go-link-2235294372/000014.o /build/go-link-2235294372/000015.o /build/go-link-2235294372/000016.o /build/go-link-2235294372/000017.o /build/go-link-2235294372/000018.o /build/go-link-2235294372/000019.o /build/go-link-2235294372/000020.o /build/go-link-2235294372/000021.o /build/go-link-2235294372/000022.o /build/go-link-2235294372/000023.o /build/go-link-2235294372/000024.o /build/go-link-2235294372/000025.o /build/go-link-2235294372/000026.o /build/go-link-2235294372/000027.o /build/go-link-2235294372/000028.o /build/go-link-2235294372/000029.o /build/go-link-2235294372/000030.o /build/go-link-2235294372/000031.o /build/go-link-2235294372/000032.o /build/go-link-2235294372/000033.o /build/go-link-2235294372/000034.o /build/go-link-2235294372/000035.o /build/go-link-2235294372/000036.o /build/go-link-2235294372/000037.o /build/go-link-2235294372/000038.o /build/go-link-2235294372/000039.o /build/go-link-2235294372/000040.o /build/go-link-2235294372/000041.o /build/go-link-2235294372/000042.o /build/go-link-2235294372/000043.o /build/go-link-2235294372/000044.o /build/go-link-2235294372/000045.o /build/go-link-2235294372/000046.o /build/go-link-2235294372/000047.o /build/go-link-2235294372/000048.o /build/go-link-2235294372/000049.o /build/go-link-2235294372/000050.o /build/go-link-2235294372/000051.o /build/go-link-2235294372/000052.o /build/go-link-2235294372/000053.o /build/go-link-2235294372/000054.o /build/go-link-2235294372/000055.o /build/go-link-2235294372/000056.o /build/go-link-2235294372/000057.o /build/go-link-2235294372/000058.o /build/go-link-2235294372/000059.o /build/go-link-2235294372/000060.o /build/go-link-2235294372/000061.o /build/go-link-2235294372/000062.o /build/go-link-2235294372/000063.o /build/go-link-2235294372/000064.o /build/go-link-2235294372/000065.o /build/go-link-2235294372/000066.o /build/go-link-2235294372/000067.o /build/go-link-2235294372/000068.o /build/go-link-2235294372/000069.o /build/go-link-2235294372/000070.o /build/go-link-2235294372/000071.o /build/go-link-2235294372/000072.o /build/go-link-2235294372/000073.o /build/go-link-2235294372/000074.o /build/go-link-2235294372/000075.o /build/go-link-2235294372/000076.o /build/go-link-2235294372/000077.o /build/go-link-2235294372/000078.o /build/go-link-2235294372/000079.o /build/go-link-2235294372/000080.o /build/go-link-2235294372/000081.o /build/go-link-2235294372/000082.o /build/go-link-2235294372/000083.o /build/go-link-2235294372/000084.o /build/go-link-2235294372/000085.o /build/go-link-2235294372/000086.o /build/go-link-2235294372/000087.o /build/go-link-2235294372/000088.o /build/go-link-2235294372/000089.o /build/go-link-2235294372/000090.o /build/go-link-2235294372/000091.o /build/go-link-2235294372/000092.o /build/go-link-2235294372/000093.o /build/go-link-2235294372/000094.o /build/go-link-2235294372/000095.o /build/go-link-2235294372/000096.o /build/go-link-2235294372/000097.o /build/go-link-2235294372/000098.o /build/go-link-2235294372/000099.o /build/go-link-2235294372/000100.o /build/go-link-2235294372/000101.o /build/go-link-2235294372/000102.o /build/go-link-2235294372/000103.o /build/go-link-2235294372/000104.o /build/go-link-2235294372/000105.o /build/go-link-2235294372/000106.o /build/go-link-2235294372/000107.o /build/go-link-2235294372/000108.o /build/go-link-2235294372/000109.o /build/go-link-2235294372/000110.o /build/go-link-2235294372/000111.o /build/go-link-2235294372/000112.o /build/go-link-2235294372/000113.o /build/go-link-2235294372/000114.o /build/go-link-2235294372/000115.o /build/go-link-2235294372/000116.o /build/go-link-2235294372/000117.o /build/go-link-2235294372/000118.o /build/go-link-2235294372/000119.o /build/go-link-2235294372/000120.o /build/go-link-2235294372/000121.o /build/go-link-2235294372/000122.o /build/go-link-2235294372/000123.o /build/go-link-2235294372/000124.o /build/go-link-2235294372/000125.o /build/go-link-2235294372/000126.o /build/go-link-2235294372/000127.o /build/go-link-2235294372/000128.o /build/go-link-2235294372/000129.o /build/go-link-2235294372/000130.o /build/go-link-2235294372/000131.o /build/go-link-2235294372/000132.o /build/go-link-2235294372/000133.o /build/go-link-2235294372/000134.o /build/go-link-2235294372/000135.o /build/go-link-2235294372/000136.o /build/go-link-2235294372/000137.o /build/go-link-2235294372/000138.o /build/go-link-2235294372/000139.o /build/go-link-2235294372/000140.o /build/go-link-2235294372/000141.o /build/go-link-2235294372/000142.o /build/go-link-2235294372/000143.o /build/go-link-2235294372/000144.o /build/go-link-2235294372/000145.o /build/go-link-2235294372/000146.o /build/go-link-2235294372/000147.o /build/go-link-2235294372/000148.o /build/go-link-2235294372/000149.o /build/go-link-2235294372/000150.o /build/go-link-2235294372/000151.o /build/go-link-2235294372/000152.o /build/go-link-2235294372/000153.o /build/go-link-2235294372/000154.o /build/go-link-2235294372/000155.o /build/go-link-2235294372/000156.o /build/go-link-2235294372/000157.o /build/go-link-2235294372/000158.o /build/go-link-2235294372/000159.o /build/go-link-2235294372/000160.o /build/go-link-2235294372/000161.o /build/go-link-2235294372/000162.o /build/go-link-2235294372/000163.o /build/go-link-2235294372/000164.o /build/go-link-2235294372/000165.o /build/go-link-2235294372/000166.o /build/go-link-2235294372/000167.o /build/go-link-2235294372/000168.o /build/go-link-2235294372/000169.o /build/go-link-2235294372/000170.o /build/go-link-2235294372/000171.o /build/go-link-2235294372/000172.o /build/go-link-2235294372/000173.o /build/go-link-2235294372/000174.o /build/go-link-2235294372/000175.o /build/go-link-2235294372/000176.o /build/go-link-2235294372/000177.o /build/go-link-2235294372/000178.o /build/go-link-2235294372/000179.o /build/go-link-2235294372/000180.o /build/go-link-2235294372/000181.o /build/go-link-2235294372/000182.o /build/go-link-2235294372/000183.o -O2 -g -lresolv -O2 -g -lpthread -O2 -g -O2 -g -L/build/source/pkg/lib/localstore/ftsearch/../../../../deps/libs/linux-amd64-musl -Wl,--allow-multiple-definition -ltantivy_go -lm -O2 -g -O2 -g -lm -O2 -g -Wl,--allow-multiple-definition -ltantivy_go -lm -O2 -g -ldl -O2 -g -O2 -g -no-pie
-/nix/store/z1nv854kk451zqzhj7x8x5siypjwq5ws-binutils-2.44/bin/ld: /build/go-link-2235294372/000159.o: in function `_cgo_61aa72a28536_Cfunc_context_search_fast_field&#x27;:
-/tmp/go-build/cgo-gcc-prolog:64:(.text+0x3c): undefined reference to `context_search_fast_field&#x27;
-/nix/store/z1nv854kk451zqzhj7x8x5siypjwq5ws-binutils-2.44/bin/ld: /build/go-link-2235294372/000159.o: in function `_cgo_61aa72a28536_Cfunc_context_search_fast_field_json&#x27;:
-/tmp/go-build/cgo-gcc-prolog:89:(.text+0xa6): undefined reference to `context_search_fast_field_json&#x27;
-/nix/store/z1nv854kk451zqzhj7x8x5siypjwq5ws-binutils-2.44/bin/ld: /build/go-link-2235294372/000159.o: in function `_cgo_61aa72a28536_Cfunc_fast_field_values_free&#x27;:
-/tmp/go-build/cgo-gcc-prolog:105:(.text+0xe8): undefined reference to `fast_field_values_free&#x27;
-collect2: error: ld returned 1 exit status</pre>
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- anytype
-- anytype-heart
-
----
-
-Error logs: `aarch64-linux`
-
-anytype-heart
-<pre>go: downloading lukechampine.com/blake3 v1.4.1
-go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
-go: downloading github.com/go-playground/locales v0.14.1
-go: downloading github.com/mailru/easyjson v0.7.7
-go: downloading github.com/go-logr/logr v1.4.3
-go: downloading go.opentelemetry.io/otel/metric v1.38.0
-go: downloading github.com/polydawn/refmt v0.89.0
-go: downloading github.com/go-logr/stdr v1.2.2
-go: downloading go.opentelemetry.io/auto/sdk v1.2.1
-go: downloading github.com/josharian/intern v1.0.0
-# github.com/anyproto/anytype-heart/cmd/grpcserver
-/nix/store/dk01rz68d5hfqwlw3hbx4ndlmxhqmkpl-go-1.25.6/share/go/pkg/tool/linux_arm64/link: running g++ failed: exit status 1
-/nix/store/90dbyj20vchd0glhaqwcq1cjm3kvqxpg-gcc-wrapper-14.3.0/bin/g++ -o $WORK/b001/exe/a.out -Wl,--export-dynamic-symbol=_cgo_panic -Wl,--export-dynamic-symbol=_cgo_topofstack -Wl,--export-dynamic-symbol=authorizerTrampoline -Wl,--export-dynamic-symbol=callbackTrampoline -Wl,--export-dynamic-symbol=commitHookTrampoline -Wl,--export-dynamic-symbol=compareTrampoline -Wl,--export-dynamic-symbol=crosscall2 -Wl,--export-dynamic-symbol=doneTrampoline -Wl,--export-dynamic-symbol=preUpdateHookTrampoline -Wl,--export-dynamic-symbol=rollbackHookTrampoline -Wl,--export-dynamic-symbol=secp256k1GoPanicError -Wl,--export-dynamic-symbol=secp256k1GoPanicIllegal -Wl,--export-dynamic-symbol=stepTrampoline -Wl,--export-dynamic-symbol=updateHookTrampoline -Wl,--compress-debug-sections=zlib /build/go-link-1697994153/go.o /build/go-link-1697994153/000000.o /build/go-link-1697994153/000001.o /build/go-link-1697994153/000002.o /build/go-link-1697994153/000003.o /build/go-link-1697994153/000004.o /build/go-link-1697994153/000005.o /build/go-link-1697994153/000006.o /build/go-link-1697994153/000007.o /build/go-link-1697994153/000008.o /build/go-link-1697994153/000009.o /build/go-link-1697994153/000010.o /build/go-link-1697994153/000011.o /build/go-link-1697994153/000012.o /build/go-link-1697994153/000013.o /build/go-link-1697994153/000014.o /build/go-link-1697994153/000015.o /build/go-link-1697994153/000016.o /build/go-link-1697994153/000017.o /build/go-link-1697994153/000018.o /build/go-link-1697994153/000019.o /build/go-link-1697994153/000020.o /build/go-link-1697994153/000021.o /build/go-link-1697994153/000022.o /build/go-link-1697994153/000023.o /build/go-link-1697994153/000024.o /build/go-link-1697994153/000025.o /build/go-link-1697994153/000026.o /build/go-link-1697994153/000027.o /build/go-link-1697994153/000028.o /build/go-link-1697994153/000029.o /build/go-link-1697994153/000030.o /build/go-link-1697994153/000031.o /build/go-link-1697994153/000032.o /build/go-link-1697994153/000033.o /build/go-link-1697994153/000034.o /build/go-link-1697994153/000035.o /build/go-link-1697994153/000036.o /build/go-link-1697994153/000037.o /build/go-link-1697994153/000038.o /build/go-link-1697994153/000039.o /build/go-link-1697994153/000040.o /build/go-link-1697994153/000041.o /build/go-link-1697994153/000042.o /build/go-link-1697994153/000043.o /build/go-link-1697994153/000044.o /build/go-link-1697994153/000045.o /build/go-link-1697994153/000046.o /build/go-link-1697994153/000047.o /build/go-link-1697994153/000048.o /build/go-link-1697994153/000049.o /build/go-link-1697994153/000050.o /build/go-link-1697994153/000051.o /build/go-link-1697994153/000052.o /build/go-link-1697994153/000053.o /build/go-link-1697994153/000054.o /build/go-link-1697994153/000055.o /build/go-link-1697994153/000056.o /build/go-link-1697994153/000057.o /build/go-link-1697994153/000058.o /build/go-link-1697994153/000059.o /build/go-link-1697994153/000060.o /build/go-link-1697994153/000061.o /build/go-link-1697994153/000062.o /build/go-link-1697994153/000063.o /build/go-link-1697994153/000064.o /build/go-link-1697994153/000065.o /build/go-link-1697994153/000066.o /build/go-link-1697994153/000067.o /build/go-link-1697994153/000068.o /build/go-link-1697994153/000069.o /build/go-link-1697994153/000070.o /build/go-link-1697994153/000071.o /build/go-link-1697994153/000072.o /build/go-link-1697994153/000073.o /build/go-link-1697994153/000074.o /build/go-link-1697994153/000075.o /build/go-link-1697994153/000076.o /build/go-link-1697994153/000077.o /build/go-link-1697994153/000078.o /build/go-link-1697994153/000079.o /build/go-link-1697994153/000080.o /build/go-link-1697994153/000081.o /build/go-link-1697994153/000082.o /build/go-link-1697994153/000083.o /build/go-link-1697994153/000084.o /build/go-link-1697994153/000085.o /build/go-link-1697994153/000086.o /build/go-link-1697994153/000087.o /build/go-link-1697994153/000088.o /build/go-link-1697994153/000089.o /build/go-link-1697994153/000090.o /build/go-link-1697994153/000091.o /build/go-link-1697994153/000092.o /build/go-link-1697994153/000093.o /build/go-link-1697994153/000094.o /build/go-link-1697994153/000095.o /build/go-link-1697994153/000096.o /build/go-link-1697994153/000097.o /build/go-link-1697994153/000098.o /build/go-link-1697994153/000099.o /build/go-link-1697994153/000100.o /build/go-link-1697994153/000101.o /build/go-link-1697994153/000102.o /build/go-link-1697994153/000103.o /build/go-link-1697994153/000104.o /build/go-link-1697994153/000105.o /build/go-link-1697994153/000106.o /build/go-link-1697994153/000107.o /build/go-link-1697994153/000108.o /build/go-link-1697994153/000109.o /build/go-link-1697994153/000110.o /build/go-link-1697994153/000111.o /build/go-link-1697994153/000112.o /build/go-link-1697994153/000113.o /build/go-link-1697994153/000114.o /build/go-link-1697994153/000115.o /build/go-link-1697994153/000116.o /build/go-link-1697994153/000117.o /build/go-link-1697994153/000118.o /build/go-link-1697994153/000119.o /build/go-link-1697994153/000120.o /build/go-link-1697994153/000121.o /build/go-link-1697994153/000122.o /build/go-link-1697994153/000123.o /build/go-link-1697994153/000124.o /build/go-link-1697994153/000125.o /build/go-link-1697994153/000126.o /build/go-link-1697994153/000127.o /build/go-link-1697994153/000128.o /build/go-link-1697994153/000129.o /build/go-link-1697994153/000130.o /build/go-link-1697994153/000131.o /build/go-link-1697994153/000132.o /build/go-link-1697994153/000133.o /build/go-link-1697994153/000134.o /build/go-link-1697994153/000135.o /build/go-link-1697994153/000136.o /build/go-link-1697994153/000137.o /build/go-link-1697994153/000138.o /build/go-link-1697994153/000139.o /build/go-link-1697994153/000140.o /build/go-link-1697994153/000141.o /build/go-link-1697994153/000142.o /build/go-link-1697994153/000143.o /build/go-link-1697994153/000144.o /build/go-link-1697994153/000145.o /build/go-link-1697994153/000146.o /build/go-link-1697994153/000147.o /build/go-link-1697994153/000148.o /build/go-link-1697994153/000149.o /build/go-link-1697994153/000150.o /build/go-link-1697994153/000151.o /build/go-link-1697994153/000152.o /build/go-link-1697994153/000153.o /build/go-link-1697994153/000154.o /build/go-link-1697994153/000155.o /build/go-link-1697994153/000156.o /build/go-link-1697994153/000157.o /build/go-link-1697994153/000158.o /build/go-link-1697994153/000159.o /build/go-link-1697994153/000160.o /build/go-link-1697994153/000161.o /build/go-link-1697994153/000162.o /build/go-link-1697994153/000163.o /build/go-link-1697994153/000164.o /build/go-link-1697994153/000165.o /build/go-link-1697994153/000166.o /build/go-link-1697994153/000167.o /build/go-link-1697994153/000168.o /build/go-link-1697994153/000169.o /build/go-link-1697994153/000170.o /build/go-link-1697994153/000171.o /build/go-link-1697994153/000172.o /build/go-link-1697994153/000173.o /build/go-link-1697994153/000174.o /build/go-link-1697994153/000175.o /build/go-link-1697994153/000176.o /build/go-link-1697994153/000177.o /build/go-link-1697994153/000178.o /build/go-link-1697994153/000179.o /build/go-link-1697994153/000180.o /build/go-link-1697994153/000181.o /build/go-link-1697994153/000182.o /build/go-link-1697994153/000183.o -O2 -g -lresolv -O2 -g -lpthread -O2 -g -O2 -g -L/build/source/pkg/lib/localstore/ftsearch/../../../../deps/libs/linux-arm64-musl -Wl,--allow-multiple-definition -ltantivy_go -lm -O2 -g -O2 -g -lm -O2 -g -Wl,--allow-multiple-definition -ltantivy_go -lm -O2 -g -ldl -O2 -g -O2 -g -no-pie
-/nix/store/7hw1g0jcz3pwpysfi2k84az6xd57gf8j-binutils-2.44/bin/ld: /build/go-link-1697994153/000159.o: in function `_cgo_61aa72a28536_Cfunc_context_search_fast_field&#x27;:
-/tmp/go-build/cgo-gcc-prolog:64:(.text+0x3c): undefined reference to `context_search_fast_field&#x27;
-/nix/store/7hw1g0jcz3pwpysfi2k84az6xd57gf8j-binutils-2.44/bin/ld: /build/go-link-1697994153/000159.o: in function `_cgo_61aa72a28536_Cfunc_context_search_fast_field_json&#x27;:
-/tmp/go-build/cgo-gcc-prolog:89:(.text+0xcc): undefined reference to `context_search_fast_field_json&#x27;
-/nix/store/7hw1g0jcz3pwpysfi2k84az6xd57gf8j-binutils-2.44/bin/ld: /build/go-link-1697994153/000159.o: in function `_cgo_61aa72a28536_Cfunc_fast_field_values_free&#x27;:
-/tmp/go-build/cgo-gcc-prolog:105:(.text+0x130): undefined reference to `fast_field_values_free&#x27;
-collect2: error: ld returned 1 exit status</pre>
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
