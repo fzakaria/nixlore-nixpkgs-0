@@ -1,27 +1,52 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages_13_1: init at 13.1.1
-Date: Sat, 21 Feb 2026 09:08:46 +0000
-Message-ID: <486717.rc2836005102@nixpkgs.nixlore.dev>
-In-Reply-To: <486717.rc2835949163@nixpkgs.nixlore.dev>
-References: <486717@nixpkgs.nixlore.dev> <486717.rc2835949163@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 10:12:42 +0000
+Message-ID: <486717.c3938554284@nixpkgs.nixlore.dev>
+In-Reply-To: <486717@nixpkgs.nixlore.dev>
+References: <486717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486717#discussion_r2836005102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486717#issuecomment-3938554284
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2201,13 +2201,14 @@ with pkgs;
-> [...]
->      ;
->  
->    cudaPackages_12 = cudaPackages_12_8;
->  
->    cudaPackages_13 = cudaPackages_13_0;
->  
-> -  cudaPackages = recurseIntoAttrs cudaPackages_12;
-> +  cudaPackages = recurseIntoAttrs cudaPackages_13_1;
+## `nixpkgs-review` result
 
-Yes definitely. Removed it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486717 --package cudaPackages_13_1.tests.redists-unpacked --package cudaPackages_13_1.tests.redists-installed --package cudaPackages_13_1.cudatoolkit`
+Commit: `2017d6d515f8a7b289fe06d3a880a7ec588c3900`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cudaPackages_13_1.cudatoolkit
+- cudaPackages_13_1.tests.redists-installed
+- cudaPackages_13_1.tests.redists-unpacked
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cudaPackages_13_1.cudatoolkit
+- cudaPackages_13_1.tests.redists-installed
+- cudaPackages_13_1.tests.redists-unpacked
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cudaPackages_13_1.tests.redists-unpacked
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cudaPackages_13_1.tests.redists-unpacked
