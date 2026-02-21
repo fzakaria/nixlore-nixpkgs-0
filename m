@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: 4.0rc3 -> 4.0.1
-Date: Sat, 21 Feb 2026 20:24:06 +0000
-Message-ID: <492788.merged.1771705446@nixpkgs.nixlore.dev>
-In-Reply-To: <492788@nixpkgs.nixlore.dev>
-References: <492788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] winbox4: 4.0rc3 -> 4.0.1
+Date: Sat, 21 Feb 2026 20:24:44 +0000
+Message-ID: <492857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492788
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09762fc0041e6c8706f49b8820be78f4fcfe9796.
+Bot-based backport to `release-25.11`, triggered by a label in #492788.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492857
+base-commit: b1da36de21a11b57149202561f747cba84132028
