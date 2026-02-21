@@ -1,13 +1,13 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Leha44581" <Leha44581@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cubyz: init at 0.4.2
-Date: Sat, 21 Feb 2026 18:20:09 +0000
-Message-ID: <455683.rc2836431036@nixpkgs.nixlore.dev>
-In-Reply-To: <455683.rc2835181769@nixpkgs.nixlore.dev>
-References: <455683@nixpkgs.nixlore.dev> <455683.rc2835181769@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 18:20:57 +0000
+Message-ID: <455683.rc2836431777@nixpkgs.nixlore.dev>
+In-Reply-To: <455683.rc2835161116@nixpkgs.nixlore.dev>
+References: <455683@nixpkgs.nixlore.dev> <455683.rc2835161116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2836431036
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2836431777
+X-GitHub-Login: Leha44581
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cu/cubyz/package.nix b/pkgs/by-name/cu/cubyz/package.nix
 > @@ -0,0 +1,145 @@
 > [...]
-> +    wrapProgram $out/bin/Cubyz \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
-> +      --prefix VK_LAYER_PATH : "${vulkan-validation-layers}/share/vulkan/explicit_layer.d" \
-> +      --run "
-> +        mkdir -p \$HOME/.config/cubyz/logs
-> +        mkdir -p \$HOME/.config/cubyz/assets
-> +        cd \$HOME/.config/cubyz
-> +        [ ! -d \$HOME/.config/cubyz/assets/cubyz ] && cp -pr $out/assets/cubyz \$HOME/.config/cubyz/assets/
+> +    owner = "PixelGuys";
+> +    repo = "Cubyz-Assets";
+> +    rev = "e4bc38baffdeb9912280eefeebb7d40e8e95fa3f";
+> +    hash = "sha256-uPHH5hWcw/HJ/AiXK+FsvQLycvTBJ1LIsnGOzF/KXlk=";
+> +  };
+> +
+> +  postPatch = ''
+> +    ln -s ${callPackage ./deps.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
 
-In my opinion we should prioritize stability of updates over ease of modding.
+Can't reproduce
