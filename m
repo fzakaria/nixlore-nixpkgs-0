@@ -1,17 +1,32 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
-Date: Sat, 21 Feb 2026 02:32:07 +0000
-Message-ID: <489510.r3834843429@nixpkgs.nixlore.dev>
-In-Reply-To: <489510@nixpkgs.nixlore.dev>
-References: <489510@nixpkgs.nixlore.dev>
+Subject: Re: lemurs: `lemurs` + `labwc` cannot login
+Date: Sat, 21 Feb 2026 05:25:00 +0000
+Message-ID: <489407.c3938202363@nixpkgs.nixlore.dev>
+In-Reply-To: <489407@nixpkgs.nixlore.dev>
+References: <489407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#pullrequestreview-3834843429
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489407#issuecomment-3938202363
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Although not like archlinux, lemurs + labwc is zero config, seems done by logind.
 
-As written the test suite is not running. You should include `pytestCheckHook` in `nativeBuildInputs`.
+When under nixos, the missing piece is user with group `seat`.
+
+```nix
+users = {
+  users = {
+    reproduce = {
+      extraGroups = [
+        # `ps -ef | grep seat`
+        # `services.seatd.group`
+        # https://wiki.archlinux.org/title/Labwc
+        "seat"
+      ];
+    };
+  };
+};
+```
