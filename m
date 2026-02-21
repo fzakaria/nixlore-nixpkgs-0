@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-plugin-blurredwallpaper: 3.5.0 -> 3.5.1
-Date: Sat, 21 Feb 2026 12:12:58 +0000
-Message-ID: <492743.patch.939350b0c297@nixpkgs.nixlore.dev>
-In-Reply-To: <492743@nixpkgs.nixlore.dev>
-References: <492743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: init at 1.0.9
+Date: Sat, 21 Feb 2026 12:13:17 +0000
+Message-ID: <492664.rc2836133019@nixpkgs.nixlore.dev>
+In-Reply-To: <492664.patch.0e957e0933ee@nixpkgs.nixlore.dev>
+References: <492664@nixpkgs.nixlore.dev> <492664.patch.0e957e0933ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492743/commits/939350b0c29766eb4b32ce0bda4b8f1bdc2baeab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492664#discussion_r2836133019
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasma-plugin-blurredwallpaper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ci/cine/package.nix b/pkgs/by-name/ci/cine/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  gtk4,
+> +  libadwaita,
+> +  libGL,
+> +  pkg-config,
+> +  python3,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/pkgs/by-name/pl/plasma-plugin-blurredwallpaper/package.nix b/pkgs/by-name/pl/plasma-plugin-blurredwallpaper/package.nix
-index 54b057a9e45f..cff991ada664 100644
---- a/pkgs/by-name/pl/plasma-plugin-blurredwallpaper/package.nix
-+++ b/pkgs/by-name/pl/plasma-plugin-blurredwallpaper/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plasma-plugin-blurredwallpaper";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "bouteillerAlan";
-     repo = "blurredwallpaper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xnO1C3jPkrooD7WUcclDrQp+iRXgOS4BRLB1tAdJRYk=";
-+    hash = "sha256-T0fE0Jqw3lIbGCK6kteU1pv1clzU8mMmrJr/UN5e0hg=";
-   };
- 
-   installPhase = ''
+Using `python3Packages.buildPythonApplication` may be better as it handles python hook better. The only difference is putting python dependencies in `dependencies` and set `pyproject = false`. You can take https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/mo/mousam/package.nix#L52 as an example.
