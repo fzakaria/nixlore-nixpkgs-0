@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.404 -> 1.4.415
-Date: Sat, 21 Feb 2026 09:19:31 +0000
-Message-ID: <492699.c3938500397@nixpkgs.nixlore.dev>
-In-Reply-To: <492699@nixpkgs.nixlore.dev>
-References: <492699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.17 -> 0.0.18
+Date: Sat, 21 Feb 2026 09:21:12 +0000
+Message-ID: <492602.merged.1771665672@nixpkgs.nixlore.dev>
+In-Reply-To: <492602@nixpkgs.nixlore.dev>
+References: <492602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492699#issuecomment-3938500397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492602
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jaredmontoya is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 9e27abb1580166f49a3b2f11b539a7c91c770eff.
