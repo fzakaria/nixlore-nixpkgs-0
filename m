@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.119.1 -> 3.121
-Date: Sat, 21 Feb 2026 00:19:47 +0000
-Message-ID: <492429.c3937745132@nixpkgs.nixlore.dev>
-In-Reply-To: <492429@nixpkgs.nixlore.dev>
-References: <492429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: 2.6.1 -> 3.0.4
+Date: Sat, 21 Feb 2026 00:45:21 +0000
+Message-ID: <492466.c3937798654@nixpkgs.nixlore.dev>
+In-Reply-To: <492466@nixpkgs.nixlore.dev>
+References: <492466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492429#issuecomment-3937745132
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492466#issuecomment-3937798654
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-25.11
-git worktree add -d .worktree/backport-492429-to-staging-25.11 origin/staging-25.11
-cd .worktree/backport-492429-to-staging-25.11
-git switch --create backport-492429-to-staging-25.11
-git cherry-pick -x b972c9e279446bfb4efa7326ef8a2096f856498e
-```
+I want to merge this, but most likely surrealdb needs a proper migration path or at least something in the release notes
