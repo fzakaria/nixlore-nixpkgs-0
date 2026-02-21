@@ -1,35 +1,19 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autossh-ng: init: autossh without autossh
-Date: Sat, 21 Feb 2026 19:54:52 +0000
-Message-ID: <490769.c3939330399@nixpkgs.nixlore.dev>
-In-Reply-To: <490769@nixpkgs.nixlore.dev>
-References: <490769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested src directories
+Date: Sat, 21 Feb 2026 20:23:54 +0000
+Message-ID: <490861.r3835937788@nixpkgs.nixlore.dev>
+In-Reply-To: <490861@nixpkgs.nixlore.dev>
+References: <490861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490769#issuecomment-3939330399
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490861#pullrequestreview-3835937788
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've modified my version of the module to have this `ExecStart`:
+Approved.
 
-- It adds the two suggested options,
-- Splits it across multiple lines for readability, and
-- Moves the `extraArguments` to before the `destination` because that's what the man page says and I have vague memories of this being required in some cases.
+Huh, I thought `filterSource` had the same problem with chroot stores / the installer tests that filesets had; but given that the commit introducing the use of `filterSource` was written to fix the problem with the installer tests, I guess that's wrong and `filterSource` is actually fine: f6652684cc6f7f193d297cd444e0995fbd0372e3
 
-```
-            ExecStart = ''
-              ${pkgs.openssh}/bin/ssh \
-                -o "UserKnownHostsFile /dev/null" \
-                -o "StrictHostKeyChecking no" \
-                -o "ServerAliveInterval 30" \
-                -o "ServerAliveCountMax 3" \
-                -o "ExitOnForwardFailure yes" \
-                -N \
-                ${s.extraArguments} \
-                ${s.destination}
-            '';
-```
-
-This seems to work, but I haven't done any real stress testing.  I'll report back in a few days on how solid this is.
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
