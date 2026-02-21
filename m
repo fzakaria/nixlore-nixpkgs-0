@@ -1,30 +1,21 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godsvg: init at 1.0-alpha14
-Date: Sat, 21 Feb 2026 05:36:04 +0000
-Message-ID: <455707.rc2835858952@nixpkgs.nixlore.dev>
-In-Reply-To: <455707.patch.7472c4fcf6f3@nixpkgs.nixlore.dev>
-References: <455707@nixpkgs.nixlore.dev> <455707.patch.7472c4fcf6f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treefmt: init typos check
+Date: Sat, 21 Feb 2026 10:20:19 +0000
+Message-ID: <455924.c3938562910@nixpkgs.nixlore.dev>
+In-Reply-To: <455924@nixpkgs.nixlore.dev>
+References: <455924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455707#discussion_r2835858952
-X-GitHub-Login: CodeF53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455924#issuecomment-3938562910
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/godsvg/package.nix b/pkgs/by-name/go/godsvg/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  buildPhase =
-> +    let
-> +      # https://github.com/MewPurPur/GodSVG/blob/main/export_presets.cfg
-> +      preset =
-> +        {
-> +          "x86_64-linux" = "Linux";
-> +        }
-> +        .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+I'm leaning towards the direction of @SigmaSquadron.
+Let's enable typo checking where it matters most first. 
+That is documentation. Smallest subset being .md files.
 
-I wanna see if we can get a person with macos from the nix matrix to see if we can add mac here
-```diff
-+           "aarch64-darwin" = "macOS";
-```
+We can extend that later to options and doc-comments, which also lands in documentation.
+
+On the devX part there should be a good way to execute our linters locally.
