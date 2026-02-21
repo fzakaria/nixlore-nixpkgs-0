@@ -1,55 +1,72 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/52] nixos/roundcube: fix missing pspell dictionaries during setup
-Date: Sat, 21 Feb 2026 14:28:00 +0000
-Message-ID: <492790.patch.2696c545741a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/52] reversal-icon-theme: fix options to reflect upstream updates
+Date: Sat, 21 Feb 2026 14:28:01 +0000
+Message-ID: <492790.patch.9bfeff3f4e89@nixpkgs.nixlore.dev>
 In-Reply-To: <492790@nixpkgs.nixlore.dev>
 References: <492790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/2696c545741ae5f6d09fe69f93f1ef6c9144ab2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/9bfeff3f4e8935d958043a6dbc3a7ab141128fbc
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the ASPELL_CONF is set for phpfpm-roundcube, it is missing from
-the roundcube-setup service, making setup throw a warning.
-This commit ensures the environment variables are aligned between the
-two.
+- `collorVariants` does not use a dash at the beginning anymore
+- new color variant: `lightblue`
+- `allColorvariants` has been removed
+- to install all color variants, use the color variant `all`
 ---
- nixos/modules/services/mail/roundcube.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../re/reversal-icon-theme/package.nix        | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index b979cdd657ba..fe1eacafebbd 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -10,6 +10,10 @@ let
-   localDB = cfg.database.host == "localhost";
-   user = cfg.database.username;
-   phpWithPspell = pkgs.php83.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
-+
-+  env = {
-+    ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
-+  };
+diff --git a/pkgs/by-name/re/reversal-icon-theme/package.nix b/pkgs/by-name/re/reversal-icon-theme/package.nix
+index 489910d2f1d0..6d0d52b413f0 100644
+--- a/pkgs/by-name/re/reversal-icon-theme/package.nix
++++ b/pkgs/by-name/re/reversal-icon-theme/package.nix
+@@ -8,7 +8,6 @@
+   hicolor-icon-theme,
+   numix-icon-theme-circle,
+   gitUpdater,
+-  allColorVariants ? false,
+   colorVariants ? [ ],
+ }:
+ 
+@@ -17,16 +16,18 @@ let
  in
- {
-   options.services.roundcube = {
-@@ -263,7 +267,7 @@ in
-         "catch_workers_output" = true;
-       };
-       phpPackage = phpWithPspell;
--      phpEnv.ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
-+      phpEnv = env;
-     };
-     systemd.services.phpfpm-roundcube.after = [ "roundcube-setup.service" ];
+ lib.checkListOfEnum "${pname}: color variants"
+   [
+-    "-blue"
+-    "-red"
+-    "-pink"
+-    "-purple"
+-    "-green"
+-    "-orange"
+-    "-brown"
+-    "-grey"
+-    "-black"
+-    "-cyan"
++    "black"
++    "blue"
++    "brown"
++    "cyan"
++    "green"
++    "grey"
++    "lightblue"
++    "orange"
++    "pink"
++    "purple"
++    "red"
++    "all"
+   ]
+   colorVariants
  
-@@ -282,6 +286,8 @@ in
-         after = [ "network-online.target" ];
-         wantedBy = [ "multi-user.target" ];
+@@ -73,7 +74,7 @@ lib.checkListOfEnum "${pname}: color variants"
+       mkdir -p $out/share/icons
  
-+        environment = env;
-+
-         path = [
-           (if localDB then config.services.postgresql.package else pkgs.postgresql)
-         ];
+       name= ./install.sh \
+-        ${if allColorVariants then "-a" else toString colorVariants} \
++        -t ${toString colorVariants} \
+         -d $out/share/icons
+ 
+       rm $out/share/icons/*/{AUTHORS,COPYING}
