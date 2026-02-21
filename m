@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talm: 0.22.1 -> 0.22.3
-Date: Sat, 21 Feb 2026 12:57:43 +0000
-Message-ID: <492763.patch.7347f7a67234@nixpkgs.nixlore.dev>
-In-Reply-To: <492763@nixpkgs.nixlore.dev>
-References: <492763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsda-launcher: move icon to spec-compliant location
+Date: Sat, 21 Feb 2026 13:02:08 +0000
+Message-ID: <492741.c3938747120@nixpkgs.nixlore.dev>
+In-Reply-To: <492741@nixpkgs.nixlore.dev>
+References: <492741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492763/commits/7347f7a67234c6d91e5dd4a013d846ec2a61da05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492741#issuecomment-3938747120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Gliczy wants to merge this PR.
 
-diff --git a/pkgs/by-name/ta/talm/package.nix b/pkgs/by-name/ta/talm/package.nix
-index 41d05681738e..b144626690dd 100644
---- a/pkgs/by-name/ta/talm/package.nix
-+++ b/pkgs/by-name/ta/talm/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talm";
--  version = "0.22.1";
-+  version = "0.22.3";
- 
-   src = fetchFromGitHub {
-     owner = "cozystack";
-     repo = "talm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I3rSpFCNMoA5tAp3WVLM6Ae7Vo8m+9px9fg7Fgw0/oA=";
-+    hash = "sha256-/veCnApXSX5ubfOb2g8MkLtN5Ejt7hdINwuHX/0JUYA=";
-   };
- 
-   vendorHash = "sha256-jDp1WVETDbCtSq+v0BrIiTqoR2cnmI7JXdy5ydnt5wA=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gliczy is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
