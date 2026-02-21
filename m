@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.environs: 14.5.0 -> 14.6.0
-Date: Sat, 21 Feb 2026 08:55:56 +0000
-Message-ID: <492371.r3835406984@nixpkgs.nixlore.dev>
-In-Reply-To: <492371@nixpkgs.nixlore.dev>
-References: <492371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: init at 0.4.1b1
+Date: Sat, 21 Feb 2026 08:58:22 +0000
+Message-ID: <492333.rc2835998774@nixpkgs.nixlore.dev>
+In-Reply-To: <492333.patch.2b2f3872caaf@nixpkgs.nixlore.dev>
+References: <492333@nixpkgs.nixlore.dev> <492333.patch.2b2f3872caaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492371#pullrequestreview-3835406984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333#discussion_r2835998774
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/onepassword-sdk/default.nix b/pkgs/development/python-modules/onepassword-sdk/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  # build-system
+> +  setuptools,
+> +
+> +  # dependencies
+> +  pydantic,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
