@@ -1,27 +1,29 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cine: init at 1.0.9
-Date: Sat, 21 Feb 2026 12:47:49 +0000
-Message-ID: <492664.rc2836155491@nixpkgs.nixlore.dev>
-In-Reply-To: <492664.rc2836130249@nixpkgs.nixlore.dev>
-References: <492664@nixpkgs.nixlore.dev> <492664.rc2836130249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.0.0
+Date: Sat, 21 Feb 2026 12:48:26 +0000
+Message-ID: <492567.rc2836155836@nixpkgs.nixlore.dev>
+In-Reply-To: <492567.rc2835940704@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev> <492567.rc2835940704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492664#discussion_r2836155491
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2836155836
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cine/package.nix b/pkgs/by-name/ci/cine/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/kde/misc/kraft/default.nix b/pkgs/kde/misc/kraft/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  preFixup = ''
-> +    makeWrapperArgs+=(
-> +      "''${gappsWrapperArgs[@]}"
-> +    )
+> +    plasma5support
+> +    kcontacts
+> +    ktexttemplate
+> +    akonadi
+> +    akonadi-contacts
+> +  ];
 > +
-> +    wrapProgram $out/bin/cine \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL ]} \
-> +      ''${makeWrapperArgs[@]}
+> +  meta = {
 
-I think I fixed it now, since it's using buildPythonApplication now the hooks should be working, right? I think I originally misunderstood what makeWrapperArgs was for
+Added mainProgram and myself as the maintainer. 
+
+I think there should be no team as this is not strictly a kde project? I'm not sure, I'm new here.
