@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxlint: 1.47.0 -> 1.49.0
-Date: Sat, 21 Feb 2026 23:05:42 +0000
-Message-ID: <492882.patch.a06afc9a3b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <492882@nixpkgs.nixlore.dev>
-References: <492882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic: 0.10.3 -> 0.11.0
+Date: Sat, 21 Feb 2026 23:05:46 +0000
+Message-ID: <492665.rc2836789714@nixpkgs.nixlore.dev>
+In-Reply-To: <492665.patch.5a747bdfd9f4@nixpkgs.nixlore.dev>
+References: <492665@nixpkgs.nixlore.dev> <492665.patch.5a747bdfd9f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492882/commits/a06afc9a3b4ca1f3e32197478d05b57a439d92dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492665#discussion_r2836789714
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxlint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
+> @@ -5,22 +5,26 @@
+> [...]
+>  
+> -  cargoHash = "sha256-RIkOyx1paYKeytNPAcD402hBQi36gys+6lMnmoR24L8=";
+> +  cargoHash = "sha256-4yiWIlibYldr3qny0KRRIHBqHCx6R9gDiiheGkJrwEY=";
+>  
+> -  nativeBuildInputs = [ installShellFiles ];
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +    tzdata
 
-diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index 1bb10aef2fca..70420fa35fba 100644
---- a/pkgs/by-name/ox/oxlint/package.nix
-+++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxlint";
--  version = "1.47.0";
-+  version = "1.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxc-project";
-     repo = "oxc";
-     tag = "oxlint_v${finalAttrs.version}";
--    hash = "sha256-fzM+sVCQmZkBfMbD/Ko6R2zwosgOe0xJWBgOKbJ26uY=";
-+    hash = "sha256-E5LR3l1cYfg+cc8RspIloJkEEzr7bjesQ3r3KJtLJPc=";
-   };
- 
--  cargoHash = "sha256-e5DqyFqK/imxEkRchycpDZp+7B1lXdsYJLzVNzzQ7Kw=";
-+  cargoHash = "sha256-FF+Ju/pYMc/Af8u9qnP+vPxYAgvgCyZd6aEmChnU5kQ=";
- 
-   nativeBuildInputs = [
-     cmake
+`nativeCheckInputs`?
