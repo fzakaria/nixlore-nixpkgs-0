@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Acconut" <Acconut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroic{,-unwrapped}: 2.19.1 -> 2.20.0; gogdl: 1.2.0 -> 1.2.1; heroic-unwrapped.legendary: 0.20.39 -> 0.20.41
-Date: Sat, 21 Feb 2026 13:06:35 +0000
-Message-ID: <492615.c3938752909@nixpkgs.nixlore.dev>
-In-Reply-To: <492615@nixpkgs.nixlore.dev>
-References: <492615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tusd: 2.8.0 -> 2.9.1
+Date: Sat, 21 Feb 2026 13:06:55 +0000
+Message-ID: <492759.r3835541350@nixpkgs.nixlore.dev>
+In-Reply-To: <492759@nixpkgs.nixlore.dev>
+References: <492759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492615#issuecomment-3938752909
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492759#pullrequestreview-3835541350
+X-GitHub-Login: Acconut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed the recommended changes
+Approved.
+
+Reviewed-by: Acconut <Acconut@users.noreply.github.com>
