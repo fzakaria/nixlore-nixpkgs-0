@@ -1,47 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miller: 6.16.0 -> 6.17.0
-Date: Sat, 21 Feb 2026 19:40:07 +0000
-Message-ID: <492849.patch.5a3fbe28e10b@nixpkgs.nixlore.dev>
-In-Reply-To: <492849@nixpkgs.nixlore.dev>
-References: <492849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witr: 0.2.7 -> 0.3.0
+Date: Sat, 21 Feb 2026 19:44:20 +0000
+Message-ID: <492834.c3939313915@nixpkgs.nixlore.dev>
+In-Reply-To: <492834@nixpkgs.nixlore.dev>
+References: <492834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492849/commits/5a3fbe28e10b409c5be2addec5ed5a68aa95d696
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492834#issuecomment-3939313915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miller/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thegu5 wants to merge this PR.
 
-diff --git a/pkgs/by-name/mi/miller/package.nix b/pkgs/by-name/mi/miller/package.nix
-index 1ff496d18ad2..256ed560c8e2 100644
---- a/pkgs/by-name/mi/miller/package.nix
-+++ b/pkgs/by-name/mi/miller/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "miller";
--  version = "6.16.0";
-+  version = "6.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "johnkerl";
-     repo = "miller";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-WQn0vynf+eNbPHuPI2J5CA9R3ptAShPMErJQ/W3UybQ=";
-+    sha256 = "sha256-a147/0w+e+y4zCDs9/NGmtVK8rp//5I+QAsDBzj/sRg=";
-   };
- 
-   outputs = [
-@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
-     "man"
-   ];
- 
--  vendorHash = "sha256-pBl0WfgXgMlUFzIDL7vgTkh9OXoetyRSf769UcVW+uQ=";
-+  vendorHash = "sha256-6BStDF95QXk55m2QujCqxoE0nciP7blyN/fFCHaTy6I=";
- 
-   postInstall = ''
-     mkdir -p $man/share/man/man1
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thegu5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thegu5 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
