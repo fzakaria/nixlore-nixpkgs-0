@@ -1,48 +1,38 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "linuxissuper" <m+nix@linuxistcool.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt-panel-profiles: 1.3 -> 1.4.1
-Date: Sat, 21 Feb 2026 12:11:04 +0000
-Message-ID: <492742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt-panel-profiles: 1.3 -> 1.4.1
+Date: Sat, 21 Feb 2026 12:11:05 +0000
+Message-ID: <492742.patch.5630068314c3@nixpkgs.nixlore.dev>
+In-Reply-To: <492742@nixpkgs.nixlore.dev>
+References: <492742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492742/commits/5630068314c3e68badba45645fd3662973efa09b
 X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/MrReplikant/lxqt-panel-profiles/compare/v1.3...v1.4.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492742
-base-commit: 27e297b7b345fb371054b9f02e1fc04e002f5df1
+ pkgs/by-name/lx/lxqt-panel-profiles/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lx/lxqt-panel-profiles/package.nix b/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
+index 0d1e2e73693e..932bd03b5fee 100644
+--- a/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
++++ b/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lxqt-panel-profiles";
+-  version = "1.3";
++  version = "1.4.1";
+ 
+   src = fetchFromCodeberg {
+     owner = "MrReplikant";
+     repo = "lxqt-panel-profiles";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mI/Rg3YeK64R3cCn+xz4+CHZldGteZ4Id4h/YUcreW4=";
++    hash = "sha256-JDDscKjRbqQXinEwlrwYNwzzuLm9aokNAu8sZY7hGQk=";
+   };
+ 
+   postPatch = ''
