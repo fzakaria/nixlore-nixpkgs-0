@@ -1,31 +1,48 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] decent-sampler: move icon to spec-compliant location
-Date: Sat, 21 Feb 2026 11:54:01 +0000
-Message-ID: <492735.patch.1fb80a21c216@nixpkgs.nixlore.dev>
-In-Reply-To: <492735@nixpkgs.nixlore.dev>
-References: <492735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dirbuster: move icon to spec-compliant location
+Date: Sat, 21 Feb 2026 11:57:36 +0000
+Message-ID: <492736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492735/commits/1fb80a21c216d8ada2128e9c33fa1f8e6c504975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492736
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/decent-sampler/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Related to #428824.
 
-diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
-index 3e64e464b76f..65ebfdb138b0 100644
---- a/pkgs/by-name/de/decent-sampler/package.nix
-+++ b/pkgs/by-name/de/decent-sampler/package.nix
-@@ -56,7 +56,7 @@ let
-       install -Dm755 DecentSampler $out/bin/decent-sampler
-       install -Dm755 DecentSampler.so -t $out/lib/vst
-       install -d "$out/lib/vst3" && cp -r "DecentSampler.vst3" $out/lib/vst3
--      install -Dm444 ${icon} $out/share/pixmaps/decent-sampler.png
-+      install -Dm444 ${icon} $out/share/icons/hicolor/512x512/apps/decent-sampler.png
- 
-       runHook postInstall
-     '';
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492736
+base-commit: 27e297b7b345fb371054b9f02e1fc04e002f5df1
