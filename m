@@ -1,51 +1,27 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.2.9 -> 2026.2.17
-Date: Sat, 21 Feb 2026 16:27:01 +0000
-Message-ID: <492747.c3939051050@nixpkgs.nixlore.dev>
-In-Reply-To: <492747@nixpkgs.nixlore.dev>
-References: <492747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kara: 0.8.0 -> 0.8.0-unstable-2026-02-20
+Date: Sat, 21 Feb 2026 16:27:08 +0000
+Message-ID: <492805.rc2836333991@nixpkgs.nixlore.dev>
+In-Reply-To: <492805.rc2836286489@nixpkgs.nixlore.dev>
+References: <492805@nixpkgs.nixlore.dev> <492805.rc2836286489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492747#issuecomment-3939051050
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492805#discussion_r2836333991
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ka/kara/package.nix b/pkgs/by-name/ka/kara/package.nix
+> @@ -7,22 +7,41 @@
+> [...]
+> -    hash = "sha256-gdYwgHNnkvayd7GK9H8AZHeKL589hU6MN9DXiUkSU3A=";
+> +    rev = "2c9f7926d2da41324e9f56355be314a5c76fe022";
+> +    hash = "sha256-SqFEtz4X9ZbzA4hEgHLDIqhQE0kuB6ht5i1gyFeEHyM=";
+>    };
+>  
+> -  installPhase = ''
+> -    runHook preInstall
+> +  nativeBuildInputs = with pkgs; [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 492747`
-Commit: [`e4d3ea2349bf038216cbbb30439f6ad94ab54d7d`](https://github.com/NixOS/nixpkgs/commit/e4d3ea2349bf038216cbbb30439f6ad94ab54d7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4d3ea2349bf038216cbbb30439f6ad94ab54d7d..pull/492747/head))
-Merge: [`a21a2a66594c2f78022a7990417fc4e17587410e`](https://github.com/NixOS/nixpkgs/commit/a21a2a66594c2f78022a7990417fc4e17587410e)
-
-Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/22259177400
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- mise
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mise
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- mise
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- mise
+Seems to build right for me on x86_64-linux and aarch64-linux, so I think you've got it. I can't test since I don't use Plasma or Kara, but the build process at least looks right.
