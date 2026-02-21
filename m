@@ -1,48 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpuinfo: 0-unstable-2026-01-30 -> 0-unstable-2026-02-18
-Date: Sat, 21 Feb 2026 22:54:21 +0000
-Message-ID: <492879.patch.d893e58c2fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <492879@nixpkgs.nixlore.dev>
-References: <492879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reaper: add pancaek as maintainer
+Date: Sat, 21 Feb 2026 22:55:08 +0000
+Message-ID: <492880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492879/commits/d893e58c2fb65164677aa6ba3b2d63ac8c804a39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492880
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpuinfo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I'm already answering questions about reaper, may as well add myself as maintainer so it's easier to help with it.
 
-diff --git a/pkgs/by-name/cp/cpuinfo/package.nix b/pkgs/by-name/cp/cpuinfo/package.nix
-index 0a63e3d0f801..38eea3929d42 100644
---- a/pkgs/by-name/cp/cpuinfo/package.nix
-+++ b/pkgs/by-name/cp/cpuinfo/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpuinfo";
--  version = "0-unstable-2026-01-30";
-+  version = "0-unstable-2026-02-18";
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "cpuinfo";
--    rev = "84818a41e074779dbb00521a4731d3e14160ff15";
--    hash = "sha256-eXrfeFK0ADKAYoy/vESv7nQnH0oGpeZKlX8XEqPQspo=";
-+    rev = "7364b490b5f78d58efe23ea76e74210fd6c3c76f";
-+    hash = "sha256-lB6e5zcw5UiwTOf+a+B35apXP5t1bxI6yOMiEeFwIwY=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "cpu-info";
-     maintainers = with lib.maintainers; [ pawelchcki ];
-     pkgConfigModules = [ "libcpuinfo" ];
--    # https://github.com/pytorch/cpuinfo/blob/84818a41e074779dbb00521a4731d3e14160ff15/CMakeLists.txt#L98
-+    # https://github.com/pytorch/cpuinfo/blob/7364b490b5f78d58efe23ea76e74210fd6c3c76f/CMakeLists.txt#L98
-     platforms = lib.platforms.x86 ++ lib.platforms.aarch ++ lib.platforms.riscv;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492880
+base-commit: a92d3ec4e393cf453d3d1d1699fd5790bbecae1e
