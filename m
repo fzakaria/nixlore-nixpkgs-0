@@ -1,15 +1,24 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgx-psw: 2.25 -> 2.27; sgx-azure-dcap-client: 1.12.3 -> 1.13.0-pre0; nixos/aesmd: unbreak; sgx-sdk: drop
-Date: Sat, 21 Feb 2026 15:08:00 +0000
-Message-ID: <489368.c3938931353@nixpkgs.nixlore.dev>
-In-Reply-To: <489368@nixpkgs.nixlore.dev>
-References: <489368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.flet: fix build
+Date: Sat, 21 Feb 2026 15:43:56 +0000
+Message-ID: <489062.rc2836292981@nixpkgs.nixlore.dev>
+In-Reply-To: <489062.patch.d6f5353ebdff@nixpkgs.nixlore.dev>
+References: <489062@nixpkgs.nixlore.dev> <489062.patch.d6f5353ebdff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489368#issuecomment-3938931353
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489062#discussion_r2836292981
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @haraldh are you still using SGX at all? any chance you could give this a test real quick? Thanks!
+> diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+> @@ -28,9 +34,15 @@ buildPythonPackage rec {
+>  
+>    sourceRoot = "${src.name}/sdk/python/packages/flet";
+>  
+> -  build-system = [ poetry-core ];
+> +  build-system = [
+> +    poetry-core
+
+```suggestion
