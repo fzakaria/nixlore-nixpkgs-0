@@ -1,21 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: Add crucial packages to the standard shell environment
-Date: Sat, 21 Feb 2026 09:37:06 +0000
-Message-ID: <489519.c3938516997@nixpkgs.nixlore.dev>
-In-Reply-To: <489519@nixpkgs.nixlore.dev>
-References: <489519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgx-psw: 2.25 -> 2.27; sgx-azure-dcap-client: 1.12.3 -> 1.13.0-pre0; nixos/aesmd: unbreak; sgx-sdk: drop
+Date: Sat, 21 Feb 2026 12:14:19 +0000
+Message-ID: <489368.r3835516855@nixpkgs.nixlore.dev>
+In-Reply-To: <489368@nixpkgs.nixlore.dev>
+References: <489368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489519#issuecomment-3938516997
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489368#pullrequestreview-3835516855
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ready to approve ? (I really would like to use bazel 8 without having to maintain local patches to my nixpkgs :) ).
+Approved.
 
-I think after that (if you're interested) we should start discussing how we can make the bazel world more pleasant to use 
-  * On Nix, e.g. easy ways to inject dependencies if needed) and
-  * Upstream bazel : generally make it less hermeticity-leaky
-  
-(e.g. I want to carve out some time to get Nix as a CI platform that is used for BCR https://github.com/bazelbuild/continuous-integration/issues/2460 )
+LGTM but I have no experience with running this so I'd prefer to have a second opinion before merging.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
