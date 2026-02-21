@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.5.0-2.26080.10 -> 5.5.0-2.26117.2
-Date: Sat, 21 Feb 2026 15:17:28 +0000
-Message-ID: <492659.c3938943988@nixpkgs.nixlore.dev>
-In-Reply-To: <492659@nixpkgs.nixlore.dev>
-References: <492659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_codex_0.92.0_=E2=86=92_0.104.0?=
+Date: Sat, 21 Feb 2026 15:18:31 +0000
+Message-ID: <492781.c3938945268@nixpkgs.nixlore.dev>
+In-Reply-To: <492781@nixpkgs.nixlore.dev>
+References: <492781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492659#issuecomment-3938943988
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492781#issuecomment-3938945268
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+See #491863
