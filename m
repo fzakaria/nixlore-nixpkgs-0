@@ -1,15 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ismay-tue" <ismay-tue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tusd: 2.8.0 -> 2.9.1
-Date: Sat, 21 Feb 2026 16:36:40 +0000
-Message-ID: <492759.merged.1771691800@nixpkgs.nixlore.dev>
-In-Reply-To: <492759@nixpkgs.nixlore.dev>
-References: <492759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kara: 0.8.0 -> 0.8.0-unstable-2026-02-20
+Date: Sat, 21 Feb 2026 16:40:03 +0000
+Message-ID: <492805.rc2836344288@nixpkgs.nixlore.dev>
+In-Reply-To: <492805.rc2836286489@nixpkgs.nixlore.dev>
+References: <492805@nixpkgs.nixlore.dev> <492805.rc2836286489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492759
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492805#discussion_r2836344288
+X-GitHub-Login: ismay-tue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 523280f139322d52aba0d04ffbb3a4226badc62d.
+> diff --git a/pkgs/by-name/ka/kara/package.nix b/pkgs/by-name/ka/kara/package.nix
+> @@ -7,22 +7,41 @@
+> [...]
+> -    hash = "sha256-gdYwgHNnkvayd7GK9H8AZHeKL589hU6MN9DXiUkSU3A=";
+> +    rev = "2c9f7926d2da41324e9f56355be314a5c76fe022";
+> +    hash = "sha256-SqFEtz4X9ZbzA4hEgHLDIqhQE0kuB6ht5i1gyFeEHyM=";
+>    };
+>  
+> -  installPhase = ''
+> -    runHook preInstall
+> +  nativeBuildInputs = with pkgs; [
+
+Nice. I've tested it locally, the plugin itself works for me without issue for this commit with plasma 6.6. The linked issue also has several confirmations that the fix works, after this comment: https://github.com/dhruv8sh/kara/issues/41#issuecomment-3931926818
