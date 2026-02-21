@@ -1,19 +1,23 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.elegoo_printer: 2.6.4 -> 2.7.3
-Date: Sat, 21 Feb 2026 02:32:15 +0000
-Message-ID: <491897.r3834856673@nixpkgs.nixlore.dev>
-In-Reply-To: <491897@nixpkgs.nixlore.dev>
-References: <491897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] signal-desktop: add darwin support
+Date: Sat, 21 Feb 2026 02:32:57 +0000
+Message-ID: <491588.rc2835718775@nixpkgs.nixlore.dev>
+In-Reply-To: <491588.rc2835055196@nixpkgs.nixlore.dev>
+References: <491588@nixpkgs.nixlore.dev> <491588.rc2835055196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491897#pullrequestreview-3834856673
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#discussion_r2835718775
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -134,6 +140,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      # https://github.com/signalapp/Signal-Desktop/issues/7667
+>      substituteInPlace ts/util/version.std.ts \
+>        --replace-fail 'isAdhoc(version)' 'true'
+> +  ''
+> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-Tested and working on my end, but most of the new features are for a printer (CC2) that I don't have.
-
-Reviewed-by: typedrat <typedrat@users.noreply.github.com>
+We can; it seems to be working just fine on Linux.
