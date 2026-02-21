@@ -1,18 +1,22 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Add missing options to `systemd.network.links.<name>.linkConfig` type checker
-Date: Sat, 21 Feb 2026 20:28:56 +0000
-Message-ID: <492859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.{shellingham,git-dummy}: cleanup
+Date: Sat, 21 Feb 2026 20:29:31 +0000
+Message-ID: <492860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492859
-X-GitHub-Login: waltmck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492860
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds over 40 missing options to the `systemd.network.links.<name>.linkConfig` type checker, pulled from [here](https://www.freedesktop.org/software/systemd/man/latest/systemd.link.html). Additionally expands the range of `ReceiveQueues` and `TransmitQueues`, since my NIC supports up to 8184.
+## Things done
 
-I suspect that manually keeping these up to date will not be sustainable in the long term. Therefore, I would propose adding an option `systemd.network.disableTypeChecking` which would act as an escape hatch for those who want to use uncommon options which aren't specifically supported on NixOS. I will submit a second PR if I can figure out a reasonably nice way of implementing this.
+- **python3Packages.shellingham: cleanup**
+- **python3Packages.shellingham: fix for darwin by patching the absolute path to procps**
+- **python3Packages.dummy: cleanup**
+
+---
 
 - Built on platform:
   - [ ] x86_64-linux
@@ -44,5 +48,5 @@ I suspect that manually keeping these up to date will not be sustainable in the 
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492859
-base-commit: 700336cd138156d8164f1889b278ff57db98b42e
+GitHub: https://github.com/NixOS/nixpkgs/pull/492860
+base-commit: 7a8506a82f144b916a35a0a79125f2d4d1f20352
