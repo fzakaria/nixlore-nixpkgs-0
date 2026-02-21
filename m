@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-02-06 -> 0-unstable-2026-02-20
-Date: Sat, 21 Feb 2026 14:44:32 +0000
-Message-ID: <492725.merged.1771685072@nixpkgs.nixlore.dev>
-In-Reply-To: <492725@nixpkgs.nixlore.dev>
-References: <492725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.18 -> 2.0.3
+Date: Sat, 21 Feb 2026 14:44:47 +0000
+Message-ID: <492761.rc2836244731@nixpkgs.nixlore.dev>
+In-Reply-To: <492761.rc2836215916@nixpkgs.nixlore.dev>
+References: <492761@nixpkgs.nixlore.dev> <492761.rc2836215916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492761#discussion_r2836244731
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87c01348b3180d2974b0b8837517b89ba38005fa.
+> diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
+> @@ -83,12 +84,17 @@ stdenv.mkDerivation {
+> [...]
+> +    # Remove AppImage runner, users are not supposed to use it - `pcloud` binary
+> +    # itself is the correct entrypoint
+>      rm app/AppRun
+>  
+> -    # Adjust directory structure, so that the `.desktop` etc. files are
+> -    # properly detected
+> +    # Remove random stuff that causes patchelf to complain about missing deps
+> +    # (that are not, in fact, missing, because those files don't executed in the
+
+whoopsie, right! fixed
