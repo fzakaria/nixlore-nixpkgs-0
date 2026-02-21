@@ -1,15 +1,15 @@
-From: "haraldh" <haraldh@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgx-psw: 2.25 -> 2.27; sgx-azure-dcap-client: 1.12.3 -> 1.13.0-pre0; nixos/aesmd: unbreak; sgx-sdk: drop
-Date: Sat, 21 Feb 2026 17:32:21 +0000
-Message-ID: <489368.c3939141452@nixpkgs.nixlore.dev>
-In-Reply-To: <489368@nixpkgs.nixlore.dev>
-References: <489368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vulkanscenegraph:_1.1.12_=E2=86=92_1.1.13?=
+Date: Sat, 21 Feb 2026 19:14:27 +0000
+Message-ID: <489147.merged.1771701267@nixpkgs.nixlore.dev>
+In-Reply-To: <489147@nixpkgs.nixlore.dev>
+References: <489147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489368#issuecomment-3939141452
-X-GitHub-Login: haraldh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489147
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, only Sev-SNP and TDX
+Merged into master as c42f49450dc112494bb4b7d26d65ec6fcf8840f8.
