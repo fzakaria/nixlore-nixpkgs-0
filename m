@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevela: 1.10.6 -> 1.10.7
-Date: Sat, 21 Feb 2026 05:36:23 +0000
-Message-ID: <492675.patch.1f8d39254cad@nixpkgs.nixlore.dev>
-In-Reply-To: <492675@nixpkgs.nixlore.dev>
-References: <492675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.10.1 -> 0.10.5
+Date: Sat, 21 Feb 2026 05:43:02 +0000
+Message-ID: <492666.c3938222552@nixpkgs.nixlore.dev>
+In-Reply-To: <492666@nixpkgs.nixlore.dev>
+References: <492666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492675/commits/1f8d39254cad5585cd78484f2de1bf1574f93679
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492666#issuecomment-3938222552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubevela/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lonerOrz wants to merge this PR.
 
-diff --git a/pkgs/by-name/ku/kubevela/package.nix b/pkgs/by-name/ku/kubevela/package.nix
-index 9f50e0c2b21b..ab541b411451 100644
---- a/pkgs/by-name/ku/kubevela/package.nix
-+++ b/pkgs/by-name/ku/kubevela/package.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "kubevela";
--  version = "1.10.6";
-+  version = "1.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "kubevela";
-     repo = "kubevela";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lY+gz/rv+UcIDFOIa7jFoYsFRSBcHSzET+LZH/HC1PM=";
-+    hash = "sha256-JjogTZShCTeFWyhrT9qWDGB0zk+mU6op1oC2Z50OF3c=";
-   };
- 
-   vendorHash = "sha256-MUfULgycZn8hFfWmtNeoFf21+g3gGpeKoBvL8qB/m80=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
