@@ -1,16 +1,17 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cuda_compat
-Date: Sat, 21 Feb 2026 08:18:02 +0000
-Message-ID: <491419.c3938439253@nixpkgs.nixlore.dev>
-In-Reply-To: <491419@nixpkgs.nixlore.dev>
-References: <491419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sizelint: 0.1.3 -> 0.1.4
+Date: Sat, 21 Feb 2026 10:11:14 +0000
+Message-ID: <491108.r3835449641@nixpkgs.nixlore.dev>
+In-Reply-To: <491108@nixpkgs.nixlore.dev>
+References: <491108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491419#issuecomment-3938439253
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491108#pullrequestreview-3835449641
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check in `nix repl` something like that: `:p nixosConfigurations.****.pkgs.cudaPackages_****.cuda_compat`
-It should return an error, that it's not available on the requested platform. If not, then set `allowUnsupportedSystem = true;` to `false`.
+Approved.
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
