@@ -1,15 +1,15 @@
-From: "ItsAzM8" <ItsAzM8@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fixed nv-fabricmanager Build Phases
-Date: Sat, 21 Feb 2026 05:57:14 +0000
-Message-ID: <487858.c3938241733@nixpkgs.nixlore.dev>
-In-Reply-To: <487858@nixpkgs.nixlore.dev>
-References: <487858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.10.27 -> 0.10.29
+Date: Sat, 21 Feb 2026 11:36:59 +0000
+Message-ID: <487652.c3938648335@nixpkgs.nixlore.dev>
+In-Reply-To: <487652@nixpkgs.nixlore.dev>
+References: <487652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487858#issuecomment-3938241733
-X-GitHub-Login: ItsAzM8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487652#issuecomment-3938648335
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Thanks for the review. Everything you mentioned should be sorted. Apologies it took me a bit to get back to you! :)
+Superseded by #492720.
