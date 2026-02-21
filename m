@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whosthere: unskip tests and switch linux -> unix
-Date: Sat, 21 Feb 2026 15:27:25 +0000
-Message-ID: <492762.c3938958026@nixpkgs.nixlore.dev>
-In-Reply-To: <492762@nixpkgs.nixlore.dev>
-References: <492762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kara: 0.8.0 -> 0.8.0-unstable-2026-02-20
+Date: Sat, 21 Feb 2026 15:27:44 +0000
+Message-ID: <492805.rc2836279810@nixpkgs.nixlore.dev>
+In-Reply-To: <492805.patch.07b1a0c4078e@nixpkgs.nixlore.dev>
+References: <492805@nixpkgs.nixlore.dev> <492805.patch.07b1a0c4078e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492762#issuecomment-3938958026
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492805#discussion_r2836279810
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/by-name/ka/kara/package.nix b/pkgs/by-name/ka/kara/package.nix
+> @@ -7,22 +7,41 @@
+>  }:
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "kara";
+> -  version = "0.8.0";
+> +  version = "2c9f7926d2da41324e9f56355be314a5c76fe022";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+  version = "0.8.0-unstable-2026-02-20";
+```
+For untagged changes, this is the standard way of doing versions. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning.
