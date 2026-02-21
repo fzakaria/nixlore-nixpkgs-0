@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: microsoft-edge
-Date: Sat, 21 Feb 2026 16:11:40 +0000
-Message-ID: <492012.closed.1771690300@nixpkgs.nixlore.dev>
-In-Reply-To: <492012@nixpkgs.nixlore.dev>
-References: <492012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passes: use buildPackages to fix crosscompiling
+Date: Sat, 21 Feb 2026 16:20:36 +0000
+Message-ID: <491759.merged.1771690836@nixpkgs.nixlore.dev>
+In-Reply-To: <491759@nixpkgs.nixlore.dev>
+References: <491759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492012
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491759
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 003988303cb031eb0e8b40e0c4b5ef5743303a3d.
