@@ -1,46 +1,38 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsproxy: 0.78.2 -> 0.79.0
-Date: Sat, 21 Feb 2026 19:48:33 +0000
-Message-ID: <492851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsproxy: 0.78.2 -> 0.79.0
+Date: Sat, 21 Feb 2026 19:48:34 +0000
+Message-ID: <492851.patch.be13e651713a@nixpkgs.nixlore.dev>
+In-Reply-To: <492851@nixpkgs.nixlore.dev>
+References: <492851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492851/commits/be13e651713abfb96f2fa7d9ca7e0ae99c6b5b72
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492851
-base-commit: 3513529dae7d029f281ff5c03ed2e93208ab6cc7
+ pkgs/by-name/dn/dnsproxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dn/dnsproxy/package.nix b/pkgs/by-name/dn/dnsproxy/package.nix
+index baf1d4b3723b..e333954dd742 100644
+--- a/pkgs/by-name/dn/dnsproxy/package.nix
++++ b/pkgs/by-name/dn/dnsproxy/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dnsproxy";
+-  version = "0.78.2";
++  version = "0.79.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AdguardTeam";
+     repo = "dnsproxy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BZ9yiw5EoSLTZux/MC8MJLV9eifQYnz+ZBzAPZaxOPI=";
++    hash = "sha256-R/TBsge+Jd11EvDEx3B9FD/bHdi2BQZTpXLNlvEyERk=";
+   };
+ 
+   vendorHash = "sha256-NS7MsK7QXg8tcAytYd9FGvaYZcReYkO5ESPpLbzL0IQ=";
