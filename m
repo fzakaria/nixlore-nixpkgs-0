@@ -1,23 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitea: After=mysql.service but mysql isn't installed and used locally
-Date: Fri, 20 Feb 2026 16:45:20 +0000
-Message-ID: <446408.c3935960805@nixpkgs.nixlore.dev>
-In-Reply-To: <446408@nixpkgs.nixlore.dev>
-References: <446408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Sat, 21 Feb 2026 21:17:15 +0000
+Message-ID: <446307.c3939517447@nixpkgs.nixlore.dev>
+In-Reply-To: <446307@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446408#issuecomment-3935960805
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3939517447
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you don't have `mysql.service` installed on your system but reference it in `After=`, systemd will simply ignore this particular dependency. This feels to me more like a cosmetic issue than anything.
+@peterkmet since the pending changes I had have been merged in [ba52755](https://github.com/NixOS/nixpkgs/commit/ba5275501956fbe963a73e9a567e2f8d7c341aa3), and considering my remarks above, do you still have any problems ?
 
-The proposed change would also break the contract in https://github.com/NixOS/nixpkgs/blob/d1e71f10ffc8585d5eefb12aa67b069b9da29b90/nixos/modules/services/misc/gitea.nix#L586-L594 and https://github.com/NixOS/nixpkgs/blob/d1e71f10ffc8585d5eefb12aa67b069b9da29b90/nixos/modules/services/misc/forgejo.nix#L505-L513
-
-This is a question of how someone may interpret a given module option combination. And for the very few edge cases where there is a genuine technical reason why `mysql.service` should be gated behind `createDatabase` and `useMysql`, not just `useMysql`, you can always `lib.mkForce` the behavior yourself. A proper fix for this would involve removing the ambiguity, e.g. by adding yet another module option.
-
-If folks would like to see this addressed in `nixos/forgejo`, please open a new issue to keep this issue here focused on `nixos/gitea`. 
-
-Thanks!
+Thanks for any feedback. It would be nice to get this merged before the next NixOS release.
