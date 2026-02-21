@@ -1,56 +1,23 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-desktop: init at 7.1.100
-Date: Fri, 20 Feb 2026 20:07:30 +0000
-Message-ID: <488329.c3936884933@nixpkgs.nixlore.dev>
-In-Reply-To: <488329@nixpkgs.nixlore.dev>
-References: <488329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: enable more systemd sandboxing features for the services
+Date: Sat, 21 Feb 2026 07:23:24 +0000
+Message-ID: <488057.rc2835938535@nixpkgs.nixlore.dev>
+In-Reply-To: <488057.patch.9a3092e536f0@nixpkgs.nixlore.dev>
+References: <488057@nixpkgs.nixlore.dev> <488057.patch.9a3092e536f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488329#issuecomment-3936884933
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488057#discussion_r2835938535
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You may be able to mess with argv0 to get it to work, another option is unpacking the asar and patching the `getAppIcon` function to be harcoded to the icon path. 
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -436,6 +445,11 @@ in
+>          SupplementaryGroups = mkIf (cfg.redis.enable && isRedisUnixSocket) [
+>            config.services.redis.servers.immich.group
+>          ];
+> +        ProtectProc = "invisible";
+> +        ProcSubset = "pid";
 
-Something like:
-```js
-  function getAppIcon(app) {
-    let appIcon = "";
-    switch (getPlatformName()) {
-      case PLATFORM.WINDOWS:
-        appIcon = "win/systray.png";
-        break;
-      case PLATFORM.DARWIN:
-        appIcon = "mac/trayTemplate.png";
-        break;
-      case PLATFORM.LINUX:
-        appIcon = "linux/systray.png";
-    }
-    return external_path_default().join(
-      isDev(app)
-        ? external_path_default().join(app.getAppPath(), "resources")
-        : process.resourcesPath,
-      appIcon
-    );
-  }
-```
--> 
-```js
-  function getAppIcon(app) {
-    let appIcon = "";
-    switch (getPlatformName()) {
-      case PLATFORM.WINDOWS:
-        appIcon = "win/systray.png";
-        break;
-      case PLATFORM.DARWIN:
-        appIcon = "mac/trayTemplate.png";
-        break;
-      case PLATFORM.LINUX:
-        appIcon = "linux/systray.png";
-    }
-    return "$out/path/to/icon"
-    );
-  }
-```
+Were these tested against the machine-learning service too? The PR description says "immich-server does not require /proc access", but I know some Python/ONNX runtime can sometimes poke at proc for hardware detection.
