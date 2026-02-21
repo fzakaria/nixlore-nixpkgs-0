@@ -1,15 +1,34 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser aarch64 linux
-Date: Sat, 21 Feb 2026 06:01:26 +0000
-Message-ID: <491286.c3938246597@nixpkgs.nixlore.dev>
-In-Reply-To: <491286@nixpkgs.nixlore.dev>
-References: <491286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.argostranslate: modernize, update, and enable tests
+Date: Sat, 21 Feb 2026 07:12:35 +0000
+Message-ID: <491472.c3938338507@nixpkgs.nixlore.dev>
+In-Reply-To: <491472@nixpkgs.nixlore.dev>
+References: <491472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491286#issuecomment-3938246597
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491472#issuecomment-3938338507
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that Tor Browser 16.0 is still several months away. It will stabilize after the release of Firefox 153 ESR, which is scheduled for [July of this year](https://whattrainisitnow.com/release/?version=153). [The applications team estimates](https://blog.torproject.org/future-of-tor-browser-alpha/) the stable release will be halfway through Q3 of 2026. The earliest possible time is July, and the latest possible time is November, as Mozilla offers four releases where both 140 ESR and 153 ESR will be supported.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491472`
+Commit: `de5dec98665a7c6e92a94a31e29c5623b3dfe675`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
