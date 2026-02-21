@@ -1,48 +1,31 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-tauri_1: fix build
-Date: Sat, 21 Feb 2026 01:00:24 +0000
-Message-ID: <492634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-tauri_1: fix build
+Date: Sat, 21 Feb 2026 01:00:25 +0000
+Message-ID: <492634.patch.e654b53c54b0@nixpkgs.nixlore.dev>
+In-Reply-To: <492634@nixpkgs.nixlore.dev>
+References: <492634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492634/commits/e654b53c54b02383ca5531561c369980afa325aa
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/321819415
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492634
-base-commit: 7dbf6e6ef95031598982fa0e29fa0120072b8d95
+ pkgs/by-name/ca/cargo-tauri_1/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ca/cargo-tauri_1/package.nix b/pkgs/by-name/ca/cargo-tauri_1/package.nix
+index fc6638e8514a..3bfc766dc9cb 100644
+--- a/pkgs/by-name/ca/cargo-tauri_1/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri_1/package.nix
+@@ -17,6 +17,8 @@ cargo-tauri.overrideAttrs (
+       hash = "sha256-UE/mJ0WdbVT4E1YuUCtu80UB+1WR+KRWs+4Emy3Nclc=";
+     };
+ 
++    patches = [ ];
++
+     # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+     # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+     sourceRoot = "${finalAttrs.src.name}/tooling/cli";
