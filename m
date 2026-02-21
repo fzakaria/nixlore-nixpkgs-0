@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.prisma.prisma: 7.0.0 -> 31.5.35
-Date: Fri, 13 Feb 2026 16:46:02 +0000
-Message-ID: <467501.c3898196238@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 09:59:28 +0000
+Message-ID: <467501.c3938539650@nixpkgs.nixlore.dev>
 In-Reply-To: <467501@nixpkgs.nixlore.dev>
 References: <467501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467501#issuecomment-3898196238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467501#issuecomment-3938539650
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,8 +33,8 @@ meta.changelog for vscode-extensions.prisma.prisma is: https://marketplace.visua
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 31.5.0 with grep in /nix/store/8avdpnbcz14a526kj64jsw2y2aqrdxzl-vscode-extension-Prisma-prisma-31.5.0
-- found 31.5.0 in filename of file in /nix/store/8avdpnbcz14a526kj64jsw2y2aqrdxzl-vscode-extension-Prisma-prisma-31.5.0
+- found 31.5.15 with grep in /nix/store/24587ij10p8sl8a4210bdf5lxlijjvhd-vscode-extension-Prisma-prisma-31.5.15
+- found 31.5.15 in filename of file in /nix/store/24587ij10p8sl8a4210bdf5lxlijjvhd-vscode-extension-Prisma-prisma-31.5.15
 
 ---
 
@@ -53,7 +53,7 @@ vscode-extensions.prisma.prisma
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/8avdpnbcz14a526kj64jsw2y2aqrdxzl-vscode-extension-Prisma-prisma-31.5.0 \
+nix-store -r /nix/store/24587ij10p8sl8a4210bdf5lxlijjvhd-vscode-extension-Prisma-prisma-31.5.15 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A vscode-extensions.prisma.prisma https://github.com/r-ryantm/nixpkgs/archive/5bc9bb5a52d3de2efede7c40c77f05d97b2c0c41.tar.gz
+nix-build -A vscode-extensions.prisma.prisma https://github.com/r-ryantm/nixpkgs/archive/6d000b0ac27d4dc0ea204423f7c0242df25543ed.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/5bc9bb5a52d3de2efede7c40c77f05d97b2c0c41#vscode-extensions.prisma.prisma
+nix build github:r-ryantm/nixpkgs/6d000b0ac27d4dc0ea204423f7c0242df25543ed#vscode-extensions.prisma.prisma
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/8avdpnbcz14a526kj64jsw2y2aqrdxzl-vscode-extension-Prisma-prisma-31.5.0
-ls -la /nix/store/8avdpnbcz14a526kj64jsw2y2aqrdxzl-vscode-extension-Prisma-prisma-31.5.0/bin
+ls -la /nix/store/24587ij10p8sl8a4210bdf5lxlijjvhd-vscode-extension-Prisma-prisma-31.5.15
+ls -la /nix/store/24587ij10p8sl8a4210bdf5lxlijjvhd-vscode-extension-Prisma-prisma-31.5.15/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `5bc9bb5a52d3de2efede7c40c77f05d97b2c0c41`
+Commit: `6d000b0ac27d4dc0ea204423f7c0242df25543ed`
 
 ---
 ### `x86_64-linux`
