@@ -1,27 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.0.0
-Date: Sat, 21 Feb 2026 07:26:23 +0000
-Message-ID: <492567.rc2835940704@nixpkgs.nixlore.dev>
-In-Reply-To: <492567@nixpkgs.nixlore.dev>
-References: <492567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-02-08 -> 0-unstable-2026-02-15
+Date: Sat, 21 Feb 2026 07:28:49 +0000
+Message-ID: <492686.c3938367254@nixpkgs.nixlore.dev>
+In-Reply-To: <492686@nixpkgs.nixlore.dev>
+References: <492686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2835940704
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492686#issuecomment-3938367254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/misc/kraft/default.nix b/pkgs/kde/misc/kraft/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    plasma5support
-> +    kcontacts
-> +    ktexttemplate
-> +    akonadi
-> +    akonadi-contacts
-> +  ];
-> +
-> +  meta = {
+@iamanaws wants to merge this PR.
 
-No mainProgram ? No maintainer ? No team ?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
