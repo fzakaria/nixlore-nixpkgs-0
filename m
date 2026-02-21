@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.30.3 -> 0.30.4
-Date: Sat, 21 Feb 2026 08:50:49 +0000
-Message-ID: <492678.c3938472414@nixpkgs.nixlore.dev>
-In-Reply-To: <492678@nixpkgs.nixlore.dev>
-References: <492678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.17 -> 0.0.18
+Date: Sat, 21 Feb 2026 08:51:02 +0000
+Message-ID: <492602.c3938472589@nixpkgs.nixlore.dev>
+In-Reply-To: <492602@nixpkgs.nixlore.dev>
+References: <492602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492678#issuecomment-3938472414
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492602#issuecomment-3938472589
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> I wasn't able to reproduce this, so I just skipped it
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+Sure,this will do for now.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+
+
+> I'll read code and file an issue upstream once I've had a chance to sleep on it.
+
+Thanks!
