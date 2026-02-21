@@ -1,21 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default Rust `checkType` to `debug`
-Date: Sat, 21 Feb 2026 13:30:44 +0000
-Message-ID: <491095.c3938783800@nixpkgs.nixlore.dev>
-In-Reply-To: <491095@nixpkgs.nixlore.dev>
-References: <491095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 26.01 -> 26.02
+Date: Sat, 21 Feb 2026 13:35:03 +0000
+Message-ID: <491150.c3938789115@nixpkgs.nixlore.dev>
+In-Reply-To: <491150@nixpkgs.nixlore.dev>
+References: <491150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491095#issuecomment-3938783800
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491150#issuecomment-3938789115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bottom-line I think having `checkType` at least is valuable because this still seems to have speed-ups for some packages.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Have you checked which percentage of rust packages in nixpkgs is actually being slower because of that? If there's a majority nowadays doing LTO, flipping the default probably makes sense.
-
-> or it needs to be able to dynamically adjust for packages with full LTO enabled
-
-Oh yeah, that's another option that I think might make sense: if `checkType` is `null` (i.e. "unset") at eval-time decide based on what is in Cargo.toml configured for `$buildType` 👍
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-491150-to-release-25.11 origin/release-25.11
+cd .worktree/backport-491150-to-release-25.11
+git switch --create backport-491150-to-release-25.11
+git cherry-pick -x 21b2e9e8b989d21007a3c31677f4947c5e2e79e6 ea809ca8196de10012438e608ba49c14b8530c73
+```
