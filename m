@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.116 -> 2.0.118
-Date: Sat, 21 Feb 2026 04:06:55 +0000
-Message-ID: <492662.patch.02cf0729d7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <492662@nixpkgs.nixlore.dev>
-References: <492662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.22.0 -> 0.23.3
+Date: Sat, 21 Feb 2026 04:20:33 +0000
+Message-ID: <492653.c3938133795@nixpkgs.nixlore.dev>
+In-Reply-To: <492653@nixpkgs.nixlore.dev>
+References: <492653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492662/commits/02cf0729d7b95b257f6af6a26952467851b4d51d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492653#issuecomment-3938133795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@lonerOrz wants to merge this PR.
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 5cd264e97731..438e36dc62ef 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "automatic-timezoned";
--  version = "2.0.116";
-+  version = "2.0.118";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-LjnJxUbe+2HAlWkHKBwc6uzSxRQNYUCF2JjtZjf2uzM=";
-+    sha256 = "sha256-gbXxzEp734lSiVJLBPZzL3H7gwwW/BNnKPJ4Hetcx8o=";
-   };
- 
--  cargoHash = "sha256-7cxOIsta8L7JompSWFPRL3dhEVg1jwqOw2Kvg4Ztkio=";
-+  cargoHash = "sha256-in4vQVIHfdWOX/wHunUdoUFZkK5Y19PCWe8UuvUs+/I=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
