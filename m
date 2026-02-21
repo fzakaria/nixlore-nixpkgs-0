@@ -1,64 +1,42 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nezha: 1.14.14 -> 2.0.4
-Date: Sat, 21 Feb 2026 17:25:28 +0000
-Message-ID: <492821.patch.020e4e3a118d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nezha-agent: 1.15.0 -> 2.0.1
+Date: Sat, 21 Feb 2026 17:25:29 +0000
+Message-ID: <492821.patch.6c99f8712a42@nixpkgs.nixlore.dev>
 In-Reply-To: <492821@nixpkgs.nixlore.dev>
 References: <492821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492821/commits/020e4e3a118d1c7bef57ebf58904d60719b196c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492821/commits/6c99f8712a42cf73b9048ebcffffb540b7c30c27
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nezha/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ne/nezha-agent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
-index df7379423929..59513fe1f31c 100644
---- a/pkgs/by-name/ne/nezha/package.nix
-+++ b/pkgs/by-name/ne/nezha/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo126Module,
-   fetchFromGitHub,
-   go-swag,
-   versionCheckHook,
-@@ -46,15 +46,15 @@ let
-     in
-     (formats.yaml { }).generate "frontend-templates.yaml" (officialThemes ++ communityThemes);
- in
--buildGoModule (finalAttrs: {
-+buildGo126Module (finalAttrs: {
-   pname = "nezha";
--  version = "1.14.14";
-+  version = "2.0.4";
+diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
+index 3b719e51629b..339028e07d22 100644
+--- a/pkgs/by-name/ne/nezha-agent/package.nix
++++ b/pkgs/by-name/ne/nezha-agent/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "nezha-agent";
+-  version = "1.15.0";
++  version = "2.0.1";
  
    src = fetchFromGitHub {
      owner = "nezhahq";
-     repo = "nezha";
+     repo = "agent";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-F6M/bpuupQDDxKrafWlB3vk6iKf1QfJU1x0p3MAzzhM=";
-+    hash = "sha256-JzdjIAeWswW/6ZnwfRZAexzl/ehvzKmyiNyzCHBDqgA=";
+-    hash = "sha256-zweSBpzyh8nbiiW4RgtiKN5zC54JjGBL8v+1l8S0bA8=";
++    hash = "sha256-edhRvK7Y+rb3vLfa11M0qv/6Iwh3J1i/wR1mQnQvoI0=";
    };
  
-   proxyVendor = true;
-@@ -90,11 +90,11 @@ buildGoModule (finalAttrs: {
-   nativeBuildInputs = [ go-swag ];
- 
-   # Generate code for Swagger documentation endpoints (see cmd/dashboard/docs).
--  preBuild = ''
--    GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d . -g ./cmd/dashboard/main.go -o ./cmd/dashboard/docs --parseGoList=false
-+  postConfigure = ''
-+    GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
-   '';
- 
--  vendorHash = "sha256-9vJzQqXkoENRapcHp/afSCcdOrt8bxrIyJT/cBeas+A=";
-+  vendorHash = "sha256-k1Xcmsx1QnkDCmSijtdG+rB34L6d1AbNLuU14zWTDhY=";
+-  vendorHash = "sha256-d9FYXcVyWEA6HkHYG4mQzZXq0Btb9WgzEr+e99YofA4=";
++  vendorHash = "sha256-oWbmRpDX98ocSZMlj240lWd3cckrT1FFxP8WfB0yliY=";
  
    ldflags = [
      "-s"
