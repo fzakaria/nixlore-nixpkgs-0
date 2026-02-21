@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: 0.30.3 -> 0.30.4
-Date: Sat, 21 Feb 2026 05:58:26 +0000
-Message-ID: <492678.patch.ca6cf23efdbc@nixpkgs.nixlore.dev>
-In-Reply-To: <492678@nixpkgs.nixlore.dev>
-References: <492678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus: 5.34.0 -> 5.35.0
+Date: Sat, 21 Feb 2026 06:01:32 +0000
+Message-ID: <492641.c3938246689@nixpkgs.nixlore.dev>
+In-Reply-To: <492641@nixpkgs.nixlore.dev>
+References: <492641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492678/commits/ca6cf23efdbc819545a32e773f48896a2ca7fac7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492641#issuecomment-3938246689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-dist/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@undefined-moe wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-dist/package.nix b/pkgs/by-name/ca/cargo-dist/package.nix
-index 66bb02785d8e..0bc7cd8fc2d6 100644
---- a/pkgs/by-name/ca/cargo-dist/package.nix
-+++ b/pkgs/by-name/ca/cargo-dist/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-dist";
--  version = "0.30.3";
-+  version = "0.30.4";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x59bUgd89XAwuHwGvREDqAS/cI4Ot7HGTONGbTOgzw8=";
-+    hash = "sha256-Woaa+KNRLqTRgglGM50L8w6UXlnDTcUHQZ20AYbZPnE=";
-   };
- 
--  cargoHash = "sha256-OTbUTYxqEzE3hyHq2hCbhigz5xJT2Bjd/pu6EI+0aWA=";
-+  cargoHash = "sha256-DVIckYfIf7EqqRXQbNI3msvDopSY7RxR11942w3XBjg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: undefined-moe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: undefined-moe is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
