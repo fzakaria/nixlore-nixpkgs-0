@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsCross.wasi32.buildPackages.rustc: fix build
-Date: Sat, 21 Feb 2026 16:35:19 +0000
-Message-ID: <463720.c3939061321@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 17:50:58 +0000
+Message-ID: <463720.c3939164047@nixpkgs.nixlore.dev>
 In-Reply-To: <463720@nixpkgs.nixlore.dev>
 References: <463720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#issuecomment-3939061321
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#issuecomment-3939164047
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Surprised this is necessary since the examples.nix entry sets useLLVM = true… it should use LLD by default.
-
-`-C linker=wasm-ld` asks rustc to use `wasm-ld` binary, which is not in $PATH and has to be provided through `buildPackages.rustc.llvmPackages.lld`
-
-In the meantime, I managed to successfully package multiple [zellij](https://zellij.dev/) plugins
+wasm-ld is just Rust re-exporting LLD under a different name though, isn't it? It's surprising we even need to specify the linker since LLD is the default for the target.
