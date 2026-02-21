@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: init at 0.4.1b1
-Date: Sat, 21 Feb 2026 21:56:50 +0000
-Message-ID: <492333.merged.1771711010@nixpkgs.nixlore.dev>
-In-Reply-To: <492333@nixpkgs.nixlore.dev>
-References: <492333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go2tv: 2.0.2 -> 2.1.0
+Date: Sat, 21 Feb 2026 22:08:15 +0000
+Message-ID: <492369.merged.1771711695@nixpkgs.nixlore.dev>
+In-Reply-To: <492369@nixpkgs.nixlore.dev>
+References: <492369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492369
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac4ee727c8033d8e2f83b4fd19e154862203c23a.
+Merged into master as 595f5bcbac10ff220e0e8c1601aafffde45b4731.
