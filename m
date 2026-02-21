@@ -1,17 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sail: 0.5.0 -> 0.5.1
-Date: Sat, 21 Feb 2026 17:06:11 +0000
-Message-ID: <490785.r3835704732@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 17:11:04 +0000
+Message-ID: <490785.merged.1771693864@nixpkgs.nixlore.dev>
 In-Reply-To: <490785@nixpkgs.nixlore.dev>
 References: <490785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490785#pullrequestreview-3835704732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490785
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 6b6174c982ccf48b4495a95ced0e436eedfb1c96.
