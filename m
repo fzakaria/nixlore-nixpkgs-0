@@ -1,24 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.flet: fix build
-Date: Sat, 21 Feb 2026 15:43:56 +0000
-Message-ID: <489062.rc2836292981@nixpkgs.nixlore.dev>
-In-Reply-To: <489062.patch.d6f5353ebdff@nixpkgs.nixlore.dev>
-References: <489062@nixpkgs.nixlore.dev> <489062.patch.d6f5353ebdff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-ef: 10.0.2 -> 10.0.9
+Date: Sat, 21 Feb 2026 16:26:47 +0000
+Message-ID: <489474.r3835682172@nixpkgs.nixlore.dev>
+In-Reply-To: <489474@nixpkgs.nixlore.dev>
+References: <489474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489062#discussion_r2836292981
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489474#pullrequestreview-3835682172
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
-> @@ -28,9 +34,15 @@ buildPythonPackage rec {
->  
->    sourceRoot = "${src.name}/sdk/python/packages/flet";
->  
-> -  build-system = [ poetry-core ];
-> +  build-system = [
-> +    poetry-core
+Approved.
 
-```suggestion
+Reviewed-by: lostmsu <lostmsu@users.noreply.github.com>
