@@ -1,54 +1,27 @@
-From: "CazSaa" <cazsaaltink@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity: 1.16.5 -> 1.18.4
-Date: Sat, 21 Feb 2026 14:16:21 +0000
-Message-ID: <492786.patch.2ae2aae05b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <492786@nixpkgs.nixlore.dev>
-References: <492786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greenback: 1.2.1 -> 1.3.0
+Date: Sat, 21 Feb 2026 14:18:39 +0000
+Message-ID: <492639.c3938859941@nixpkgs.nixlore.dev>
+In-Reply-To: <492639@nixpkgs.nixlore.dev>
+References: <492639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492786/commits/2ae2aae05b0ef62d766e6b061b3a19097b35349f
-X-GitHub-Login: CazSaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492639#issuecomment-3938859941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity/information.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+@taranarmo wants to merge this PR.
 
-diff --git a/pkgs/by-name/an/antigravity/information.json b/pkgs/by-name/an/antigravity/information.json
-index e5c6b4e09f40..a87cd26156b5 100644
---- a/pkgs/by-name/an/antigravity/information.json
-+++ b/pkgs/by-name/an/antigravity/information.json
-@@ -1,22 +1,22 @@
- {
--  "version": "1.16.5",
-+  "version": "1.18.4",
-   "vscodeVersion": "1.107.0",
-   "sources": {
-     "x86_64-linux": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/linux-x64/Antigravity.tar.gz",
--      "sha256": "1953c62452d32a72e595f7fa832c7a7ed9072d22c9cf99df3a22c249a97f5e97"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.4-5780041996042240/linux-x64/Antigravity.tar.gz",
-+      "sha256": "f97d790d1fb74e8ccb9ddb6af301a2b60391aed22f633f1a2baf86862aa65826"
-     },
-     "aarch64-linux": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/linux-arm/Antigravity.tar.gz",
--      "sha256": "b828e4a6e5133283b418a3e2afd2f97111ffc804cc2eef56c0e2327396b8ad97"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.4-5780041996042240/linux-arm/Antigravity.tar.gz",
-+      "sha256": "eee54e88290cf4b0b8feb56283a04ab31ce4746465ca0bd1afd3e4505b2f95ea"
-     },
-     "x86_64-darwin": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/darwin-x64/Antigravity.zip",
--      "sha256": "6d859d2427ac9f4cbd435e1568d6a626186e153f38263c4dd3e1c16672f79005"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.4-5780041996042240/darwin-x64/Antigravity.zip",
-+      "sha256": "fdff8b6fdfda9a28ac5a147f174337c3cf515b10cddc8466af5a32c6deaaca87"
-     },
-     "aarch64-darwin": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.16.5-6703236727046144/darwin-arm/Antigravity.zip",
--      "sha256": "4b4ece88e76e01ffe7e774a8eadb21134011d0177adb90464ef8f6c2102ff45d"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.18.4-5780041996042240/darwin-arm/Antigravity.zip",
-+      "sha256": "f1ccd9e3f051431b54b95b905afed8ec1b8b1a3f1bc841b3617b143553fd6f51"
-     }
-   }
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
