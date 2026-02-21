@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jagadam97" <jagadam97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mem_usage: 0.1.2 -> 0.2.0
-Date: Sat, 21 Feb 2026 13:29:10 +0000
-Message-ID: <492772.patch.3d0f42e0893e@nixpkgs.nixlore.dev>
-In-Reply-To: <492772@nixpkgs.nixlore.dev>
-References: <492772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Solana-cli: fix 25.11 build failure
+Date: Sat, 21 Feb 2026 13:29:11 +0000
+Message-ID: <492768.c3938781605@nixpkgs.nixlore.dev>
+In-Reply-To: <492768@nixpkgs.nixlore.dev>
+References: <492768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492772/commits/3d0f42e0893ecb9dcdf08c9e1bad42ba3290ad5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492768#issuecomment-3938781605
+X-GitHub-Login: jagadam97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mem_usage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/mem_usage/default.nix b/pkgs/development/ocaml-modules/mem_usage/default.nix
-index b85cbff15636..d39f893ef1c2 100644
---- a/pkgs/development/ocaml-modules/mem_usage/default.nix
-+++ b/pkgs/development/ocaml-modules/mem_usage/default.nix
-@@ -6,13 +6,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "mem_usage";
--  version = "0.1.2";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-mem_usage";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5tQNsqbiU9oJvKHUjeTo/ST4A0Axc95gdJISLaa9VRM=";
-+    hash = "sha256-LGOWqxEGENpo/1OZPKcVYqwz0YQi2iKtMA/npAeFZuE=";
-   };
- 
-   minimalOCamlVersion = "4.07";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492768`
+Commit: `961efef2aafe123b4250c0ac99f6809f3150a011`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solana-cli
