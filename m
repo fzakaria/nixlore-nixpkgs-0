@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty-theme: 0-unstable-2025-11-16 -> 0-unstable-2026-02-13
-Date: Sat, 21 Feb 2026 17:11:39 +0000
-Message-ID: <485090.merged.1771693899@nixpkgs.nixlore.dev>
-In-Reply-To: <485090@nixpkgs.nixlore.dev>
-References: <485090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-ucm-conf: 1.2.15.1 -> 1.2.15.3
+Date: Sat, 21 Feb 2026 18:22:21 +0000
+Message-ID: <485209.merged.1771698141@nixpkgs.nixlore.dev>
+In-Reply-To: <485209@nixpkgs.nixlore.dev>
+References: <485209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485090
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485209
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8053fa7c241382e3ab516bb7b7f13ebe49774faa.
+Merged into staging as fb5205a52c863868150d1145425991d1f57cf351.
