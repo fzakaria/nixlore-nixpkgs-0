@@ -1,57 +1,44 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "Bart Oostveen" <bart.oos.2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cinny-unwrapped: 4.10.3 -> 4.10.5, cinny-desktop: 4.10.2 -> 4.10.5
-Date: Sat, 21 Feb 2026 12:02:00 +0000
-Message-ID: <492738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cinny-unwrapped: 4.10.3 -> 4.10.5
+Date: Sat, 21 Feb 2026 12:02:01 +0000
+Message-ID: <492738.patch.c055d9527c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <492738@nixpkgs.nixlore.dev>
+References: <492738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492738/commits/c055d9527c8fe4af6356b39b7a01d23694d306b1
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update `cinny-desktop` to 4.10.5
-- Update `cinny` to 4.10.5 (cherry-picked from https://github.com/NixOS/nixpkgs/pull/493320)
-- ~~Update `cinny-desktop` to fix the build after https://github.com/NixOS/nixpkgs/pull/491027 is landed.~~
-- Add a comment to remind contributors to update `cinny-desktop` when bumping `cinny-unwrapped`.
-- Prevent r-ryantm from generating updates as `cinny-unwrapped` and `cinny-desktop` need to be updated together.
-- Add myself to maintainers of `cinny-unwrapped` and `cinny-desktop`.
-
-cc @25huizengek1
-
-see also https://github.com/NixOS/nixpkgs/pull/491027#issuecomment-3938677311
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492738
-base-commit: f841dfb5b36cfc2f8f4e5194baf102127ce2a8c6
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 4c507ed8b152..3319d5d2d75d 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -14,18 +14,18 @@
+ 
+ buildNpmPackage rec {
+   pname = "cinny-unwrapped";
+-  version = "4.10.3";
++  version = "4.10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${version}";
+-    hash = "sha256-ZztZ/znJUwgYlvv5h9uxNZvQrkUMVbMG6R+HbRtSXHM=";
++    hash = "sha256-Napy3AcsLRDZPcBh3oq1U30FNtvoNtob0+AZtZSvcbM=";
+   };
+ 
+   nodejs = nodejs_22;
+ 
+-  npmDepsHash = "sha256-Spt2+sQcoPwy1tU8ztqJHZS9ITX9avueYDVKE7BFYy4=";
++  npmDepsHash = "sha256-2Lrd0jAwAH6HkwLHyivqwaEhcpFAIALuno+MchSIfxo=";
+ 
+   nativeBuildInputs = [
+     python3
