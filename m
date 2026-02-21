@@ -1,32 +1,32 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucene++: 3.0.9 -> 3.0.9-unstable-2026-01-25
-Date: Sat, 21 Feb 2026 10:53:01 +0000
-Message-ID: <489631.rc2836080448@nixpkgs.nixlore.dev>
-In-Reply-To: <489631.rc2820881502@nixpkgs.nixlore.dev>
-References: <489631@nixpkgs.nixlore.dev> <489631.rc2820881502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: add invisible-mirror mirror
+Date: Sat, 21 Feb 2026 13:07:02 +0000
+Message-ID: <489559.rc2836169371@nixpkgs.nixlore.dev>
+In-Reply-To: <489559.patch.99fcdf2b9f35@nixpkgs.nixlore.dev>
+References: <489559@nixpkgs.nixlore.dev> <489559.patch.99fcdf2b9f35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489631#discussion_r2836080448
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489559#discussion_r2836169371
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lucenepp/package.nix b/pkgs/by-name/lu/lucenepp/package.nix
-> @@ -32,38 +31,7 @@ stdenv.mkDerivation rec {
-> [...]
-> -    substituteInPlace src/test/CMakeLists.txt \
-> -      --replace-fail "add_subdirectory(gtest)" ""
-> -    substituteInPlace CMakeLists.txt \
-> -      --replace-fail "set(CMAKE_CXX_STANDARD 11)" "set(CMAKE_CXX_STANDARD 14)"
-> -  '';
-> -
-> -  # FIXME: Stuck for several hours after passing 1472 tests
-> +  # FIXME: 7 tests fail, https://github.com/luceneplusplus/LucenePlusPlus/issues/212
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -22,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+>  
+>    src = fetchurl {
+> -    url = "https://invisible-island.net/archives/ncurses/ncurses-${finalAttrs.version}.tar.gz";
+> +    urls = [
+> +      "https://invisible-island.net/archives/ncurses/ncurses-${finalAttrs.version}.tar.gz"
+> +      # invisible-island.net may be firewall blocked on some networks
+> +      "https://ftp.gnu.org/gnu/ncurses/ncurses-${finalAttrs.version}.tar.gz"
 
-I just tried it with `doCheck = true`, all tests passed, but it has been stuck for 10 minutes after this:
-```console
-lucene++> [----------] Global test environment tear-down
-lucene++> [==========] 1472 tests from 201 test suites ran. (240859 ms total)
-lucene++> [  PASSED  ] 1472 tests.
-```
+Seems there's already a precedent - relying on `invisible-mirror.net`:
+
+- https://github.com/NixOS/nixpkgs/blob/0ccffdeb46f0ba5124ea6641b921222fd5b9904a/pkgs/by-name/ly/lynx/package.nix#L21
+- https://github.com/NixOS/nixpkgs/blob/0ccffdeb46f0ba5124ea6641b921222fd5b9904a/pkgs/by-name/ma/mawk/package.nix#L16
+-  https://github.com/NixOS/nixpkgs/blob/0ccffdeb46f0ba5124ea6641b921222fd5b9904a/pkgs/by-name/di/diffstat/package.nix#L16
+
+I'd say we should use the same pattern here.
