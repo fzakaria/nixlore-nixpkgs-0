@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-panel-colorizer: 6.8.0 -> 6.8.1
-Date: Sat, 21 Feb 2026 12:02:58 +0000
-Message-ID: <492739.patch.252e13da4bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <492739@nixpkgs.nixlore.dev>
-References: <492739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
+Date: Sat, 21 Feb 2026 12:04:15 +0000
+Message-ID: <492722.rc2836126875@nixpkgs.nixlore.dev>
+In-Reply-To: <492722.rc2836091141@nixpkgs.nixlore.dev>
+References: <492722@nixpkgs.nixlore.dev> <492722.rc2836091141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492739/commits/252e13da4bd24de02961ec588a422fc23a6fdcf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r2836126875
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
+> @@ -160,16 +159,12 @@ in
+> [...]
+>            The packaged signing keys from {option}`services.guix.package`.
+>          '';
+>          example = lib.literalExpression ''
+> -          options.services.guix.substituters.authorizedKeys.default ++ [
+> +          [
+>              (builtins.fetchurl {
+>                url = "https://guix.example.com/signing-key.pub";
+>              })
 
-diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-index 0dbcddae5c6d..892b3642bc62 100644
---- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-+++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plasma-panel-colorizer";
--  version = "6.8.0";
-+  version = "6.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "plasma-panel-colorizer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HsivJaF+5s+OFoCwerQCAYIgKtdCIIXI1EgAwJjwAPk=";
-+    hash = "sha256-ePY9Q+43ejFNyzHOObo4CkhYX9XTnwyelHO5+N+t1wE=";
-   };
- 
-   nativeBuildInputs = [
+i guess i'll use `pkgs.fetchurl` here: it must accept a hash, no matter the purity
