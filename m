@@ -1,45 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crosvm: 0-unstable-2026-02-13 -> 0-unstable-2026-07-06
-Date: Sat, 21 Feb 2026 15:36:16 +0000
-Message-ID: <492808.patch.c9cdb8ff7d7d@nixpkgs.nixlore.dev>
-In-Reply-To: <492808@nixpkgs.nixlore.dev>
-References: <492808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kara: 0.8.0 -> 0.8.0-unstable-2026-02-20
+Date: Sat, 21 Feb 2026 15:36:17 +0000
+Message-ID: <492805.rc2836286489@nixpkgs.nixlore.dev>
+In-Reply-To: <492805.patch.07b1a0c4078e@nixpkgs.nixlore.dev>
+References: <492805@nixpkgs.nixlore.dev> <492805.patch.07b1a0c4078e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492808/commits/c9cdb8ff7d7d6dee7f419ce00f55c2970d90cc8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492805#discussion_r2836286489
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crosvm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ka/kara/package.nix b/pkgs/by-name/ka/kara/package.nix
+> @@ -7,22 +7,41 @@
+> [...]
+> -    hash = "sha256-gdYwgHNnkvayd7GK9H8AZHeKL589hU6MN9DXiUkSU3A=";
+> +    rev = "2c9f7926d2da41324e9f56355be314a5c76fe022";
+> +    hash = "sha256-SqFEtz4X9ZbzA4hEgHLDIqhQE0kuB6ht5i1gyFeEHyM=";
+>    };
+>  
+> -  installPhase = ''
+> -    runHook preInstall
+> +  nativeBuildInputs = with pkgs; [
 
-diff --git a/pkgs/by-name/cr/crosvm/package.nix b/pkgs/by-name/cr/crosvm/package.nix
-index 2a5f375c9c83..a69e2ac226df 100644
---- a/pkgs/by-name/cr/crosvm/package.nix
-+++ b/pkgs/by-name/cr/crosvm/package.nix
-@@ -21,18 +21,18 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "crosvm";
--  version = "0-unstable-2026-02-13";
-+  version = "0-unstable-2026-07-06";
- 
-   src = fetchgit {
-     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
--    rev = "4c80bf3523cf84114054209d88a7af3eefd8423f";
--    hash = "sha256-JpOw2DJsSjgm14M3ZenlXhnnNeYZC+G8jw8e9oEsBnQ=";
-+    rev = "1378aabfc63333547e87b788a8204511da243166";
-+    hash = "sha256-7cfiXOPlNHLIVHBW+y7WnYgdcxErtJeLBxPey/3uA1w=";
-     fetchSubmodules = true;
-   };
- 
-   separateDebugInfo = true;
- 
--  cargoHash = "sha256-AW/Gzbksek0mZ3UCtK64SfaHdY7/FHVrQmQ9xyW8MZQ=";
-+  cargoHash = "sha256-bXATbiA+cRi9aOxpaTLRadBjl4O89x+J84byJ4CrsqI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+`callPackage` does not work like this; you do not use `pkgs` directly. You have to add `cmake`, `extra-cmake-modules`, and `qt6` to the top of this file, and then remove this `with pkgs;` here. The `pkgs` in your `with pkgs.kdePackages;` is similarly redundant. This is why it's failing to evaluate and build.
+
+There are a lot of docs for `callPackage`, see:
+- https://nix.dev/tutorials/callpackage.html
+- https://nixos.org/guides/nix-pills/13-callpackage-design-pattern.html
+- Various parts of the manual at https://nixos.org/manual/nixpkgs/unstable/
