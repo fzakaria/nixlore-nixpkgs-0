@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail: 0.5.0 -> 0.5.1
-Date: Sat, 21 Feb 2026 17:11:04 +0000
-Message-ID: <490785.merged.1771693864@nixpkgs.nixlore.dev>
-In-Reply-To: <490785@nixpkgs.nixlore.dev>
-References: <490785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zlib: simplify arguments & explain --shared & --static
+Date: Sat, 21 Feb 2026 17:22:34 +0000
+Message-ID: <490608.c3939122792@nixpkgs.nixlore.dev>
+In-Reply-To: <490608@nixpkgs.nixlore.dev>
+References: <490608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490785
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490608#issuecomment-3939122792
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b6174c982ccf48b4495a95ced0e436eedfb1c96.
+> I've built `minizip` and `pngcheck`, and visually inspected `zlib` output.
+
+Thanks for the approval and for testing.
+ 
+> Given that the changes mostly amount to inlining the fact that `static = true` I wouldn't expect this to break anything.
+
+I am too optimistic, since this PR has been here for a while, so I'm merging.
