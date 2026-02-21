@@ -1,73 +1,32 @@
-From: "Evan Richter" <evanjrichter@gmail.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/52] gitu: patch unit tests
-Date: Sat, 21 Feb 2026 14:28:02 +0000
-Message-ID: <492790.patch.2abfc750af6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/52] nixosTests.lomiri-calendar-app: Look for month strings on New Event page
+Date: Sat, 21 Feb 2026 14:28:03 +0000
+Message-ID: <492790.patch.e0c8fe2f70e1@nixpkgs.nixlore.dev>
 In-Reply-To: <492790@nixpkgs.nixlore.dev>
 References: <492790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/2abfc750af6efe027420eec56b55afbd95b36c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/e0c8fe2f70e14672e75820c69987fb03baf2f87d
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #486623
+Still hunting down issues with OCR being flaky...
 ---
- pkgs/by-name/gi/gitu/package.nix              |  4 +++
- pkgs/by-name/gi/gitu/unit-tests-compile.patch | 31 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitu/unit-tests-compile.patch
+ nixos/tests/lomiri-calendar-app.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/gitu/package.nix b/pkgs/by-name/gi/gitu/package.nix
-index 324f8f1c5faf..80380a5789ab 100644
---- a/pkgs/by-name/gi/gitu/package.nix
-+++ b/pkgs/by-name/gi/gitu/package.nix
-@@ -20,6 +20,10 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-JNa9foW5z0NrXk5r/Oep20+u7YRhkzMIZQPHlZVifGI=";
-   };
+diff --git a/nixos/tests/lomiri-calendar-app.nix b/nixos/tests/lomiri-calendar-app.nix
+index 726b09eae2aa..39c60fd4602e 100644
+--- a/nixos/tests/lomiri-calendar-app.nix
++++ b/nixos/tests/lomiri-calendar-app.nix
+@@ -57,7 +57,7 @@
+         # Still on main page
+         machine.succeed("xdotool mousemove 500 740 click 1")
+         machine.sleep(2)
+-        machine.wait_for_text(r"(Date|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|All day|Name|Details|More)")
++        machine.wait_for_text(r"(Date|January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|All day|Name|Details|More)")
+         machine.screenshot("lomiri-calendar_newevent")
  
-+  patches = [
-+    ./unit-tests-compile.patch
-+  ];
-+
-   cargoHash = "sha256-mQ5xXYVmadmNx57nnJGICZ2dhll+V3PkYK+hwTTfdVE=";
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/gi/gitu/unit-tests-compile.patch b/pkgs/by-name/gi/gitu/unit-tests-compile.patch
-new file mode 100644
-index 000000000000..fe071adde849
---- /dev/null
-+++ b/pkgs/by-name/gi/gitu/unit-tests-compile.patch
-@@ -0,0 +1,31 @@
-+diff --git i/src/git/parse/status/mod.rs w/src/git/parse/status/mod.rs
-+index 5595ca1..8929d79 100644
-+--- i/src/git/parse/status/mod.rs
-++++ w/src/git/parse/status/mod.rs
-+@@ -703,10 +703,12 @@ R  old.rs -> new.rs
-+             for c2 in &status_chars {
-+                 input.push(*c1);
-+                 input.push(*c2);
-++                let c1_str = c1.to_string();
-++                let c2_str = c2.to_string();
-+                 input.push_str(&format!(
-+                     " file_{}_{}.txt\n",
-+-                    if *c1 == ' ' { "space" } else { &c1.to_string() },
-+-                    if *c2 == ' ' { "space" } else { &c2.to_string() }
-++                    if *c1 == ' ' { "space" } else { &c1_str },
-++                    if *c2 == ' ' { "space" } else { &c2_str }
-+                 ));
-+                 count += 1;
-+             }
-+diff --git i/src/tests/remote.rs w/src/tests/remote.rs
-+index 7a81a50..0ac14f5 100644
-+--- i/src/tests/remote.rs
-++++ w/src/tests/remote.rs
-+@@ -1,6 +1,6 @@
-+ use git2::{Buf, Error, Repository};
-+ 
-+-use crate::{git::remote::*, repo_setup_clone, setup_clone, tests::helpers::RepoTestContext};
-++use crate::{git::remote::*, repo_setup_clone, tests::helpers::RepoTestContext};
-+ 
-+ use super::*;
-+ 
+         # On New Event page
