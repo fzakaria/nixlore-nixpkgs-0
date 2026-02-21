@@ -1,15 +1,24 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2tv: 2.0.2 -> 2.1.0
-Date: Sat, 21 Feb 2026 22:08:15 +0000
-Message-ID: <492369.merged.1771711695@nixpkgs.nixlore.dev>
-In-Reply-To: <492369@nixpkgs.nixlore.dev>
-References: <492369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: 3.0.0.dev50 -> 3.0.0.dev52
+Date: Sat, 21 Feb 2026 22:30:32 +0000
+Message-ID: <492220.rc2836746392@nixpkgs.nixlore.dev>
+In-Reply-To: <492220.patch.af70247b62fb@nixpkgs.nixlore.dev>
+References: <492220@nixpkgs.nixlore.dev> <492220.patch.af70247b62fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492369
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492220#discussion_r2836746392
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 595f5bcbac10ff220e0e8c1601aafffde45b4731.
+> diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+> @@ -38,6 +39,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>  
+>    nativeBuildInputs = [
+>      makeWrapper
+> +    python3Packages.pythonRelaxDepsHook
+
+```suggestion
+```
+This should not be needed.
