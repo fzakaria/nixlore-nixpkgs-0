@@ -1,30 +1,15 @@
-From: "Anton Tetov" <anton@tetov.se>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poezio: replace deprecated builtin pipes with standard-pipes
-Date: Sat, 21 Feb 2026 20:48:47 +0000
-Message-ID: <492863.patch.efba4c79c5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <492863@nixpkgs.nixlore.dev>
-References: <492863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heroic{,-unwrapped}: 2.19.1 -> 2.20.0; gogdl: 1.2.0 -> 1.2.1; heroic-unwrapped.legendary: 0.20.39 -> 0.20.41
+Date: Sat, 21 Feb 2026 20:54:08 +0000
+Message-ID: <492615.merged.1771707248@nixpkgs.nixlore.dev>
+In-Reply-To: <492615@nixpkgs.nixlore.dev>
+References: <492615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492863/commits/efba4c79c5e1f00dd06d0be2af4966c3fc9fd36b
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492615
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poezio/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/po/poezio/package.nix b/pkgs/by-name/po/poezio/package.nix
-index 1c649bcaeed4..00cbc58654c5 100644
---- a/pkgs/by-name/po/poezio/package.nix
-+++ b/pkgs/by-name/po/poezio/package.nix
-@@ -31,6 +31,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     pyinotify
-     setuptools
-     slixmpp
-+    standard-pipes
-     typing-extensions
-   ];
- 
+Merged into master as fdba86f409f4413535edc5fbaf87c7c36429dce0.
