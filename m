@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.{shellingham,git-dummy}: cleanup
-Date: Sat, 21 Feb 2026 21:24:14 +0000
-Message-ID: <492860.closed.1771709054@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 21:24:15 +0000
+Message-ID: <492860.reopened.1771709055@nixpkgs.nixlore.dev>
 In-Reply-To: <492860@nixpkgs.nixlore.dev>
 References: <492860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
