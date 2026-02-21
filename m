@@ -1,52 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.{shellingham,git-dummy}: cleanup
-Date: Sat, 21 Feb 2026 20:29:31 +0000
-Message-ID: <492860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.shellingham: cleanup
+Date: Sat, 21 Feb 2026 20:29:32 +0000
+Message-ID: <492860.patch.4ff3ab7d0ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <492860@nixpkgs.nixlore.dev>
+References: <492860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492860/commits/4ff3ab7d0ff2a96b78b2a423f61c693cf874ebfe
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.shellingham: cleanup**
-- **python3Packages.shellingham: fix for darwin by patching the absolute path to procps**
-- **python3Packages.dummy: cleanup**
-
 ---
+ .../development/python-modules/shellingham/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/492860
-base-commit: 7a8506a82f144b916a35a0a79125f2d4d1f20352
+diff --git a/pkgs/development/python-modules/shellingham/default.nix b/pkgs/development/python-modules/shellingham/default.nix
+index 3b1694e7d02f..76bb8c18b3d3 100644
+--- a/pkgs/development/python-modules/shellingham/default.nix
++++ b/pkgs/development/python-modules/shellingham/default.nix
+@@ -7,7 +7,7 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "shellingham";
+   version = "1.5.4";
+   pyproject = true;
+@@ -15,11 +15,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "sarugaku";
+     repo = "shellingham";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-xeBo3Ok+XPrHN4nQd7M8/11leSV/8z1f7Sj33+HFVtQ=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [
+     pytest-mock
+@@ -31,8 +31,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Tool to detect the surrounding shell";
+     homepage = "https://github.com/sarugaku/shellingham";
+-    changelog = "https://github.com/sarugaku/shellingham/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/sarugaku/shellingham/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ mbode ];
+   };
+-}
++})
