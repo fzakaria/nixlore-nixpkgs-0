@@ -1,32 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgourou: 0.8.7 -> 0.8.8
-Date: Sat, 21 Feb 2026 13:01:46 +0000
-Message-ID: <487433.c3938746609@nixpkgs.nixlore.dev>
-In-Reply-To: <487433@nixpkgs.nixlore.dev>
-References: <487433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 1.11.3 -> 1.12.0
+Date: Sat, 21 Feb 2026 19:16:03 +0000
+Message-ID: <487408.rc2836490255@nixpkgs.nixlore.dev>
+In-Reply-To: <487408.patch.2698f7085251@nixpkgs.nixlore.dev>
+References: <487408@nixpkgs.nixlore.dev> <487408.patch.2698f7085251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487433#issuecomment-3938746609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487408#discussion_r2836490255
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chaddai wants to merge this PR.
+> diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
+> @@ -14,20 +15,21 @@
+> [...]
+> +  version = "1.12.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "clockworklabs";
+>      repo = "spacetimedb";
+> -    rev = "02449737ca3b29e7e39679fccbef541a50f32094";
+> -    hash = "sha256-3e/uxyvxWsEpKV0ynDZ2rqLNIeuBtiG8EEoawswg+0o=";
+> +    rev = "v${finalAttrs.version}";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Chaddai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Chaddai is a maintainer of all touched packages.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - sevenautumns
-
-:x: Pull Request could not be merged (#305350)
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
