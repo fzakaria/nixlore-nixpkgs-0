@@ -1,32 +1,31 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: compile rpy files in the build phase
-Date: Sat, 21 Feb 2026 13:59:56 +0000
-Message-ID: <490290.rc2836209967@nixpkgs.nixlore.dev>
-In-Reply-To: <490290.patch.d3fb03603571@nixpkgs.nixlore.dev>
-References: <490290@nixpkgs.nixlore.dev> <490290.patch.d3fb03603571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.lomiri-calendar-app: Look for month strings on New Event page
+Date: Sat, 21 Feb 2026 14:00:04 +0000
+Message-ID: <490356.c3938832141@nixpkgs.nixlore.dev>
+In-Reply-To: <490356@nixpkgs.nixlore.dev>
+References: <490356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490290#discussion_r2836209967
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490356#issuecomment-3938832141
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-> @@ -34,16 +34,34 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> -  dontBuild = true;
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +
-> +    substituteInPlace game/config.rpy --replace-fail 0.0.0-localbuild ${finalAttrs.version}
-> +
-> +    runHook postConfigure
-> +  '';
+## `nixpkgs-review` result
 
-if separate, that definitely belongs in the patchPhase
-```suggestion
-  postPatch = ''
-    substituteInPlace game/config.rpy --replace-fail 0.0.0-localbuild ${finalAttrs.version}
-  '';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490356 --package nixosTests.lomiri-calendar-app`
+Commit: `e0c8fe2f70e14672e75820c69987fb03baf2f87d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.lomiri-calendar-app
+
+---
+
+Should be better now at least. I'll try to hunt down the issue with the `Poke` the next time I run into it…
