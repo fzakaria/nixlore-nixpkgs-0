@@ -1,31 +1,28 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ncps: fix signNarinfo option example
-Date: Sat, 21 Feb 2026 14:36:24 +0000
-Message-ID: <492793.patch.b472ee6dba61@nixpkgs.nixlore.dev>
-In-Reply-To: <492793@nixpkgs.nixlore.dev>
-References: <492793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-language-server: 0.20.0 -> 0.21.0
+Date: Sat, 21 Feb 2026 14:37:32 +0000
+Message-ID: <492585.c3938886329@nixpkgs.nixlore.dev>
+In-Reply-To: <492585@nixpkgs.nixlore.dev>
+References: <492585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492793/commits/b472ee6dba6158bb6b57bdc21b7e2c74d7b8024e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492585#issuecomment-3938886329
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ncps.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index 96f557edd41f..93bdf4b434f6 100644
---- a/nixos/modules/services/networking/ncps.nix
-+++ b/nixos/modules/services/networking/ncps.nix
-@@ -555,7 +555,7 @@ in
-         signNarinfo = lib.mkOption {
-           type = lib.types.bool;
-           default = true;
--          example = "false";
-+          example = false;
-           description = ''
-             Whether to sign narInfo files or passthru as-is from upstream
-           '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492585`
+Commit: `29e190803da24a693c10b36dde58dce4719200ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- postgres-language-server
