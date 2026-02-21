@@ -1,15 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-02-08 -> 0-unstable-2026-02-15
-Date: Sat, 21 Feb 2026 07:20:32 +0000
-Message-ID: <492686.c3938352610@nixpkgs.nixlore.dev>
-In-Reply-To: <492686@nixpkgs.nixlore.dev>
-References: <492686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: fix runtime dependencies
+Date: Sat, 21 Feb 2026 07:22:56 +0000
+Message-ID: <492624.c3938356761@nixpkgs.nixlore.dev>
+In-Reply-To: <492624@nixpkgs.nixlore.dev>
+References: <492624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492686#issuecomment-3938352610
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492624#issuecomment-3938356761
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Since we build it from the source, shouldn't it be added to the path instead ? 
+
+IMO, using autopatchelfhook is used when dealing with pre complied binaries, don't you think ?
