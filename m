@@ -1,13 +1,13 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ponyc: Fixes code generation to use generic arch, not native
-Date: Sat, 21 Feb 2026 03:14:12 +0000
-Message-ID: <491562.rc2835759484@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 03:15:02 +0000
+Message-ID: <491562.rc2835760126@nixpkgs.nixlore.dev>
 In-Reply-To: <491562.rc2835742123@nixpkgs.nixlore.dev>
 References: <491562@nixpkgs.nixlore.dev> <491562.rc2835742123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491562#discussion_r2835759484
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491562#discussion_r2835760126
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      "x86-64"
 > +    else if stdenv.hostPlatform.parsed.cpu.name == "aarch64" then
 
-Understood - brb
+Danke - that's the normal interface for doing this thing
