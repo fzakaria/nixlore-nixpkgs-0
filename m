@@ -1,27 +1,49 @@
-From: "Mr-Banana-Egg" <Mr-Banana-Egg@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk-nocsd: create package and add mrbananaegg as maintainer
-Date: Sat, 21 Feb 2026 03:46:40 +0000
-Message-ID: <492094.rc2835782851@nixpkgs.nixlore.dev>
-In-Reply-To: <492094.rc2828536804@nixpkgs.nixlore.dev>
-References: <492094@nixpkgs.nixlore.dev> <492094.rc2828536804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 2.0.2 -> 2.0.3
+Date: Sat, 21 Feb 2026 03:58:04 +0000
+Message-ID: <492523.c3938108952@nixpkgs.nixlore.dev>
+In-Reply-To: <492523@nixpkgs.nixlore.dev>
+References: <492523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492094#discussion_r2835782851
-X-GitHub-Login: Mr-Banana-Egg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492523#issuecomment-3938108952
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk-nocsd/package.nix b/pkgs/by-name/gt/gtk-nocsd/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    gtk3
-> +    libadwaita
-> +    glib
-> +    gobject-introspection
-> +  ];
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    gcc -fPIC -shared ./Source/GTK-NoCSD.c -o libgtk-nocsd.so.0 \
+## `nixpkgs-review` result
 
-I see, I have rebased my code base to make only two commits with the names you suggested and removed the `buildPhase`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492523`
+Commit: [`c421bddc0390fc6c060546cca7d914c3f2ced120`](https://github.com/NixOS/nixpkgs/commit/c421bddc0390fc6c060546cca7d914c3f2ced120) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c421bddc0390fc6c060546cca7d914c3f2ced120..pull/492523/head))
+Merge: [`df36e16fa39ae3ad029f79ed58dfd2bdae748571`](https://github.com/NixOS/nixpkgs/commit/df36e16fa39ae3ad029f79ed58dfd2bdae748571)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/22249815076
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
