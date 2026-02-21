@@ -1,64 +1,48 @@
-From: "ismay" <263015513+ismay-tue@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chore(kara): fix build dependencies
-Date: Sat, 21 Feb 2026 15:23:14 +0000
-Message-ID: <492805.patch.07b1a0c4078e@nixpkgs.nixlore.dev>
-In-Reply-To: <492805@nixpkgs.nixlore.dev>
-References: <492805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcap_ng: fix hardcoded executable path
+Date: Sat, 21 Feb 2026 15:24:04 +0000
+Message-ID: <492806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492805/commits/07b1a0c4078e69d5d715876b9ba1dc2a7558d03a
-X-GitHub-Login: ismay-tue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492806
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kara/package.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+`captest` tries to call itself with `/usr/bin/captest`. Correct the path.
 
-diff --git a/pkgs/by-name/ka/kara/package.nix b/pkgs/by-name/ka/kara/package.nix
-index 6f09fe6392bd..1a0acbef7948 100644
---- a/pkgs/by-name/ka/kara/package.nix
-+++ b/pkgs/by-name/ka/kara/package.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   nix-update-script,
-   kdePackages,
-+  cmake,
-+  qt6,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kara";
-@@ -16,21 +18,21 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SqFEtz4X9ZbzA4hEgHLDIqhQE0kuB6ht5i1gyFeEHyM=";
-   };
- 
--  nativeBuildInputs = with pkgs; [
-+  nativeBuildInputs = [
-     cmake
--    extra-cmake-modules
-+    kdePackages.extra-cmake-modules
-     qt6.wrapQtAppsHook
-   ];
- 
--  buildInputs = with pkgs.kdePackages; [
--    libplasma
--    plasma-activities
--    plasma-workspace
--    kwin
--    kcoreaddons
--    kconfig
--    kpackage
--    kdeclarative
-+  buildInputs = [
-+    kdePackages.libplasma
-+    kdePackages.plasma-activities
-+    kdePackages.plasma-workspace
-+    kdePackages.kwin
-+    kdePackages.kcoreaddons
-+    kdePackages.kconfig
-+    kdePackages.kpackage
-+    kdePackages.kdeclarative
-   ];
- 
-   cmakeFlags = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492806
+base-commit: 5aee5124754a5cbc0703c061a045f56ba09efe99
