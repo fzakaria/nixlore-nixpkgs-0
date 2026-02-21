@@ -1,18 +1,15 @@
-From: "craigfurman" <craigfurman@users.noreply.github.com>
+From: "jagadam97" <jagadam97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.telescope-nvim: add plenary-nvim dependency
-Date: Sat, 21 Feb 2026 13:32:28 +0000
-Message-ID: <492746.c3938786104@nixpkgs.nixlore.dev>
-In-Reply-To: <492746@nixpkgs.nixlore.dev>
-References: <492746@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: antigravity-fhs
+Date: Sat, 21 Feb 2026 13:33:17 +0000
+Message-ID: <492621.c3938787083@nixpkgs.nixlore.dev>
+In-Reply-To: <492621@nixpkgs.nixlore.dev>
+References: <492621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492746#issuecomment-3938786104
-X-GitHub-Login: craigfurman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492621#issuecomment-3938787083
+X-GitHub-Login: jagadam97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, I should probably have explained exactly why I think something
-might be needed! After a recent nixpkgs bump, my home-manager-configured
-neovim's telescope started complaining that it couldn't find plenary
-modules. Applying this identical override in my overlay fixes the issue.
+@exil0867 even i was able to build the same without any issue.
