@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.0.0
-Date: Sat, 21 Feb 2026 07:25:40 +0000
-Message-ID: <492567.rc2835940183@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 07:26:23 +0000
+Message-ID: <492567.rc2835940704@nixpkgs.nixlore.dev>
 In-Reply-To: <492567@nixpkgs.nixlore.dev>
 References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2835940183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2835940704
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/kde/misc/kraft/default.nix b/pkgs/kde/misc/kraft/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +}:
-> +mkKdeDerivation rec {
-> +  pname = "kraft";
-> +  version = "2.0.0";
-> +  src = fetchFromGitHub {
-> +    owner = "dragotin";
-> +    repo = "kraft";
-> +    rev = "v${version}";
+> +    plasma5support
+> +    kcontacts
+> +    ktexttemplate
+> +    akonadi
+> +    akonadi-contacts
+> +  ];
+> +
+> +  meta = {
 
-```suggestion
-    tag = "v${version}";
-```
+No mainProgram ? No maintainer ? No team ?
