@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wykurz" <wykurz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qwen-code: 0.10.1 -> 0.10.5
-Date: Sat, 21 Feb 2026 04:43:39 +0000
-Message-ID: <492666.patch.8b33f0b974ad@nixpkgs.nixlore.dev>
-In-Reply-To: <492666@nixpkgs.nixlore.dev>
-References: <492666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rcp: 0.21.1 -> 0.31.0
+Date: Sat, 21 Feb 2026 04:47:46 +0000
+Message-ID: <492667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492666/commits/8b33f0b974ad57eefd434b6c28a79885eaedc6e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492667
+X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index b7de34d8c949..9c1db1eebfdf 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -14,16 +14,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "qwen-code";
--  version = "0.10.1";
-+  version = "0.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "QwenLM";
-     repo = "qwen-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5o0czo6NmygF78vFkIWjK/Ab5yRaYNZm5vOck355NJE=";
-+    hash = "sha256-k6o8X98f7zMgB5gsw1cX8rfxE88LTgz5qgDTZ+rLeMA=";
-   };
- 
--  npmDepsHash = "sha256-RwncE9D6MRXLCJUNjoQFxQ40y+Q9/LQUrqnGfzQCduU=";
-+  npmDepsHash = "sha256-L5Ga/TZ1dhlZWx9cCk988dIax4w92B2L4uviUSsgn1c=";
- 
-   # npm 11 incompatible with fetchNpmDeps
-   # https://github.com/NixOS/nixpkgs/issues/474535
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492667
+base-commit: 5d9407588c7a12008be942fe25d89970d7b3f0b6
