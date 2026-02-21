@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ligolo-ng: 0.8.2 -> 0.8.3
-Date: Sat, 21 Feb 2026 11:44:41 +0000
-Message-ID: <492141.c3938656778@nixpkgs.nixlore.dev>
-In-Reply-To: <492141@nixpkgs.nixlore.dev>
-References: <492141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: improve derivation and add updateScript
+Date: Sat, 21 Feb 2026 11:47:20 +0000
+Message-ID: <492208.c3938659664@nixpkgs.nixlore.dev>
+In-Reply-To: <492208@nixpkgs.nixlore.dev>
+References: <492208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492141#issuecomment-3938656778
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492208#issuecomment-3938659664
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Letgamer wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Letgamer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Letgamer is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 492208`
+Commit: `9b475d79a9598a236e27228fe5539bd409cd34fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librelane
+- librelane.dist
