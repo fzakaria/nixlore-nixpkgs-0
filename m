@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghr: 0.17.2 -> 0.18.0
-Date: Sat, 21 Feb 2026 12:38:34 +0000
-Message-ID: <492756.patch.28c9876809ad@nixpkgs.nixlore.dev>
-In-Reply-To: <492756@nixpkgs.nixlore.dev>
-References: <492756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.135.0 -> 1.136.0
+Date: Sat, 21 Feb 2026 12:39:32 +0000
+Message-ID: <492754.c3938721545@nixpkgs.nixlore.dev>
+In-Reply-To: <492754@nixpkgs.nixlore.dev>
+References: <492754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492756/commits/28c9876809ad96ebae72b4daacd7eea4da2d8a3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492754#issuecomment-3938721545
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghr/package.nix b/pkgs/by-name/gh/ghr/package.nix
-index 9c5e40805de0..b17d1975381a 100644
---- a/pkgs/by-name/gh/ghr/package.nix
-+++ b/pkgs/by-name/gh/ghr/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ghr";
--  version = "0.17.2";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "tcnksm";
-     repo = "ghr";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-m+s8nPAJFd7d7yNVBEnh6uXpNVggxJSmb0x+/hnJEK4=";
-+    sha256 = "sha256-Dh6po4sdNbxk3PICJLqfpwf0WmSkfzQNZ0FrCb6XXes=";
-   };
- 
-   vendorHash = "sha256-zn39fh8uX7NN0IAIjBCftP6zfzvK7T6/LPp/awIujtg=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492754`
+Commit: `e2b1008ed22af5016711c4093588e9304b5fb7b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
