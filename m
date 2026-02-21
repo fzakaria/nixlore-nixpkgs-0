@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] par-lang: 0-unstable-2026-02-10 -> 0-unstable-2026-02-20
-Date: Sat, 21 Feb 2026 17:01:00 +0000
-Message-ID: <492817.patch.421044a7f7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <492817@nixpkgs.nixlore.dev>
-References: <492817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] anytype: 0.53.1 -> 0.54.2
+Date: Sat, 21 Feb 2026 17:05:57 +0000
+Message-ID: <492818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492817/commits/421044a7f7e1eea62ee03a04da65d8068cbf902f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492818
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/par-lang/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #491128.
 
-diff --git a/pkgs/by-name/pa/par-lang/package.nix b/pkgs/by-name/pa/par-lang/package.nix
-index 853f30797008..59df35b2163d 100644
---- a/pkgs/by-name/pa/par-lang/package.nix
-+++ b/pkgs/by-name/pa/par-lang/package.nix
-@@ -19,13 +19,13 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "par-lang";
--  version = "0-unstable-2026-02-10";
-+  version = "0-unstable-2026-02-20";
- 
-   src = fetchFromGitHub {
-     owner = "faiface";
-     repo = "par-lang";
--    rev = "0bea31c716761fb608a1a43013e5c6b30ad6bd7f";
--    hash = "sha256-1dqQ8h2F7erKeZAL8RRdG/uCBF39gyunS2Jna8lcv0k=";
-+    rev = "a43b59ab58b503f8e3171d9bdeba02ad0d43d0b4";
-+    hash = "sha256-GTYRPhn6y7yaBMrxYAywnSOOggxI3+e7WlNWcMbuvNk=";
-   };
- 
-   cargoHash = "sha256-Z0aTVloZY3UQWkL3+cMqxfzACLwD7OayjBPZbQ0bk1c=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492818
+base-commit: 6afecd1e3d5babfbc23f8d5843fd4e56df7aaf0a
