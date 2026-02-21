@@ -1,40 +1,42 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb*: fix build for x86_64-darwin and musl
-Date: Sat, 21 Feb 2026 10:20:06 +0000
-Message-ID: <492716.patch.7495f3f862be@nixpkgs.nixlore.dev>
-In-Reply-To: <492716@nixpkgs.nixlore.dev>
-References: <492716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.10.7 -> 3.10.8
+Date: Sat, 21 Feb 2026 10:21:24 +0000
+Message-ID: <492715.c3938564078@nixpkgs.nixlore.dev>
+In-Reply-To: <492715@nixpkgs.nixlore.dev>
+References: <492715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492716/commits/7495f3f862bead9932f012bbcfdf8b0d6a3717f3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492715#issuecomment-3938564078
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous change of moving CXXFLAGS into env overwrote the
-env variables specified in the "common" attrSet which is the
-base for the attrs passed to mkDerivation.
----
- pkgs/servers/sql/mariadb/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index ecb8349406a8..4f44473df795 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -365,9 +365,11 @@ let
-             rm -r "$out"/OFF
-           '';
- 
--        env = lib.optionalAttrs stdenv.hostPlatform.isi686 {
--          CXXFLAGS = "-fpermissive";
--        };
-+        env =
-+          lib.optionalAttrs stdenv.hostPlatform.isi686 {
-+            CXXFLAGS = "-fpermissive";
-+          }
-+          // (common.env or { });
- 
-         passthru = {
-           inherit client;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `d82a6980b1a23a270bb8a33a457c506f54d08be7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- postfix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- postfix
