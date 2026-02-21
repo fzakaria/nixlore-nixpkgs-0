@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nnn:_5.1_=E2=86=92_5.2?=
-Date: Sat, 21 Feb 2026 21:06:02 +0000
-Message-ID: <490328.merged.1771707962@nixpkgs.nixlore.dev>
-In-Reply-To: <490328@nixpkgs.nixlore.dev>
-References: <490328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.8.3 -> 7.9.3
+Date: Sat, 21 Feb 2026 22:02:46 +0000
+Message-ID: <490315.merged.1771711366@nixpkgs.nixlore.dev>
+In-Reply-To: <490315@nixpkgs.nixlore.dev>
+References: <490315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490328
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490315
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63e1a884a2f1a7b9b1dba82acead5d7dfe2b286b.
+Merged into master as 8487cfa204f735e53e88d49a93e50598e15f2e58.
