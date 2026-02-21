@@ -1,13 +1,13 @@
-From: "Aroshold" <Aroshold@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Winboat: Unable to install docker image
-Date: Sat, 21 Feb 2026 07:06:00 +0000
-Message-ID: <481256.closed.1771657560@nixpkgs.nixlore.dev>
-In-Reply-To: <481256@nixpkgs.nixlore.dev>
-References: <481256@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: reversal-icon-theme
+Date: Sat, 21 Feb 2026 13:21:49 +0000
+Message-ID: <481518.closed.1771680109@nixpkgs.nixlore.dev>
+In-Reply-To: <481518@nixpkgs.nixlore.dev>
+References: <481518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481256
-X-GitHub-Login: Aroshold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481518
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
