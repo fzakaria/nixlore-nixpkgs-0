@@ -1,39 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroic{,-unwrapped}: 2.19.1 -> 2.20.0; gogdl: 1.2.0 -> 1.2.1; heroic-unwrapped.legendary: 0.20.39 -> 0.20.41
-Date: Sat, 21 Feb 2026 00:07:11 +0000
-Message-ID: <492615.r3834681727@nixpkgs.nixlore.dev>
-In-Reply-To: <492615@nixpkgs.nixlore.dev>
-References: <492615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibind: init at 0.1.22
+Date: Sat, 21 Feb 2026 00:11:57 +0000
+Message-ID: <492576.rc2835560432@nixpkgs.nixlore.dev>
+In-Reply-To: <492576.patch.017e3f6b38ca@nixpkgs.nixlore.dev>
+References: <492576@nixpkgs.nixlore.dev> <492576.patch.017e3f6b38ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492615#pullrequestreview-3834681727
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492576#discussion_r2835560432
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ibind/default.nix b/pkgs/development/python-modules/ibind/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  pythonRelaxDeps = [
+> +    "requests"
+> +    "websocket-client"
+> +  ];
+> +
+> +  pythonImportsCheck = [ "ibind" ];
+> +
 
-Thanks! Working well for me (including Zoom-Platform integration.) Probably want to separate the `gogdl` update to its own commit before the Heroic update. Otherwise, looks good! Thanks for the contribution.
-
-## `nixpkgs-review` result for [#492615](https://github.com/NixOS/nixpkgs/pull/492615)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 492615`
-Commit: [`b1e1e18bb74814f9f5dd6f5f48c6716282606179`](https://github.com/NixOS/nixpkgs/commit/b1e1e18bb74814f9f5dd6f5f48c6716282606179) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1e1e18bb74814f9f5dd6f5f48c6716282606179..pull/492615/head))
-Merge: [`49b6496df66b46e8723c292b18622f6687a4f158`](https://github.com/NixOS/nixpkgs/commit/49b6496df66b46e8723c292b18622f6687a4f158)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/22246324811
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- gogdl
-- gogdl.dist
-- heroic
-- heroic-unwrapped
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+any way to run the tests? https://github.com/Voyz/ibind/tree/master/test
