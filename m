@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ponyc: Fixes code generation to use generic arch, not native
-Date: Sat, 21 Feb 2026 03:48:05 +0000
-Message-ID: <491562.rc2835783734@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 04:32:07 +0000
+Message-ID: <491562.rc2835817087@nixpkgs.nixlore.dev>
 In-Reply-To: <491562.rc2835763443@nixpkgs.nixlore.dev>
 References: <491562@nixpkgs.nixlore.dev> <491562.rc2835763443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491562#discussion_r2835783734
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491562#discussion_r2835817087
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else
 > +      "native";
 
-Haha no problem, I feel like we're starting to converge on interfaces like this :)
+FYI - I'm working on integrating llvm's linker into ponyc in order to remove the gcc dependency.  I may ask for your help when I get that released in ponyc, because it will break the nixos build.
