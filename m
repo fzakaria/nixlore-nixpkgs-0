@@ -1,21 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix runtime dependencies
-Date: Sat, 21 Feb 2026 08:48:09 +0000
-Message-ID: <492624.r3835402246@nixpkgs.nixlore.dev>
-In-Reply-To: <492624@nixpkgs.nixlore.dev>
-References: <492624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.30.3 -> 0.30.4
+Date: Sat, 21 Feb 2026 08:50:49 +0000
+Message-ID: <492678.c3938472414@nixpkgs.nixlore.dev>
+In-Reply-To: <492678@nixpkgs.nixlore.dev>
+References: <492678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492624#pullrequestreview-3835402246
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492678#issuecomment-3938472414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@matthiasbeyer wants to merge this PR.
 
-This patch does nothing since we don't use `autoPatchelfHook` in `signal-desktop`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-> Also its weird that some `runtimeDependencies` from `signal-desktop-bin` do now show up in this build script.
-
-It is expected since they are used to patch the bundled electron and this package uses the system electron which doesn't need patching.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
