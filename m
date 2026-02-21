@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/52] lomiri.gsettings-qt: 1.1.0 -> 1.1.1
-Date: Sat, 21 Feb 2026 14:28:20 +0000
-Message-ID: <492790.patch.03d88e4353dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/52] graphicsmagick: remove libheifSupport option
+Date: Sat, 21 Feb 2026 14:28:21 +0000
+Message-ID: <492790.patch.cf88d0dca726@nixpkgs.nixlore.dev>
 In-Reply-To: <492790@nixpkgs.nixlore.dev>
 References: <492790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/03d88e4353ddffa3ec9ea82218a1f0ab5f00155c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492790/commits/cf88d0dca726c65f2d258d1466da303230dfc0f6
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/development/gsettings-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gr/graphicsmagick/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
-index 7a836d1f59fc..285af24eedec 100644
---- a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
-+++ b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
+index 3b5cb4b341e0..7859cf088683 100644
+--- a/pkgs/by-name/gr/graphicsmagick/package.nix
++++ b/pkgs/by-name/gr/graphicsmagick/package.nix
+@@ -16,7 +16,6 @@
+   libtool,
+   libwebp,
+   libxml2,
+-  libheifSupport ? true,
+   libheif,
+   nukeReferences,
+   pkg-config,
+@@ -49,14 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libjpeg
+     libjxl
++    libheif
+     libpng
+     libtiff
+     libtool
+     libwebp
+     libxml2
+     zlib
+-  ]
+-  ++ lib.optionals libheifSupport [ libheif ];
++  ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gsettings-qt";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/gsettings-qt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NUrJ3xQnef7TwPa7AIZaiI7TAkMe+nhuEQ/qC1H1Ves=";
-+    hash = "sha256-JgfDa4MStNyG84PmJNOC+1x/wwQiJpJwWV9XVwzkWYw=";
-   };
- 
-   outputs = [
+   nativeBuildInputs = [
+     nukeReferences
