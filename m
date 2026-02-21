@@ -1,388 +1,67 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfs-tools: rename from squashfsTools, enable structuredAttrs
-Date: Sat, 21 Feb 2026 03:42:15 +0000
-Message-ID: <489654.c3938089744@nixpkgs.nixlore.dev>
-In-Reply-To: <489654@nixpkgs.nixlore.dev>
-References: <489654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: 11.1 -> 11.3
+Date: Sat, 21 Feb 2026 08:46:04 +0000
+Message-ID: <489628.c3938467366@nixpkgs.nixlore.dev>
+In-Reply-To: <489628@nixpkgs.nixlore.dev>
+References: <489628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489654#issuecomment-3938089744
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489628#issuecomment-3938467366
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 489654`
-Commit: [`08b1e715bf37af7bbc477223e0e493870d233b92`](https://github.com/NixOS/nixpkgs/commit/08b1e715bf37af7bbc477223e0e493870d233b92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08b1e715bf37af7bbc477223e0e493870d233b92..pull/489654/head))
-Merge: [`3c4ce0bc837b13010f8420f8a109a567a53cee6a`](https://github.com/NixOS/nixpkgs/commit/3c4ce0bc837b13010f8420f8a109a567a53cee6a)
-
-Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/22248475408
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- fspy
-
-  :fast_forward: 3 packages blacklisted:
-
-- appimage-run-tests
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 11 packages failed to build:
-
-- blivet-gui
-- blivet-gui.dist
-- cisco-packet-tracer_9
-- exodus
-- hifile
-- immersed
-- ldtk
-- python313Packages.blivet
-- python313Packages.blivet.dist
-- python314Packages.blivet
-- python314Packages.blivet.dist
-
-  :white_check_mark: 218 packages built:
-
-- altair
-- altus
-- ankama-launcher
-- appimage-run
-- apptainer
-- apptainer-overriden-nixos
-- archipelago
-- arduino-ide
-- artisan
-- artix-games-launcher
-- badlion-client
-- bazecor
-- beeper
-- betterdiscord-installer
-- beyond-all-reason
-- bloomrpc
-- bluemail
-- bootstrap-studio
-- buckets
-- buttercup-desktop
-- cables
-- caido
-- capacities
-- caprine-bin
-- cargo-bundle
-- chatbox
-- chatzone-desktop
-- chrysalis
-- cider
-- clash-nyanpasu
-- clickup
-- clockify
-- code-cursor
-- code-cursor-fhs
-- codux
-- cozy-drive
-- crypto-org-wallet
-- cubelify
-- cura-appimage
-- davinci-resolve
-- davinci-resolve-studio
-- dbgate
-- deskreen
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- distrobuilder
-- dopamine
-- dracut
-- electron-mail
-- everdo
-- fastmail-desktop
-- fflogs
-- fiddler-everywhere
-- firefly-desktop
-- flexoptix-app
-- fluent-reader
-- framesh
-- freelens-bin
-- ftb-app
-- gdevelop
-- gdlauncher-carbon
-- gearlever
-- golden-cheetah-bin
-- hamrs
-- hamrs-pro
-- hamsket
-- handheld-daemon-ui
-- heptabase
-- hey-mail
-- heynote
-- hoppscotch
-- httpie-desktop
-- hydralauncher
-- insomnia
-- irccloud
-- jan
-- jbrowse
-- jet-pilot
-- kchat
-- keet
-- kmeet
-- krunker
-- labymod-launcher
-- lbry
-- ledger-live-desktop
-- lens
-- listen1
-- lmath
-- lmstudio
-- losslesscut-bin
-- lunar-client
-- lunatask
-- lycheeslicer
-- mathpix-snipping-tool
-- mendeley
-- mobilecoin-wallet
-- mochi
-- mockoon
-- molotov
-- motrix
-- mqttx
-- muffon
-- mycrypto
-- navicat-premium
-- nextcloud-talk-desktop
-- nixpkgs-manual
-- nordpass
-- nosql-booster
-- nosql-workbench
-- notable
-- notesnook
-- notion-app-enhanced
-- nuclear
-- osu-lazer-bin
-- p3x-onenote
-- paperlib
-- parsify
-- pcloud
-- pinokio
-- plex-desktop
-- plex-htpc
-- plexamp
-- protonup-qt
-- proxyman
-- pureref
-- qidi-slicer-bin
-- qidi-studio
-- quba
-- quiet
-- railway-wallet
-- rambox
-- raven-reader
-- redact
-- remnote
-- requestly
-- revolt-desktop
-- ripcord
-- saleae-logic-2
-- simplex-chat-desktop
-- singularity
-- singularity-overriden-nixos
-- sleek-todo
-- snipaste
-- sonixd
-- sozi
-- spotify
-- spotifywm
-- squashfs-tools
-- ssb-patchwork
-- starc
-- status-im
-- steam-art-manager
-- steam-rom-manager
-- sunsama
-- sylk
-- termius
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
-- timeular
-- tk-safe
-- todoist-electron
-- tradingview
-- trezor-suite
-- tusk
-- tutanota-desktop
-- udocker
-- udocker.dist
-- uhk-agent
-- uhk-udev-rules
-- upscayl
-- via
-- vial
-- vivaldi-ffmpeg-codecs
-- volanta
-- wechat
-- wootility
-- wowup-cf
-- xapp-thumbnailers
-- xlights
-- xnconvert
-- xnviewmp
-- zecwallet-lite
-- zettlr
-- zoho-mail-desktop
-
----
-
-Error logs: `x86_64-linux`
-
-ldtk
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Archive:  /nix/store/pnb3a6lk6nglw2scwwx4gbbwv42cksqw-ubuntu-distribution.zip
-  inflating: LDtk 1.5.3 installer.AppImage
-bwrap: setting up uid map: Permission denied</pre>
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- fspy
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 2 packages failed to build:
-
-- exodus
-- navicat-premium
-
-  :white_check_mark: 86 packages built:
-
-- appimage-run
-- apptainer
-- apptainer-overriden-nixos
-- archipelago
-- buckets
-- caido
-- cargo-bundle
-- code-cursor
-- code-cursor-fhs
-- dbgate
-- deskreen
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- distrobuilder
-- dracut
-- fflogs
-- freelens-bin
-- ftb-app
-- gdlauncher-carbon
-- gearlever
-- hamrs
-- hamrs-pro
-- httpie-desktop
-- hydralauncher
-- immersed
-- mochi
-- mqttx
-- nixpkgs-manual
-- notesnook
-- p3x-onenote
-- parsify
-- requestly
-- revolt-desktop
-- simplex-chat-desktop
-- singularity
-- singularity-overriden-nixos
-- squashfs-tools
-- status-im
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
-- todoist-electron
-- trezor-suite
-- udocker
-- udocker.dist
-- vivaldi-ffmpeg-codecs
-- wechat
-- widevine-cdm
-- wootility
-- xapp-thumbnailers
-- xlights
-- xnconvert
-- xnviewmp
+11.3 got released
+btw, I think stable should have mono 10.4.1
+```diff
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index 698b386300db..4e4a38b2db33 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -115,9 +115,9 @@ rec {
+ 
+     ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+-      version = "10.0.0";
++      version = "10.4.1";
+       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
+-      hash = "sha256-26ynPl0J96OnwVetBCia+cpHw87XAS1GVEpgcEaQK4c=";
++      hash = "sha256-Bx9LKIfhyXoR15H/PWW+lCnu1t7EwnCIiL/VRro1jiM=";
+     };
+ 
+     patches = [
+@@ -142,9 +142,9 @@ rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "11.1";
++    version = "11.3";
+     url = "https://dl.winehq.org/wine/source/11.x/wine-${version}.tar.xz";
+-    hash = "sha256-v0x8j7XYwfZW8wor6pOHDIXxP/gxGrL2Hd75AOsoy48=";
++    hash = "sha256-u+QhWM/cZzKAlx4Ayb6CCwWBbI9qVouArngpwGxFXiQ=";
+ 
+     patches = [
+       # Also look for root certificates at $NIX_SSL_CERT_FILE
+@@ -154,7 +154,7 @@ rec {
+     # see https://gitlab.winehq.org/wine/wine-staging
+     staging = fetchFromGitLab {
+       inherit version;
+-      hash = "sha256-KBiESkLVEEWyUPzv1I7j8U9zjqfYdF+FL6wRCcIE290=";
++      hash = "sha256-xWGReYrEWfguhtDNS9gjnomJF+4AOr0zEmfd3NT4eNQ=";
+       domain = "gitlab.winehq.org";
+       owner = "wine";
+       repo = "wine-staging";
+@@ -177,9 +177,9 @@ rec {
+ 
+     ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+-      version = "10.3.0";
++      version = "11.0.0";
+       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
+-      hash = "sha256-zs5cYxgAlN/98B0PvjYqS2BuUoC5jN/RuFaM35tXL5g=";
++      hash = "sha256-1+/t4Lm9z1ITT4zWztWdn+zpdvcLEaQAvbR7hkVpzSc=";
+     };
+ 
+     updateScript = writeShellScript "update-wine-unstable" ''
+```
