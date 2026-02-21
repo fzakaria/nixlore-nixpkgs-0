@@ -1,45 +1,30 @@
 From: "Lu Wang" <rebmit@rebmit.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cinny-desktop: 4.10.2 -> 4.10.5
-Date: Sat, 21 Feb 2026 12:02:02 +0000
-Message-ID: <492738.patch.7090cb77c6af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cinny-unwrapped: add comment to remind updating cinny-desktop
+Date: Sat, 21 Feb 2026 12:02:03 +0000
+Message-ID: <492738.patch.f782832984ce@nixpkgs.nixlore.dev>
 In-Reply-To: <492738@nixpkgs.nixlore.dev>
 References: <492738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492738/commits/7090cb77c6af88935b49f990581229ca5404d84f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492738/commits/f782832984ceec2a2742a4896e578fa916fced29
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Bart Oostveen <bart.oos.2006@gmail.com>
 ---
- pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index d5c1082760ab..98e826f532fa 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -18,18 +18,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cinny-desktop";
-   # We have to be using the same version as cinny-web or this isn't going to work.
--  version = "4.10.2";
-+  version = "4.10.5";
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 3319d5d2d75d..163c956813b7 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -14,6 +14,7 @@
+ 
+ buildNpmPackage rec {
+   pname = "cinny-unwrapped";
++  # Remember to update cinny-desktop when bumping this version.
+   version = "4.10.5";
  
    src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M1p8rwdNEsKvZ1ssxsFyfiIBS8tKrXhuz85CKM4dSRw=";
-+    hash = "sha256-DRSafPNED9fpm3w5K4a9r8581xMpttfo7BEDBIJ87Kc=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
--  cargoHash = "sha256-Ie6xq21JoJ37j/BjdVrsiJ3JULVEV5ZwN3hf9NhfXVA=";
-+  cargoHash = "sha256-q6YMAjK+BBYBpk8menA1sM3x/FCnAh40t70fs9knnRo=";
- 
-   postPatch =
-     let
