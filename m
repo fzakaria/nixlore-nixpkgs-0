@@ -1,28 +1,30 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfire: update ecosystem to 0.11.0
-Date: Sat, 21 Feb 2026 07:45:57 +0000
-Message-ID: <492535.rc2835954011@nixpkgs.nixlore.dev>
-In-Reply-To: <492535.rc2835299812@nixpkgs.nixlore.dev>
-References: <492535@nixpkgs.nixlore.dev> <492535.rc2835299812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gvm-tools: 25.4.5 -> 25.4.6
+Date: Sat, 21 Feb 2026 08:16:18 +0000
+Message-ID: <492314.c3938437465@nixpkgs.nixlore.dev>
+In-Reply-To: <492314@nixpkgs.nixlore.dev>
+References: <492314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492535#discussion_r2835954011
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492314#issuecomment-3938437465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
-> @@ -12,7 +12,8 @@ lib.makeScope pkgs.newScope (
->    {
->      wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
->      wcm = callPackage ./wcm.nix { };
-> -    wf-shell = callPackage ./wf-shell.nix { };
-> +    wf-shell = callPackage ./wf-shell { };
-> +    pixdecor = callPackage ./pixdecor.nix { };
+## `nixpkgs-review` result
 
-I actually haven't noticed pixdecor being there.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-As for compatibility, other than wf-config's breaking change I don't think it's going to be a big deal.
+Command: `nixpkgs-review pr 492314`
+Commit: `dfcd08b177937ab98555429d3cd46f6818139e31`
 
-I'll withdraw the separate `pixdecor` addition.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gvm-tools (python313Packages.gvm-tools)
+- gvm-tools.dist (python313Packages.gvm-tools.dist)
+- python314Packages.gvm-tools
+- python314Packages.gvm-tools.dist
