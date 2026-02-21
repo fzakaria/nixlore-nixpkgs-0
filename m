@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.stable.nurl: init at 0.4.0
-Date: Sat, 21 Feb 2026 02:50:46 +0000
-Message-ID: <488574.merged.1771642246@nixpkgs.nixlore.dev>
-In-Reply-To: <488574@nixpkgs.nixlore.dev>
-References: <488574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frotz: 2.54 -> 2.55
+Date: Sat, 21 Feb 2026 19:11:04 +0000
+Message-ID: <488606.c3939269841@nixpkgs.nixlore.dev>
+In-Reply-To: <488606@nixpkgs.nixlore.dev>
+References: <488606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488574
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488606#issuecomment-3939269841
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 848775bf0ece8a765acd46c23b947d5425b7fb02.
+Already done in https://github.com/NixOS/nixpkgs/pull/463841
