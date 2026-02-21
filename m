@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: init at 0.4.1b1
-Date: Sat, 21 Feb 2026 21:51:06 +0000
-Message-ID: <492333.r3836107374@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 21:56:50 +0000
+Message-ID: <492333.merged.1771711010@nixpkgs.nixlore.dev>
 In-Reply-To: <492333@nixpkgs.nixlore.dev>
 References: <492333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333#pullrequestreview-3836107374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492333
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as ac4ee727c8033d8e2f83b4fd19e154862203c23a.
