@@ -1,15 +1,17 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.34.0 -> 5.35.0
-Date: Sat, 21 Feb 2026 05:50:38 +0000
-Message-ID: <492641.c3938232668@nixpkgs.nixlore.dev>
-In-Reply-To: <492641@nixpkgs.nixlore.dev>
-References: <492641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: add meta.mainProgram
+Date: Sat, 21 Feb 2026 05:51:46 +0000
+Message-ID: <492676.r3835096386@nixpkgs.nixlore.dev>
+In-Reply-To: <492676@nixpkgs.nixlore.dev>
+References: <492676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492641#issuecomment-3938232668
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492676#pullrequestreview-3835096386
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 78701 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
