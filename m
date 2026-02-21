@@ -1,48 +1,34 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Nivayu" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nn: fix build with gcc15
-Date: Sat, 21 Feb 2026 15:05:35 +0000
-Message-ID: <492802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nn: fix build with gcc15
+Date: Sat, 21 Feb 2026 15:05:36 +0000
+Message-ID: <492802.patch.ef673c353ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <492802@nixpkgs.nixlore.dev>
+References: <492802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492802/commits/ef673c353ec3a0ff0f8271d71ad51accae161199
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build, as noted in https://github.com/NixOS/nixpkgs/issues/475479
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492802
-base-commit: 2cf009ee1e152ddf66495da2e83c9685201a7e32
+ pkgs/by-name/nn/nn/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/nn/nn/package.nix b/pkgs/by-name/nn/nn/package.nix
+index 792890e5c422..72fa1e817abc 100644
+--- a/pkgs/by-name/nn/nn/package.nix
++++ b/pkgs/by-name/nn/nn/package.nix
+@@ -17,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/nn";
+ 
++  # fixes:
++  # triangle.c: In function 'triangulate':
++  # triangle.c:15619:1: error: number of arguments doesn't match prototype
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
++
+   passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = {
