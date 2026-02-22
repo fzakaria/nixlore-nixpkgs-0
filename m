@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.58 -> 3.16.59
-Date: Sun, 22 Feb 2026 03:36:42 +0000
-Message-ID: <491713.merged.1771731402@nixpkgs.nixlore.dev>
-In-Reply-To: <491713@nixpkgs.nixlore.dev>
-References: <491713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] signal-desktop: add darwin support
+Date: Sun, 22 Feb 2026 09:55:14 +0000
+Message-ID: <491588.r3837171401@nixpkgs.nixlore.dev>
+In-Reply-To: <491588@nixpkgs.nixlore.dev>
+References: <491588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491713
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#pullrequestreview-3837171401
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 237cdb44ab2371a74d78a057963a41740986ba59.
+Approved.
+
+So looking forward to getting my signal from nixpkgs.
+
+Thanks a bunch for finishing the Darwin port!
+
+Reviewed-by: dwt <dwt@users.noreply.github.com>
