@@ -1,15 +1,17 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2026-02-12 -> 0-unstable-2026-02-20
-Date: Sun, 22 Feb 2026 05:28:51 +0000
-Message-ID: <492933.c3940212109@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 05:29:03 +0000
+Message-ID: <492933.r3836757937@nixpkgs.nixlore.dev>
 In-Reply-To: <492933@nixpkgs.nixlore.dev>
 References: <492933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492933#issuecomment-3940212109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492933#pullrequestreview-3836757937
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
