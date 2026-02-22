@@ -1,13 +1,13 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sc: 2024-08-15 -> 7.16_1.1.4, add meta.platforms
-Date: Sun, 22 Feb 2026 07:42:47 +0000
-Message-ID: <492925.rc2837322799@nixpkgs.nixlore.dev>
-In-Reply-To: <492925.patch.e2109ddca5c2@nixpkgs.nixlore.dev>
-References: <492925@nixpkgs.nixlore.dev> <492925.patch.e2109ddca5c2@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 07:45:36 +0000
+Message-ID: <492925.rc2837327083@nixpkgs.nixlore.dev>
+In-Reply-To: <492925.rc2837322799@nixpkgs.nixlore.dev>
+References: <492925@nixpkgs.nixlore.dev> <492925.rc2837322799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492925#discussion_r2837322799
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492925#discussion_r2837327083
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "2024-08-15";
 > +  version = "7.16_1.1.3-unstable-2026-01-18";
 
-7.16_1.1.4
+God dammit, lemme just replace that.
