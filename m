@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-140-unwrapped: 140.7.0esr -> 140.7.1esr
-Date: Sun, 22 Feb 2026 18:35:31 +0000
-Message-ID: <490995.merged.1771785331@nixpkgs.nixlore.dev>
-In-Reply-To: <490995@nixpkgs.nixlore.dev>
-References: <490995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-install: fix build when cross compiling
+Date: Sun, 22 Feb 2026 18:54:03 +0000
+Message-ID: <490936.rc2838374559@nixpkgs.nixlore.dev>
+In-Reply-To: <490936.rc2838250155@nixpkgs.nixlore.dev>
+References: <490936@nixpkgs.nixlore.dev> <490936.rc2838250155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490995
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490936#discussion_r2838374559
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6b04289e7dea400f8817c8985e7ef68b6766ccca.
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -1940,13 +1941,15 @@ builtins.intersectAttrs super {
+> [...]
+> +      old.postInstall
+> +      + lib.optionalString canExecute ''
+> +        mkdir -p "$out/share/man/man1"
+> +        "$out/bin/cabal" man --raw > "$out/share/man/man1/cabal.1"
+> +
+> +        wrapProgram "$out/bin/cabal" \
+> +          --prefix PATH : "${pkgs.lib.makeBinPath [ pkgs.groff ]}"
+> +      '';
+
+Oooh good point. Changed that but won't be able to test a cross build the next few days
