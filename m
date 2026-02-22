@@ -1,53 +1,33 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "Sean Link" <sean.link@lightdeckdx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digital: add missing ieee libs
-Date: Sun, 22 Feb 2026 01:55:01 +0000
-Message-ID: <492918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digital: add missing ieee libs
+Date: Sun, 22 Feb 2026 01:55:02 +0000
+Message-ID: <492918.patch.b08afa228b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <492918@nixpkgs.nixlore.dev>
+References: <492918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492918/commits/b08afa228b5abeb1a2a06ee62fba57054d0019ff
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-### Before PR
-No Library in component dropdown
-https://github.com/user-attachments/assets/1fb9f385-eb5b-4273-9d28-bffbe6786410
-
-### After PR
-Library components found
-https://github.com/user-attachments/assets/ddc91057-9df7-4bc4-bd28-2d97e222d1b5
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492918
-base-commit: b01ac67ad9de0d487c707657640ef3a0bfab2b90
+ pkgs/by-name/di/digital/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/di/digital/package.nix b/pkgs/by-name/di/digital/package.nix
+index 2695ff73e70c..676cb42771f0 100644
+--- a/pkgs/by-name/di/digital/package.nix
++++ b/pkgs/by-name/di/digital/package.nix
+@@ -68,6 +68,10 @@ maven.buildMavenPackage rec {
+     classpath=$(find $mvnDeps/.m2 -name "*.jar" -printf ':%h/%f');
+     install -Dm644 target/Digital.jar $out/share/java
+ 
++    # Install the lib folder containing 74xx series chips and other component libraries
++    # Digital.jar expects to find lib/ in the same directory as the jar file
++    cp -r src/main/dig/lib $out/share/java/
++
+     makeWrapper ${jre}/bin/java $out/bin/${pname} \
+       --add-flags "-classpath $out/share/java/${pname}-${version}.jar:''${classpath#:}" \
+       --add-flags "-jar $out/share/java/Digital.jar"
