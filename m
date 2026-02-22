@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobil4sk" <tobil4sk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-heuristic-gc: 0.7.2 -> 0.7.3
-Date: Sun, 22 Feb 2026 05:14:56 +0000
-Message-ID: <492941.patch.27f873ab79e3@nixpkgs.nixlore.dev>
-In-Reply-To: <492941@nixpkgs.nixlore.dev>
-References: <492941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hashlink: remove obsolete workarounds
+Date: Sun, 22 Feb 2026 05:17:28 +0000
+Message-ID: <492942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492941/commits/27f873ab79e313053d4605ac6f5e36164105ee76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492942
+X-GitHub-Login: tobil4sk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-heuristic-gc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- hashlink 1.15 supports compiling with mbedtls 3, so there is no need to depend on mbedtls 2 anymore, see: https://github.com/HaxeFoundation/hashlink/pull/648
+- hashlink 1.15 also fixes the compilation issue in sqlite.c, see: https://github.com/HaxeFoundation/hashlink/pull/686
+- Backported a cmake fix due to incompatible versions: https://github.com/HaxeFoundation/hashlink/pull/767
 
-diff --git a/pkgs/by-name/ni/nix-heuristic-gc/package.nix b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-index 4158c0d01421..eccd9bd55aef 100644
---- a/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-+++ b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-@@ -9,13 +9,13 @@
- }:
- python3Packages.buildPythonPackage rec {
-   pname = "nix-heuristic-gc";
--  version = "0.7.2";
-+  version = "0.7.3";
-   format = "setuptools";
-   src = fetchFromGitHub {
-     owner = "risicle";
-     repo = "nix-heuristic-gc";
-     tag = "v${version}";
--    hash = "sha256-6qZG3bbiPu3lad1YHy7oyZ4uPu7sagxlE6qcC+irjII=";
-+    hash = "sha256-aTwILsqqlV0DEm9AhDKd6HCB022BbebPH/VwzDgzS4E=";
-   };
- 
-   # NIX_SYSTEM suggested at
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492942
+base-commit: 967cd24d83792141d1ff68829dec2f77eb6e8984
