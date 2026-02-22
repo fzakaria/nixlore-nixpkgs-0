@@ -1,15 +1,27 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blivet-gui: compiling libblkid-rs for tratisd failed
-Date: Sun, 22 Feb 2026 09:32:29 +0000
-Message-ID: <484063.c3940581140@nixpkgs.nixlore.dev>
-In-Reply-To: <484063@nixpkgs.nixlore.dev>
-References: <484063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
+Date: Sun, 22 Feb 2026 18:40:54 +0000
+Message-ID: <484501.rc2838361251@nixpkgs.nixlore.dev>
+In-Reply-To: <484501.patch.274c0aacb2e0@nixpkgs.nixlore.dev>
+References: <484501@nixpkgs.nixlore.dev> <484501.patch.274c0aacb2e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484063#issuecomment-3940581140
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#discussion_r2838361251
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Ping
+> diff --git a/nixos/modules/programs/mpv.nix b/nixos/modules/programs/mpv.nix
+> @@ -0,0 +1,257 @@
+> [...]
+> +    mkOption
+> +    types
+> +    ;
+> +  inherit (builtins) typeOf stringLength;
+> +
+> +  cfg = config.programs.mpv;
+> +
+> +  mpvOption = with types; either str (either int (either bool float));
+
+Nit: use `oneOf`.
