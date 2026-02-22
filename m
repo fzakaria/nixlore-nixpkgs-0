@@ -1,38 +1,52 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncer: add missing sniffio dependency
-Date: Sun, 22 Feb 2026 11:37:09 +0000
-Message-ID: <493003.patch.8d10a0c3b07b@nixpkgs.nixlore.dev>
-In-Reply-To: <493003@nixpkgs.nixlore.dev>
-References: <493003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argagg: fix build error
+Date: Sun, 22 Feb 2026 11:39:13 +0000
+Message-ID: <492998.c3940759331@nixpkgs.nixlore.dev>
+In-Reply-To: <492998@nixpkgs.nixlore.dev>
+References: <492998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493003/commits/8d10a0c3b07b84ad484527ed60d9504c1c9be40f
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492998#issuecomment-3940759331
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result for [#492998](https://github.com/NixOS/nixpkgs/pull/492998)
 
-diff --git a/pkgs/development/python-modules/asyncer/default.nix b/pkgs/development/python-modules/asyncer/default.nix
-index bc019120de4c..e8c32a2c8952 100644
---- a/pkgs/development/python-modules/asyncer/default.nix
-+++ b/pkgs/development/python-modules/asyncer/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pdm-backend,
-   anyio,
-+  sniffio,
-   typing-extensions,
-   pytestCheckHook,
- }:
-@@ -24,6 +25,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     anyio
-+    sniffio
-     typing-extensions
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492998`
+Commit: [`c535975b5a1861685a88d774a55da4e48a0dc4dd`](https://github.com/NixOS/nixpkgs/commit/c535975b5a1861685a88d774a55da4e48a0dc4dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c535975b5a1861685a88d774a55da4e48a0dc4dd..pull/492998/head))
+Merge: [`25f39dfeaff4080ff42690d5e53de0cf1c9c1d04`](https://github.com/NixOS/nixpkgs/commit/25f39dfeaff4080ff42690d5e53de0cf1c9c1d04)
+
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/22276302437
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- appimageupdate
+- appimageupdate-qt
+- argagg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- appimageupdate
+- appimageupdate-qt
+- argagg
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- argagg
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
