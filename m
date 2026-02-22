@@ -1,15 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: Failed to install bootloader
-Date: Sun, 22 Feb 2026 13:17:49 +0000
-Message-ID: <493017.c3940927458@nixpkgs.nixlore.dev>
-In-Reply-To: <493017@nixpkgs.nixlore.dev>
-References: <493017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.authcaptureproxy: 1.3.3 -> 1.3.7
+Date: Sun, 22 Feb 2026 13:21:37 +0000
+Message-ID: <492913.merged.1771766497@nixpkgs.nixlore.dev>
+In-Reply-To: <492913@nixpkgs.nixlore.dev>
+References: <492913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493017#issuecomment-3940927458
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a UEFI system (seems like it)? If yes, please check that `/sys/firmware/efi/efivars` is present.
+Merged into master as 57ffbf7e8fdd6ed1cca886009b35e8f5673224f2.
