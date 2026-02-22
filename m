@@ -1,13 +1,13 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: additional CLI Flags, added license config
-Date: Sun, 22 Feb 2026 21:41:40 +0000
-Message-ID: <493135.c3941760651@nixpkgs.nixlore.dev>
-In-Reply-To: <493135@nixpkgs.nixlore.dev>
-References: <493135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.22.0 -> 1.23.0
+Date: Sun, 22 Feb 2026 21:51:07 +0000
+Message-ID: <493110.c3941775034@nixpkgs.nixlore.dev>
+In-Reply-To: <493110@nixpkgs.nixlore.dev>
+References: <493110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493135#issuecomment-3941760651
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493110#issuecomment-3941775034
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 493135`
-Commit: [`9bf1467c0914c2dca0eafdb6378f84d28b9f5ac3`](https://github.com/NixOS/nixpkgs/commit/9bf1467c0914c2dca0eafdb6378f84d28b9f5ac3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9bf1467c0914c2dca0eafdb6378f84d28b9f5ac3..pull/493135/head))
-Merge: [`512264e17222e50d54308079c49bc3e3274468cd`](https://github.com/NixOS/nixpkgs/commit/512264e17222e50d54308079c49bc3e3274468cd)
+Command: `nixpkgs-review pr 493110`
+Commit: [`fabdf237fdc26ca80631dc55caf425f61aaeb738`](https://github.com/NixOS/nixpkgs/commit/fabdf237fdc26ca80631dc55caf425f61aaeb738) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fabdf237fdc26ca80631dc55caf425f61aaeb738..pull/493110/head))
+Merge: [`5f2d55990aa001ff1afc17d405a9e14cf094b75f`](https://github.com/NixOS/nixpkgs/commit/5f2d55990aa001ff1afc17d405a9e14cf094b75f)
 
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/22285864575
-
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22285174576
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.temporalio
+- python313Packages.temporalio.dist
+- python314Packages.temporalio
+- python314Packages.temporalio.dist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.temporalio
+- python313Packages.temporalio.dist
+- python314Packages.temporalio
+- python314Packages.temporalio.dist
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.temporalio
+- python313Packages.temporalio.dist
+- python314Packages.temporalio
+- python314Packages.temporalio.dist
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.temporalio
+- python313Packages.temporalio.dist
+- python314Packages.temporalio
+- python314Packages.temporalio.dist
