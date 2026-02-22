@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl/mirrors: remove funet.fi from KDE mirror list
-Date: Sun, 22 Feb 2026 22:44:04 +0000
-Message-ID: <492854.merged.1771800244@nixpkgs.nixlore.dev>
-In-Reply-To: <492854@nixpkgs.nixlore.dev>
-References: <492854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyter{,-all}: set pname and version
+Date: Sun, 22 Feb 2026 22:53:59 +0000
+Message-ID: <493027.r3838660947@nixpkgs.nixlore.dev>
+In-Reply-To: <493027@nixpkgs.nixlore.dev>
+References: <493027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492854
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493027#pullrequestreview-3838660947
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 594e0e2223c0ac88570e22b3c1ffbd0156e7dc73.
+I think the main program here should be `jupyter` instead of `jupyter-notebook`?
+You are supposed to run `jupyter lab` or `jupyter notebook`, see https://jupyter.org/install
