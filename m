@@ -1,37 +1,28 @@
-From: "wucke13" <wucke13+github@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imsprog: update description
-Date: Sun, 22 Feb 2026 18:06:56 +0000
-Message-ID: <493087.patch.c779e24375c9@nixpkgs.nixlore.dev>
-In-Reply-To: <493087@nixpkgs.nixlore.dev>
-References: <493087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.42.0 -> 0.42.1
+Date: Sun, 22 Feb 2026 18:11:17 +0000
+Message-ID: <493063.c3941465998@nixpkgs.nixlore.dev>
+In-Reply-To: <493063@nixpkgs.nixlore.dev>
+References: <493063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493087/commits/c779e24375c9ce17de69642dcb5b71f4ea4e1304
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493063#issuecomment-3941465998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The author of the software kindly asked me to update the description.
-The new description does a better job at capturing the tool's
-capabilities.
+@kachick wants to merge this PR.
 
-Co-authored-by: Hythera <87016780+Hythera@users.noreply.github.com>
-Signed-off-by: wucke13 <wucke13+github@gmail.com>
----
- pkgs/by-name/im/imsprog/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-index 63678303c20a..8b7f96fe887c 100644
---- a/pkgs/by-name/im/imsprog/package.nix
-+++ b/pkgs/by-name/im/imsprog/package.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     changelog = "https://github.com/bigbigmdm/IMSProg/releases/tag/v${finalAttrs.version}";
--    description = "Free I2C EEPROM programmer tool for CH341A device";
-+    description = "Free I2C, MicroWire and SPI EEPROM/Flash chip programmer tool for CH341A device";
-     homepage = "https://github.com/bigbigmdm/IMSProg";
-     license = with lib.licenses; [
-       gpl3Plus
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
