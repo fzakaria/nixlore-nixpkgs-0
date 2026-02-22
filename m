@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.17.2 -> 1.18.0
-Date: Sun, 22 Feb 2026 22:26:45 +0000
-Message-ID: <493044.merged.1771799205@nixpkgs.nixlore.dev>
-In-Reply-To: <493044@nixpkgs.nixlore.dev>
-References: <493044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] presenterm: 0.16.0 -> 0.16.1
+Date: Sun, 22 Feb 2026 22:36:10 +0000
+Message-ID: <492704.rc2838596575@nixpkgs.nixlore.dev>
+In-Reply-To: <492704.rc2837524690@nixpkgs.nixlore.dev>
+References: <492704@nixpkgs.nixlore.dev> <492704.rc2837524690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493044
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492704#discussion_r2838596575
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06699ece809bf0d40a3f2d76ba7885d53e041133.
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -66,7 +66,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      changelog = "https://github.com/mfontanini/presenterm/releases/tag/v${finalAttrs.version}";
+>      homepage = "https://github.com/mfontanini/presenterm";
+>      license = lib.licenses.bsd2;
+> -    maintainers = with lib.maintainers; [ mikaelfangel ];
+> +    maintainers = with lib.maintainers; [
+> +      GaetanLepage
+
+Np, let's wait for @MikaelFangel 's approval.
