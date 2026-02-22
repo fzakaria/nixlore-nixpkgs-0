@@ -1,77 +1,49 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.magic-wormhole-mailbox-server: 0.5.1 -> 0.6.0
-Date: Sun, 22 Feb 2026 14:57:17 +0000
-Message-ID: <493049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.magic-wormhole-mailbox-server: modernize
+Date: Sun, 22 Feb 2026 14:57:18 +0000
+Message-ID: <493049.patch.4e75c1da8cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <493049@nixpkgs.nixlore.dev>
+References: <493049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493049/commits/4e75c1da8cb267164d175368f6f97e923a16212f
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/magic-wormhole/magic-wormhole-mailbox-server/compare/refs/tags/0.5.1...refs/tags/0.6.0
-https://github.com/magic-wormhole/magic-wormhole-mailbox-server/blob/refs/tags/0.6.0/NEWS.md
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493049`
-Commit: `78099582b69e72a09ec00bb46facbe1b278e9f7c`
-
 ---
-### `x86_64-linux`
+ .../magic-wormhole-mailbox-server/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 15 packages built:
-
-- gnome-keysign
-- gnome-keysign.dist
-- magic-wormhole (python313Packages.magic-wormhole)
-- magic-wormhole.dist (python313Packages.magic-wormhole.dist)
-- python313Packages.magic-wormhole-mailbox-server
-- python313Packages.magic-wormhole-mailbox-server.dist
-- python314Packages.magic-wormhole
-- python314Packages.magic-wormhole-mailbox-server
-- python314Packages.magic-wormhole-mailbox-server.dist
-- python314Packages.magic-wormhole.dist
-- tahoe-lafs
-- tahoe-lafs.dist
-- tahoe-lafs.doc
-- tahoe-lafs.info
-- tahoe-lafs.man
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/493049
-base-commit: c7c841bdc9094b63c8194b427d7aecbf1f8f9675
+diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+index 189a94dbf726..cb6e32f70867 100644
+--- a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+@@ -12,13 +12,13 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "magic-wormhole-mailbox-server";
+   version = "0.5.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-oAegNnIpMgRldoHb9QIEXW1YF8V/mq4vIibm6hoAjKE=";
+   };
+ 
+@@ -52,8 +52,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Securely transfer data between computers";
+     homepage = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server";
+-    changelog = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server/blob/${version}/NEWS.md";
++    changelog = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server/blob/refs/tags/${finalAttrs.version}/NEWS.md";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.mjoerg ];
+   };
+-}
++})
