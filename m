@@ -1,46 +1,34 @@
-From: "LilaHummel" <LilaHummel@users.noreply.github.com>
+From: "Lila Hummel" <lilahummel@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] redlist: init at 0-unstable-2026-01-30
-Date: Sun, 22 Feb 2026 22:03:44 +0000
-Message-ID: <493145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add lilahummel
+Date: Sun, 22 Feb 2026 22:03:45 +0000
+Message-ID: <493145.patch.d38d69792855@nixpkgs.nixlore.dev>
+In-Reply-To: <493145@nixpkgs.nixlore.dev>
+References: <493145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493145/commits/d38d6979285599016e7f023200f48f7a03d69114
 X-GitHub-Login: LilaHummel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add redlist tool.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493145
-base-commit: 9b8c784096ca7b821409cb47af054299cf96ecb7
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f645780eb509..cac12960f9c2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15143,6 +15143,11 @@
+     githubId = 101508537;
+     name = "Yuchen He";
+   };
++  lilahummel = {
++    github = "LilaHummel";
++    githubId = 263230236;
++    name = "Lila Hummel";
++  };
+   lilioid = {
+     name = "Lilly";
+     email = "li@lly.sh";
