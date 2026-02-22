@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xk6: 1.3.4 -> 1.3.5
-Date: Sun, 22 Feb 2026 08:16:27 +0000
-Message-ID: <492970.patch.99a8b2f578b0@nixpkgs.nixlore.dev>
-In-Reply-To: <492970@nixpkgs.nixlore.dev>
-References: <492970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warp-terminal: 0.2025.12.17.17.17.stable_02 -> 0.2026.02.18.08.22.stable_02
+Date: Sun, 22 Feb 2026 08:28:06 +0000
+Message-ID: <492971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492970/commits/99a8b2f578b04e81cc0fb5cf3ea9adc5e7cf3b7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492971
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xk/xk6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic updates are paused due to a new dependency (`liblzma.so`). This PR adds the dependency and updates to 0.2026.02.18.08.22.stable_02. I have tested basic functionalities (running UNIX commands and editing files with the local agent).
 
-diff --git a/pkgs/by-name/xk/xk6/package.nix b/pkgs/by-name/xk/xk6/package.nix
-index 90608d3a9aa4..4d67427913eb 100644
---- a/pkgs/by-name/xk/xk6/package.nix
-+++ b/pkgs/by-name/xk/xk6/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "xk6";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "xk6";
-     tag = "v${version}";
--    hash = "sha256-XW5BB2vkamL4tEqE8HcjZxEZ08OyF4PuBJ8AsUJ8or8=";
-+    hash = "sha256-jx93bHypu01dmUzDleqgTmEZr7f97qaNxLu3j/GKmiY=";
-   };
- 
-   vendorHash = null;
+cc @imadnyc @FlameFlag @JohnRTitor @i-am-logger
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492971
+base-commit: 45b10f5cec9abe0a6710bf2f328a5ff04f7d9e33
