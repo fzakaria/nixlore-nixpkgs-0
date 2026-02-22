@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waydroid-nftables: 1.6.1 -> 1.6.2
-Date: Sun, 22 Feb 2026 12:33:11 +0000
-Message-ID: <493013.patch.58e662da1f94@nixpkgs.nixlore.dev>
-In-Reply-To: <493013@nixpkgs.nixlore.dev>
-References: <493013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.8.7 -> 0.9.0
+Date: Sun, 22 Feb 2026 12:34:22 +0000
+Message-ID: <492923.c3940866633@nixpkgs.nixlore.dev>
+In-Reply-To: <492923@nixpkgs.nixlore.dev>
+References: <492923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493013/commits/58e662da1f94905aa7302ee6ea596274f62c7d19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492923#issuecomment-3940866633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waydroid/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@EpicEric wants to merge this PR.
 
-diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
-index f5f55e65d17d..f81daaa62de0 100644
---- a/pkgs/by-name/wa/waydroid/package.nix
-+++ b/pkgs/by-name/wa/waydroid/package.nix
-@@ -22,14 +22,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "waydroid";
--  version = "1.6.1";
-+  version = "1.6.2";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "waydroid";
-     repo = "waydroid";
-     tag = version;
--    hash = "sha256-2ywAgWYMQ7N2P4x/0maNUSn3pdaRAWyATaraRAGafxI=";
-+    hash = "sha256-idO2eFR+OZBYce5WpCpIEWgMGDuq+vW9nT9i56trt34=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: EpicEric is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
