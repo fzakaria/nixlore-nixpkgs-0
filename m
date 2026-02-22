@@ -1,18 +1,18 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jupyter{,-all}: set pname and version
+Subject: [PATCH 0/1] gh: 2.86.0 -> 2.87.2
 Date: Sun, 22 Feb 2026 13:25:01 +0000
-Message-ID: <493027@nixpkgs.nixlore.dev>
+Message-ID: <493028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493027
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493028
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #485742
+Changes: https://github.com/cli/cli/releases/tag/v2.87.2
 
-I think inheriting the version of notebook is the best in this case as it is the main program.
+Targeting `staging-next` as the update requires `go` version newer than the `master` one.
 
 ## Things done
 
@@ -26,7 +26,7 @@ I think inheriting the version of notebook is the best in this case as it is the
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -46,5 +46,5 @@ I think inheriting the version of notebook is the best in this case as it is the
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493027
-base-commit: 6af780d6cf2e9780538ccefbbc74257a77a2109d
+GitHub: https://github.com/NixOS/nixpkgs/pull/493028
+base-commit: 085a49826d8e2f9fbe678a0749c66e5e2f2a0172
