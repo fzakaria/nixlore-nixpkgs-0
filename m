@@ -1,31 +1,28 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] keepass-qrcodeview: set pname and version
-Date: Sun, 22 Feb 2026 13:46:11 +0000
-Message-ID: <493032.patch.37683f997607@nixpkgs.nixlore.dev>
-In-Reply-To: <493032@nixpkgs.nixlore.dev>
-References: <493032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisicalsdk: 1.0.15 -> 1.0.16
+Date: Sun, 22 Feb 2026 13:53:19 +0000
+Message-ID: <492948.c3940991453@nixpkgs.nixlore.dev>
+In-Reply-To: <492948@nixpkgs.nixlore.dev>
+References: <492948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493032/commits/37683f99760726621bc358bee1cc998aa5ce6798
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492948#issuecomment-3940991453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keepass-qrcodeview/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@artur-sannikov wants to merge this PR.
 
-diff --git a/pkgs/by-name/ke/keepass-qrcodeview/package.nix b/pkgs/by-name/ke/keepass-qrcodeview/package.nix
-index 2b5a55d20a0c..3eb665fd9416 100644
---- a/pkgs/by-name/ke/keepass-qrcodeview/package.nix
-+++ b/pkgs/by-name/ke/keepass-qrcodeview/package.nix
-@@ -43,7 +43,7 @@ let
- in
- # Mono is required to compile plugin at runtime, after loading.
- buildEnv {
--  name = drv.name;
-+  inherit (drv) pname version;
-   paths = [
-     mono
-     drv
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: artur-sannikov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: artur-sannikov is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
