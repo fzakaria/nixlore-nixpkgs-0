@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
-Date: Sun, 22 Feb 2026 19:01:28 +0000
-Message-ID: <484501.c3941534734@nixpkgs.nixlore.dev>
-In-Reply-To: <484501@nixpkgs.nixlore.dev>
-References: <484501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mozart-api: 5.3.1.108.0 -> 5.3.1.108.2
+Date: Sun, 22 Feb 2026 20:03:19 +0000
+Message-ID: <484116.closed.1771790599@nixpkgs.nixlore.dev>
+In-Reply-To: <484116@nixpkgs.nixlore.dev>
+References: <484116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#issuecomment-3941534734
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484116
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie thanks for the review! I'll wait until your PR has landed then I'll address your review and port over any relevant changes. I've marked this PR as a draft for now.
+Closed without merging.
