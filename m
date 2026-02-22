@@ -1,84 +1,52 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yarn2nix: remove more mentions of it
-Date: Sun, 22 Feb 2026 19:46:54 +0000
-Message-ID: <493108.patch.7add9a765778@nixpkgs.nixlore.dev>
-In-Reply-To: <493108@nixpkgs.nixlore.dev>
-References: <493108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sunshine: use hardware.uinput.enable
+Date: Sun, 22 Feb 2026 19:47:56 +0000
+Message-ID: <493109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493108/commits/7add9a7657786437506c57f18dedbcf3c3a588d2
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493109
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/javascript.section.md    | 2 +-
- pkgs/build-support/node/fetch-yarn-deps/common.js | 2 --
- pkgs/by-name/mq/mqtt-explorer/package.nix         | 2 +-
- pkgs/by-name/sp/splayer/package.nix               | 1 -
- pkgs/by-name/ta/taler-wallet-core/package.nix     | 1 -
- 5 files changed, 2 insertions(+), 6 deletions(-)
+Closes #455737
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 37091d94cf66..abacb7e2f9c8 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -89,7 +89,7 @@ Exceptions to this rule are:
- Each tool has an abstraction to just build the node_modules (dependencies) directory.
- You can always use the `stdenv.mkDerivation` with the node_modules to build the package (symlink the node_modules directory and then use the package build command).
- The node_modules abstraction can be also used to build some web framework frontends.
--For an example of this see how [plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pl/plausible/package.nix) is built. `mkYarnModules` to make the derivation containing node_modules.
-+For an example of this see how [plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pl/plausible/package.nix) is built.
- Then when building the frontend you can just symlink the node_modules directory.
- 
- ## Tool-specific instructions {#javascript-tool-specific}
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/common.js b/pkgs/build-support/node/fetch-yarn-deps/common.js
-index 7f56ec26f491..08168a508760 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/common.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/common.js
-@@ -1,7 +1,5 @@
- const path = require('path')
- 
--// This has to match the logic in pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/urlToName.js
--// so that fixup_yarn_lock produces the same paths
- const urlToName = url => {
-   const isCodeloadGitTarballUrl = url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')
- 
-diff --git a/pkgs/by-name/mq/mqtt-explorer/package.nix b/pkgs/by-name/mq/mqtt-explorer/package.nix
-index f529f3a7e043..e5a0d9c9dbfa 100644
---- a/pkgs/by-name/mq/mqtt-explorer/package.nix
-+++ b/pkgs/by-name/mq/mqtt-explorer/package.nix
-@@ -13,7 +13,7 @@
-   copyDesktopItems,
- }:
- # NOTE mqtt-explorer has 3 yarn subpackages and uses relative links
--# between them, which makes it hard to package them via 3 `mkYarnPackage`
-+# between them, which makes it hard to package them via 3 `fetchYarnDeps`
- # since the resulting `node_modules` directories don't have the same structure
- # as if they were installed directly. Hence why we opted to use a
- # `stdenv.mkDerivation` instead.
-diff --git a/pkgs/by-name/sp/splayer/package.nix b/pkgs/by-name/sp/splayer/package.nix
-index f38577f328ea..7508ecf07a87 100644
---- a/pkgs/by-name/sp/splayer/package.nix
-+++ b/pkgs/by-name/sp/splayer/package.nix
-@@ -91,7 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # of better-sqlite3. It has a native part that it wants to build using a
-     # script which is disallowed.
-     # What's more, we need to use headers from electron to avoid ABI mismatches.
--    # Adapted from mkYarnModules.
-     for f in $(find . -path '*/node_modules/better-sqlite3' -type d); do
-       (cd "$f" && (
-       npm run build-release --offline --nodedir="${electron.headers}"
-diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
-index ca4a6daed17f..6572819dde8a 100644
---- a/pkgs/by-name/ta/taler-wallet-core/package.nix
-+++ b/pkgs/by-name/ta/taler-wallet-core/package.nix
-@@ -89,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # After the pnpm configure, we need to build the binaries of all instances
-   # of better-sqlite3. It has a native part that it wants to build using a
-   # script which is disallowed.
--  # Adapted from mkYarnModules.
-   preBuild = ''
-     for f in $(find -path '*/node_modules/better-sqlite3' -type d); do
-       (cd "$f" && (
+Updates `sunshine` module to use `hardware.uinput.enable` instead of adding uinput to the kernel modules list. [`hardware.uinput.enable`](https://github.com/NixOS/nixpkgs/blob/027294e8c9af1cfd91c98dc6c14995930371714c/nixos/modules/hardware/uinput.nix#L11) already does that, but, most importantly, it also properly creates the `uinput` group and adds it to the udev rules, which is necessary for proper uinput device creation (see #455737)
+
+Note that this doesn't remove the necessity of adding the user to `uinput` group, this should probably be documented in the wiki.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493109
+base-commit: 027294e8c9af1cfd91c98dc6c14995930371714c
