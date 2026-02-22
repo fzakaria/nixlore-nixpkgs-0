@@ -1,39 +1,34 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sops: 3.12.0 -> 3.12.1
-Date: Sun, 22 Feb 2026 07:57:55 +0000
-Message-ID: <492967.patch.66c533e3d05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sops: update meta.changelog URL
+Date: Sun, 22 Feb 2026 07:57:56 +0000
+Message-ID: <492967.patch.b6ad490e1808@nixpkgs.nixlore.dev>
 In-Reply-To: <492967@nixpkgs.nixlore.dev>
 References: <492967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492967/commits/66c533e3d05ce3b6f7042c9e26eae2e9e800906a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492967/commits/b6ad490e1808fd416ae28b9335df4e0c25b1d417
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getsops/sops/blob/main/CHANGELOG.md#3121
+Switch from .rst to .md as the former only contains this text:
+
+  The changelog can be found in CHANGELOG.md.
 ---
- pkgs/by-name/so/sops/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/so/sops/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
-index b17e50143848..aeed4c4fe9d2 100644
+index aeed4c4fe9d2..ece498dbe8c0 100644
 --- a/pkgs/by-name/so/sops/package.nix
 +++ b/pkgs/by-name/so/sops/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sops";
--  version = "3.12.0";
-+  version = "3.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "getsops";
-     repo = finalAttrs.pname;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fmOBEu/WnDyk6Nd4vwAs9Qdr4XlXNGJPX9bX9JymEWA=";
-+    hash = "sha256-65M6rv4dE2edm+k0mPDZkrOb/LY1Cyi4y1D7xaoOdfw=";
-   };
- 
-   vendorHash = "sha256-dniVUk/PsF111UCujFY6zIKR1cp8c8ZawH2ywMef9hE=";
+@@ -61,7 +61,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     homepage = "https://getsops.io/";
+     description = "Simple and flexible tool for managing secrets";
+-    changelog = "https://github.com/getsops/sops/blob/v${finalAttrs.version}/CHANGELOG.rst";
++    changelog = "https://github.com/getsops/sops/blob/v${finalAttrs.version}/CHANGELOG.md";
+     mainProgram = "sops";
+     maintainers = with lib.maintainers; [
+       Scrumplex
