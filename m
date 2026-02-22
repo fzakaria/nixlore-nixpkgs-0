@@ -1,23 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: add warning for `x86_64-darwin` deprecation
-Date: Sun, 22 Feb 2026 19:05:50 +0000
-Message-ID: <492100.rc2838385557@nixpkgs.nixlore.dev>
-In-Reply-To: <492100.rc2830091463@nixpkgs.nixlore.dev>
-References: <492100@nixpkgs.nixlore.dev> <492100.rc2830091463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ci/eval,release}: migrate supported systems to `top-level`
+Date: Sun, 22 Feb 2026 19:43:56 +0000
+Message-ID: <492103.c3941595797@nixpkgs.nixlore.dev>
+In-Reply-To: <492103@nixpkgs.nixlore.dev>
+References: <492103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492100#discussion_r2838385557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492103#issuecomment-3941595797
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
-> @@ -101,6 +106,6 @@ in
->  tweak (
->    (removeAttrs nixpkgsJobs blacklist)
->    // {
-> -    nixosTests.simple = nixosJobs.tests.simple;
-> +    nixosTests = lib.filterAttrs (name: _: name == "simple") nixosJobs.tests;
-
-I always expect `lib.getAttrs` to do this, and indeed mistakenly pushed out a version with that at first. Unfortunately it doesn’t. If there is a simpler way, I don’t know it, sadly.
+Not sure if the merge group failures are blocking or not; they don’t block queue entry, but I’m not sure if they’d happen the same way on merge. If they would, then I can split the creation of `release-supported-systems.json` out into a separate PR that could be merged before this one, though hopefully that’s not necessary… (OTOH, maybe this would temporarily break CI on the 25.11 branch before the backport is merged, as‐is?)
