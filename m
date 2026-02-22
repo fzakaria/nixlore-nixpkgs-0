@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiodocker: 0.25.0 -> 0.26.0
-Date: Sun, 22 Feb 2026 05:57:10 +0000
-Message-ID: <492949.patch.96cfda5c53c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.aiodocker: migrate to finalAttrs
+Date: Sun, 22 Feb 2026 05:57:11 +0000
+Message-ID: <492949.patch.ddbd8cd9e481@nixpkgs.nixlore.dev>
 In-Reply-To: <492949@nixpkgs.nixlore.dev>
 References: <492949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492949/commits/96cfda5c53c5782530bd42917bad14035e8cd06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492949/commits/ddbd8cd9e4812e9200d648c53175e3ba4921743d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiodocker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiodocker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiodocker/default.nix b/pkgs/development/python-modules/aiodocker/default.nix
-index db1bf4cea30a..7c6a13401a32 100644
+index 7c6a13401a32..44abaf7fc0de 100644
 --- a/pkgs/development/python-modules/aiodocker/default.nix
 +++ b/pkgs/development/python-modules/aiodocker/default.nix
-@@ -9,14 +9,14 @@
+@@ -7,7 +7,7 @@
+   aiohttp,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aiodocker";
--  version = "0.25.0";
-+  version = "0.26.0";
+   version = "0.26.0";
    pyproject = true;
- 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "aio-libs";
      repo = "aiodocker";
-     tag = "v${version}";
--    hash = "sha256-SaPTMpMljAh/6Km/JrbEjAOm30gBHH2QBkj7At/BTBA=";
-+    hash = "sha256-XpHEgBmcxYoOlzP16BtVOtfuqb+wj0LN0KxXj7p2atk=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-XpHEgBmcxYoOlzP16BtVOtfuqb+wj0LN0KxXj7p2atk=";
    };
  
-   build-system = [
+@@ -34,10 +34,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "aiodocker" ];
+ 
+   meta = {
+-    changelog = "https://github.com/aio-libs/aiodocker/releases/tag/${src.tag}";
++    changelog = "https://github.com/aio-libs/aiodocker/releases/tag/${finalAttrs.src.tag}";
+     description = "Docker API client for asyncio";
+     homepage = "https://github.com/aio-libs/aiodocker";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ emilytrau ];
+   };
+-}
++})
