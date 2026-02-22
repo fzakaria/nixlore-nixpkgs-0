@@ -1,12 +1,12 @@
 From: "nwf" <nwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: does not support power
-Date: Sun, 22 Feb 2026 21:56:55 +0000
-Message-ID: <475123.rc2838558711@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 22:02:44 +0000
+Message-ID: <475123.rc2838564098@nixpkgs.nixlore.dev>
 In-Reply-To: <475123.rc2838392281@nixpkgs.nixlore.dev>
 References: <475123@nixpkgs.nixlore.dev> <475123.rc2838392281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475123#discussion_r2838558711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475123#discussion_r2838564098
 X-GitHub-Login: nwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        power
 > +        riscv
 
-Oh huh, I _swear_ I checked that.  Thanks for looking.  I'll fix up the PR.
+Oh, I see, I think; I skimmed https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/commit/f89958d82420cc02c7d80cf8f365e6ed57546c92 too quickly.
