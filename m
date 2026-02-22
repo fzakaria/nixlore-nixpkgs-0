@@ -1,51 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizip: install missing `ints.h` header
-Date: Sun, 22 Feb 2026 06:44:54 +0000
-Message-ID: <492959.patch.373ddfd70dcd@nixpkgs.nixlore.dev>
-In-Reply-To: <492959@nixpkgs.nixlore.dev>
-References: <492959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossmacro{,-daemon}, nixos/crossmacro: sync 0.9.7 packaging and canonical polkit IDs
+Date: Sun, 22 Feb 2026 06:48:26 +0000
+Message-ID: <492958.c3940304189@nixpkgs.nixlore.dev>
+In-Reply-To: <492958@nixpkgs.nixlore.dev>
+References: <492958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492959/commits/373ddfd70dcd2933ba3385c3a173f228381ee5f5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492958#issuecomment-3940304189
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the `gtwebengine` fails to buil as:
+nixpkgs-review result
 
-    /nix/store/...-minizip-1.3.2/include/minizip/ioapi.h:74:10: fatal error: ints.h: No such file or directory
-       74 | #include "ints.h"
-          |          ^~~~~~~~
----
- pkgs/by-name/mi/minizip/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Generated using nixpkgs-review.
 
-diff --git a/pkgs/by-name/mi/minizip/package.nix b/pkgs/by-name/mi/minizip/package.nix
-index 3a0984591619..e2e1757f03d4 100644
---- a/pkgs/by-name/mi/minizip/package.nix
-+++ b/pkgs/by-name/mi/minizip/package.nix
-@@ -3,12 +3,23 @@
-   stdenv,
-   zlib,
-   autoreconfHook,
-+  fetchpatch,
- }:
- 
- stdenv.mkDerivation {
-   pname = "minizip";
-   inherit (zlib) src version;
- 
-+  patches = [
-+    # install missing header for qtwebengine:
-+    #   https://github.com/madler/zlib/pull/1178
-+    (fetchpatch {
-+      name = "add-int.h.patch";
-+      url = "https://github.com/madler/zlib/commit/cb14dc9ade3759352417a300e6c2ed73268f1d97.patch";
-+      hash = "sha256-eX06nYLRPqpkbBAOso1ynGDYs9dcRAI14cG89qXuUzo=";
-+    })
-+  ];
-+
-   patchFlags = [ "-p3" ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Command: nix run nixpkgs#nixpkgs-review -- pr 492958
+Commit: 85d2657d1a2d09df627804ff7916efe6dd2cfdba
+x86_64-linux
+⏩ 2 packages blacklisted:
+
+    nixos-install-tools
+    tests.nixos-functions.nixos-test
+
+✅ 2 packages built:
+
+    crossmacro
+    crossmacro-daemon
