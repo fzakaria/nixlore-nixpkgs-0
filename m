@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 1.0.2 -> 1.0.5
-Date: Sun, 22 Feb 2026 10:33:29 +0000
-Message-ID: <492976.merged.1771756409@nixpkgs.nixlore.dev>
-In-Reply-To: <492976@nixpkgs.nixlore.dev>
-References: <492976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digital: add missing ieee libs
+Date: Sun, 22 Feb 2026 10:41:38 +0000
+Message-ID: <492918.merged.1771756898@nixpkgs.nixlore.dev>
+In-Reply-To: <492918@nixpkgs.nixlore.dev>
+References: <492918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492976
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492918
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbec1e16629ce98771ffc3c4256838e5bb436473.
+Merged into master as 5b8d2b5faa2bc5de52f03dc036d0251ee21d411f.
