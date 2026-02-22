@@ -1,49 +1,38 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.magic-wormhole-mailbox-server: 0.5.1 -> 0.6.0
-Date: Sun, 22 Feb 2026 14:57:20 +0000
-Message-ID: <493049.patch.78099582b69e@nixpkgs.nixlore.dev>
-In-Reply-To: <493049@nixpkgs.nixlore.dev>
-References: <493049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fast-query-parsers: 1.0.3 -> 1.1.0
+Date: Sun, 22 Feb 2026 14:58:15 +0000
+Message-ID: <492778.c3941129439@nixpkgs.nixlore.dev>
+In-Reply-To: <492778@nixpkgs.nixlore.dev>
+References: <492778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493049/commits/78099582b69e72a09ec00bb46facbe1b278e9f7c
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492778#issuecomment-3941129439
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/magic-wormhole/magic-wormhole-mailbox-server/compare/refs/tags/0.5.1...refs/tags/0.6.0
-https://github.com/magic-wormhole/magic-wormhole-mailbox-server/blob/refs/tags/0.6.0/NEWS.md
----
- .../python-modules/magic-wormhole-mailbox-server/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-index d82ff16ecbd1..1b5d0ea173a1 100644
---- a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "magic-wormhole-mailbox-server";
--  version = "0.5.1";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "magic-wormhole";
-     repo = "magic-wormhole-mailbox-server";
-     tag = finalAttrs.version;
--    hash = "sha256-z0iJDUE0LL/PbAYGAHnNJ4wizuB4qA4nFk3uLNuTNWg=";
-+    hash = "sha256-Ckwkvw4pMEGUTarfzg1GOodHMwM5hVix2bPCZTI6hxU=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -29,7 +29,6 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     attrs
-     autobahn
--    setuptools # pkg_resources is referenced at runtime
-     twisted
-   ]
-   ++ autobahn.optional-dependencies.twisted
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492778`
+Commit: `73639714cc3eb8fc5177006c38aee5ac2502f56c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- python313Packages.fast-query-parsers
+- python313Packages.fast-query-parsers.dist
+- python313Packages.weaviate-client
+- python313Packages.weaviate-client.dist
+- python314Packages.fast-query-parsers
+- python314Packages.fast-query-parsers.dist
+- python314Packages.litestar
+- python314Packages.litestar.dist
+- python314Packages.weaviate-client
+- python314Packages.weaviate-client.dist
