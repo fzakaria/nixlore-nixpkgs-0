@@ -1,15 +1,19 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 659 -> 660
-Date: Sun, 22 Feb 2026 18:36:37 +0000
-Message-ID: <492978.c3941501502@nixpkgs.nixlore.dev>
-In-Reply-To: <492978@nixpkgs.nixlore.dev>
-References: <492978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.86.0 -> 2.87.2
+Date: Sun, 22 Feb 2026 18:37:00 +0000
+Message-ID: <493028.r3838458130@nixpkgs.nixlore.dev>
+In-Reply-To: <493028@nixpkgs.nixlore.dev>
+References: <493028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492978#issuecomment-3941501502
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493028#pullrequestreview-3838458130
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Thanks! Tested on x86_64-linux.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
