@@ -1,36 +1,35 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "Ra77a3l3-jar" <raffaelemeo77@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steelix: init at 25.07-unstable-2026-03-01
-Date: Sun, 22 Feb 2026 15:42:22 +0000
-Message-ID: <493073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Ra77a3l3-jar
+Date: Sun, 22 Feb 2026 15:42:23 +0000
+Message-ID: <493073.patch.79d08bbd0b25@nixpkgs.nixlore.dev>
+In-Reply-To: <493073@nixpkgs.nixlore.dev>
+References: <493073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493073/commits/79d08bbd0b25688292336a071b3326376ed6595f
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steelix is a fork of the Helix text editor that adds Steel (Scheme) scripting support. This package provides an easy installation method for users wanting to try Steel scripting in Helix without needing a Rust toolchain or building from source.
-.
-# Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests.
-  - [ ] Package tests at passthru.tests.
-  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
-- [x] Ran nixpkgs-review on this PR. See nixpkgs-review usage.
-- [x] Tested basic functionality of all binary files, usually in ./result/bin/.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493073
-base-commit: 71ca7dd2dbbb8c6bdb5490a50443983c71217b12
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f645780eb509..efbd0c4db915 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21992,6 +21992,12 @@
+     githubId = 30029970;
+     keys = [ { fingerprint = "66AE 3F93 364C 6AB8 18F9  F35D 8D1E 0726 2DFD BD00"; } ];
+   };
++  Ra77a3l3-jar = {
++    email = "raffaelemeo77@gmail.com";
++    name = "Raffaele Meo";
++    github = "Ra77a3l3-jar";
++    githubId = 175424218;
++  };
+   raboof = {
+     email = "arnout@bzzt.net";
+     matrix = "@raboof:matrix.org";
