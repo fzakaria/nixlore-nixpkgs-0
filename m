@@ -1,23 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.smtml: enable bitwuzla support
-Date: Sun, 22 Feb 2026 17:17:29 +0000
-Message-ID: <493005.r3838394764@nixpkgs.nixlore.dev>
-In-Reply-To: <493005@nixpkgs.nixlore.dev>
-References: <493005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging-next] python3Packages.cmd2: 3.1.0 -> 3.2.1; python3Packages.rich: 14.2.0 -> 14.3.3
+Date: Sun, 22 Feb 2026 17:19:01 +0000
+Message-ID: <492830.rc2838280399@nixpkgs.nixlore.dev>
+In-Reply-To: <492830.rc2838158918@nixpkgs.nixlore.dev>
+References: <492830@nixpkgs.nixlore.dev> <492830.rc2838158918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493005#pullrequestreview-3838394764
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492830#discussion_r2838280399
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
+> @@ -12,16 +12,21 @@
+>    rich-argparse,
+>    setuptools-scm,
+>    wcwidth,
+> +  python,
 
-> for some reason
-
-Mostly because when I packaged this I only needed z3 support.
-
-diff lgtm but is there any way to test the bitwuzla support?
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Ah right, I was unsure.  But the ugly changes get undone on staging (728ba61676f3ca), so this probably isn't worth fixing.
