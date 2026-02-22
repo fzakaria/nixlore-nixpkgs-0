@@ -1,15 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgdstk: 0.9.62 -> 1.0.0
-Date: Sun, 22 Feb 2026 23:25:17 +0000
-Message-ID: <492909.c3941906486@nixpkgs.nixlore.dev>
-In-Reply-To: <492909@nixpkgs.nixlore.dev>
-References: <492909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: add pancaek as maintainer
+Date: Sun, 22 Feb 2026 23:26:45 +0000
+Message-ID: <492880.r3838685050@nixpkgs.nixlore.dev>
+In-Reply-To: <492880@nixpkgs.nixlore.dev>
+References: <492880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492909#issuecomment-3941906486
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492880#pullrequestreview-3838685050
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
