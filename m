@@ -1,41 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.luxer_one: 0.2.0 -> 0.3.0
-Date: Sat, 21 Feb 2026 23:58:16 +0000
-Message-ID: <492890.patch.f8e8b3a81ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <492890@nixpkgs.nixlore.dev>
-References: <492890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.powercalc: 1.20.5 -> 1.20.6
+Date: Sun, 22 Feb 2026 00:00:01 +0000
+Message-ID: <492891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492890/commits/f8e8b3a81ad4b63fd795bb055386f41a29e1ddf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492891
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tjhorner/home-assistant-luxer-one/compare/v0.2.0...v0.3.0
+Diff: https://github.com/bramstroker/homeassistant-powercalc/compare/v1.20.5...v1.20.6
 
-Changelog: https://github.com/tjhorner/home-assistant-luxer-one/releases/tag/v0.3.0
+Changelog: https://github.com/bramstroker/homeassistant-powercalc/releases/tag/v1.20.6
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../home-assistant/custom-components/luxer_one/package.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-index c339419bda25..aca36ef8e109 100644
---- a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "tjhorner";
-   domain = "luxer";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "tjhorner";
-     repo = "home-assistant-luxer-one";
-     tag = "v${version}";
--    hash = "sha256-D92PhI23iGbSqvc1Myi9+KHYXpeArivXwFS5bGLn8Tk=";
-+    hash = "sha256-bzAdroFE25L0gy1FURYF5p8BaTjzHKtmpKWweDAQH0s=";
-   };
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/492891
+base-commit: 477e85d8e0dbe4d0d290a555dc4193af3d9afb61
