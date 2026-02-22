@@ -1,15 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monophony: 4.3.3 -> 4.4.1
-Date: Sun, 22 Feb 2026 17:03:23 +0000
-Message-ID: <493002.c3941372801@nixpkgs.nixlore.dev>
-In-Reply-To: <493002@nixpkgs.nixlore.dev>
-References: <493002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warmup-s3-archives: init at 1.0.0
+Date: Sun, 22 Feb 2026 17:04:31 +0000
+Message-ID: <492973.r3838357237@nixpkgs.nixlore.dev>
+In-Reply-To: <492973@nixpkgs.nixlore.dev>
+References: <492973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493002#issuecomment-3941372801
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492973#pullrequestreview-3838357237
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I can't speak to whether the package works, or whether it's appropriate for inclusion, or, really, make any decisions of any kind. But I can give some basic feedback.
