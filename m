@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncer: add missing sniffio dependency
-Date: Sun, 22 Feb 2026 18:00:30 +0000
-Message-ID: <493003.c3941451048@nixpkgs.nixlore.dev>
-In-Reply-To: <493003@nixpkgs.nixlore.dev>
-References: <493003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmtogeojson: drop
+Date: Sun, 22 Feb 2026 18:01:01 +0000
+Message-ID: <493040.r3838431324@nixpkgs.nixlore.dev>
+In-Reply-To: <493040@nixpkgs.nixlore.dev>
+References: <493040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493003#issuecomment-3941451048
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493040#pullrequestreview-3838431324
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, but please rebase this on top of current master, so that at least #492960 is included
+Approved.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
