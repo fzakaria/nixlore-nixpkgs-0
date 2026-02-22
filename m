@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widelands: 1.3 -> 1.3.1
-Date: Sun, 22 Feb 2026 22:56:10 +0000
-Message-ID: <492904.c3941865683@nixpkgs.nixlore.dev>
-In-Reply-To: <492904@nixpkgs.nixlore.dev>
-References: <492904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onepassword-sdk: 0.4.0 -> 0.4.1b1
+Date: Sun, 22 Feb 2026 22:57:30 +0000
+Message-ID: <493014.c3941867568@nixpkgs.nixlore.dev>
+In-Reply-To: <493014@nixpkgs.nixlore.dev>
+References: <493014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492904#issuecomment-3941865683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493014#issuecomment-3941867568
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcumming wants to merge this PR.
+> @GaetanLepage Should I merge this? Or skip because it is beta?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jcumming is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: jcumming is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Let me force-push to get 0.4.1 instead.
