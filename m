@@ -1,32 +1,38 @@
-From: "BoneWalk3r" <BoneWalk3r@users.noreply.github.com>
+From: "BoneWalk3r" <thecrimsonknight1230@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wivrn: 26.2.2 -> 26.2.3
-Date: Sun, 22 Feb 2026 19:23:01 +0000
-Message-ID: <493103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wivrn: 26.2.2 -> 26.2.3
+Date: Sun, 22 Feb 2026 19:23:02 +0000
+Message-ID: <493103.patch.30edf65aa340@nixpkgs.nixlore.dev>
+In-Reply-To: <493103@nixpkgs.nixlore.dev>
+References: <493103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493103/commits/30edf65aa3401273fed21ee0dd43f4cf0dd2ff91
 X-GitHub-Login: BoneWalk3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated WiVRn to most recent update to maintain compatibility with up-to-date VR headsets.
-
-## Things done
-
-- Built on platform:
-  - [x] NixOS 26.05pre935279.bfc1b8a45741 (Yarara) x86_64
-
-- Tested, as applicable:
-  - [x] Ran 'nix run .#wivrn' successfully.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493103
-base-commit: 027294e8c9af1cfd91c98dc6c14995930371714c
+ pkgs/by-name/wi/wivrn/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index b5e11b4383bc..31c85db4bb6f 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -53,13 +53,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wivrn";
+-  version = "26.2.2";
++  version = "26.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "wivrn";
+     repo = "wivrn";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-DC+oHQLH9GlN/iDdk8XdPp1wENU5ZuZ+CC0x/wOlyYM=";
++    hash = "sha256-pU7FYPp5wa0MK0ut/BfFlnUai8yMcylpWC0CoAExAio=";
+   };
+ 
+   monado = applyPatches {
