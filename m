@@ -1,19 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] anubis: 1.24.0 -> 1.25.0
-Date: Sun, 22 Feb 2026 20:37:04 +0000
-Message-ID: <493122.r3838556295@nixpkgs.nixlore.dev>
-In-Reply-To: <493122@nixpkgs.nixlore.dev>
-References: <493122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclonedds-python: 0.10.5 -> 0.11.0; fix build
+Date: Sun, 22 Feb 2026 20:39:03 +0000
+Message-ID: <493107.c3941669411@nixpkgs.nixlore.dev>
+In-Reply-To: <493107@nixpkgs.nixlore.dev>
+References: <493107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493122#pullrequestreview-3838556295
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493107#issuecomment-3941669411
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Command: `nixpkgs-review pr 493107`
+Commit: `c2ca0bed26e963faf1e21b1ecb5e58e5b1beb6b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.cyclonedds-python
+- python313Packages.cyclonedds-python.dist
