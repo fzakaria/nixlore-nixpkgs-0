@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-you-should-use: 1.11.0 -> 1.11.1
-Date: Sun, 22 Feb 2026 23:35:30 +0000
-Message-ID: <493038.c3941919438@nixpkgs.nixlore.dev>
-In-Reply-To: <493038@nixpkgs.nixlore.dev>
-References: <493038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lirc: split outputs, and patch several FHS issues
+Date: Sun, 22 Feb 2026 23:38:42 +0000
+Message-ID: <493000.r3838693730@nixpkgs.nixlore.dev>
+In-Reply-To: <493000@nixpkgs.nixlore.dev>
+References: <493000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493038#issuecomment-3941919438
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493000#pullrequestreview-3838693730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #493163
+Approved.
+
+not sure about the patch shebangs but if you think it is correct, fine for me
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
