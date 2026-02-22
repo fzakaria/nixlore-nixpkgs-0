@@ -1,103 +1,69 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus: fix darwin dynamic linking errors
-Date: Sun, 22 Feb 2026 16:55:31 +0000
-Message-ID: <493083.patch.c4514e94c0e8@nixpkgs.nixlore.dev>
-In-Reply-To: <493083@nixpkgs.nixlore.dev>
-References: <493083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems: Adjust stdenv.*Platform.rust.rustcTargetSpec for ELFv2 glibc ppc64
+Date: Sun, 22 Feb 2026 17:11:25 +0000
+Message-ID: <493084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493083/commits/c4514e94c0e84e1b29e8e7eb315f60400c192aac
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493084
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes darwin build of python3Packages.dbus-python (and likely others).
----
- pkgs/by-name/db/dbus/package.nix             |  7 +++
- pkgs/by-name/db/dbus/set-install_rpath.patch | 58 ++++++++++++++++++++
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/db/dbus/set-install_rpath.patch
+Rustc 1.98 added official support for powerpc64-unknown-linux-gnuabielfv2! They just name it not quite that: https://doc.rust-lang.org/nightly/rustc/platform-support/powerpc64-unknown-linux-gnuelfv2.html
 
-diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index 8c0d846bc2b7..09631d16f05c 100644
---- a/pkgs/by-name/db/dbus/package.nix
-+++ b/pkgs/by-name/db/dbus/package.nix
-@@ -56,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # We will also just remove installation of empty `${runstatedir}/dbus`
-     # and `${localstatedir}/lib/dbus` since these are useless in the package.
-     ./meson-install-dirs.patch
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Fixes Darwin issues like:
-+    # dyld[29056]: Library not loaded: @rpath/libdbus-1.3.dylib
-+    #   Referenced from: <...> /nix/store/.../bin/dbus-run-session
-+    #   Reason: no LC_RPATH's found
-+    ./set-install_rpath.patch
-   ];
- 
-   strictDeps = true;
-diff --git a/pkgs/by-name/db/dbus/set-install_rpath.patch b/pkgs/by-name/db/dbus/set-install_rpath.patch
-new file mode 100644
-index 000000000000..40267e4c981a
---- /dev/null
-+++ b/pkgs/by-name/db/dbus/set-install_rpath.patch
-@@ -0,0 +1,58 @@
-+From 95a13025ec6fe4dd3c7a927732267e4abc4f4daf Mon Sep 17 00:00:00 2001
-+From: Michael Daniels <mdaniels5757@gmail.com>
-+Date: Sun, 22 Feb 2026 11:49:35 -0500
-+Subject: [PATCH] set install_rpath for some executables
-+
-+Fixes Darwin issues like:
-+
-+dyld[29056]: Library not loaded: @rpath/libdbus-1.3.dylib
-+  Referenced from: <3A452FD0-A471-30CB-A14F-FD0F818E4625> /nix/store/6ghcwk1zrkqkzvsh6i3b2dlagx7hs2d7-dbus-1.16.2/bin/dbus-run-session
-+  Reason: no LC_RPATH's found
-+---
-+ bus/meson.build   | 2 ++
-+ tools/meson.build | 2 ++
-+ 2 files changed, 4 insertions(+)
-+
-+diff --git a/bus/meson.build b/bus/meson.build
-+index 176894d6..bec64aa1 100644
-+--- a/bus/meson.build
-++++ b/bus/meson.build
-+@@ -139,6 +139,7 @@ dbus_daemon = executable('dbus-daemon',
-+     include_directories: root_include,
-+     link_with: libdbus_daemon_internal,
-+     install: true,
-++    install_rpath: get_option('libdir'),
-+ )
-+ 
-+ 
-+@@ -180,6 +181,7 @@ if platform_unix and use_traditional_activation
-+         link_with: liblaunch_helper_internal,
-+         install: true,
-+         install_dir: get_option('libexecdir'),
-++        install_rpath: get_option('libdir'),
-+     )
-+ endif
-+ 
-+diff --git a/tools/meson.build b/tools/meson.build
-+index 5d78d93a..def2a716 100644
-+--- a/tools/meson.build
-++++ b/tools/meson.build
-+@@ -65,6 +65,7 @@ if message_bus
-+         include_directories: root_include,
-+         link_with: libdbus_internal,
-+         install: true,
-++        install_rpath: get_option('libdir'),
-+     )
-+ endif
-+ 
-+@@ -75,6 +76,7 @@ dbus_send = executable('dbus-send',
-+     include_directories: root_include,
-+     link_with: libdbus,
-+     install: true,
-++    install_rpath: get_option('libdir'),
-+ )
-+ 
-+ dbus_test_tool = executable('dbus-test-tool',
-+-- 
-+2.51.2
-+
+---
+
+Fixes i.e. `pkgsCross.ppc64-elfv2.fd`.
+
+I don't know if this has come up in your cross ppc64-elfv2 deployments for work, but CC @minijackson just in case.
+```
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer-testing)> file /nix/store/pvsmsnp5ghwvv6mfcac5lcmakk5wqnrq-fd-powerpc64-unknown-linux-gnuabielfv1-10.5.0/bin/fd
+/nix/store/pvsmsnp5ghwvv6mfcac5lcmakk5wqnrq-fd-powerpc64-unknown-linux-gnuabielfv1-10.5.0/bin/fd: ELF 64-bit MSB pie executable, 64-bit PowerPC or cisco 7500, Power ELF V1 ABI, version 1 (SYSV), dynamically linked, interpreter /nix/store/1jc1lk03jpvx5vlf25vvblvr56s1zbmm-glibc-powerpc64-unknown-linux-gnuabielfv1-2.42-84/lib/ld64.so.1, for GNU/Linux 3.10.0, not stripped
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer-testing)> file /nix/store/6mr32jpr2s8a7g2c9hhvpvq6p7951ix6-fd-powerpc64-unknown-linux-gnuabielfv2-10.5.0/bin/fd
+/nix/store/6mr32jpr2s8a7g2c9hhvpvq6p7951ix6-fd-powerpc64-unknown-linux-gnuabielfv2-10.5.0/bin/fd: ELF 64-bit MSB pie executable, 64-bit PowerPC or cisco 7500, OpenPOWER ELF V2 ABI, version 1 (SYSV), dynamically linked, interpreter /nix/store/78lvs5hjgsx0hh0gv42p93v5xrim2n00-glibc-powerpc64-unknown-linux-gnuabielfv2-2.42-84/lib/ld64.so.2, for GNU/Linux 3.10.0, not stripped
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer-testing)> file /nix/store/rjh7dpvaxanfpkb3h6xcv5d4n8wx31b3-fd-powerpc64-unknown-linux-musl-10.5.0/bin/fd
+/nix/store/rjh7dpvaxanfpkb3h6xcv5d4n8wx31b3-fd-powerpc64-unknown-linux-musl-10.5.0/bin/fd: ELF 64-bit MSB pie executable, 64-bit PowerPC or cisco 7500, OpenPOWER ELF V2 ABI, version 1 (SYSV), dynamically linked, interpreter /nix/store/zjrl0qa65qly3mb1jpi2k8w01bv5hq34-musl-powerpc64-unknown-linux-musl-1.2.6/lib/ld-musl-powerpc64.so.1, not stripped
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer-testing)> /nix/store/pvsmsnp5ghwvv6mfcac5lcmakk5wqnrq-fd-powerpc64-unknown-linux-gnuabielfv1-10.5.0/bin/fd 'lomiri\.nix' nixos/tests/
+nixos/tests/lomiri.nix
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer-testing)> /nix/store/6mr32jpr2s8a7g2c9hhvpvq6p7951ix6-fd-powerpc64-unknown-linux-gnuabielfv2-10.5.0/bin/fd 'lomiri\.nix' nixos/tests/
+nixos/tests/lomiri.nix
+puna@Yubel ~/D/nixpkgs (wip/ppc64-installer-testing)> /nix/store/rjh7dpvaxanfpkb3h6xcv5d4n8wx31b3-fd-powerpc64-unknown-linux-musl-10.5.0/bin/fd 'lomiri\.nix' nixos/tests/
+nixos/tests/lomiri.nix
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] powerpc64-linux (`pkgsCross.ppc64-elfv1.fd`, `pkgsCross.ppc64-elfv2.fd`, `pkgsCross.ppc64-musl.fd`)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493084
+base-commit: 3e1e3941624fe9871e443f44c1e3fbf2002b7883
