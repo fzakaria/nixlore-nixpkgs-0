@@ -1,15 +1,24 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wxGTK32: 3.2.8.1 -> 3.2.9
-Date: Sun, 22 Feb 2026 18:04:53 +0000
-Message-ID: <471001.merged.1771783493@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 18:05:32 +0000
+Message-ID: <471001.c3941458227@nixpkgs.nixlore.dev>
 In-Reply-To: <471001@nixpkgs.nixlore.dev>
 References: <471001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471001
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471001#issuecomment-3941458227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 484a0282b8f63a8a72eab7ada4ddc82e2460f59b.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-471001-to-release-25.11 origin/release-25.11
+cd .worktree/backport-471001-to-release-25.11
+git switch --create backport-471001-to-release-25.11
+git cherry-pick -x 50b18417b5c1b7223e9275385a6e349357162212
+```
