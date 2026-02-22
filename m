@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "KaoriLovedCakes" <KaoriLovedCakes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mongodb-7_0: 7.0.28 -> 7.0.30
-Date: Sun, 22 Feb 2026 20:10:13 +0000
-Message-ID: <489901.merged.1771791013@nixpkgs.nixlore.dev>
-In-Reply-To: <489901@nixpkgs.nixlore.dev>
-References: <489901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fermyon-spin: 3.5.1 -> 3.6.2
+Date: Sun, 22 Feb 2026 20:56:14 +0000
+Message-ID: <489672.r3838569151@nixpkgs.nixlore.dev>
+In-Reply-To: <489672@nixpkgs.nixlore.dev>
+References: <489672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489901
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489672#pullrequestreview-3838569151
+X-GitHub-Login: KaoriLovedCakes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 5a36e12b971fc18f6ce28e10dad6928efa93b9d6.
+Approved.
+
+Reviewed-by: KaoriLovedCakes <KaoriLovedCakes@users.noreply.github.com>
