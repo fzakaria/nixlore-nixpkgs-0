@@ -1,42 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogup: 0.28.3 -> 1.1.2
-Date: Sun, 22 Feb 2026 16:48:22 +0000
-Message-ID: <493080.patch.57ecf8c1416e@nixpkgs.nixlore.dev>
-In-Reply-To: <493080@nixpkgs.nixlore.dev>
-References: <493080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.10.0 -> 1.11.0
+Date: Sun, 22 Feb 2026 16:49:24 +0000
+Message-ID: <493069.c3941353656@nixpkgs.nixlore.dev>
+In-Reply-To: <493069@nixpkgs.nixlore.dev>
+References: <493069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493080/commits/57ecf8c1416e490c7279654cb135194da6486c37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493069#issuecomment-3941353656
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index 2e47b941eac7..4414c91c1fdb 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gogup";
--  version = "0.28.3";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vcwXPdXMH31L+IkNLqeDZW4KhLb2i6sXIPPOs2Lc5rU=";
-+    hash = "sha256-hLX32bsRMG80pvuJxHeJwPKVHGc2W9c7wbsz0rfqelI=";
-   };
- 
--  vendorHash = "sha256-Zu8P31XoIO18U2Ej0qh0yF91zDCeWxMgC7KtcWNzvh8=";
-+  vendorHash = "sha256-tFuZ30GjP2GpRjCUXJRexJYXUNDTNktBMKi7ntu3bWM=";
-   doCheck = false;
- 
-   ldflags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493069`
+Commit: `89b1b516838be2105e6e2dafa0620aea9231e2c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- haskellPackages.haskell-pgmq
+- haskellPackages.haskell-pgmq.data
+- haskellPackages.haskell-pgmq.doc
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- haskellPackages.haskell-pgmq
+- haskellPackages.haskell-pgmq.data
+- haskellPackages.haskell-pgmq.doc
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
