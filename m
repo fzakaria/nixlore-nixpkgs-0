@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: 2026.02.04 -> 2026.02.21; python3Packages.yt-dlp-ejs: 0.4.0 -> 0.5.0
-Date: Sun, 22 Feb 2026 23:05:47 +0000
-Message-ID: <492908.r3838669773@nixpkgs.nixlore.dev>
-In-Reply-To: <492908@nixpkgs.nixlore.dev>
-References: <492908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add skyethepinkcat
+Date: Sun, 22 Feb 2026 23:07:22 +0000
+Message-ID: <492848.c3941881679@nixpkgs.nixlore.dev>
+In-Reply-To: <492848@nixpkgs.nixlore.dev>
+References: <492848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492908#pullrequestreview-3838669773
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492848#issuecomment-3941881679
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@skyethepinkcat Thanks you and welcome to Nixpkgs!
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+One this is merged, you will be invited to the nixpkgs-maintainers team in the NixOS org. This will allow you to be pinged for review and give you triage access to Nixpkgs.
+
+Please make sure to accept the invitation you will receive.
