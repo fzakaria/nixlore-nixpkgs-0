@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edk2: 202511 -> 202602, openssl_3_5: init at 3.5.5
-Date: Sun, 22 Feb 2026 22:21:03 +0000
-Message-ID: <493134.c3941816771@nixpkgs.nixlore.dev>
-In-Reply-To: <493134@nixpkgs.nixlore.dev>
-References: <493134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: use only finalAttrs everywhere where finalAttrs and rec was used at the same time
+Date: Sun, 22 Feb 2026 22:22:34 +0000
+Message-ID: <493141.r3838633919@nixpkgs.nixlore.dev>
+In-Reply-To: <493141@nixpkgs.nixlore.dev>
+References: <493141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493134#issuecomment-3941816771
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493141#pullrequestreview-3838633919
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May need to keep the vendored openssl.
+Approved.
+
+Reviewed-by: msanft <msanft@users.noreply.github.com>
