@@ -1,15 +1,19 @@
-From: "KaoriLovedCakes" <KaoriLovedCakes@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fermyon-spin: 3.5.1 -> 3.6.2
-Date: Sun, 22 Feb 2026 16:08:33 +0000
-Message-ID: <489672.r3838245746@nixpkgs.nixlore.dev>
-In-Reply-To: <489672@nixpkgs.nixlore.dev>
-References: <489672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supertux{,kart}: rename from superTux{,Kart}
+Date: Sun, 22 Feb 2026 16:41:15 +0000
+Message-ID: <489652.r3838350082@nixpkgs.nixlore.dev>
+In-Reply-To: <489652@nixpkgs.nixlore.dev>
+References: <489652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489672#pullrequestreview-3838245746
-X-GitHub-Login: KaoriLovedCakes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489652#pullrequestreview-3838350082
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Builds on my `x86_64-linux` machine. CLI prints correct version and example usage runs fine.
+Approved.
+
+This is good: Now the attribute names match the package names.
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
