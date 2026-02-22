@@ -1,27 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: Fixes code generation to use generic arch, not native
-Date: Sat, 21 Feb 2026 23:47:29 +0000
-Message-ID: <491562.rc2836836074@nixpkgs.nixlore.dev>
-In-Reply-To: <491562.rc2835763443@nixpkgs.nixlore.dev>
-References: <491562@nixpkgs.nixlore.dev> <491562.rc2835763443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] signal-desktop: add darwin support
+Date: Sun, 22 Feb 2026 01:22:00 +0000
+Message-ID: <491588.r3836374933@nixpkgs.nixlore.dev>
+In-Reply-To: <491588@nixpkgs.nixlore.dev>
+References: <491588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491562#discussion_r2836836074
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491588#pullrequestreview-3836374933
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
-> @@ -99,6 +99,17 @@ stdenv.mkDerivation rec {
-> [...]
-> +  # case.
-> +  env.arch =
-> +    if stdenv.hostPlatform.isx86_64 then
-> +      "x86-64"
-> +    else if stdenv.hostPlatform.isAarch64 then
-> +      "armv8-a"
-> +    else
-> +      "native";
+Approved.
 
-Cool!
+https://github.com/user-attachments/assets/4f94d2c6-d6be-4e45-897a-aca3ab19919a
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
