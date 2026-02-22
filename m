@@ -1,21 +1,27 @@
-From: "jerrygreen" <jerrygreen@users.noreply.github.com>
+From: "shaunren" <shaunren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.njs: 0.8.9 -> 0.9.4; fix build with gcc15
-Date: Sun, 22 Feb 2026 01:28:20 +0000
-Message-ID: <476189.c3939879437@nixpkgs.nixlore.dev>
-In-Reply-To: <476189@nixpkgs.nixlore.dev>
-References: <476189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyauth: init at 5.0.1
+Date: Sun, 22 Feb 2026 15:31:38 +0000
+Message-ID: <476356.rc2838128443@nixpkgs.nixlore.dev>
+In-Reply-To: <476356.rc2836128238@nixpkgs.nixlore.dev>
+References: <476356@nixpkgs.nixlore.dev> <476356.rc2836128238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476189#issuecomment-3939879437
-X-GitHub-Login: jerrygreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476356#discussion_r2838128443
+X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-njs is nice, – any chance to have njs with qjs enabled?
+> diff --git a/pkgs/by-name/ti/tinyauth/package.nix b/pkgs/by-name/ti/tinyauth/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    ];
+> +
+> +    configurePhase = ''
+> +      runHook preConfigure
+> +
+> +      bun install --no-progress --frozen-lockfile
+> +      substituteInPlace node_modules/.bin/{tsc,vite} \
+> +        --replace-fail "/usr/bin/env node" "${lib.getExe nodejs-slim_latest}"
 
-More info: https://blog.nginx.org/blog/quickjs-engine-support-for-njs
-
-njs with qjs has certain benefits compared to just njs, but apparently it is not supported out of the box: njs has to be built with some flags to include qjs apparently? or nginx itself has to be built with qjs flag? I am not sure. This build pipeline is arcane to me, it's not just «use `js_engine qjs` and it works» unfortunately. It says the value "qjs" is invalid:
-
->nginx: [emerg] invalid value "qjs" in /nix/store/...
+Thanks, I didn't realize that I could just use bun here. Changed in the latest revision.
