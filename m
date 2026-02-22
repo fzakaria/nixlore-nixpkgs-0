@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.120.1 -> 3.121
-Date: Sun, 22 Feb 2026 21:00:12 +0000
-Message-ID: <493133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss_latest: 3.120.1 -> 3.121
+Date: Sun, 22 Feb 2026 21:00:13 +0000
+Message-ID: <493133.patch.81e3564f725c@nixpkgs.nixlore.dev>
+In-Reply-To: <493133@nixpkgs.nixlore.dev>
+References: <493133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493133/commits/81e3564f725c5a1d08a65bd2e521e4ff8b8092f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #492420.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_121.rst
+(cherry picked from commit 92e36770d50bba8fa0e5b10ee3e7bd39f3918e5d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493133
-base-commit: 035cb3426c3c0bd9dfd0eae1583467a295774797
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 03b8f4744d17..ca5abfd8f663 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,8 +5,8 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.120.1";
+-  hash = "sha256-of63eISpy2Hzv3/y9FZJWYFG5tcSZdSJGJoWFhZrb1U=";
++  version = "3.121";
++  hash = "sha256-zloUvwiaT/ivyhxMrEzPKHOKySgGFUzV1Kr9pEC0g3w=";
+   filename = "latest.nix";
+   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+ }
