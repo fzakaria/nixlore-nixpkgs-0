@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2026.2.1 -> 2026.3.1
-Date: Sun, 22 Feb 2026 08:02:56 +0000
-Message-ID: <492963.merged.1771747376@nixpkgs.nixlore.dev>
-In-Reply-To: <492963@nixpkgs.nixlore.dev>
-References: <492963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp: 2026.02.04 -> 2026.02.21; python3Packages.yt-dlp-ejs: 0.4.0 -> 0.5.0
+Date: Sun, 22 Feb 2026 08:05:27 +0000
+Message-ID: <492908.c3940451545@nixpkgs.nixlore.dev>
+In-Reply-To: <492908@nixpkgs.nixlore.dev>
+References: <492908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492963
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492908#issuecomment-3940451545
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22ea2d704e2345f1d2136de0a4f2acddc0c3fdc8.
+You should also update yt-dlp-ejs to 0.5.0 to match the upstream version.
