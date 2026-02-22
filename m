@@ -1,52 +1,60 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickemu: 4.9.7-unstable-2025-12-28 -> 4.9.9
-Date: Sun, 22 Feb 2026 09:38:57 +0000
-Message-ID: <492982.patch.23f36bd92d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <492982@nixpkgs.nixlore.dev>
-References: <492982@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_recyclarr_7.4.1_=E2=86=92_8.2.0?=
+Date: Sun, 22 Feb 2026 09:40:12 +0000
+Message-ID: <492983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492982/commits/23f36bd92d4e42456412a15344af549035c81db5
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492983
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
+### Nixpkgs version
 
-https://github.com/quickemu-project/quickemu/releases/tag/4.9.9
-https://github.com/quickemu-project/quickemu/releases/tag/4.9.8
+- Unstable (26.05)
+
+### Package name
+
+recyclarr
+
+### Upstream version
+
+8.2.0
+
+### Nixpkgs version
+
+7.4.1
+
+### Changelog
+
+https://github.com/recyclarr/recyclarr/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@josephst @aldoborrero
+
 ---
- pkgs/by-name/qu/quickemu/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-index b3d89964854b..c5193acab036 100644
---- a/pkgs/by-name/qu/quickemu/package.nix
-+++ b/pkgs/by-name/qu/quickemu/package.nix
-@@ -57,13 +57,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quickemu";
--  version = "4.9.7-unstable-2025-12-28";
-+  version = "4.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "quickemu-project";
-     repo = "quickemu";
--    rev = "7ea4e95508a7898bc63c3b5e1588066184d4c79b";
--    hash = "sha256-pj6YQc7e4I6XvGq/uGGq2z/UhAs3ZeKrsJd8oLWjauA=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-HFq3oYz6KQcq3P92bTg2O5XFtZZcZBfiCOOJSfnV1ro=";
-   };
- 
-   postPatch = ''
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-       quickemu
- 
-     substituteInPlace quickemu \
--      --replace-fail 'readonly VERSION="4.9.8"' 'readonly VERSION="${finalAttrs.version}"'
-+      --replace-fail 'readonly VERSION="4.9.9"' 'readonly VERSION="${finalAttrs.version}"'
-   '';
- 
-   nativeBuildInputs = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/492983
