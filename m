@@ -1,8 +1,8 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [Backport release-25.11] splayer: 3.0.0-beta.5 -> 3.0.0
-Date: Sun, 22 Feb 2026 03:25:07 +0000
-Message-ID: <492927.closed.1771730707@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 03:25:13 +0000
+Message-ID: <492927.reopened.1771730713@nixpkgs.nixlore.dev>
 In-Reply-To: <492927@nixpkgs.nixlore.dev>
 References: <492927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
