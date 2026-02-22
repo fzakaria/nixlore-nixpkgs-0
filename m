@@ -1,52 +1,50 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argagg: fix build error
-Date: Sun, 22 Feb 2026 11:39:13 +0000
-Message-ID: <492998.c3940759331@nixpkgs.nixlore.dev>
-In-Reply-To: <492998@nixpkgs.nixlore.dev>
-References: <492998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
+Date: Sun, 22 Feb 2026 11:40:09 +0000
+Message-ID: <493004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492998#issuecomment-3940759331
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493004
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#492998](https://github.com/NixOS/nixpkgs/pull/492998)
+Requires:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- https://github.com/NixOS/nixpkgs/pull/524528
 
-Command: `nixpkgs-review pr 492998`
-Commit: [`c535975b5a1861685a88d774a55da4e48a0dc4dd`](https://github.com/NixOS/nixpkgs/commit/c535975b5a1861685a88d774a55da4e48a0dc4dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c535975b5a1861685a88d774a55da4e48a0dc4dd..pull/492998/head))
-Merge: [`25f39dfeaff4080ff42690d5e53de0cf1c9c1d04`](https://github.com/NixOS/nixpkgs/commit/25f39dfeaff4080ff42690d5e53de0cf1c9c1d04)
+## Things done
 
-Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/22276302437
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- appimageupdate
-- appimageupdate-qt
-- argagg
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- appimageupdate
-- appimageupdate-qt
-- argagg
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- argagg
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/493004
+base-commit: ef96ca88e4eb52ce9d585314764cb38a7444ad19
