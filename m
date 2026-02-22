@@ -1,64 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "last-genius" <last-genius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_background: 1.6 -> 1.8
-Date: Sun, 22 Feb 2026 17:19:28 +0000
-Message-ID: <491959.c3941397295@nixpkgs.nixlore.dev>
-In-Reply-To: <491959@nixpkgs.nixlore.dev>
-References: <491959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyrna: init at v2.26.0
+Date: Sun, 22 Feb 2026 17:19:40 +0000
+Message-ID: <491786.c3941397583@nixpkgs.nixlore.dev>
+In-Reply-To: <491786@nixpkgs.nixlore.dev>
+References: <491786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491959#issuecomment-3941397295
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491786#issuecomment-3941397583
+X-GitHub-Login: last-genius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Moved to 2.26.0 (thanks to nixpkgs now packaging `hotkey_manager_linux` with the patch, however, had to change one the references to it in `pubspec.lock.json` back to 0.2.0 - upstream points to the same patch nix does and they conflict).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491959`
-Commit: `f4daae857125f71e808b598841361732d30b69e5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_background
-- postgresql15Packages.pg_background
-- postgresql16Packages.pg_background
-- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
-- postgresql18Packages.pg_background
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_background
-- postgresql15Packages.pg_background
-- postgresql16Packages.pg_background
-- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
-- postgresql18Packages.pg_background
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_background
-- postgresql15Packages.pg_background
-- postgresql16Packages.pg_background
-- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
-- postgresql18Packages.pg_background
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_background
-- postgresql15Packages.pg_background
-- postgresql16Packages.pg_background
-- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
-- postgresql18Packages.pg_background
+Was able to build the package, but not sure how to specify runtime dependencies of `xdotool` and `wmctrl` now - these are not linked dynamically but launched through the shell instead.
