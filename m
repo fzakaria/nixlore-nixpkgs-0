@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncer: 0.0.13 -> 0.0.17
-Date: Sun, 22 Feb 2026 06:48:33 +0000
-Message-ID: <492960.patch.9c5b8e343ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <492960@nixpkgs.nixlore.dev>
-References: <492960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.10.7 -> 3.10.8
+Date: Sun, 22 Feb 2026 06:54:40 +0000
+Message-ID: <492715.rc2837239234@nixpkgs.nixlore.dev>
+In-Reply-To: <492715.patch.bcfc60d4a6be@nixpkgs.nixlore.dev>
+References: <492715@nixpkgs.nixlore.dev> <492715.patch.bcfc60d4a6be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492960/commits/9c5b8e343ec5a57e2b758ef6f9488dcdfa0ec7bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492715#discussion_r2837239234
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
+> @@ -74,11 +74,11 @@ let
+> [...]
+>    pname = "postfix";
+> -  version = "3.10.7";
+> +  version = "3.10.8";
+>  
+>    src = fetchurl {
+> -    url = "https://de.postfix.org/ftpmirror/official/postfix-${finalAttrs.version}.tar.gz";
+> -    hash = "sha256-/NP/cIBq5/CoLntcMB4vT8+mpomi27Oz8bXlIIEVeIo=";
+> +    url = "https://ftp.fu-berlin.de/unix/mail/postfix/official/postfix-${finalAttrs.version}.tar.gz";
 
-diff --git a/pkgs/development/python-modules/asyncer/default.nix b/pkgs/development/python-modules/asyncer/default.nix
-index caa4c831dac1..bc019120de4c 100644
---- a/pkgs/development/python-modules/asyncer/default.nix
-+++ b/pkgs/development/python-modules/asyncer/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "asyncer";
--  version = "0.0.13";
-+  version = "0.0.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastapi";
-     repo = "asyncer";
-     tag = version;
--    hash = "sha256-YSOTYKXmLpXZSTBChqn20KVwLdlaXn1onQDdlQsTKvc=";
-+    hash = "sha256-4h6s0jsAzTT6LbsvfQGkc7qNCcPgoyR9Qr/yro1ukbg=";
-   };
- 
-   build-system = [ pdm-backend ];
+Maybe we should use
+```suggestion
+    url = "http://ftp.porcupine.org/mirrors/postfix-release//official/postfix-${finalAttrs.version}.tar.gz";
+```
+because it's hosted by the Postfix author?
