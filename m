@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscodium: 1.109.31074 -> 1.109.51242
-Date: Sun, 22 Feb 2026 15:27:07 +0000
-Message-ID: <493031.merged.1771774027@nixpkgs.nixlore.dev>
-In-Reply-To: <493031@nixpkgs.nixlore.dev>
-References: <493031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.5 -> 2.7.7
+Date: Sun, 22 Feb 2026 15:33:06 +0000
+Message-ID: <492688.merged.1771774386@nixpkgs.nixlore.dev>
+In-Reply-To: <492688@nixpkgs.nixlore.dev>
+References: <492688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493031
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492688
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7b80a4d96aa3177480f2ca1875a2b1fbefe9a0.
+Merged into master as 88d7d9f50c76d860a4730bc25209d0e13468ff4b.
