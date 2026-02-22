@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: change aliases to warnAliases
-Date: Sun, 22 Feb 2026 08:16:43 +0000
-Message-ID: <489719.r3836991946@nixpkgs.nixlore.dev>
-In-Reply-To: <489719@nixpkgs.nixlore.dev>
-References: <489719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: init at 2.18.0
+Date: Sun, 22 Feb 2026 09:28:00 +0000
+Message-ID: <489696.rc2837440346@nixpkgs.nixlore.dev>
+In-Reply-To: <489696.patch.13d7a1b060dc@nixpkgs.nixlore.dev>
+References: <489696@nixpkgs.nixlore.dev> <489696.patch.13d7a1b060dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489719#pullrequestreview-3836991946
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489696#discussion_r2837440346
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +    installManPage target/man/*
+> +  '';
+> +
+> +  meta = {
+> +    description = "Formatter, linter, and LSP server for Pandoc Markdown, Quarto, and RMarkdown";
+> +    homepage = "https://github.com/jolars/panache";
+> +    changelog = "https://github.com/jolars/panache/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 
-I dislike the recent trend of eagerly converting aliases to print warnings (here less than a week?). To support stable + unstable users, I think we should continue to have non-warning aliases for at least one release period, so that when a user gets the warning, it becomes *actionable*.
+Why using `.rev` ? Shouldn't it be `.tag` here ?
