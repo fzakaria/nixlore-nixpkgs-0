@@ -1,21 +1,17 @@
-From: "KoalaV2" <KoalaV2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipa: Add support for subUIDs and subGIDs
-Date: Sun, 22 Feb 2026 19:23:12 +0000
-Message-ID: <492892.c3941566135@nixpkgs.nixlore.dev>
-In-Reply-To: <492892@nixpkgs.nixlore.dev>
-References: <492892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic: 0.10.3 -> 0.11.0
+Date: Sun, 22 Feb 2026 19:24:19 +0000
+Message-ID: <492665.c3941567673@nixpkgs.nixlore.dev>
+In-Reply-To: <492665@nixpkgs.nixlore.dev>
+References: <492665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492892#issuecomment-3941566135
-X-GitHub-Login: KoalaV2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492665#issuecomment-3941567673
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Got warnings earlier that the master branch was the wrong one, hopefully this is correct :)
-> 
-> 
-> 
-> I'm lost, why shouldn't this PR target the master branch?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Probably should? The CI bot was arguing about there being too many rebuilds / tests, but that was my understanding at first too. ( This is like my 4-5th attempt at this PR lol )
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2822
