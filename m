@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add toXel
-Date: Sun, 22 Feb 2026 00:29:49 +0000
-Message-ID: <490847.c3939780799@nixpkgs.nixlore.dev>
-In-Reply-To: <490847@nixpkgs.nixlore.dev>
-References: <490847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested src directories
+Date: Sun, 22 Feb 2026 00:29:56 +0000
+Message-ID: <490861.c3939780919@nixpkgs.nixlore.dev>
+In-Reply-To: <490861@nixpkgs.nixlore.dev>
+References: <490861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490847#issuecomment-3939780799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490861#issuecomment-3939780919
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Oh, this needs to target `staging-nixos`
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6449
+ah thanks, good catch
