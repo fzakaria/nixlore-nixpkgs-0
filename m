@@ -1,23 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sc: 2024-08-15 -> 7.16_1.1.4, add meta.platforms
-Date: Sun, 22 Feb 2026 07:45:36 +0000
-Message-ID: <492925.rc2837327083@nixpkgs.nixlore.dev>
-In-Reply-To: <492925.rc2837322799@nixpkgs.nixlore.dev>
-References: <492925@nixpkgs.nixlore.dev> <492925.rc2837322799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap_ng: fix hardcoded executable path
+Date: Sun, 22 Feb 2026 07:47:41 +0000
+Message-ID: <492806.merged.1771746461@nixpkgs.nixlore.dev>
+In-Reply-To: <492806@nixpkgs.nixlore.dev>
+References: <492806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492925#discussion_r2837327083
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492806
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/sc/package.nix b/pkgs/by-name/sc/sc/package.nix
-> @@ -7,13 +7,13 @@
->  }:
->  stdenv.mkDerivation {
->    pname = "sc";
-> -  version = "2024-08-15";
-> +  version = "7.16_1.1.3-unstable-2026-01-18";
-
-God dammit, lemme just replace that.
+Merged into staging as e61f506ff6b86ecd91702700a32716013f9736ad.
