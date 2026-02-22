@@ -1,75 +1,50 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "MichailiK" <MichailiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos-rebuild-ng: move _get_hostname to Flake
-Date: Sun, 22 Feb 2026 17:29:35 +0000
-Message-ID: <493085.patch.4a20ecbfd755@nixpkgs.nixlore.dev>
-In-Reply-To: <493085@nixpkgs.nixlore.dev>
-References: <493085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma6: install skanlite & skanpage if SANE is enabled
+Date: Sun, 22 Feb 2026 17:30:59 +0000
+Message-ID: <493086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493085/commits/4a20ecbfd75518fd5e96f588b67517a0ab469d5c
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493086
+X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../src/nixos_rebuild/models.py               | 32 +++++++++----------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+Similarly to how enabling CUPS/printing installs KDE's print manager, enabling SANE should install skanlite & skanpage to provide a GUI frontend for scanning.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-index f8c20878f5e1..7fb37e8f97a9 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-@@ -63,20 +63,6 @@ class BuildAttr:
-         return cls(Path(file or "default.nix"), attr)
- 
- 
--def _get_hostname(target_host: Remote | None) -> str | None:
--    if target_host:
--        try:
--            return run_wrapper(
--                ["uname", "-n"],
--                capture_output=True,
--                remote=target_host,
--            ).stdout.strip()
--        except (AttributeError, subprocess.CalledProcessError):
--            return None
--    else:
--        return platform.node()
--
--
- @dataclass(frozen=True)
- class Flake:
-     path: str
-@@ -95,9 +81,7 @@ class Flake:
-         m = cls._re.match(flake_str)
-         assert m is not None, f"got no matches for {flake_str}"
-         attr = m.group("attr")
--        nixos_attr = (
--            f'nixosConfigurations."{attr or _get_hostname(target_host) or "default"}"'
--        )
-+        nixos_attr = f'nixosConfigurations."{attr or cls._get_hostname(target_host) or "default"}"'
-         path = m.group("path")
-         return cls(path, nixos_attr)
- 
-@@ -126,6 +110,20 @@ class Flake:
-         except FileNotFoundError:
-             return self.path
- 
-+    @staticmethod
-+    def _get_hostname(target_host: Remote | None) -> str | None:
-+        if target_host:
-+            try:
-+                return run_wrapper(
-+                    ["uname", "-n"],
-+                    capture_output=True,
-+                    remote=target_host,
-+                ).stdout.strip()
-+            except (AttributeError, subprocess.CalledProcessError):
-+                return None
-+        else:
-+            return platform.node()
-+
- 
- @dataclass(frozen=True)
- class Generation:
+## Things done
+
+- Install `skanlite` and `skanpage` on KDE systems if `hardware.sane.enable` is enabled.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493086
+base-commit: 72bf82f1fd9c97f4e1b9d70e8a3651b9f326d356
