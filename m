@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-pass: enable on darwin
-Date: Sun, 22 Feb 2026 12:33:31 +0000
-Message-ID: <472021.merged.1771763611@nixpkgs.nixlore.dev>
-In-Reply-To: <472021@nixpkgs.nixlore.dev>
-References: <472021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lxgw-fonts: init
+Date: Sun, 22 Feb 2026 21:04:04 +0000
+Message-ID: <471872.c3941704339@nixpkgs.nixlore.dev>
+In-Reply-To: <471872@nixpkgs.nixlore.dev>
+References: <471872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472021
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3941704339
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 617df3a5ce39d4db1bd28d81a6627ed0c9056ef0.
+See https://github.com/NixOS/nixpkgs/tree/master/pkgs#category-hierarchy
+
+Whether to put a package under `by-name` directory is not determined by whether it produces executable(s).
