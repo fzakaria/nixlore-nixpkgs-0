@@ -1,53 +1,55 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lirc: split man, doc, dev & lib outputs
-Date: Sun, 22 Feb 2026 11:32:36 +0000
-Message-ID: <493000.patch.7eb24fdfdd98@nixpkgs.nixlore.dev>
-In-Reply-To: <493000@nixpkgs.nixlore.dev>
-References: <493000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hash_extender: fix `gcc-15` build
+Date: Sun, 22 Feb 2026 11:36:18 +0000
+Message-ID: <493001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493000/commits/7eb24fdfdd98c5409d76f12f2dfe45002e11d287
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493001
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lirc/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+Without the change the build fails on `master` as
+https://hydra.nixos.org/build/319912473:
+```
+In file included from hash_extender_engine.c:33:
+tiger.h:1: error: header guard '__TIGER_H_' followed by '#define' of a different macro [-Werror=header-guard]
+    1 | #ifndef __TIGER_H_
+tiger.h:2: note: '__TIGER_H__' is defined here; did you mean '__TIGER_H_'?
+    2 | #define __TIGER_H__
+```
+## Things done
 
-diff --git a/pkgs/by-name/li/lirc/package.nix b/pkgs/by-name/li/lirc/package.nix
-index b8dd104ef17d..8804bc81cf74 100644
---- a/pkgs/by-name/li/lirc/package.nix
-+++ b/pkgs/by-name/li/lirc/package.nix
-@@ -109,6 +109,30 @@ stdenv.mkDerivation (finalAttrs: {
-     "localstatedir=$TMPDIR"
-   ];
- 
-+  outputs = [
-+    "out"
-+    "man"
-+    "doc"
-+    "dev"
-+    # This is the output referenced by dependent packages most of the time.
-+    # $out on the other hand contains files used by direct users of lirc -
-+    # systemd units, binaries, shell scripts & lirc python package. Since
-+    # Nixpkgs' stdenv puts by default python libraries in $lib, this causes a
-+    # cyclic reference between $out and $lib. We solve this by moving the
-+    # Python library to $out in postFixup below. Since the Python library is
-+    # also strongly related to the direct usage of lirc (and not only linking
-+    # to the libraries of it), this makes sense anyway.
-+    "lib"
-+  ];
-+
-+  postFixup = ''
-+    moveToOutput "${python3.sitePackages}" "$out"
-+    # $out/bin/lirc-setup is symlinked to $lib/''${python3.sitePackages}, so it
-+    # has to be fixed due to the above.
-+    rm $out/bin/lirc-setup
-+    ln -s $out/${python3.sitePackages}/lirc-setup/lirc-setup $out/bin/lirc-setup
-+  '';
-+
-   # Upstream ships broken symlinks in docs
-   dontCheckForBrokenSymlinks = true;
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493001
+base-commit: 80efa726783c5e5859cf582305130395990f6b58
