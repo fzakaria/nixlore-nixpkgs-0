@@ -1,39 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-you-should-use: 1.11.0 -> 1.11.1
-Date: Sun, 22 Feb 2026 23:35:30 +0000
-Message-ID: <493163.patch.bcfd76c1d3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <493163@nixpkgs.nixlore.dev>
-References: <493163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dump1090-fa: fix patch hash mismatch
+Date: Sun, 22 Feb 2026 23:39:35 +0000
+Message-ID: <493162.c3941924576@nixpkgs.nixlore.dev>
+In-Reply-To: <493162@nixpkgs.nixlore.dev>
+References: <493162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493163/commits/bcfd76c1d3d10484df260368fd2394632003f5db
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493162#issuecomment-3941924576
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61b2d22dd04250109e8ed1a580e05bd085e4fa05)
----
- pkgs/by-name/zs/zsh-you-should-use/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zs/zsh-you-should-use/package.nix b/pkgs/by-name/zs/zsh-you-should-use/package.nix
-index b619abb536c4..0b67c610d4dc 100644
---- a/pkgs/by-name/zs/zsh-you-should-use/package.nix
-+++ b/pkgs/by-name/zs/zsh-you-should-use/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-you-should-use";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "MichaelAquilina";
-     repo = "zsh-you-should-use";
-     tag = finalAttrs.version;
--    hash = "sha256-5dl6NJD0DWSDlWE1Ua8EviQWmWDW7kWBH0OB5A5UOZQ=";
-+    hash = "sha256-a/DNVxD55Bh6AmSh5C4z4JpZM5xUiQgoaFoDgYPQsbo=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493162`
+Commit: [`292c1728b3b758eb169159fab85f034379ab19a8`](https://github.com/NixOS/nixpkgs/commit/292c1728b3b758eb169159fab85f034379ab19a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/292c1728b3b758eb169159fab85f034379ab19a8..pull/493162/head))
+Merge: [`6af462297494e3b36b52fc876dc9c2d8e1dbef5f`](https://github.com/NixOS/nixpkgs/commit/6af462297494e3b36b52fc876dc9c2d8e1dbef5f)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22287793571
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-493162-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/mw5b7g5fzxm0rl9nilj6jd4y5als1w3b-dump1090-10.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-493162-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/f3k4qgp8lw0lnv2rjy1j5c3181m454l2-dump1090-10.2
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-493162-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/0j253ararf48mhbyzj6j0lwinb8hnry6-dump1090-10.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-493162-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/jaav5cn1a4ka8qxw9mfppc9lapd5dr32-dump1090-10.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dump1090-fa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dump1090-fa
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dump1090-fa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dump1090-fa
