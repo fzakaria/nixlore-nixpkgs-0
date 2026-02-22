@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcmi: 1.7.1 -> 1.7.2
-Date: Sun, 22 Feb 2026 08:47:22 +0000
-Message-ID: <491438.merged.1771750042@nixpkgs.nixlore.dev>
-In-Reply-To: <491438@nixpkgs.nixlore.dev>
-References: <491438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
+Date: Sun, 22 Feb 2026 09:46:51 +0000
+Message-ID: <491229.c3940600960@nixpkgs.nixlore.dev>
+In-Reply-To: <491229@nixpkgs.nixlore.dev>
+References: <491229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491438
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-3940600960
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 092eb57b883bd083c1c9df4e46f746d852a19b49.
+[v1.12.0](https://github.com/garethgeorge/backrest/releases/tag/v1.12.0) is now available. Could you include this update in the current PR? Once updated, I can do further backup/restore testing and verify the build on Darwin.
