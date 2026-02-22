@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2026-02-15 -> 0-unstable-2026-02-20
-Date: Sun, 22 Feb 2026 16:16:02 +0000
-Message-ID: <493077.patch.ef1bb5f8398d@nixpkgs.nixlore.dev>
-In-Reply-To: <493077@nixpkgs.nixlore.dev>
-References: <493077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 4.5.2 -> 4.5.4
+Date: Sun, 22 Feb 2026 16:20:00 +0000
+Message-ID: <493059.c3941309669@nixpkgs.nixlore.dev>
+In-Reply-To: <493059@nixpkgs.nixlore.dev>
+References: <493059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493077/commits/ef1bb5f8398d6ef9d736b6dc09fb458940a42df0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493059#issuecomment-3941309669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index 6af7c34c04a4..4395527ce578 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2026-02-15";
-+  version = "0-unstable-2026-02-20";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "07e5fc1ce089c6208e374aca56284e790c9a2053";
--    hash = "sha256-2qknNf9bN1JXfHrWlDbfM86WMgTFeph6/2I3NAKpTSA=";
-+    rev = "d81785496fe31801abda4e1d265bdec178d2f76e";
-+    hash = "sha256-QHt0Pe4OXfqqscb/WvG8DXSH44w9/WRij9jKhIVWMwk=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493059`
+Commit: `9344a979d700ccb6a72465ddf4504b54fbf93cf1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- ark-pixel-font
+- ha-mcp
+- ha-mcp.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python314Packages.cyclopts
+- python314Packages.cyclopts.dist
