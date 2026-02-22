@@ -1,27 +1,27 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal-install: fix build when cross compiling
-Date: Sun, 22 Feb 2026 18:54:03 +0000
-Message-ID: <490936.rc2838374559@nixpkgs.nixlore.dev>
-In-Reply-To: <490936.rc2838250155@nixpkgs.nixlore.dev>
-References: <490936@nixpkgs.nixlore.dev> <490936.rc2838250155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: fix for Linux 6.19
+Date: Sun, 22 Feb 2026 19:26:21 +0000
+Message-ID: <490939.rc2838404942@nixpkgs.nixlore.dev>
+In-Reply-To: <490939.rc2837109470@nixpkgs.nixlore.dev>
+References: <490939@nixpkgs.nixlore.dev> <490939.rc2837109470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490936#discussion_r2838374559
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490939#discussion_r2838404942
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1940,13 +1941,15 @@ builtins.intersectAttrs super {
+> diff --git a/pkgs/by-name/li/linux-manual/package.nix b/pkgs/by-name/li/linux-manual/package.nix
+> @@ -11,39 +10,33 @@ stdenv.mkDerivation {
 > [...]
-> +      old.postInstall
-> +      + lib.optionalString canExecute ''
-> +        mkdir -p "$out/share/man/man1"
-> +        "$out/bin/cabal" man --raw > "$out/share/man/man1/cabal.1"
-> +
-> +        wrapProgram "$out/bin/cabal" \
-> +          --prefix PATH : "${pkgs.lib.makeBinPath [ pkgs.groff ]}"
-> +      '';
+>    dontConfigure = true;
+> -  dontBuild = true;
+>    doInstallCheck = true;
+>  
+>    postPatch = ''
+> -    # Use scripts/kernel-doc.py here, not scripts/kernel-doc because
+> -    # patchShebangs skips symlinks
+> -
 
-Oooh good point. Changed that but won't be able to test a cross build the next few days
+@illdefined ping
