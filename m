@@ -1,60 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: 2.1.49 -> 2.1.50
-Date: Sun, 22 Feb 2026 20:09:41 +0000
-Message-ID: <493116.patch.8b9f22d5a45e@nixpkgs.nixlore.dev>
-In-Reply-To: <493116@nixpkgs.nixlore.dev>
-References: <493116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.22.0 -> 1.23.0
+Date: Sun, 22 Feb 2026 20:10:05 +0000
+Message-ID: <493110.r3838537063@nixpkgs.nixlore.dev>
+In-Reply-To: <493110@nixpkgs.nixlore.dev>
+References: <493110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493116/commits/8b9f22d5a45eefefd9bf4fe342f09238ed2c48f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493110#pullrequestreview-3838537063
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 6a082bacb94a..a65cebfe2f9a 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@anthropic-ai/claude-code",
--  "version": "2.1.49",
-+  "version": "2.1.50",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@anthropic-ai/claude-code",
--      "version": "2.1.49",
-+      "version": "2.1.50",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 12883560458c..e8543aecb2f9 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -15,14 +15,14 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "claude-code";
--  version = "2.1.49";
-+  version = "2.1.50";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
--    hash = "sha256-7Mjg22FlhuRothua5rj06aKjlnCScrO0jcE74HBiLLs=";
-+    hash = "sha256-pSPZzbLhFsE8zwlp+CHB5MqS1gT3CeIlkoAtswmxCZs=";
-   };
- 
--  npmDepsHash = "sha256-1xegdmwpBi4ODxfo0jsNE57XuogUPCyjTApodOq3zUA=";
-+  npmDepsHash = "sha256-/oQxdQjMVS8r7e1DUPEjhWOLOD/hhVCx8gjEWb3ipZQ=";
- 
-   strictDeps = true;
- 
+Built locally.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
