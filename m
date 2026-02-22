@@ -1,51 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] why3: switch to finalAttrs
-Date: Sun, 22 Feb 2026 14:29:08 +0000
-Message-ID: <493042.patch.d635a6bc4521@nixpkgs.nixlore.dev>
-In-Reply-To: <493042@nixpkgs.nixlore.dev>
-References: <493042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] echoip: 0-unstable-2026-02-14 -> 0-unstable-2026-02-17
+Date: Sun, 22 Feb 2026 14:29:09 +0000
+Message-ID: <493043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493042/commits/d635a6bc4521136a16b1e562dc4b9457642f9742
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/why3/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #492920.
 
-diff --git a/pkgs/by-name/wh/why3/package.nix b/pkgs/by-name/wh/why3/package.nix
-index 842b98765e5e..3c9c175312bb 100644
---- a/pkgs/by-name/wh/why3/package.nix
-+++ b/pkgs/by-name/wh/why3/package.nix
-@@ -14,19 +14,19 @@
-   wrapGAppsHook3,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "why3";
-   inherit version;
- 
-   src = fetchurl {
--    url = "https://why3.gitlabpages.inria.fr/releases/${pname}-${version}.tar.gz";
-+    url = "https://why3.gitlabpages.inria.fr/releases/why3-${finalAttrs.version}.tar.gz";
-     hash =
-       {
-         "1.8.2" = "sha256-t9ES7dW8zmvM4AI9K8g06yrhocQteupE/6Ek1km1C+o=";
-         "1.7.2" = "sha256-VaSG/FiO2MDdSSFXGJJrIylQx0LPwtT8AF7TpPVZhCQ=";
-         "1.6.0" = "sha256-hFvM6kHScaCtcHCc6Vezl9CR7BFbiKPoTEh7kj0ZJxw=";
-       }
--      ."${version}";
-+      ."${finalAttrs.version}";
-   };
- 
-   strictDeps = true;
-@@ -115,4 +115,4 @@ stdenv.mkDerivation rec {
-       vbgl
-     ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493043
+base-commit: 05a29fd4ee066859310559f3d2bad56fc169529d
