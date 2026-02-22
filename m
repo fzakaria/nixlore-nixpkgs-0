@@ -1,40 +1,48 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "commitmaniac" <commitmaniac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use only finalAttrs everywhere where finalAttrs and rec was used at the same time
-Date: Sun, 22 Feb 2026 22:04:07 +0000
-Message-ID: <493141.c3941792631@nixpkgs.nixlore.dev>
-In-Reply-To: <493141@nixpkgs.nixlore.dev>
-References: <493141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipatool: 2.2.0 -> 2.3.0
+Date: Sun, 22 Feb 2026 22:08:02 +0000
+Message-ID: <493146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493141#issuecomment-3941792631
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493146
+X-GitHub-Login: commitmaniac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Update ipatool to 2.3.0, which provides a critical fix for authenticating with Apple's App Store API
 
-Command: `nixpkgs-review pr 493141`
-Commit: [`d55f87e3276c15ca2af012c45f10842e581ae01f`](https://github.com/NixOS/nixpkgs/commit/d55f87e3276c15ca2af012c45f10842e581ae01f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d55f87e3276c15ca2af012c45f10842e581ae01f..pull/493141/head))
-Merge: [`276a831b7cb5874e790e4d02785fb71dc23c763f`](https://github.com/NixOS/nixpkgs/commit/276a831b7cb5874e790e4d02785fb71dc23c763f)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/22286239921
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/493146
+base-commit: a94c5acdb2d373fa74e7f209452dff03b920fe93
