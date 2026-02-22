@@ -1,48 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pyvlx: 0.2.28 -> 0.2.30
-Date: Sun, 22 Feb 2026 15:40:44 +0000
-Message-ID: <493072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pyvlx: 0.2.28 -> 0.2.30
+Date: Sun, 22 Feb 2026 15:40:45 +0000
+Message-ID: <493072.patch.96b2d39f1f92@nixpkgs.nixlore.dev>
+In-Reply-To: <493072@nixpkgs.nixlore.dev>
+References: <493072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493072/commits/96b2d39f1f92a0e0a0100e9732e978efb3df34fb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Julius2342/pyvlx/releases/tag/0.2.30
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493072
-base-commit: 6fcb41ba7b0749de75e1f44bd84661f52a84a34f
+ pkgs/development/python-modules/pyvlx/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyvlx/default.nix b/pkgs/development/python-modules/pyvlx/default.nix
+index 5ab2052c9b97..4398d8d6ab16 100644
+--- a/pkgs/development/python-modules/pyvlx/default.nix
++++ b/pkgs/development/python-modules/pyvlx/default.nix
+@@ -5,23 +5,32 @@
+   pytestCheckHook,
+   pyyaml,
+   setuptools,
++  setuptools-scm,
+   typing-extensions,
+   zeroconf,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyvlx";
+-  version = "0.2.28";
++  version = "0.2.30";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Julius2342";
+     repo = "pyvlx";
+     tag = finalAttrs.version;
+-    hash = "sha256-l+Yfp8s6x+l/1ssL0wgyzd8QbA4ikr+ZUVMdTEaIjYE=";
++    hash = "sha256-owrWYBAb/5JAangGwt56gdjJf99C3i04IiKAh1P/MYY=";
+   };
+ 
+-  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools-scm>=8.0" "setuptools-scm"
++  '';
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     pyyaml
