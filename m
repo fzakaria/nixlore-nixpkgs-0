@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.15.204 -> 2.15.205
-Date: Sun, 22 Feb 2026 14:09:00 +0000
-Message-ID: <493035.patch.66eef4ecf433@nixpkgs.nixlore.dev>
-In-Reply-To: <493035@nixpkgs.nixlore.dev>
-References: <493035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.78.2 -> 0.79.0
+Date: Sun, 22 Feb 2026 14:10:20 +0000
+Message-ID: <492851.r3837769788@nixpkgs.nixlore.dev>
+In-Reply-To: <492851@nixpkgs.nixlore.dev>
+References: <492851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493035/commits/66eef4ecf43347a1de279c921b637e02523d0961
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492851#pullrequestreview-3837769788
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index 3f0d61ad35a0..aaa3e0938ece 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "files-cli";
--  version = "2.15.204";
-+  version = "2.15.205";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+ar6n/0PJbQCOaU6YpHfMDa8Q2XjKWDn1fdcd/bzWP8=";
-+    hash = "sha256-X2dGkq+M0T7EofLCv2qli/bRt5KqF+fHobgiRvTeQo8=";
-   };
- 
-   vendorHash = "sha256-yLw9ZjhePLp5dHViThcxLK7RzdjZf46BrgXPElvE4KE=";
+Tested basic functionality locally, works fine
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492851`
+Commit: `be13e651713abfb96f2fa7d9ca7e0ae99c6b5b72`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnsproxy
+
+---
+
+PS: Don't want to discourage you from submitting PRs, but this package is usually updated automatically by @r-ryantm, which allows me to merge immediately through the merge bot instead of having to wait for a committer. I keep an eye on the [logs](https://r.ryantm.com/log/dnsproxy/) so if the automated update fails I can do it manually.
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
