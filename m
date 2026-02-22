@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] figtree: init at 2.0.3
-Date: Thu, 19 Feb 2026 02:20:09 +0000
-Message-ID: <473902.rc2825369323@nixpkgs.nixlore.dev>
-In-Reply-To: <473902.patch.6c40295729e8@nixpkgs.nixlore.dev>
-References: <473902@nixpkgs.nixlore.dev> <473902.patch.6c40295729e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove xfitter
+Date: Sun, 22 Feb 2026 10:48:47 +0000
+Message-ID: <473642.rc2837583619@nixpkgs.nixlore.dev>
+In-Reply-To: <473642.patch.27db79603897@nixpkgs.nixlore.dev>
+References: <473642@nixpkgs.nixlore.dev> <473642.patch.27db79603897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473902#discussion_r2825369323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473642#discussion_r2837583619
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/figtree/package.nix b/pkgs/by-name/fi/figtree/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    find $src/${finalAttrs.sourceRoot} -type f -iname '*.ttf' | while read f; do
-> +      d="$out/share/fonts/truetype/figtree/$(basename "$f")"
-> +      install -Dm644 -D "$f" "$d"
-> +    done
-> +    find $src/${finalAttrs.sourceRoot} -type f -iname '*.otf' | while read f; do
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1916,6 +1919,7 @@ mapAliases {
+>    xf86videovmware = xf86-video-vmware; # Added 2026-01-19
+>    xf86videovoodoo = xf86-video-voodoo; # Added 2026-01-19
+>    xf86videowsfb = throw "The Xorg BSD wsdisplay framebuffer video driver is broken and hasn't had a release since 2012"; # added 2025-12-13
+> +  xfitter = throw "'xfitter' has been removed"; # Added 2025-12-23
 
-Please use relative directories as otherwise patches or things done in postPatch or postUnpack are not working for those files.
+Please add a short reasoning for removal to the message
