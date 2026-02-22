@@ -1,35 +1,102 @@
 From: "Nazar Vinnichuk" <nazar@vinnich.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add Kharacternyk
-Date: Sun, 22 Feb 2026 18:18:08 +0000
-Message-ID: <493089.patch.7ee7837876fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.synchronicity: init at 0.11.1
+Date: Sun, 22 Feb 2026 18:18:09 +0000
+Message-ID: <493089.patch.146fb01d7d77@nixpkgs.nixlore.dev>
 In-Reply-To: <493089@nixpkgs.nixlore.dev>
 References: <493089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493089/commits/7ee7837876fa7474cb6507d8df9a3fa997ed9c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493089/commits/146fb01d7d7791f9448f8375f8941da715a1ebd6
 X-GitHub-Login: Kharacternyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/synchronicity/default.nix  | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/synchronicity/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 08392e400e6e..5ee426d17ee4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13956,6 +13956,12 @@
-     githubId = 1778670;
-     name = "Austin Horstman";
-   };
-+  Kharacternyk = {
-+    email = "nazar@vinnich.uk";
-+    github = "Kharacternyk";
-+    githubId = 43315801;
-+    name = "Nazar Vinnichuk";
+diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
+new file mode 100644
+index 000000000000..1509b56d96db
+--- /dev/null
++++ b/pkgs/development/python-modules/synchronicity/default.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  gevent,
++  hatchling,
++  mypy,
++  pytest-asyncio,
++  pytest-markdown-docs,
++  pytestCheckHook,
++  pythonOlder,
++  sigtools,
++  typing-extensions,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "synchronicity";
++  version = "0.11.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "modal-labs";
++    repo = "synchronicity";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Uyn4apHILBwjHoMkr52IkcFlaX7jx3WzuzZfvdxcDFo=";
 +  };
-   khaser = {
-     email = "a-horohorin@mail.ru";
-     github = "khaser";
++
++  build-system = [ hatchling ];
++  dependencies = [ typing-extensions ];
++  optional-dependencies.compile = [ sigtools ];
++
++  nativeCheckInputs = [
++    mypy
++    pytestCheckHook
++    pytest-asyncio
++    pytest-markdown-docs
++    sigtools
++  ]
++  ++ lib.optionals (pythonOlder "3.13") [
++    gevent
++  ];
++
++  disabledTests = [
++    # Assert execution time, non-deterministic
++    "test_blocking"
++    "test_multithreaded"
++    "test_nowrap"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Assertion error
++    "test_async"
++  ];
++
++  pythonImportsCheck = [ "synchronicity" ];
++
++  meta = {
++    description = "Export blocking and async library versions from a single async implementation";
++    homepage = "https://github.com/modal-labs/synchronicity";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ Kharacternyk ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c100206eae07..ed9eb35aa310 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18825,6 +18825,8 @@ self: super: with self; {
+ 
+   syncer = callPackage ../development/python-modules/syncer { };
+ 
++  synchronicity = callPackage ../development/python-modules/synchronicity { };
++
+   syndication-domination = toPythonModule (
+     pkgs.syndication-domination.override {
+       enablePython = true;
