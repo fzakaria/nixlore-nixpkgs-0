@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2026-02-14 -> 0-unstable-2026-02-21
-Date: Sun, 22 Feb 2026 04:39:26 +0000
-Message-ID: <492938.patch.606af04108cd@nixpkgs.nixlore.dev>
-In-Reply-To: <492938@nixpkgs.nixlore.dev>
-References: <492938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic: 0.10.3 -> 0.11.0
+Date: Sun, 22 Feb 2026 04:52:32 +0000
+Message-ID: <492665.rc2837124530@nixpkgs.nixlore.dev>
+In-Reply-To: <492665.rc2836789714@nixpkgs.nixlore.dev>
+References: <492665@nixpkgs.nixlore.dev> <492665.rc2836789714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492938/commits/606af04108cdc5509124256ba9f99d6b350c2b28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492665#discussion_r2837124530
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
+> @@ -5,22 +5,26 @@
+> [...]
+>  
+> -  cargoHash = "sha256-RIkOyx1paYKeytNPAcD402hBQi36gys+6lMnmoR24L8=";
+> +  cargoHash = "sha256-4yiWIlibYldr3qny0KRRIHBqHCx6R9gDiiheGkJrwEY=";
+>  
+> -  nativeBuildInputs = [ installShellFiles ];
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +    tzdata
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index efc099e1937b..2ca54d860c69 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2026-02-14";
-+  version = "0-unstable-2026-02-21";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdBrowser";
-     repo = "ladybird";
--    rev = "ae9106a29da6b93695da2954e2a43b8ab2c2c112";
--    hash = "sha256-cmF5YVnS2kwS3YghPFcuCAP9PWnDs6xbS8XkdH268Qc=";
-+    rev = "3a9a8e38f85bcf7ed5dd8f3e31538ffee087786f";
-+    hash = "sha256-j58d/0H6psmrCTSCuBKXRmQ4Lae2OPFUaJ+dQFck1Jo=";
-   };
- 
-   postPatch = ''
+Done, thanks!
