@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ecoflow-exporter: 1.5.0 -> 1.6.0
-Date: Sun, 22 Feb 2026 00:28:58 +0000
-Message-ID: <492900.patch.f5cf1612fe86@nixpkgs.nixlore.dev>
-In-Reply-To: <492900@nixpkgs.nixlore.dev>
-References: <492900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: 0.10.27 -> 0.10.30
+Date: Sun, 22 Feb 2026 00:30:09 +0000
+Message-ID: <492730.r3836288609@nixpkgs.nixlore.dev>
+In-Reply-To: <492730@nixpkgs.nixlore.dev>
+References: <492730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492900/commits/f5cf1612fe86fbc9b8315fd74f0ac375547b98b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492730#pullrequestreview-3836288609
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-ecoflow-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/go-ecoflow-exporter/package.nix b/pkgs/by-name/go/go-ecoflow-exporter/package.nix
-index 06928a31c3be..e31ba355034f 100644
---- a/pkgs/by-name/go/go-ecoflow-exporter/package.nix
-+++ b/pkgs/by-name/go/go-ecoflow-exporter/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-ecoflow-exporter";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "tess1o";
-     repo = "go-ecoflow-exporter";
-     tag = finalAttrs.version;
--    hash = "sha256-oh/i4LToGnI2TuforL36tIYrhq4VUNNYVtYgaU2sf8w=";
-+    hash = "sha256-y273U4314oydC94sdFKiAEoZ7n4bYgiUxXf71p82qAc=";
-   };
- 
--  vendorHash = "sha256-UbV6V06zxXMTd0v+rDPGoMFn9X5mMCiX41g49IGnoT8=";
-+  vendorHash = "sha256-hsyEv+K8qL9KOrh5L6meeBOvE/WQ4F6hGBY5bWN0EFE=";
- 
-   ldflags = [
-     "-s"
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492730`
+Commit: `099df8080d47c097a53b1489b822cd76882cd6b2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
+
+Reviewed-by: encode42 <encode42@users.noreply.github.com>
