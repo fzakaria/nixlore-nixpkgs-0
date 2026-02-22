@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ha-mcp: 6.6.1 -> 6.7.1
-Date: Sun, 22 Feb 2026 00:11:05 +0000
-Message-ID: <492897.patch.3906bfb0c936@nixpkgs.nixlore.dev>
-In-Reply-To: <492897@nixpkgs.nixlore.dev>
-References: <492897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mnxdom: init at 3.0
+Date: Sun, 22 Feb 2026 00:12:13 +0000
+Message-ID: <492826.c3939758603@nixpkgs.nixlore.dev>
+In-Reply-To: <492826@nixpkgs.nixlore.dev>
+References: <492826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492897/commits/3906bfb0c936c761104b854c78dc3c49c3bdbeae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492826#issuecomment-3939758603
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/ha-mcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ha/ha-mcp/package.nix b/pkgs/by-name/ha/ha-mcp/package.nix
-index a1bd0d192ba1..a70f3b510f09 100644
---- a/pkgs/by-name/ha/ha-mcp/package.nix
-+++ b/pkgs/by-name/ha/ha-mcp/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "ha-mcp";
--  version = "6.6.1";
-+  version = "6.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "homeassistant-ai";
-     repo = "ha-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yAJbvfIH5ewRTip8whbOKxE479qAihESaiLFTnhpRkY=";
-+    hash = "sha256-CQbjPEtCos0Fi6aAaIWSRMCUQKmjYviYkvJZzbCZg6Y=";
-   };
- 
-   build-system = with python3Packages; [
+Thanks for the report. @br337 from some reason ofborg didn't ping you for the `nlohmann_json_schema_validator` changes and I can't find you in the members of the `@NixOS/nixpkgs-maintainers` list in order to ask for your review. It might be that you had to approve to join the organization. Please give me your approval on these changes - at least only for `nlohmann_json_schema_validator`.
