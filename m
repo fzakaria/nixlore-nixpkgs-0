@@ -1,73 +1,40 @@
-From: "Lila Hummel" <lilahummel@proton.me>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] redlist: init at 0-unstable-2026-01-30
-Date: Sun, 22 Feb 2026 22:03:47 +0000
-Message-ID: <493145.patch.27acef2e4008@nixpkgs.nixlore.dev>
-In-Reply-To: <493145@nixpkgs.nixlore.dev>
-References: <493145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: use only finalAttrs everywhere where finalAttrs and rec was used at the same time
+Date: Sun, 22 Feb 2026 22:04:07 +0000
+Message-ID: <493141.c3941792631@nixpkgs.nixlore.dev>
+In-Reply-To: <493141@nixpkgs.nixlore.dev>
+References: <493141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493145/commits/27acef2e400893d6ea6c35d86fdfdc63ed03fbda
-X-GitHub-Login: LilaHummel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493141#issuecomment-3941792631
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redlist/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/re/redlist/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/redlist/package.nix b/pkgs/by-name/re/redlist/package.nix
-new file mode 100644
-index 000000000000..4a81f6dea55d
---- /dev/null
-+++ b/pkgs/by-name/re/redlist/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "redlist";
-+  version = "0-unstable-2026-01-30";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Laharah";
-+    repo = "redlist";
-+    rev = "3d465a12d79331eefde52351b441d8e0875f93e3";
-+    hash = "sha256-eROvTs4WCVeXE2+4FICC9Rl5bjIkf0E5sYvqCaskXEw=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      aiohttp
-+      beets
-+      humanize
-+      confuse
-+      pynentry
-+      deluge-client
-+      cryptography
-+    ]
-+    ++ aiohttp.optional-dependencies.speedups;
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail '"pytest-runner"' ""
-+  '';
-+
-+  meta = {
-+    description = "Convert Spotify playlists to local m3u's and fill the gaps";
-+    mainProgram = "redlist";
-+    homepage = "https://github.com/Laharah/redlist";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ lilahummel ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493141`
+Commit: [`d55f87e3276c15ca2af012c45f10842e581ae01f`](https://github.com/NixOS/nixpkgs/commit/d55f87e3276c15ca2af012c45f10842e581ae01f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d55f87e3276c15ca2af012c45f10842e581ae01f..pull/493141/head))
+Merge: [`276a831b7cb5874e790e4d02785fb71dc23c763f`](https://github.com/NixOS/nixpkgs/commit/276a831b7cb5874e790e4d02785fb71dc23c763f)
+
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/22286239921
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
