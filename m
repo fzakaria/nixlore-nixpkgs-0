@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BoneWalk3r" <BoneWalk3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faugus-launcher: 1.14.3 -> 1.15.1
-Date: Sun, 22 Feb 2026 19:20:38 +0000
-Message-ID: <493102.patch.ca83c95b1cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <493102@nixpkgs.nixlore.dev>
-References: <493102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wivrn: 26.2.2 -> 26.2.3
+Date: Sun, 22 Feb 2026 19:23:01 +0000
+Message-ID: <493103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493102/commits/ca83c95b1cc240c7d37727bc20b6a236df1525c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493103
+X-GitHub-Login: BoneWalk3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faugus-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated WiVRn to most recent update to maintain compatibility with up-to-date VR headsets.
 
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index 7c59c4599f48..3375cb776738 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "1.14.3";
-+  version = "1.15.1";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-etPG5142YMWyHhn2wd/t4fPSW2oonp8qoY7aPAim/LI=";
-+    hash = "sha256-bqXmYR1+Df2JXR5SUtFMSo9J3/54lQ1f40KotsJ/vuQ=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] NixOS 26.05pre935279.bfc1b8a45741 (Yarara) x86_64
+
+- Tested, as applicable:
+  - [x] Ran 'nix run .#wivrn' successfully.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493103
+base-commit: 027294e8c9af1cfd91c98dc6c14995930371714c
