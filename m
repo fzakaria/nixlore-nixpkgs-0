@@ -1,37 +1,48 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.78.2 -> 0.79.0
-Date: Sun, 22 Feb 2026 14:10:20 +0000
-Message-ID: <492851.r3837769788@nixpkgs.nixlore.dev>
-In-Reply-To: <492851@nixpkgs.nixlore.dev>
-References: <492851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-watcom-{bin,v2,v2-full}: set pname and version
+Date: Sun, 22 Feb 2026 14:10:42 +0000
+Message-ID: <493036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492851#pullrequestreview-3837769788
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493036
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Part of #485742
 
-Tested basic functionality locally, works fine
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 492851`
-Commit: `be13e651713abfb96f2fa7d9ca7e0ae99c6b5b72`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dnsproxy
-
----
-
-PS: Don't want to discourage you from submitting PRs, but this package is usually updated automatically by @r-ryantm, which allows me to merge immediately through the merge bot instead of having to wait for a committer. I keep an eye on the [logs](https://r.ryantm.com/log/dnsproxy/) so if the automated update fails I can do it manually.
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/493036
+base-commit: 9ac1e84040764ad128cf2cf70da83a86cbbd0ec3
