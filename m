@@ -1,126 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "crueter" <crueter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems: Internally translate -gnuabielfv<1,2> to -gnu + gcc.abi
-Date: Sun, 22 Feb 2026 18:33:32 +0000
-Message-ID: <493090.c3941497386@nixpkgs.nixlore.dev>
-In-Reply-To: <493090@nixpkgs.nixlore.dev>
-References: <493090@nixpkgs.nixlore.dev>
+Subject: Re: eden: General comments
+Date: Sun, 22 Feb 2026 18:35:57 +0000
+Message-ID: <493088.c3941500636@nixpkgs.nixlore.dev>
+In-Reply-To: <493088@nixpkgs.nixlore.dev>
+References: <493088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493090#issuecomment-3941497386
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493088#issuecomment-3941500636
+X-GitHub-Login: crueter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-let
-  pkgs = import ./. { };
-  triplets = [
-    "powerpc64-linux"
-    "powerpc64-unknown-linux-gnuabielfv1"
-    "powerpc64-unknown-linux-gnuabielfv2"
-    "powerpc64-unknown-linux-musl"
-  ];
-  examples = [
-    "ppc64-elfv1"
-    "ppc64-elfv2"
-  ];
-  inheritDetails = platform: {
-    inherit (platform) config isAbiElfv1 isAbiElfv2;
-    parsed-abi = builtins.removeAttrs platform.parsed.abi [ "assertions" ];
-    gcc-abi = platform.gcc.abi or null;
-  };
-in
-(builtins.map (triplet:
-  let
-    crossPkgs = import ./. { crossSystem = triplet; };
-  in
-  (inheritDetails crossPkgs.stdenv.hostPlatform) // {
-    via = "triplet-${triplet}";
-  }
-) triplets)
-++ (builtins.map (example:
-  let
-    crossPkgs = pkgs.pkgsCross.${example};
-  in
-  (inheritDetails crossPkgs.stdenv.hostPlatform) // {
-    via = "example-${example}";
-  }
-) examples)
-```
+Oops, I saw that but forgot to respond x)
 
-```nix
-[
-  {
-    config = "powerpc64-unknown-linux-gnu";
-    gcc-abi = "elfv1";
-    isAbiElfv1 = true;
-    isAbiElfv2 = false;
-    parsed-abi = {
-      _type = "abi";
-      abi = "elfv1";
-      name = "gnu";
-    };
-    via = "triplet-powerpc64-linux";
-  }
-  {
-    config = "powerpc64-unknown-linux-gnu";
-    gcc-abi = "elfv1";
-    isAbiElfv1 = true;
-    isAbiElfv2 = false;
-    parsed-abi = {
-      _type = "abi";
-      abi = "elfv1";
-      name = "gnu";
-    };
-    via = "triplet-powerpc64-unknown-linux-gnuabielfv1";
-  }
-  {
-    config = "powerpc64-unknown-linux-gnu";
-    gcc-abi = "elfv2";
-    isAbiElfv1 = false;
-    isAbiElfv2 = true;
-    parsed-abi = {
-      _type = "abi";
-      abi = "elfv2";
-      name = "gnu";
-    };
-    via = "triplet-powerpc64-unknown-linux-gnuabielfv2";
-  }
-  {
-    config = "powerpc64-unknown-linux-musl";
-    gcc-abi = "elfv2";
-    isAbiElfv1 = false;
-    isAbiElfv2 = true;
-    parsed-abi = {
-      _type = "abi";
-      name = "musl";
-    };
-    via = "triplet-powerpc64-unknown-linux-musl";
-  }
-  {
-    config = "powerpc64-unknown-linux-gnu";
-    gcc-abi = "elfv1";
-    isAbiElfv1 = true;
-    isAbiElfv2 = false;
-    parsed-abi = {
-      _type = "abi";
-      abi = "elfv1";
-      name = "gnu";
-    };
-    via = "example-ppc64-elfv1";
-  }
-  {
-    config = "powerpc64-unknown-linux-gnu";
-    gcc-abi = "elfv2";
-    isAbiElfv1 = false;
-    isAbiElfv2 = true;
-    parsed-abi = {
-      _type = "abi";
-      abi = "elfv2";
-      name = "gnu";
-    };
-    via = "example-ppc64-elfv2";
-  }
-]
-```
+As in our [configure script](https://github.com/Eden-CI/Workflow/blob/master/.ci/common/platform.sh), Windows is the only platform that doesn't play well with LTO. Linux and macOS both work fine with it, though it comes at the cost of extra linking time.
+
+Enabling it unconditionally here is totally okay (looks like you caught that I changed it to just `ENABLE_LTO` as well, for 0.2.0+)
