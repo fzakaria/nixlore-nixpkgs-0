@@ -1,27 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "clr-cera" <clr-cera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act3: init at 2.0.0
-Date: Sun, 22 Feb 2026 17:39:15 +0000
-Message-ID: <493037.c3941424100@nixpkgs.nixlore.dev>
-In-Reply-To: <493037@nixpkgs.nixlore.dev>
-References: <493037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2026-01-28 -> 0-unstable-2026-02-13
+Date: Sun, 22 Feb 2026 17:39:17 +0000
+Message-ID: <492674.c3941424140@nixpkgs.nixlore.dev>
+In-Reply-To: <492674@nixpkgs.nixlore.dev>
+References: <492674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493037#issuecomment-3941424100
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492674#issuecomment-3941424140
+X-GitHub-Login: clr-cera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Oh, how can I enter @NixOS/nixpkgs-maintainers?
+> 
+> Are you in the following list: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493037`
-Commit: `9e639183c0b5c7210ca12ac505049499b6e767be`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- act3
+I am actually!
