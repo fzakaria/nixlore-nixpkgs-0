@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.zope-security: fix build
-Date: Sun, 22 Feb 2026 20:50:07 +0000
-Message-ID: <493127.c3941684082@nixpkgs.nixlore.dev>
-In-Reply-To: <493127@nixpkgs.nixlore.dev>
-References: <493127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gnat-bootstrap14: fix gnat14 build on aarch64-linux
+Date: Sun, 22 Feb 2026 20:50:41 +0000
+Message-ID: <493093.c3941684810@nixpkgs.nixlore.dev>
+In-Reply-To: <493093@nixpkgs.nixlore.dev>
+References: <493093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493127#issuecomment-3941684082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493093#issuecomment-3941684810
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,136 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 493127`
-Commit: [`bba32d442b7f52d2e690d1abb2abdeea6bdcb31e`](https://github.com/NixOS/nixpkgs/commit/bba32d442b7f52d2e690d1abb2abdeea6bdcb31e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bba32d442b7f52d2e690d1abb2abdeea6bdcb31e..pull/493127/head))
-Merge: [`e67535fd1f03c5d01409da2f9ef73937ee4a9adf`](https://github.com/NixOS/nixpkgs/commit/e67535fd1f03c5d01409da2f9ef73937ee4a9adf)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22284899189
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-493127-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/c7vkcv1vf36cxckkr14kcakfa5983m02-python3.13-zope-security-8.3 \
-  /nix/store/l3cjbnjc4szr9w0xqw6xkf4f0ax3kjxn-python3.13-zope-security-8.3-dist \
-  /nix/store/faqgjisrbqy9jpddnwj0yfa1vsl0qsn5-python3.13-zope-size-6.0 \
-  /nix/store/gy9rdgsf9d3lxmh2iyrvavz9y6p07mpk-python3.13-zope-size-6.0-dist \
-  /nix/store/q7wiskl3diyrwksn260v4wl648zvmzrp-python3.14-zope-security-8.3 \
-  /nix/store/j2yqzl4wfxiq0pbxfr75br41437lllmn-python3.14-zope-security-8.3-dist \
-  /nix/store/h1j8iyapy8chqw0kybiqmqz4z72r9ykj-python3.14-zope-size-6.0 \
-  /nix/store/wknlan5rsfb9y877yr5rifzf08p5hk0b-python3.14-zope-size-6.0-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-493127-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/sddg177vk6x2lygm07nl235bs6w614ff-python3.13-zope-security-8.3 \
-  /nix/store/l4j2sdmznd0ma2zk5i684dxfkry08zzh-python3.13-zope-security-8.3-dist \
-  /nix/store/cj1gl7p6j44fz3pwmpchlvq53yvhvxdh-python3.13-zope-size-6.0 \
-  /nix/store/7fbw1ghl566d18knifb602wc99vqc9mj-python3.13-zope-size-6.0-dist \
-  /nix/store/mify6w93wn7bh1d3i679xld5c7rqzy1s-python3.14-zope-security-8.3 \
-  /nix/store/9q6iicswn79q5kp0b9h8kfv9qaa0xygr-python3.14-zope-security-8.3-dist \
-  /nix/store/h5vbycf97qcwlip914347klcq94pmhch-python3.14-zope-size-6.0 \
-  /nix/store/881ga5dgp7a1sm46mxw1hi5siaqb3kcs-python3.14-zope-size-6.0-dist
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-493127-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/227j5n3nj29zswixc368c62x67rfyqch-python3.13-zope-security-8.3 \
-  /nix/store/5hq9np8h1zn0acfpv9cnl6n080ac5rf8-python3.13-zope-security-8.3-dist \
-  /nix/store/qq9dh1pqxb06gx0aw3dmiqdpxn7m61np-python3.13-zope-size-6.0 \
-  /nix/store/pv4fhp0lsp1jj97n4zn3gpyi6yazkxdx-python3.13-zope-size-6.0-dist \
-  /nix/store/s3gv00cmr4shb8prbsafma7v4s8qx46w-python3.14-zope-security-8.3 \
-  /nix/store/dw6q7zw2459vdbkq6a9s84ag78i3q50j-python3.14-zope-security-8.3-dist \
-  /nix/store/1ilxmkh0g30xmfqah30p0r9ylm7f0104-python3.14-zope-size-6.0 \
-  /nix/store/gccri59h80yvm4z4cw1zmlsiw7jxb4af-python3.14-zope-size-6.0-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-493127-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/i15w8l97rd0crj105mr9zbib3f4hwlmh-python3.13-zope-security-8.3 \
-  /nix/store/6qd60s07vdks437gnpjxvwwcl5i2n4hs-python3.13-zope-security-8.3-dist \
-  /nix/store/j8h7ans52cap078zfkpvm0b5sz58sp2d-python3.13-zope-size-6.0 \
-  /nix/store/aziaq1fkdwaplynw9nr8z3dxbgqbibm4-python3.13-zope-size-6.0-dist \
-  /nix/store/p2x23dq1051mvmc1hg8ah4kvb3ssyxm4-python3.14-zope-security-8.3 \
-  /nix/store/857hn9rik3k0pfpxqqxnmyn39c94yadb-python3.14-zope-security-8.3-dist \
-  /nix/store/30w57qpaivzp7r5kj3qihmixxqhyhnpm-python3.14-zope-size-6.0 \
-  /nix/store/yp3vf2w5i040figggcxa9ksywyajnnw1-python3.14-zope-size-6.0-dist
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.zope-security
-- python313Packages.zope-security.dist
-- python313Packages.zope-size
-- python313Packages.zope-size.dist
-- python314Packages.zope-security
-- python314Packages.zope-security.dist
-- python314Packages.zope-size
-- python314Packages.zope-size.dist
+Command: `nixpkgs-review pr 493093`
+Commit: `b871a3e45bb7fcbb08464729a4b8d52fbd1e9c33`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.zope-security
-- python313Packages.zope-security.dist
-- python313Packages.zope-size
-- python313Packages.zope-size.dist
-- python314Packages.zope-security
-- python314Packages.zope-security.dist
-- python314Packages.zope-size
-- python314Packages.zope-size.dist
+- gnat15Packages.gnatprove
+
+  :white_check_mark: 54 packages built:
+
+- coreboot-toolchain.aarch64
+- coreboot-toolchain.arm
+- coreboot-toolchain.i386
+- coreboot-toolchain.ppc64
+- coreboot-toolchain.riscv
+- coreboot-toolchain.x64
+- gnat-bootstrap14
+- gnat14 (gnat14Packages.gnat)
+- gnat14.info (gnat14Packages.gnat.info)
+- gnat14.man (gnat14Packages.gnat.man)
+- gnat14Packages.gnatcoll-core
+- gnat14Packages.gnatcoll-cpp
+- gnat14Packages.gnatcoll-db2ada
+- gnat14Packages.gnatcoll-gmp
+- gnat14Packages.gnatcoll-iconv
+- gnat14Packages.gnatcoll-lzma
+- gnat14Packages.gnatcoll-omp
+- gnat14Packages.gnatcoll-postgres
+- gnat14Packages.gnatcoll-python3
+- gnat14Packages.gnatcoll-readline
+- gnat14Packages.gnatcoll-sql
+- gnat14Packages.gnatcoll-sqlite
+- gnat14Packages.gnatcoll-syslog
+- gnat14Packages.gnatcoll-xref
+- gnat14Packages.gnatcoll-zlib
+- gnat14Packages.gnatinspect
+- gnat14Packages.gnatprove
+- gnat14Packages.gpr2
+- gnat14Packages.gprbuild
+- gnat14Packages.gprbuild-boot
+- gnat14Packages.xmlada
+- gnat15 (gnat15Packages.gnat)
+- gnat15.info (gnat15Packages.gnat.info)
+- gnat15.man (gnat15Packages.gnat.man)
+- gnat15Packages.gnatcoll-core
+- gnat15Packages.gnatcoll-cpp
+- gnat15Packages.gnatcoll-db2ada
+- gnat15Packages.gnatcoll-gmp
+- gnat15Packages.gnatcoll-iconv
+- gnat15Packages.gnatcoll-lzma
+- gnat15Packages.gnatcoll-omp
+- gnat15Packages.gnatcoll-postgres
+- gnat15Packages.gnatcoll-python3
+- gnat15Packages.gnatcoll-readline
+- gnat15Packages.gnatcoll-sql
+- gnat15Packages.gnatcoll-sqlite
+- gnat15Packages.gnatcoll-syslog
+- gnat15Packages.gnatcoll-xref
+- gnat15Packages.gnatcoll-zlib
+- gnat15Packages.gnatinspect
+- gnat15Packages.gpr2
+- gnat15Packages.gprbuild
+- gnat15Packages.gprbuild-boot
+- gnat15Packages.xmlada
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 8 packages built:
+Error logs: `aarch64-linux`
 
-- python313Packages.zope-security
-- python313Packages.zope-security.dist
-- python313Packages.zope-size
-- python313Packages.zope-size.dist
-- python314Packages.zope-security
-- python314Packages.zope-security.dist
-- python314Packages.zope-size
-- python314Packages.zope-size.dist
+gnat15Packages.gnatprove
+<pre>   [Ada]          why-keywords.adb
+   [Ada]          pprint.adb
+   [Ada]          flow_utility-proof_dependencies.adb
+   [Ada]          ce_fuzzer.adb
+   [Ada]          ce_parsing.adb
+   [Ada]          ce_utils.adb
+   [Ada]          ce_values.adb
+   [Ada]          flow-control_flow_graph-utility.adb
+   [Ada]          ce_interval_sets.adb
+   [Ada]          ce_pretty_printing.adb
+   [Ada]          gnat2why-expr-loops-inv.adb
+ce_parsing.adb:1076:22: warning: in instantiation at line 544 [-gnatw.a]
+ce_parsing.adb:1076:22: warning: assertion will fail at run time [-gnatw.a]
 
----
-### `aarch64-darwin` (sandbox = relaxed)
+   compilation of ce_parsing.adb failed
 
-  :white_check_mark: 8 packages built:
-
-- python313Packages.zope-security
-- python313Packages.zope-security.dist
-- python313Packages.zope-size
-- python313Packages.zope-size.dist
-- python314Packages.zope-security
-- python314Packages.zope-security.dist
-- python314Packages.zope-size
-- python314Packages.zope-size.dist
+gprbuild: *** compilation phase failed
+make[1]: *** [Makefile:75: build] Error 4
+make[1]: Leaving directory &#x27;/build/source/gnat2why&#x27;
+make: *** [Makefile:139: gnat2why] Error 2</pre>
