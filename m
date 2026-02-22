@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: 1.8.1.0 -> 1.8.1.1
-Date: Sun, 22 Feb 2026 16:55:26 +0000
-Message-ID: <491167.c3941361681@nixpkgs.nixlore.dev>
-In-Reply-To: <491167@nixpkgs.nixlore.dev>
-References: <491167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python314Packages.ploomber-core: disable outdated tests; ...ploomber-extension:drop
+Date: Sun, 22 Feb 2026 18:34:44 +0000
+Message-ID: <491152.c3941498936@nixpkgs.nixlore.dev>
+In-Reply-To: <491152@nixpkgs.nixlore.dev>
+References: <491152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491167#issuecomment-3941361681
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152#issuecomment-3941498936
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2821
+`x86_64-darwin` builds are broken in many ways.
