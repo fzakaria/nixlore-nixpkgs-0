@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested src directories
-Date: Sun, 22 Feb 2026 00:29:36 +0000
-Message-ID: <490861.closed.1771720176@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 00:29:37 +0000
+Message-ID: <490861.reopened.1771720177@nixpkgs.nixlore.dev>
 In-Reply-To: <490861@nixpkgs.nixlore.dev>
 References: <490861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
