@@ -1,17 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 8069 -> 8124
-Date: Sun, 22 Feb 2026 22:38:36 +0000
-Message-ID: <492992.r3838646202@nixpkgs.nixlore.dev>
-In-Reply-To: <492992@nixpkgs.nixlore.dev>
-References: <492992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl/mirrors: remove funet.fi from KDE mirror list
+Date: Sun, 22 Feb 2026 22:44:04 +0000
+Message-ID: <492854.merged.1771800244@nixpkgs.nixlore.dev>
+In-Reply-To: <492854@nixpkgs.nixlore.dev>
+References: <492854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492992#pullrequestreview-3838646202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492854
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as 594e0e2223c0ac88570e22b3c1ffbd0156e7dc73.
