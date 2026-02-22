@@ -1,54 +1,19 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.langchain-text-splitters: 1.1.0 -> 1.1.1
-Date: Sun, 22 Feb 2026 03:32:36 +0000
-Message-ID: <492899.c3940063518@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 03:32:37 +0000
+Message-ID: <492899.r3836645291@nixpkgs.nixlore.dev>
 In-Reply-To: <492899@nixpkgs.nixlore.dev>
 References: <492899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492899#issuecomment-3940063518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492899#pullrequestreview-3836645291
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 492899`
-Commit: `7b3176750998712540a3ef3d4a2fde7d74f928f3`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-text-splitters
-- python314Packages.langchain-text-splitters.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
