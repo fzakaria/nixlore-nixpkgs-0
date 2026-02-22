@@ -1,17 +1,19 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.8.7 -> 0.9.0
-Date: Sun, 22 Feb 2026 12:24:10 +0000
-Message-ID: <492923.c3940844593@nixpkgs.nixlore.dev>
-In-Reply-To: <492923@nixpkgs.nixlore.dev>
-References: <492923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asap: 7.0.0 -> 8.0.0
+Date: Sun, 22 Feb 2026 12:24:50 +0000
+Message-ID: <492632.r3837619531@nixpkgs.nixlore.dev>
+In-Reply-To: <492632@nixpkgs.nixlore.dev>
+References: <492632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492923#issuecomment-3940844593
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492632#pullrequestreview-3837619531
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
 
-Builds and runs fine.
+Tested on x86_64-linux, works fine.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
