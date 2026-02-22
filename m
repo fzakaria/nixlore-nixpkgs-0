@@ -1,17 +1,17 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
-Date: Sun, 22 Feb 2026 16:33:36 +0000
-Message-ID: <491229.c3941331943@nixpkgs.nixlore.dev>
-In-Reply-To: <491229@nixpkgs.nixlore.dev>
-References: <491229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: 1.8.1.0 -> 1.8.1.1
+Date: Sun, 22 Feb 2026 16:55:26 +0000
+Message-ID: <491167.c3941361681@nixpkgs.nixlore.dev>
+In-Reply-To: <491167@nixpkgs.nixlore.dev>
+References: <491167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-3941331943
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491167#issuecomment-3941361681
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you include this update in the current PR? Once updated, I can do further backup/restore testing and verify the build on Darwin.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2821
