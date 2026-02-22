@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 659 -> 660
-Date: Sun, 22 Feb 2026 18:59:37 +0000
-Message-ID: <492978.merged.1771786777@nixpkgs.nixlore.dev>
-In-Reply-To: <492978@nixpkgs.nixlore.dev>
-References: <492978@nixpkgs.nixlore.dev>
+Subject: Re: ghostty: Can't enter nix-shell
+Date: Sun, 22 Feb 2026 19:04:20 +0000
+Message-ID: <493046.c3941538816@nixpkgs.nixlore.dev>
+In-Reply-To: <493046@nixpkgs.nixlore.dev>
+References: <493046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493046#issuecomment-3941538816
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5606c1ef551d1c3664ed65d93565afc9d0897080.
+After having the problem for several days and several `sudo nixos-rebuild switch` commands, it just went away?! Weird. All is well now.
