@@ -1,26 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: update description
-Date: Sun, 22 Feb 2026 20:59:10 +0000
-Message-ID: <493087.rc2838501040@nixpkgs.nixlore.dev>
-In-Reply-To: <493087.patch.c779e24375c9@nixpkgs.nixlore.dev>
-References: <493087@nixpkgs.nixlore.dev> <493087.patch.c779e24375c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.120.1 -> 3.121
+Date: Sun, 22 Feb 2026 21:00:12 +0000
+Message-ID: <493133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493087#discussion_r2838501040
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-> @@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    meta = {
->      changelog = "https://github.com/bigbigmdm/IMSProg/releases/tag/v${finalAttrs.version}";
-> -    description = "Free I2C EEPROM programmer tool for CH341A device";
-> +    description = "Free I2C, MicroWire and SPI EEPROM/Flash chip Programmer tool for CH341A device";
+Bot-based backport to `release-25.11`, triggered by a label in #492420.
 
-```suggestion
-    description = "Free I2C, MicroWire and SPI EEPROM/Flash chip programmer tool for CH341A device";
-```
-A lowercase P is probably more appropriate here. Though it is called `CH341A/CH347 Programmer` online so either is fine probably.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493133
+base-commit: 035cb3426c3c0bd9dfd0eae1583467a295774797
