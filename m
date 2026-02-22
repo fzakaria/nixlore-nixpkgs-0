@@ -1,57 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] heroic{,-unwrapped}: 2.19.1 -> 2.20.0; gogdl: 1.2.0 -> 1.2.1; heroic-unwrapped.legendary: 0.20.39 -> 0.20.41
-Date: Sun, 22 Feb 2026 00:49:41 +0000
-Message-ID: <492867.c3939806040@nixpkgs.nixlore.dev>
-In-Reply-To: <492867@nixpkgs.nixlore.dev>
-References: <492867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.47.0 -> 1.49.0
+Date: Sun, 22 Feb 2026 00:52:53 +0000
+Message-ID: <492882.c3939810239@nixpkgs.nixlore.dev>
+In-Reply-To: <492882@nixpkgs.nixlore.dev>
+References: <492882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492867#issuecomment-3939806040
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492882#issuecomment-3939810239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iamanaws wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 492867`
-Commit: [`1f86e48e5eac9740b6c3a9ba366d066f10ced987`](https://github.com/NixOS/nixpkgs/commit/1f86e48e5eac9740b6c3a9ba366d066f10ced987) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f86e48e5eac9740b6c3a9ba366d066f10ced987..pull/492867/head))
-Merge: [`b966fc25d26dcdfad495dec5c7c6d8a136945aee`](https://github.com/NixOS/nixpkgs/commit/b966fc25d26dcdfad495dec5c7c6d8a136945aee)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/22267428758
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- gogdl
-- gogdl.dist
-- heroic
-- heroic-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gogdl
-- gogdl.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- gogdl
-- gogdl.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- gogdl
-- gogdl.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
