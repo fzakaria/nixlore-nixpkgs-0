@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] searxng: 0-unstable-2026-02-16 -> 0-unstable-2026-02-22
-Date: Sun, 22 Feb 2026 12:19:33 +0000
-Message-ID: <493011.patch.daf2a21dafe0@nixpkgs.nixlore.dev>
-In-Reply-To: <493011@nixpkgs.nixlore.dev>
-References: <493011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.8.7 -> 0.9.0
+Date: Sun, 22 Feb 2026 12:24:10 +0000
+Message-ID: <492923.c3940844593@nixpkgs.nixlore.dev>
+In-Reply-To: <492923@nixpkgs.nixlore.dev>
+References: <492923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493011/commits/daf2a21dafe064fee03ce05070907feb396685a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492923#issuecomment-3940844593
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/searxng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@NixOS/nixpkgs-merge-bot merge
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index 98324aec4044..cff29a46c7fb 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -13,14 +13,14 @@ in
- python.pkgs.toPythonModule (
-   python.pkgs.buildPythonApplication rec {
-     pname = "searxng";
--    version = "0-unstable-2026-02-16";
-+    version = "0-unstable-2026-02-22";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "searxng";
-       repo = "searxng";
--      rev = "8e824017dc88cebe5a42ee6ca04315ca9545f717";
--      hash = "sha256-9B6Oel6yfiQS5uY1jjU+BHkP13HgJubCcE2g6YJiNeY=";
-+      rev = "5054e69844cbedfa0f5184955d662d944bcd35c1";
-+      hash = "sha256-JfkBDKggxJwdhLMaFBSlzYyE/6+U9j7i9e83jqGr5Tc=";
-     };
- 
-     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+Builds and runs fine.
