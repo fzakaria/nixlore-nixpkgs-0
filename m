@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-circle: 26.02.11 -> 26.02.21
-Date: Sun, 22 Feb 2026 12:09:25 +0000
-Message-ID: <493008.patch.89395002dd40@nixpkgs.nixlore.dev>
-In-Reply-To: <493008@nixpkgs.nixlore.dev>
-References: <493008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picgo: 2.5.0 -> 2.5.2
+Date: Sun, 22 Feb 2026 12:11:52 +0000
+Message-ID: <492652.merged.1771762312@nixpkgs.nixlore.dev>
+In-Reply-To: <492652@nixpkgs.nixlore.dev>
+References: <492652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493008/commits/89395002dd40b8d23481d1f2e6b22f5697449bea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492652
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numix-icon-theme-circle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/nu/numix-icon-theme-circle/package.nix b/pkgs/by-name/nu/numix-icon-theme-circle/package.nix
-index 9f1f04809784..157065023948 100644
---- a/pkgs/by-name/nu/numix-icon-theme-circle/package.nix
-+++ b/pkgs/by-name/nu/numix-icon-theme-circle/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-circle";
--  version = "26.02.11";
-+  version = "26.02.21";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = "numix-icon-theme-circle";
-     rev = version;
--    sha256 = "sha256-nYpFQEm6KI17al2iRFhMFeK5IVGYbcrZ1h4b7QcIwmI=";
-+    sha256 = "sha256-zkUqbM120mZ4UzBXPEDtSO1cauRNG7wxPM3AmtINWEU=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+Merged into master as 4950348ddb7c9a0c14a55a8f6794bc8ac2f10a8e.
