@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] badkeys: 0.0.16 -> 0.0.17
-Date: Sun, 22 Feb 2026 01:52:50 +0000
-Message-ID: <492917.patch.6fc4cdbdc9a3@nixpkgs.nixlore.dev>
-In-Reply-To: <492917@nixpkgs.nixlore.dev>
-References: <492917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] digital: add missing ieee libs
+Date: Sun, 22 Feb 2026 01:55:01 +0000
+Message-ID: <492918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492917/commits/6fc4cdbdc9a372da6e63190762033077415f0de5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492918
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/badkeys/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+### Before PR
+No Library in component dropdown
+https://github.com/user-attachments/assets/1fb9f385-eb5b-4273-9d28-bffbe6786410
 
-diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
-index 5c93f510f0ed..bb9ae72fcd05 100644
---- a/pkgs/by-name/ba/badkeys/package.nix
-+++ b/pkgs/by-name/ba/badkeys/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "badkeys";
--  version = "0.0.16";
-+  version = "0.0.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "badkeys";
-     repo = "badkeys";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pWbrp+2CBU+dxyXUXT+oSS2fvPjO7qSVHEcoHpXR4JM=";
-+    hash = "sha256-sQ2HOgffVklHKpOTmIHMR0QSfsB9lxrEcaT2jzicVlM=";
-   };
- 
-   build-system = with python3Packages; [
+### After PR
+Library components found
+https://github.com/user-attachments/assets/ddc91057-9df7-4bc4-bd28-2d97e222d1b5
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492918
+base-commit: b01ac67ad9de0d487c707657640ef3a0bfab2b90
