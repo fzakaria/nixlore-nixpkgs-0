@@ -1,15 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: switch objectstorage test to garage
-Date: Sun, 22 Feb 2026 15:21:07 +0000
-Message-ID: <492794.merged.1771773667@nixpkgs.nixlore.dev>
-In-Reply-To: <492794@nixpkgs.nixlore.dev>
-References: <492794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.5 -> 2.7.7
+Date: Sun, 22 Feb 2026 15:23:18 +0000
+Message-ID: <492688.c3941195237@nixpkgs.nixlore.dev>
+In-Reply-To: <492688@nixpkgs.nixlore.dev>
+References: <492688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492794
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492688#issuecomment-3941195237
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f69ef72bd19da7292ae808d1da774abc8df5bea.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492688`
+Commit: `2bcbefbd2a5a6d6207558988d0548d745453424d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
