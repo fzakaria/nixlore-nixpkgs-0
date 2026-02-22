@@ -1,30 +1,50 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mnxdom: init at 3.0
-Date: Sun, 22 Feb 2026 00:05:02 +0000
-Message-ID: <492826.c3939748541@nixpkgs.nixlore.dev>
-In-Reply-To: <492826@nixpkgs.nixlore.dev>
-References: <492826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.omnik_inverter: 2.6.4 -> 3.0.0
+Date: Sun, 22 Feb 2026 00:06:11 +0000
+Message-ID: <492895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492826#issuecomment-3939748541
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492895
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/robbinjanssen/home-assistant-omnik-inverter/compare/v2.6.4...3.0.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/robbinjanssen/home-assistant-omnik-inverter/releases/tag/3.0.0
 
-Command: `nixpkgs-review pr 492826`
-Commit: `735587ab646bb88bd512f946526e3eba009b5d1b`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- mnxdom
-- mnxdom.dev
-- nlohmann_json_schema_validator
-- nlohmann_json_schema_validator.dev
+GitHub: https://github.com/NixOS/nixpkgs/pull/492895
+base-commit: 1e11752b0b30aad2b420b3a4432de014cab127c9
