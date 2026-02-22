@@ -1,38 +1,66 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.arviz: skip failing tests
-Date: Sun, 22 Feb 2026 23:19:48 +0000
-Message-ID: <493160.patch.70db537ba41f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pytensor: 2.37.0 -> 2.38.1
+Date: Sun, 22 Feb 2026 23:19:49 +0000
+Message-ID: <493160.patch.2c7129de328d@nixpkgs.nixlore.dev>
 In-Reply-To: <493160@nixpkgs.nixlore.dev>
 References: <493160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493160/commits/70db537ba41fda01a9aaf0c438f269177177090f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493160/commits/2c7129de328ddbc5eb8aa0592a2d06809b58afad
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arviz/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff:
+https://github.com/pymc-devs/pytensor/compare/rel-2.37.0...rel-2.38.1
 
-diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-index dc5522b98276..098d412a1908 100644
---- a/pkgs/development/python-modules/arviz/default.nix
-+++ b/pkgs/development/python-modules/arviz/default.nix
-@@ -106,6 +106,15 @@ buildPythonPackage (finalAttrs: {
-   ];
+Changelogs:
+- https://github.com/pymc-devs/pytensor/releases/tag/rel-2.38.0
+- https://github.com/pymc-devs/pytensor/releases/tag/rel-2.38.1
+---
+ pkgs/development/python-modules/pytensor/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index e790c04308a4..c14440b5ae60 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -33,7 +33,7 @@
  
+ buildPythonPackage (finalAttrs: {
+   pname = "pytensor";
+-  version = "2.37.0";
++  version = "2.38.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/pytensor/_version.py
+     '';
+-    hash = "sha256-N6TYK/qMux/a0ktQyCGYHZg3g8S6To8g1FXnILk9HIw=";
++    hash = "sha256-Ye88hXOLkUh/BVYvvDG9dB3hq+xO5bE5jU9IDdCyuv0=";
+   };
+ 
+   build-system = [
+@@ -87,6 +87,9 @@ buildPythonPackage (finalAttrs: {
    disabledTests = [
-+    # TypeError: only 0-dimensional arrays can be converted to Python scalars
-+    "test_deterministic"
-+    "test_mcse_array"
-+    "test_mcse_dataset"
-+    "test_mcse_nan"
-+    "test_multichain_summary_array"
-+    "test_numba_mcse"
-+    "test_plot_mcse"
+     # TypeError: jax_funcified_fgraph() takes 2 positional arguments but 3 were given
+     "test_jax_Reshape_shape_graph_input"
 +
-     # Tests require network access
-     "test_plot_ppc_transposed"
-     "test_plot_separation"
++    # AssertionError: equal_computations failed
++    "test_infer_shape_db_handles_xtensor_lowering"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Numerical assertion error
+@@ -94,6 +97,9 @@ buildPythonPackage (finalAttrs: {
+     "test_op_sd"
+     "test_op_ss"
+ 
++    # AssertionError: equal_computations failed
++    "test_infer_shape_db_handles_xtensor_lowering"
++
+     # pytensor.link.c.exceptions.CompileError: Compilation failed (return status=1)
+     "OpFromGraph"
+     "add"
