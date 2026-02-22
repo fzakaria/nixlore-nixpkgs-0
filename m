@@ -1,15 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "KaoriLovedCakes" <KaoriLovedCakes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.csvw: 1.11.0 -> 3.7.0
-Date: Sun, 22 Feb 2026 10:49:15 +0000
-Message-ID: <482851.merged.1771757355@nixpkgs.nixlore.dev>
-In-Reply-To: <482851@nixpkgs.nixlore.dev>
-References: <482851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar-lyric: 0.14.3 -> 0.15.0
+Date: Sun, 22 Feb 2026 21:23:31 +0000
+Message-ID: <482997.r3838589302@nixpkgs.nixlore.dev>
+In-Reply-To: <482997@nixpkgs.nixlore.dev>
+References: <482997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482851
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482997#pullrequestreview-3838589302
+X-GitHub-Login: KaoriLovedCakes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6624d7555ebc0dc1ecea5d1090587afb5cdaf4ba.
+Approved.
+
+LGTM ! Builds on my `x86_64-linux` machine. CLI prints correct version and functionality works fine.
+
+Reviewed-by: KaoriLovedCakes <KaoriLovedCakes@users.noreply.github.com>
