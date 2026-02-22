@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgdstk: 0.9.62 -> 1.0.0
-Date: Sun, 22 Feb 2026 23:27:25 +0000
-Message-ID: <492909.c3941909134@nixpkgs.nixlore.dev>
-In-Reply-To: <492909@nixpkgs.nixlore.dev>
-References: <492909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-you-should-use: 1.11.0 -> 1.11.1
+Date: Sun, 22 Feb 2026 23:29:08 +0000
+Message-ID: <493038.r3838686661@nixpkgs.nixlore.dev>
+In-Reply-To: <493038@nixpkgs.nixlore.dev>
+References: <493038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492909#issuecomment-3941909134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493038#pullrequestreview-3838686661
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gonsolo wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: gonsolo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: gonsolo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
