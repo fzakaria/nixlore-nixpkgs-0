@@ -1,52 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.dask-awkward: 2025.9.0 -> 2026.2.0
-Date: Sun, 22 Feb 2026 09:21:33 +0000
-Message-ID: <492980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dask-awkward: 2025.9.0 -> 2026.2.0
+Date: Sun, 22 Feb 2026 09:21:34 +0000
+Message-ID: <492980.patch.4c2f3bd9b98d@nixpkgs.nixlore.dev>
+In-Reply-To: <492980@nixpkgs.nixlore.dev>
+References: <492980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492980/commits/4c2f3bd9b98d0d58c239342f3cdc6642f2091090
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/dask-contrib/dask-awkward/compare/2025.9.0...2026.2.0
+
 Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2026.2.0
-
-cc @veprbl
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492980
-base-commit: 12e5a09c59a6d936a490fcac2d3ad2766951f25f
+ .../python-modules/dask-awkward/default.nix        | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+index 15accd1fb914..f7b6c0295c04 100644
+--- a/pkgs/development/python-modules/dask-awkward/default.nix
++++ b/pkgs/development/python-modules/dask-awkward/default.nix
+@@ -24,16 +24,16 @@
+   uproot,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "dask-awkward";
+-  version = "2025.9.0";
++  version = "2026.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dask-contrib";
+     repo = "dask-awkward";
+-    tag = version;
+-    hash = "sha256-7z9SkkE4WqULW0m7lk+oohq1uwSO7XLcrnh6U7wqTgo=";
++    tag = finalAttrs.version;
++    hash = "sha256-iAecPdLbg1UhHn5rZEMYbeQGSpxYWkEFjq/mxzazG3E=";
+   };
+ 
+   build-system = [
+@@ -60,7 +60,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     uproot
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "dask_awkward" ];
+ 
+@@ -85,11 +85,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Native Dask collection for awkward arrays, and the library to use it";
+     homepage = "https://github.com/dask-contrib/dask-awkward";
+-    changelog = "https://github.com/dask-contrib/dask-awkward/releases/tag/${src.tag}";
++    changelog = "https://github.com/dask-contrib/dask-awkward/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ veprbl ];
+     # dask-awkward is incompatible with recent dask versions.
+     # See https://github.com/dask-contrib/dask-awkward/pull/582 for context.
+     broken = lib.versionAtLeast dask.version "2025.4.0";
+   };
+-}
++})
