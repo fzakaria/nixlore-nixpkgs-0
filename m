@@ -1,26 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.kaleido: 0.2.1 -> 1.1.0
-Date: Fri, 20 Feb 2026 05:33:56 +0000
-Message-ID: <455432.rc2831462584@nixpkgs.nixlore.dev>
-In-Reply-To: <455432.patch.7150940d6e41@nixpkgs.nixlore.dev>
-References: <455432@nixpkgs.nixlore.dev> <455432.patch.7150940d6e41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: fix listenOnPort option
+Date: Sun, 22 Feb 2026 11:10:08 +0000
+Message-ID: <455222.rc2837612321@nixpkgs.nixlore.dev>
+In-Reply-To: <455222.patch.fa252e8eb5ad@nixpkgs.nixlore.dev>
+References: <455222@nixpkgs.nixlore.dev> <455222.patch.fa252e8eb5ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455432#discussion_r2831462584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455222#discussion_r2837612321
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7763,7 +7765,18 @@ self: super: with self; {
->  
->    kaldi-active-grammar = callPackage ../development/python-modules/kaldi-active-grammar { };
->  
-> -  kaleido = callPackage ../development/python-modules/kaleido { };
-> +  kaleido = callPackage ../development/python-modules/kaleido {
-> +    plotly = plotly-bootstrap;
-> +  };
+> diff --git a/nixos/tests/bind.nix b/nixos/tests/bind.nix
+> @@ -1,30 +1,57 @@
+> [...]
+> -    machine.succeed("host 192.168.0.1 127.0.0.1 | grep -qF ns.example.org")
+> +    with subtest("Bind starts and responds"):
+> +      machine.wait_for_unit("bind.service")
+> +      machine.succeed("host 192.168.0.1 127.0.0.1 | grep -qF ns.example.org")
 > +
+> +    with subtest("Bind start and responds none default port"):
+> +      machineNoneDefaultPort.wait_for_unit("bind.service")
+> +      machineNoneDefaultPort.succeed("host -p 9053 192.168.0.1 127.0.0.1 | grep -qF ns.example.org")
 
-We can easily move the tests into passthru and avoid having to bootstrap this.
+```suggestion
+    with subtest("Bind starts and responds on nondefault port"):
+      machineNonDefaultPort.wait_for_unit("bind.service")
+      machineNonDefaultPort.succeed("host -p 9053 192.168.0.1 127.0.0.1 | grep -qF ns.example.org")
+```
