@@ -1,15 +1,28 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warmup-s3-archives: init at 1.0.0
-Date: Sun, 22 Feb 2026 17:04:31 +0000
-Message-ID: <492973.r3838357237@nixpkgs.nixlore.dev>
-In-Reply-To: <492973@nixpkgs.nixlore.dev>
-References: <492973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monophony: 4.3.3 -> 4.4.1
+Date: Sun, 22 Feb 2026 17:05:50 +0000
+Message-ID: <493002.c3941376334@nixpkgs.nixlore.dev>
+In-Reply-To: <493002@nixpkgs.nixlore.dev>
+References: <493002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492973#pullrequestreview-3838357237
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493002#issuecomment-3941376334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't speak to whether the package works, or whether it's appropriate for inclusion, or, really, make any decisions of any kind. But I can give some basic feedback.
+@Henry-Hiles wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Henry-Hiles is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Henry-Hiles is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
