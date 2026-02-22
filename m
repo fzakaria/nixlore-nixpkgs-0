@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kaweees" <Kaweees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastcore: 1.12.14 -> 1.12.16
-Date: Sun, 22 Feb 2026 04:27:19 +0000
-Message-ID: <492935.patch.17557e52094a@nixpkgs.nixlore.dev>
-In-Reply-To: <492935@nixpkgs.nixlore.dev>
-References: <492935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastdds: init at 3.4.2
+Date: Sun, 22 Feb 2026 04:29:54 +0000
+Message-ID: <492936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492935/commits/17557e52094aec884455830d6f22627ba16283bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492936
+X-GitHub-Login: Kaweees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add the [Fast DDS](https://fast-dds.docs.eprosima.com/en/stable/) package which implements transport for [Data Distribution Service (DDS)](https://community.rti.com/)-compliant data
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index 8a8ae5fa8594..f66b8f30b1f9 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "1.12.14";
-+  version = "1.12.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastai";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-oX99QZHaBTvZG10IYXdUE7Ap91GerOsLxF/WOo7U/wA=";
-+    hash = "sha256-E/f+bJ6p645ZdavmQ75sxBqEuM5Y7aKXN7mJA+554RA=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/492936
+base-commit: 91f8e67f18cd59cd3038b2d95bc70bdef30bc663
