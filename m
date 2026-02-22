@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: fix tests on sandboxed Darwin with recent Nix/Lix
-Date: Sat, 14 Feb 2026 13:54:00 +0000
-Message-ID: <429415.r3801868106@nixpkgs.nixlore.dev>
-In-Reply-To: <429415@nixpkgs.nixlore.dev>
-References: <429415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
+Date: Sun, 22 Feb 2026 21:38:32 +0000
+Message-ID: <429189.c3941756678@nixpkgs.nixlore.dev>
+In-Reply-To: <429189@nixpkgs.nixlore.dev>
+References: <429189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429415#pullrequestreview-3801868106
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#issuecomment-3941756678
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Is there any progress happening elsewhere for this? I would really love to see this option become available, even if it lives in nix-darwin land.
