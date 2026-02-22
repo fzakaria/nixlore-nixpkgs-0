@@ -1,29 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter{,-all}: set pname and version
-Date: Sun, 22 Feb 2026 13:28:55 +0000
-Message-ID: <493027.rc2837843033@nixpkgs.nixlore.dev>
-In-Reply-To: <493027.patch.07e4a7a6be0b@nixpkgs.nixlore.dev>
-References: <493027@nixpkgs.nixlore.dev> <493027.patch.07e4a7a6be0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.86.0 -> 2.87.2
+Date: Sun, 22 Feb 2026 13:32:07 +0000
+Message-ID: <493028.c3940959156@nixpkgs.nixlore.dev>
+In-Reply-To: <493028@nixpkgs.nixlore.dev>
+References: <493028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493027#discussion_r2837843033
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493028#issuecomment-3940959156
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter/default.nix b/pkgs/applications/editors/jupyter/default.nix
-> @@ -14,6 +14,8 @@ let
->        makeWrapperArgs = [ "--prefix JUPYTER_PATH : ${jupyterPath}" ];
->      }).overrideAttrs
->        (oldAttrs: {
-> +        inherit (python3.pkgs.notebook) version;
-> +        pname = "jupyter";
->          meta = oldAttrs.meta // {
+## `nixpkgs-review` result
 
-```suggestion
-        meta = oldAttrs.meta // {
-          inherit (python3.pkgs.notebook.meta) description homepage license teams 
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Something like this could be done so it doesn't inherit all of the meta of python.
+Command: `nixpkgs-review pr 493028`
+Commit: `2d44cedc3a912dbc490afb1a5b108f50f98ae6e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- gh
+- gh-contribs
+- gh-f
+- gh-notify
+- gh-signoff
+- gitfetch
+- gitfetch.dist
+- nixpkgs-manual
