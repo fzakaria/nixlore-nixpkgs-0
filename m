@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breezy: 3.3.12 -> 3.3.21
-Date: Sun, 22 Feb 2026 18:05:16 +0000
-Message-ID: <492993.merged.1771783516@nixpkgs.nixlore.dev>
-In-Reply-To: <492993@nixpkgs.nixlore.dev>
-References: <492993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcast-receiver: move icon to spec-compliant location
+Date: Sun, 22 Feb 2026 18:06:32 +0000
+Message-ID: <492902.merged.1771783592@nixpkgs.nixlore.dev>
+In-Reply-To: <492902@nixpkgs.nixlore.dev>
+References: <492902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492993
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492902
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 5829b74e00094367ef5af771db702fb350dd7a24.
+Merged into master as 2dadc8bf955dbba295aafb0537acd9518fbca5db.
