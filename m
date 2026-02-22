@@ -1,32 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bentopdf: fix string escape syntax
-Date: Sun, 22 Feb 2026 06:32:09 +0000
-Message-ID: <492956.patch.b7c694e5791a@nixpkgs.nixlore.dev>
-In-Reply-To: <492956@nixpkgs.nixlore.dev>
-References: <492956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.2.4 -> 26.2.8
+Date: Sun, 22 Feb 2026 06:32:15 +0000
+Message-ID: <492952.merged.1771741935@nixpkgs.nixlore.dev>
+In-Reply-To: <492952@nixpkgs.nixlore.dev>
+References: <492952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492956/commits/b7c694e5791a68dd8a1bc560a19b768c30a7382f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caught by Lix main.
----
- nixos/modules/services/web-apps/bentopdf.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/bentopdf.nix b/nixos/modules/services/web-apps/bentopdf.nix
-index 651896c41ea4..bf03beccc938 100644
---- a/nixos/modules/services/web-apps/bentopdf.nix
-+++ b/nixos/modules/services/web-apps/bentopdf.nix
-@@ -71,7 +71,7 @@ in
-             '';
-           };
- 
--          locations."~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$".extraConfig = ''
-+          locations."~* \\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$".extraConfig = ''
-             expires 1y;
-             add_header Cache-Control "public, immutable";
-           '';
+Merged into master as 02bdf00ccdf1b232c9c80c2d3c4d86a13e21b396.
