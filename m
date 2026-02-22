@@ -1,61 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
-Date: Sun, 22 Feb 2026 11:40:10 +0000
-Message-ID: <493004.patch.341ec4198d06@nixpkgs.nixlore.dev>
-In-Reply-To: <493004@nixpkgs.nixlore.dev>
-References: <493004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2026-01-28 -> 0-unstable-2026-02-13
+Date: Sun, 22 Feb 2026 11:42:40 +0000
+Message-ID: <492674.c3940767401@nixpkgs.nixlore.dev>
+In-Reply-To: <492674@nixpkgs.nixlore.dev>
+References: <492674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493004/commits/341ec4198d06f7312d63b970d92292be38ca2b7a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492674#issuecomment-3940767401
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curlMinimal/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 6edda92e8609..a1b1e8210ba2 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -6,6 +6,8 @@
-   perl,
-   nixosTests,
-   autoreconfHook,
-+  buildPackages,
-+  runtimeShellPackage,
-   brotliSupport ? false,
-   brotli,
-   c-aresSupport ? false,
-@@ -82,6 +84,9 @@ assert
-     ]) > 1
-   );
- 
-+let
-+  isCross = !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
-   version = "8.20.0";
-@@ -241,7 +246,19 @@ stdenv.mkDerivation (finalAttrs: {
-     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}
-     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4
-     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4.4.0
-+  ''
-+  # The wcurl shell script found in `''${!outputBin}/bin`, is located in the
-+  # source along with all the scripts patched in `postPatch` above.
-+  # `patchShebangs` at that stage causes the host intended wcurl script to get
-+  # the buildPlatform's runtimeShell shebang, instead of the hostPlatform's. To
-+  # make sure this doesn't happen we disallow it, and fix it above in the
-+  # postInstall, and also with the conditional hostPlatform's
-+  # runtimeShellPackage added in buildInputs.
-+  + lib.optionalString isCross ''
-+    patchShebangs --update --host "''${!outputBin}/bin"
-   '';
-+  disallowedReferences = lib.optional isCross buildPackages.runtimeShellPackage;
-+  buildInputs = lib.optional isCross runtimeShellPackage;
- 
-   passthru =
-     let
+@NixOS/nixpkgs-merge-bot merge
