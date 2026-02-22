@@ -1,30 +1,42 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: add hythera as maintainer
+Subject: [PATCH 1/2] python313Packages.avwx-engine: 1.9.7 -> 1.9.8
 Date: Sun, 22 Feb 2026 15:28:44 +0000
-Message-ID: <493065.patch.e2b71655e7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <493065@nixpkgs.nixlore.dev>
-References: <493065@nixpkgs.nixlore.dev>
+Message-ID: <493066.patch.86988ff0a39e@nixpkgs.nixlore.dev>
+In-Reply-To: <493066@nixpkgs.nixlore.dev>
+References: <493066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493065/commits/e2b71655e7b9eea81129fac1b9ec930773d5deee
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493066/commits/86988ff0a39e3ab4bd0ac822eb04828ae144f816
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-unwrapped/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/avwx-rest/avwx-engine/compare/1.9.7...1.9.8
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/package.nix b/pkgs/by-name/li/librewolf-unwrapped/package.nix
-index b84d93e24397..a3826334a130 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/package.nix
-@@ -31,6 +31,7 @@ in
-     maintainers = with lib.maintainers; [
-       dwrege
-       fpletz
-+      hythera
-     ];
-     platforms = lib.platforms.unix;
-     broken = stdenv.buildPlatform.is32bit;
+Changelog: https://github.com/avwx-rest/avwx-engine/blob/1.9.8/changelog.md
+---
+ pkgs/development/python-modules/avwx-engine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/avwx-engine/default.nix b/pkgs/development/python-modules/avwx-engine/default.nix
+index 1066c54f0bf0..6195e09b5b8e 100644
+--- a/pkgs/development/python-modules/avwx-engine/default.nix
++++ b/pkgs/development/python-modules/avwx-engine/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "avwx-engine";
+-  version = "1.9.7";
++  version = "1.9.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "avwx-rest";
+     repo = "avwx-engine";
+     tag = version;
+-    hash = "sha256-j+WT0v1h+dOGW90u+LIVQ0xIE4YzsWRo2E0mGOZUU1A=";
++    hash = "sha256-RJOXMbbBdcuWvNcQUGq5VHCpdWOVQoBjruQ96m1f1gc=";
+   };
+ 
+   build-system = [ hatchling ];
