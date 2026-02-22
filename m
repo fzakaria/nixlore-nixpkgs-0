@@ -1,16 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter{,-all}: set pname and version
-Date: Sun, 22 Feb 2026 22:53:59 +0000
-Message-ID: <493027.r3838660947@nixpkgs.nixlore.dev>
-In-Reply-To: <493027@nixpkgs.nixlore.dev>
-References: <493027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.d2-vim: init at 0-unstable-2025-08-19
+Date: Sun, 22 Feb 2026 22:56:05 +0000
+Message-ID: <493012.r3838662533@nixpkgs.nixlore.dev>
+In-Reply-To: <493012@nixpkgs.nixlore.dev>
+References: <493012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493027#pullrequestreview-3838660947
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493012#pullrequestreview-3838662533
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the main program here should be `jupyter` instead of `jupyter-notebook`?
-You are supposed to run `jupyter lab` or `jupyter notebook`, see https://jupyter.org/install
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
