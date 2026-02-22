@@ -1,42 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.influxdb3-python: 0.17.0 -> 0.18.0
-Date: Sun, 22 Feb 2026 15:25:29 +0000
-Message-ID: <493058.patch.b608d37c4cda@nixpkgs.nixlore.dev>
-In-Reply-To: <493058@nixpkgs.nixlore.dev>
-References: <493058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.cyclopts: 4.5.2 -> 4.5.4
+Date: Sun, 22 Feb 2026 15:25:43 +0000
+Message-ID: <493059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493058/commits/b608d37c4cdabe93c401f76b31eb2bd6890f48e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493059
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/InfluxCommunity/influxdb3-python/compare/v0.17.0...v0.18.0
+Diff: https://github.com/BrianPugh/cyclopts/compare/v4.5.2...v4.5.4
 
-Changelog: https://github.com/InfluxCommunity/influxdb3-python/releases/tag/v0.18.0
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.5.4
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/influxdb3-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/influxdb3-python/default.nix b/pkgs/development/python-modules/influxdb3-python/default.nix
-index ef943239a06f..5c18b4107cc1 100644
---- a/pkgs/development/python-modules/influxdb3-python/default.nix
-+++ b/pkgs/development/python-modules/influxdb3-python/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "influxdb3-python";
--  version = "0.17.0";
-+  version = "0.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "InfluxCommunity";
-     repo = "influxdb3-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DqCA0sk5xOQTFoJR+b/r+PN9bJaWSkgsFUK1o1qaAoU=";
-+    hash = "sha256-6IR1Jd/4cKk+79lh8NrfLfDtFQgEDEe9KCDIuOyUVsE=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/493059
+base-commit: 2f69ef72bd19da7292ae808d1da774abc8df5bea
