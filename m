@@ -1,50 +1,34 @@
-From: "MichailiK" <MichailiK@users.noreply.github.com>
+From: "Michail K" <git@michaili.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma6: install skanlite & skanpage if SANE is enabled
-Date: Sun, 22 Feb 2026 17:30:59 +0000
-Message-ID: <493086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma6: install skanlite & skanpage if SANE is enabled
+Date: Sun, 22 Feb 2026 17:31:00 +0000
+Message-ID: <493086.patch.1768f9c4d32e@nixpkgs.nixlore.dev>
+In-Reply-To: <493086@nixpkgs.nixlore.dev>
+References: <493086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493086/commits/1768f9c4d32e974d8d6af788133140162f1de4c6
 X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Similarly to how enabling CUPS/printing installs KDE's print manager, enabling SANE should install skanlite & skanpage to provide a GUI frontend for scanning.
-
-## Things done
-
-- Install `skanlite` and `skanpage` on KDE systems if `hardware.sane.enable` is enabled.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493086
-base-commit: 72bf82f1fd9c97f4e1b9d70e8a3651b9f326d356
+ nixos/modules/services/desktop-managers/plasma6.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index 9abce8d7ebba..728112455cc3 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -212,6 +212,10 @@ in
+       ++ lib.optional config.services.pipewire.pulse.enable plasma-pa
+       ++ lib.optional config.powerManagement.enable powerdevil
+       ++ lib.optional config.services.printing.enable print-manager
++      ++ lib.optionals config.hardware.sane.enable [
++        skanlite
++        skanpage
++      ]
+       ++ lib.optional config.services.colord.enable colord-kde
+       ++ lib.optional config.services.hardware.bolt.enable plasma-thunderbolt
+       ++ lib.optional config.services.samba.enable kdenetwork-filesharing
