@@ -1,40 +1,48 @@
-From: "Coca" <me@coca.codes>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.soundcloud-v2: 1.6.0 -> 1.6.1
-Date: Sun, 22 Feb 2026 18:37:23 +0000
-Message-ID: <493092.patch.5adc6e8a91b1@nixpkgs.nixlore.dev>
-In-Reply-To: <493092@nixpkgs.nixlore.dev>
-References: <493092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] gnat-bootstrap14: fix gnat14 build on aarch64-linux
+Date: Sun, 22 Feb 2026 18:41:25 +0000
+Message-ID: <493093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493092/commits/5adc6e8a91b1275be31176f32f2f9b21ef20efd6
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493093
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/7x11x13/soundcloud.py/compare/v1.6.0...v1.6.1
----
- pkgs/development/python-modules/soundcloud-v2/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Fixes https://hydra.nixos.org/build/321609067.
 
-diff --git a/pkgs/development/python-modules/soundcloud-v2/default.nix b/pkgs/development/python-modules/soundcloud-v2/default.nix
-index 7fccdfc6fb58..31b798c49168 100644
---- a/pkgs/development/python-modules/soundcloud-v2/default.nix
-+++ b/pkgs/development/python-modules/soundcloud-v2/default.nix
-@@ -10,12 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "soundcloud-v2";
--  version = "1.6.0";
-+  version = "1.6.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-RiUTFGwP/J7HKcHGFvT3Kw3NM/gUeMZCB/Jl8HLngkM=";
-+    inherit version;
-+    pname = "soundcloud_v2";
-+    hash = "sha256-tmRueIOpmGqSvftsre2cplRTiZ+QUX5H7PgtIcoK5ic=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493093
+base-commit: da71ac0016811b379fc10a2d7e1de9e933b9ca01
