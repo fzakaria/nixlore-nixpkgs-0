@@ -1,18 +1,19 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2026-01-28 -> 0-unstable-2026-02-13
-Date: Sun, 22 Feb 2026 11:52:24 +0000
-Message-ID: <492674.c3940784113@nixpkgs.nixlore.dev>
-In-Reply-To: <492674@nixpkgs.nixlore.dev>
-References: <492674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picgo: 2.5.0 -> 2.5.2
+Date: Sun, 22 Feb 2026 12:06:45 +0000
+Message-ID: <492652.r3837519239@nixpkgs.nixlore.dev>
+In-Reply-To: <492652@nixpkgs.nixlore.dev>
+References: <492652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492674#issuecomment-3940784113
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492652#pullrequestreview-3837519239
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, how can I enter @NixOS/nixpkgs-maintainers?
+Approved.
 
-Are you in the following list:
-https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+Happy new year! Thanks for continuing to maintain this package.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
