@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use only finalAttrs everywhere where finalAttrs and rec was used at the same time
-Date: Sun, 22 Feb 2026 23:09:00 +0000
-Message-ID: <493141.merged.1771801740@nixpkgs.nixlore.dev>
-In-Reply-To: <493141@nixpkgs.nixlore.dev>
-References: <493141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.27.2 -> 7.27.3
+Date: Sun, 22 Feb 2026 23:09:43 +0000
+Message-ID: <493156.merged.1771801783@nixpkgs.nixlore.dev>
+In-Reply-To: <493156@nixpkgs.nixlore.dev>
+References: <493156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493141
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493156
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01f7fd322dcbc2e8329273672c5a027454c192b4.
+Merged into master as 5366b119920ed4642993fa3ac155e9325dbbc2dd.
