@@ -1,34 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
-Date: Sun, 22 Feb 2026 22:22:57 +0000
-Message-ID: <489829.rc2838583703@nixpkgs.nixlore.dev>
-In-Reply-To: <489829.patch.9063a6744378@nixpkgs.nixlore.dev>
-References: <489829@nixpkgs.nixlore.dev> <489829.patch.9063a6744378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: change aliases to warnAliases
+Date: Sun, 22 Feb 2026 22:30:34 +0000
+Message-ID: <489719.c3941829029@nixpkgs.nixlore.dev>
+In-Reply-To: <489719@nixpkgs.nixlore.dev>
+References: <489719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2838583703
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489719#issuecomment-3941829029
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -0,0 +1,282 @@
-> [...]
-> +      fi
-> +      ln -sf "$(realpath "$so_file")" ../sherpa-onnx/python/sherpa_onnx/lib/
-> +
-> +      : > ../sherpa-onnx/python/sherpa_onnx/lib/__init__.py
-> +    ''}
-> +
-> +    ctest --output-on-failure \
-> +      ${lib.optionalString pythonSupport "--exclude-regex 'test_fast_clustering_py'"}
+> Did you mean [#489656 (comment)](https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2798031303)? I already replied in that thread.
 
-Without python support this will be
+Yep sorry, I meant that thread. I got confused with all the links.
 
-```
-ctest --output-on-failure \
-
-```
-
-This could be using `lib.cli.toCommandLineShellGNU` instead.
+My point stands.
