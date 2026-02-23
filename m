@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstation: 0.7.0 -> 0.8.0
-Date: Mon, 23 Feb 2026 14:43:31 +0000
-Message-ID: <492218.r3841472560@nixpkgs.nixlore.dev>
-In-Reply-To: <492218@nixpkgs.nixlore.dev>
-References: <492218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.13.0 -> 2.13.1
+Date: Mon, 23 Feb 2026 14:44:25 +0000
+Message-ID: <492227.r3841479015@nixpkgs.nixlore.dev>
+In-Reply-To: <492227@nixpkgs.nixlore.dev>
+References: <492227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492218#pullrequestreview-3841472560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492227#pullrequestreview-3841479015
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
