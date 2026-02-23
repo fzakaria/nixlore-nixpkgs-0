@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 1.26.0 -> 1.26.2
-Date: Mon, 23 Feb 2026 15:35:36 +0000
-Message-ID: <493034.merged.1771860936@nixpkgs.nixlore.dev>
-In-Reply-To: <493034@nixpkgs.nixlore.dev>
-References: <493034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghr: 0.17.2 -> 0.18.0
+Date: Mon, 23 Feb 2026 15:35:53 +0000
+Message-ID: <492756.r3841811068@nixpkgs.nixlore.dev>
+In-Reply-To: <492756@nixpkgs.nixlore.dev>
+References: <492756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493034
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492756#pullrequestreview-3841811068
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e4f1803ebff9d93a280f49869d2d6551ef38bf0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
