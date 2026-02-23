@@ -1,27 +1,17 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutecosmic: init at 0.1-unstable-2026-01-21
-Date: Mon, 23 Feb 2026 05:15:33 +0000
-Message-ID: <493054.rc2839111060@nixpkgs.nixlore.dev>
-In-Reply-To: <493054.rc2839094825@nixpkgs.nixlore.dev>
-References: <493054@nixpkgs.nixlore.dev> <493054.rc2839094825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fish-audio-sdk: init at 1.2.0
+Date: Mon, 23 Feb 2026 05:17:19 +0000
+Message-ID: <492690.r3839180796@nixpkgs.nixlore.dev>
+In-Reply-To: <492690@nixpkgs.nixlore.dev>
+References: <492690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493054#discussion_r2839111060
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492690#pullrequestreview-3839180796
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cutecosmic/package.nix b/pkgs/by-name/cu/cutecosmic/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  qt6,
-> +  ripgrep,
-> +  rustPlatform,
-> +  rustc,
-> +  writeShellScript,
-> +}:
-> +
-> +stdenv.mkDerivation (self: {
+Approved.
 
-no, cutecosmic is a c++ project
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
