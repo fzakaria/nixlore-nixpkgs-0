@@ -1,46 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.deebot-client: 17.1.0 -> 18.0.0
-Date: Mon, 23 Feb 2026 15:08:08 +0000
-Message-ID: <493357.patch.59841c593616@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.picosvg: fix test failures
+Date: Mon, 23 Feb 2026 15:08:09 +0000
+Message-ID: <493357.patch.4828cbeb1b81@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/59841c5936167675a8fdef969ed16f756d3532c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/4828cbeb1b8185b33044e599ee5d51c73750756c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/picosvg/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index e683487ff1ed..d1666dda5660 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "deebot-client";
--  version = "17.1.0";
-+  version = "18.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = finalAttrs.version;
--    hash = "sha256-0gKjps5KqbicYYyN3VTO9diF11zR1UYsTyIwZG34doI=";
-+    hash = "sha256-ZKLA8RbYsysY+pAT9K6z2yThWo2YeM6TLqLBMuo+/GQ=";
+diff --git a/pkgs/development/python-modules/picosvg/default.nix b/pkgs/development/python-modules/picosvg/default.nix
+index 0e6b4aabee6f..0d4d98f8eae6 100644
+--- a/pkgs/development/python-modules/picosvg/default.nix
++++ b/pkgs/development/python-modules/picosvg/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   setuptools-scm,
+   absl-py,
+   lxml,
+@@ -21,6 +22,15 @@ buildPythonPackage rec {
+     hash = "sha256-ocdHF0kYnfllpvul32itu1QtlDrqVeq5sT8Ecb5V1yk=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-h1iSXoVv9J6u30VCudIhGBuJsWCKUJyXhVaM/5f5NqI=";
-+    hash = "sha256-UcgQKv8YhsWdOzKQ7K3HTX/FmopQen7HQ/Jyuj+hePI=";
-   };
++  patches = [
++    # Fix test failures with skia-pathops 0.9.x (m143)
++    # https://github.com/googlefonts/picosvg/pull/331
++    (fetchpatch {
++      url = "https://github.com/googlefonts/picosvg/commit/885ee64b75f526e938eb76e09fab7d93e946a355.patch";
++      hash = "sha256-fR3FfnEPHwSO1rMtmQEr1pyvByTx8T53FxSpuAKWIjw=";
++    })
++  ];
++
+   nativeBuildInputs = [ setuptools-scm ];
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
