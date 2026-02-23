@@ -1,38 +1,23 @@
-From: "SandWood Jones" <sandwoodjones@outlook.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: add glib to bin path
-Date: Mon, 23 Feb 2026 17:39:21 +0000
-Message-ID: <493399.patch.a1ae81fe0a8c@nixpkgs.nixlore.dev>
-In-Reply-To: <493399@nixpkgs.nixlore.dev>
-References: <493399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: add style guide rule for Mad Lib code
+Date: Mon, 23 Feb 2026 17:44:26 +0000
+Message-ID: <493398.c3946321779@nixpkgs.nixlore.dev>
+In-Reply-To: <493398@nixpkgs.nixlore.dev>
+References: <493398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493399/commits/a1ae81fe0a8c01719cb4ccf059641c22830542d5
-X-GitHub-Login: SandWoodJones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493398#issuecomment-3946321779
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grimblast/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+It’s pretty pervasively assumed that you can write things like `${somepkg}/lib/foo`, as Nix store object paths can’t contain spaces. I tend to write Bash build snippets in Nix code more defensively than most, but applying this across the board would make a huge part of the tree violate the guidelines, and the churn to address it would be non‐automatable and produce quite noisy code.
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 0e6ccfd3552f..12cf4c85bd2c 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -13,6 +13,7 @@
-   slurp,
-   wl-clipboard,
-   unixtools,
-+  glib,
-   bash,
-   nix-update-script,
- }:
-@@ -56,6 +57,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           slurp
-           wl-clipboard
-           unixtools.getopt
-+          glib
-         ]
-       }"
-   '';
+There’s also an interaction with structured attributes here; `configureFlags = [ "--with-foo=${lib.escapeShellArg foo}" ];` may be more correct without structured attributes (though spaces will still trip it up), but with structured attributes it becomes wrong and `${foo}` would be correct.
+
+I feel like we’d need smarter templating (a la [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates)) for this to be viable to apply universally. Otherwise I think this goes against idiomatic practice and would require weakening of
+
+> Safe guards should be included even if you believe that a value will never contain anything that needs to be escaped (you might be mistaken, and the situation might change with future code changes).
+
+to exempt at least store objects.
