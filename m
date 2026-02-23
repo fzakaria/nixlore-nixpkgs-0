@@ -1,35 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heptabase: 1.83.9 -> 1.84.0
-Date: Mon, 23 Feb 2026 14:07:41 +0000
-Message-ID: <493337.patch.59a1bf07b8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <493337@nixpkgs.nixlore.dev>
-References: <493337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2026-02-11 -> 0-unstable-2026-02-17
+Date: Mon, 23 Feb 2026 14:10:22 +0000
+Message-ID: <493329.c3944997326@nixpkgs.nixlore.dev>
+In-Reply-To: <493329@nixpkgs.nixlore.dev>
+References: <493329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493337/commits/59a1bf07b8a6b501dc1c7cee4253e38267db161e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493329#issuecomment-3944997326
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heptabase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/heptabase/package.nix b/pkgs/by-name/he/heptabase/package.nix
-index 6dd5f104e231..aad2dc870841 100644
---- a/pkgs/by-name/he/heptabase/package.nix
-+++ b/pkgs/by-name/he/heptabase/package.nix
-@@ -5,10 +5,10 @@
- }:
- let
-   pname = "heptabase";
--  version = "1.83.9";
-+  version = "1.84.0";
-   src = fetchurl {
-     url = "https://github.com/heptameta/project-meta/releases/download/v${version}/Heptabase-${version}.AppImage";
--    hash = "sha256-tArqlq18g+raKAI9YyoaBizC503ude1B9o+LnJqKaAw=";
-+    hash = "sha256-sk9YN2vNr9jiGzVQOcst+oRLEYjEaZO4nGgD8TxdfIc=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493329 --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic`
+Commit: `0e3fcc9159aec177a7a2ada57a474a9ec26fc277`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 2 packages built:
+
+- cosmic-reader
+- nixpkgs-manual
