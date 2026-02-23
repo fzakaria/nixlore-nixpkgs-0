@@ -1,50 +1,54 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helix: fix build with extra tree-sitter grammars overrides
-Date: Mon, 23 Feb 2026 14:44:10 +0000
-Message-ID: <493346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helix: fix build with adding tree-sitter grammars overrides
+Date: Mon, 23 Feb 2026 14:44:11 +0000
+Message-ID: <493346.patch.2aece72a59c8@nixpkgs.nixlore.dev>
+In-Reply-To: <493346@nixpkgs.nixlore.dev>
+References: <493346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493346/commits/2aece72a59c8bc836849df1583fe540521d39715
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #493016
-`nix-build -A helix.tree-sitter-grammars` now builds all the grammars.
-`nix-build -A helix` fails but it's not related to this PR, for some reason `coreutils` fails to build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493346
-base-commit: 3079879e7ff5c81805a874835dfed557490feadd
+ pkgs/by-name/he/helix/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+index b66ba8dfa721..be2792e5f2a0 100644
+--- a/pkgs/by-name/he/helix/package.nix
++++ b/pkgs/by-name/he/helix/package.nix
+@@ -13,12 +13,30 @@
+   lockedGrammars ? lib.importJSON ./grammars.json,
+   grammarsOverlay ? (
+     final: prev: {
+-      tree-sitter-sql = prev.tree-sitter-sql.override {
++      tree-sitter-beancount = prev.tree-sitter-beancount.override {
++        excludeBrokenTreeSitterJson = false;
++      };
++      tree-sitter-dart = prev.tree-sitter-dart.overrideAttrs {
++        patches = [ ];
++      };
++      tree-sitter-glimmer = prev.tree-sitter-glimmer.override {
++        excludeBrokenTreeSitterJson = false;
++      };
++      tree-sitter-janet-simple = prev.tree-sitter-janet-simple.override {
++        excludeBrokenTreeSitterJson = false;
++      };
++      tree-sitter-latex = prev.tree-sitter-latex.override {
+         generate = false;
+       };
+       tree-sitter-qmljs = prev.tree-sitter-qmljs.overrideAttrs {
+         dontCheckForBrokenSymlinks = true;
+       };
++      tree-sitter-sql = prev.tree-sitter-sql.override {
++        generate = false;
++      };
++      tree-sitter-tlaplus = prev.tree-sitter-tlaplus.overrideAttrs {
++        patches = [ ];
++      };
+     }
+   ),
+ }:
