@@ -1,55 +1,173 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: Fibocom 350-GL modem issues
-Date: Mon, 23 Feb 2026 22:09:25 +0000
-Message-ID: <493446.c3947600988@nixpkgs.nixlore.dev>
-In-Reply-To: <493446@nixpkgs.nixlore.dev>
-References: <493446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.langgraph-{checkpoint,-checkpoint-mongodb}: update and fix from python update script
+Date: Mon, 23 Feb 2026 22:10:38 +0000
+Message-ID: <493459.c3947605758@nixpkgs.nixlore.dev>
+In-Reply-To: <493459@nixpkgs.nixlore.dev>
+References: <493459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3947600988
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493459#issuecomment-3947605758
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The computer completely freezes for a while, and I give up and do something else.
+## `nixpkgs-review` result
 
-Then when I come back to it, I find it awake and very responsive.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So maybe the freeze makes sense, in which case though I think it is waking up immediately.
+Command: `nixpkgs-review pr 493459`
+Commit: `0ddc821bcaed6265ff9bbf98f63f08c13483ba27`
 
-These messages in dmesg don't look good:
-```
-Feb 24 07:46:35 firebrat kernel: mtk_t7xx 0000:08:00.0: Port MBIM is not opened, drop packets
-Feb 24 07:47:08 firebrat kernel: PM: suspend entry (s2idle)
-Feb 24 07:47:08 firebrat kernel: Filesystems sync: 0.026 seconds
-Feb 24 07:47:28 firebrat kernel: Freezing user space processes
-Feb 24 07:47:28 firebrat kernel: Freezing user space processes failed after 20.003 seconds (4 tasks refusing to freeze, wq_busy=0):
-Feb 24 07:47:28 firebrat kernel: task:jj              state:D stack:0     pid:17814 tgid:17814 ppid:17767  task_flags:0x400000 flags:0x00080003
-Feb 24 07:47:28 firebrat kernel: Call Trace:
-Feb 24 07:47:28 firebrat kernel:  <TASK>
-Feb 24 07:47:28 firebrat kernel:  __schedule+0x474/0x12f0
-Feb 24 07:47:28 firebrat kernel:  ? __d_alloc+0x46/0x2a0
-Feb 24 07:47:28 firebrat kernel:  schedule+0x27/0xd0
-Feb 24 07:47:28 firebrat kernel:  d_alloc_parallel+0x38c/0x470
-Feb 24 07:47:28 firebrat kernel:  ? __pfx_default_wake_function+0x10/0x10
-Feb 24 07:47:28 firebrat kernel:  __lookup_slow+0x5f/0x130
-Feb 24 07:47:28 firebrat kernel:  walk_component+0xdb/0x150
-Feb 24 07:47:28 firebrat kernel:  path_lookupat+0x55/0x180
-Feb 24 07:47:28 firebrat kernel:  filename_lookup+0xf4/0x200
-Feb 24 07:47:28 firebrat kernel:  ? __do_sys_newuname+0xd0/0x140
-Feb 24 07:47:28 firebrat kernel:  vfs_statx+0x80/0x160
-Feb 24 07:47:28 firebrat kernel:  do_statx+0x62/0xa0
-Feb 24 07:47:28 firebrat kernel:  __x64_sys_statx+0xa5/0x100
-Feb 24 07:47:28 firebrat kernel:  do_syscall_64+0xb9/0x800
-Feb 24 07:47:28 firebrat kernel:  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-Feb 24 07:47:28 firebrat kernel: RIP: 0033:0x7fda37b1500e
-Feb 24 07:47:28 firebrat kernel: RSP: 002b:00007ffc0a00c348 EFLAGS: 00000206 ORIG_RAX: 000000000000014c
-Feb 24 07:47:28 firebrat kernel: RAX: ffffffffffffffda RBX: 00007ffc0a00c600 RCX: 00007fda37b1500e
-Feb 24 07:47:28 firebrat kernel: RDX: 0000000000000000 RSI: 00007ffc0a00c480 RDI: 00000000ffffff9c
-Feb 24 07:47:28 firebrat kernel: RBP: 00007ffc0a00c470 R08: 00007ffc0a00c350 R09: 0101010101010100
-Feb 24 07:47:28 firebrat kernel: R10: 0000000000000fff R11: 0000000000000206 R12: 000056354b9f3bc0
-Feb 24 07:47:28 firebrat kernel: R13: 000056354b9f2620 R14: 0000000000000001 R15: 0000000000000019
-Feb 24 07:47:28 firebrat kernel:  </TASK>
-```
-The same stack trace is repeated a number of times.
+---
+### `aarch64-darwin`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+  :white_check_mark: 90 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-postgres.dist
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-checkpoint-sqlite.dist
+- python314Packages.langgraph-checkpoint.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-prebuilt.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python313Packages.sagemaker-mlflow
+<pre>            &quot;max_iter&quot;: 1000,
+            &quot;multi_class&quot;: &quot;auto&quot;,
+            &quot;random_state&quot;: 8888,
+        }
+
+        # Train the model
+&gt;       lr = LogisticRegression(**params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: LogisticRegression.__init__() got an unexpected keyword argument &#x27;multi_class&#x27;
+
+test/integration/utils/sklearn_utils.py:22: TypeError
+=============================== warnings summary ===============================
+test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry
+  /nix/store/nmqgw7i4xdbl61wh5lf5n8qflf0kwqyq-python3.13-mlflow-3.8.1/lib/python3.13/site-packages/mlflow/tracking/_tracking_service/utils.py:178: FutureWarning: The filesystem tracking backend (e.g., &#x27;./mlruns&#x27;) will be deprecated in February 2026. Consider transitioning to a database backend (e.g., &#x27;sqlite:///mlflow.db&#x27;) to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance. For migrating existing data, https://github.com/mlflow/mlflow-export-import can be used.
+    return FileStore(store_uri, store_uri)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry - TypeError: LogisticRegression.__init__() got an unexpected keyword argument...
+============ 1 failed, 49 passed, 14 deselected, 1 warning in 8.12s ============</pre>
+
+python314Packages.sagemaker-mlflow
+<pre>
+        # Train the model
+&gt;       lr = LogisticRegression(**params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: LogisticRegression.__init__() got an unexpected keyword argument &#x27;multi_class&#x27;
+
+test/integration/utils/sklearn_utils.py:22: TypeError
+=============================== warnings summary ===============================
+test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry
+  /nix/store/s0377pys1m65wfqsx8a41sg8kq1wvfdd-python3.14-mlflow-3.8.1/lib/python3.14/site-packages/mlflow/tracking/_tracking_service/utils.py:178: FutureWarning: The filesystem tracking backend (e.g., &#x27;./mlruns&#x27;) will be deprecated in February 2026. Consider transitioning to a database backend (e.g., &#x27;sqlite:///mlflow.db&#x27;) to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance. For migrating existing data, https://github.com/mlflow/mlflow-export-import can be used.
+    return FileStore(store_uri, store_uri)
+
+test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry
+  /nix/store/s0377pys1m65wfqsx8a41sg8kq1wvfdd-python3.14-mlflow-3.8.1/lib/python3.14/site-packages/mlflow/utils/yaml_utils.py:43: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    with codecs.open(yaml_file_name, mode=&quot;w&quot;, encoding=ENCODING) as yaml_file:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry - TypeError: LogisticRegression.__init__() got an unexpected keyword argument...
+=========== 1 failed, 49 passed, 14 deselected, 2 warnings in 29.38s ===========</pre>
