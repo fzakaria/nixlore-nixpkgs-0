@@ -1,27 +1,24 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: breakfix for cgo flag issue in 25.11-release
-Date: Mon, 23 Feb 2026 19:41:01 +0000
-Message-ID: <493362.rc2842726810@nixpkgs.nixlore.dev>
-In-Reply-To: <493362.rc2842646083@nixpkgs.nixlore.dev>
-References: <493362@nixpkgs.nixlore.dev> <493362.rc2842646083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] limine: 10.7.0 -> 10.8.0
+Date: Mon, 23 Feb 2026 19:41:15 +0000
+Message-ID: <493420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493362#discussion_r2842726810
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-> @@ -60,7 +60,12 @@ buildGoModule (finalAttrs: {
-> [...]
->    ];
->  
-> -  CGO_CFLAGS = lib.optionals stdenv.cc.isGNU [ "-Wno-return-local-addr" ];
-> +  env = lib.optionalAttrs stdenv.cc.isGNU {
-> +    CGO_CFLAGS = toString [ "-Wno-return-local-addr" ];
-> +    # Workaround for https://github.com/golang/go/issues/77387
-> +    # Remove when go1.25.8 has been merged into release-25.11
-> +    CGO_CFLAGS_ALLOW="--define-prefix";
+Bot-based backport to `release-25.11`, triggered by a label in #493189.
 
-🤦🏻 my integration that runs treefmt is broken, guess this is as good of a way as any to find out.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493420
+base-commit: 8ffd4b8f75f7f2aee5b9029d48966c29c9c88d0d
