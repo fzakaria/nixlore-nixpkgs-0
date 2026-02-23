@@ -1,131 +1,28 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop nixinator
-Date: Mon, 23 Feb 2026 22:45:26 +0000
-Message-ID: <493473.patch.caa9cbd93da3@nixpkgs.nixlore.dev>
-In-Reply-To: <493473@nixpkgs.nixlore.dev>
-References: <493473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-02-11 -> 3.5.0-unstable-2026-02-21
+Date: Mon, 23 Feb 2026 22:46:22 +0000
+Message-ID: <493466.c3947765955@nixpkgs.nixlore.dev>
+In-Reply-To: <493466@nixpkgs.nixlore.dev>
+References: <493466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493473/commits/caa9cbd93da32d35ffbd55946dd16d3f8c2b91df
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493466#issuecomment-3947765955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- maintainers/maintainer-list.nix       | 7 -------
- nixos/tests/mtp.nix                   | 1 -
- pkgs/by-name/cd/cdogs-sdl/package.nix | 2 +-
- pkgs/by-name/cl/clanlib/package.nix   | 2 +-
- pkgs/by-name/fi/fioctl/package.nix    | 1 -
- pkgs/by-name/me/methane/package.nix   | 2 +-
- pkgs/by-name/se/seren/package.nix     | 1 -
- pkgs/by-name/xs/xsos/package.nix      | 2 +-
- 8 files changed, 4 insertions(+), 14 deletions(-)
+@Tert0 wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0406bcd1ee92..42ae78f8d7f2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19207,13 +19207,6 @@
-     name = "nixbitcoindev";
-     keys = [ { fingerprint = "577A 3452 7F3E 2A85 E80F  E164 DD11 F9AD 5308 B3BA"; } ];
-   };
--  nixinator = {
--    email = "33lockdown33@protonmail.com";
--    matrix = "@nixinator:nixos.dev";
--    github = "nixinator";
--    githubId = 66913205;
--    name = "Rick Sanchez";
--  };
-   nixy = {
-     email = "nixy@nixy.moe";
-     github = "nixy";
-diff --git a/nixos/tests/mtp.nix b/nixos/tests/mtp.nix
-index 6eab7ad995a6..be2ed5b1f018 100644
---- a/nixos/tests/mtp.nix
-+++ b/nixos/tests/mtp.nix
-@@ -4,7 +4,6 @@
-   meta = with pkgs.lib.maintainers; {
-     maintainers = [
-       matthewcroughan
--      nixinator
-     ];
-   };
- 
-diff --git a/pkgs/by-name/cd/cdogs-sdl/package.nix b/pkgs/by-name/cd/cdogs-sdl/package.nix
-index 458746e7f744..81ec9e605d3a 100644
---- a/pkgs/by-name/cd/cdogs-sdl/package.nix
-+++ b/pkgs/by-name/cd/cdogs-sdl/package.nix
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://cxong.github.io/cdogs-sdl";
-     description = "Open source classic overhead run-and-gun game";
-     license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ nixinator ];
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-     broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/cdogs-sdl.x86_64-darwin
-   };
-diff --git a/pkgs/by-name/cl/clanlib/package.nix b/pkgs/by-name/cl/clanlib/package.nix
-index b9a6450a7c5c..6cd6b143c93e 100644
---- a/pkgs/by-name/cl/clanlib/package.nix
-+++ b/pkgs/by-name/cl/clanlib/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/sphair/ClanLib";
-     description = "Cross platform toolkit library with a primary focus on game creation";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ nixinator ];
-+    maintainers = [ ];
-     platforms = with lib.platforms; lib.intersectLists linux (x86 ++ arm ++ aarch64 ++ riscv);
-   };
- })
-diff --git a/pkgs/by-name/fi/fioctl/package.nix b/pkgs/by-name/fi/fioctl/package.nix
-index 13e6449acb78..abccce66a7c4 100644
---- a/pkgs/by-name/fi/fioctl/package.nix
-+++ b/pkgs/by-name/fi/fioctl/package.nix
-@@ -47,7 +47,6 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/foundriesio/fioctl";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
--      nixinator
-       matthewcroughan
-     ];
-     mainProgram = "fioctl";
-diff --git a/pkgs/by-name/me/methane/package.nix b/pkgs/by-name/me/methane/package.nix
-index 052d245f6216..810c583f7950 100644
---- a/pkgs/by-name/me/methane/package.nix
-+++ b/pkgs/by-name/me/methane/package.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Clone of Taito's Bubble Bobble arcade game released for Amiga in 1993 by Apache Software";
-     mainProgram = "methane";
-     license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ nixinator ];
-+    maintainers = [ ];
-     platforms = [ "x86_64-linux" ];
-   };
- })
-diff --git a/pkgs/by-name/se/seren/package.nix b/pkgs/by-name/se/seren/package.nix
-index e78c1a2a382d..9510f04bec95 100644
---- a/pkgs/by-name/se/seren/package.nix
-+++ b/pkgs/by-name/se/seren/package.nix
-@@ -41,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [
-       matthewcroughan
--      nixinator
-     ];
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/by-name/xs/xsos/package.nix b/pkgs/by-name/xs/xsos/package.nix
-index 7433646599c4..223deff10e4b 100644
---- a/pkgs/by-name/xs/xsos/package.nix
-+++ b/pkgs/by-name/xs/xsos/package.nix
-@@ -55,6 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
-       "i686-linux"
-       "x86_64-linux"
-     ];
--    maintainers = [ lib.maintainers.nixinator ];
-+    maintainers = [ ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Tert0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Tert0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
