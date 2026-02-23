@@ -1,15 +1,17 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jai: 0.2.024 -> 0.2.025
-Date: Mon, 23 Feb 2026 22:35:19 +0000
-Message-ID: <484114.merged.1771886119@nixpkgs.nixlore.dev>
-In-Reply-To: <484114@nixpkgs.nixlore.dev>
-References: <484114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: add pkg-config validation
+Date: Mon, 23 Feb 2026 22:39:56 +0000
+Message-ID: <484059.r3843896912@nixpkgs.nixlore.dev>
+In-Reply-To: <484059@nixpkgs.nixlore.dev>
+References: <484059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484059#pullrequestreview-3843896912
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c905879819f25a52a9248b7ca6ecf8cea89789.
+Changes requested.
+
+The PR title/commit message should be changed to 'add pkg-config validation', otherwise LGTM.
