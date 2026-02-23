@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] mullvad-browser: 15.0.6 -> 15.0.7 (#493506)
-Date: Mon, 23 Feb 2026 15:08:55 +0000
-Message-ID: <493357.patch.59a666f88f56@nixpkgs.nixlore.dev>
-In-Reply-To: <493357@nixpkgs.nixlore.dev>
-References: <493357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.25.2 -> 0.25.3
+Date: Mon, 23 Feb 2026 15:09:46 +0000
+Message-ID: <493342.c3945323261@nixpkgs.nixlore.dev>
+In-Reply-To: <493342@nixpkgs.nixlore.dev>
+References: <493342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/59a666f88f56116618236e8abd4e38353505ef5c
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493342#issuecomment-3945323261
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 59a666f88f56116618236e8abd4e38353505ef5c is a merge and has no patch of its own.]
+@NixOS/nixpkgs-merge-bot merge
