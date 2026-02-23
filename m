@@ -1,55 +1,37 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluetuith: 0.2.5 -> 0.2.6
-Date: Mon, 23 Feb 2026 06:36:07 +0000
-Message-ID: <493227.patch.fc12ac0fdbb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] bluetuith: 0.2.5 -> 0.2.6
+Date: Mon, 23 Feb 2026 06:41:52 +0000
+Message-ID: <493227.c3942975451@nixpkgs.nixlore.dev>
 In-Reply-To: <493227@nixpkgs.nixlore.dev>
 References: <493227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493227/commits/fc12ac0fdbb0189f19bcfe2a8637d2a0b618e6b0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493227#issuecomment-3942975451
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
-(cherry picked from commit 472bbee0ade05743fdd4f0ce45575ad926762806)
----
- pkgs/by-name/bl/bluetuith/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bl/bluetuith/package.nix b/pkgs/by-name/bl/bluetuith/package.nix
-index e61c102be3e4..f1650b8b90b8 100644
---- a/pkgs/by-name/bl/bluetuith/package.nix
-+++ b/pkgs/by-name/bl/bluetuith/package.nix
-@@ -1,23 +1,24 @@
- {
-   lib,
--  # Module requires Go 1.25, drop pin once buildGoModule uses Go >= 1.25.
--  buildGo125Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
- }:
- 
--buildGo125Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   pname = "bluetuith";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "darkhz";
-     repo = "bluetuith";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h7SMGI8wIiu4i2kcKRsmLHM4tu7ZZK0usBXh5zFu94E=";
-+    hash = "sha256-jxN4FLefv+edlpBnwDN/pBxZ7sHkv2w+R2tUeNCI6Tw=";
-   };
- 
--  vendorHash = null;
-+  vendorHash = "sha256-baSiOHiB02hfqDt95ldeKwz+tJgunXheTvREznxPUSc=";
-+
-+  subPackages = [ "." ];
- 
-   env.CGO_ENABLED = 0;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493227`
+Commit: [`fc12ac0fdbb0189f19bcfe2a8637d2a0b618e6b0`](https://github.com/NixOS/nixpkgs/commit/fc12ac0fdbb0189f19bcfe2a8637d2a0b618e6b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc12ac0fdbb0189f19bcfe2a8637d2a0b618e6b0..pull/493227/head))
+Merge: [`42aa3b1d7ab9407a9c34badcf84b5ea750970806`](https://github.com/NixOS/nixpkgs/commit/42aa3b1d7ab9407a9c34badcf84b5ea750970806)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/22295557833
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bluetuith
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bluetuith
