@@ -1,64 +1,49 @@
-From: "Christopher Kaster" <me@atomicptr.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ols: 0-unstable-2025-11-02 -> dev-2026-02
-Date: Mon, 23 Feb 2026 15:04:39 +0000
-Message-ID: <493353.patch.87e650472cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <493353@nixpkgs.nixlore.dev>
-References: <493353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Firefox: 147.0.4 -> 148.0
+Date: Mon, 23 Feb 2026 15:04:50 +0000
+Message-ID: <493354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493353/commits/87e650472cd042cc5560afd5ddc5e69cb0471cd1
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493354
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+https://www.firefox.com/en-US/firefox/148.0/releasenotes/
+https://www.firefox.com/en-US/firefox/140.8.0/releasenotes/
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index 8588ba291228..4d5ea16bbc32 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -4,18 +4,17 @@
-   makeBinaryWrapper,
-   odin,
-   stdenv,
--  unstableGitUpdater,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ols";
--  version = "0-unstable-2025-11-06";
-+  version = "dev-2026-02";
- 
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "1bb943a0b5a4a418d880161d4801897b0e9af7f6";
--    hash = "sha256-j19+DK83W9fq0r66hR7yz01CF3EJRCINKm2q8TFWdAM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3UoVMQuUol7vfSM57mj644XZ1CKmTz7+VuDSETT9NSE=";
-   };
- 
-   postPatch = ''
-@@ -45,8 +44,6 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
--
-   meta = {
-     inherit (odin.meta) platforms;
-     description = "Language server for the Odin programming language";
-@@ -54,7 +51,8 @@ stdenv.mkDerivation {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       astavie
-+      atomicptr
-     ];
-     mainProgram = "ols";
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493354
+base-commit: f841dfb5b36cfc2f8f4e5194baf102127ce2a8c6
