@@ -1,47 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: 0.2.0-nightly-2026-02-16 -> 0.2.0-nightly-2026-02-23
+Subject: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
 Date: Mon, 23 Feb 2026 22:46:52 +0000
-Message-ID: <493474.patch.3810ac041847@nixpkgs.nixlore.dev>
-In-Reply-To: <493474@nixpkgs.nixlore.dev>
-References: <493474@nixpkgs.nixlore.dev>
+Message-ID: <493475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493474/commits/3810ac041847f7213e02652e4bbf7ec5d10d2cff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This decreases output path size 15 times and makes package layout a lot closer to gemini-cli-bin.
 
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index 878a0a2d9318..d49a2e6ead28 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -27,13 +27,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0.2.0-nightly-2026-02-16";
-+  version = "0.2.0-nightly-2026-02-23";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0.2.0-" finalAttrs.version;
--    hash = "sha256-+q+v8ZIuI1hXbOoC39/AtsjXhh83X2ygtRRM2wtPrWo=";
-+    hash = "sha256-q7d4Nb967W0O42lr5T6AltlKumgmBZ8cHN0lIO5i6Xk=";
-   };
- 
-   postPatch =
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-                        "OpenH264Version(${major}, ${minor}, ${patch})"
-     '';
- 
--  cargoHash = "sha256-DIlFPOMu7XwWtmJGPmF9Gi8jm7YJStOYirCDowo4Mqk=";
-+  cargoHash = "sha256-ZZ5Utf2awzOLZP27fzGqKVChMwy1UesEkF5WAnXi1WE=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+Also includes update to 0.31.0, as it requires some changes in the build process as well:
+* https://github.com/google-gemini/gemini-cli/blob/76f70d65ff64461eed5f0d286e1578bd9304252a/docs/changelogs/latest.md
+* https://github.com/google-gemini/gemini-cli/releases/tag/v0.31.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493475
+base-commit: ddb7921cf8e889a4d12011681c0d2ae64cb80ae4
