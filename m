@@ -1,62 +1,52 @@
-From: "asteriau" <dorahaladita@gmail.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] paradise-gtk: fix formatting
-Date: Mon, 23 Feb 2026 09:17:28 +0000
-Message-ID: <493252.patch.7409dd0ef911@nixpkgs.nixlore.dev>
-In-Reply-To: <493252@nixpkgs.nixlore.dev>
-References: <493252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode-desktop: let it find zed-editor
+Date: Mon, 23 Feb 2026 09:17:38 +0000
+Message-ID: <493253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493252/commits/7409dd0ef91120262fca71db38ea751b9273f962
-X-GitHub-Login: asteriau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix          | 12 ++++++------
- pkgs/by-name/pa/paradise-gtk/package.nix |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Workaround https://github.com/anomalyco/opencode/issues/14444.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 93eba8b9e5d8..e6af1e39b5cc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -343,12 +343,6 @@
-     githubId = 65275785;
-     name = "Alexander Kenji Berthold";
-   };
--  asteriau = {
--    email = "dorahaladita@gmail.com";
--    github = "asteriau";
--    githubId = 131019152;
--    name = "Laura";
--  };
-   A1ca7raz = {
-     email = "aya@wtm.moe";
-     github = "A1ca7raz";
-@@ -2470,6 +2464,12 @@
-     githubId = 7745457;
-     name = "Astavie";
-   };
-+  asteriau = {
-+    email = "dorahaladita@gmail.com";
-+    github = "asteriau";
-+    githubId = 131019152;
-+    name = "Laura";
-+  };
-   asterismono = {
-     email = "cmiki@amono.me";
-     github = "AsterisMono";
-diff --git a/pkgs/by-name/pa/paradise-gtk/package.nix b/pkgs/by-name/pa/paradise-gtk/package.nix
-index 1ceab1a826cb..e8ffef730761 100644
---- a/pkgs/by-name/pa/paradise-gtk/package.nix
-+++ b/pkgs/by-name/pa/paradise-gtk/package.nix
-@@ -4,7 +4,7 @@
-   buildNpmPackage,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage {
-   pname = "paradise-gtk";
-   version = "0-unstable-2022-06-13"; # No release, use commit's date
- 
+With this change, OpenCode Desktop should be able to open the project in Zed for NixOS users.
+
+@moduon MT-10900
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493253
+base-commit: 4ff420f3ac10c1e2be43e5a73e20aac6bed59298
