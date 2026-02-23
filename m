@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3.pkgs.zarr: 3.1.1 -> 3.1.5
-Date: Mon, 23 Feb 2026 13:02:01 +0000
-Message-ID: <492477.closed.1771851721@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 13:02:02 +0000
+Message-ID: <492477.reopened.1771851722@nixpkgs.nixlore.dev>
 In-Reply-To: <492477@nixpkgs.nixlore.dev>
 References: <492477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
