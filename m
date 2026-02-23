@@ -1,17 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] k3s: update `k3s_1_32`, `k3s_1_33` and `k3s_1_34`
-Date: Mon, 23 Feb 2026 08:47:13 +0000
-Message-ID: <492870.r3839777656@nixpkgs.nixlore.dev>
-In-Reply-To: <492870@nixpkgs.nixlore.dev>
-References: <492870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: 18.0.0 -> 18.1.0
+Date: Mon, 23 Feb 2026 08:52:07 +0000
+Message-ID: <492797.merged.1771836727@nixpkgs.nixlore.dev>
+In-Reply-To: <492797@nixpkgs.nixlore.dev>
+References: <492797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492870#pullrequestreview-3839777656
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492797
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+Merged into master as fab72b714deda15f3367b22fc1f1835cb7e9bcc1.
