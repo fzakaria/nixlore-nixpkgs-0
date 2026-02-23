@@ -1,31 +1,42 @@
-From: "Nivayu" <nivalux@web.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] linuxPackages.rtl8852bu: update meta.broken
-Date: Mon, 23 Feb 2026 15:08:04 +0000
-Message-ID: <493357.patch.a3c0ac3210cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] github-mcp-server: 0.30.3 -> 0.31.0
+Date: Mon, 23 Feb 2026 15:08:05 +0000
+Message-ID: <493357.patch.e1996123c7a5@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/a3c0ac3210cd797c041d74ff3c361c337889412a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/e1996123c7a55f7a92c294f10e215d7c100f1f7f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8852bu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gi/github-mcp-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rtl8852bu/default.nix b/pkgs/os-specific/linux/rtl8852bu/default.nix
-index f71a6233fbff..4c0b9030d797 100644
---- a/pkgs/os-specific/linux/rtl8852bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl8852bu/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/morrownr/rtl8852bu-20240418";
-     license = lib.licenses.gpl2Only;
-     platforms = [ "x86_64-linux" ];
--    broken = kernel.kernelOlder "6" && kernel.isHardened; # Similar to 79c1cf6
-+    broken = (kernel.kernelOlder "6" && kernel.isHardened) || kernel.kernelAtLeast "6.18"; # Similar to 79c1cf6
-     maintainers = with lib.maintainers; [
-       lonyelon
-       thtrf
+diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
+index 588dcecb49a1..db67f8f410c0 100644
+--- a/pkgs/by-name/gi/github-mcp-server/package.nix
++++ b/pkgs/by-name/gi/github-mcp-server/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "github-mcp-server";
+-  version = "0.30.3";
++  version = "0.31.0";
+ 
+   src = fetchFromGitHub {
+     owner = "github";
+     repo = "github-mcp-server";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RqTwii79h7Kk1bpJT1uGG2ODZE5DtROZZyMDKvH3jmo=";
++    hash = "sha256-7vcDkN0q/bNr2dHQgM4YzmQjDjMyLLtkbdBjhmUM1/4=";
+   };
+ 
+-  vendorHash = "sha256-rv7mZQ2/j4R9s3p+Psq5E2I99zFtnieGc3eaMT3ykqQ=";
++  vendorHash = "sha256-zxisK5o2zqeAkQEPKd1w8rFXoJsDB4VNEdD27uos250=";
+ 
+   ldflags = [
+     "-s"
