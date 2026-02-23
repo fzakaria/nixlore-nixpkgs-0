@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.12.0 -> 18.12.1
-Date: Mon, 23 Feb 2026 09:51:26 +0000
-Message-ID: <493241.merged.1771840286@nixpkgs.nixlore.dev>
-In-Reply-To: <493241@nixpkgs.nixlore.dev>
-References: <493241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.deal-solver: skip failing test
+Date: Mon, 23 Feb 2026 09:51:49 +0000
+Message-ID: <493255.c3943716661@nixpkgs.nixlore.dev>
+In-Reply-To: <493255@nixpkgs.nixlore.dev>
+References: <493255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493255#issuecomment-3943716661
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as ec98f10dc084154e5d2fb4d3dd065cf3aa6a195b.
+python314Packages.deal-solver is a known failure in https://github.com/NixOS/nixpkgs/issues/475732
