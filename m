@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stestrCheckHook: init
-Date: Mon, 23 Feb 2026 13:33:37 +0000
-Message-ID: <489221.merged.1771853617@nixpkgs.nixlore.dev>
-In-Reply-To: <489221@nixpkgs.nixlore.dev>
-References: <489221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: 4.3.3 -> 4.5.0.5
+Date: Mon, 23 Feb 2026 13:33:42 +0000
+Message-ID: <489172.c3944819019@nixpkgs.nixlore.dev>
+In-Reply-To: <489172@nixpkgs.nixlore.dev>
+References: <489172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489172#issuecomment-3944819019
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b90dbcbe6192838785be22a5d93a670cd4c0e31.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6457
