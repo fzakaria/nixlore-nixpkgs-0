@@ -1,15 +1,43 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "manuel-plavsic" <manuel-plavsic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
-Date: Mon, 23 Feb 2026 22:49:05 +0000
-Message-ID: <493475.c3947775832@nixpkgs.nixlore.dev>
-In-Reply-To: <493475@nixpkgs.nixlore.dev>
-References: <493475@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Mon, 23 Feb 2026 22:51:23 +0000
+Message-ID: <493446.c3947784015@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475#issuecomment-3947775832
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3947784015
+X-GitHub-Login: manuel-plavsic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pedrobrantes @xiaoxiangmoe @FlameFlag @taranarmo what do you think about this change? Is there any reason to bring the whole node_modules tree when there exists a convenient way to package everything into one file?
+Maybe you can try using something like:
+
+```
+systemd.services.modemmanager-stop-before-suspend = {
+  description = "Stop ModemManager before suspend";
+  wantedBy = [ "sleep.target" ];
+  before = [ "sleep.target" ];
+  serviceConfig = {
+    Type = "oneshot";
+  };
+  script = ''
+    systemctl stop ModemManager.service
+  '';
+};
+
+systemd.services.modemmanager-start-after-resume = {
+  description = "Start ModemManager after resume";
+  wantedBy = [ "suspend.target" ];
+  after = [ "suspend.target" ];
+  serviceConfig = {
+    Type = "oneshot";
+  };
+  script = ''
+    systemctl start ModemManager.service
+  '';
+};
+```
+
+I asked ChatGPT to convert the two commands to oneshot services. You might have to adapt them if they don't work like this. I'll also try to use the oneshot systemd services alternative in my config tomorrow, as here it is already late.
