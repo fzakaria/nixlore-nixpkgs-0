@@ -1,27 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
-Date: Mon, 23 Feb 2026 15:22:09 +0000
-Message-ID: <493244.rc2841453963@nixpkgs.nixlore.dev>
-In-Reply-To: <493244.rc2841370621@nixpkgs.nixlore.dev>
-References: <493244@nixpkgs.nixlore.dev> <493244.rc2841370621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 4.1.1 -> 4.2.0
+Date: Mon, 23 Feb 2026 15:28:15 +0000
+Message-ID: <493201.c3945445548@nixpkgs.nixlore.dev>
+In-Reply-To: <493201@nixpkgs.nixlore.dev>
+References: <493201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#discussion_r2841453963
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493201#issuecomment-3945445548
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1069,6 +1069,54 @@ in
-> [...]
-> +            interface = "enp2s0";
-> +            mode = "l2";
-> +            flags = "vepa";
-> +          };
-> +        }
-> +      '';
-> +      description = ''
-> +        This option allows you to define macvlan interfaces which should
-
-done
+@NixOS/nixpkgs-merge-bot merge
