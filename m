@@ -1,31 +1,40 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin-knots: fix signature hash mismatch
-Date: Mon, 23 Feb 2026 00:06:52 +0000
-Message-ID: <493168.patch.42914e9c26f9@nixpkgs.nixlore.dev>
-In-Reply-To: <493168@nixpkgs.nixlore.dev>
-References: <493168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _010editor: add updatescript
+Date: Mon, 23 Feb 2026 00:07:19 +0000
+Message-ID: <493167.c3941962398@nixpkgs.nixlore.dev>
+In-Reply-To: <493167@nixpkgs.nixlore.dev>
+References: <493167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493168/commits/42914e9c26f95a1d5e65b71f8cf5d4f0bf9f333b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493167#issuecomment-3941962398
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bitcoin-knots/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/blockchains/bitcoin-knots/default.nix b/pkgs/applications/blockchains/bitcoin-knots/default.nix
-index 7fcd6f19991d..5b9c73a9fa81 100644
---- a/pkgs/applications/blockchains/bitcoin-knots/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin-knots/default.nix
-@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       signatures = fetchurl {
-         url = "https://bitcoinknots.org/files/${majorVersion}.x/${finalAttrs.version}/SHA256SUMS.asc";
--        hash = "sha256-a+pzd7BceB+aUVvk+Br+dP+ueNFwWjWgX51nY4wAE4M=";
-+        hash = "sha256-Z6TTVKxr30OO37ve+4MrZHolo46prUVCB25kK1jLlGk=";
-       };
- 
-       verifyBuilderKeys =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493167`
+Commit: [`8cd51a7b0ae99c211b02fcb937455e65331753d3`](https://github.com/NixOS/nixpkgs/commit/8cd51a7b0ae99c211b02fcb937455e65331753d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cd51a7b0ae99c211b02fcb937455e65331753d3..pull/493167/head))
+Merge: [`3c5cd326c7ea0c46d7714cfa740d8ac8f2af6399`](https://github.com/NixOS/nixpkgs/commit/3c5cd326c7ea0c46d7714cfa740d8ac8f2af6399)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/22288265187
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
