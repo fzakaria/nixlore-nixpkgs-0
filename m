@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lirc: split outputs, and patch several FHS issues
-Date: Mon, 23 Feb 2026 11:16:55 +0000
-Message-ID: <493000.c3944159124@nixpkgs.nixlore.dev>
-In-Reply-To: <493000@nixpkgs.nixlore.dev>
-References: <493000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosmee: 0.28.3 -> 0.29.0
+Date: Mon, 23 Feb 2026 11:18:08 +0000
+Message-ID: <492961.r3840480000@nixpkgs.nixlore.dev>
+In-Reply-To: <492961@nixpkgs.nixlore.dev>
+References: <492961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493000#issuecomment-3944159124
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492961#pullrequestreview-3840480000
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was a bit hard, but I managed to split the `$lib` output - which will make most of the packages in Nixpkgs that depend on `lirc` only reference `lirc.lib` - greatly reducing the closure size of it.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
