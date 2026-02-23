@@ -1,17 +1,28 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-regex: 2026.1.15.20260116 -> 2026.2.19.20260221
-Date: Mon, 23 Feb 2026 12:58:17 +0000
-Message-ID: <493239.r3840927881@nixpkgs.nixlore.dev>
-In-Reply-To: <493239@nixpkgs.nixlore.dev>
-References: <493239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 3.1.1 -> 3.2.5
+Date: Mon, 23 Feb 2026 12:58:23 +0000
+Message-ID: <493296.c3944645246@nixpkgs.nixlore.dev>
+In-Reply-To: <493296@nixpkgs.nixlore.dev>
+References: <493296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493239#pullrequestreview-3840927881
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493296#issuecomment-3944645246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@matthiasbeyer wants to merge this PR.
 
-Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
