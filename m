@@ -1,174 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextpnr, trellis: update to fix Boost 1.87+ compatibility
-Date: Mon, 23 Feb 2026 23:21:34 +0000
-Message-ID: <493397.c3947891844@nixpkgs.nixlore.dev>
-In-Reply-To: <493397@nixpkgs.nixlore.dev>
-References: <493397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop tbenst
+Date: Mon, 23 Feb 2026 23:22:48 +0000
+Message-ID: <493479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493397#issuecomment-3947891844
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493479
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Atbenst) since March 2023 despite over 100 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2023-04-01+user-review-requested%3Atbenst). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@tbenst if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
 
-Command: `nixpkgs-review pr 493397`
-Commit: `44da91ee4ff8811be1f7a22f8cd2978d4f8419da`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 4 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
-  :white_check_mark: 1 package built:
-
-- trellis
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
-  :white_check_mark: 1 package built:
-
-- trellis
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- nextpnr
-- nextpnrWithGui
-
-  :white_check_mark: 1 package built:
-
-- trellis
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
-  :white_check_mark: 1 package built:
-
-- trellis
-
----
-
-Error logs: `x86_64-linux`
-
-nextpnr
-<pre>-- Performing Test HAS_Wno-format-truncation
--- Performing Test HAS_Wno-format-truncation - Success
-CMake Error at /nix/store/0l48q7fbvh5y0p1mrbw4bryzqv159l4y-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:141 (find_package):
-  Could not find a package configuration file provided by &quot;boost_system&quot;
-  (requested version 1.89.0) with any of the following names:
-
-    boost_systemConfig.cmake
-    boost_system-config.cmake
-
-  Add the installation prefix of &quot;boost_system&quot; to CMAKE_PREFIX_PATH or set
-  &quot;boost_system_DIR&quot; to a directory containing one of the above files.  If
-  &quot;boost_system&quot; provides a separate development package or SDK, be sure it
-  has been installed.
-Call Stack (most recent call first):
-  /nix/store/0l48q7fbvh5y0p1mrbw4bryzqv159l4y-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:262 (boost_find_component)
-  /nix/store/1m0z4ixir10fg7ba7g131js04bxgv265-cmake-4.1.2/share/cmake-4.1/Modules/FindBoost.cmake:609 (find_package)
-  CMakeLists.txt:176 (find_package)
-
--- Configuring incomplete, errors occurred!</pre>
-
----
-
-Error logs: `aarch64-linux`
-
-nextpnr
-<pre>-- Performing Test HAS_Wno-format-truncation
--- Performing Test HAS_Wno-format-truncation - Success
-CMake Error at /nix/store/ya4ghyhl1lbbxm1229mb719sqp6rqhqy-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:141 (find_package):
-  Could not find a package configuration file provided by &quot;boost_system&quot;
-  (requested version 1.89.0) with any of the following names:
-
-    boost_systemConfig.cmake
-    boost_system-config.cmake
-
-  Add the installation prefix of &quot;boost_system&quot; to CMAKE_PREFIX_PATH or set
-  &quot;boost_system_DIR&quot; to a directory containing one of the above files.  If
-  &quot;boost_system&quot; provides a separate development package or SDK, be sure it
-  has been installed.
-Call Stack (most recent call first):
-  /nix/store/ya4ghyhl1lbbxm1229mb719sqp6rqhqy-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:262 (boost_find_component)
-  /nix/store/jzkw4x0b77fv2il53vpp6fylc09a6p75-cmake-4.1.2/share/cmake-4.1/Modules/FindBoost.cmake:609 (find_package)
-  CMakeLists.txt:176 (find_package)
-
--- Configuring incomplete, errors occurred!</pre>
-
----
-
-Error logs: `x86_64-darwin`
-
-nextpnr
-<pre>-- Performing Test HAS_Wno-format-truncation
--- Performing Test HAS_Wno-format-truncation - Success
-CMake Error at /nix/store/v8pwhpxq7xpq1g7gdhj7hlm8wmn6qim4-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:141 (find_package):
-  Could not find a package configuration file provided by &quot;boost_system&quot;
-  (requested version 1.89.0) with any of the following names:
-
-    boost_systemConfig.cmake
-    boost_system-config.cmake
-
-  Add the installation prefix of &quot;boost_system&quot; to CMAKE_PREFIX_PATH or set
-  &quot;boost_system_DIR&quot; to a directory containing one of the above files.  If
-  &quot;boost_system&quot; provides a separate development package or SDK, be sure it
-  has been installed.
-Call Stack (most recent call first):
-  /nix/store/v8pwhpxq7xpq1g7gdhj7hlm8wmn6qim4-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:262 (boost_find_component)
-  /nix/store/y2l23rw0nmn0a0fiv6a63faxbwn1vvca-cmake-4.1.2/share/cmake-4.1/Modules/FindBoost.cmake:609 (find_package)
-  CMakeLists.txt:176 (find_package)
-
--- Configuring incomplete, errors occurred!</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-nextpnr
-<pre>-- Performing Test HAS_Wno-format-truncation
--- Performing Test HAS_Wno-format-truncation - Success
-CMake Error at /nix/store/k5a24gp2r9rvn9jhrvn4g63a63kc3hpa-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:141 (find_package):
-  Could not find a package configuration file provided by &quot;boost_system&quot;
-  (requested version 1.89.0) with any of the following names:
-
-    boost_systemConfig.cmake
-    boost_system-config.cmake
-
-  Add the installation prefix of &quot;boost_system&quot; to CMAKE_PREFIX_PATH or set
-  &quot;boost_system_DIR&quot; to a directory containing one of the above files.  If
-  &quot;boost_system&quot; provides a separate development package or SDK, be sure it
-  has been installed.
-Call Stack (most recent call first):
-  /nix/store/k5a24gp2r9rvn9jhrvn4g63a63kc3hpa-boost-1.89.0-dev/lib/cmake/Boost-1.89.0/BoostConfig.cmake:262 (boost_find_component)
-  /nix/store/nyj5c3998hrgrjs9ljn437kxvg9mfgsq-cmake-4.1.2/share/cmake-4.1/Modules/FindBoost.cmake:609 (find_package)
-  CMakeLists.txt:176 (find_package)
-
--- Configuring incomplete, errors occurred!</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/493479
+base-commit: b8b905e158107d54cfeb4408e113c6e1a6b998d6
