@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] qovery-cli: 1.57.2 -> 1.57.3
-Date: Mon, 23 Feb 2026 15:08:17 +0000
-Message-ID: <493357.patch.72eb89ae8748@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] jotta-cli: 0.17.148769 -> 0.17.158308
+Date: Mon, 23 Feb 2026 15:08:18 +0000
+Message-ID: <493357.patch.b0e9cf7d4849@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/72eb89ae8748104dd3f40a92d9d39fc60799e180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/b0e9cf7d48497ea5b8bb0b5cd11c977110e93b2c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qo/qovery-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/jo/jotta-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
-index 84950d20609a..9abcde3296e7 100644
---- a/pkgs/by-name/qo/qovery-cli/package.nix
-+++ b/pkgs/by-name/qo/qovery-cli/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/jo/jotta-cli/package.nix b/pkgs/by-name/jo/jotta-cli/package.nix
+index d96c105a3ed0..485630870b89 100644
+--- a/pkgs/by-name/jo/jotta-cli/package.nix
++++ b/pkgs/by-name/jo/jotta-cli/package.nix
+@@ -8,11 +8,11 @@
  
- buildGoModule (finalAttrs: {
-   pname = "qovery-cli";
--  version = "1.57.2";
-+  version = "1.57.3";
+ stdenv.mkDerivation rec {
+   pname = "jotta-cli";
+-  version = "0.17.148769";
++  version = "0.17.158308";
  
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6a4vkzY2IuiPzYisqgH/H9nxwCLRIOhD6F0Ht5qeN+k=";
-+    hash = "sha256-RjSpojVDmUIBYTKPiiFzbkUeena45nFNi/GhD14FbYY=";
+   src = fetchzip {
+     url = "https://repo.jotta.us/archives/linux/amd64/jotta-cli-${version}_linux_amd64.tar.gz";
+-    hash = "sha256-uI5yYpyLa7gGg9eL1nG5MMwHZ2j2yH5/8n5sB/WgoQI=";
++    hash = "sha256-KSm4SGK/NeBwixEzcu8mh1Ssr2tx1vBHT5QtvtwfMBE=";
+     stripRoot = false;
    };
- 
--  vendorHash = "sha256-fea6M+zq9/pBFWY/X18fDjga1StgOHCbk0AVGNiO8HE=";
-+  vendorHash = "sha256-i0QWcRF8PKDQmZMzI0mHWY6pDbnjAOoXKxg9onavTjw=";
- 
-   env.CGO_ENABLED = 0;
  
