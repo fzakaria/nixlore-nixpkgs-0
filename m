@@ -1,37 +1,64 @@
 From: "Christopher Kaster" <me@atomicptr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add atomicptr
-Date: Mon, 23 Feb 2026 15:04:38 +0000
-Message-ID: <493353.patch.0d111fbf08db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ols: 0-unstable-2025-11-02 -> dev-2026-02
+Date: Mon, 23 Feb 2026 15:04:39 +0000
+Message-ID: <493353.patch.87e650472cd0@nixpkgs.nixlore.dev>
 In-Reply-To: <493353@nixpkgs.nixlore.dev>
 References: <493353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493353/commits/0d111fbf08dbd2a481d6ab5f8141960e340cc903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493353/commits/87e650472cd042cc5560afd5ddc5e69cb0471cd1
 X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ol/ols/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 70b6c5dfd56a..8bb43fe63885 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2567,6 +2567,14 @@
-     githubId = 706854;
-     name = "Etienne Laurin";
+diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
+index 8588ba291228..4d5ea16bbc32 100644
+--- a/pkgs/by-name/ol/ols/package.nix
++++ b/pkgs/by-name/ol/ols/package.nix
+@@ -4,18 +4,17 @@
+   makeBinaryWrapper,
+   odin,
+   stdenv,
+-  unstableGitUpdater,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ols";
+-  version = "0-unstable-2025-11-06";
++  version = "dev-2026-02";
+ 
+   src = fetchFromGitHub {
+     owner = "DanielGavin";
+     repo = "ols";
+-    rev = "1bb943a0b5a4a418d880161d4801897b0e9af7f6";
+-    hash = "sha256-j19+DK83W9fq0r66hR7yz01CF3EJRCINKm2q8TFWdAM=";
++    tag = finalAttrs.version;
++    hash = "sha256-3UoVMQuUol7vfSM57mj644XZ1CKmTz7+VuDSETT9NSE=";
    };
-+  atomicptr = {
-+    name = "Christopher Kaster";
-+    email = "me@atomicptr.de";
-+    github = "atomicptr";
-+    githubId = 674705;
-+    matrix = "@atomicptr:matrix.org";
-+    keys = [ { fingerprint = "C461 E985 FBF3 4215 A43B  25D0 7930 ECC1 7FA0 A9FC"; } ];
-+  };
-   atry = {
-     name = "Bo Yang";
-     email = "yang-bo@yang-bo.com";
+ 
+   postPatch = ''
+@@ -45,8 +44,6 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+-
+   meta = {
+     inherit (odin.meta) platforms;
+     description = "Language server for the Odin programming language";
+@@ -54,7 +51,8 @@ stdenv.mkDerivation {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       astavie
++      atomicptr
+     ];
+     mainProgram = "ols";
+   };
+-}
++})
