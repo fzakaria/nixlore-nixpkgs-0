@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minijail,minijail-tools: refactor and migrate to by-name
-Date: Fri, 20 Feb 2026 15:12:30 +0000
-Message-ID: <464292.merged.1771600350@nixpkgs.nixlore.dev>
-In-Reply-To: <464292@nixpkgs.nixlore.dev>
-References: <464292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rollo-printer: init at 1.8.4
+Date: Mon, 23 Feb 2026 23:55:21 +0000
+Message-ID: <464258.c3948029420@nixpkgs.nixlore.dev>
+In-Reply-To: <464258@nixpkgs.nixlore.dev>
+References: <464258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464292
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464258#issuecomment-3948029420
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82dc45d709f6d7586d52d24a46948df6cc8bf95a.
+Yeah, and it works on `aarch64-linux` for me too. I wonder if its viable to rely on Rollo's CDN for this derivation long-term though?
+
+@SuperSandro2000 Can you test again, please?
