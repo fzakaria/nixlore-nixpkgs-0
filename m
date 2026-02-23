@@ -1,46 +1,58 @@
-From: "Victor Fuentes" <vlinkz@snowflakeos.org>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] inja: include pkg-config pc file
-Date: Mon, 23 Feb 2026 15:07:16 +0000
-Message-ID: <493357.patch.1a8e0d654e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] uasm: fix building with gcc > 13
+Date: Mon, 23 Feb 2026 15:07:17 +0000
+Message-ID: <493357.patch.2a7015603d1c@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/1a8e0d654e9ef60ea167048295ac1a4156a877d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/2a7015603d1cbd927f58da23cb2ea92a3143eda0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gcc13Stdenv isn't cached pkgsStatic, which is particularly annoying.
+Add the relevant flags to get it compiling with regular stdenv.
 ---
- pkgs/by-name/in/inja/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ua/uasm/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/in/inja/package.nix b/pkgs/by-name/in/inja/package.nix
-index db06c68ef254..df593010d5c6 100644
---- a/pkgs/by-name/in/inja/package.nix
-+++ b/pkgs/by-name/in/inja/package.nix
-@@ -6,6 +6,7 @@
-   nlohmann_json,
-   doctest,
-   callPackage,
-+  fetchpatch,
+diff --git a/pkgs/by-name/ua/uasm/package.nix b/pkgs/by-name/ua/uasm/package.nix
+index a4e3051775fc..db7fa7d52860 100644
+--- a/pkgs/by-name/ua/uasm/package.nix
++++ b/pkgs/by-name/ua/uasm/package.nix
+@@ -1,14 +1,11 @@
+ {
+   lib,
+-  gcc13Stdenv,
++  stdenv,
+   fetchFromGitHub,
+   testers,
+   uasm,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,6 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-P4XKz2FcMfP0HRMoEC2+RKE/ljZSpusUTDmF9Ao5txo=";
-   };
+-let
+-  stdenv = gcc13Stdenv;
+-in
+ stdenv.mkDerivation rec {
+   pname = "uasm";
+   version = "2.57";
+@@ -23,13 +20,16 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
-+  patches = [
-+    # https://github.com/pantor/inja/pull/317
-+    (fetchpatch {
-+      name = "cmake-install-pc.patch";
-+      url = "https://github.com/pantor/inja/commit/ebb7aeb3ae49ccb49a642aaecb0d41483078b8bd.patch";
-+      hash = "sha256-Cz0EbYwGwFcfhKd8lJzXDy2DpMAcHkz7EC/vVFV60c0=";
-+    })
-+  ];
+   makefile =
+-    if gcc13Stdenv.hostPlatform.isDarwin then
++    if stdenv.hostPlatform.isDarwin then
+       "Makefile-OSX-Clang-64.mak"
+     else
+       "Makefile-Linux-GCC-64.mak";
+ 
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
++  # Needed for compiling with GCC > 13
++  env.CFLAGS = "-std=c99 -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion";
 +
-   nativeBuildInputs = [ cmake ];
-   propagatedBuildInputs = [ nlohmann_json ];
+   installPhase = ''
+     runHook preInstall
  
