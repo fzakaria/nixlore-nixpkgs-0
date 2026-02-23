@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "utkarshgupta137" <utkarshgupta137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: fix broken docs link
-Date: Mon, 23 Feb 2026 06:14:08 +0000
-Message-ID: <489122.merged.1771827248@nixpkgs.nixlore.dev>
-In-Reply-To: <489122@nixpkgs.nixlore.dev>
-References: <489122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.9.1 -> 0.10.1
+Date: Mon, 23 Feb 2026 09:25:39 +0000
+Message-ID: <489209.c3943581560@nixpkgs.nixlore.dev>
+In-Reply-To: <489209@nixpkgs.nixlore.dev>
+References: <489209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489122
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489209#issuecomment-3943581560
+X-GitHub-Login: utkarshgupta137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9f64a6b3f2a391c4fc5a111a54aacd088f8002d.
+10.1 is out now
