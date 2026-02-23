@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-140-unwrapped: 140.7.0esr -> 140.7.1esr
-Date: Mon, 23 Feb 2026 10:37:55 +0000
-Message-ID: <493243.merged.1771843075@nixpkgs.nixlore.dev>
-In-Reply-To: <493243@nixpkgs.nixlore.dev>
-References: <493243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] firefox-esr-140-unwrapped: 140.7.0esr -> 140.7.1esr
+Date: Mon, 23 Feb 2026 10:38:31 +0000
+Message-ID: <493276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493243
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493276
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee9d483083f15477817ce126fbfcc181fde19c07.
+Bot-based backport to `release-25.11`, triggered by a label in #493243.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493276
+base-commit: 16b59d46e961bd3d52c3f93c472e8773c2f15f49
