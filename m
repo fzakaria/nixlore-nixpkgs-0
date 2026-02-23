@@ -1,15 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fable: 4.28.0 -> 4.29.0
-Date: Mon, 23 Feb 2026 08:47:49 +0000
-Message-ID: <492543.c3943417357@nixpkgs.nixlore.dev>
-In-Reply-To: <492543@nixpkgs.nixlore.dev>
-References: <492543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: move CPPFLAGS into env for structuredAttrs
+Date: Mon, 23 Feb 2026 09:00:37 +0000
+Message-ID: <492209.merged.1771837237@nixpkgs.nixlore.dev>
+In-Reply-To: <492209@nixpkgs.nixlore.dev>
+References: <492209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492543#issuecomment-3943417357
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492209
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as fe160677b21d9f9732dc67bccccd9520531d230a.
