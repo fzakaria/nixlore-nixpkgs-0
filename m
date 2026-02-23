@@ -1,69 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] frigate: clean up process cmdlines in cpu stats
-Date: Mon, 23 Feb 2026 00:21:02 +0000
-Message-ID: <493172.patch.be8a4752d3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <493172@nixpkgs.nixlore.dev>
-References: <493172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperless-ngx: 2.20.7 -> 2.20.8
+Date: Mon, 23 Feb 2026 00:21:13 +0000
+Message-ID: <493173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493172/commits/be8a4752d3d14f8881d9fdd8a713ab535b5e1313
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process cmdline gets read from /proc/pid/cmdline which is a memory
-allocation with a rounded up size. The psutil library looks for a
-Null-terminated string, but apparently not all cmdlines have that.
----
- pkgs/by-name/fr/frigate/package.nix           |  2 ++
- .../fr/frigate/proc-cmdline-strip.patch       | 27 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/fr/frigate/proc-cmdline-strip.patch
+Diff: https://github.com/paperless-ngx/paperless-ngx/compare/v2.20.7...v2.20.8
 
-diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
-index c159bef2ad1f..ca26f3f83c8b 100644
---- a/pkgs/by-name/fr/frigate/package.nix
-+++ b/pkgs/by-name/fr/frigate/package.nix
-@@ -98,6 +98,8 @@ python3Packages.buildPythonApplication rec {
-     })
-     # https://github.com/microsoft/onnxruntime/issues/26717
-     ./onnxruntime-compat.patch
-+    # https://github.com/blakeblackshear/frigate/pull/22089
-+    ./proc-cmdline-strip.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/fr/frigate/proc-cmdline-strip.patch b/pkgs/by-name/fr/frigate/proc-cmdline-strip.patch
-new file mode 100644
-index 000000000000..426dd20ae266
---- /dev/null
-+++ b/pkgs/by-name/fr/frigate/proc-cmdline-strip.patch
-@@ -0,0 +1,27 @@
-+Strip trailing whitespace from process commandlines. This is annoying for exact
-+process matches against Prometheus labels.
-+
-+https://github.com/blakeblackshear/frigate/pull/22089
-+
-+diff --git a/frigate/util/services.py b/frigate/util/services.py
-+index b31a7eea3..f1e8f0f5f 100644
-+--- a/frigate/util/services.py
-++++ b/frigate/util/services.py
-+@@ -118,7 +118,7 @@ def get_cpu_stats() -> dict[str, dict]:
-+         pid = str(process.info["pid"])
-+         try:
-+             cpu_percent = process.info["cpu_percent"]
-+-            cmdline = process.info["cmdline"]
-++            cmdline = " ".join(process.info["cmdline"]).rstrip()
-+ 
-+             with open(f"/proc/{pid}/stat", "r") as f:
-+                 stats = f.readline().split()
-+@@ -152,7 +152,7 @@ def get_cpu_stats() -> dict[str, dict]:
-+                 "cpu": str(cpu_percent),
-+                 "cpu_average": str(round(cpu_average_usage, 2)),
-+                 "mem": f"{mem_pct}",
-+-                "cmdline": clean_camera_user_pass(" ".join(cmdline)),
-++                "cmdline": clean_camera_user_pass(cmdline),
-+             }
-+         except Exception:
-+             continue
+Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.20.8
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493173
+base-commit: 2d52ed7a3277b3d2c5308322e2b140dfdc8ffd54
