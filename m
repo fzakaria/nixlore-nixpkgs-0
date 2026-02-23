@@ -1,34 +1,52 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] h3_4: 4.3.0 -> 4.4.1
-Date: Mon, 23 Feb 2026 16:51:35 +0000
-Message-ID: <493392.patch.35d6a9858364@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.h3: modernize
+Date: Mon, 23 Feb 2026 16:51:36 +0000
+Message-ID: <493392.patch.ae30bc239df9@nixpkgs.nixlore.dev>
 In-Reply-To: <493392@nixpkgs.nixlore.dev>
 References: <493392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493392/commits/35d6a98583649490827e1f5ac410d8d33e2c52d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493392/commits/ae30bc239df9fc3d5f2354e009c5811b42628b5b
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/uber/h3/blob/refs/tags/v4.4.1/CHANGELOG.md
-https://github.com/uber/h3/compare/refs/tags/v4.3.0...refs/tags/v4.4.1
 ---
- pkgs/development/misc/h3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/h3/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/misc/h3/default.nix b/pkgs/development/misc/h3/default.nix
-index ea7dc1db013f..a18ab9a553f7 100644
---- a/pkgs/development/misc/h3/default.nix
-+++ b/pkgs/development/misc/h3/default.nix
-@@ -56,7 +56,7 @@ in
+diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
+index 7f90dca93656..e272aac30b9f 100644
+--- a/pkgs/development/python-modules/h3/default.nix
++++ b/pkgs/development/python-modules/h3/default.nix
+@@ -14,7 +14,7 @@
+   stdenv,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "h3";
+   version = "4.4.1";
+   pyproject = true;
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "uber";
+     repo = "h3-py";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ugYx8FJUxfrJHfzRxyjaOlG/Z0KhKglRHTgKKBHzUGQ=";
    };
  
-   h3_4 = generic {
--    version = "4.3.0";
--    hash = "sha256-DUILKZ1QvML6qg+WdOxir6zRsgTvk+En6yjeFf6MQBg=";
-+    version = "4.4.1";
-+    hash = "sha256-tKonXauTJiOb5DV56tOmnvba7eNYcWTnOvCSokheVsY=";
+@@ -75,9 +75,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "h3" ];
+ 
+   meta = {
++    changelog = "https://github.com/uber/h3-py/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     homepage = "https://github.com/uber/h3-py";
+     description = "Hierarchical hexagonal geospatial indexing system";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.kalbasit ];
    };
- }
+-}
++})
