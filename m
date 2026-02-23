@@ -1,31 +1,17 @@
 From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sunshine: fix build with boost 1.89
-Date: Mon, 23 Feb 2026 17:19:52 +0000
-Message-ID: <493384.c3946133257@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 17:19:55 +0000
+Message-ID: <493384.r3842437684@nixpkgs.nixlore.dev>
 In-Reply-To: <493384@nixpkgs.nixlore.dev>
 References: <493384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493384#issuecomment-3946133257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493384#pullrequestreview-3842437684
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493384 --package sunshine --package nixosTests.sunshine`
-Commit: `927b2874b376b9217724e548814c814c3547a9ce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sunshine
-
-  :white_check_mark: 1 package built:
-
-- sunshine
+Reviewed-by: devusb <devusb@users.noreply.github.com>
