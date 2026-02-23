@@ -1,17 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: move icon to spec-compliant location
-Date: Mon, 23 Feb 2026 11:39:39 +0000
-Message-ID: <491957.r3840582456@nixpkgs.nixlore.dev>
-In-Reply-To: <491957@nixpkgs.nixlore.dev>
-References: <491957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valdi: 1.0.5 -> 1.0.7
+Date: Mon, 23 Feb 2026 11:42:44 +0000
+Message-ID: <491715.c3944275288@nixpkgs.nixlore.dev>
+In-Reply-To: <491715@nixpkgs.nixlore.dev>
+References: <491715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491957#pullrequestreview-3840582456
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491715#issuecomment-3944275288
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
