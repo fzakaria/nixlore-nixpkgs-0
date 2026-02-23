@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oras: 0.2.39 -> 0.2.41
-Date: Mon, 23 Feb 2026 03:44:44 +0000
-Message-ID: <493207.patch.8c1bce24710f@nixpkgs.nixlore.dev>
-In-Reply-To: <493207@nixpkgs.nixlore.dev>
-References: <493207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lx-music-desktop: 2.12.0 -> 2.12.1
+Date: Mon, 23 Feb 2026 03:49:57 +0000
+Message-ID: <493208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493207/commits/8c1bce24710fd9f2bb525e654c8bb2e4da49522e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493208
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 4bf014fa34c5bbe47983ab4f69717d8ba883273c)
 
-diff --git a/pkgs/development/python-modules/oras/default.nix b/pkgs/development/python-modules/oras/default.nix
-index 3928297031ec..52f8e066141b 100644
---- a/pkgs/development/python-modules/oras/default.nix
-+++ b/pkgs/development/python-modules/oras/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oras";
--  version = "0.2.39";
-+  version = "0.2.41";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oras-project";
-     repo = "oras-py";
-     tag = finalAttrs.version;
--    hash = "sha256-iR1kTBddElTueN1gamjdmIRTY0keZOZ/tkSxOmHOL6E=";
-+    hash = "sha256-2gGqZ5LLzrpiV7LIZUJMeJfs3ePik0yUls+GNK+2pnM=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493208
+base-commit: 117718661dbb90186acd80804ff55c9485a2355e
