@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.14 -> 0.14.15
-Date: Mon, 23 Feb 2026 06:52:45 +0000
-Message-ID: <493205.merged.1771829565@nixpkgs.nixlore.dev>
-In-Reply-To: <493205@nixpkgs.nixlore.dev>
-References: <493205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.wasmcert 2.2.0 is compatible with Coq 9.1
+Date: Mon, 23 Feb 2026 06:54:49 +0000
+Message-ID: <493143.c3943014398@nixpkgs.nixlore.dev>
+In-Reply-To: <493143@nixpkgs.nixlore.dev>
+References: <493143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493205
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493143#issuecomment-3943014398
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb31c55b2ba66c33f94d251251c37802ff5b1dab.
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/424
