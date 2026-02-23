@@ -1,19 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.2.9 -> 2026.2.17
-Date: Mon, 23 Feb 2026 10:53:42 +0000
-Message-ID: <492747.r3840343913@nixpkgs.nixlore.dev>
-In-Reply-To: <492747@nixpkgs.nixlore.dev>
-References: <492747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lirc: split outputs, and patch several FHS issues
+Date: Mon, 23 Feb 2026 11:16:55 +0000
+Message-ID: <493000.c3944159124@nixpkgs.nixlore.dev>
+In-Reply-To: <493000@nixpkgs.nixlore.dev>
+References: <493000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492747#pullrequestreview-3840343913
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493000#issuecomment-3944159124
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+It was a bit hard, but I managed to split the `$lib` output - which will make most of the packages in Nixpkgs that depend on `lirc` only reference `lirc.lib` - greatly reducing the closure size of it.
