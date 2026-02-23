@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acr-cli: 0.17 -> 0.18
-Date: Mon, 23 Feb 2026 16:52:46 +0000
-Message-ID: <493197.merged.1771865566@nixpkgs.nixlore.dev>
-In-Reply-To: <493197@nixpkgs.nixlore.dev>
-References: <493197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.74 -> 0.1.78
+Date: Mon, 23 Feb 2026 16:53:08 +0000
+Message-ID: <493286.r3842292317@nixpkgs.nixlore.dev>
+In-Reply-To: <493286@nixpkgs.nixlore.dev>
+References: <493286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493197
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493286#pullrequestreview-3842292317
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a1b0fa74935bdba6620bf75789213e2c6ffe2d.
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
