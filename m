@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: change aliases to warnAliases
-Date: Mon, 23 Feb 2026 05:26:25 +0000
-Message-ID: <489719.c3942718122@nixpkgs.nixlore.dev>
-In-Reply-To: <489719@nixpkgs.nixlore.dev>
-References: <489719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: init at 2.18.0
+Date: Mon, 23 Feb 2026 08:55:53 +0000
+Message-ID: <489696.rc2839699631@nixpkgs.nixlore.dev>
+In-Reply-To: <489696.rc2837440346@nixpkgs.nixlore.dev>
+References: <489696@nixpkgs.nixlore.dev> <489696.rc2837440346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489719#issuecomment-3942718122
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489696#discussion_r2839699631
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My point stands.
+> diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +    installManPage target/man/*
+> +  '';
+> +
+> +  meta = {
+> +    description = "Formatter, linter, and LSP server for Pandoc Markdown, Quarto, and RMarkdown";
+> +    homepage = "https://github.com/jolars/panache";
+> +    changelog = "https://github.com/jolars/panache/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 
-[Mine](https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2798650607) [too](https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2798690876).
+Thanks, fixed!
