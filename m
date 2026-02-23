@@ -1,31 +1,16 @@
-From: "Nivayu" <nivalux@web.de>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8852bu: update meta.broken
-Date: Mon, 23 Feb 2026 09:25:47 +0000
-Message-ID: <493256.patch.a3c0ac3210cd@nixpkgs.nixlore.dev>
-In-Reply-To: <493256@nixpkgs.nixlore.dev>
-References: <493256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: additional CLI Flags, added license config
+Date: Mon, 23 Feb 2026 09:26:14 +0000
+Message-ID: <493135.c3943584418@nixpkgs.nixlore.dev>
+In-Reply-To: <493135@nixpkgs.nixlore.dev>
+References: <493135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493256/commits/a3c0ac3210cd797c041d74ff3c361c337889412a
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493135#issuecomment-3943584418
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8852bu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/rtl8852bu/default.nix b/pkgs/os-specific/linux/rtl8852bu/default.nix
-index f71a6233fbff..4c0b9030d797 100644
---- a/pkgs/os-specific/linux/rtl8852bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl8852bu/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/morrownr/rtl8852bu-20240418";
-     license = lib.licenses.gpl2Only;
-     platforms = [ "x86_64-linux" ];
--    broken = kernel.kernelOlder "6" && kernel.isHardened; # Similar to 79c1cf6
-+    broken = (kernel.kernelOlder "6" && kernel.isHardened) || kernel.kernelAtLeast "6.18"; # Similar to 79c1cf6
-     maintainers = with lib.maintainers; [
-       lonyelon
-       thtrf
+LGTM, my only concern is `--i-accept-the-license-agreement`. It should be up to the user to accept the license and not implicit 
+example: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/license.nix#L6
