@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: 2025.3.1 -> 2025.3.3
-Date: Mon, 23 Feb 2026 10:17:02 +0000
-Message-ID: <487156.merged.1771841822@nixpkgs.nixlore.dev>
-In-Reply-To: <487156@nixpkgs.nixlore.dev>
-References: <487156@nixpkgs.nixlore.dev>
+Subject: Re: melange has a path traversal in license-path which allows reading files outside workspace
+Date: Mon, 23 Feb 2026 14:38:13 +0000
+Message-ID: <487267.closed.1771857493@nixpkgs.nixlore.dev>
+In-Reply-To: <487267@nixpkgs.nixlore.dev>
+References: <487267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487156
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487267
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 138d1cf45d5a88d73f77f477596b08f9e6a31db7.
+Closed.
