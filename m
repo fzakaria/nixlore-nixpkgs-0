@@ -1,48 +1,31 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Jack Wilsdon" <jack@wilsdon.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana: fix openssl command
-Date: Mon, 23 Feb 2026 20:54:19 +0000
-Message-ID: <493440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana: fix openssl command
+Date: Mon, 23 Feb 2026 20:54:20 +0000
+Message-ID: <493440.patch.c6661c43ef8d@nixpkgs.nixlore.dev>
+In-Reply-To: <493440@nixpkgs.nixlore.dev>
+References: <493440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493440/commits/c6661c43ef8ded63985b708bc71a4e9ebe885b4b
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#484374 added a comment explaining how to generate a secret, but the number passed to `openssl rand -hex` is the number of bytes, not the number of characters.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493440
-base-commit: 4825a4aeab2b9029f3e467347a20cb5a6c97bc89
+ nixos/modules/services/monitoring/grafana.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 9f458792c34b..4852d23c13c5 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -877,7 +877,7 @@ in
+             secret_key = mkOption {
+               description = ''
+                 Secret key used for signing data source settings like secrets and passwords.
+-                Set this to a unique, random string in production, generated for example by running `openssl rand -hex 32`.
++                Set this to a unique, random string in production, generated for example by running `openssl rand -hex 16`.
+ 
+                 If you change this later you will need to update data source settings to re-encode them.
+ 
