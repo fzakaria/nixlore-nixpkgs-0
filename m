@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "x0ba" <x0ba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlscript: 0.2.8 -> 0.2.9
-Date: Mon, 23 Feb 2026 21:02:57 +0000
-Message-ID: <487496.c3947320800@nixpkgs.nixlore.dev>
-In-Reply-To: <487496@nixpkgs.nixlore.dev>
-References: <487496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: 1.5.0 -> 1.7.0
+Date: Mon, 23 Feb 2026 21:27:35 +0000
+Message-ID: <487487.r3843624845@nixpkgs.nixlore.dev>
+In-Reply-To: <487487@nixpkgs.nixlore.dev>
+References: <487487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487496#issuecomment-3947320800
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487487#pullrequestreview-3843624845
+X-GitHub-Login: x0ba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pinged @ingydotnet about it
+Approved.
+
+Reviewed-by: x0ba <x0ba@users.noreply.github.com>
