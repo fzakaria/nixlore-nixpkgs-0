@@ -1,10 +1,12 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lager: 0.1.0 -> 0.1.2
-Date: Mon, 23 Feb 2026 15:23:09 +0000
-Message-ID: <493363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lager: 0.1.0 -> 0.1.2
+Date: Mon, 23 Feb 2026 15:23:10 +0000
+Message-ID: <493363.patch.f69428fca9a0@nixpkgs.nixlore.dev>
+In-Reply-To: <493363@nixpkgs.nixlore.dev>
+References: <493363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493363/commits/f69428fca9a04bea546950543e6094969b305492
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,63 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/arximboldi/lager/compare/refs/tags/v0.1.0...refs/tags/v0.1.2
 
-enables checks
-
 fixes #493431
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493363`
-Commit: `070b8d095f3404ab1bd283451dcf38f078a4d912`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/la/lager/package.nix | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- kazv
-- libkazv
-
-  :white_check_mark: 4 packages built:
-
-- krita
-- krita-plugin-gmic
-- krita-unwrapped
-- lager
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/493363
-base-commit: 0ce02f6927784bbc2f5216d04ffa873c52b6361c
+diff --git a/pkgs/by-name/la/lager/package.nix b/pkgs/by-name/la/lager/package.nix
+index 3d5ed2498317..93fe2eb9131d 100644
+--- a/pkgs/by-name/la/lager/package.nix
++++ b/pkgs/by-name/la/lager/package.nix
+@@ -4,38 +4,49 @@
+   fetchFromGitHub,
+   cmake,
+   boost,
++  cereal,
+   immer,
+   zug,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lager";
+-  version = "0.1.0";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "arximboldi";
+     repo = "lager";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-KTHrVV/186l4klwlcfDwFsKVoOVqWCUPzHnIbWuatbg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ssGBQu8ba798MSTtJeCBE3WQ7AFfvSGLhZ7WBYHEgfw=";
+   };
+ 
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     boost
++    cereal
+     immer
+     zug
+   ];
+-  nativeBuildInputs = [
+-    cmake
+-  ];
++
+   cmakeFlags = [
+-    "-Dlager_BUILD_EXAMPLES=OFF"
++    (lib.cmakeBool "lager_BUILD_DEBUGGER_EXAMPLES" false)
++    (lib.cmakeBool "lager_BUILD_DOCS" false)
++    (lib.cmakeBool "lager_BUILD_EXAMPLES" false)
++    (lib.cmakeBool "lager_BUILD_TESTS" false)
+   ];
++
++  # remove BUILD file to avoid conflicts with the build directory
+   preConfigure = ''
+     rm BUILD
+   '';
++
+   meta = {
+-    homepage = "https://github.com/arximboldi/lager";
++    changelog = "https://github.com/arximboldi/lager/releases/tag/${finalAttrs.src.tag}";
+     description = "C++ library for value-oriented design using the unidirectional data-flow architecture — Redux for C++";
++    homepage = "https://sinusoid.es/lager/";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
