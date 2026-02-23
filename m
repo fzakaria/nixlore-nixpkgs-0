@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bigbigmdm" <bigbigmdm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: 3.06 -> 3.07
-Date: Mon, 23 Feb 2026 08:00:08 +0000
-Message-ID: <493188.merged.1771833608@nixpkgs.nixlore.dev>
-In-Reply-To: <493188@nixpkgs.nixlore.dev>
-References: <493188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imsprog: update description
+Date: Mon, 23 Feb 2026 08:01:39 +0000
+Message-ID: <493087.rc2839509881@nixpkgs.nixlore.dev>
+In-Reply-To: <493087.rc2838501040@nixpkgs.nixlore.dev>
+References: <493087@nixpkgs.nixlore.dev> <493087.rc2838501040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493188
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493087#discussion_r2839509881
+X-GitHub-Login: bigbigmdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50cb06bf781905701822a78bc5a35f23f513d08c.
+> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
+> @@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    meta = {
+>      changelog = "https://github.com/bigbigmdm/IMSProg/releases/tag/v${finalAttrs.version}";
+> -    description = "Free I2C EEPROM programmer tool for CH341A device";
+> +    description = "Free I2C, MicroWire and SPI EEPROM/Flash chip Programmer tool for CH341A device";
+
+Yes, "p" is good.
