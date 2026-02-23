@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "f64u" <f64u@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robin-map: 1.4.0 -> 1.4.1
-Date: Sat, 21 Feb 2026 18:36:44 +0000
-Message-ID: <457970.merged.1771699004@nixpkgs.nixlore.dev>
-In-Reply-To: <457970@nixpkgs.nixlore.dev>
-References: <457970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umka-lang: init at 1.5.4
+Date: Mon, 23 Feb 2026 14:00:51 +0000
+Message-ID: <457910.c3944949417@nixpkgs.nixlore.dev>
+In-Reply-To: <457910@nixpkgs.nixlore.dev>
+References: <457910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457970
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910#issuecomment-3944949417
+X-GitHub-Login: f64u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c49c8e4e9d23d7e0f0233c881fe311bcc9e3f98.
+> What about renaming to umka-lang?
+
+Good idea. Renamed.
