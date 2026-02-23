@@ -1,19 +1,28 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: improve handling of dropped default value for `settings.secret_key`
-Date: Mon, 23 Feb 2026 14:30:46 +0000
-Message-ID: <492770.c3945103726@nixpkgs.nixlore.dev>
-In-Reply-To: <492770@nixpkgs.nixlore.dev>
-References: <492770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augeas: fixed darwin builds
+Date: Mon, 23 Feb 2026 14:35:06 +0000
+Message-ID: <492596.c3945127017@nixpkgs.nixlore.dev>
+In-Reply-To: <492596@nixpkgs.nixlore.dev>
+References: <492596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492770#issuecomment-3945103726
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492596#issuecomment-3945127017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might also make sense to reference the file provider in the error message? The option description could easily be missed (?)
+@skyethepinkcat wants to merge this PR.
 
-As far as I can tell the link in the release notes and error does not really provide any real information. How do we generate the key etc...
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: skyethepinkcat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: skyethepinkcat is a maintainer of all touched packages.
 
-An example with the file provider might also make sense, so that the user does not have to open the Grafana docs for such a common config.
+:x: Pull Request could not be merged (#305350)
