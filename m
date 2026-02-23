@@ -1,13 +1,13 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask-cli: 0.12.8 -> 0.12.9, versionCheckHook, finalAttrs
-Date: Mon, 23 Feb 2026 17:11:54 +0000
-Message-ID: <493394.c3946086647@nixpkgs.nixlore.dev>
-In-Reply-To: <493394@nixpkgs.nixlore.dev>
-References: <493394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-drive: init at 2.10.2
+Date: Mon, 23 Feb 2026 17:12:31 +0000
+Message-ID: <493395.c3946090209@nixpkgs.nixlore.dev>
+In-Reply-To: <493395@nixpkgs.nixlore.dev>
+References: <493395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493394#issuecomment-3946086647
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493395#issuecomment-3946090209
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 493394`
-Commit: [`09b1d4fccfa2329ae34fd80f042d9c4c85558adf`](https://github.com/NixOS/nixpkgs/commit/09b1d4fccfa2329ae34fd80f042d9c4c85558adf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09b1d4fccfa2329ae34fd80f042d9c4c85558adf..pull/493394/head))
-Merge: [`864b5e3aa40ed722c53e39f60c0209a3e23f41d9`](https://github.com/NixOS/nixpkgs/commit/864b5e3aa40ed722c53e39f60c0209a3e23f41d9)
+Command: `nixpkgs-review pr 493395`
+Commit: [`cd056faf45656c9897baf1131f18744ecc41fa97`](https://github.com/NixOS/nixpkgs/commit/cd056faf45656c9897baf1131f18744ecc41fa97) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd056faf45656c9897baf1131f18744ecc41fa97..pull/493395/head))
+Merge: [`e7d3c87045967c36a263f2f033552c2da2ede3a6`](https://github.com/NixOS/nixpkgs/commit/e7d3c87045967c36a263f2f033552c2da2ede3a6)
 
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/22316483846
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/22316488281
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eask-cli
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eask-cli
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- eask-cli
+- proton-drive
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- eask-cli
+- proton-drive
