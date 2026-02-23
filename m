@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] azure-cli-extensions.front-door: 1.4.0 -> 2.1.0
-Date: Mon, 23 Feb 2026 14:05:47 +0000
-Message-ID: <493336.patch.3455ef524848@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] azure-cli-extensions.aks-preview: 19.0.0b18 -> 19.0.0b22
+Date: Mon, 23 Feb 2026 14:05:48 +0000
+Message-ID: <493336.patch.9f4e4175d15f@nixpkgs.nixlore.dev>
 In-Reply-To: <493336@nixpkgs.nixlore.dev>
 References: <493336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493336/commits/3455ef5248482d682cc4354b5535e1bad4ddca11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493336/commits/9f4e4175d15f53fd8352eb9d85abbecf7ebf8b7c
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index b10dc435f1c6..d192b44b2944 100644
+index d192b44b2944..e41778e670b8 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -498,9 +498,9 @@
+@@ -50,9 +50,9 @@
    },
-   "front-door": {
-     "pname": "front-door",
--    "version": "1.4.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/front_door-1.4.0-py3-none-any.whl",
--    "hash": "sha256-9chF08+QQe2WYR/vvifE9AzjYV4X26TweeGf2U5zcGA=",
-+    "version": "2.1.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/front_door-2.1.0-py3-none-any.whl",
-+    "hash": "sha256-7aa9A+tq+qXzMuabG9McHkXpU3TRZVjQWDbmuHTTsFk=",
-     "description": "Manage networking Front Doors"
+   "aks-preview": {
+     "pname": "aks-preview",
+-    "version": "19.0.0b18",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-19.0.0b18-py2.py3-none-any.whl",
+-    "hash": "sha256-MN2tw4w7jd7d4Ej6c1mVR8XjOHuqLBADphn0GXzyuqk=",
++    "version": "19.0.0b22",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-19.0.0b22-py2.py3-none-any.whl",
++    "hash": "sha256-/TBJnRAsSSDTGP114fkkQeJ2gzryA8LQQMY+7/G71PI=",
+     "description": "Provides a preview for upcoming AKS features"
    },
-   "fzf": {
+   "alb": {
