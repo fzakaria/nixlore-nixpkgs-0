@@ -1,15 +1,60 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2026-02-11 -> 0-unstable-2026-02-17
-Date: Mon, 23 Feb 2026 14:21:40 +0000
-Message-ID: <493329.c3945053901@nixpkgs.nixlore.dev>
-In-Reply-To: <493329@nixpkgs.nixlore.dev>
-References: <493329@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_prek_0.3.0_=E2=86=92_0.3.3?=
+Date: Mon, 23 Feb 2026 14:21:42 +0000
+Message-ID: <493340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493329#issuecomment-3945053901
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493340
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+prek
+
+### Upstream version
+
+0.3.3
+
+### Nixpkgs version
+
+0.3.0
+
+### Changelog
+
+https://github.com/j178/prek/releases/tag/v0.3.3
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@knl
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493340
