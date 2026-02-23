@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux-cli: 0.25.2 -> 0.25.3
-Date: Mon, 23 Feb 2026 14:25:38 +0000
-Message-ID: <493342.patch.6108ee3a646a@nixpkgs.nixlore.dev>
-In-Reply-To: <493342@nixpkgs.nixlore.dev>
-References: <493342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.werkzeug: 3.1.5 -> 3.1.6
+Date: Mon, 23 Feb 2026 14:26:17 +0000
+Message-ID: <493343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493342/commits/6108ee3a646a894286179b0ef65decc1bda3a1dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493343
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://werkzeug.palletsprojects.com/en/stable/changes/#version-3-1-6
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index bd7d48e56318..8bec3412c96b 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -18,18 +18,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lux-cli";
- 
--  version = "0.25.2";
-+  version = "0.25.3";
- 
-   src = fetchFromGitHub {
-     owner = "lumen-oss";
-     repo = "lux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wxVXQIqOenq8MRt6PGKGwuVDRgylGxVNlDMc1gWSCXw=";
-+    hash = "sha256-RpkgWcfc52tEYTPvqNvuD+JWrvLVaqX2f+Irem8E3IQ=";
-   };
- 
-   buildAndTestSubdir = "lux-cli";
- 
--  cargoHash = "sha256-A47laM9WvAldFvC3Fz8kkJh1Q8MzOFj1Mmu7ZQS2mI0=";
-+  cargoHash = "sha256-MfVC4vW5iV4HkfHA1N8UhgB53y5RVImnImI5C7CxVDA=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493343
+base-commit: 3079879e7ff5c81805a874835dfed557490feadd
