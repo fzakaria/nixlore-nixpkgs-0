@@ -1,41 +1,42 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] haskellPackages: add missing dependencies on windows
-Date: Mon, 23 Feb 2026 22:19:47 +0000
-Message-ID: <493468.patch.bbe0f3022885@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] haskellPackages: don't use external interpreter by default in ghcjs
+Date: Mon, 23 Feb 2026 22:19:48 +0000
+Message-ID: <493468.patch.1cb5e9f63508@nixpkgs.nixlore.dev>
 In-Reply-To: <493468@nixpkgs.nixlore.dev>
 References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/bbe0f3022885d71a20fd59831160906efbbe2768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/1cb5e9f635081ce7ef2962c3804a22d3afb5205e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-windows.nix          | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-index 7d5952bc6dee..5489c415f09c 100644
---- a/pkgs/development/haskell-modules/configuration-windows.nix
-+++ b/pkgs/development/haskell-modules/configuration-windows.nix
-@@ -8,9 +8,17 @@ with haskellLib;
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 4e3617e7efab..a0990a1972a3 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -23,6 +23,8 @@ let
+   crossSupport = rec {
+     emulator = stdenv.hostPlatform.emulator buildPackages;
  
- (self: super: {
-   # cabal2nix doesn't properly add dependencies conditional on os(windows)
-+  digest = addBuildDepends [ self.zlib ] super.digest;
-+  echo = addBuildDepends [ self.mintty ] super.echo;
-   http-client = addBuildDepends [ self.safe ] super.http-client;
++    needsExternalInterpreterSetup = !stdenv.hostPlatform.isGhcjs; # JS backend already handles this
++
+     canProxyTH =
+       # iserv-proxy currently does not build on GHC 9.6
+       lib.versionAtLeast ghc.version "9.8" && stdenv.hostPlatform.emulatorAvailable buildPackages;
+@@ -258,8 +260,8 @@ in
+   # of `meta.pkgConfigModules`. This option defaults to false for now, since
+   # this metadata is far from complete in nixpkgs.
+   __onlyPropagateKnownPkgConfigModules ? false,
 -
-+  regex-posix = addBuildDepends [ self.regex-posix-clib ] super.regex-posix;
-+  simple-sendfile =
-+    with self;
-+    addBuildDepends [ conduit conduit-extra resourcet ] super.simple-sendfile;
-+  snap-core = addBuildDepends [ self.time-locale-compat ] super.snap-core;
-+  tar-conduit = addBuildDepends [ self.unix-compat ] super.tar-conduit;
-   unix-time = addBuildDepends [ pkgs.windows.pthreads ] super.unix-time;
-+  warp = addBuildDepends [ self.unix-compat ] super.warp;
+-  enableExternalInterpreter ? isCross && crossSupport.canProxyTH,
++  enableExternalInterpreter ?
++    isCross && crossSupport.canProxyTH && crossSupport.needsExternalInterpreterSetup,
+ }@args:
  
-   network = lib.pipe super.network [
-     (addBuildDepends [ self.temporary ])
+ assert editedCabalFile != null -> revision != null;
