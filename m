@@ -1,53 +1,35 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xquartz: fix build (on Darwin)
-Date: Mon, 23 Feb 2026 05:23:57 +0000
-Message-ID: <493221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quartz-wm: fix build
+Date: Mon, 23 Feb 2026 05:23:58 +0000
+Message-ID: <493221.patch.9d5c95e8a585@nixpkgs.nixlore.dev>
+In-Reply-To: <493221@nixpkgs.nixlore.dev>
+References: <493221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493221/commits/9d5c95e8a5853ca17544cb119dc0c121343bc22b
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #479312.
-
-It appears that something changed (perhaps an update of the Darwin SDK version) that now causes Quickdraw.h to be inadvertently included, which causes a typedef name clash.
-I don't know if this is the most elegant way to patch this, suggestions for improvements welcome.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-quartz-wm: fix build
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493221
-base-commit: 563359fdabd8c4e214e7f6b8144d61dbd9465d51
+ pkgs/by-name/qu/quartz-wm/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/qu/quartz-wm/package.nix b/pkgs/by-name/qu/quartz-wm/package.nix
+index ef06bf4f0af4..4907c4bf5a87 100644
+--- a/pkgs/by-name/qu/quartz-wm/package.nix
++++ b/pkgs/by-name/qu/quartz-wm/package.nix
+@@ -23,6 +23,12 @@ clangStdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-1+KZNeR4Gq2uWBHTN53PTITHuly1Z4buR+grzdVNwhs=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace lib/dock-support.h \
++      --replace-fail '#include <ApplicationServices/ApplicationServices.h>' \
++                     '#define Picture _Picture${"\n"}#include <ApplicationServices/ApplicationServices.h>${"\n"}#undef Picture'
++  '';
++
+   configureFlags = [ "--enable-xplugin-dock-support" ];
+   nativeBuildInputs = [
+     autoreconfHook
