@@ -1,17 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: 1.11.4 -> 1.12.1
-Date: Mon, 23 Feb 2026 03:35:02 +0000
-Message-ID: <493200.c3942409951@nixpkgs.nixlore.dev>
-In-Reply-To: <493200@nixpkgs.nixlore.dev>
-References: <493200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiontfy: 0.7.0 -> 0.8.0
+Date: Mon, 23 Feb 2026 03:42:24 +0000
+Message-ID: <493199.merged.1771818144@nixpkgs.nixlore.dev>
+In-Reply-To: <493199@nixpkgs.nixlore.dev>
+References: <493199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493200#issuecomment-3942409951
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493199
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, I don't know what you mean by that.
-
-I've copied the changes from nix-vscode (which updated to 1.12.1) and added a fix for .adapter (since .adapter does not have access to codelldb-launcher, the integrated terminal is broken, see https://github.com/nix-community/nix-vscode-extensions/issues/179).
+Merged into master as 56d662f5e3fdfaf7e87f96b9000d0aec012f13ff.
