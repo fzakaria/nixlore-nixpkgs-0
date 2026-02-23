@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widelands: 1.3 -> 1.3.1
-Date: Mon, 23 Feb 2026 08:02:15 +0000
-Message-ID: <492904.merged.1771833735@nixpkgs.nixlore.dev>
-In-Reply-To: <492904@nixpkgs.nixlore.dev>
-References: <492904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmtogeojson: drop
+Date: Mon, 23 Feb 2026 08:13:06 +0000
+Message-ID: <493040.merged.1771834386@nixpkgs.nixlore.dev>
+In-Reply-To: <493040@nixpkgs.nixlore.dev>
+References: <493040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492904
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493040
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab6fc5b03c649bd5b4a727ebba8aa06ab507af51.
+Merged into master as fe106deb78aedfb6b2c3a0096a7063a43052784f.
