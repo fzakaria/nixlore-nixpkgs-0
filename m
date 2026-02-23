@@ -1,82 +1,46 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "asteriau" <asteriau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.20.7 -> 1.20.8
-Date: Mon, 23 Feb 2026 09:16:21 +0000
-Message-ID: <493178.c3943539994@nixpkgs.nixlore.dev>
-In-Reply-To: <493178@nixpkgs.nixlore.dev>
-References: <493178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] paradise-gtk: init at 0-unstable-2022-06-13
+Date: Mon, 23 Feb 2026 09:17:25 +0000
+Message-ID: <493252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493178#issuecomment-3943539994
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493252
+X-GitHub-Login: asteriau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 493178`
-Commit: [`fd31ae26a61bfe73647bea553a5154aca8559bec`](https://github.com/NixOS/nixpkgs/commit/fd31ae26a61bfe73647bea553a5154aca8559bec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd31ae26a61bfe73647bea553a5154aca8559bec..pull/493178/head))
-Merge: [`7cccc732e20a69961235737f0340cd14dc19099d`](https://github.com/NixOS/nixpkgs/commit/7cccc732e20a69961235737f0340cd14dc19099d)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22298182056
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- copyparty
-- copyparty-full-buggy
-- copyparty-full-buggy.dist
-- copyparty-min
-- copyparty-min.dist
-- copyparty-most
-- copyparty-most.dist
-- copyparty.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- copyparty
-- copyparty-full-buggy
-- copyparty-full-buggy.dist
-- copyparty-min
-- copyparty-min.dist
-- copyparty-most
-- copyparty-most.dist
-- copyparty.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 6 packages failed to build:
-
-- copyparty
-- copyparty-full-buggy
-- copyparty-full-buggy.dist
-- copyparty-most
-- copyparty-most.dist
-- copyparty.dist
-
-  :white_check_mark: 2 packages built:
-
-- copyparty-min
-- copyparty-min.dist
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 8 packages built:
-
-- copyparty
-- copyparty-full-buggy
-- copyparty-full-buggy.dist
-- copyparty-min
-- copyparty-min.dist
-- copyparty-most
-- copyparty-most.dist
-- copyparty.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/493252
+base-commit: ee9d483083f15477817ce126fbfcc181fde19c07
