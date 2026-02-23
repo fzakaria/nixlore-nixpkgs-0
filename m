@@ -1,19 +1,17 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: fix UB causing SIGTRAP on aarch64-darwin MPS
-Date: Mon, 23 Feb 2026 03:10:57 +0000
-Message-ID: <489817.c3942303197@nixpkgs.nixlore.dev>
-In-Reply-To: <489817@nixpkgs.nixlore.dev>
-References: <489817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: change aliases to warnAliases
+Date: Mon, 23 Feb 2026 05:26:25 +0000
+Message-ID: <489719.c3942718122@nixpkgs.nixlore.dev>
+In-Reply-To: <489719@nixpkgs.nixlore.dev>
+References: <489719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489817#issuecomment-3942303197
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489719#issuecomment-3942718122
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s good news!
+> My point stands.
 
-Then I’ll wait for the bumped version to be merged.
-Or should this PR be fixed using fetchpatch?
-Otherwise, I’ll close this PR.
+[Mine](https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2798650607) [too](https://github.com/NixOS/nixpkgs/pull/489656#discussion_r2798690876).
