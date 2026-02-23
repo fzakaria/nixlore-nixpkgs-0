@@ -1,33 +1,51 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker-mlflow: disable test that depends on older scikit-learn
-Date: Mon, 23 Feb 2026 22:25:34 +0000
-Message-ID: <493471.patch.731f77026bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <493471@nixpkgs.nixlore.dev>
-References: <493471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.1.39 -> 2.1.40
+Date: Mon, 23 Feb 2026 22:29:24 +0000
+Message-ID: <493416.c3947697645@nixpkgs.nixlore.dev>
+In-Reply-To: <493416@nixpkgs.nixlore.dev>
+References: <493416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493471/commits/731f77026bfbc0eb3f0ae8d70076d7d17a0e27af
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493416#issuecomment-3947697645
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker-mlflow/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result for [#493416](https://github.com/NixOS/nixpkgs/pull/493416)
 
-diff --git a/pkgs/development/python-modules/sagemaker-mlflow/default.nix b/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-index 4cb6d51a5fdf..096108afa892 100644
---- a/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-+++ b/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-@@ -55,6 +55,10 @@ buildPythonPackage rec {
-     "test_log_artifact"
-     "test_presigned_url"
-     "test_presigned_url_with_fields"
-+
-+    # https://github.com/aws/sagemaker-mlflow/issues/16
-+    # TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'
-+    "test_model_registry"
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493416`
+Commit: [`dede3cb5e121bfd8155b02aaabe51762d1efc468`](https://github.com/NixOS/nixpkgs/commit/dede3cb5e121bfd8155b02aaabe51762d1efc468) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dede3cb5e121bfd8155b02aaabe51762d1efc468..pull/493416/head))
+Merge: [`447a7e2fb24b0569113d62fac4d2dd966f44deee`](https://github.com/NixOS/nixpkgs/commit/447a7e2fb24b0569113d62fac4d2dd966f44deee)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/22327203996
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpstan
