@@ -1,31 +1,66 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "chrispouliot" <chrispouliot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyorc: unpin protobuf
-Date: Mon, 23 Feb 2026 16:08:30 +0000
-Message-ID: <493380.patch.f96261f8abd1@nixpkgs.nixlore.dev>
-In-Reply-To: <493380@nixpkgs.nixlore.dev>
-References: <493380@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Flatpak_1.16.2_=E2=86=92_1.16.3?=
+Date: Mon, 23 Feb 2026 16:08:47 +0000
+Message-ID: <493381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493380/commits/f96261f8abd1615f77d3b8400a6df221ff10ad0f
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493381
+X-GitHub-Login: chrispouliot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyorc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pyorc/default.nix b/pkgs/development/python-modules/pyorc/default.nix
-index efbf3f9cdce9..bd55a275fca2 100644
---- a/pkgs/development/python-modules/pyorc/default.nix
-+++ b/pkgs/development/python-modules/pyorc/default.nix
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
- 
-   buildInputs = [
-     pkgs.lz4
--    pkgs.protobuf_31
-+    pkgs.protobuf
-     pkgs.snappy
-     pkgs.zlib
-     pkgs.zstd
+- Unstable (26.05)
+
+### Package name
+
+Flatpak
+
+### Upstream version
+
+1.16.3
+
+### Nixpkgs version
+
+1.16.2
+
+### Changelog
+
+https://github.com/flatpak/flatpak/releases/tag/1.16.3
+
+### Additional context
+
+Flatpak has been updated to 1.16.3 to address an issue with mounting/building fonts. This issue affects flatpaks such as Gnome Builder which fails to build Flatpaks as of 1.16.2.
+
+[The issue is here](https://gitlab.gnome.org/GNOME/gnome-builder/-/issues/2387)
+
+1.16.3 addresses this issue and is a stable release.
+
+Cheers!
+
+### Notify maintainers
+
+@getchoo 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493381
