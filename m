@@ -1,44 +1,27 @@
-From: "Bart Oostveen" <bart.oos.2006@gmail.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-unwrapped: 4.10.3 -> 4.10.5
-Date: Mon, 23 Feb 2026 13:23:58 +0000
-Message-ID: <493320.patch.1ab639cffac4@nixpkgs.nixlore.dev>
-In-Reply-To: <493320@nixpkgs.nixlore.dev>
-References: <493320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomat: 2.10.0 -> 2.11.0
+Date: Mon, 23 Feb 2026 13:24:34 +0000
+Message-ID: <493314.c3944774355@nixpkgs.nixlore.dev>
+In-Reply-To: <493314@nixpkgs.nixlore.dev>
+References: <493314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493320/commits/1ab639cffac44e0c78bde87d01382bc57446fec8
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493314#issuecomment-3944774355
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 4c507ed8b152..3319d5d2d75d 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -14,18 +14,18 @@
- 
- buildNpmPackage rec {
-   pname = "cinny-unwrapped";
--  version = "4.10.3";
-+  version = "4.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny";
-     tag = "v${version}";
--    hash = "sha256-ZztZ/znJUwgYlvv5h9uxNZvQrkUMVbMG6R+HbRtSXHM=";
-+    hash = "sha256-Napy3AcsLRDZPcBh3oq1U30FNtvoNtob0+AZtZSvcbM=";
-   };
- 
-   nodejs = nodejs_22;
- 
--  npmDepsHash = "sha256-Spt2+sQcoPwy1tU8ztqJHZS9ITX9avueYDVKE7BFYy4=";
-+  npmDepsHash = "sha256-2Lrd0jAwAH6HkwLHyivqwaEhcpFAIALuno+MchSIfxo=";
- 
-   nativeBuildInputs = [
-     python3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493314`
+Commit: `1a0015bd17b10843ea8458e930258c38f70c9cfe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tomat
