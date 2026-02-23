@@ -1,17 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.128 -> 0.9.129
-Date: Mon, 23 Feb 2026 10:28:14 +0000
-Message-ID: <493169.c3943902490@nixpkgs.nixlore.dev>
-In-Reply-To: <493169@nixpkgs.nixlore.dev>
-References: <493169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-fortran: 9.2.0 -> 9.2.1
+Date: Mon, 23 Feb 2026 10:28:18 +0000
+Message-ID: <493112.c3943902889@nixpkgs.nixlore.dev>
+In-Reply-To: <493112@nixpkgs.nixlore.dev>
+References: <493112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493169#issuecomment-3943902490
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493112#issuecomment-3943902889
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it will probably take a long time as it builds servo for example IIRC.
+@sheepforce wants to merge this PR.
 
-Feel free to merge this or ping me for a merge if you don't want to wait!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sheepforce is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
