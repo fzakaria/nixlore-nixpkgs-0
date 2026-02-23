@@ -1,17 +1,17 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
-Date: Mon, 23 Feb 2026 21:45:34 +0000
-Message-ID: <493004.c3947500430@nixpkgs.nixlore.dev>
-In-Reply-To: <493004@nixpkgs.nixlore.dev>
-References: <493004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiet: 6.4.1 -> 6.6.0
+Date: Mon, 23 Feb 2026 22:40:18 +0000
+Message-ID: <492620.r3843898448@nixpkgs.nixlore.dev>
+In-Reply-To: <492620@nixpkgs.nixlore.dev>
+References: <492620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493004#issuecomment-3947500430
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492620#pullrequestreview-3843898448
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately `optionalString` wouldn't work here, `postFixup = ""` is different than no `postFixup`.  You could make it conditional by putting it in `env` with an `optionalAttrs` or by setting it to `null` when when it is not needed.
+Approved.
 
-I don't see either that much in the nixpkgs codebase, I might be missing something.
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
