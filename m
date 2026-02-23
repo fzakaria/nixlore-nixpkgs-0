@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python314Packages.ploomber-core: disable outdated tests; ...ploomber-extension:drop
-Date: Mon, 23 Feb 2026 18:37:07 +0000
-Message-ID: <491152.c3946583979@nixpkgs.nixlore.dev>
-In-Reply-To: <491152@nixpkgs.nixlore.dev>
-References: <491152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: Drop Sixel dependency
+Date: Mon, 23 Feb 2026 21:17:25 +0000
+Message-ID: <491385.c3947380902@nixpkgs.nixlore.dev>
+In-Reply-To: <491385@nixpkgs.nixlore.dev>
+References: <491385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152#issuecomment-3946583979
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491385#issuecomment-3947380902
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(no change except to rebase on master after last night's big merge)
+Superseded by #492704
