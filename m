@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-texlab: 0-unstable-2026-01-28 -> 0-unstable-2026-02-20
-Date: Mon, 23 Feb 2026 15:46:48 +0000
-Message-ID: <492873.merged.1771861608@nixpkgs.nixlore.dev>
-In-Reply-To: <492873@nixpkgs.nixlore.dev>
-References: <492873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routedns: 0.1.136 -> 0.1.137
+Date: Mon, 23 Feb 2026 15:47:01 +0000
+Message-ID: <493024.r3841879337@nixpkgs.nixlore.dev>
+In-Reply-To: <493024@nixpkgs.nixlore.dev>
+References: <493024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493024#pullrequestreview-3841879337
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d34dbe3858a3a8b7dccd6a29d6f69417e9ffa8d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
