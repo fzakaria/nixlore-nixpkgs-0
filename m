@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcdiag: 0.5.10 -> 0.5.11
-Date: Mon, 23 Feb 2026 12:28:32 +0000
-Message-ID: <493302.patch.f6d2f0ed1c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <493302@nixpkgs.nixlore.dev>
-References: <493302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 2.16.2 -> 2.18.0
+Date: Mon, 23 Feb 2026 12:31:08 +0000
+Message-ID: <493278.c3944495219@nixpkgs.nixlore.dev>
+In-Reply-To: <493278@nixpkgs.nixlore.dev>
+References: <493278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493302/commits/f6d2f0ed1c9c067f382306f9af5c83158fce3a37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493278#issuecomment-3944495219
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcdiag/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hc/hcdiag/package.nix b/pkgs/by-name/hc/hcdiag/package.nix
-index e5b55deb4048..2e6a761a305c 100644
---- a/pkgs/by-name/hc/hcdiag/package.nix
-+++ b/pkgs/by-name/hc/hcdiag/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hcdiag";
--  version = "0.5.10";
-+  version = "0.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "hcdiag";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uJjgQG4ce73/yT2b0lfx9L2Z2Jy93d/uAIs3aTxmjms=";
-+    hash = "sha256-vfW1HXhSK3B6MCkypzUXOBBLLA8uqBw9ipTnW5duhoQ=";
-   };
- 
-   vendorHash = "sha256-mUqXnUAnN052RMsMtiUpOTlDVb59Xh3+++E/BtEEQGk=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493278`
+Commit: [`3b78bbaca531215e525a4ed4216c2b16307c71f3`](https://github.com/NixOS/nixpkgs/commit/3b78bbaca531215e525a4ed4216c2b16307c71f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b78bbaca531215e525a4ed4216c2b16307c71f3..pull/493278/head))
+Merge: [`8b2c4b52778bc7aaaccebdaca5fc3b64a16a9179`](https://github.com/NixOS/nixpkgs/commit/8b2c4b52778bc7aaaccebdaca5fc3b64a16a9179)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/22304021525
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
