@@ -1,33 +1,28 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] rke2_1_{32,33,34}: update
-Date: Mon, 23 Feb 2026 13:36:40 +0000
-Message-ID: <493275.r3841107875@nixpkgs.nixlore.dev>
-In-Reply-To: <493275@nixpkgs.nixlore.dev>
-References: <493275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codecrafters-cli: 47 -> 49
+Date: Mon, 23 Feb 2026 13:39:25 +0000
+Message-ID: <493263.c3944846590@nixpkgs.nixlore.dev>
+In-Reply-To: <493263@nixpkgs.nixlore.dev>
+References: <493263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493275#pullrequestreview-3841107875
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493263#issuecomment-3944846590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Builditluc wants to merge this PR.
 
-## `nixpkgs-review` result
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Builditluc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Builditluc is a maintainer of all touched packages.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493275`
-Commit: `ce3e128894480a28ae58c76e09a6c54163448887`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rke2 (rke2_1_33, rke2_stable)
-- rke2_1_32
-- rke2_1_34 (rke2_latest)
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
