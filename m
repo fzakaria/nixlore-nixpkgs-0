@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luxaritas" <luxaritas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kmymoney: 5.2.1 -> 5.2.2
-Date: Mon, 23 Feb 2026 00:45:26 +0000
-Message-ID: <493181.patch.7b602a21b31a@nixpkgs.nixlore.dev>
-In-Reply-To: <493181@nixpkgs.nixlore.dev>
-References: <493181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_lutris_0.5.19_=E2=86=92_0.5.20?=
+Date: Mon, 23 Feb 2026 00:46:15 +0000
+Message-ID: <493182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493181/commits/7b602a21b31ad8e45495848dd49187c665fdb6b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493182
+X-GitHub-Login: luxaritas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/km/kmymoney/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/km/kmymoney/package.nix b/pkgs/by-name/km/kmymoney/package.nix
-index a50826562ac2..a6b1451f87a6 100644
---- a/pkgs/by-name/km/kmymoney/package.nix
-+++ b/pkgs/by-name/km/kmymoney/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kmymoney";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kmymoney/${finalAttrs.version}/kmymoney-${finalAttrs.version}.tar.xz";
--    hash = "sha256-/q30C21MkNd+MnFqhY3SN2kIGGMQTYzqYpELHsPkM2s=";
-+    hash = "sha256-QLZjnmohYQDSAkjtdPoVQgL5zN+8M1Inztwb746l03c=";
-   };
- 
-   cmakeFlags = [
+lutris
+
+### Version in unstable
+
+0.5.20
+
+### Version in stable
+
+0.5.19
+
+### Reasoning for backport
+
+Two game sources are largely broken in 0.5.19 - the [EA App source](https://github.com/lutris/lutris/issues/6035) relies on a now-defunct API for fetching games, and [logging in to Itch](https://github.com/lutris/lutris/issues/6215) is blocked by Cloudflare Turnstyle.
+
+Browsing through the [current set of issues on 0.5.20](https://github.com/lutris/lutris/issues?q=is%3Aissue%20label%3A0.5.20), only one seems particularly concerning to my eye: https://github.com/lutris/lutris/issues/6425
+
+### Notify maintainers
+
+@Steinhagen 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493182
