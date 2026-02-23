@@ -1,27 +1,79 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyctl: 0.3.209 -> 0.4.15
-Date: Sun, 22 Feb 2026 19:30:24 +0000
-Message-ID: <473544.rc2838408976@nixpkgs.nixlore.dev>
-In-Reply-To: <473544.rc2837646584@nixpkgs.nixlore.dev>
-References: <473544@nixpkgs.nixlore.dev> <473544.rc2837646584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipper2: 1.5.4 -> 2.0.1
+Date: Mon, 23 Feb 2026 20:35:18 +0000
+Message-ID: <473447.c3947183444@nixpkgs.nixlore.dev>
+In-Reply-To: <473447@nixpkgs.nixlore.dev>
+References: <473447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473544#discussion_r2838408976
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473447#issuecomment-3947183444
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-> @@ -7,22 +7,23 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "superfly";
->      repo = "flyctl";
->      rev = "v${version}";
->      leaveDotGit = true;
-> -    hash = "sha256-hzKKCwGTaz1MFQ1+F9piNBnaEDZJwJqoerR1c/uzSsQ=";
-> +    hash = "sha256-0jHarrKDPr78RZYUKMzoPQ3gB1YTKbc+nOCCcY3hfVs=";
+## `nixpkgs-review` result
 
-I'm getting the same mismatch, I also believe it's likely related to the leaveDotGit too.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473447`
+Commit: [`a1194fb8d10df2ca4745441654986a3530365a75`](https://github.com/NixOS/nixpkgs/commit/a1194fb8d10df2ca4745441654986a3530365a75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1194fb8d10df2ca4745441654986a3530365a75..pull/473447/head))
+Merge: [`ece48c3e92c2af38c760f020916df051acf0d599`](https://github.com/NixOS/nixpkgs/commit/ece48c3e92c2af38c760f020916df051acf0d599)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/22318174942
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- blender
+- blendfarm
+- clipper2
+- manifold
+- openscad-unstable
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+- python314Packages.manifold3d
+- python314Packages.manifold3d.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- blender
+- blendfarm
+- clipper2
+- manifold
+- openscad-unstable
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+- python314Packages.manifold3d
+- python314Packages.manifold3d.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- clipper2
+- manifold
+- openscad-unstable
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+- python314Packages.manifold3d
+- python314Packages.manifold3d.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- clipper2
+- manifold
+- openscad-unstable
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+- python314Packages.manifold3d
+- python314Packages.manifold3d.dist
