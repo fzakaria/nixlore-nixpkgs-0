@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelane: improve derivation and add updateScript
-Date: Sun, 22 Feb 2026 23:19:52 +0000
-Message-ID: <492208.merged.1771802392@nixpkgs.nixlore.dev>
-In-Reply-To: <492208@nixpkgs.nixlore.dev>
-References: <492208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mindustry:_154.3_=E2=86=92_155.4?=
+Date: Mon, 23 Feb 2026 00:03:50 +0000
+Message-ID: <492374.c3941956896@nixpkgs.nixlore.dev>
+In-Reply-To: <492374@nixpkgs.nixlore.dev>
+References: <492374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492208
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492374#issuecomment-3941956896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bca4350cf7da840ef97b1aa07b2d179976feb3c2.
+I merged the other PR first as that was already opened longer and makes mindustry a bit more up to date. Please rebase this one.
