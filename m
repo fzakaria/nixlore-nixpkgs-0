@@ -1,23 +1,15 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xai-sdk: init at 1.11.0
-Date: Sun, 22 Feb 2026 22:00:22 +0000
-Message-ID: <489510.rc2838561949@nixpkgs.nixlore.dev>
-In-Reply-To: <489510.rc2835709112@nixpkgs.nixlore.dev>
-References: <489510@nixpkgs.nixlore.dev> <489510.rc2835709112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: fix broken docs link
+Date: Mon, 23 Feb 2026 06:14:08 +0000
+Message-ID: <489122.merged.1771827248@nixpkgs.nixlore.dev>
+In-Reply-To: <489122@nixpkgs.nixlore.dev>
+References: <489122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489510#discussion_r2838561949
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489122
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xai-sdk/default.nix b/pkgs/development/python-modules/xai-sdk/default.nix
-> @@ -0,0 +1,72 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  pythonRelaxDepsHook,
-
-It also does not need to go in `nativeBuildInputs`.
+Merged into master as d9f64a6b3f2a391c4fc5a111a54aacd088f8002d.
