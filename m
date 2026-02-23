@@ -1,49 +1,56 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] wine: accept device paths when loading DLLs
-Date: Mon, 23 Feb 2026 22:19:28 +0000
-Message-ID: <493468.patch.a4e653d56fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] haskellPackages: include pthread libraries when using the external interpreter on Windows
+Date: Mon, 23 Feb 2026 22:19:29 +0000
+Message-ID: <493468.patch.fa7d26d06758@nixpkgs.nixlore.dev>
 In-Reply-To: <493468@nixpkgs.nixlore.dev>
 References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/a4e653d56fe23f19879804a9daea7a21bf48886c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/fa7d26d067586edc3877d1eb62ad8856bd5250f0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes error:
-  addLibrarySearchPath: \\?\Z:\nix\store\... (Win32 error 87): Invalid parameter.
+Fixes errors:
+  - user specified .o/.so/.DLL could not be loaded (addDLL: pthread or dependencies not loaded. (Win32 error 126))
+  - iserv-proxy-interpreter.exe:Couldnotload`libwinpthread-1.dll'.Reason:addDLL:libwinpthread-1.dllordependenciesnotloaded.(Win32error126)
 ---
- pkgs/applications/emulators/wine/sources.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../haskell-modules/generic-builder.nix         | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 698b386300db..c395bc91b81e 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -92,6 +92,14 @@ let
-     })
-   ];
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index ca959ea7b1b6..ea8be69c3d57 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -13,6 +13,7 @@
+   haskellLib,
+   iserv-proxy,
+   nodejs,
++  windows,
+   writeShellScriptBin,
+ }:
  
-+  patches-add-dll-accept-device-paths-wine-older-than-11_1 = [
-+    (pkgs.fetchpatch {
-+      name = "add-dll-accept-device-paths";
-+      url = "https://gitlab.winehq.org/wine/wine/-/commit/401910ae25a11032f2da7baa1666d71e8bca2496.patch";
-+      hash = "sha256-2726u9/vhhx39Tq7vOw24hslmeyZZEbxRRqe7JMFvCU";
-+    })
-+  ];
-+
-   inherit (pkgs) writeShellScript;
- in
- rec {
-@@ -123,7 +131,8 @@ rec {
-     patches = [
-       # Also look for root certificates at $NIX_SSL_CERT_FILE
-       ./cert-path.patch
--    ];
-+    ]
-+    ++ patches-add-dll-accept-device-paths-wine-older-than-11_1;
+@@ -358,11 +359,17 @@ let
+   ++ optional (allPkgconfigDepends != [ ]) "--with-pkg-config=${pkg-config.targetPrefix}pkg-config"
  
-     updateScript = writeShellScript "update-wine-stable" ''
-       ${updateScriptPreamble}
+   ++ optionals enableExternalInterpreter (
+-    map (opt: "--ghc-option=${opt}") [
+-      "-fexternal-interpreter"
+-      "-pgmi"
+-      crossSupport.iservWrapper
+-    ]
++    map (opt: "--ghc-option=${opt}") (
++      [
++        "-fexternal-interpreter"
++        "-pgmi"
++        crossSupport.iservWrapper
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isWindows [
++        "-L${windows.pthreads}/bin"
++        "-L${windows.pthreads}/lib"
++      ]
++    )
+   );
+ 
+   makeGhcOptions = opts: lib.concatStringsSep " " (map (opt: "--ghc-option=${opt}") opts);
