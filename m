@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 2.16.2 -> 2.18.0
-Date: Mon, 23 Feb 2026 12:58:24 +0000
-Message-ID: <493278.c3944645339@nixpkgs.nixlore.dev>
-In-Reply-To: <493278@nixpkgs.nixlore.dev>
-References: <493278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] caddy: 2.10.2 -> 2.11.1
+Date: Mon, 23 Feb 2026 12:59:18 +0000
+Message-ID: <493269.c3944649680@nixpkgs.nixlore.dev>
+In-Reply-To: <493269@nixpkgs.nixlore.dev>
+References: <493269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493278#issuecomment-3944645339
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493269#issuecomment-3944649680
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 493269`
+Commit: `0abbc2c4c10c3a3432de100f6ff1e9a4d08c3c13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- caddy
+- styx
+- styx.lib
+- styx.themes
