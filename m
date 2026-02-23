@@ -1,46 +1,38 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] klassy: 6.5 -> 6.5.3
-Date: Mon, 23 Feb 2026 16:34:45 +0000
-Message-ID: <493388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] klassy: 6.5 -> 6.5.3
+Date: Mon, 23 Feb 2026 16:34:46 +0000
+Message-ID: <493388.patch.7f777d8ebba4@nixpkgs.nixlore.dev>
+In-Reply-To: <493388@nixpkgs.nixlore.dev>
+References: <493388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493388/commits/7f777d8ebba46e7d604146ff1eec0d707864eb0d
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493388
-base-commit: f2a16517fc43630df6e9535bfec59a971515b6b2
+ pkgs/by-name/kl/klassy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/kl/klassy/package.nix b/pkgs/by-name/kl/klassy/package.nix
+index 9dd723c02331..8a35056e55c5 100644
+--- a/pkgs/by-name/kl/klassy/package.nix
++++ b/pkgs/by-name/kl/klassy/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "klassy";
+-  version = "6.5";
++  version = "6.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "paulmcauley";
+     repo = "klassy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zf+RO+GolA9Gnf1/izIG7jCSu8Qlo0d0kRc90llMRIc=";
++    hash = "sha256-2M1SGmYSEnZ1AlsOvhrM25oQi8mz/H8df4pzyFYybN8=";
+   };
+ 
+   nativeBuildInputs = [
