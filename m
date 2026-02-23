@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.wasmcert 2.2.0 is compatible with Coq 9.1
-Date: Mon, 23 Feb 2026 07:15:49 +0000
-Message-ID: <493143.merged.1771830949@nixpkgs.nixlore.dev>
-In-Reply-To: <493143@nixpkgs.nixlore.dev>
-References: <493143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
+Date: Mon, 23 Feb 2026 07:15:51 +0000
+Message-ID: <493229.r3839460540@nixpkgs.nixlore.dev>
+In-Reply-To: <493229@nixpkgs.nixlore.dev>
+References: <493229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493143
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#pullrequestreview-3839460540
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ca49aa290e92b6a885e8c0045033fe2538a4977.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
