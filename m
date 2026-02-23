@@ -1,59 +1,45 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.plotly: fix build with pytest 9 and numpy 2.4
-Date: Mon, 23 Feb 2026 18:58:46 +0000
-Message-ID: <493409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.plotly: fix test collection with pytest 9
+Date: Mon, 23 Feb 2026 18:58:47 +0000
+Message-ID: <493409.patch.550515e68a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <493409@nixpkgs.nixlore.dev>
+References: <493409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493409/commits/550515e68a5b6d6e7dac992730396c2a8d407ea9
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/322261587/nixlog/4
+`pytest_ignore_collect` takes only `collection_path` starting with
+pytest 9 [1]. Most of the paths referenced in `plotly/conftest.py`
+don't exist anymore and wouldn't be collected anyway, so we can just
+remove the file.
 
-pytest 9 and numpy 2.4 introduced a bunch of backward-incompatible changes that broke plotly in a few ways.
+Upstream PR: https://github.com/plotly/plotly.py/pull/5521
 
-- https://docs.pytest.org/en/latest/deprecations.html#py-path-local-arguments-for-hooks-replaced-with-pathlib-path
-  - Upstream PR: https://github.com/plotly/plotly.py/pull/5521
-- https://numpy.org/devdocs/release/2.4.0-notes.html#removed-interpolation-parameter-from-quantile-and-percentile-functions
-  - Upstream PR: https://github.com/plotly/plotly.py/pull/5505
-- https://numpy.org/devdocs/release/2.4.0-notes.html#removed-numpy-in1d
-  - Upstream PR: https://github.com/plotly/plotly.py/pull/5522
-
-Fixes https://github.com/NixOS/nixpkgs/issues/493605
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `python3{13,14}Packages.plotly`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://docs.pytest.org/en/latest/deprecations.html#py-path-local-arguments-for-hooks-replaced-with-pathlib-path
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493409
-base-commit: 68363855908c5e201f23369a762d7aa3c0ec7797
+ pkgs/development/python-modules/plotly/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index 9dd75f482830..ec0a17f33fe9 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -52,6 +52,14 @@ buildPythonPackage rec {
+     substituteInPlace pyproject.toml \
+       --replace-fail '"hatch", ' "" \
+       --replace-fail "jupyter_packaging~=0.10.0" jupyter_packaging
++
++    # `pytest_ignore_collect` takes only `collection_path` starting with
++    # pytest 9. Most of the paths referenced in `plotly/conftest.py`
++    # don't exist anymore and wouldn't be collected anyway, so we can just
++    # remove the file.
++    # https://docs.pytest.org/en/latest/deprecations.html#py-path-local-arguments-for-hooks-replaced-with-pathlib-path
++    # Upstream PR: https://github.com/plotly/plotly.py/pull/5521
++    rm plotly/conftest.py
+   '';
+ 
+   env.SKIP_NPM = true;
