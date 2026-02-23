@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] picoclaw: init at 0.2.0
-Date: Mon, 23 Feb 2026 12:12:47 +0000
-Message-ID: <492249.closed.1771848767@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 12:12:49 +0000
+Message-ID: <492249.reopened.1771848769@nixpkgs.nixlore.dev>
 In-Reply-To: <492249@nixpkgs.nixlore.dev>
 References: <492249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
