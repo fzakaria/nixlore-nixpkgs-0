@@ -1,36 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udev-gothic-nf: 2.1.0 -> 2.2.0
-Date: Mon, 23 Feb 2026 13:02:24 +0000
-Message-ID: <493311.patch.3e33785f73d1@nixpkgs.nixlore.dev>
-In-Reply-To: <493311@nixpkgs.nixlore.dev>
-References: <493311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ea: set meta.mainProgram
+Date: Mon, 23 Feb 2026 13:03:39 +0000
+Message-ID: <493312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493311/commits/3e33785f73d17182f1a0a2670102e454d9d879f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493312
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ud/udev-gothic-nf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+meta.mainProgram was missing for ea.
 
-diff --git a/pkgs/by-name/ud/udev-gothic-nf/package.nix b/pkgs/by-name/ud/udev-gothic-nf/package.nix
-index 0e38bbd0c145..cde9ed1084ea 100644
---- a/pkgs/by-name/ud/udev-gothic-nf/package.nix
-+++ b/pkgs/by-name/ud/udev-gothic-nf/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "udev-gothic-nf";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchzip {
-     url = "https://github.com/yuru7/udev-gothic/releases/download/v${version}/UDEVGothic_NF_v${version}.zip";
--    hash = "sha256-55SHOQD+6eJ2L3+95eofr18fp1nFeBKcZvZq8gfj7rA=";
-+    hash = "sha256-pX62FnoHTB6LmwI1wDHvjWsko82b8jOet3MzQrn/CXI=";
-   };
- 
-   installPhase = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493312
+base-commit: 6077527412d8618f4a30a121223687698fe6be25
