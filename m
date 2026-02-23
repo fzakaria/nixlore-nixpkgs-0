@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ugs: can't open visualizer
-Date: Mon, 23 Feb 2026 00:43:04 +0000
-Message-ID: <492065.c3942027179@nixpkgs.nixlore.dev>
-In-Reply-To: <492065@nixpkgs.nixlore.dev>
-References: <492065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 2026.01.0+392 -> 2026.01.1+403, change pname to lowercase
+Date: Mon, 23 Feb 2026 00:45:28 +0000
+Message-ID: <492275.merged.1771807528@nixpkgs.nixlore.dev>
+In-Reply-To: <492275@nixpkgs.nixlore.dev>
+References: <492275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492065#issuecomment-3942027179
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492275
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go right ahead! I'll be happy to review any PR you submit for this, just CC me.
+Merged into master as 8f1bb454b540af4e06c7d3df9a281dfbe169bc5a.
