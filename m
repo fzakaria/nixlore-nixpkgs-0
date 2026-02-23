@@ -1,48 +1,33 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <d.hauer.it@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hardware.enableAllHardware: add vmd driver for nvme
-Date: Mon, 23 Feb 2026 14:04:03 +0000
-Message-ID: <493334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hardware.enableAllHardware: add vmd driver for nvme
+Date: Mon, 23 Feb 2026 14:04:04 +0000
+Message-ID: <493334.patch.3d9b8e41588f@nixpkgs.nixlore.dev>
+In-Reply-To: <493334@nixpkgs.nixlore.dev>
+References: <493334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493334/commits/3d9b8e41588f466b76e0bd2c047aff0988c47073
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some laptops require the `vmd` (Volume Management Device) driver to be available in order to boot from nvme.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Some laptops require the `vmd` (Volume Management Device) driver to be
+available in order to boot from nvme.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493334
-base-commit: 295003733a0fcc2f2354a957ee673ef1600932f2
+ nixos/modules/hardware/all-hardware.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/hardware/all-hardware.nix b/nixos/modules/hardware/all-hardware.nix
+index 7e67cd7d43fe..f9a9031aac6d 100644
+--- a/nixos/modules/hardware/all-hardware.nix
++++ b/nixos/modules/hardware/all-hardware.nix
+@@ -87,6 +87,8 @@ in
+ 
+       # NVMe drives
+       "nvme"
++      # Volume Management Device driver needed for some notebook's nvme
++      "vmd"
+ 
+       # Firewire support.  Not tested.
+       "ohci1394"
