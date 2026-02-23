@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
-Date: Mon, 23 Feb 2026 18:37:44 +0000
-Message-ID: <493244.c3946586683@nixpkgs.nixlore.dev>
-In-Reply-To: <493244@nixpkgs.nixlore.dev>
-References: <493244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild-ng: rework env handling in process.run_wrapper
+Date: Mon, 23 Feb 2026 18:41:01 +0000
+Message-ID: <493085.c3946601416@nixpkgs.nixlore.dev>
+In-Reply-To: <493085@nixpkgs.nixlore.dev>
+References: <493085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#issuecomment-3946586683
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493085#issuecomment-3946601416
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd.network.networks.*.ipvlan` doesn't exist. I guess it wasn't mapped in NixOS.
-You should check out the implementation of the systemd-networkd module and add it.
+@ofborg build nixos-rebuild-ng nixos-rebuild-ng.tests
