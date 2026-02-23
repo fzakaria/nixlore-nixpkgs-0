@@ -1,173 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langgraph-{checkpoint,-checkpoint-mongodb}: update and fix from python update script
-Date: Mon, 23 Feb 2026 22:10:38 +0000
-Message-ID: <493459.c3947605758@nixpkgs.nixlore.dev>
-In-Reply-To: <493459@nixpkgs.nixlore.dev>
-References: <493459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpv: use sysconfdir /etc
+Date: Mon, 23 Feb 2026 22:10:52 +0000
+Message-ID: <493464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493459#issuecomment-3947605758
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493464
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+closes #397333
+supersedes #397410
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As of [mpv 0.41](https://github.com/mpv-player/mpv/commit/41f6a645068483470267271e1d09966ca3b9f413#diff-47f65c6ffc9837b14c82867d688ae7f7f0729173f6f9d92b29da3dee44ebdae2R97-R98) nothing is installed to `$out/etc` anymore and mpv can be configured to use config files in `/etc`.
 
-Command: `nixpkgs-review pr 493459`
-Commit: `0ddc821bcaed6265ff9bbf98f63f08c13483ba27`
+> * `encoding-profiles.conf` is no longer installed by default into the system configuration directory and is instead installed in the data directory
 
----
-### `aarch64-darwin`
+## Things done
 
-  :x: 6 packages failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 90 packages built:
-
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mlflow-server
-- mlflow-server.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-anthropic.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langchain.dist
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-postgres.dist
-- python314Packages.langgraph-checkpoint-sqlite
-- python314Packages.langgraph-checkpoint-sqlite.dist
-- python314Packages.langgraph-checkpoint.dist
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-cli.dist
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-prebuilt.dist
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-runtime-inmem.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.langgraph.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `aarch64-darwin`
-
-python313Packages.sagemaker-mlflow
-<pre>            &quot;max_iter&quot;: 1000,
-            &quot;multi_class&quot;: &quot;auto&quot;,
-            &quot;random_state&quot;: 8888,
-        }
-
-        # Train the model
-&gt;       lr = LogisticRegression(**params)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: LogisticRegression.__init__() got an unexpected keyword argument &#x27;multi_class&#x27;
-
-test/integration/utils/sklearn_utils.py:22: TypeError
-=============================== warnings summary ===============================
-test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry
-  /nix/store/nmqgw7i4xdbl61wh5lf5n8qflf0kwqyq-python3.13-mlflow-3.8.1/lib/python3.13/site-packages/mlflow/tracking/_tracking_service/utils.py:178: FutureWarning: The filesystem tracking backend (e.g., &#x27;./mlruns&#x27;) will be deprecated in February 2026. Consider transitioning to a database backend (e.g., &#x27;sqlite:///mlflow.db&#x27;) to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance. For migrating existing data, https://github.com/mlflow/mlflow-export-import can be used.
-    return FileStore(store_uri, store_uri)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry - TypeError: LogisticRegression.__init__() got an unexpected keyword argument...
-============ 1 failed, 49 passed, 14 deselected, 1 warning in 8.12s ============</pre>
-
-python314Packages.sagemaker-mlflow
-<pre>
-        # Train the model
-&gt;       lr = LogisticRegression(**params)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: LogisticRegression.__init__() got an unexpected keyword argument &#x27;multi_class&#x27;
-
-test/integration/utils/sklearn_utils.py:22: TypeError
-=============================== warnings summary ===============================
-test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry
-  /nix/store/s0377pys1m65wfqsx8a41sg8kq1wvfdd-python3.14-mlflow-3.8.1/lib/python3.14/site-packages/mlflow/tracking/_tracking_service/utils.py:178: FutureWarning: The filesystem tracking backend (e.g., &#x27;./mlruns&#x27;) will be deprecated in February 2026. Consider transitioning to a database backend (e.g., &#x27;sqlite:///mlflow.db&#x27;) to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance. For migrating existing data, https://github.com/mlflow/mlflow-export-import can be used.
-    return FileStore(store_uri, store_uri)
-
-test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry
-  /nix/store/s0377pys1m65wfqsx8a41sg8kq1wvfdd-python3.14-mlflow-3.8.1/lib/python3.14/site-packages/mlflow/utils/yaml_utils.py:43: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
-    with codecs.open(yaml_file_name, mode=&quot;w&quot;, encoding=ENCODING) as yaml_file:
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/integration/tests/test_model_registry.py::TestModelRegistry::test_model_registry - TypeError: LogisticRegression.__init__() got an unexpected keyword argument...
-=========== 1 failed, 49 passed, 14 deselected, 2 warnings in 29.38s ===========</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/493464
+base-commit: 443a16aecf6bd020a82c8f6ca1149d82f3d76df0
