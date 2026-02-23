@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unstableGitUpdater: pass --print-changes to update-source-version
-Date: Mon, 23 Feb 2026 21:42:45 +0000
-Message-ID: <490004.r3843683728@nixpkgs.nixlore.dev>
-In-Reply-To: <490004@nixpkgs.nixlore.dev>
-References: <490004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix UB causing SIGTRAP on aarch64-darwin MPS
+Date: Mon, 23 Feb 2026 22:23:24 +0000
+Message-ID: <489817.c3947674165@nixpkgs.nixlore.dev>
+In-Reply-To: <489817@nixpkgs.nixlore.dev>
+References: <489817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490004#pullrequestreview-3843683728
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489817#issuecomment-3947674165
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+I backported https://github.com/pytorch/pytorch/pull/175315 as part of https://github.com/NixOS/nixpkgs/pull/484881, so we should be able to close this one.
