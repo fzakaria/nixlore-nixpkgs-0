@@ -1,41 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 2.20.7 -> 2.20.8
-Date: Mon, 23 Feb 2026 00:21:14 +0000
-Message-ID: <493173.patch.364be5cb8483@nixpkgs.nixlore.dev>
-In-Reply-To: <493173@nixpkgs.nixlore.dev>
-References: <493173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] yt-dlp: 2026.02.04 -> 2026.02.21; python3Packages.yt-dlp-ejs: 0.4.0 -> 0.5.0
+Date: Mon, 23 Feb 2026 00:30:05 +0000
+Message-ID: <493174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493173/commits/364be5cb8483d89c7deef528773942c7f41bb8af
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paperless-ngx/paperless-ngx/compare/v2.20.7...v2.20.8
+Bot-based backport to `release-25.11`, triggered by a label in #492908.
 
-Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.20.8
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 7a32da6418a5..3e679a75f5e7 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -29,13 +29,13 @@
-   lndir,
- }:
- let
--  version = "2.20.7";
-+  version = "2.20.8";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${version}";
--    hash = "sha256-NVlV+iHtUx05EIuHx/WePRf558DH977oZ7C8iNW0QR4=";
-+    hash = "sha256-P+yZfCEdSDwThE48loJ234scTjfZ+wlgqO8Ecl503BI=";
-   };
- 
-   python = python3.override {
+GitHub: https://github.com/NixOS/nixpkgs/pull/493174
+base-commit: ed8628e33b4000d9d8d60a5d3a19976ffda7e20f
