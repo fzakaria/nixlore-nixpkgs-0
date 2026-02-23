@@ -1,125 +1,35 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coquelicot: now depending on OCaml
-Date: Mon, 23 Feb 2026 08:07:05 +0000
-Message-ID: <493238.patch.7fb12a53b8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <493238@nixpkgs.nixlore.dev>
-References: <493238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: additional CLI Flags, added license config
+Date: Mon, 23 Feb 2026 08:10:19 +0000
+Message-ID: <493135.c3943257492@nixpkgs.nixlore.dev>
+In-Reply-To: <493135@nixpkgs.nixlore.dev>
+References: <493135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493238/commits/7fb12a53b8f1b12cdff5e78478fed9f0f0abf640
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493135#issuecomment-3943257492
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/coquelicot/default.nix        | 96 ++++++++++---------
- 1 file changed, 53 insertions(+), 43 deletions(-)
-
-diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
-index 2d094c146263..a368c6dee480 100644
---- a/pkgs/development/coq-modules/coquelicot/default.nix
-+++ b/pkgs/development/coq-modules/coquelicot/default.nix
-@@ -8,49 +8,59 @@
-   version ? null,
- }:
- 
--mkCoqDerivation {
--  pname = "coquelicot";
--  owner = "coquelicot";
--  domain = "gitlab.inria.fr";
--  inherit version;
--  defaultVersion =
--    let
--      case = case: out: { inherit case out; };
--    in
--    with lib.versions;
--    lib.switch coq.coq-version [
--      (case (range "8.12" "9.1") "3.4.4")
--      (case (range "8.12" "9.1") "3.4.3")
--      (case (range "8.12" "8.20") "3.4.2")
--      (case (range "8.12" "8.18") "3.4.0")
--      (case (range "8.12" "8.17") "3.3.0")
--      (case (range "8.8" "8.16") "3.2.0")
--      (case (range "8.8" "8.13") "3.1.0")
--      (case (range "8.5" "8.9") "3.0.2")
--    ] null;
--  release."3.4.4".sha256 = "sha256-xuL1ZpAfiBvQwXGjS7aN2N7KqSZlw+ywB8HvL9/Bjqs=";
--  release."3.4.3".sha256 = "sha256-bzzAIENU2OYTtmdBU9Xw8zyBvz9vqTiqjWSm7RnXXRA=";
--  release."3.4.2".sha256 = "sha256-aBTF8ZKu67Rb3ryCqFyejUXf/65KgG8i5je/ZMFSrj4=";
--  release."3.4.1".sha256 = "sha256-REhvIBl3EaL8CQqI34Gn7Xjf9NhPI3nrUAO26pSLbm0=";
--  release."3.4.0".sha256 = "sha256-LIj2SwTvVBxSAO58VYCQix/uxQQe8ey6hqFOSh3PNcg=";
--  release."3.3.1".sha256 = "sha256-YCvd4aIt2BxLKBYSWzN7aqo0AuY7z8oADmKvybhYBQI=";
--  release."3.3.0".sha256 = "sha256-bh9qP/EhWrHpTe2GMGG3S2vgBSSK088mFfhAIGejVoU=";
--  release."3.2.0".sha256 = "07w7dbl8x7xxnbr2q39wrdh054gvi3daqjpdn1jm53crsl1fjxm4";
--  release."3.1.0".sha256 = "02i0djar13yk01hzaqprcldhhscn9843x9nf6x3jkv4wv1jwnx9f";
--  release."3.0.2".sha256 = "1rqfbbskgz7b1bcpva8wh3v3456sq2364y804f94sc8y5sij23nl";
--  releaseRev = v: "coquelicot-${v}";
-+let
-+  derivation = mkCoqDerivation {
-+    pname = "coquelicot";
-+    owner = "coquelicot";
-+    domain = "gitlab.inria.fr";
-+    inherit version;
-+    defaultVersion =
-+      let
-+        case = case: out: { inherit case out; };
-+      in
-+      with lib.versions;
-+      lib.switch coq.coq-version [
-+        (case (range "8.12" "9.1") "3.4.4")
-+        (case (range "8.12" "9.1") "3.4.3")
-+        (case (range "8.12" "8.20") "3.4.2")
-+        (case (range "8.12" "8.18") "3.4.0")
-+        (case (range "8.12" "8.17") "3.3.0")
-+        (case (range "8.8" "8.16") "3.2.0")
-+        (case (range "8.8" "8.13") "3.1.0")
-+        (case (range "8.5" "8.9") "3.0.2")
-+      ] null;
-+    release."3.4.4".sha256 = "sha256-xuL1ZpAfiBvQwXGjS7aN2N7KqSZlw+ywB8HvL9/Bjqs=";
-+    release."3.4.3".sha256 = "sha256-bzzAIENU2OYTtmdBU9Xw8zyBvz9vqTiqjWSm7RnXXRA=";
-+    release."3.4.2".sha256 = "sha256-aBTF8ZKu67Rb3ryCqFyejUXf/65KgG8i5je/ZMFSrj4=";
-+    release."3.4.1".sha256 = "sha256-REhvIBl3EaL8CQqI34Gn7Xjf9NhPI3nrUAO26pSLbm0=";
-+    release."3.4.0".sha256 = "sha256-LIj2SwTvVBxSAO58VYCQix/uxQQe8ey6hqFOSh3PNcg=";
-+    release."3.3.1".sha256 = "sha256-YCvd4aIt2BxLKBYSWzN7aqo0AuY7z8oADmKvybhYBQI=";
-+    release."3.3.0".sha256 = "sha256-bh9qP/EhWrHpTe2GMGG3S2vgBSSK088mFfhAIGejVoU=";
-+    release."3.2.0".sha256 = "07w7dbl8x7xxnbr2q39wrdh054gvi3daqjpdn1jm53crsl1fjxm4";
-+    release."3.1.0".sha256 = "02i0djar13yk01hzaqprcldhhscn9843x9nf6x3jkv4wv1jwnx9f";
-+    release."3.0.2".sha256 = "1rqfbbskgz7b1bcpva8wh3v3456sq2364y804f94sc8y5sij23nl";
-+    releaseRev = v: "coquelicot-${v}";
- 
--  nativeBuildInputs = [ autoconf ];
--  propagatedBuildInputs = [
--    stdlib
--    mathcomp-boot
--  ];
--  useMelquiondRemake.logpath = "Coquelicot";
-+    nativeBuildInputs = [ autoconf ];
-+    propagatedBuildInputs = [
-+      stdlib
-+      mathcomp-boot
-+    ];
-+    useMelquiondRemake.logpath = "Coquelicot";
- 
--  meta = {
--    homepage = "http://coquelicot.saclay.inria.fr/";
--    description = "Coq library for Reals";
--    license = lib.licenses.lgpl3;
--    maintainers = [ lib.maintainers.vbgl ];
-+    meta = {
-+      homepage = "http://coquelicot.saclay.inria.fr/";
-+      description = "Coq library for Reals";
-+      license = lib.licenses.lgpl3;
-+      maintainers = [ lib.maintainers.vbgl ];
-+    };
-   };
--}
-+  patched-derivation = derivation.overrideAttrs (
-+    o:
-+    lib.optionalAttrs (o.version != null && (o.version == "dev" || lib.versions.isGt "3.4.4" o.version))
-+      {
-+        nativeBuildInputs = o.nativeBuildInputs ++ [ coq.ocamlPackages.ocaml ];
-+      }
-+  );
-+in
-+patched-derivation
+Where are these flags from?
+running `burpsuite --help` returns 
+```text
+Usage:
+--help                            Print this message
+--version                         Print version details
+--disable-extensions              Prevent loading of extensions on startup
+--diagnostics                     Print diagnostic information
+--use-defaults                    Start with default settings
+--collaborator-server             Run in Collaborator server mode
+--collaborator-config             Specify Collaborator server configuration file; defaults to collaborator.config
+--data-dir                        Specify data directory
+--project-file                    Open the specified project file; this will be created as a new project if the file does not exist
+--developer-extension-class-name  Fully qualified name of locally-developed extension class; extension will be loaded from the classpath
+--config-file                     Load the specified project configuration file(s); this option may be repeated to load multiple files
+--user-config-file                Load the specified user configuration file(s); this option may be repeated to load multiple files
+--auto-repair                     Automatically repair a corrupted project file specified by the --project-file option
+--unpause-spider-and-scanner      Do not pause the Spider and Scanner when opening an existing project
+--disable-auto-update             Suppress auto update behavior
+```
+the only relavnet flag is `--disable-auto-update`
