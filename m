@@ -1,36 +1,34 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "yamlscript: 0.2.8 -> 0.2.9"
-Date: Mon, 23 Feb 2026 20:54:38 +0000
-Message-ID: <493441.patch.88f415c34e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <493441@nixpkgs.nixlore.dev>
-References: <493441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.picosvg: disable failing tests
+Date: Mon, 23 Feb 2026 20:55:35 +0000
+Message-ID: <493391.c3947288488@nixpkgs.nixlore.dev>
+In-Reply-To: <493391@nixpkgs.nixlore.dev>
+References: <493391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493441/commits/88f415c34e2a774fd753495f19fe9962bec23d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493391#issuecomment-3947288488
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ya/yamlscript/package.nix b/pkgs/by-name/ya/yamlscript/package.nix
-index bd4df58d6396..edd2c83b2d39 100644
---- a/pkgs/by-name/ya/yamlscript/package.nix
-+++ b/pkgs/by-name/ya/yamlscript/package.nix
-@@ -6,11 +6,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "yamlscript";
--  version = "0.2.9";
-+  version = "0.2.8";
- 
-   src = fetchurl {
-     url = "https://github.com/yaml/yamlscript/releases/download/${finalAttrs.version}/yamlscript.cli-${finalAttrs.version}-standalone.jar";
--    hash = "sha256-N3F2lZ81hcs2ul4AndSxSPic4hmeGAPXDS/K8iDihtw=";
-+    hash = "sha256-qA8j14xUWtg2988ahklawnRZl9u3pvogjjXXs8byE2g=";
-   };
- 
-   extraNativeImageBuildArgs = [
+  :white_check_mark: 16 packages built:
+
+- jetbrains-mono
+- nanoemoji (python313Packages.nanoemoji)
+- nanoemoji.dist (python313Packages.nanoemoji.dist)
+- openmoji-black
+- openmoji-color
+- pdftowrite
+- pdftowrite.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- python313Packages.picosvg
+- python313Packages.picosvg.dist
+- python314Packages.picosvg
+- python314Packages.picosvg.dist
+- serenityos-emoji-font
