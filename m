@@ -1,27 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] reaction: 2.2.1 -> 2.3.0; reaction-plugins: init
-Date: Mon, 23 Feb 2026 12:44:11 +0000
-Message-ID: <490062.rc2840676175@nixpkgs.nixlore.dev>
-In-Reply-To: <490062.rc2840535138@nixpkgs.nixlore.dev>
-References: <490062@nixpkgs.nixlore.dev> <490062.rc2840535138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] GNOME updates 2026-02-14
+Date: Mon, 23 Feb 2026 13:23:04 +0000
+Message-ID: <490335.c3944766892@nixpkgs.nixlore.dev>
+In-Reply-To: <490335@nixpkgs.nixlore.dev>
+References: <490335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490062#discussion_r2840676175
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490335#issuecomment-3944766892
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
-> @@ -40,13 +49,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +
->    cargoTestFlags = [
->      # Skip integration tests for the same reason
->      "--lib"
->    ];
->  
->    postInstall = ''
-> -    installBin $releaseDir/ip46tables $releaseDir/nft46
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, it is deprecated in the new release, https://framagit.org/ppom/reaction/-/releases/v2.3.0#ip46tables-and-nft46-removal
+https://discourse.nixos.org/t/gnome-release-strategy-for-nixos-stable/74887/4
