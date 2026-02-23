@@ -1,41 +1,17 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Metabase: Server-Side Template Injection via Notifications Endpoint Leads to RCE
-Date: Mon, 23 Feb 2026 10:15:47 +0000
-Message-ID: <493274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-fortran: 9.2.0 -> 9.2.1
+Date: Mon, 23 Feb 2026 10:18:03 +0000
+Message-ID: <493112.r3840175484@nixpkgs.nixlore.dev>
+In-Reply-To: <493112@nixpkgs.nixlore.dev>
+References: <493112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493274
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493112#pullrequestreview-3840175484
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27464](https://nvd.nist.gov/vuln/detail/CVE-2026-27464)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0298)
-- affected package maintainers: cc @thoughtpolice, @mmahut, @schneefux
+Approved.
 
-## Description
-
-Metabase is an open-source data analytics platform. In versions prior to 0.57.13 and versions 0.58.x through 0.58.6, authenticated users are able to retrieve sensitive information from a Metabase instance, including database access credentials. During testing, it was confirmed that a low-privileged user can extract sensitive information including database credentials, into the email body via template evaluation. This issue has been fixed in versions 0.57.13 and 0.58.7. To workaround this issue, users can disable notifications in their Metabase instance to disallow access to the vulnerable endpoints.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-
-Affected packages
-- `metabase` (0.56.10@nixos-25.11, 0.58.5@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/metabase/metabase/security/advisories/GHSA-vcj8-rcm8-gfj9
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/493274
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
