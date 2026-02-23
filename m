@@ -1,22 +1,27 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
-Date: Mon, 23 Feb 2026 15:22:01 +0000
-Message-ID: <493244.rc2841453232@nixpkgs.nixlore.dev>
-In-Reply-To: <493244.rc2841367407@nixpkgs.nixlore.dev>
-References: <493244@nixpkgs.nixlore.dev> <493244.rc2841367407@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 15:22:09 +0000
+Message-ID: <493244.rc2841453963@nixpkgs.nixlore.dev>
+In-Reply-To: <493244.rc2841370621@nixpkgs.nixlore.dev>
+References: <493244@nixpkgs.nixlore.dev> <493244.rc2841370621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#discussion_r2841453232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#discussion_r2841453963
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -191,6 +189,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
-> 
->  - `services.openssh` now supports generating host SSH keys by setting `services.openssh.generateHostKeys = true` while leaving `services.openssh.enable` disabled.  This is particularly useful for systems that have no need of an SSH daemon but want SSH host keys for other purposes such as using agenix or sops-nix.
-> 
-> +- IPVLAN interfaces can now be configured through the networking.ipvlans option in the networking module.
+> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+> @@ -1069,6 +1069,54 @@ in
+> [...]
+> +            interface = "enp2s0";
+> +            mode = "l2";
+> +            flags = "vepa";
+> +          };
+> +        }
+> +      '';
+> +      description = ''
+> +        This option allows you to define macvlan interfaces which should
 
 done
