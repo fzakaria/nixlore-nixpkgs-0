@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-02-11 -> 3.5.0-unstable-2026-02-21
-Date: Mon, 23 Feb 2026 22:51:39 +0000
-Message-ID: <493466.merged.1771887099@nixpkgs.nixlore.dev>
-In-Reply-To: <493466@nixpkgs.nixlore.dev>
-References: <493466@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Mon, 23 Feb 2026 22:53:22 +0000
+Message-ID: <493446.c3947791420@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493466
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3947791420
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e5e6928370a492063503c545a8f3147b0b4b8da.
+I think I stuffed up the "System metadata" section, now fixed. I am on 6.18.
+
+Will try that, thanks.
