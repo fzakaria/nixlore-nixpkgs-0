@@ -1,37 +1,28 @@
-From: "Alexander Nikolaev" <alexander.nikolaev@tii.ae>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sssd: don't pull compiler into result closure via debug info
-Date: Mon, 23 Feb 2026 11:44:48 +0000
-Message-ID: <493294.patch.e2eb3ac1c377@nixpkgs.nixlore.dev>
-In-Reply-To: <493294@nixpkgs.nixlore.dev>
-References: <493294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.128 -> 0.9.129
+Date: Mon, 23 Feb 2026 11:46:21 +0000
+Message-ID: <493169.c3944290700@nixpkgs.nixlore.dev>
+In-Reply-To: <493169@nixpkgs.nixlore.dev>
+References: <493169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493294/commits/e2eb3ac1c3778f77865b6b6b8dd3b2ee9c62d5dd
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493169#issuecomment-3944290700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Alexander Nikolaev <alexander.nikolaev@tii.ae>
----
- pkgs/os-specific/linux/sssd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@chrjabs wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index 0eba0aae426d..fa7ddbd97817 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -82,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs ./sbus_generate.sh.in
-   '';
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ];
-+  separateDebugInfo = true;
-+
-   # Something is looking for <libxml/foo.h> instead of <libxml2/libxml/foo.h>
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-DRENEWAL_PROG_PATH=\"${adcli}/bin/adcli\""
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: chrjabs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chrjabs is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
