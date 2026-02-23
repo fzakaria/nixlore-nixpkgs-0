@@ -1,58 +1,31 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: use wrapGAppsHook3 to prevent coredump
-Date: Mon, 23 Feb 2026 20:37:53 +0000
-Message-ID: <493436.patch.49770fc74509@nixpkgs.nixlore.dev>
-In-Reply-To: <493436@nixpkgs.nixlore.dev>
-References: <493436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: 2.4.0 -> 2.5.0
+Date: Mon, 23 Feb 2026 20:45:16 +0000
+Message-ID: <493430.c3947242051@nixpkgs.nixlore.dev>
+In-Reply-To: <493430@nixpkgs.nixlore.dev>
+References: <493430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493436/commits/49770fc745090fe9038822cbecc73e2b749f6194
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493430#issuecomment-3947242051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shotcut/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@JuliusFreudenberger wants to merge this PR.
 
-diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
-index 9e70831e4734..ae06094eee6c 100644
---- a/pkgs/by-name/sh/shotcut/package.nix
-+++ b/pkgs/by-name/sh/shotcut/package.nix
-@@ -15,6 +15,7 @@
-   cmake,
-   gitUpdater,
-   ffmpeg,
-+  wrapGAppsHook3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     cmake
-     qt6.wrapQtAppsHook
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
-@@ -60,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  dontWrapGApps = true;
-+
-   qtWrapperArgs = [
-     "--set FREI0R_PATH ${frei0r}/lib/frei0r-1"
-     "--set LADSPA_PATH ${ladspaPlugins}/lib/ladspa"
-@@ -68,6 +72,10 @@ stdenv.mkDerivation (finalAttrs: {
-     }"
-   ];
- 
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir $out/Applications $out/bin
-     mv $out/Shotcut.app $out/Applications/Shotcut.app
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JuliusFreudenberger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JuliusFreudenberger is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
