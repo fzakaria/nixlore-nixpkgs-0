@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] amneziawg-tools: 1.0.20250903 -> 1.0.20260223
-Date: Mon, 23 Feb 2026 15:08:25 +0000
-Message-ID: <493357.patch.30b50fc7281d@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] llmfit: 0.2.1 -> 0.4.3
+Date: Mon, 23 Feb 2026 15:08:26 +0000
+Message-ID: <493357.patch.352f95dd5b67@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/30b50fc7281ddb5832ef5431b9569520a5831a03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/352f95dd5b6733d22a4ad69dd8655df5c200093b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amneziawg-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ll/llmfit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/am/amneziawg-tools/package.nix b/pkgs/by-name/am/amneziawg-tools/package.nix
-index 93da3600ec40..37b4c39de878 100644
---- a/pkgs/by-name/am/amneziawg-tools/package.nix
-+++ b/pkgs/by-name/am/amneziawg-tools/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
+index 2d56fb8d4e80..d51304d8d8bb 100644
+--- a/pkgs/by-name/ll/llmfit/package.nix
++++ b/pkgs/by-name/ll/llmfit/package.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "amneziawg-tools";
--  version = "1.0.20250903";
-+  version = "1.0.20260223";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "llmfit";
+-  version = "0.2.1";
++  version = "0.4.3";
  
    src = fetchFromGitHub {
-     owner = "amnezia-vpn";
-     repo = "amneziawg-tools";
+     owner = "AlexsJones";
+     repo = "llmfit";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-a5o49hx0HwB0PwlY1orp3ZI5zb5mpzHoRIhv9OdGSbU=";
-+    hash = "sha256-pHmuxlrbTqjwRrB7BShdC4ENw3iVQRRLH+Z2w8x+KeE=";
+-    sha256 = "sha256-XmbxJlchBhXrAK8Yjn1dTBxrg+90B9/0HXgEhmZz6+4=";
++    sha256 = "sha256-m3JV7lF/YuxtPMsUvGNQd4VjLw4KFuBM5jQYjnC+2Hs=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/src";
+-  cargoHash = "sha256-VTFZ592eZZToj5MeC2mdpugMazWmqyO5VrKLJbweI/E=";
++  cargoHash = "sha256-Ue09DBvcqyvQDQ23yAUa6Fo56AWn5pxAl2XYiVLrUYI=";
+ 
+   meta = {
+     description = "Find what runs on your hardware";
