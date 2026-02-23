@@ -1,49 +1,59 @@
-From: "oenu" <oenu@users.noreply.github.com>
+From: "oenu" <51684443+oenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: 1.109.4 -> 1.109.5
-Date: Mon, 23 Feb 2026 16:20:08 +0000
-Message-ID: <493383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: 1.109.4 -> 1.109.5
+Date: Mon, 23 Feb 2026 16:20:09 +0000
+Message-ID: <493383.patch.3ea99380f1e2@nixpkgs.nixlore.dev>
+In-Reply-To: <493383@nixpkgs.nixlore.dev>
+References: <493383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493383/commits/3ea99380f1e2a13bd86fcf6b133328c0f4296cbb
 X-GitHub-Login: oenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vscode: 1.109.4 -> 1.109.5
-
-Changelog: https://code.visualstudio.com/updates/v1_109
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493383
-base-commit: 7220e8f0ec26749fbbf844b16c96f279b8db32c9
+ pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 58666db8fea9..02424724f631 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -36,20 +36,20 @@ let
+ 
+   hash =
+     {
+-      x86_64-linux = "sha256-6zmuYl34QMG3W5h/gCfiW9atK4CpdoQJvttw6y4sy9Q=";
+-      x86_64-darwin = "sha256-0TD+ez+/jc6nZEoZO3j467ouMbmnek6iQQ6SMo57oL0=";
+-      aarch64-linux = "sha256-Cz7mjcm0HcoRK5EA5xi9AHOxbiEOt9JL+Drfd6/tYBw=";
+-      aarch64-darwin = "sha256-8Rfjr8WShCwrJlJapkALNPubPVBpKGZRtHKtTi5Xslc=";
+-      armv7l-linux = "sha256-eUvAvFIP8/5KIIyZFD6VY6RBR97kus6PFb7Inxgh30A=";
++      x86_64-linux = "sha256-cBYBA8DdpQ9lGjfuJ6ZammSmk4c0zxoLzUnYNhK9sac=";
++      x86_64-darwin = "sha256-84PnRIUTfsf4T36GkgNaeaKAcz0Ul/BsP6Sd93G/F2g=";
++      aarch64-linux = "sha256-nncqNGnODOgu66jp7ok/spblLSl0iZ1lPJqrkSDncIA=";
++      aarch64-darwin = "sha256-ckwFJ4P2hCy7TTUS+peUNad00ydk4RnAthkggrbYzAQ=";
++      armv7l-linux = "sha256-I5Phy1eY+oYAVBklvtUldkYbmgJUYCBr7hAGIxnNTvA=";
+     }
+     .${system} or throwSystem;
+ 
+   # Please backport all compatible updates to the stable release.
+   # This is important for the extension ecosystem.
+-  version = "1.109.4";
++  version = "1.109.5";
+ 
+   # This is used for VS Code - Remote SSH test
+-  rev = "c3a26841a84f20dfe0850d0a5a9bd01da4f003ea";
++  rev = "072586267e68ece9a47aa43f8c108e0dcbf44622";
+ in
+ buildVscode {
+   pname = "vscode" + lib.optionalString isInsiders "-insiders";
+@@ -82,7 +82,7 @@ buildVscode {
+     src = fetchurl {
+       name = "vscode-server-${rev}.tar.gz";
+       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
+-      hash = "sha256-tv7BPcSnejWzURVB3/HpiyqjjeDxsn4dS/NTonsuEs4=";
++      hash = "sha256-E9Oruk0rwp1TcJ0QXwBoNMStJYmhzvXXkY0SA8bQv3Y=";
+     };
+     stdenv = stdenvNoCC;
+   };
