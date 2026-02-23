@@ -1,19 +1,17 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] GNOME updates 2026-01-24
-Date: Mon, 23 Feb 2026 13:16:42 +0000
-Message-ID: <488388.c3944734768@nixpkgs.nixlore.dev>
-In-Reply-To: <488388@nixpkgs.nixlore.dev>
-References: <488388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] systemd: drop most patches
+Date: Mon, 23 Feb 2026 13:25:02 +0000
+Message-ID: <488508.rc2840855363@nixpkgs.nixlore.dev>
+In-Reply-To: <488508.rc2837917283@nixpkgs.nixlore.dev>
+References: <488508@nixpkgs.nixlore.dev> <488508.rc2837917283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488388#issuecomment-3944734768
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2840855363
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the spam, finally got around to fixing up the commits to how they should be.
+> diff --git a/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch b/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
 
-So this is now ready for review, although afterwards the changes made in https://github.com/NixOS/nixpkgs/pull/490335 also need backporting and as said in my last comment: I do not know how to handle some of the commits in there.
-
-In any case, this PR here can, in my view, be merged now.
+Why should it? Other distros do not ship this patch (or another extra udev rule as far as I am aware) and support encrypted swap. E.g. Arch: https://wiki.archlinux.org/title/Dm-crypt/Swap_encryption
