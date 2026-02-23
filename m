@@ -1,34 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.picosvg: disable failing tests
-Date: Mon, 23 Feb 2026 16:49:01 +0000
-Message-ID: <493391.patch.33a4b4235dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <493391@nixpkgs.nixlore.dev>
-References: <493391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.picosvg: fix test failures
+Date: Mon, 23 Feb 2026 16:49:31 +0000
+Message-ID: <493376.c3945962505@nixpkgs.nixlore.dev>
+In-Reply-To: <493376@nixpkgs.nixlore.dev>
+References: <493376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493391/commits/33a4b4235dd0ba30a9054ff40e44456850ef27e4
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493376#issuecomment-3945962505
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/picosvg/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/picosvg/default.nix b/pkgs/development/python-modules/picosvg/default.nix
-index 0e6b4aabee6f..027789e401e3 100644
---- a/pkgs/development/python-modules/picosvg/default.nix
-+++ b/pkgs/development/python-modules/picosvg/default.nix
-@@ -34,6 +34,11 @@ buildPythonPackage rec {
-   # a few tests are failing on aarch64
-   doCheck = !stdenv.hostPlatform.isAarch64;
- 
-+  disabledTests = [
-+    # test fixtures need to be regenerated after skia-pathops update
-+    "test_topicosvg"
-+  ];
-+
-   meta = {
-     description = "Tool to simplify SVGs";
-     mainProgram = "picosvg";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493376`
+Commit: `4828cbeb1b8185b33044e599ee5d51c73750756c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- jetbrains-mono
+- nanoemoji (python313Packages.nanoemoji)
+- nanoemoji.dist (python313Packages.nanoemoji.dist)
+- openmoji-black
+- openmoji-color
+- pdftowrite
+- pdftowrite.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- python313Packages.picosvg
+- python313Packages.picosvg.dist
+- python314Packages.picosvg
+- python314Packages.picosvg.dist
+- serenityos-emoji-font
