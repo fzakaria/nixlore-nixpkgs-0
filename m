@@ -1,19 +1,28 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.18.0 -> 6.19.0
-Date: Mon, 23 Feb 2026 22:40:26 +0000
-Message-ID: <492683.c3947742351@nixpkgs.nixlore.dev>
-In-Reply-To: <492683@nixpkgs.nixlore.dev>
-References: <492683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiet: 6.4.1 -> 6.6.0
+Date: Mon, 23 Feb 2026 22:46:21 +0000
+Message-ID: <492620.c3947765892@nixpkgs.nixlore.dev>
+In-Reply-To: <492620@nixpkgs.nixlore.dev>
+References: <492620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492683#issuecomment-3947742351
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492620#issuecomment-3947765892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed the `musl` build fix upstream as https://lore.kernel.org/netdev/20260223223435.289652-1-slyich@gmail.com/T/#u
+@kashw2 wants to merge this PR.
 
-Added the announcement link to the commit and PR description.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
 
-Ready for review.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
