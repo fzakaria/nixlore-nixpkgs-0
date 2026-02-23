@@ -1,24 +1,27 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: fix darwin build
-Date: Mon, 23 Feb 2026 15:50:18 +0000
-Message-ID: <489725.rc2841610907@nixpkgs.nixlore.dev>
-In-Reply-To: <489725.rc2836811596@nixpkgs.nixlore.dev>
-References: <489725@nixpkgs.nixlore.dev> <489725.rc2836811596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
+Date: Mon, 23 Feb 2026 16:14:15 +0000
+Message-ID: <489829.rc2841737880@nixpkgs.nixlore.dev>
+In-Reply-To: <489829.rc2838583703@nixpkgs.nixlore.dev>
+References: <489829@nixpkgs.nixlore.dev> <489829.rc2838583703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489725#discussion_r2841610907
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2841737880
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -119,7 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
->        --dir \
->        -c.asarUnpack="**/*.node" \
->        -c.electronDist=${if stdenv.hostPlatform.isDarwin then "." else "electron-dist"} \
-> -      -c.electronVersion=${electron.version}
-> +      -c.electronVersion=${electron.version} \
-> +      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"} # disable code signing on macos, https://github.com/electron-userland/electron-builder/blob/77f977435c99247d5db395895618b150f5006e8f/docs/code-signing.md#how-to-disable-code-signing-during-the-build-process-on-macos
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -0,0 +1,282 @@
+> [...]
+> +      fi
+> +      ln -sf "$(realpath "$so_file")" ../sherpa-onnx/python/sherpa_onnx/lib/
+> +
+> +      : > ../sherpa-onnx/python/sherpa_onnx/lib/__init__.py
+> +    ''}
+> +
+> +    ctest --output-on-failure \
+> +      ${lib.optionalString pythonSupport "--exclude-regex 'test_fast_clustering_py'"}
 
-I graded it as a nit (although not explicitly, that is true), which is why I approved the PR with LGTM.
+Refactored to use `lib.cli.toCommandLineShellGNU` instead.
