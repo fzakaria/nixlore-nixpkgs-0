@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrepl: fix shown version
-Date: Mon, 23 Feb 2026 22:14:47 +0000
-Message-ID: <493463.merged.1771884887@nixpkgs.nixlore.dev>
-In-Reply-To: <493463@nixpkgs.nixlore.dev>
-References: <493463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 145.0.7632.109/110 -> 145.0.7632.116/117
+Date: Mon, 23 Feb 2026 22:16:38 +0000
+Message-ID: <493451.merged.1771884998@nixpkgs.nixlore.dev>
+In-Reply-To: <493451@nixpkgs.nixlore.dev>
+References: <493451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493463
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493451
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02803dfb2cc00df5a391858a93e429c6e144d288.
+Merged into master as e5b36bcd520d15006d26bade2f164ef183dddb9d.
