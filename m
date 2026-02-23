@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pioasm: fix `gcc-15` build
-Date: Mon, 23 Feb 2026 21:31:47 +0000
-Message-ID: <484529.c3947443078@nixpkgs.nixlore.dev>
-In-Reply-To: <484529@nixpkgs.nixlore.dev>
-References: <484529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainer: added ltpie123
+Date: Mon, 23 Feb 2026 22:26:09 +0000
+Message-ID: <484163.r3843843769@nixpkgs.nixlore.dev>
+In-Reply-To: <484163@nixpkgs.nixlore.dev>
+References: <484163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484529#issuecomment-3947443078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484163#pullrequestreview-3843843769
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6459
+Welcome to nixpkgs! Adding yourself to the maintainer list should be done once you adopt a package/module in the repository and should be done in the same PR. You don't need the entry to contribute otherwise.
