@@ -1,8 +1,8 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
-Date: Mon, 23 Feb 2026 11:02:44 +0000
-Message-ID: <493244.closed.1771844564@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 11:03:42 +0000
+Message-ID: <493244.reopened.1771844622@nixpkgs.nixlore.dev>
 In-Reply-To: <493244@nixpkgs.nixlore.dev>
 References: <493244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
