@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.codediff-nvim: 2.25.0 -> 2.33.0
-Date: Mon, 23 Feb 2026 20:31:46 +0000
-Message-ID: <493435.patch.8227be3234c0@nixpkgs.nixlore.dev>
-In-Reply-To: <493435@nixpkgs.nixlore.dev>
-References: <493435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: 2.4.0 -> 2.5.0
+Date: Mon, 23 Feb 2026 20:36:48 +0000
+Message-ID: <493430.c3947198699@nixpkgs.nixlore.dev>
+In-Reply-To: <493430@nixpkgs.nixlore.dev>
+References: <493430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493435/commits/8227be3234c0732e1fdf35abed0187274d3b62c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493430#issuecomment-3947198699
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/codediff-nvim/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
-index a0f1aa8ff3ca..a31e225650f8 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
-@@ -10,13 +10,13 @@
- }:
- vimUtils.buildVimPlugin rec {
-   pname = "codediff.nvim";
--  version = "2.25.0";
-+  version = "2.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "esmuellert";
-     repo = "codediff.nvim";
-     tag = "v${version}";
--    hash = "sha256-ofAmNyVlq2Ta4b2bdr1N2U658xXm+wEmIpg3z/X0QgI=";
-+    hash = "sha256-bgWalQ1S0kcKAHU1vCDEHdvswhDziz10HARk/0zMN+Y=";
-   };
- 
-   dependencies = [ vimPlugins.nui-nvim ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493430`
+Commit: [`1b73dedba6076e3cd2c5e3a08df0897c20286374`](https://github.com/NixOS/nixpkgs/commit/1b73dedba6076e3cd2c5e3a08df0897c20286374) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b73dedba6076e3cd2c5e3a08df0897c20286374..pull/493430/head))
+Merge: [`2d1c42d6d63f8fd57fd6b8177dc5a6089bf2174b`](https://github.com/NixOS/nixpkgs/commit/2d1c42d6d63f8fd57fd6b8177dc5a6089bf2174b)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/22323562031
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jd-diff-patch
