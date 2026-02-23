@@ -1,19 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefox_decrypt: 1.1.1 -> 1.1.3
-Date: Mon, 23 Feb 2026 15:45:19 +0000
-Message-ID: <493279.r3841868175@nixpkgs.nixlore.dev>
-In-Reply-To: <493279@nixpkgs.nixlore.dev>
-References: <493279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: let it find zed-editor
+Date: Mon, 23 Feb 2026 15:47:40 +0000
+Message-ID: <493253.c3945595031@nixpkgs.nixlore.dev>
+In-Reply-To: <493253@nixpkgs.nixlore.dev>
+References: <493253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493279#pullrequestreview-3841868175
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253#issuecomment-3945595031
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nothing to report. Looks great and @schnusch even added a full browser enabled test. Something we never managed to implement upstream. Wonders of nix/nixos.
-
-Reviewed-by: unode <unode@users.noreply.github.com>
+I wonder why zeds executable has a different name in nixpkgs?
