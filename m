@@ -1,46 +1,28 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.picosvg: fix test failures
-Date: Mon, 23 Feb 2026 15:52:56 +0000
-Message-ID: <493376.patch.4828cbeb1b81@nixpkgs.nixlore.dev>
-In-Reply-To: <493376@nixpkgs.nixlore.dev>
-References: <493376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-cmd: 0.31.0 -> 0.31.3
+Date: Mon, 23 Feb 2026 15:57:09 +0000
+Message-ID: <493326.c3945659041@nixpkgs.nixlore.dev>
+In-Reply-To: <493326@nixpkgs.nixlore.dev>
+References: <493326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493376/commits/4828cbeb1b8185b33044e599ee5d51c73750756c
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493326#issuecomment-3945659041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/picosvg/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+@Ramblurr wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/picosvg/default.nix b/pkgs/development/python-modules/picosvg/default.nix
-index 0e6b4aabee6f..0d4d98f8eae6 100644
---- a/pkgs/development/python-modules/picosvg/default.nix
-+++ b/pkgs/development/python-modules/picosvg/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   setuptools-scm,
-   absl-py,
-   lxml,
-@@ -21,6 +22,15 @@ buildPythonPackage rec {
-     hash = "sha256-ocdHF0kYnfllpvul32itu1QtlDrqVeq5sT8Ecb5V1yk=";
-   };
- 
-+  patches = [
-+    # Fix test failures with skia-pathops 0.9.x (m143)
-+    # https://github.com/googlefonts/picosvg/pull/331
-+    (fetchpatch {
-+      url = "https://github.com/googlefonts/picosvg/commit/885ee64b75f526e938eb76e09fab7d93e946a355.patch";
-+      hash = "sha256-fR3FfnEPHwSO1rMtmQEr1pyvByTx8T53FxSpuAKWIjw=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ setuptools-scm ];
- 
-   propagatedBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Ramblurr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Ramblurr is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
