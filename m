@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-mcp-server: 0.30.3 -> 0.31.0
-Date: Mon, 23 Feb 2026 09:40:14 +0000
-Message-ID: <493258.patch.e1996123c7a5@nixpkgs.nixlore.dev>
-In-Reply-To: <493258@nixpkgs.nixlore.dev>
-References: <493258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: let it find zed-editor
+Date: Mon, 23 Feb 2026 09:40:26 +0000
+Message-ID: <493253.rc2839875668@nixpkgs.nixlore.dev>
+In-Reply-To: <493253.rc2839858326@nixpkgs.nixlore.dev>
+References: <493253@nixpkgs.nixlore.dev> <493253.rc2839858326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493258/commits/e1996123c7a55f7a92c294f10e215d7c100f1f7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253#discussion_r2839875668
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-mcp-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -86,6 +87,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      substituteInPlace packages/script/src/index.ts \
+>        --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
+>                       'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
+> +
+> +    # HACK https://github.com/anomalyco/opencode/issues/14444
+> +    substituteInPlace packages/app/src/components/session/session-header.tsx \
+> +      --replace-fail  '{ id: "zed", label: "Zed", icon: "zed", openWith: "zed" },'
+> +                      '{ id: "zed", label: "Zed", icon: "zed", openWith: ${builtins.toJSON zed-editor.meta.mainProgram} },'
 
-diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
-index 588dcecb49a1..db67f8f410c0 100644
---- a/pkgs/by-name/gi/github-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/github-mcp-server/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "github-mcp-server";
--  version = "0.30.3";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "github-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RqTwii79h7Kk1bpJT1uGG2ODZE5DtROZZyMDKvH3jmo=";
-+    hash = "sha256-7vcDkN0q/bNr2dHQgM4YzmQjDjMyLLtkbdBjhmUM1/4=";
-   };
- 
--  vendorHash = "sha256-rv7mZQ2/j4R9s3p+Psq5E2I99zFtnieGc3eaMT3ykqQ=";
-+  vendorHash = "sha256-zxisK5o2zqeAkQEPKd1w8rFXoJsDB4VNEdD27uos250=";
- 
-   ldflags = [
-     "-s"
+Actually this makes zed-editor a non-optional dependency of opencode, so probably not a good idea.
