@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clorinde: 1.3.0 -> 1.3.1
-Date: Mon, 23 Feb 2026 15:09:46 +0000
-Message-ID: <493165.merged.1771859386@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 15:10:25 +0000
+Message-ID: <493165.c3945326767@nixpkgs.nixlore.dev>
 In-Reply-To: <493165@nixpkgs.nixlore.dev>
 References: <493165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493165
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493165#issuecomment-3945326767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de1839f814ba7eee5831a5c73eefe2465bb6e69f.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-493165-to-release-25.11 origin/release-25.11
+cd .worktree/backport-493165-to-release-25.11
+git switch --create backport-493165-to-release-25.11
+git cherry-pick -x 97519e0b8431f83263f7cef90d749246254fb798
+```
