@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-reader: 0-unstable-2026-02-11 -> 0-unstable-2026-02-17
-Date: Mon, 23 Feb 2026 13:50:40 +0000
-Message-ID: <493329.patch.0e3fcc9159ae@nixpkgs.nixlore.dev>
-In-Reply-To: <493329@nixpkgs.nixlore.dev>
-References: <493329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udev-gothic-nf: 2.1.0 -> 2.2.0
+Date: Mon, 23 Feb 2026 13:52:38 +0000
+Message-ID: <493311.c3944910070@nixpkgs.nixlore.dev>
+In-Reply-To: <493311@nixpkgs.nixlore.dev>
+References: <493311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493329/commits/0e3fcc9159aec177a7a2ada57a474a9ec26fc277
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493311#issuecomment-3944910070
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-index e048ede39226..081e46a10335 100644
---- a/pkgs/by-name/co/cosmic-reader/package.nix
-+++ b/pkgs/by-name/co/cosmic-reader/package.nix
-@@ -19,13 +19,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-reader";
--  version = "0-unstable-2026-02-11";
-+  version = "0-unstable-2026-02-17";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-reader";
--    rev = "3fbecec478a7988f218c16d54fb7470e5f50a83f";
--    hash = "sha256-Dg9XUWNz+sgh9QqhA3OwAffV7p9lh8FSuGs2aWnVWCw=";
-+    rev = "cbf4fa1e28ad807b60ad3555d250f0611a6a59fc";
-+    hash = "sha256-19Bp1EeMq1C1JP3xMfiFVDF8rqYJX4I2CzayJpqGxFM=";
-   };
- 
-   cargoHash = "sha256-p0dg5RNXkzbi+/RB5k+jr34RNOp+Irahj0BiFUddfnk=";
+@NixOS/nixpkgs-merge-bot merge
