@@ -1,45 +1,29 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fish-audio-sdk: init at 1.2.0
-Date: Mon, 23 Feb 2026 05:02:56 +0000
-Message-ID: <492690.c3942652168@nixpkgs.nixlore.dev>
-In-Reply-To: <492690@nixpkgs.nixlore.dev>
-References: <492690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutecosmic: init at 0.1-unstable-2026-01-21
+Date: Mon, 23 Feb 2026 05:05:21 +0000
+Message-ID: <493054.rc2839094119@nixpkgs.nixlore.dev>
+In-Reply-To: <493054.patch.cf5a0ed45c32@nixpkgs.nixlore.dev>
+References: <493054@nixpkgs.nixlore.dev> <493054.patch.cf5a0ed45c32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492690#issuecomment-3942652168
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493054#discussion_r2839094119
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cutecosmic/package.nix b/pkgs/by-name/cu/cutecosmic/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    qt6.qtbase
+> +    qt6.qtdeclarative
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DFETCHCONTENT_SOURCE_DIR_CORROSION=${self.passthru.sources.corrosion}"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 492690`
-Commit: [`31a71606afc9c6838d0333a438a2026e4a6f204f`](https://github.com/NixOS/nixpkgs/commit/31a71606afc9c6838d0333a438a2026e4a6f204f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31a71606afc9c6838d0333a438a2026e4a6f204f..pull/492690/head))
-Merge: [`86b01dd23116fc6cde2d610784c444c14f417ee8`](https://github.com/NixOS/nixpkgs/commit/86b01dd23116fc6cde2d610784c444c14f417ee8)
-
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22293485376
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.fish-audio-sdk
-- python313Packages.fish-audio-sdk.dist
-- python314Packages.fish-audio-sdk
-- python314Packages.fish-audio-sdk.dist
-- tests.home-assistant-component-tests.fish_audio
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.fish-audio-sdk
-- python313Packages.fish-audio-sdk.dist
-- python314Packages.fish-audio-sdk
-- python314Packages.fish-audio-sdk.dist
-- tests.home-assistant-component-tests.fish_audio
+```suggestion
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CORROSION" self.passthru.sources.corrosion)
+```
