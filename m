@@ -1,36 +1,46 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] haskellPackages.iserv-proxy: workaround runtime failure due to pseudo relocation
-Date: Mon, 23 Feb 2026 22:19:26 +0000
-Message-ID: <493468.patch.d0a1b36ceaa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] haskellPackages.network: fix crash when running inside Wine
+Date: Mon, 23 Feb 2026 22:19:27 +0000
+Message-ID: <493468.patch.2accbad1227c@nixpkgs.nixlore.dev>
 In-Reply-To: <493468@nixpkgs.nixlore.dev>
 References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/d0a1b36ceaa104d784feb1386a914710a28ed7cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/2accbad1227ce563b8d578ebb43cd8a3e0fb45f6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes error:
+  Network.Socket.setSockOpt:failed(Badprotocoloption(WSAENOPROTOOPT))
 ---
- pkgs/development/haskell-modules/configuration-windows.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../haskell-modules/configuration-windows.nix     | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-index 3dd93aa5c17f..f48cedf09555 100644
+index f48cedf09555..2072fb9fe1bb 100644
 --- a/pkgs/development/haskell-modules/configuration-windows.nix
 +++ b/pkgs/development/haskell-modules/configuration-windows.nix
-@@ -14,6 +14,13 @@ with haskellLib;
-     else
-       super.network;
+@@ -8,11 +8,16 @@ with haskellLib;
  
-+  # Workaround for
-+  #   Mingw-w64 runtime failure:
-+  #   32 bit pseudo relocation at 00000001400EB99E out of range, targeting 00006FFFFFEB8170, yielding the value 00006FFEBFDCC7CE.
-+  # Root cause seems to be undefined references to libffi as shown by linking errors if we instead use "-Wl,--disable-auto-import"
-+  # See https://github.com/rust-lang/rust/issues/132226#issuecomment-2445100058
-+  iserv-proxy = appendConfigureFlag "--ghc-option=-optl=-Wl,--disable-runtime-pseudo-reloc" super.iserv-proxy;
+ (self: super: {
+   # cabal2nix doesn't properly add dependencies conditional on os(windows)
+-  network =
+-    if pkgs.stdenv.hostPlatform.isWindows then
+-      addBuildDepends [ self.temporary ] super.network
+-    else
+-      super.network;
++  network = lib.pipe super.network [
++    (addBuildDepends [ self.temporary ])
 +
-   # Avoids a cycle by disabling use of the external interpreter for the packages that are dependencies of iserv-proxy.
-   # See configuration-nix.nix, where iserv-proxy and network are handled.
-   # On Windows, network depends on temporary (see above), which depends on random, which depends on splitmix.
++    # https://github.com/haskell/network/pull/605
++    (appendPatch (fetchpatch {
++      name = "dont-frag-wine.patch";
++      url = "https://github.com/haskell/network/commit/ecd94408696117d34d4c13031c30d18033504827.patch";
++      sha256 = "sha256-8LtAkBmgMMMIW6gPYDVuwYck/4fcOf08Hp2zLmsRW2w=";
++    }))
++  ];
+ 
+   # Workaround for
+   #   Mingw-w64 runtime failure:
