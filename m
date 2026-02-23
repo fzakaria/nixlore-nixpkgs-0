@@ -1,75 +1,73 @@
 From: "Lila Hummel" <lilahummel@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pynentry: init at 0.1.7
-Date: Mon, 23 Feb 2026 15:08:00 +0000
-Message-ID: <493357.patch.648be0eceff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] redlist: init at 0-unstable-2026-01-30
+Date: Mon, 23 Feb 2026 15:08:01 +0000
+Message-ID: <493357.patch.27acef2e4008@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/648be0eceff5679f508966e5a25badc7375bcd9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/27acef2e400893d6ea6c35d86fdfdc63ed03fbda
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pynentry/default.nix       | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pynentry/default.nix
+ pkgs/by-name/re/redlist/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/re/redlist/package.nix
 
-diff --git a/pkgs/development/python-modules/pynentry/default.nix b/pkgs/development/python-modules/pynentry/default.nix
+diff --git a/pkgs/by-name/re/redlist/package.nix b/pkgs/by-name/re/redlist/package.nix
 new file mode 100644
-index 000000000000..cea16b224ee5
+index 000000000000..4a81f6dea55d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pynentry/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/re/redlist/package.nix
+@@ -0,0 +1,48 @@
 +{
-+  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
-+  pinentry-curses,
-+  setuptools,
++  python3Packages,
 +}:
 +
-+buildPythonPackage {
-+  pname = "pynentry";
-+  version = "0.1.7";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "redlist";
++  version = "0-unstable-2026-01-30";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Laharah";
-+    repo = "pynentry";
-+    rev = "54a484b36b8ac16c0ae51fe436844d5a056ec3c9";
-+    hash = "sha256-bbuAI0IB3cTIfaCCrq0g93geRLUsxaahHWuU3bBtHII";
++    repo = "redlist";
++    rev = "3d465a12d79331eefde52351b441d8e0875f93e3";
++    hash = "sha256-eROvTs4WCVeXE2+4FICC9Rl5bjIkf0E5sYvqCaskXEw=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies =
++    with python3Packages;
++    [
++      aiohttp
++      beets
++      humanize
++      confuse
++      pynentry
++      deluge-client
++      cryptography
++    ]
++    ++ aiohttp.optional-dependencies.speedups;
 +
 +  postPatch = ''
-+    substituteInPlace pynentry.py \
-+      --replace-fail 'executable="pinentry"' 'executable="${lib.getExe pinentry-curses}"'
++    substituteInPlace setup.py \
++      --replace-fail '"pytest-runner"' ""
 +  '';
 +
-+  pythonImportsCheck = [ "pynentry" ];
-+
 +  meta = {
-+    description = "Wrapper for pinentry for python";
-+    homepage = "https://github.com/Laharah/pynentry";
++    description = "Convert Spotify playlists to local m3u's and fill the gaps";
++    mainProgram = "redlist";
++    homepage = "https://github.com/Laharah/redlist";
 +    license = with lib.licenses; [ mit ];
 +    maintainers = with lib.maintainers; [ lilahummel ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fb6a3121815c..c411ce73fe13 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14125,6 +14125,8 @@ self: super: with self; {
- 
-   pynello = callPackage ../development/python-modules/pynello { };
- 
-+  pynentry = callPackage ../development/python-modules/pynentry { };
-+
-   pynest2d = callPackage ../development/python-modules/pynest2d { };
- 
-   pynetbox = callPackage ../development/python-modules/pynetbox { };
++})
