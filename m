@@ -1,17 +1,16 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
-Date: Mon, 23 Feb 2026 18:31:54 +0000
-Message-ID: <493229.rc2842426771@nixpkgs.nixlore.dev>
-In-Reply-To: <493229.patch.5c562a3587bb@nixpkgs.nixlore.dev>
-References: <493229@nixpkgs.nixlore.dev> <493229.patch.5c562a3587bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
+Date: Mon, 23 Feb 2026 18:37:44 +0000
+Message-ID: <493244.c3946586683@nixpkgs.nixlore.dev>
+In-Reply-To: <493244@nixpkgs.nixlore.dev>
+References: <493244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#discussion_r2842426771
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#issuecomment-3946586683
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-
-Why did you not split `BuildAttr` into `module` and `by-attribute`, as I did in previous work, and included work for `nixos-install`?
+`systemd.network.networks.*.ipvlan` doesn't exist. I guess it wasn't mapped in NixOS.
+You should check out the implementation of the systemd-networkd module and add it.
