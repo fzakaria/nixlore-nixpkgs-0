@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 3.1.1 -> 3.1.3
-Date: Mon, 23 Feb 2026 22:41:23 +0000
-Message-ID: <493448.r3843902796@nixpkgs.nixlore.dev>
-In-Reply-To: <493448@nixpkgs.nixlore.dev>
-References: <493448@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Mon, 23 Feb 2026 22:42:29 +0000
+Message-ID: <493446.c3947751919@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493448#pullrequestreview-3843902796
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3947751919
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Will keep playing with this.
 
-Tested binaries, upstream changes look good.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+My guess is that I need to reboot now, after that those errors.
