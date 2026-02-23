@@ -1,42 +1,42 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] mullvad-browser: 15.0.6 -> 15.0.7
-Date: Mon, 23 Feb 2026 15:08:20 +0000
-Message-ID: <493357.patch.bf5c8083636f@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] playball: 3.2.0 -> 3.3.0
+Date: Mon, 23 Feb 2026 15:08:21 +0000
+Message-ID: <493357.patch.ae01eaaa133e@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/bf5c8083636f4c7de01d27ca7b035acc70a3a49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/ae01eaaa133e474be529071db4c39e8cba35adcc
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-15.0.7-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
-Firefox ESR: https://www.firefox.com/en-US/firefox/140.8.0/releasenotes/
 ---
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pl/playball/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 3dde60e4f0e6..70210525296e 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
+diff --git a/pkgs/by-name/pl/playball/package.nix b/pkgs/by-name/pl/playball/package.nix
+index 9b074d806476..8f13970682b6 100644
+--- a/pkgs/by-name/pl/playball/package.nix
++++ b/pkgs/by-name/pl/playball/package.nix
+@@ -6,16 +6,16 @@
  
--  version = "15.0.6";
-+  version = "15.0.7";
+ buildNpmPackage rec {
+   pname = "playball";
+-  version = "3.2.0";
++  version = "3.3.0";
  
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-7FqNvt6Uyl00sxiScDA4EhBT2a8BYStIxfzCOanWx7M=";
-+      hash = "sha256-Uj2H6ONVpn3EtzMNl8xqOAf6UeO6FGAKtyH9DKh976U=";
-     };
+   src = fetchFromGitHub {
+     owner = "paaatrick";
+     repo = "playball";
+     tag = "v${version}";
+-    hash = "sha256-xgAhzNWCLNmbrwaYAGmXMercoRgXWPjjV5dcnXunmeA=";
++    hash = "sha256-Kg1ooxtXwP2q9qa7uuzUtl2R8/jqG9wryaKWYnWXIjw=";
    };
+ 
+-  npmDepsHash = "sha256-s0JKBJnVYkeXOE62F6BZRKwd0Hg3IOuMai6rmKUi6TI=";
++  npmDepsHash = "sha256-waaC5AcsEWMOLyXSmMbRuRS5Ozq5ERrmONQZhP05Kes=";
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
  
