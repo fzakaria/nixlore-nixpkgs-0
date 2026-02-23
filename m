@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: 1.3.0 -> 1.3.1
-Date: Mon, 23 Feb 2026 15:10:25 +0000
-Message-ID: <493165.c3945326767@nixpkgs.nixlore.dev>
-In-Reply-To: <493165@nixpkgs.nixlore.dev>
-References: <493165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
+Date: Mon, 23 Feb 2026 15:22:01 +0000
+Message-ID: <493244.rc2841453232@nixpkgs.nixlore.dev>
+In-Reply-To: <493244.rc2841367407@nixpkgs.nixlore.dev>
+References: <493244@nixpkgs.nixlore.dev> <493244.rc2841367407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493165#issuecomment-3945326767
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#discussion_r2841453232
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -191,6 +189,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
+> 
+>  - `services.openssh` now supports generating host SSH keys by setting `services.openssh.generateHostKeys = true` while leaving `services.openssh.enable` disabled.  This is particularly useful for systems that have no need of an SSH daemon but want SSH host keys for other purposes such as using agenix or sops-nix.
+> 
+> +- IPVLAN interfaces can now be configured through the networking.ipvlans option in the networking module.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-493165-to-release-25.11 origin/release-25.11
-cd .worktree/backport-493165-to-release-25.11
-git switch --create backport-493165-to-release-25.11
-git cherry-pick -x 97519e0b8431f83263f7cef90d749246254fb798
-```
+done
