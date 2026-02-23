@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.128 -> 0.9.129
-Date: Mon, 23 Feb 2026 11:46:21 +0000
-Message-ID: <493169.c3944290700@nixpkgs.nixlore.dev>
-In-Reply-To: <493169@nixpkgs.nixlore.dev>
-References: <493169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.deal-solver: skip failing test
+Date: Mon, 23 Feb 2026 11:46:29 +0000
+Message-ID: <493255.r3840610423@nixpkgs.nixlore.dev>
+In-Reply-To: <493255@nixpkgs.nixlore.dev>
+References: <493255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493169#issuecomment-3944290700
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493255#pullrequestreview-3840610423
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chrjabs wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: chrjabs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chrjabs is a maintainer of all touched packages.
+LGTM
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: gador <gador@users.noreply.github.com>
