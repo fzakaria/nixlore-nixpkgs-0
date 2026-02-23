@@ -1,71 +1,83 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] haskellPackages.{cabal-add,fourmolu}: don't unnecessarily add prog to PATH
-Date: Mon, 23 Feb 2026 22:20:45 +0000
-Message-ID: <493468.patch.eb4dcd05a562@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] haskell.compiler.ghc912: 9.12.2 -> 9.12.3
+Date: Mon, 23 Feb 2026 22:20:46 +0000
+Message-ID: <493468.patch.5e74d3ca0ed9@nixpkgs.nixlore.dev>
 In-Reply-To: <493468@nixpkgs.nixlore.dev>
 References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/eb4dcd05a562702824d87a671d255ad917d1caa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/5e74d3ca0ed98be26146f7e13e12a4eac4c7312e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cabal-add and fourmolu (ab)use build-tool-depends in order to have the
-package's executable in PATH during test suite _execution_. This feature
-was introduced in Cabal 3.14, so we can stop modifying PATH for GHC >=
-9.12.
+After #490755, the problematic regression has been patched, so we can actually
+update. After the fixes for fourmolu and cabal-add, HLS can also be built with
+GHC 9.12.3.
 ---
- .../haskell-modules/configuration-nix.nix     | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ pkgs/top-level/haskell-packages.nix | 2 +-
+ pkgs/top-level/release-haskell.nix  | 6 ------
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cb6cd01b488b..faf97a886547 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -56,10 +56,18 @@ builtins.intersectAttrs super {
-   ### HASKELL-LANGUAGE-SERVER SECTION ###
-   #######################################
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 949915974dd0..b64005040f85 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -66,7 +66,7 @@ let
+     ghc96 = sets.ghc967;
+     ghc98 = sets.ghc984;
+     ghc910 = sets.ghc9103;
+-    ghc912 = sets.ghc9122;
++    ghc912 = sets.ghc9123;
+     ghc914 = sets.ghc9141;
+   };
+ in
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 54037b97aa98..a92414094165 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -67,7 +67,6 @@ let
+     ghc967
+     ghc984
+     ghc9103
+-    ghc9122 # TODO(@sternenseemann): drop
+     ghc9123
+   ];
  
--  cabal-add = overrideCabal (drv: {
--    # tests depend on executable
--    preCheck = ''export PATH="$PWD/dist/build/cabal-add:$PATH"'';
--  }) super.cabal-add;
-+  cabal-add =
-+    # Can't find executable without https://github.com/haskell/cabal/pull/9912
-+    if lib.versionOlder self.ghc.version "9.12" then
-+      overrideCabal (drv: {
-+        # tests depend on executable
-+        preCheck = ''
-+          ${drv.preCheck or ""}
-+          export PATH="$PWD/dist/build/cabal-add:$PATH"
-+        '';
-+      }) super.cabal-add
-+    else
-+      super.cabal-add;
- 
-   haskell-language-server = overrideCabal (drv: {
-     # starting with 1.6.1.1 haskell-language-server wants to be linked dynamically
-@@ -1817,11 +1825,16 @@ builtins.intersectAttrs super {
-   inherit
-     (
-       let
--        fourmoluTestFix = overrideCabal (drv: {
--          preCheck = drv.preCheck or "" + ''
--            export PATH="$PWD/dist/build/fourmolu:$PATH"
--          '';
--        });
-+        fourmoluTestFix =
-+          # Can't find executable without https://github.com/haskell/cabal/pull/9912
-+          if lib.versionOlder self.ghc.version "9.12" then
-+            overrideCabal (drv: {
-+              preCheck = drv.preCheck or "" + ''
-+                export PATH="$PWD/dist/build/fourmolu:$PATH"
-+              '';
-+            })
-+          else
-+            lib.id;
-       in
-       builtins.mapAttrs (_: fourmoluTestFix) super
-     )
+@@ -526,7 +525,6 @@ let
+       ] released;
+       Cabal_3_10_3_0 = lib.subtractLists [
+         # time < 1.13 conflicts with time == 1.14.*
+-        compilerNames.ghc9122
+         compilerNames.ghc9123
+       ] released;
+       Cabal_3_12_1_0 = released;
+@@ -538,7 +536,6 @@ let
+       haskell-language-server = released;
+       hoogle = released;
+       hlint = lib.subtractLists [
+-        compilerNames.ghc9122
+         compilerNames.ghc9123
+       ] released;
+       hpack = released;
+@@ -551,11 +548,9 @@ let
+       ghc-lib-parser = released;
+       ghc-lib-parser-ex = released;
+       ghc-source-gen = lib.subtractLists [
+-        compilerNames.ghc9122
+         compilerNames.ghc9123
+       ] released;
+       ghc-tags = lib.subtractLists [
+-        compilerNames.ghc9122
+         compilerNames.ghc9123
+       ] released;
+       hashable = released;
+@@ -566,7 +561,6 @@ let
+         compilerNames.ghc967
+       ];
+       weeder = lib.subtractLists [
+-        compilerNames.ghc9122
+         compilerNames.ghc9123
+       ] released;
+     })
