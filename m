@@ -1,23 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
-Date: Mon, 23 Feb 2026 09:09:29 +0000
-Message-ID: <429189.r3839827547@nixpkgs.nixlore.dev>
-In-Reply-To: <429189@nixpkgs.nixlore.dev>
-References: <429189@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xandikos:_optionally_depend_on_python-systemd_t?= =?utf-8?q?o_support_socket_activ=E2=80=A6?=
+Date: Mon, 23 Feb 2026 23:02:10 +0000
+Message-ID: <429187.c3947825212@nixpkgs.nixlore.dev>
+In-Reply-To: <429187@nixpkgs.nixlore.dev>
+References: <429187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#pullrequestreview-3839827547
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429187#issuecomment-3947825212
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eureka-cpu I'm planning to working on this, and I'm not aware of any other efforts.
-
-### Self-review
-
-Not quite the right approach in terms of `nixosTest`-class options, see accompanying review comment. Alternative option to `nodes` would do the job best for now, so more like how the containers work does it.
-
-### MacOS
-
-Requires significant rework to work well with aarch64-based VMs, as emilazy kindly explained earlier, in https://github.com/NixOS/nixpkgs/pull/429189#pullrequestreview-3069755619.
+There already exists an ancient PR of mine that changes `services.xandikos` to socket activation: <https://github.com/NixOS/nixpkgs/pull/253634>
