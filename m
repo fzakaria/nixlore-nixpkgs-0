@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiet: 6.4.1 -> 6.6.0
-Date: Mon, 23 Feb 2026 20:55:42 +0000
-Message-ID: <492620.c3947289022@nixpkgs.nixlore.dev>
-In-Reply-To: <492620@nixpkgs.nixlore.dev>
-References: <492620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 6.18.0 -> 6.19.0
+Date: Mon, 23 Feb 2026 21:10:30 +0000
+Message-ID: <492683.c3947352240@nixpkgs.nixlore.dev>
+In-Reply-To: <492683@nixpkgs.nixlore.dev>
+References: <492683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492620#issuecomment-3947289022
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492683#issuecomment-3947352240
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Oh, good catch of noticing `musl` build failures. Switching to draft until it's fixed.
