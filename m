@@ -1,55 +1,66 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] lomiri: Fix builds after staging-next merge
-Date: Mon, 23 Feb 2026 21:51:43 +0000
-Message-ID: <493457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] mir_2_15: Fix build with Boost 1.89
+Date: Mon, 23 Feb 2026 21:51:44 +0000
+Message-ID: <493457.patch.e81c7debf2bb@nixpkgs.nixlore.dev>
+In-Reply-To: <493457@nixpkgs.nixlore.dev>
+References: <493457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493457/commits/e81c7debf2bbadc30fe9e5400826e7abb04d801b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Boost 1.89 compatibility fixes (#485826)
-- `lomiri.lomiri-telephony-service` fails, libnotify 0.8.8 throws an assertion error in tests:
-  ```
-  lomiri-telephony-service> libnotify:ERROR:../libnotify/notify.c:53:_notify_check_spec_version: assertion failed: (_spec_version_major > 0)
-  lomiri-telephony-service> lomiri-telephony-service-approver: Bail out! libnotify:ERROR:../libnotify/notify.c:53:_notify_check_spec_version: assertion failed: (_spec_version_major > 0)
-  lomiri-telephony-service> lomiri-telephony-service-approver: Exited with status 134
-  ```
-  Reported to lomiri-telephony-service upstream, hope that this isn't a serious failure…
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493457
-base-commit: 2d2a3ff32c216e3f85934fb9a61b6687828d3493
+ pkgs/servers/mir/common.nix  |  8 ++++++++
+ pkgs/servers/mir/default.nix | 17 +++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
+index fa19b6d35f01..b9e7c4e3a3f6 100644
+--- a/pkgs/servers/mir/common.nix
++++ b/pkgs/servers/mir/common.nix
+@@ -96,6 +96,14 @@ stdenv.mkDerivation (
+       substituteInPlace src/platform/graphics/CMakeLists.txt \
+         --replace-fail "/usr/include/drm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h" \
+         --replace-fail "/usr/include/libdrm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h"
++    ''
++    # Boost.System was deprecated & dropped
++    + lib.optionalString (lib.strings.versionOlder version "2.23.0") ''
++      substituteInPlace \
++        tests/CMakeLists.txt \
++        tests/unit-tests/CMakeLists.txt \
++        tests/mir_test_framework/CMakeLists.txt \
++        --replace-fail 'Boost::system' ""
+     '';
+ 
+     strictDeps = true;
+diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
+index 4671f0ddca2c..86e5c791a886 100644
+--- a/pkgs/servers/mir/default.nix
++++ b/pkgs/servers/mir/default.nix
+@@ -110,6 +110,23 @@ in
+         ];
+         hash = "sha256-gzLVQW9Z6y+s2D7pKtp0ondQrjkzZ5iUYhGDPqFXD5M=";
+       })
++
++      # Drop deprecated & removed Boost.System
++      # Remove when version > 2.22.2
++      (fetchpatch {
++        name = "0301-mir-Disable-boost_system.patch";
++        url = "https://github.com/canonical/mir/commit/0261aa6ce700311ee2b8723294451cdade1bc219.patch";
++        excludes = [
++          # hunk errors
++          "tests/CMakeLists.txt"
++          "tests/mir_test_framework/CMakeLists.txt"
++          "tests/unit-tests/CMakeLists.txt"
++
++          # doesn't exist
++          "tests/window_management_tests/CMakeLists.txt"
++        ];
++        hash = "sha256-UqClQFHzA1th2P7NH67dMJtncw8n/ey9RlPD5Z3VPk0=";
++      })
+     ];
+   };
+ }
