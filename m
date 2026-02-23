@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gelly: 0.18.1 -> 0.18.2
-Date: Mon, 23 Feb 2026 16:01:02 +0000
-Message-ID: <493155.r3841968572@nixpkgs.nixlore.dev>
-In-Reply-To: <493155@nixpkgs.nixlore.dev>
-References: <493155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdav: 5.11.0 -> 5.11.1
+Date: Mon, 23 Feb 2026 16:01:38 +0000
+Message-ID: <493161.r3841972375@nixpkgs.nixlore.dev>
+In-Reply-To: <493161@nixpkgs.nixlore.dev>
+References: <493161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493155#pullrequestreview-3841968572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493161#pullrequestreview-3841972375
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
