@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.spectacle: remove useless parentheses
-Date: Mon, 23 Feb 2026 05:01:21 +0000
-Message-ID: <491386.c3942648677@nixpkgs.nixlore.dev>
-In-Reply-To: <491386@nixpkgs.nixlore.dev>
-References: <491386@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cuda_compat
+Date: Mon, 23 Feb 2026 06:59:02 +0000
+Message-ID: <491419.c3943025649@nixpkgs.nixlore.dev>
+In-Reply-To: <491419@nixpkgs.nixlore.dev>
+References: <491419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491386#issuecomment-3942648677
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491419#issuecomment-3943025649
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure ein Detail how the merging works from the top of my head but it could be that either one ends up in PATH but programs using it directly in maybe a wrapper would be using the default one.
+That worked! But why is this option required?
+```nix
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            config.allowUnsupportedSystem = false;
+          };
+```
+
+Typically you wouldn't want to allow an unsupported system, right? This is the only change I made.
