@@ -1,29 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
-Date: Mon, 23 Feb 2026 15:06:13 +0000
-Message-ID: <493244.rc2841370621@nixpkgs.nixlore.dev>
-In-Reply-To: <493244.patch.40b42e9f70f8@nixpkgs.nixlore.dev>
-References: <493244@nixpkgs.nixlore.dev> <493244.patch.40b42e9f70f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: 1.3.0 -> 1.3.1
+Date: Mon, 23 Feb 2026 15:09:46 +0000
+Message-ID: <493165.merged.1771859386@nixpkgs.nixlore.dev>
+In-Reply-To: <493165@nixpkgs.nixlore.dev>
+References: <493165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#discussion_r2841370621
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493165
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1069,6 +1069,54 @@ in
-> [...]
-> +            interface = "enp2s0";
-> +            mode = "l2";
-> +            flags = "vepa";
-> +          };
-> +        }
-> +      '';
-> +      description = ''
-> +        This option allows you to define macvlan interfaces which should
-
-```suggestion
-        This option allows you to define IPVLAN interfaces which should
-```
+Merged into master as de1839f814ba7eee5831a5c73eefe2465bb6e69f.
