@@ -1,41 +1,52 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teleport_17: 17.7.16 -> 17.7.19
-Date: Mon, 23 Feb 2026 20:04:38 +0000
-Message-ID: <493432.patch.49dac3596c65@nixpkgs.nixlore.dev>
-In-Reply-To: <493432@nixpkgs.nixlore.dev>
-References: <493432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easyeffects: fix wrapper for non-gnome environments
+Date: Mon, 23 Feb 2026 20:07:56 +0000
+Message-ID: <493433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493432/commits/49dac3596c65b46354fae2fabea47f59df182e84
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493433
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/gravitational/teleport/releases/tag/v17.7.18 https://github.com/gravitational/teleport/releases/tag/v17.7.19
-Diff: https://github.com/gravitational/teleport/compare/v17.7.16...v17.7.19
----
- pkgs/by-name/te/teleport_17/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Without `wrapGAppsHook3`, opening a file dialog (e.g. Equalizer -> Import APO) results in a coredump:
+> (easyeffects:31314): GLib-GIO-ERROR **: 23:06:24.726: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+zsh: trace trap (core dumped)
 
-diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
-index f7b43dc6ef11..16967f5c6fc6 100644
---- a/pkgs/by-name/te/teleport_17/package.nix
-+++ b/pkgs/by-name/te/teleport_17/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- buildTeleport {
--  version = "17.7.16";
--  hash = "sha256-xO1L4MRGf9OF+wm/9P5IccltO+zvijM8vP5JQwmqLSQ=";
--  vendorHash = "sha256-BhQOvjSe8URmKWxKPemn/klgLoBFKfWXCYMp82QzaOE=";
--  cargoHash = "sha256-EnIdf/3idwoQGJd6edQtWaXzVC1Gkwf8X2w2Zq80KGA=";
--  pnpmHash = "sha256-0BOnrrzX33UncHPM6vc8UWP5GoU7xCDV9FGqBLVYTtM=";
-+  version = "17.7.19";
-+  hash = "sha256-2bQEW3HllZvMofumLSgvZvWqrlRV6fK9uB3QTJD6x3w=";
-+  vendorHash = "sha256-GUnX3TnHjZyqNsIDIy5Du6jRURWnYBsNb2zWEGl1tzQ=";
-+  cargoHash = "sha256-opLo7UmZzxrVxYZOwn4v4G5lhHFp5GrdOZe7uIb97q0=";
-+  pnpmHash = "sha256-mcv9Paybeu9RnNfzj1v0043UX2WhfgMpmWjVxQX7Fzc=";
- 
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
-   inherit buildGoModule withRdpClient extPatches;
+on non-gnome environments. See #456998 for the same problem.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493433
+base-commit: 729483b092cb545579e86d900e7b204ac641b5e9
