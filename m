@@ -1,29 +1,48 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ea: set meta.mainProgram
-Date: Mon, 23 Feb 2026 13:03:40 +0000
-Message-ID: <493312.patch.f7216349aeed@nixpkgs.nixlore.dev>
-In-Reply-To: <493312@nixpkgs.nixlore.dev>
-References: <493312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paisa: mark broken on darwin
+Date: Mon, 23 Feb 2026 13:05:35 +0000
+Message-ID: <493313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493312/commits/f7216349aeedbc75d4d53001a20a610cc3174538
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493313
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/ea/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
 
-diff --git a/pkgs/by-name/ea/ea/package.nix b/pkgs/by-name/ea/ea/package.nix
-index a6f0fea7d4d7..107c19da4cc9 100644
---- a/pkgs/by-name/ea/ea/package.nix
-+++ b/pkgs/by-name/ea/ea/package.nix
-@@ -45,5 +45,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/dduan/ea";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ deejayem ];
-+    mainProgram = "ea";
-   };
- })
+Marked package paisa as broken on darwin. Due to upgrades to the macOS clang compiler it is currently impossible to build native packages required for paisa on recent macOS installations. For more info see #486506
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493313
+base-commit: 8fac7367b034a93bc82f3f73469b83551fa788bd
