@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertux{,kart}: rename from superTux{,Kart}
-Date: Sun, 22 Feb 2026 23:18:16 +0000
-Message-ID: <489652.merged.1771802296@nixpkgs.nixlore.dev>
-In-Reply-To: <489652@nixpkgs.nixlore.dev>
-References: <489652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] positron-bin: 2026.01.0-147 -> 2026.02.0-139
+Date: Mon, 23 Feb 2026 00:10:29 +0000
+Message-ID: <489757.c3941967641@nixpkgs.nixlore.dev>
+In-Reply-To: <489757@nixpkgs.nixlore.dev>
+References: <489757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489652
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489757#issuecomment-3941967641
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5afe30380830bea6a8d8b498e70d1d4a0f21d90.
+platforms needs to be updated as x86_64-darwin no longer supported?
