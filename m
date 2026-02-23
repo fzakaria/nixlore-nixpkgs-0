@@ -1,15 +1,23 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "DemiMarie" <DemiMarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.60.0 -> 0.60.3
-Date: Mon, 23 Feb 2026 15:22:07 +0000
-Message-ID: <488091.c3945395839@nixpkgs.nixlore.dev>
-In-Reply-To: <488091@nixpkgs.nixlore.dev>
-References: <488091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] systemd: drop most patches
+Date: Mon, 23 Feb 2026 16:15:37 +0000
+Message-ID: <488508.rc2841744815@nixpkgs.nixlore.dev>
+In-Reply-To: <488508.rc2837917283@nixpkgs.nixlore.dev>
+References: <488508@nixpkgs.nixlore.dev> <488508.rc2837917283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488091#issuecomment-3945395839
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2841744815
+X-GitHub-Login: DemiMarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@not-my-profile @coyotoid try out https://github.com/NixOS/nixpkgs/pull/493362 for release-25.11 build issues.
+> diff --git a/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch b/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
+
+I had to add this udev rule:
+
+```udev
+ACTION!="remove", SUBSYSTEM=="block", KERNEL=="dm-*", ATTR{dm/name}=="swap", ATTR{dm/uuid}=="CRYPT-PLAIN-swap", ENV{SYSTEMD_READY}="1"
+```
+
+for encrypted swap to work properly.  This was with systemd 256 though.  Was this fixed in later versions?
