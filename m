@@ -1,46 +1,33 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.empv: remove unneeded override
-Date: Mon, 23 Feb 2026 16:09:40 +0000
-Message-ID: <493382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.empv: remove unneeded override
+Date: Mon, 23 Feb 2026 16:09:41 +0000
+Message-ID: <493382.patch.8dc166db17fd@nixpkgs.nixlore.dev>
+In-Reply-To: <493382@nixpkgs.nixlore.dev>
+References: <493382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493382/commits/8dc166db17fda4f8306b3f9d3830b339d2cd4b99
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493382
-base-commit: 2e98395c0e160ea111c93fe8c32aa9de9fb418d7
+ .../editors/emacs/elisp-packages/melpa-packages.nix           | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 45c0d9964a03..2bc41cb0536b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -1139,10 +1139,6 @@ let
+           # depends on later-do which is not on any ELPA
+           emms-player-simple-mpv = ignoreCompilationError super.emms-player-simple-mpv;
+ 
+-          # missing optional dependencies
+-          # https://github.com/isamert/empv.el/pull/96
+-          empv = addPackageRequires super.empv [ self.hydra ];
+-
+           enotify = ignoreCompilationError super.enotify; # elisp error
+ 
+           # https://github.com/leathekd/ercn/issues/6
