@@ -1,49 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 17.1.8 -> 17.2.1
-Date: Mon, 23 Feb 2026 10:09:33 +0000
-Message-ID: <493267.patch.3726ca741a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <493267@nixpkgs.nixlore.dev>
-References: <493267@nixpkgs.nixlore.dev>
+Subject: ZoneMinder: Second-Order SQL Injection in `getNearEvents()` via Stored Event Name and Cause Fields
+Date: Mon, 23 Feb 2026 10:11:02 +0000
+Message-ID: <493268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493267/commits/3726ca741a6b3f803c46a67b6800220ed5f8bd49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493268
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-27470](https://nvd.nist.gov/vuln/detail/CVE-2026-27470)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0295)
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 2ad9ab51c95b..6646c5140edd 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -18,7 +18,7 @@ let
- in
- buildNpmPackage rec {
-   pname = "super-productivity";
--  version = "17.1.8";
-+  version = "17.2.1";
- 
-   inherit nodejs;
- 
-@@ -26,7 +26,7 @@ buildNpmPackage rec {
-     owner = "johannesjo";
-     repo = "super-productivity";
-     tag = "v${version}";
--    hash = "sha256-76rgW97ElM/6Sy3JwmrqA+nV5ONWqYBoK1uK+UEYf24=";
-+    hash = "sha256-yt3HXOhpy2uzzpFInZbTHCWA9LfHB2bqEFCHzHwIv70=";
- 
-     postFetch = ''
-       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
-@@ -69,7 +69,7 @@ buildNpmPackage rec {
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--      hash = "sha256-epDGYONJgLJsNG0f6GiIbXwoPdjAsLGGQa0giPiBMYs=";
-+      hash = "sha256-hNmM8Ln0klZBnC5TwtL7Bog82MlC4D0sCb9+uMqB0D0=";
-     }
-   );
- 
+## Description
+
+ZoneMinder is a free, open source closed-circuit television software application. In versions 1.36.37 and below and 1.37.61 through 1.38.0, there is a second-order SQL Injection vulnerability in the web/ajax/status.php file within the getNearEvents() function. Event field values (specifically Name and Cause) are stored safely via parameterized queries but are later retrieved and concatenated directly into SQL WHERE clauses without escaping. An authenticated user with Events edit and view permissions can exploit this to execute arbitrary SQL queries.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `zoneminder` (1.36.36@nixos-25.11, 1.36.36@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/ZoneMinder/zoneminder/security/advisories/GHSA-r6gm-478g-f2c4
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493268
