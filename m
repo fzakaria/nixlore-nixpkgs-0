@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.wasmcert 2.2.0 is compatible with Coq 9.1
-Date: Mon, 23 Feb 2026 06:54:49 +0000
-Message-ID: <493143.c3943014398@nixpkgs.nixlore.dev>
-In-Reply-To: <493143@nixpkgs.nixlore.dev>
-References: <493143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.128 -> 0.9.129
+Date: Mon, 23 Feb 2026 06:59:52 +0000
+Message-ID: <493169.r3839413945@nixpkgs.nixlore.dev>
+In-Reply-To: <493169@nixpkgs.nixlore.dev>
+References: <493169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493143#issuecomment-3943014398
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493169#pullrequestreview-3839413945
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/424
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
