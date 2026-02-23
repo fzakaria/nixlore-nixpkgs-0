@@ -1,27 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: fix build with boost 1.89
-Date: Mon, 23 Feb 2026 16:35:26 +0000
-Message-ID: <493384.c3945876827@nixpkgs.nixlore.dev>
-In-Reply-To: <493384@nixpkgs.nixlore.dev>
-References: <493384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages-bulk-updater: init at 0.1.0
+Date: Mon, 23 Feb 2026 16:37:40 +0000
+Message-ID: <493379.c3945892163@nixpkgs.nixlore.dev>
+In-Reply-To: <493379@nixpkgs.nixlore.dev>
+References: <493379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493384#issuecomment-3945876827
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493379#issuecomment-3945892163
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493384`
-Commit: `927b2874b376b9217724e548814c814c3547a9ce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sunshine
+Could also consider some sort of concept of package "groups" that isn't mapped to teams.  For example I update all of skawarePackages in one go.  GNOME does something similar.
