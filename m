@@ -1,18 +1,32 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add Subserial
-Date: Mon, 23 Feb 2026 17:39:37 +0000
-Message-ID: <493234.c3946291933@nixpkgs.nixlore.dev>
-In-Reply-To: <493234@nixpkgs.nixlore.dev>
-References: <493234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-{rebuild,install}: use system.nix
+Date: Mon, 23 Feb 2026 17:51:14 +0000
+Message-ID: <493229.c3946354398@nixpkgs.nixlore.dev>
+In-Reply-To: <493229@nixpkgs.nixlore.dev>
+References: <493229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493234#issuecomment-3946291933
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229#issuecomment-3946354398
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm looking to get this package updating again. I was planning on pushing this change: [Subserial@f2984f3](https://github.com/Subserial/nixpkgs/commit/f2984f3609b7d3a827f9b234c350d1e046c9bb05)
+I think it's still useful to introduce a [nixpkgs.source](https://github.com/NixOS/nixpkgs/pull/373201/changes/2fc8514aeddf9858040ade269193bd85323bda62) option, so that we can set the `<nixpkgs>` in NIX_PATH, similarly to flakes.
 
-Please, prep proper commit for wayshot update. You didn't change hashes in your commit to the new once, so you didn't really rebuild the package. Unlike `1.3.1`, `1.4.5` requires dependencies. Also I  disabled tests because they were broken, since then they were fixed I believe, so they can be re-enabled. 
-If you want to I can update it myself, or just `Add Review` as bot asks to add you as maintainer after you prep commit.
+Otherwise, I need to do something like this, which is a bit cumbersome:
+```nix
+let
+  nixpkgs = builtins.fetchTarball { ... };
+in
+  import "${nixpkgs}/nixos"
+    { configuration =
+      { imports = [ ./configuration.nix ];
+        nix.nixPath =
+          [ "nixos-config=${toString ./configuration.nix}"
+            "nixpkgs=/run/current-system/nixpkgs"
+          ];
+        system.systemBuilderCommands = "ln -s ${nixpkgs} $out/nixpkgs";
+      };
+    }
+```
