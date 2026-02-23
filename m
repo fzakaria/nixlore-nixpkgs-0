@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Flocq422
-Date: Mon, 23 Feb 2026 12:53:31 +0000
-Message-ID: <493248.c3944621716@nixpkgs.nixlore.dev>
-In-Reply-To: <493248@nixpkgs.nixlore.dev>
-References: <493248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-regex: 2026.1.15.20260116 -> 2026.2.19.20260221
+Date: Mon, 23 Feb 2026 12:58:17 +0000
+Message-ID: <493239.r3840927881@nixpkgs.nixlore.dev>
+In-Reply-To: <493239@nixpkgs.nixlore.dev>
+References: <493239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493248#issuecomment-3944621716
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493239#pullrequestreview-3840927881
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Approved.
+
+Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
