@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.24.1 -> 2.24.2
-Date: Mon, 23 Feb 2026 15:20:05 +0000
-Message-ID: <492487.r3841713457@nixpkgs.nixlore.dev>
-In-Reply-To: <492487@nixpkgs.nixlore.dev>
-References: <492487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.10.0 -> 0.11.0
+Date: Mon, 23 Feb 2026 15:21:17 +0000
+Message-ID: <492494.r3841719908@nixpkgs.nixlore.dev>
+In-Reply-To: <492494@nixpkgs.nixlore.dev>
+References: <492494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492487#pullrequestreview-3841713457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492494#pullrequestreview-3841719908
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
