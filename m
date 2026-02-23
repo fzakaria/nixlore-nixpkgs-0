@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] antigravity: 1.16.5 -> 1.18.4
-Date: Mon, 23 Feb 2026 01:23:17 +0000
-Message-ID: <493190.closed.1771809797@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 01:23:18 +0000
+Message-ID: <493190.reopened.1771809798@nixpkgs.nixlore.dev>
 In-Reply-To: <493190@nixpkgs.nixlore.dev>
 References: <493190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
