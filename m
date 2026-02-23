@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coquelicot: now depending on OCaml
-Date: Mon, 23 Feb 2026 09:22:42 +0000
-Message-ID: <493238.merged.1771838562@nixpkgs.nixlore.dev>
-In-Reply-To: <493238@nixpkgs.nixlore.dev>
-References: <493238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 147.0.1 -> 147.0.2
+Date: Mon, 23 Feb 2026 09:23:05 +0000
+Message-ID: <493254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493238
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93954be3b97de53ea74652fa85311a40d96d15d9.
+Bot-based backport to `release-25.11`, triggered by a label in #492833.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493254
+base-commit: 16b59d46e961bd3d52c3f93c472e8773c2f15f49
