@@ -1,23 +1,28 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: let it find zed-editor
-Date: Mon, 23 Feb 2026 12:03:28 +0000
-Message-ID: <493253.rc2840502154@nixpkgs.nixlore.dev>
-In-Reply-To: <493253@nixpkgs.nixlore.dev>
-References: <493253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.23.3 -> 1.23.7
+Date: Mon, 23 Feb 2026 12:05:22 +0000
+Message-ID: <493192.c3944373870@nixpkgs.nixlore.dev>
+In-Reply-To: <493192@nixpkgs.nixlore.dev>
+References: <493192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253#discussion_r2840502154
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493192#issuecomment-3944373870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -346,7 +346,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        GaetanLepage
->        niklaskorz
->      ];
-> -    mainProgram = "zeditor";
-> +    mainProgram = executableName;
+@chewblacka wants to merge this PR.
 
-Maybe split it into another PR. This PR is for opencode, not for zed
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
