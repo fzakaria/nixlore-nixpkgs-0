@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sitespeed-io: 39.4.1 -> 39.4.2
-Date: Mon, 23 Feb 2026 15:28:15 +0000
-Message-ID: <492835.r3841765928@nixpkgs.nixlore.dev>
-In-Reply-To: <492835@nixpkgs.nixlore.dev>
-References: <492835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.62.0 -> 3.66.0
+Date: Mon, 23 Feb 2026 15:29:01 +0000
+Message-ID: <492843.r3841770559@nixpkgs.nixlore.dev>
+In-Reply-To: <492843@nixpkgs.nixlore.dev>
+References: <492843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492835#pullrequestreview-3841765928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492843#pullrequestreview-3841770559
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
