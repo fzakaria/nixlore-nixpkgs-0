@@ -1,23 +1,25 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "davidkern" <davidkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Mon, 23 Feb 2026 19:21:04 +0000
-Message-ID: <476455.c3946814028@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 19:54:32 +0000
+Message-ID: <476455.c3946975227@nixpkgs.nixlore.dev>
 In-Reply-To: <476455@nixpkgs.nixlore.dev>
 References: <476455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3946814028
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3946975227
+X-GitHub-Login: davidkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What'll be the policy around dropping old pinned versions? IIUC 0.12.2 isn't currently available so should it really be pinned? And is 0.11.1 still needed?
+> I think a safe policy for keeping older versions of tracy, but not keeping everything would be to only package the last 3 major releases and dropping the oldest ones as new major versions are released, with the newest version of tracy being the default when just invoking `tracy`.
+>
+> What do you think @davidkern and @nagisa?
 
-Since tracy doesn't have backward or forward compatibility for its UI version (a program compiled with the tracy 0.12.2 SDK can't be profiled with the 0.13.1 UI), keeping multiple versions isn't really for nixpkgs internal use, but for use in downstream projects like bevy or hobby projects that are not in nixpkgs.
+That tracks with my thinking. Personally I do have a project that I do not control that still uses 0.11.1, but also one that I can keep up to date. The issue comes in that tracy often gets pulled in as a dependency by another library, locking to a particular version, that can't be changed without changing the version of the framework being used. Changing a framework like that for a game in development is a major decision, so providing some runway to support a few versions is important.
 
-I think a safe policy for keeping older versions of tracy, but not keeping everything would be to only package the last 3 major releases and dropping the oldest ones as new major versions are released, with the newest version of tracy being the default when just invoking `tracy`.
+I think the three we support currently is the right mix (all three are active releases upstream, none have been pulled). We wouldn't keep point releases around, just the latest of each major version since that is what pins the protocol version.
 
-Given that major tracy releases seem to happen about once a year, I think this would be a good enough compromise between having old versions for compatibility with older SDKs (so you can still profile older projects that have not updated tracy yet) and not having anything irrelevant in nixpkgs.
+The only addition to the policy I'd make is "unless it is too difficult to keep one" - we don't want to cause any extra work for nixpkgs as a whole. If a big change would break older tracy packages and fixing them would involve a lot of effort, we would just drop them rather than be a blocker.
 
-What do you think @davidkern and @nagisa?
+I can codify this in the README.md when I fix the typo. Thanks for raising the question, I think this was partly discussed in passing while creating this PR, but it will be better to document it explicitly.
