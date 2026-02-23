@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] various: migrate from pcre to pcre2
-Date: Mon, 23 Feb 2026 23:43:00 +0000
-Message-ID: <493357.c3947967380@nixpkgs.nixlore.dev>
-In-Reply-To: <493357@nixpkgs.nixlore.dev>
-References: <493357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frigate: reduce visible process scope to cgroup
+Date: Mon, 23 Feb 2026 23:44:04 +0000
+Message-ID: <493361.merged.1771890244@nixpkgs.nixlore.dev>
+In-Reply-To: <493361@nixpkgs.nixlore.dev>
+References: <493361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357#issuecomment-3947967380
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493361
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you say «built on platforms», given 0 rebuilds, does it mean that you tried to put an older version and update it back?
+Merged into master as 2151c2d2a076a94d2ee4829acc8bc5a407b20c0d.
