@@ -1,15 +1,28 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coquelicot: now depending on OCaml
-Date: Mon, 23 Feb 2026 09:28:44 +0000
-Message-ID: <493238.c3943597096@nixpkgs.nixlore.dev>
-In-Reply-To: <493238@nixpkgs.nixlore.dev>
-References: <493238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2026-01-01 -> 0.12-unstable-2026-02-16
+Date: Mon, 23 Feb 2026 09:29:09 +0000
+Message-ID: <493142.c3943599347@nixpkgs.nixlore.dev>
+In-Reply-To: <493142@nixpkgs.nixlore.dev>
+References: <493142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493238#issuecomment-3943597096
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493142#issuecomment-3943599347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+@eljamm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
