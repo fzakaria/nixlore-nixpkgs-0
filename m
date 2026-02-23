@@ -1,35 +1,28 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2026-02-11 -> 0-unstable-2026-02-17
-Date: Mon, 23 Feb 2026 14:10:22 +0000
-Message-ID: <493329.c3944997326@nixpkgs.nixlore.dev>
-In-Reply-To: <493329@nixpkgs.nixlore.dev>
-References: <493329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udev-gothic-nf: 2.1.0 -> 2.2.0
+Date: Mon, 23 Feb 2026 14:11:55 +0000
+Message-ID: <493311.c3945004784@nixpkgs.nixlore.dev>
+In-Reply-To: <493311@nixpkgs.nixlore.dev>
+References: <493311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493329#issuecomment-3944997326
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493311#issuecomment-3945004784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@haruki7049 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: haruki7049 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: haruki7049 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 493329 --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic`
-Commit: `0e3fcc9159aec177a7a2ada57a474a9ec26fc277`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-reader
-- nixpkgs-manual
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
