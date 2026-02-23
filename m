@@ -1,15 +1,15 @@
-From: "nikp123" <nikp123@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add libusb1 as a dependency to platformio's chroot
-Date: Mon, 23 Feb 2026 15:33:07 +0000
-Message-ID: <493365.c3945489661@nixpkgs.nixlore.dev>
-In-Reply-To: <493365@nixpkgs.nixlore.dev>
-References: <493365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.25.2 -> 0.25.3
+Date: Mon, 23 Feb 2026 15:36:57 +0000
+Message-ID: <493342.merged.1771861017@nixpkgs.nixlore.dev>
+In-Reply-To: <493342@nixpkgs.nixlore.dev>
+References: <493342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493365#issuecomment-3945489661
-X-GitHub-Login: nikp123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shouldn't require tests as its a simple PR just adding a missing dependency.
+Merged into master as 1a31467a8e5ed7652c2751eed9c70092f77f95d3.
