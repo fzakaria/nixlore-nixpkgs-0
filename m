@@ -1,37 +1,51 @@
-From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fokus: init at 2.3.3
-Date: Mon, 23 Feb 2026 18:23:16 +0000
-Message-ID: <493373.c3946506483@nixpkgs.nixlore.dev>
-In-Reply-To: <493373@nixpkgs.nixlore.dev>
-References: <493373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab-duo: 8.57.1 -> 8.67.0
+Date: Mon, 23 Feb 2026 18:26:49 +0000
+Message-ID: <493402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493373#issuecomment-3946506483
-X-GitHub-Login: STRUCTiX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493402
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog at
+https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/blob/bec247d4ff97f036c0a311e22dcb3da6914f4245/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Also correct the update script, harden the post patch phase.
 
-Command: `nixpkgs-review pr 493373`
-Commit: [`f902eceefb961dfee8edce3e9138200a089d0c50`](https://github.com/NixOS/nixpkgs/commit/f902eceefb961dfee8edce3e9138200a089d0c50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f902eceefb961dfee8edce3e9138200a089d0c50..pull/493373/head))
-Merge: [`466cc49bd2c488201a2a57b559fb6f015ab92523`](https://github.com/NixOS/nixpkgs/commit/466cc49bd2c488201a2a57b559fb6f015ab92523)
+## Things done
 
-Logs: https://github.com/STRUCTiX/nixpkgs-review-gha/actions/runs/22319153047
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fokus
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fokus
+GitHub: https://github.com/NixOS/nixpkgs/pull/493402
+base-commit: 0016931830306d9ec4027d93f479b4926ae7dc19
