@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.26 -> 0.26.29
-Date: Mon, 23 Feb 2026 09:20:23 +0000
-Message-ID: <491433.merged.1771838423@nixpkgs.nixlore.dev>
-In-Reply-To: <491433@nixpkgs.nixlore.dev>
-References: <491433@nixpkgs.nixlore.dev>
+Subject: Re: Crypt::URandom versions from 0.41 before 0.55 for Perl is vulnerable to a heap buffer overflow in the XS function crypt_urandom_getrandom()
+Date: Mon, 23 Feb 2026 10:58:27 +0000
+Message-ID: <491497.c3944066947@nixpkgs.nixlore.dev>
+In-Reply-To: <491497@nixpkgs.nixlore.dev>
+References: <491497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491433
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491497#issuecomment-3944066947
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9589cf21203f966d801948306eb9f4c2f65af8a.
+Closing as both PR to master and release branch have been merged.
