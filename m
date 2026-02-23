@@ -1,83 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/vaultwarden: fix web ui test, disable cli tests as they require internet now
-Date: Mon, 23 Feb 2026 23:46:20 +0000
-Message-ID: <493483.patch.b6a5bcc79226@nixpkgs.nixlore.dev>
-In-Reply-To: <493483@nixpkgs.nixlore.dev>
-References: <493483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 21.2.1 -> 21.3
+Date: Mon, 23 Feb 2026 23:47:08 +0000
+Message-ID: <493482.r3844150346@nixpkgs.nixlore.dev>
+In-Reply-To: <493482@nixpkgs.nixlore.dev>
+References: <493482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493483/commits/b6a5bcc79226435bf59d02bbf04bafe700aca8f9
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493482#pullrequestreview-3844150346
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/vaultwarden.nix | 30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-index 18115d8a2259..329ee3fdf963 100644
---- a/nixos/tests/vaultwarden.nix
-+++ b/nixos/tests/vaultwarden.nix
-@@ -30,6 +30,7 @@ let
-               libraries = [ pkgs.python3Packages.selenium ];
-               flakeIgnore = [ "E501" ];
-             }
-+            # python
-             ''
- 
-               from selenium.webdriver.common.by import By
-@@ -80,6 +81,13 @@ let
- 
-               wait.until_not(EC.title_contains("Set a strong password"))
- 
-+              wait.until_not(EC.title_contains("Join organization"))
-+
-+              # NOTE: When testing this locally, the extensions must not be installed, otherwise this screen does not appear
-+              click_when_unobstructed((By.XPATH, "//button[contains(., 'Add it later')]"))
-+
-+              click_when_unobstructed((By.XPATH, "//a[contains(., 'Skip to web app')]"))
-+
-               click_when_unobstructed((By.XPATH, "//button[contains(., 'New item')]"))
- 
-               driver.find_element(By.XPATH, '//input[@formcontrolname="name"]').send_keys(
-@@ -205,7 +213,7 @@ let
-             testScript
-           else
-             ''
--              import json
-+              # import json
- 
-               start_all()
-               server.wait_for_unit("vaultwarden.service")
-@@ -222,18 +230,20 @@ let
-               with subtest("use the web interface to sign up, log in, and save a password"):
-                   server.succeed("PYTHONUNBUFFERED=1 systemd-cat -t test-runner test-runner")
- 
--              with subtest("log in with the cli"):
--                  key = client.succeed(
--                      "bw --nointeraction --raw login ${userEmail} ${userPassword}"
--                  ).strip()
-+              # Upstreams sees offline usage as a new feature...
-+              # https://github.com/bitwarden/clients/issues/18110
-+              # with subtest("log in with the cli"):
-+              #     key = client.succeed(
-+              #         "bw --nointeraction --raw login ${userEmail} ${userPassword}"
-+              #     ).strip()
- 
--              with subtest("sync with the cli"):
--                  client.succeed(f"bw --nointeraction --raw --session {key} sync -f")
-+              # with subtest("sync with the cli"):
-+              #     client.succeed(f"bw --nointeraction --raw --session {key} sync -f")
- 
--              with subtest("get the password with the cli"):
--                  output = json.loads(client.succeed(f"bw --nointeraction --raw --session {key} list items"))
-+              # with subtest("get the password with the cli"):
-+              #     output = json.loads(client.succeed(f"bw --nointeraction --raw --session {key} list items"))
- 
--                  assert output[0]['login']['password'] == "${storedPassword}"
-+              #     assert output[0]['login']['password'] == "${storedPassword}"
-             '';
-       }
-     );
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>
