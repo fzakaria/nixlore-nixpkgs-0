@@ -1,55 +1,48 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/release-notes: explain the new system.nix file
-Date: Mon, 23 Feb 2026 07:11:15 +0000
-Message-ID: <493229.patch.fadc273dd040@nixpkgs.nixlore.dev>
-In-Reply-To: <493229@nixpkgs.nixlore.dev>
-References: <493229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shortcut-mcp-server: init at 0.22.0
+Date: Mon, 23 Feb 2026 07:11:45 +0000
+Message-ID: <493230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493229/commits/fadc273dd040dacb210971909589cdc77ac118db
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493230
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2605.section.md   | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+https://help.shortcut.com/hc/en-us/articles/36443434285844-MCP-Server
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index cd59164990eb..622ca41db4e8 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -4,6 +4,32 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- The system.nix file has been added has an alternative entry point to configuration.nix (and flake.nix) that allows to configure NixOS without using `nix-channel`.
-+  This file must evaluate to a NixOS system derivation or an attribute set of such derivations, in which case the attribute to build has to be selected with the `--attr` option of `nixos-rebuild` or `nixos-install`.
-+  For example,
-+  ```nix
-+  # system.nix
-+  let
-+    # Pinned Nixpkgs archive
-+    #
-+    # Use `curl -I https://channels.nixos.org/nixos-26.05` to get the
-+    # latest commit of the stable channel and `nix-prefetch-url --unpack`
-+    # to compute its sha256 hash.
-+    nixpkgs = builtins.fetchTarball {
-+      url = "https://github.com/NixOS/nixpkgs/archive/c217913993d6.tar.gz";
-+      sha256 = "026mprs324330pfazlgbw987qmsa8ligglarvqbcxzig2kgw0lqg";
-+    };
-+  in
-+  import "${nixpkgs}/nixos" {
-+    # Build NixOS using an external configuration.nix file,
-+    # or directly set your options here
-+    configuration = ./configuration.nix;
-+  }
-+  ```
-+
-+  The default location of system.nix is `/etc/nixos/system.nix` and can be changed by setting the `<nixos-system>` search path.
-+  `nixos-rebuild` and `nixos-install` can now also load a system.nix file in the current directory (only if `--attr` is used) or from a directory specified with `--file`.
-+
- - The default kernel package has been updated from 6.12 to 6.18. All supported kernels remain available.
- 
- ## New Modules {#sec-release-26.05-new-modules}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493230
+base-commit: cb31c55b2ba66c33f94d251251c37802ff5b1dab
