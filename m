@@ -1,49 +1,58 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotcut: use wrapGAppsHook3 to prevent coredump
-Date: Mon, 23 Feb 2026 20:37:52 +0000
-Message-ID: <493436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotcut: use wrapGAppsHook3 to prevent coredump
+Date: Mon, 23 Feb 2026 20:37:53 +0000
+Message-ID: <493436.patch.49770fc74509@nixpkgs.nixlore.dev>
+In-Reply-To: <493436@nixpkgs.nixlore.dev>
+References: <493436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493436/commits/49770fc745090fe9038822cbecc73e2b749f6194
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes: #489056
-related: #271037
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493436
-base-commit: f3ff197d172dd6dde4e5cb60c15bda15fe93241a
+ pkgs/by-name/sh/shotcut/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
+index 9e70831e4734..ae06094eee6c 100644
+--- a/pkgs/by-name/sh/shotcut/package.nix
++++ b/pkgs/by-name/sh/shotcut/package.nix
+@@ -15,6 +15,7 @@
+   cmake,
+   gitUpdater,
+   ffmpeg,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     cmake
+     qt6.wrapQtAppsHook
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -60,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
++  dontWrapGApps = true;
++
+   qtWrapperArgs = [
+     "--set FREI0R_PATH ${frei0r}/lib/frei0r-1"
+     "--set LADSPA_PATH ${ladspaPlugins}/lib/ladspa"
+@@ -68,6 +72,10 @@ stdenv.mkDerivation (finalAttrs: {
+     }"
+   ];
+ 
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir $out/Applications $out/bin
+     mv $out/Shotcut.app $out/Applications/Shotcut.app
