@@ -1,23 +1,27 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: let it find zed-editor
-Date: Mon, 23 Feb 2026 12:45:08 +0000
-Message-ID: <493253.rc2840680239@nixpkgs.nixlore.dev>
-In-Reply-To: <493253.rc2840536707@nixpkgs.nixlore.dev>
-References: <493253@nixpkgs.nixlore.dev> <493253.rc2840536707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 3.1.1 -> 3.2.5
+Date: Mon, 23 Feb 2026 12:46:13 +0000
+Message-ID: <493296.c3944563483@nixpkgs.nixlore.dev>
+In-Reply-To: <493296@nixpkgs.nixlore.dev>
+References: <493296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253#discussion_r2840680239
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493296#issuecomment-3944563483
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -86,6 +87,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      substituteInPlace packages/script/src/index.ts \
->        --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
->                       'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
-> +
-> +    # HACK https://github.com/anomalyco/opencode/issues/14444
+## `nixpkgs-review` result
 
-Then this PR doesn't make sense. Could you elaborate?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493296`
+Commit: `f11f278e7f16d6cfdad6a3054289ab49bceb3312`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nom
