@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: don't pull compiler into result closure via debug info
-Date: Mon, 23 Feb 2026 20:00:18 +0000
-Message-ID: <493294.merged.1771876818@nixpkgs.nixlore.dev>
-In-Reply-To: <493294@nixpkgs.nixlore.dev>
-References: <493294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] jabref: fix for gradle 9.3.0
+Date: Mon, 23 Feb 2026 20:17:23 +0000
+Message-ID: <493292.c3947079628@nixpkgs.nixlore.dev>
+In-Reply-To: <493292@nixpkgs.nixlore.dev>
+References: <493292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493294
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493292#issuecomment-3947079628
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 729483b092cb545579e86d900e7b204ac641b5e9.
+@linsui, would it help if I modified the backport commit to nullify the diff that the automation complains about?
