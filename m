@@ -1,35 +1,36 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] haskellPackages: use correct platform extension when running iserv-proxy-interpreter
-Date: Mon, 23 Feb 2026 22:19:25 +0000
-Message-ID: <493468.patch.762762f482d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] haskellPackages.iserv-proxy: workaround runtime failure due to pseudo relocation
+Date: Mon, 23 Feb 2026 22:19:26 +0000
+Message-ID: <493468.patch.d0a1b36ceaa1@nixpkgs.nixlore.dev>
 In-Reply-To: <493468@nixpkgs.nixlore.dev>
 References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/762762f482d40e594d72388f88fd8f00d265b4c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/d0a1b36ceaa104d784feb1386a914710a28ed7cb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes error:
-  wine: failed to open "/nix/store/5hhjpr2hgz7pyzhpl2hrl0pgmh8sczaq-iserv-proxy-x86_64-w64-mingw32-9.3-unstable-2025-06-21/bin/iserv-proxy-interpreter": c0000135
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-windows.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 8d398a682d14..ca959ea7b1b6 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -36,7 +36,9 @@ let
-               enableExecutableProfiling = enableProfiling;
-             };
-             buildProxy = lib.getExe' iserv-proxy.build "iserv-proxy";
--            hostProxy = lib.getExe' (overrides iserv-proxy.host) "iserv-proxy-interpreter";
-+            hostProxy = lib.getExe' (overrides iserv-proxy.host) (
-+              "iserv-proxy-interpreter" + stdenv.hostPlatform.extensions.executable
-+            );
-           in
-           buildPackages.writeShellScriptBin ("iserv-wrapper" + lib.optionalString enableProfiling "-prof") ''
-             set -euo pipefail
+diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
+index 3dd93aa5c17f..f48cedf09555 100644
+--- a/pkgs/development/haskell-modules/configuration-windows.nix
++++ b/pkgs/development/haskell-modules/configuration-windows.nix
+@@ -14,6 +14,13 @@ with haskellLib;
+     else
+       super.network;
+ 
++  # Workaround for
++  #   Mingw-w64 runtime failure:
++  #   32 bit pseudo relocation at 00000001400EB99E out of range, targeting 00006FFFFFEB8170, yielding the value 00006FFEBFDCC7CE.
++  # Root cause seems to be undefined references to libffi as shown by linking errors if we instead use "-Wl,--disable-auto-import"
++  # See https://github.com/rust-lang/rust/issues/132226#issuecomment-2445100058
++  iserv-proxy = appendConfigureFlag "--ghc-option=-optl=-Wl,--disable-runtime-pseudo-reloc" super.iserv-proxy;
++
+   # Avoids a cycle by disabling use of the external interpreter for the packages that are dependencies of iserv-proxy.
+   # See configuration-nix.nix, where iserv-proxy and network are handled.
+   # On Windows, network depends on temporary (see above), which depends on random, which depends on splitmix.
