@@ -1,39 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynmeagps: 1.1.0 -> 1.1.1
-Date: Mon, 23 Feb 2026 09:16:11 +0000
-Message-ID: <493251.patch.80440447216a@nixpkgs.nixlore.dev>
-In-Reply-To: <493251@nixpkgs.nixlore.dev>
-References: <493251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyparty: 1.20.7 -> 1.20.8
+Date: Mon, 23 Feb 2026 09:16:21 +0000
+Message-ID: <493178.c3943539994@nixpkgs.nixlore.dev>
+In-Reply-To: <493178@nixpkgs.nixlore.dev>
+References: <493178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493251/commits/80440447216a5c81194f4ccdbffeae59b92f43ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493178#issuecomment-3943539994
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynmeagps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pynmeagps/default.nix b/pkgs/development/python-modules/pynmeagps/default.nix
-index 3cec2de95a8f..dc0f48ee5e02 100644
---- a/pkgs/development/python-modules/pynmeagps/default.nix
-+++ b/pkgs/development/python-modules/pynmeagps/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pynmeagps";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "semuconsulting";
-     repo = "pynmeagps";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M35rD12PQIShNvty0AqclNIySMHee9ik9sX4ytWm3EQ=";
-+    hash = "sha256-78dbqH/Znr1utj1nctwuwabl/HiF1cQWq+obKj/RC5I=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493178`
+Commit: [`fd31ae26a61bfe73647bea553a5154aca8559bec`](https://github.com/NixOS/nixpkgs/commit/fd31ae26a61bfe73647bea553a5154aca8559bec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd31ae26a61bfe73647bea553a5154aca8559bec..pull/493178/head))
+Merge: [`7cccc732e20a69961235737f0340cd14dc19099d`](https://github.com/NixOS/nixpkgs/commit/7cccc732e20a69961235737f0340cd14dc19099d)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22298182056
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-full-buggy.dist
+- copyparty-min
+- copyparty-min.dist
+- copyparty-most
+- copyparty-most.dist
+- copyparty.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-full-buggy.dist
+- copyparty-min
+- copyparty-min.dist
+- copyparty-most
+- copyparty-most.dist
+- copyparty.dist
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 6 packages failed to build:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-full-buggy.dist
+- copyparty-most
+- copyparty-most.dist
+- copyparty.dist
+
+  :white_check_mark: 2 packages built:
+
+- copyparty-min
+- copyparty-min.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 8 packages built:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-full-buggy.dist
+- copyparty-min
+- copyparty-min.dist
+- copyparty-most
+- copyparty-most.dist
+- copyparty.dist
