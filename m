@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.15.4 -> 0.9.15.7
-Date: Mon, 23 Feb 2026 09:33:57 +0000
-Message-ID: <492945.merged.1771839237@nixpkgs.nixlore.dev>
-In-Reply-To: <492945@nixpkgs.nixlore.dev>
-References: <492945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 43.4.0 -> 43.29.2
+Date: Mon, 23 Feb 2026 09:43:16 +0000
+Message-ID: <492684.r3840022786@nixpkgs.nixlore.dev>
+In-Reply-To: <492684@nixpkgs.nixlore.dev>
+References: <492684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492945
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492684#pullrequestreview-3840022786
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc3242ec28b9f334f001c8c490f944a422e5fbd8.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
