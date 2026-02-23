@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libp11: 0.4.17 -> 0.4.18
-Date: Mon, 23 Feb 2026 15:29:46 +0000
-Message-ID: <492847.r3841774704@nixpkgs.nixlore.dev>
-In-Reply-To: <492847@nixpkgs.nixlore.dev>
-References: <492847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augeas: fixed darwin builds
+Date: Mon, 23 Feb 2026 15:29:48 +0000
+Message-ID: <492596.c3945457446@nixpkgs.nixlore.dev>
+In-Reply-To: <492596@nixpkgs.nixlore.dev>
+References: <492596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492847#pullrequestreview-3841774704
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492596#issuecomment-3945457446
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6458
