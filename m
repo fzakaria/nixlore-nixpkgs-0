@@ -1,31 +1,30 @@
-From: "shhht" <shhht@users.noreply.github.com>
+From: "shhht" <118352823+shhht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] maintainers: drop shhht
-Date: Mon, 23 Feb 2026 13:27:48 +0000
-Message-ID: <493322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Remove myself from the mainsail maintainers
+Date: Mon, 23 Feb 2026 13:27:49 +0000
+Message-ID: <493322.patch.16958dcf320e@nixpkgs.nixlore.dev>
+In-Reply-To: <493322@nixpkgs.nixlore.dev>
+References: <493322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493322/commits/16958dcf320e47a5485aba010ee5e630ad1afc3b
 X-GitHub-Login: shhht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove myself from the mainsail maintainers.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493322
-base-commit: 4ff420f3ac10c1e2be43e5a73e20aac6bed59298
+ pkgs/by-name/ma/mainsail/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/mainsail/package.nix b/pkgs/by-name/ma/mainsail/package.nix
+index 2118f7775d5a..b4930f6d226b 100644
+--- a/pkgs/by-name/ma/mainsail/package.nix
++++ b/pkgs/by-name/ma/mainsail/package.nix
+@@ -44,7 +44,6 @@ buildNpmPackage rec {
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [
+-      shhht
+       lovesegfault
+       wulfsta
+     ];
