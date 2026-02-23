@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: 2026.02.04 -> 2026.02.21; python3Packages.yt-dlp-ejs: 0.4.0 -> 0.5.0
-Date: Mon, 23 Feb 2026 00:30:07 +0000
-Message-ID: <492908.c3942005462@nixpkgs.nixlore.dev>
-In-Reply-To: <492908@nixpkgs.nixlore.dev>
-References: <492908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] presenterm: 0.16.0 -> 0.16.1
+Date: Mon, 23 Feb 2026 00:39:20 +0000
+Message-ID: <492704.rc2838716900@nixpkgs.nixlore.dev>
+In-Reply-To: <492704.rc2837524690@nixpkgs.nixlore.dev>
+References: <492704@nixpkgs.nixlore.dev> <492704.rc2837524690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492908#issuecomment-3942005462
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492704#discussion_r2838716900
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #493174
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -66,7 +66,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      changelog = "https://github.com/mfontanini/presenterm/releases/tag/v${finalAttrs.version}";
+>      homepage = "https://github.com/mfontanini/presenterm";
+>      license = lib.licenses.bsd2;
+> -    maintainers = with lib.maintainers; [ mikaelfangel ];
+> +    maintainers = with lib.maintainers; [
+> +      GaetanLepage
+
+I approve. 😃
