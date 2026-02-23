@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcdiag: 0.5.10 -> 0.5.11
-Date: Mon, 23 Feb 2026 16:18:42 +0000
-Message-ID: <493302.r3842074370@nixpkgs.nixlore.dev>
-In-Reply-To: <493302@nixpkgs.nixlore.dev>
-References: <493302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynmeagps: 1.1.0 -> 1.1.1
+Date: Mon, 23 Feb 2026 16:22:26 +0000
+Message-ID: <493251.r3842095978@nixpkgs.nixlore.dev>
+In-Reply-To: <493251@nixpkgs.nixlore.dev>
+References: <493251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493302#pullrequestreview-3842074370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493251#pullrequestreview-3842095978
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
