@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/power-management: add bootCommands and pre-shutdown hooks
-Date: Sun, 22 Feb 2026 21:11:04 +0000
-Message-ID: <447426.rc2838512993@nixpkgs.nixlore.dev>
-In-Reply-To: <447426.patch.59aab770201b@nixpkgs.nixlore.dev>
-References: <447426@nixpkgs.nixlore.dev> <447426.patch.59aab770201b@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 08:20:47 +0000
+Message-ID: <447426.rc2839568923@nixpkgs.nixlore.dev>
+In-Reply-To: <447426.rc2838512993@nixpkgs.nixlore.dev>
+References: <447426@nixpkgs.nixlore.dev> <447426.rc2838512993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426#discussion_r2838512993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426#discussion_r2839568923
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ${cfg.bootCommands}
 > +          ${cfg.powerUpCommands}
 
-```suggestion
-          ${cfg.powerUpCommands}
-          ${cfg.bootCommands}
-```
-otherwise the description above is wrong.
+Changed the description
