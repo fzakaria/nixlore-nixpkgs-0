@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.8.9 -> 2.8.11
-Date: Mon, 23 Feb 2026 09:46:39 +0000
-Message-ID: <493260.patch.dea6f5719ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <493260@nixpkgs.nixlore.dev>
-References: <493260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.12.0 -> 18.12.1
+Date: Mon, 23 Feb 2026 09:51:26 +0000
+Message-ID: <493241.merged.1771840286@nixpkgs.nixlore.dev>
+In-Reply-To: <493241@nixpkgs.nixlore.dev>
+References: <493241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493260/commits/dea6f5719ca367827b87e62cd6dd87249f719653
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493241
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index d2bf68e9f0ed..dd6d1df37bd0 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "plpgsql-check";
--  version = "2.8.9";
-+  version = "2.8.11";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SqL+Rw1ICeTj2b5bfW+awOf0Kk4SrsvfC6HF6XNe6+I=";
-+    hash = "sha256-qeCC/rmd+qhAlpq7y5UhqDkFVGsDbBUAFWPizciPVaI=";
-   };
- 
-   passthru.tests.extension = postgresqlTestExtension {
+Merged into staging-next as ec98f10dc084154e5d2fb4d3dd065cf3aa6a195b.
