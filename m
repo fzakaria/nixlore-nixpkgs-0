@@ -1,69 +1,64 @@
-From: "emilylange" <git@emilylange.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium,chromedriver: 145.0.7632.109 -> 145.0.7632.116
-Date: Mon, 23 Feb 2026 21:53:51 +0000
-Message-ID: <493458.patch.d4204c929a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <493458@nixpkgs.nixlore.dev>
-References: <493458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.langgraph-{checkpoint,-checkpoint-mongodb}: update and fix from python update script
+Date: Mon, 23 Feb 2026 21:54:11 +0000
+Message-ID: <493459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493458/commits/d4204c929a3c47d1be4b1103205b1717f3ab5a56
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493459
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_23.html
+## Important
 
-This update includes 3 security fixes.
+Fixes [CVE-2026-27794](https://nvd.nist.gov/vuln/detail/CVE-2026-27794)
 
-CVEs:
-CVE-2026-3061 CVE-2026-3062 CVE-2026-3063
+### langgraph-checkpoint
+
+1. Version update to 4.0.0
+2. Migrate to finalAttrs
+
+### langgraph-checkpoint-mongodb
+
+1. Repair source download
+2. Disable bulk update
+3. Configure updateScript appropriately
+4. Migrate to finalAttrs
+
+Fixes #494868
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../networking/browsers/chromium/info.json         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 20daaabfacbb..1cef64c95685 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,6 +1,6 @@
- {
-   "chromium": {
--    "version": "145.0.7632.109",
-+    "version": "145.0.7632.116",
-     "chromedriver": {
-       "version": "145.0.7632.110",
-       "hash_darwin": "sha256-wa8s3PwS5G1TopGYheyLD7wlxxTZWPYwU90TLFpBMZw=",
-@@ -21,8 +21,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "61eff07de4f37ac1c6969c91034a447ef6cd394d",
--        "hash": "sha256-b498JyyvsN/+0Gqjdrq+eT1HW54/ayEENRHa1Sw69Xw=",
-+        "rev": "7d28075c6a9ba147e6df449209001258bb82a122",
-+        "hash": "sha256-ljqK297kBByDGHKwH+yz6XcLO7l0+GDIrR0Hznh6X8c=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -132,8 +132,8 @@
-       },
-       "src/third_party/dawn": {
-         "url": "https://dawn.googlesource.com/dawn.git",
--        "rev": "d9f5a980bb5a4baeb7d9c1fef89a39789a6cd9fb",
--        "hash": "sha256-DaNsRQm9bR2lfbiP6vWr2R7KD8mYWOaJ72VJyrUkJvI="
-+        "rev": "3df397b5b33f950da92787d9a6ac655e0601bca2",
-+        "hash": "sha256-UAKnxnEScteAj+14i56K6VA34JM+J4KCpG4HbY2bT4s="
-       },
-       "src/third_party/dawn/third_party/glfw": {
-         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -817,8 +817,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "a8b42c8fae7c7f1ce4e32b08ee61c22775185c01",
--        "hash": "sha256-HZ4JbSoMNVqUrCWoxk0/AxzlcpMgKhe/HJ7DGeTeE9M="
-+        "rev": "ce21eb288e9b86bf6a294968a5113a2646d7b8dd",
-+        "hash": "sha256-ayAzZOrJYOLqGunDs9t/x6HBUy32y+0ISjaGkEUK+hk="
-       }
-     }
-   },
+GitHub: https://github.com/NixOS/nixpkgs/pull/493459
+base-commit: 6af780d6cf2e9780538ccefbbc74257a77a2109d
