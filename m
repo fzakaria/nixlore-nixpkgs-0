@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.mcstatus: 12.2.0 -> 12.2.1
-Date: Mon, 23 Feb 2026 15:08:24 +0000
-Message-ID: <493357.patch.f138a896fec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] amneziawg-tools: 1.0.20250903 -> 1.0.20260223
+Date: Mon, 23 Feb 2026 15:08:25 +0000
+Message-ID: <493357.patch.30b50fc7281d@nixpkgs.nixlore.dev>
 In-Reply-To: <493357@nixpkgs.nixlore.dev>
 References: <493357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/f138a896fec8876cee22c644abc1acaa2266edc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493357/commits/30b50fc7281ddb5832ef5431b9569520a5831a03
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
+ pkgs/by-name/am/amneziawg-tools/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index 32627ed3604e..ec76fdc9e934 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/am/amneziawg-tools/package.nix b/pkgs/by-name/am/amneziawg-tools/package.nix
+index 93da3600ec40..37b4c39de878 100644
+--- a/pkgs/by-name/am/amneziawg-tools/package.nix
++++ b/pkgs/by-name/am/amneziawg-tools/package.nix
+@@ -14,13 +14,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "mcstatus";
--  version = "12.2.0";
-+  version = "12.2.1";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "amneziawg-tools";
+-  version = "1.0.20250903";
++  version = "1.0.20260223";
  
    src = fetchFromGitHub {
-     owner = "py-mine";
-     repo = "mcstatus";
+     owner = "amnezia-vpn";
+     repo = "amneziawg-tools";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-dBnUf4Hu2FgUI8CNr+cGIE7iAsM+FoRX5xRl2C6E9Mg=";
-+    hash = "sha256-twgFGeJfeKZSWbBui/zmtF/7aZ5Kw8k1K81Bj3Nm2ZY=";
+-    hash = "sha256-a5o49hx0HwB0PwlY1orp3ZI5zb5mpzHoRIhv9OdGSbU=";
++    hash = "sha256-pHmuxlrbTqjwRrB7BShdC4ENw3iVQRRLH+Z2w8x+KeE=";
    };
  
-   build-system = [
+   sourceRoot = "${finalAttrs.src.name}/src";
