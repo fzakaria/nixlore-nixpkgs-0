@@ -1,36 +1,48 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _010editor: add updatescript
-Date: Mon, 23 Feb 2026 07:38:50 +0000
-Message-ID: <493167.rc2839445033@nixpkgs.nixlore.dev>
-In-Reply-To: <493167.patch.f6cd0e205968@nixpkgs.nixlore.dev>
-References: <493167@nixpkgs.nixlore.dev> <493167.patch.f6cd0e205968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortcut-mcp-server: init at 0.22.0
+Date: Mon, 23 Feb 2026 07:38:53 +0000
+Message-ID: <493230.c3943151751@nixpkgs.nixlore.dev>
+In-Reply-To: <493230@nixpkgs.nixlore.dev>
+References: <493230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493167#discussion_r2839445033
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493230#issuecomment-3943151751
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
-> @@ -105,6 +106,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    updateScript = writeScript "update-010editor" ''
-> +      #!/usr/bin/env nix-shell
-> +      #!nix-shell -i bash -p curl pcre common-updater-scripts
-> +
-> +      set -eu -o pipefail
-> +
-> +      # Expect the text in format of "Version: major.minor.patchlevel
-> +      newVersion="$(curl -s https://sweetscape.com/download/010editor/ | pcregrep -o1 'Version: ([0-9]+\.[0-9]+\.[0-9]+)' | sort -u)"
+## `nixpkgs-review` result
 
-Might as well use `pcre2` since `pcre` is EOL (see [versions section](https://www.pcre.org/)).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-      #!nix-shell -i bash -p curl pcre2 common-updater-scripts
+Command: `nixpkgs-review pr 493230`
+Commit: `afb0861ec3ca64621b5c14f471729ab14791c0bd`
 
-      set -eu -o pipefail
+---
+### `x86_64-linux`
 
-      # Expect the text in format of "Version: major.minor.patchlevel
-      newVersion="$(curl -s https://sweetscape.com/download/010editor/ | pcre2grep -o1 'Version: ([0-9]+\.[0-9]+\.[0-9]+)' | sort -u)"
-```
+  :white_check_mark: 1 package built:
+
+- shortcut-mcp-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shortcut-mcp-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shortcut-mcp-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shortcut-mcp-server
