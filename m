@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitstatus: Add updateScript and drop with lib.maintainers
-Date: Mon, 23 Feb 2026 05:22:06 +0000
-Message-ID: <486618.r3839188493@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 05:27:18 +0000
+Message-ID: <486618.merged.1771824438@nixpkgs.nixlore.dev>
 In-Reply-To: <486618@nixpkgs.nixlore.dev>
 References: <486618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486618#pullrequestreview-3839188493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486618
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 95cd2fb1e3cc03a33ce374543c3cda81162731d1.
