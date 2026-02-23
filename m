@@ -1,37 +1,49 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python-packages.nix: run treefmt
-Date: Mon, 23 Feb 2026 22:19:51 +0000
-Message-ID: <493468.patch.092f6f26ab1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] haskell.compiler.ghcHEAD: 9.15.20251225 -> 9.15.20260218
+Date: Mon, 23 Feb 2026 22:19:52 +0000
+Message-ID: <493468.patch.ce35c1b37ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <493468@nixpkgs.nixlore.dev>
 References: <493468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/092f6f26ab1ff85a60f507958fed53dd67eb853c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493468/commits/ce35c1b37ce268aa67b9d20c7c03e4d41f417473
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have been misformatted in merge conflict resolution for the
-periodic merge.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/common-hadrian.nix | 6 ++++--
+ pkgs/development/compilers/ghc/head.nix           | 6 +++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b522b8eddb63..c5bb76eb0f30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20478,10 +20478,10 @@ self: super: with self; {
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 33f95c9c37eb..88d0f9882ba4 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -320,8 +320,10 @@
+         ./ghc-define-undefined-elf-st-visibility.patch
+       ]
  
-   vharfbuzz = callPackage ../development/python-modules/vharfbuzz { };
+-      # Fix docs build with Sphinx >= 9 https://gitlab.haskell.org/ghc/ghc/-/issues/26810
+-      ++ [ ./ghc-9.6-or-later-docs-sphinx-9.patch ]
++      ++ lib.optionals (lib.versionOlder version "9.15.20260127") [
++        # Fix docs build with Sphinx >= 9 https://gitlab.haskell.org/ghc/ghc/-/issues/26810
++        ./ghc-9.6-or-later-docs-sphinx-9.patch
++      ]
  
--  victron-mqtt = callPackage ../development/python-modules/victron-mqtt { };
--
-   viaggiatreno-ha = callPackage ../development/python-modules/viaggiatreno-ha { };
+       ++ (import ./common-llvm-patches.nix { inherit lib version fetchpatch; });
  
-+  victron-mqtt = callPackage ../development/python-modules/victron-mqtt { };
-+
-   victron-vrm = callPackage ../development/python-modules/victron-vrm { };
- 
-   videocr = callPackage ../development/python-modules/videocr { };
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index e343cd33cef8..238c271ec91e 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,5 +1,5 @@
+ import ./common-hadrian.nix {
+-  version = "9.15.20251225";
+-  rev = "a3afae0c85fa57479378a5df5bbde2e3a8da8a06";
+-  sha256 = "sha256-inZFFKnCb8C7RTlKP2bnHOLfc1GveGi6Wy0uAaLv1Kk=";
++  version = "9.15.20260218";
++  rev = "68bd08055594b8cbf6148a72d108786deb6c12a1";
++  sha256 = "sha256-SOTlIjtxC4QLG5phTOEYPp1mS59jhL05bGAzopdLAJg=";
+ }
