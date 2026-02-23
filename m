@@ -1,27 +1,34 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: fix merge order of env attributes
-Date: Mon, 23 Feb 2026 07:15:51 +0000
-Message-ID: <492019.rc2839380768@nixpkgs.nixlore.dev>
-In-Reply-To: <492019.patch.15a1a072ba4a@nixpkgs.nixlore.dev>
-References: <492019@nixpkgs.nixlore.dev> <492019.patch.15a1a072ba4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: move icon to spec-compliant location
+Date: Mon, 23 Feb 2026 11:39:24 +0000
+Message-ID: <491957.c3944261151@nixpkgs.nixlore.dev>
+In-Reply-To: <491957@nixpkgs.nixlore.dev>
+References: <491957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492019#discussion_r2839380768
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491957#issuecomment-3944261151
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -216,14 +216,18 @@ lib.extendMkDerivation {
-> [...]
->  
->          GO111MODULE = "on";
->          GOTOOLCHAIN = "local";
->  
->          CGO_ENABLED = args.env.CGO_ENABLED or go.CGO_ENABLED;
-> -
-> +      }
-> +      // (args.env or { })
+## `nixpkgs-review` result
 
-We shouldn't do this. This would allow users to overwrite G111MODULE, GOTOOLCHAIN etc, which shouldn't be the case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491957`
+Commit: `b4bbeb8a9fdc6269653bae785730caf6d96b07dc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ut1999
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ut1999
