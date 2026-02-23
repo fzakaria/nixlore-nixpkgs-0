@@ -1,19 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.13.1 -> 1.14.1
-Date: Mon, 23 Feb 2026 16:39:20 +0000
-Message-ID: <493366.r3842191868@nixpkgs.nixlore.dev>
-In-Reply-To: <493366@nixpkgs.nixlore.dev>
-References: <493366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-cmd: 0.31.0 -> 0.31.3
+Date: Mon, 23 Feb 2026 16:42:26 +0000
+Message-ID: <493326.merged.1771864946@nixpkgs.nixlore.dev>
+In-Reply-To: <493326@nixpkgs.nixlore.dev>
+References: <493326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493366#pullrequestreview-3842191868
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493326
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+Merged into master as cde5d03648f80220e43cc5da1e4f1e380b680e49.
