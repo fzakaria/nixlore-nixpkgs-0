@@ -1,17 +1,16 @@
-From: "vejeta" <vejeta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-linux-shell: init at 1.0.0-beta.13
-Date: Sat, 21 Feb 2026 14:02:02 +0000
-Message-ID: <468728.c3938835223@nixpkgs.nixlore.dev>
-In-Reply-To: <468728@nixpkgs.nixlore.dev>
-References: <468728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetuith: 0.2.5 -> 0.2.6
+Date: Mon, 23 Feb 2026 06:36:07 +0000
+Message-ID: <468899.c3942960060@nixpkgs.nixlore.dev>
+In-Reply-To: <468899@nixpkgs.nixlore.dev>
+References: <468899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468728#issuecomment-3938835223
-X-GitHub-Login: vejeta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468899#issuecomment-3942960060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> wow that's a lot of patches, surely at least some of those should be upstream?
-
-Good point. I shall go over them and see if the more critical gets accepted.
+Successfully created backport PR for `release-25.11`:
+- #493227
