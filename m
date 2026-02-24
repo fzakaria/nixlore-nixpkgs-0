@@ -1,37 +1,25 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.tracerite: fix license
-Date: Tue, 24 Feb 2026 20:59:33 +0000
-Message-ID: <493785.patch.6e178d4b2a76@nixpkgs.nixlore.dev>
-In-Reply-To: <493785@nixpkgs.nixlore.dev>
-References: <493785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/,}light: drop
+Date: Tue, 24 Feb 2026 21:00:30 +0000
+Message-ID: <493773.rc2849518913@nixpkgs.nixlore.dev>
+In-Reply-To: <493773.patch.aa9bc0cb9dbd@nixpkgs.nixlore.dev>
+References: <493773@nixpkgs.nixlore.dev> <493773.patch.aa9bc0cb9dbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493785/commits/6e178d4b2a76237c3217d0a8dc3b7f9b2e04422b
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493773#discussion_r2849518913
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sanic-org/tracerite/issues/13
----
- pkgs/development/python-modules/tracerite/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1106,6 +1106,7 @@ mapAliases {
+>    libXxf86dga = libxxf86dga; # Added 2026-02-06
+>    libXxf86misc = libxxf86misc; # Added 2026-02-06
+>    libXxf86vm = libxxf86vm; # Added 2026-02-06
+> +  light = throw "'light' has been removed because it was unmaintained. brightnessctl and acpilight provide similar functionality."; # added 2026-02-24
 
-diff --git a/pkgs/development/python-modules/tracerite/default.nix b/pkgs/development/python-modules/tracerite/default.nix
-index b73b608b391e..cef7d5ce190d 100644
---- a/pkgs/development/python-modules/tracerite/default.nix
-+++ b/pkgs/development/python-modules/tracerite/default.nix
-@@ -43,7 +43,12 @@ buildPythonPackage rec {
-     description = "Tracebacks for Humans in Jupyter notebooks";
-     homepage = "https://github.com/sanic-org/tracerite";
-     changelog = "https://github.com/sanic-org/tracerite/releases/tag/${src.tag}";
--    license = lib.licenses.unlicense;
-+    # See https://github.com/sanic-org/tracerite/issues/13
-+    license = with lib.licenses; [
-+      mit
-+      publicDomain
-+      unlicense
-+    ];
-     maintainers = with lib.maintainers; [ p0lyw0lf ];
-   };
- }
+```suggestion
+  light = throw "'light' has been removed because it was unmaintained. brightnessctl and acpilight provide similar functionality."; # Added 2026-02-24
+```
+Also fails treefmt check
