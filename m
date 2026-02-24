@@ -1,107 +1,70 @@
-From: "Myles Wirth" <regime_skylark.0y@icloud.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lakefs: init at 1.79.0
-Date: Tue, 24 Feb 2026 03:04:58 +0000
-Message-ID: <493539.patch.85744ca11da6@nixpkgs.nixlore.dev>
-In-Reply-To: <493539@nixpkgs.nixlore.dev>
-References: <493539@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.autodocsumm
+Date: Tue, 24 Feb 2026 03:08:06 +0000
+Message-ID: <493540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493539/commits/85744ca11da6366062eded33b106160ac326f829
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493540
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lakefs/package.nix | 82 ++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/la/lakefs/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/la/lakefs/package.nix b/pkgs/by-name/la/lakefs/package.nix
-new file mode 100644
-index 000000000000..1ad8c3fbc909
---- /dev/null
-+++ b/pkgs/by-name/la/lakefs/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nodejs_22,
-+  installShellFiles,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "lakefs";
-+  version = "1.79.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "treeverse";
-+    repo = "lakeFS";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UL9JvrNvtHADI0POguLXMDNNvO1oKHXXwfr8tOyvFYc=";
-+  };
-+
-+  webui = buildNpmPackage {
-+    pname = "lakefs-webui";
-+
-+    inherit (finalAttrs) version src;
-+
-+    sourceRoot = "${finalAttrs.src.name}/webui";
-+
-+    nodejs = nodejs_22;
-+
-+    npmDepsHash = "sha256-Z9oOIKK6Hm/Bg3E37f4FqFFL1exMIf0KNEHQXIyox+Q=";
-+
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r dist $out
-+      runHook postInstall
-+    '';
-+  };
-+
-+  subPackages = [ "cmd/lakefs" ];
-+  proxyVendor = true;
-+  vendorHash = "sha256-6XOJBDdAERD6mcneQ7UFqAPGq+pXroNlzQGNvycpVBc=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/treeverse/lakefs/pkg/version.Version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  preBuild = ''
-+    mkdir -p webui/dist
-+    cp -r ${finalAttrs.webui}/* webui/dist/
-+    go generate ./pkg/api/apigen ./pkg/auth ./pkg/authentication
-+  '';
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd lakefs \
-+      --bash <($out/bin/lakefs completion bash) \
-+      --fish <($out/bin/lakefs completion fish) \
-+      --zsh <($out/bin/lakefs completion zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Data version control for object storage (Git for data)";
-+    homepage = "https://lakefs.io/";
-+    downloadPage = "https://github.com/treeverse/lakeFS";
-+    changelog = "https://github.com/treeverse/lakeFS/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    mainProgram = "lakefs";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+- Unstable (26.05)
+
+### Steps to reproduce
+```shell
+nix build github:NixOS/nixpkgs/f568b13456f0688c6aa3a3d0892ee8229fc779af#python3Packages.autodocsumm
+```
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for autodocsumm-0.2.14-py3-none-any.whl
+  - sphinx<9.0,>=4.0 not satisfied by version 9.1.0
+```
+### Additional context
+
+https://github.com/Chilipp/autodocsumm/issues/108
+
+This prevents building `beets` (via `sphinx-toolbox`).
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.9, NixOS, 26.05 (Yarara), 26.05.20260208.5a7f318`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/lmrm4cl4yiai1gzsigxb7nw51r1843w4-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493540
