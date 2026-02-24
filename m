@@ -1,17 +1,42 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultralytics: 8.4.14 -> 8.4.15
-Date: Tue, 24 Feb 2026 11:10:29 +0000
-Message-ID: <493533.r3846938685@nixpkgs.nixlore.dev>
-In-Reply-To: <493533@nixpkgs.nixlore.dev>
-References: <493533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.picosvg: fix test failures
+Date: Tue, 24 Feb 2026 11:11:35 +0000
+Message-ID: <493376.c3950953647@nixpkgs.nixlore.dev>
+In-Reply-To: <493376@nixpkgs.nixlore.dev>
+References: <493376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493533#pullrequestreview-3846938685
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493376#issuecomment-3950953647
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493376`
+Commit: `4828cbeb1b8185b33044e599ee5d51c73750756c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- jetbrains-mono
+- nanoemoji (python313Packages.nanoemoji)
+- nanoemoji.dist (python313Packages.nanoemoji.dist)
+- openmoji-black
+- openmoji-color
+- pdftowrite
+- pdftowrite.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- python313Packages.picosvg
+- python313Packages.picosvg.dist
+- python314Packages.picosvg
+- python314Packages.picosvg.dist
+- serenityos-emoji-font
