@@ -1,48 +1,35 @@
-From: "gl1tchxd-git" <gl1tchxd-git@users.noreply.github.com>
+From: "gl1tchxd" <contact@gl1tchxd.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tetro-tui: init at 3.6.1
-Date: Tue, 24 Feb 2026 10:57:03 +0000
-Message-ID: <493620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add gl1tchxd
+Date: Tue, 24 Feb 2026 10:57:04 +0000
+Message-ID: <493620.patch.f3f83ec4ed2b@nixpkgs.nixlore.dev>
+In-Reply-To: <493620@nixpkgs.nixlore.dev>
+References: <493620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620/commits/f3f83ec4ed2bcb75a6c90240a9075b399d39ba20
 X-GitHub-Login: gl1tchxd-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New Package: [tetro-tui](https://crates.io/crates/tetro-tui)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493620
-base-commit: 5ce40dbee2428f2c552abdf0aa7e0d3ce67230fc
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 23cf0097e5d6..9d21cf90555d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9987,6 +9987,12 @@
+     github = "gkleen";
+     githubId = 20089782;
+   };
++  gl1tchxd = {
++    name = "Felix Buchsteiner";
++    github = "gl1tchxd-git";
++    githubId = 92686452;
++    email = "contact@gl1tchxd.at";
++  };
+   gleber = {
+     email = "gleber.p@gmail.com";
+     github = "gleber";
