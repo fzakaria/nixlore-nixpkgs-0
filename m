@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcomps: 0.1.23 -> 0.1.24
-Date: Tue, 24 Feb 2026 08:45:04 +0000
-Message-ID: <493426.r3846069677@nixpkgs.nixlore.dev>
-In-Reply-To: <493426@nixpkgs.nixlore.dev>
-References: <493426@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.13-sphinx-prompt-1.10.2
+Date: Tue, 24 Feb 2026 08:45:07 +0000
+Message-ID: <493470.c3950103277@nixpkgs.nixlore.dev>
+In-Reply-To: <493470@nixpkgs.nixlore.dev>
+References: <493470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493426#pullrequestreview-3846069677
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493470#issuecomment-3950103277
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+It does. :)
