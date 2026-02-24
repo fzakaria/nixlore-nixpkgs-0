@@ -1,19 +1,47 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: make --diff works with 'dry-activate'
-Date: Tue, 24 Feb 2026 23:25:12 +0000
-Message-ID: <493808.c3955297678@nixpkgs.nixlore.dev>
-In-Reply-To: <493808@nixpkgs.nixlore.dev>
-References: <493808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ollama: 0.15.6 -> 0.17.0
+Date: Tue, 24 Feb 2026 23:25:35 +0000
+Message-ID: <493841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808#issuecomment-3955297678
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493841
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've tested it now, and sorry for missing the fact that `dry-build` fails with `--diff` to begin with.
-> 
-> Aside from the fact that we warn on no-op only for `dry-build` and not for e.g. `repl`, everything looks good. For consistency, I suggest either removing the warning, or warning on all actions for which `--diff` is a no-op.
+Looking at the description of `proxyVendor` this might break the build for darwin, but i have no way to test that.
+## Things done
 
-Ok, good catch. I added all actions that `--diff` is a no-op.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493841
+base-commit: 25818c03431434b141e2be200350455555f837a2
