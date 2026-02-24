@@ -1,17 +1,27 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: Drop hardcoded default secret
-Date: Tue, 24 Feb 2026 19:10:34 +0000
-Message-ID: <484374.c3954183738@nixpkgs.nixlore.dev>
-In-Reply-To: <484374@nixpkgs.nixlore.dev>
-References: <484374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
+Date: Tue, 24 Feb 2026 19:23:18 +0000
+Message-ID: <484501.rc2849115695@nixpkgs.nixlore.dev>
+In-Reply-To: <484501.rc2838361251@nixpkgs.nixlore.dev>
+References: <484501@nixpkgs.nixlore.dev> <484501.rc2838361251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484374#issuecomment-3954183738
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#discussion_r2849115695
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Furthermore, it seems there is currently [no way to rotate the secret_key](https://github.com/grafana/grafana/issues/62737#issuecomment-3154444240), which I think is an important thing to mention for existing users of the module.
+> diff --git a/nixos/modules/programs/mpv.nix b/nixos/modules/programs/mpv.nix
+> @@ -0,0 +1,257 @@
+> [...]
+> +    mkOption
+> +    types
+> +    ;
+> +  inherit (builtins) typeOf stringLength;
+> +
+> +  cfg = config.programs.mpv;
+> +
+> +  mpvOption = with types; either str (either int (either bool float));
 
-There is no official way. If anyone else is looking I used this: https://github.com/erooke/grafana-secretkey-rotation-tool to do the rotation with good results.
+Done. I've also removed the `with types` in most cases.
