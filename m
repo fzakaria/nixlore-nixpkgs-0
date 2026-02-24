@@ -1,31 +1,48 @@
-From: "Aaron Kaiser" <a_kaiser@posteo.de>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] healthchecks: update django dependency from django_5 to django_6
-Date: Tue, 24 Feb 2026 11:06:02 +0000
-Message-ID: <493625.patch.8436cc978564@nixpkgs.nixlore.dev>
-In-Reply-To: <493625@nixpkgs.nixlore.dev>
-References: <493625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.221.0 -> 3.223.0
+Date: Tue, 24 Feb 2026 11:09:25 +0000
+Message-ID: <493626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493625/commits/8436cc978564fd08e57bd8eac9a461d1b9bc2bbc
-X-GitHub-Login: Rixxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493626
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/healthchecks/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/pulumi/pulumi/compare/v3.221.0...v3.223.0
 
-diff --git a/pkgs/by-name/he/healthchecks/package.nix b/pkgs/by-name/he/healthchecks/package.nix
-index 3c72c1fede62..85658a0d8479 100644
---- a/pkgs/by-name/he/healthchecks/package.nix
-+++ b/pkgs/by-name/he/healthchecks/package.nix
-@@ -9,7 +9,7 @@ let
-   py = python3.override {
-     self = py;
-     packageOverrides = final: prev: {
--      django = prev.django_5;
-+      django = prev.django_6;
-     };
-   };
- in
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493626
+base-commit: a91c3c932b54f7c43e351ca4a01a7d6910565444
