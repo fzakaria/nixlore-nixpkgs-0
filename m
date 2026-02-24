@@ -1,48 +1,38 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miracle-wm: 0.8.2 -> 0.8.3
-Date: Tue, 24 Feb 2026 19:23:30 +0000
-Message-ID: <493757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mir: Fix remaining reference to boost_system
+Date: Tue, 24 Feb 2026 19:23:31 +0000
+Message-ID: <493757.patch.490cad432936@nixpkgs.nixlore.dev>
+In-Reply-To: <493757@nixpkgs.nixlore.dev>
+References: <493757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493757/commits/490cad4329363c5954d3f345d36adfd6dedecf20
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/miracle-wm-org/miracle-wm/compare/v0.8.2...v0.8.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493757
-base-commit: a8d5a7b7bd6f2bef8a98d84ea3b2deb25611c5e9
+ pkgs/servers/mir/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
+index 86e5c791a886..fd220dbc6e41 100644
+--- a/pkgs/servers/mir/default.nix
++++ b/pkgs/servers/mir/default.nix
+@@ -8,6 +8,15 @@ in
+     version = "2.25.2";
+     hash = "sha256-+nahWuAcGWgxBM6/a2HWwDw5DkQpUt5i/CEGzTLwNQw=";
+     cargoHash = "sha256-fVD+RGU/2UGVihIktKg2+eDWmlWomDOAcrY6k2XwF1c=";
++    patches = [
++      # Fix leftover boost_system references when linking miracle-wm (library no longer exists)
++      # https://github.com/canonical/mir/pull/4721
++      (fetchpatch {
++        name = "mir-tests-mirtest.pc.in-Drop-remaining-references-to-boost_system.patch";
++        url = "https://github.com/canonical/mir/commit/14d396ecef4611e9182d78890a2d908439478799.patch";
++        hash = "sha256-IpX/7lkuYwoITzOz/gF5q7TAFUg4YH0IY2fWkorIEiM=";
++      })
++    ];
+   };
+ 
+   mir_2_15 = common {
