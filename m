@@ -1,41 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catch2_3: 3.12.0 -> 3.13.0
-Date: Tue, 24 Feb 2026 07:16:37 +0000
-Message-ID: <493582.patch.3cb571199408@nixpkgs.nixlore.dev>
-In-Reply-To: <493582@nixpkgs.nixlore.dev>
-References: <493582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rumdl: 0.1.22 -> 0.1.26
+Date: Tue, 24 Feb 2026 07:17:09 +0000
+Message-ID: <493583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493582/commits/3cb5711994089f9433dd46ccafb8f3bfcbdc2024
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/catchorg/Catch2/compare/v3.12.0...v3.13.0
+Bot-based backport to `release-25.11`, triggered by a label in #493568.
 
-Changelog: https://github.com/catchorg/Catch2/blob/v3.13.0/docs/release-notes.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ca/catch2_3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ca/catch2_3/package.nix b/pkgs/by-name/ca/catch2_3/package.nix
-index fb439afc929b..dcb6c7bcf2ed 100644
---- a/pkgs/by-name/ca/catch2_3/package.nix
-+++ b/pkgs/by-name/ca/catch2_3/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "catch2";
--  version = "3.12.0";
-+  version = "3.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "catchorg";
-     repo = "Catch2";
-     tag = "v${version}";
--    hash = "sha256-M1n2jWiA0hNCNqO3zSXRANiaMVCebn7/VU/4FfcjoA8=";
-+    hash = "sha256-WKp6/NX1SQJFLijW/fKwbR1FRoboAklDiHT6WqPRBjw=";
-   };
- 
-   patches = lib.optionals stdenv.cc.isClang [
+GitHub: https://github.com/NixOS/nixpkgs/pull/493583
+base-commit: e764fc9a405871f1f6ca3d1394fb422e0a0c3951
