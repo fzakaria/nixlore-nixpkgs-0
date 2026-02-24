@@ -1,21 +1,96 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/cygwin: add cross bootstrap tools
-Date: Tue, 24 Feb 2026 12:43:58 +0000
-Message-ID: <475998.c3951519038@nixpkgs.nixlore.dev>
-In-Reply-To: <475998@nixpkgs.nixlore.dev>
-References: <475998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.reanimate: unbreak
+Date: Tue, 24 Feb 2026 12:52:32 +0000
+Message-ID: <475922.rc2846942567@nixpkgs.nixlore.dev>
+In-Reply-To: <475922.rc2845688461@nixpkgs.nixlore.dev>
+References: <475922@nixpkgs.nixlore.dev> <475922.rc2845688461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475998#issuecomment-3951519038
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475922#discussion_r2846942567
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we just cross compile from a pure bootstrap platform and say, well, you need multiple types of builders if it isn't cached?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2444,6 +2444,52 @@ with haskellLib;
+> [...]
+> +        pservers-grad-14-b.svg \
+> +        pservers-grad-15-b.svg \
+> +        pservers-grad-16-b.svg \
+> +        pservers-grad-22-b.svg \
+> +      ; do
+> +        mv test/bad/$f test/good/$f
+> +      done
+> +    '';
 
-I did have a stdenv based on stdenv/cross before this one.  It would be very frustrating for an end user IMO.
+The patch is supposed to move the files, but they don't. If I comment out this manual moving and build with
 
-This is quite similar to what freebsd and darwin do.  This change doesn't even have the stdenv yet.  I really just want all the things required by stdenv to be in hydra, so we can keep them building while we do the rest of the work.
+```bash
+nix-build --show-trace --no-out-link -K -A  haskellPackages.reanimate-svg --arg config '{ allowBroken = true; }'
+```
 
-I think long-term, minimal-bootstrap would be a great way to go, but it's very linux-centric at the moment.
+the tests fail, and when I go into the failed build directory, I see that the relevant test files have not actually been moved:
+
+```bash
+test> eza -l -g --icons bad | rg "filters-displace-02-f.svg" # supposed to be moved to good
+.rwxr-xr-x 5.3k nixbld1 nixbld  9 Sep  2001 filters-displace-02-f.svg
+test> eza -l -g --icons good | rg "animate-elem-32-t.svg" # supposed to be moved to bad
+.rwxr-xr-x  9.0k nixbld1 nixbld  9 Sep  2001 animate-elem-32-t.svg
+```
+
+It seems like renaming is not supported by Nix patches. Basically none of these patches apply: 
+
+```git
+ test/{good => bad}/animate-elem-32-t.svg     |   0
+ test/{good => bad}/fonts-desc-02-t.svg       |   0
+ test/{good => bad}/shapes-ellipse-02-t.svg   |   0
+ test/{good => bad}/shapes-intro-01-t.svg     |   0
+ test/{good => bad}/styling-css-06-b.svg      |   0
+ test/{good => bad}/text-intro-05-t.svg       |   0
+ test/{bad => good}/filters-displace-02-f.svg |   0
+ test/{bad => good}/filters-gauss-01-b.svg    |   0
+ test/{bad => good}/masking-mask-01-b.svg     |   0
+ test/{bad => good}/painting-render-01-b.svg  |   0
+ test/{bad => good}/pservers-grad-04-b.svg    |   0
+ test/{bad => good}/pservers-grad-05-b.svg    |   0
+ test/{bad => good}/pservers-grad-07-b.svg    |   0
+ test/{bad => good}/pservers-grad-08-b.svg    |   0
+ test/{bad => good}/pservers-grad-09-b.svg    |   0
+ test/{bad => good}/pservers-grad-10-b.svg    |   0
+ test/{bad => good}/pservers-grad-11-b.svg    |   0
+ test/{bad => good}/pservers-grad-12-b.svg    |   0
+ test/{bad => good}/pservers-grad-14-b.svg    |   0
+ test/{bad => good}/pservers-grad-15-b.svg    |   0
+ test/{bad => good}/pservers-grad-16-b.svg    |   0
+ test/{bad => good}/pservers-grad-22-b.svg    |   0
+ 30 files changed, 658 insertions(+), 553 deletions(-)
+ rename test/{good => bad}/animate-elem-32-t.svg (100%)
+ rename test/{good => bad}/fonts-desc-02-t.svg (100%)
+ rename test/{good => bad}/shapes-ellipse-02-t.svg (100%)
+ rename test/{good => bad}/shapes-intro-01-t.svg (100%)
+ rename test/{good => bad}/styling-css-06-b.svg (100%)
+ rename test/{good => bad}/text-intro-05-t.svg (100%)
+ rename test/{bad => good}/filters-displace-02-f.svg (100%)
+ rename test/{bad => good}/filters-gauss-01-b.svg (100%)
+ rename test/{bad => good}/masking-mask-01-b.svg (100%)
+ rename test/{bad => good}/painting-render-01-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-04-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-05-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-07-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-08-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-09-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-10-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-11-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-12-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-14-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-15-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-16-b.svg (100%)
+ rename test/{bad => good}/pservers-grad-22-b.svg (100%)
+```
+
+I'll add a comment explaining this. 
+
+Likewise, please see a discussion with maralorn above for why a test needed to be manually deleted in `reanimate` (although that was for different reasons). 
+
+You talk as if the patch and renaming is expected to work. Am I doing something wrong?
