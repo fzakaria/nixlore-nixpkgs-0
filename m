@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci: module maintainer review requests; nixos/modules: init `meta.teams`
-Date: Tue, 24 Feb 2026 10:14:02 +0000
-Message-ID: <488014.c3950573346@nixpkgs.nixlore.dev>
-In-Reply-To: <488014@nixpkgs.nixlore.dev>
-References: <488014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: 1.11.0 -> 1.13.1
+Date: Tue, 24 Feb 2026 12:13:04 +0000
+Message-ID: <487689.c3951330745@nixpkgs.nixlore.dev>
+In-Reply-To: <487689@nixpkgs.nixlore.dev>
+References: <487689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014#issuecomment-3950573346
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487689#issuecomment-3951330745
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth @philiptaron Addressed all your feedback :)
+I have [built the world](https://cl.tvl.fyi/c/depot/+/14010) on TVL infra using this commit cherry-picked onto a known good nixos-unstable commit, testing builds against a wide range of heterogeneous NixOS systems and applications. Zero build failures (including on desktop systems).
+
+I'm now trialing the commit on a personal machine, but it seems like everything is fine! Will approve later today unless I find any issues randomly.
