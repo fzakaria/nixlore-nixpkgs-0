@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peteonrails" <peteonrails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiledb: fix build on darwin; libpqxx: use lib.meta.availableOn to only run tests when supported
-Date: Tue, 24 Feb 2026 17:04:04 +0000
-Message-ID: <491215.merged.1771952644@nixpkgs.nixlore.dev>
-In-Reply-To: <491215@nixpkgs.nixlore.dev>
-References: <491215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
+Date: Tue, 24 Feb 2026 17:26:32 +0000
+Message-ID: <491124.c3953623601@nixpkgs.nixlore.dev>
+In-Reply-To: <491124@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3953623601
+X-GitHub-Login: peteonrails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ee6daa98978e197c5d05ba9920bd492ff28bc6.
+> https://github.com/peteonrails/voxtype/blob/a7bde400235084a6a73ca623d43dd44f9564297d/src/output/post_process.rs#L233-L239 test fails with -
+
+I'm looking up into this upstream.
