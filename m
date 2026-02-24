@@ -1,19 +1,24 @@
-From: "tommorris" <tommorris@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.jeepney installCheck fails on darwin: dbus-run-session / DBUS_LAUNCHD_SESSION_BUS_SOCKET
-Date: Tue, 24 Feb 2026 23:08:10 +0000
-Message-ID: <493775.c3955235993@nixpkgs.nixlore.dev>
-In-Reply-To: <493775@nixpkgs.nixlore.dev>
-References: <493775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.4 -> 15.5.5
+Date: Tue, 24 Feb 2026 23:09:07 +0000
+Message-ID: <493834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493775#issuecomment-3955235993
-X-GitHub-Login: tommorris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a similar build fail today. The README.md for `yt-dlp` describes the purpose of the `secretstorage` optional dependency (which depends on jeepney and dbus) as follows:
+Bot-based backport to `release-25.11`, triggered by a label in #491726.
 
-> For `--cookies-from-browser` to access the **Gnome** keyring while decrypting cookies of **Chromium**-based browsers on **Linux**.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Given there's basically no reason a macOS user will need `secretstorage` to use `yt-dlp`, could we just exclude it from optional dependencies for builds on Darwin? If there *are* packages that need the whole jeepney and D-Bus stack on Darwin, those packages can run the tests (or break if there's an upstream issue) without affecting builds that won't use the dependency. (This is all dependent on there being a way to change this - I'm still too much of a Nix newbie and don't know...)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493834
+base-commit: b44c10a368fedc07273aefc6692f847a7374a477
