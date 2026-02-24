@@ -1,20 +1,19 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add Subserial
-Date: Tue, 24 Feb 2026 01:22:02 +0000
-Message-ID: <493234.c3948331010@nixpkgs.nixlore.dev>
-In-Reply-To: <493234@nixpkgs.nixlore.dev>
-References: <493234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: use only finalAttrs everywhere where finalAttrs and rec was used at the same time
+Date: Tue, 24 Feb 2026 02:48:43 +0000
+Message-ID: <493141.r3844727550@nixpkgs.nixlore.dev>
+In-Reply-To: <493141@nixpkgs.nixlore.dev>
+References: <493141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493234#issuecomment-3948331010
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493141#pullrequestreview-3844727550
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> running the script would take care of all that
+Approved.
 
-It should update hashes and `cargoDeps`, but there were some breaking changes, so dependencies in `buildInputs` and `nativeBuildInputs` need to be added.
-> prep the commit
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Yes, draft pr would be great. Just tag me there after you are done.
+Reviewed-by: guylamar2006 <guylamar2006@users.noreply.github.com>
