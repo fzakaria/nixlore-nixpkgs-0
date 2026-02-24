@@ -1,41 +1,36 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sops: 3.12.0 -> 3.12.1
-Date: Tue, 24 Feb 2026 13:02:12 +0000
-Message-ID: <493655.patch.3fa356c4ab59@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sops: update meta.changelog URL
+Date: Tue, 24 Feb 2026 13:02:13 +0000
+Message-ID: <493655.patch.e88ee810297a@nixpkgs.nixlore.dev>
 In-Reply-To: <493655@nixpkgs.nixlore.dev>
 References: <493655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493655/commits/3fa356c4ab59081efbaead059cf46fb551d737f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493655/commits/e88ee810297ae5eed27dd52be5c212b1c8fe10b4
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getsops/sops/blob/main/CHANGELOG.md#3121
+Switch from .rst to .md as the former only contains this text:
 
-(cherry picked from commit 66c533e3d05ce3b6f7042c9e26eae2e9e800906a)
+  The changelog can be found in CHANGELOG.md.
+
+(cherry picked from commit b6ad490e1808fd416ae28b9335df4e0c25b1d417)
 ---
- pkgs/by-name/so/sops/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/so/sops/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
-index 260323187d83..6ab092c0cd15 100644
+index 6ab092c0cd15..5a18ec4e07c5 100644
 --- a/pkgs/by-name/so/sops/package.nix
 +++ b/pkgs/by-name/so/sops/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule (final: {
-   pname = "sops";
--  version = "3.12.0";
-+  version = "3.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "getsops";
-     repo = final.pname;
-     tag = "v${final.version}";
--    hash = "sha256-fmOBEu/WnDyk6Nd4vwAs9Qdr4XlXNGJPX9bX9JymEWA=";
-+    hash = "sha256-65M6rv4dE2edm+k0mPDZkrOb/LY1Cyi4y1D7xaoOdfw=";
-   };
- 
-   vendorHash = "sha256-dniVUk/PsF111UCujFY6zIKR1cp8c8ZawH2ywMef9hE=";
+@@ -62,7 +62,7 @@ buildGoModule (final: {
+   meta = {
+     homepage = "https://getsops.io/";
+     description = "Simple and flexible tool for managing secrets";
+-    changelog = "https://github.com/getsops/sops/blob/v${final.version}/CHANGELOG.rst";
++    changelog = "https://github.com/getsops/sops/blob/v${final.version}/CHANGELOG.md";
+     mainProgram = "sops";
+     maintainers = with lib.maintainers; [
+       Scrumplex
