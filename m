@@ -1,38 +1,44 @@
-From: "Jason Odoom" <jasonodoom@riseup.net>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] libsoup_3: add patch for CVE-2025-11021
-Date: Tue, 24 Feb 2026 07:31:08 +0000
-Message-ID: <493587.patch.e401c4e928db@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] libpq: 18.1 -> 18.2
+Date: Tue, 24 Feb 2026 07:31:09 +0000
+Message-ID: <493587.patch.6366e2d52182@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/e401c4e928dbac6ae64f4f70b72af253dcfcbec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/6366e2d521820333a4b6c28e8e2886c29732f516
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream patch: https://gitlab.gnome.org/GNOME/libsoup/-/commit/9e1a427d2f047439d0320defe1593e6352595788
+Release Notes:
+https://github.com/postgres/postgres/blob/REL_18_STABLE/doc/src/sgml/release-18.sgml
 
-Fixes: CVE-2025-11021
-(cherry picked from commit 5618939936e7ae9d0939df1412520cc0f501687f)
+(cherry picked from commit c9967163b89c10f8b4891a19f7d4003f013a1502)
 ---
- pkgs/development/libraries/libsoup/3.x.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
-index bc1c1c548929..9e8d8fb5653a 100644
---- a/pkgs/development/libraries/libsoup/3.x.nix
-+++ b/pkgs/development/libraries/libsoup/3.x.nix
-@@ -44,6 +44,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/libsoup/-/commit/2316e56a5502ac4c41ef4ff56a3266e680aca129.patch";
-       hash = "sha256-6TOM6sygVPpBWjTNgFG37JFbJDl0t2f9Iwidvh/isa4=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2025-11021.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libsoup/-/commit/9e1a427d2f047439d0320defe1593e6352595788.patch";
-+      hash = "sha256-08WiDnqg4//y8uPhIcV6svWdpRo27FmW+6DHy4OEZk8=";
-+    })
-   ];
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 0faf9f4f6ed5..393341f0c919 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -40,14 +40,14 @@
  
-   depsBuildBuild = [
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+-  version = "18.1";
++  version = "18.2";
+ 
+   src = fetchFromGitHub {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+-    rev = "refs/tags/REL_18_1";
+-    hash = "sha256-cZA2hWtr5RwsUrRWkvl/yvUzFPSfdtpyAKGXfrVUr0g=";
++    rev = "refs/tags/REL_18_2";
++    hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
+   };
+ 
+   __structuredAttrs = true;
