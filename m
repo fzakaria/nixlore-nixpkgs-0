@@ -1,15 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "crueter" <crueter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codespelunker: 2.0.0 -> 3.0.0
-Date: Tue, 24 Feb 2026 23:41:37 +0000
-Message-ID: <493259.merged.1771976497@nixpkgs.nixlore.dev>
-In-Reply-To: <493259@nixpkgs.nixlore.dev>
-References: <493259@nixpkgs.nixlore.dev>
+Subject: Re: eden: General comments
+Date: Tue, 24 Feb 2026 23:59:29 +0000
+Message-ID: <493088.c3955427258@nixpkgs.nixlore.dev>
+In-Reply-To: <493088@nixpkgs.nixlore.dev>
+References: <493088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493259
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493088#issuecomment-3955427258
+X-GitHub-Login: crueter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d7e456a88d23cb2503669ed5217f564a33254bf.
+> YUZU_USE_QT_MULTIMEDIA is not functional for Qt 6 and we will eventually remove it upstream
+
+Someone opened up a PR to bring it up for Qt 6: https://git.eden-emu.dev/eden-emu/eden/pulls/3630
+
+It probably will not reach 0.2.0. I think you can just keep it for now since it's likely to make it into the next release
