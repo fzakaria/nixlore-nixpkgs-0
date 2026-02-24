@@ -1,22 +1,22 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 22 Feb 2026 22:11:05 +0000
-Message-ID: <446307.c3941802927@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 22:26:52 +0000
+Message-ID: <446307.c3955091336@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3941802927
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3955091336
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi thanks for the feedback. Some quick answers from my phone.
+Hi, I just came across this PR. I saw that all the `credentials_path` options use `lib.types.path`. Could you relax this, so that I can use systemd credentials? Basically, right now (with NixOS unstable, not this PR), I set these:
 
-1. Looks like a crowdsec "feature"
-2. The simplest way is to send your caddy logs to journald. I'll look into adding an option to allow easier log file access 
-3. Not sure we can do much about this in this PR. I see you use iptables, maybe switching to nftables will make a difference?
-4. There are nixos options in this module to configure the parsers and all other configurations that are then converted into yaml files in etc automatically by the module. We could add a whitelists option, but I would still encourage users to understand the upstream project's native configuration
-5. For community lists, you can try my PR #486054 
-I haven't marked it as ready yet because it's still targeting my fork, but it's fully usable. Please also suggest any blocklists you use to the upstream if they don't list them already.
+```nix
+services.crowdsec.settings.general.api.client.credentials_path = lib.mkForce "\${CREDENTIALS_DIRECTORY}/csec-creds";
+systemd.services.crowdsec.serviceConfig.LoadCredential = [ "csec-creds:csec-creds" ];
+```
+
+This way, CrowdSec should pick up the path to the credentials using the `$CREDENTIALS_DIRECTORY` env var, which is set by systemd (due to the `LoadCredential` argument). However, if you were to force that this option be a path and not any string, I can't load the credential.
