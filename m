@@ -1,57 +1,192 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runescape: drop
-Date: Tue, 24 Feb 2026 12:35:45 +0000
-Message-ID: <493649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runescape: drop
+Date: Tue, 24 Feb 2026 12:35:46 +0000
+Message-ID: <493649.patch.8cb81b7291c6@nixpkgs.nixlore.dev>
+In-Reply-To: <493649@nixpkgs.nixlore.dev>
+References: <493649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493649/commits/8cb81b7291c6bcc75fda4ebf35a39125c7f56659
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `runescape` package is currently broken and requires significant maintenance. Key issues include:
-- **Broken Build**: Requires dependency fixes; the upstream URL for the current version (out-of-date) is no longer active.
-- **Security**: Depends on EOL insecure dependencies, such as OpenSSL 1.1 (https://github.com/NixOS/nixpkgs/issues/269713) and GTK 2 (https://github.com/NixOS/nixpkgs/issues/410814).
-- **Maintenance Gap**: The package has seen minimal activity, with the last updates in [August 2025](https://github.com/NixOS/nixpkgs/pull/435319) by myself and [January 2023](https://github.com/NixOS/nixpkgs/pull/213599) by the previous solo maintainer. It is currently without a maintainer.
-- **Incompatibility**: Most users have migrated to Jagex Accounts, which are incompatible with this client. Users now require the official Jagex Launcher (not available on linux) or community alternatives like `bolt-launcher`.
-
-As I no longer use the package and cannot provide the necessary updates, I suggest removal unless there is interest from a new maintainer.
-```
-$ NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_INSECURE=1 nix-build -A runescape
-    error: 'runescape' was removed due to a lack of maintenance, insecure dependencies, and incompatibility with Jagex accounts. Please consider using 'bolt-launcher' instead.
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493649
-base-commit: 89bb5c5da7a857869cc88ef9b856bffdff8af264
+ pkgs/by-name/ru/runescape/package.nix | 154 --------------------------
+ pkgs/top-level/aliases.nix            |   1 +
+ 2 files changed, 1 insertion(+), 154 deletions(-)
+ delete mode 100644 pkgs/by-name/ru/runescape/package.nix
+
+diff --git a/pkgs/by-name/ru/runescape/package.nix b/pkgs/by-name/ru/runescape/package.nix
+deleted file mode 100644
+index a566c6e6e964..000000000000
+--- a/pkgs/by-name/ru/runescape/package.nix
++++ /dev/null
+@@ -1,154 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  autoPatchelfHook,
+-  buildFHSEnv,
+-  cairo,
+-  dpkg,
+-  fetchurl,
+-  gcc-unwrapped,
+-  glib,
+-  glibc,
+-  gtk2-x11,
+-  libGL,
+-  libpulseaudio,
+-  libsm,
+-  libxxf86vm,
+-  libx11,
+-  openssl_1_1,
+-  pango,
+-  SDL2,
+-  wrapGAppsHook3,
+-  xdg-utils,
+-  xorg_sys_opengl,
+-  zlib,
+-}:
+-let
+-
+-  runescape = stdenv.mkDerivation rec {
+-    pname = "runescape-launcher";
+-    version = "2.2.11";
+-
+-    # Packages: https://content.runescape.com/downloads/ubuntu/dists/trusty/non-free/binary-amd64/Packages
+-    # upstream is https://content.runescape.com/downloads/ubuntu/pool/non-free/r/${pname}/${pname}_${version}_amd64.deb
+-    src = fetchurl {
+-      url = "https://archive.org/download/${pname}_${version}_amd64/${pname}_${version}_amd64.deb";
+-      sha256 = "0dyilgbsr28zqpf711wygg706vn7sqxklnsnbghwkxfzzjppz2xw";
+-    };
+-
+-    nativeBuildInputs = [
+-      autoPatchelfHook
+-      dpkg
+-      wrapGAppsHook3
+-    ];
+-
+-    buildInputs = [
+-      cairo
+-      gcc-unwrapped
+-      glib
+-      glibc
+-      gtk2-x11
+-      libsm
+-      libxxf86vm
+-      libx11
+-      openssl_1_1
+-      pango
+-      zlib
+-    ];
+-
+-    runtimeDependencies = [
+-      libGL
+-      libpulseaudio
+-      SDL2
+-      openssl_1_1
+-      xdg-utils # The launcher uses `xdg-open` to open HTTP URLs in the user's browser
+-      xorg_sys_opengl
+-      zlib
+-    ];
+-
+-    dontUnpack = true;
+-
+-    preBuild = ''
+-      export DH_VERBOSE=1
+-    '';
+-
+-    envVarsWithXmodifiers = ''
+-      export MESA_GLSL_CACHE_DIR=~/Jagex
+-      export GDK_SCALE=2
+-      unset XMODIFIERS
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/bin $out/share
+-      dpkg -x $src $out
+-
+-      patchShebangs $out/usr/bin/runescape-launcher
+-      substituteInPlace $out/usr/bin/runescape-launcher \
+-        --replace "unset XMODIFIERS" "$envVarsWithXmodifiers" \
+-        --replace "/usr/share/games/runescape-launcher/runescape" "$out/share/games/runescape-launcher/runescape"
+-
+-      cp -r $out/usr/bin $out/
+-      cp -r $out/usr/share $out/
+-
+-      rm -r $out/usr
+-    '';
+-
+-    meta = {
+-      description = "Launcher for RuneScape 3, the current main RuneScape";
+-      homepage = "https://www.runescape.com/";
+-      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-      license = lib.licenses.unfree;
+-      maintainers = [ ];
+-      platforms = [ "x86_64-linux" ];
+-    };
+-  };
+-
+-in
+-
+-/*
+-  * We can patch the runescape launcher, but it downloads a client at runtime and checks it for changes.
+-  * For that we need use a buildFHSEnv.
+-  * FHS simulates a classic linux shell
+-*/
+-buildFHSEnv {
+-  pname = "RuneScape";
+-  inherit (runescape) version;
+-  targetPkgs = pkgs: [
+-    runescape
+-    cairo
+-    dpkg
+-    gcc-unwrapped
+-    glib
+-    glibc
+-    gtk2-x11
+-    libGL
+-    libpulseaudio
+-    libsm
+-    libxxf86vm
+-    libx11
+-    openssl_1_1
+-    pango
+-    SDL2
+-    xdg-utils
+-    libx11
+-    xorg_sys_opengl
+-    zlib
+-  ];
+-  multiPkgs = pkgs: [ libGL ];
+-  runScript = "runescape-launcher";
+-  extraInstallCommands = ''
+-    mkdir -p "$out/share/applications"
+-    cp ${runescape}/share/applications/runescape-launcher.desktop "$out/share/applications"
+-    cp -r ${runescape}/share/icons "$out/share/icons"
+-    substituteInPlace "$out/share/applications/runescape-launcher.desktop" \
+-      --replace "/usr/bin/runescape-launcher" "RuneScape"
+-  '';
+-
+-  meta = {
+-    description = "RuneScape Game Client (NXT) - Launcher for RuneScape 3";
+-    homepage = "https://www.runescape.com/";
+-    license = lib.licenses.unfree;
+-    maintainers = [ ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3e1c4acc1f0c..2dcc3d7f8f7b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1720,6 +1720,7 @@ mapAliases {
+   rucksack = throw "rucksack was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
+   runCommandNoCC = warnAlias "'runCommandNoCC' has been renamed to/replaced by 'runCommand'" runCommand; # Converted to warning 2025-10-28
+   runCommandNoCCLocal = warnAlias "'runCommandNoCCLocal' has been renamed to/replaced by 'runCommandLocal'" runCommandLocal; # Converted to warning 2025-10-28
++  runescape = throw "'runescape' was removed due to a lack of maintenance, insecure dependencies, and incompatibility with Jagex accounts. Please consider using 'bolt-launcher' instead."; # Added 2026-02-24
+   rust-hypervisor-firmware = throw "rust-hypevisor-firmware was removed, as it is no longer needed by Cloud Hypervisor and was broken"; # Added 2026-02-19
+   rust-synapse-state-compress = throw "'rust-synapse-state-compress' has been renamed to/replaced by 'rust-synapse-compress-state'"; # Converted to throw 2025-10-27
+   rustc-wasm32 = throw "'rustc-wasm32' has been renamed to/replaced by 'rustc'"; # Converted to throw 2025-10-27
