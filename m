@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-discord-rpc: 0.6.2 -> 0.6.3
-Date: Tue, 24 Feb 2026 07:54:31 +0000
-Message-ID: <493592.patch.7f91e766f499@nixpkgs.nixlore.dev>
-In-Reply-To: <493592@nixpkgs.nixlore.dev>
-References: <493592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: 2.1.21 -> 2.1.23
+Date: Tue, 24 Feb 2026 07:55:39 +0000
+Message-ID: <493585.r3845806500@nixpkgs.nixlore.dev>
+In-Reply-To: <493585@nixpkgs.nixlore.dev>
+References: <493585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493592/commits/7f91e766f499181f3f814ad00ed5e4877da6e40e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493585#pullrequestreview-3845806500
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/music-discord-rpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mu/music-discord-rpc/package.nix b/pkgs/by-name/mu/music-discord-rpc/package.nix
-index 3c688761edd3..cabecf32e976 100644
---- a/pkgs/by-name/mu/music-discord-rpc/package.nix
-+++ b/pkgs/by-name/mu/music-discord-rpc/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-discord-rpc";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "patryk-ku";
-     repo = "music-discord-rpc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Sc7K9xD+l48w5xXLWjSsw1eq+x0xP8QHMioPaulPP2E=";
-+    hash = "sha256-HZh7rwZR/9dccNyQV2BEyQF2vtoH+L/lW4L4hu9RJTI=";
-   };
- 
--  cargoHash = "sha256-nHG6W6WbMNVmsnG1f5o0obp5SEUI4UIyyJDvgS6sUzA=";
-+  cargoHash = "sha256-vCqjeY07R/AuNruBYS3sc7n9kN/Y4IwvvpSooWTu7Oc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+LGTM
+
+Reviewed-by: MrSom3body <MrSom3body@users.noreply.github.com>
