@@ -1,48 +1,48 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb-zed: 0.30.2 -> 0.35.0
-Date: Tue, 24 Feb 2026 19:56:37 +0000
-Message-ID: <493763.patch.faefda2b03aa@nixpkgs.nixlore.dev>
-In-Reply-To: <493763@nixpkgs.nixlore.dev>
-References: <493763@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/komodo-core
+Date: Tue, 24 Feb 2026 19:57:15 +0000
+Message-ID: <493764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493763/commits/faefda2b03aa170536466b962888073ce4099998
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493764
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spicedb-zed/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sp/spicedb-zed/package.nix b/pkgs/by-name/sp/spicedb-zed/package.nix
-index 32874cdf1455..426f44c06d90 100644
---- a/pkgs/by-name/sp/spicedb-zed/package.nix
-+++ b/pkgs/by-name/sp/spicedb-zed/package.nix
-@@ -8,19 +8,22 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "zed";
--  version = "0.30.2";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ftSgp0zxUmSTJ7lFHxFdebKrCKbsRocDkfabVpyQ5Kg=";
-+    hash = "sha256-DeqfzI5+UPsR358QnummTp/cYCr2bIotB2tB/NYYd1M=";
-   };
- 
--  vendorHash = "sha256-2AkknaufRhv79c9WQtcW5oSwMptkR+FB+1/OJazyGSM=";
-+  vendorHash = "sha256-LnmY5GikIHgOBi0hWO5B5FyBymKSZZQMK5VnDj5Ge84=";
- 
-   ldflags = [ "-X 'github.com/jzelinskie/cobrautil/v2.Version=${finalAttrs.src.tag}'" ];
- 
-+  # Version test expects '(devel)' but version is being set to the package version
-+  checkFlags = [ "--skip=TestGetClientVersion" ];
-+
-   preCheck = ''
-     export NO_COLOR=true
-   '';
+- Unstable (26.05)
+
+### Describe the proposed module
+
+I would love to see a `komodo-core`-module, so that I can declare this in NixOS maybe with secret management by sops-nix.
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ChanningHe 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493764
