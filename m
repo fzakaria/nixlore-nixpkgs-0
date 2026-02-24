@@ -1,23 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs.config: make use of the module defined in config.nix
-Date: Tue, 24 Feb 2026 15:24:00 +0000
-Message-ID: <489889.r3848550411@nixpkgs.nixlore.dev>
-In-Reply-To: <489889@nixpkgs.nixlore.dev>
-References: <489889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
+Date: Tue, 24 Feb 2026 16:52:04 +0000
+Message-ID: <489829.rc2848360468@nixpkgs.nixlore.dev>
+In-Reply-To: <489829.rc2841902335@nixpkgs.nixlore.dev>
+References: <489829@nixpkgs.nixlore.dev> <489829.rc2841902335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889#pullrequestreview-3848550411
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2848360468
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -0,0 +1,231 @@
+> [...]
+> +  alsa-lib,
+> +  eigen,
+> +  gtest,
+> +  nlohmann_json,
+> +  onnxruntime,
+> +
+> +  # optional features
+> +  cudaSupport ? onnxruntime.cudaSupport,
 
-This doubles the module evaluation, leading to double the type checking, even in `packageOverrides` etc calls, as well as those unfree / insecure predicate functions.
-
-I would prefer to let Nixpkgs to the module evaluation, by forwarding the definitions and putting `apply = _nativeMergeIgnored: pkgs.config;` in the option.
-That way we have better a better separation of concerns, and the types are only applied once, which might matter in some corner cases.
-
-The Nixpkgs function doesn't support accepting raw `options.config.definitionsWithLocations` (or similar) definitions yet.
-So that would have to be added. I'd have to look into the exact details; maybe the new `mkDefinition` is also helpful.
+Partially opting into cuda support is not supported.
