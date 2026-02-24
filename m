@@ -1,15 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_099/100]_[Backport_staging-25.11]_perlPackages.CryptURan?= =?utf-8?q?dom:_0.54_->_0.55_(#49=E2=80=A6?=
-Date: Tue, 24 Feb 2026 07:31:44 +0000
-Message-ID: <493587.patch.2038443c2c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] alsa-lib: apply patch for CVE-2026-25068
+Date: Tue, 24 Feb 2026 07:31:45 +0000
+Message-ID: <493587.patch.49c0ad08b5b3@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/2038443c2c6c93bbc99938c5a8f64b7f0c1dbc3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/49c0ad08b5b3bf10d434ceb68fc6766d68c11e50
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2038443c2c6c93bbc99938c5a8f64b7f0c1dbc3f is a merge and has no patch of its own.]
+Fixes #488125
+
+(cherry picked from commit 4ba4d670a6e8847392fd905908d7f73b0498e559)
+---
+ pkgs/by-name/al/alsa-lib/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
+index d0768cf443e3..b2c7252329e8 100644
+--- a/pkgs/by-name/al/alsa-lib/package.nix
++++ b/pkgs/by-name/al/alsa-lib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   alsa-topology-conf,
+   alsa-ucm-conf,
+   testers,
+@@ -23,6 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # "libs" field to declare locations for both native and 32bit plugins, in
+     # order to support apps with 32bit sound running on x86_64 architecture.
+     ./alsa-plugin-conf-multilib.patch
++    (fetchpatch {
++      name = "CVE-2026-25068.patch";
++      url = "https://github.com/alsa-project/alsa-lib/commit/5f7fe33002d2d98d84f72e381ec2cccc0d5d3d40.patch";
++      hash = "sha256-4memtcg+FDOctX6wgiCdmnlG+IUS+5rL1f3LcsWS5lw=";
++    })
+   ];
+ 
+   enableParallelBuilding = true;
