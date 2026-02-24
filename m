@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.13.1 -> 1.14.1
-Date: Tue, 24 Feb 2026 11:31:32 +0000
-Message-ID: <493366.c3951077784@nixpkgs.nixlore.dev>
-In-Reply-To: <493366@nixpkgs.nixlore.dev>
-References: <493366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lager: 0.1.0 -> 0.1.2
+Date: Tue, 24 Feb 2026 11:53:51 +0000
+Message-ID: <493363.c3951205726@nixpkgs.nixlore.dev>
+In-Reply-To: <493363@nixpkgs.nixlore.dev>
+References: <493363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493366#issuecomment-3951077784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493363#issuecomment-3951205726
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> Fetch this patch instead [arximboldi/lager@0eb1d3d](https://github.com/arximboldi/lager/commit/0eb1d3d3a6057723c5b57b3e0ee3e41924ff419a) ("Stop using Boost::system")
+> 
+> Well, before that, we should probably also bump it to 0.1.2
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-493366-to-release-25.11 origin/release-25.11
-cd .worktree/backport-493366-to-release-25.11
-git switch --create backport-493366-to-release-25.11
-git cherry-pick -x 30add9edf173684304fa03d7730cec5352bd7c9a
-```
+Probably, because the patch can't be applied against 0.1.0  ;)
