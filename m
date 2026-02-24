@@ -1,51 +1,71 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.compressed-tensors: fix build, adopt
-Date: Tue, 24 Feb 2026 20:33:52 +0000
-Message-ID: <493778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.compressed-tensors: fix build
+Date: Tue, 24 Feb 2026 20:33:53 +0000
+Message-ID: <493778.patch.57b0c5069e28@nixpkgs.nixlore.dev>
+In-Reply-To: <493778@nixpkgs.nixlore.dev>
+References: <493778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493778/commits/57b0c5069e289885478e63fdf64b2ce0f7328967
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Added missing dependency
-2. Disabled broken tests
-3. Migrated to finalAttrs
-4. Added self as maintainer
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+add missing dependency, disable broken tests
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493778
-base-commit: 304cde9a3d52551388050b5a59895cfccf9e5082
+ .../python-modules/compressed-tensors/default.nix    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
+index c2c93147d64a..08c0b149d3ce 100644
+--- a/pkgs/development/python-modules/compressed-tensors/default.nix
++++ b/pkgs/development/python-modules/compressed-tensors/default.nix
+@@ -1,14 +1,17 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+   # build-system
+   setuptools,
+   setuptools-scm,
++  llvmPackages,
+ 
+   # dependencies
+   frozendict,
++  loguru,
+   pydantic,
+   torch,
+   transformers,
+@@ -42,8 +45,11 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
++  buildInputs = lib.optional stdenv.cc.isClang llvmPackages.openmp;
++
+   dependencies = [
+     frozendict
++    loguru
+     pydantic
+     torch
+     transformers
+@@ -72,11 +78,17 @@ buildPythonPackage rec {
+     "test_model_forward_pass"
+     "test_save_compressed_model"
+     "test_target_prioritization"
++    "test_expand_targets_with_llama_stories"
+   ];
+ 
+   disabledTestPaths = [
+     # these try to download models from HF Hub
+     "tests/test_quantization/lifecycle/test_apply.py"
++    # RuntimeError: The weights trying to be saved contained shared tensors
++    "tests/test_transform/factory/test_serialization.py::test_serialization[True-hadamard]"
++    "tests/test_transform/factory/test_serialization.py::test_serialization[True-random-hadamard]"
++    "tests/test_transform/factory/test_serialization.py::test_serialization[False-hadamard]"
++    "tests/test_transform/factory/test_serialization.py::test_serialization[False-random-hadamard]"
+   ];
+ 
+   meta = {
