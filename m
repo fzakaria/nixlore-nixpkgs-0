@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.10.3 -> 3.11.1
-Date: Tue, 24 Feb 2026 03:35:22 +0000
-Message-ID: <493543.merged.1771904122@nixpkgs.nixlore.dev>
-In-Reply-To: <493543@nixpkgs.nixlore.dev>
-References: <493543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-02-16 -> 0.2.0-nightly-2026-02-23
+Date: Tue, 24 Feb 2026 03:35:30 +0000
+Message-ID: <493474.merged.1771904130@nixpkgs.nixlore.dev>
+In-Reply-To: <493474@nixpkgs.nixlore.dev>
+References: <493474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493474
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e764fc9a405871f1f6ca3d1394fb422e0a0c3951.
+Merged into master as 94b9cf342ee93a94c83b9533861ee1b445c7cbf4.
