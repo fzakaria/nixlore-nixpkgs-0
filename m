@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.3 -> 1.35.4, vaultwarden.webvault: 2026.1.0+0 -> 2026.1.1+0
-Date: Tue, 24 Feb 2026 16:45:25 +0000
-Message-ID: <493483.c3953386941@nixpkgs.nixlore.dev>
-In-Reply-To: <493483@nixpkgs.nixlore.dev>
-References: <493483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
+Date: Tue, 24 Feb 2026 16:47:36 +0000
+Message-ID: <493475.c3953399601@nixpkgs.nixlore.dev>
+In-Reply-To: <493475@nixpkgs.nixlore.dev>
+References: <493475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493483#issuecomment-3953386941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475#issuecomment-3953399601
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fixing the tests. They add a new setup page that only appears once to install the extension.
+I had considered switching to a build bundle, but ultimately decided to keep the current implementation that includes `node_modules` for the following reasons:
+
+* Switching to build bundles would require special handling of npm dependencies related to node addons. It looks a little troublesome. I haven't debugged it in detail yet.
+* There needs to be an implementation that aligns with the implementation of `npm install @google/gemini-cli`. Fortunately, this version without bundles seems to behave consistently with `npm install @google/gemini-cli` and `npx @google/gemini-cli`.
