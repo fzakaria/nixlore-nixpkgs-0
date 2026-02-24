@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyiceberg:_disable_timing-sensi?= =?utf-8?q?tive_test_and_pydantic=E2=80=A6?=
-Date: Tue, 24 Feb 2026 02:52:32 +0000
-Message-ID: <493534.c3948594637@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 02:56:01 +0000
+Message-ID: <493534.c3948605850@nixpkgs.nixlore.dev>
 In-Reply-To: <493534@nixpkgs.nixlore.dev>
 References: <493534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493534#issuecomment-3948594637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493534#issuecomment-3948605850
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 493534`
 Commit: `578c8b789554c6eaf2c15c06fca88b2822567445`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 2 packages built:
 
