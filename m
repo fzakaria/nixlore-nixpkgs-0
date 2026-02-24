@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.19.4 -> 0.20.4
-Date: Tue, 24 Feb 2026 15:45:34 +0000
-Message-ID: <487040.closed.1771947934@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 15:45:36 +0000
+Message-ID: <487040.reopened.1771947936@nixpkgs.nixlore.dev>
 In-Reply-To: <487040@nixpkgs.nixlore.dev>
 References: <487040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
