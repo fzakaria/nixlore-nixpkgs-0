@@ -1,47 +1,43 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.15.6 -> 0.17.0
-Date: Tue, 24 Feb 2026 23:25:35 +0000
-Message-ID: <493841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: 0.15.6 -> 0.17.0
+Date: Tue, 24 Feb 2026 23:25:36 +0000
+Message-ID: <493841.patch.26e908600fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <493841@nixpkgs.nixlore.dev>
+References: <493841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493841/commits/26e908600fdf89c6d7e73c835dc9e734e56e8ca8
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the description of `proxyVendor` this might break the build for darwin, but i have no way to test that.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493841
-base-commit: 25818c03431434b141e2be200350455555f837a2
+ pkgs/by-name/ol/ollama/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 6369f10dd48f..a2d338cbcd97 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -137,16 +137,17 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.15.6";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-II9ffgkMj2yx7Sek5PuAgRnUIS1Kf1UeK71+DwAgBRE=";
++    hash = "sha256-bBoLUcWVsYxtwjJaa1hYTzodRSIT0yoF0raGItPLjR4=";
+   };
+ 
+-  vendorHash = "sha256-r7bSHOYAB5f3fRz7lKLejx6thPx0dR4UXoXu0XD7kVM=";
++  vendorHash = "sha256-Lc1Ktdqtv2VhJQssk8K1UOimeEjVNvDWePE9WkamCos=";
++  proxyVendor = true;
+ 
+   env =
+     lib.optionalAttrs enableRocm {
