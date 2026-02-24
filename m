@@ -1,19 +1,15 @@
-From: "asimon" <simon.allegraud@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-diagrams: init at 0.7.0
-Date: Tue, 24 Feb 2026 15:42:11 +0000
-Message-ID: <493690.patch.ee72698ee4af@nixpkgs.nixlore.dev>
-In-Reply-To: <493690@nixpkgs.nixlore.dev>
-References: <493690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_9: 1.9.0 -> 1.9.1
+Date: Tue, 24 Feb 2026 15:43:28 +0000
+Message-ID: <493607.merged.1771947808@nixpkgs.nixlore.dev>
+In-Reply-To: <493607@nixpkgs.nixlore.dev>
+References: <493607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493690/commits/ee72698ee4afabb6b3232fc940491b7314fb6a89
-X-GitHub-Login: Allsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493607
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 50453 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ee72698ee4afabb6b3232fc940491b7314fb6a89.patch
+Merged into master as 29475a83ba25747e600bf401ca872cde3b1af6c7.
