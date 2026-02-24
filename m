@@ -1,44 +1,52 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] expat: 2.7.3 -> 2.7.4
-Date: Tue, 24 Feb 2026 07:30:23 +0000
-Message-ID: <493587.patch.1fac75104084@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] libsoup_3: soup-init: Use libdl instead of gmodule in soup2_is_loaded
+Date: Tue, 24 Feb 2026 07:30:24 +0000
+Message-ID: <493587.patch.fbbd5ee387c9@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/1fac75104084bffc673eb14ab38dde2cd0256278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/fbbd5ee387c963e87157f0a89395a708a4d5f8c6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libexpat/libexpat/blob/R_2_7_4/expat/Changes
+Upstream MR:
+https://gitlab.gnome.org/GNOME/libsoup/-/merge_requests/475.
 
-Fixes: CVE-2026-24515, CVE-2026-25210
-(cherry picked from commit 11d0d9bfab1bebe84efc7ad6f73909055935fd36)
+This patch made it onto Debian's libsoup-3.6.5-3. More context:
+https://bugs.debian.org/1109685.
+
+(cherry picked from commit f8dcea1c811458703954317042d856cd04bb536b)
 ---
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libsoup/3.x.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 39dca62d6c1e..80f5f017a36a 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.7.3";
-+  version = "2.7.4";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-cd+PQHBqe7CoClNnB56nXZHaT4xlxY7Fm837997Nq58=";
-+    hash = "sha256-npyrtFfB4J3pHbJwbYNlZFeSY46zvh+U27IUkwEIasA=";
+diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
+index 0611a148e706..bc1c1c548929 100644
+--- a/pkgs/development/libraries/libsoup/3.x.nix
++++ b/pkgs/development/libraries/libsoup/3.x.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
++  fetchpatch,
+   glib,
+   meson,
+   ninja,
+@@ -37,6 +38,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-aJF2Wqw+lJAXlFw+rr2MyCFt93JFbcn0YJdvvbetojQ=";
    };
  
-   strictDeps = true;
++  patches = [
++    (fetchpatch {
++      name = "soup-init-use-libdl-instead-of-gmodule-in-soup2_is_loaded.patch";
++      url = "https://gitlab.gnome.org/GNOME/libsoup/-/commit/2316e56a5502ac4c41ef4ff56a3266e680aca129.patch";
++      hash = "sha256-6TOM6sygVPpBWjTNgFG37JFbJDl0t2f9Iwidvh/isa4=";
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
+   ];
