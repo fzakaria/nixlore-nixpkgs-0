@@ -1,23 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: make --diff works with 'dry-activate'
-Date: Tue, 24 Feb 2026 23:22:07 +0000
-Message-ID: <493808.c3955287024@nixpkgs.nixlore.dev>
-In-Reply-To: <493808@nixpkgs.nixlore.dev>
-References: <493808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] zfs_2_3: 2.3.5 -> 2.3.6, zfs_2_4: 2.4.0 -> 2.4.1
+Date: Tue, 24 Feb 2026 23:22:14 +0000
+Message-ID: <493840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808#issuecomment-3955287024
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I noticed a possible incompatibility with `sudo-rs` in this branch, this isn't related to this pull request specifically but is slightly concerning; when pulling this nixpkgs branch and switching to it I got this warning on activation: `sudo: preserving the entire environment is not supported, '--preserve-env' is ignored` since I set `security.sudo-rs.enable = true;`
-> 
-> Will need to look into what is using `sudo --preserve-env` later, and why.
+Bot-based backport to `release-25.11`, triggered by a label in #493812.
 
-Not related to this PR, but this one: https://github.com/NixOS/nixpkgs/pull/491848.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-This is going to probably be fixed in https://github.com/NixOS/nixpkgs/pull/493085. I would appreciate some tests here if possible @Elec3137.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-But just FYI, I don't support `sudo-rs` or `doas` or whatever. Supporting `nixos-rebuild-ng` with `sudo` is already difficult enough on its own (the code that manipulates the environment for `sudo` is probably one of the most complicated parts of `nixos-rebuild-ng`, especially when we include remote support). I would happily accept patches to fix the issues, but I also will not make `sudo` support worse just because it breaks `sudo-rs` or `doas`.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493840
+base-commit: 510321a6270c36759fb40df7bad0809f8beb59fc
