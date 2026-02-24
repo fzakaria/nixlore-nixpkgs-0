@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-nixos: 2.1.1 -> 2.2.0
-Date: Tue, 24 Feb 2026 08:59:59 +0000
-Message-ID: <486948.c3950170635@nixpkgs.nixlore.dev>
-In-Reply-To: <486948@nixpkgs.nixlore.dev>
-References: <486948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.19.4 -> 0.20.4
+Date: Tue, 24 Feb 2026 15:45:34 +0000
+Message-ID: <487040.closed.1771947934@nixpkgs.nixlore.dev>
+In-Reply-To: <487040@nixpkgs.nixlore.dev>
+References: <487040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486948#issuecomment-3950170635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6461
+Closed without merging.
