@@ -1,48 +1,41 @@
-From: =?utf-8?q?Filip_Kokosi=C5=84ski?= <filip.kokosinski@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootRaspberryPiAarch64: init
-Date: Tue, 24 Feb 2026 22:29:47 +0000
-Message-ID: <493816.patch.0e0ef46ea089@nixpkgs.nixlore.dev>
-In-Reply-To: <493816@nixpkgs.nixlore.dev>
-References: <493816@nixpkgs.nixlore.dev>
+Subject: Traccar Vulnerable to Authorization Code Theft via Open Redirect in OIDC Provider Endpoints
+Date: Tue, 24 Feb 2026 22:30:57 +0000
+Message-ID: <493817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816/commits/0e0ef46ea0897a0d6c5a34c21437e899e98a28bf
-X-GitHub-Login: fkokosinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493817
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 6 ++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 7 insertions(+)
+- [CVE-2026-25649](https://nvd.nist.gov/vuln/detail/CVE-2026-25649)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0304)
+- affected package maintainers: cc @frederictobiasc
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 78abd41049ac..c259637c0d05 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -752,6 +752,12 @@ in
-     filesToInstall = [ "u-boot.bin" ];
-   };
- 
-+  ubootRaspberryPiAarch64 = buildUBoot {
-+    defconfig = "rpi_arm64_defconfig";
-+    extraMeta.platforms = [ "aarch64-linux" ];
-+    filesToInstall = [ "u-boot.bin" ];
-+  };
-+
-   ubootRaspberryPi2 = buildUBoot {
-     defconfig = "rpi_2_defconfig";
-     extraMeta.platforms = [ "armv7l-linux" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1741a298f230..dc974ab5749a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9072,6 +9072,7 @@ with pkgs;
-     ubootQuartz64B
-     ubootRadxaZero3W
-     ubootRaspberryPi
-+    ubootRaspberryPiAarch64
-     ubootRaspberryPi2
-     ubootRaspberryPi3_32bit
-     ubootRaspberryPi3_64bit
+## Description
+
+Versions of the Traccar open-source GPS tracking system up to and including 6.11.1 contain an issue in which authenticated users can steal OAuth 2.0 authorization codes by exploiting an open redirect vulnerability in two OIDC-related endpoints. The `redirect_uri` parameter is not validated against a whitelist, allowing attackers to redirect authorization codes to attacker-controlled URLs, enabling account takeover on any OAuth-integrated application. As of time of publication, it is unclear whether a fix is available.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+
+Affected packages
+- `traccar` (6.10.0@nixos-25.11, 6.11.1@nixos-unstable)
+
+## Additional comment
+```
+https://github.com/traccar/traccar/security/advisories/GHSA-ccc7-4r59-4pp7
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493817
