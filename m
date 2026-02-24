@@ -1,13 +1,13 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "mfocko" <mfocko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tft-cli: init at 0.0.38
-Date: Tue, 24 Feb 2026 12:04:19 +0000
-Message-ID: <485993.rc2846595118@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 12:08:57 +0000
+Message-ID: <485993.rc2846625971@nixpkgs.nixlore.dev>
 In-Reply-To: <485993.rc2824503169@nixpkgs.nixlore.dev>
 References: <485993@nixpkgs.nixlore.dev> <485993.rc2824503169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485993#discussion_r2846595118
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485993#discussion_r2846625971
+X-GitHub-Login: mfocko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://testing-farm.io/";
 > +    changelog = "https://gitlab.com/testing-farm/cli/-/releases/{src.tag}";
 
-```suggestion
-    changelog = "https://gitlab.com/testing-farm/cli/-/releases/${src.tag}";
-```
+OH, I totally missed that 🤦 thanks…
 
-The variable interpolation is not working because of the missing `$`
+anyways, I'll have to reach out to them, cause the version-lock on `ruamel-yaml` is causing issues with a rebuild right now…
