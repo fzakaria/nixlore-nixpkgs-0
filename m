@@ -1,188 +1,59 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "manuel-plavsic" <manuel-plavsic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-log: 8.0.0 -> 8.1.0
-Date: Tue, 24 Feb 2026 16:26:03 +0000
-Message-ID: <493512.c3953278127@nixpkgs.nixlore.dev>
-In-Reply-To: <493512@nixpkgs.nixlore.dev>
-References: <493512@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Tue, 24 Feb 2026 16:38:39 +0000
+Message-ID: <493446.c3953349677@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493512#issuecomment-3953278127
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3953349677
+X-GitHub-Login: manuel-plavsic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`powerDownCommands` and `powerUpCommands` are getting depricated in 26.11, so it makes to find a better alternative.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I update my config. The new highlights:
+- With `oneshot` (guaranteeing **blocking** functionality - also means the service is not a daemon) and `before = [ "sleep.target" ];`, `ModemManager` is guaranteed to be stopped before suspend when using the `ModemManager-stop-before-sleep` service below.
+- Resuming should also be fine with the `ModemManager-restart-after-resume` service below running at `post-resume.target` and `"after = [ systemd-suspend.service ... ]"`. Here, `oneshot` is not used for guaranteeing the ExecStart call is blocking; instead, it ensures the service is not a daemon (i.e., this way the service exits immediately after completion, which is the right thing to do in this case).
 
-Command: `nixpkgs-review pr 493512`
-Commit: [`c6a3ccabd6c2dd634febe47b8877313ad86d4e9d`](https://github.com/NixOS/nixpkgs/commit/c6a3ccabd6c2dd634febe47b8877313ad86d4e9d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6a3ccabd6c2dd634febe47b8877313ad86d4e9d..pull/493512/head))
-Merge: [`e42b69947134b5994c33587b33c49a39c24d0149`](https://github.com/NixOS/nixpkgs/commit/e42b69947134b5994c33587b33c49a39c24d0149)
+It works wonderfully for me. Hopefully, this fixes it for you. Let me know ;)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22359480992
+```
+    # Stop ModemManager before sleep.target is reached
+    # due to a bug with the WWAN module, which otherwise
+    # wakes up the system immediately after suspend
+    # (not all WWAN modules present this bug).
+    systemd.services.ModemManager-stop-before-sleep = {
+      wantedBy = [ "sleep.target" ];
+      before = [ "sleep.target" ];
 
----
-### `x86_64-linux`
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl stop ModemManager.service";
+      };
+    };
 
-  :x: 22 packages failed to build:
+    # Enable ModemManager shortly after resume from suspend.
+    # This way the modem can be easily enabled within
+    # the desktop environment's networks' applet.
+    # This is necessary due to the custom
+    # ModemManager-stop-before-sleep service above.
+    systemd.services.ModemManager-restart-after-resume = {
+      description = "Restart ModemManager after resume";
+      wantedBy = [ "post-resume.target" ];
+      after = [
+        "systemd-suspend.service"
+        "systemd-hibernate.service"
+        "systemd-hybrid-sleep.service"
+      ];
 
-- python314Packages.oslo-log
-- python314Packages.oslo-log.dist
-- python314Packages.oslo-metrics
-- python314Packages.oslo-metrics.dist
-- python314Packages.python-magnumclient
-- python314Packages.python-magnumclient.dist
-- python314Packages.python-manilaclient
-- python314Packages.python-manilaclient.dist
-- python314Packages.python-mistralclient
-- python314Packages.python-mistralclient.dist
-- python314Packages.python-neutronclient
-- python314Packages.python-neutronclient.dist
-- python314Packages.python-octaviaclient
-- python314Packages.python-octaviaclient.dist
-- python314Packages.python-troveclient
-- python314Packages.python-troveclient.dist
-- python314Packages.python-zaqarclient
-- python314Packages.python-zaqarclient.dist
-- python314Packages.python-zunclient
-- python314Packages.python-zunclient.dist
-- python314Packages.tempest
-- python314Packages.tempest.dist
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl restart ModemManager.service";
+      };
+    };
+```
 
-  :white_check_mark: 24 packages built:
-
-- magnumclient (python313Packages.python-magnumclient)
-- magnumclient.dist (python313Packages.python-magnumclient.dist)
-- manilaclient (python313Packages.python-manilaclient)
-- manilaclient.dist (python313Packages.python-manilaclient.dist)
-- mistralclient (python313Packages.python-mistralclient)
-- mistralclient.dist (python313Packages.python-mistralclient.dist)
-- neutronclient (python313Packages.python-neutronclient)
-- neutronclient.dist (python313Packages.python-neutronclient.dist)
-- openstackclient-full
-- openstackclient-full.dist
-- python313Packages.oslo-log
-- python313Packages.oslo-log.dist
-- python313Packages.oslo-metrics
-- python313Packages.oslo-metrics.dist
-- python313Packages.python-octaviaclient
-- python313Packages.python-octaviaclient.dist
-- troveclient (python313Packages.python-troveclient)
-- troveclient.dist (python313Packages.python-troveclient.dist)
-- python313Packages.python-zaqarclient
-- python313Packages.python-zaqarclient.dist
-- zunclient (python313Packages.python-zunclient)
-- zunclient.dist (python313Packages.python-zunclient.dist)
-- python313Packages.tempest
-- python313Packages.tempest.dist
-
----
-### `aarch64-linux`
-
-  :x: 22 packages failed to build:
-
-- python314Packages.oslo-log
-- python314Packages.oslo-log.dist
-- python314Packages.oslo-metrics
-- python314Packages.oslo-metrics.dist
-- python314Packages.python-magnumclient
-- python314Packages.python-magnumclient.dist
-- python314Packages.python-manilaclient
-- python314Packages.python-manilaclient.dist
-- python314Packages.python-mistralclient
-- python314Packages.python-mistralclient.dist
-- python314Packages.python-neutronclient
-- python314Packages.python-neutronclient.dist
-- python314Packages.python-octaviaclient
-- python314Packages.python-octaviaclient.dist
-- python314Packages.python-troveclient
-- python314Packages.python-troveclient.dist
-- python314Packages.python-zaqarclient
-- python314Packages.python-zaqarclient.dist
-- python314Packages.python-zunclient
-- python314Packages.python-zunclient.dist
-- python314Packages.tempest
-- python314Packages.tempest.dist
-
-  :white_check_mark: 24 packages built:
-
-- magnumclient (python313Packages.python-magnumclient)
-- magnumclient.dist (python313Packages.python-magnumclient.dist)
-- manilaclient (python313Packages.python-manilaclient)
-- manilaclient.dist (python313Packages.python-manilaclient.dist)
-- mistralclient (python313Packages.python-mistralclient)
-- mistralclient.dist (python313Packages.python-mistralclient.dist)
-- neutronclient (python313Packages.python-neutronclient)
-- neutronclient.dist (python313Packages.python-neutronclient.dist)
-- openstackclient-full
-- openstackclient-full.dist
-- python313Packages.oslo-log
-- python313Packages.oslo-log.dist
-- python313Packages.oslo-metrics
-- python313Packages.oslo-metrics.dist
-- python313Packages.python-octaviaclient
-- python313Packages.python-octaviaclient.dist
-- troveclient (python313Packages.python-troveclient)
-- troveclient.dist (python313Packages.python-troveclient.dist)
-- python313Packages.python-zaqarclient
-- python313Packages.python-zaqarclient.dist
-- zunclient (python313Packages.python-zunclient)
-- zunclient.dist (python313Packages.python-zunclient.dist)
-- python313Packages.tempest
-- python313Packages.tempest.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 40 packages failed to build:
-
-- magnumclient (python313Packages.python-magnumclient)
-- magnumclient.dist (python313Packages.python-magnumclient.dist)
-- manilaclient (python313Packages.python-manilaclient)
-- manilaclient.dist (python313Packages.python-manilaclient.dist)
-- mistralclient (python313Packages.python-mistralclient)
-- mistralclient.dist (python313Packages.python-mistralclient.dist)
-- neutronclient (python313Packages.python-neutronclient)
-- neutronclient.dist (python313Packages.python-neutronclient.dist)
-- openstackclient-full
-- openstackclient-full.dist
-- python313Packages.python-octaviaclient
-- python313Packages.python-octaviaclient.dist
-- troveclient (python313Packages.python-troveclient)
-- troveclient.dist (python313Packages.python-troveclient.dist)
-- python313Packages.python-zaqarclient
-- python313Packages.python-zaqarclient.dist
-- zunclient (python313Packages.python-zunclient)
-- zunclient.dist (python313Packages.python-zunclient.dist)
-- python314Packages.oslo-log
-- python314Packages.oslo-log.dist
-- python314Packages.oslo-metrics
-- python314Packages.oslo-metrics.dist
-- python314Packages.python-magnumclient
-- python314Packages.python-magnumclient.dist
-- python314Packages.python-manilaclient
-- python314Packages.python-manilaclient.dist
-- python314Packages.python-mistralclient
-- python314Packages.python-mistralclient.dist
-- python314Packages.python-neutronclient
-- python314Packages.python-neutronclient.dist
-- python314Packages.python-octaviaclient
-- python314Packages.python-octaviaclient.dist
-- python314Packages.python-troveclient
-- python314Packages.python-troveclient.dist
-- python314Packages.python-zaqarclient
-- python314Packages.python-zaqarclient.dist
-- python314Packages.python-zunclient
-- python314Packages.python-zunclient.dist
-- python314Packages.tempest
-- python314Packages.tempest.dist
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.oslo-log
-- python313Packages.oslo-log.dist
-- python313Packages.oslo-metrics
-- python313Packages.oslo-metrics.dist
-- python313Packages.tempest
-- python313Packages.tempest.dist
+BTW, this approach is much better than the `powerDownCommands`/`powerUpCommands` one, as the `ModemManager` is no longer unnecessarily managed also on boot, shutdown and when rebuilding NixOS.
