@@ -1,41 +1,32 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] perlPackages.CryptURandom: 0.54 -> 0.55
-Date: Tue, 24 Feb 2026 07:31:34 +0000
-Message-ID: <493587.patch.903014c709a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] nss: 3.112.2 -> 3.112.3
+Date: Tue, 24 Feb 2026 07:31:35 +0000
+Message-ID: <493587.patch.5dc0d4be0086@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/903014c709a70b837a1cbac4f55af59f085b9396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/5dc0d4be008662d705f355998d22f4e9d9510868
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-2474
-Fixes #491497
-
-https://metacpan.org/release/DDICK/Crypt-URandom-0.55/source/Changes
-(cherry picked from commit affe1930a70a1a5a8655ebe722c1c6d0a3b75705)
+(cherry picked from commit 7274737f3aab719ab2d9c3862643927fee9adec4)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/nss/esr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 736680205bab..4e7a38b4e138 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7453,10 +7453,10 @@ with self;
- 
-   CryptURandom = buildPerlPackage {
-     pname = "Crypt-URandom";
--    version = "0.54";
-+    version = "0.55";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DD/DDICK/Crypt-URandom-0.54.tar.gz";
--      hash = "sha256-SnPNOUkzMo2khKrrhkXXNbNUZd9gEJ5VngoosGYFOlc=";
-+      url = "mirror://cpan/authors/id/D/DD/DDICK/Crypt-URandom-0.55.tar.gz";
-+      hash = "sha256-759EFBBzwTVz6FsUj/mpCJxFglt9ZgjYMuQmOJnTotQ=";
-     };
-     meta = {
-       description = "Provide non blocking randomness";
+diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
+index c7e53ae11ab6..6e835d0dc71f 100644
+--- a/pkgs/development/libraries/nss/esr.nix
++++ b/pkgs/development/libraries/nss/esr.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+-  version = "3.112.2";
+-  hash = "sha256-hK0TovR0LrVkB96BwCnhwaljDSElR85fnobzCa9+uKo=";
++  version = "3.112.3";
++  hash = "sha256-1gOfP3HM1irGuJ+ln6n1toJC46+K5Z7pGm26vSryU7M=";
+   filename = "esr.nix";
+   versionRegex = "NSS_(3)_(112)(?:_(\\d+))?_RTM";
+ }
