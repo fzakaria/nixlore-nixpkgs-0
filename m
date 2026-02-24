@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tubeup: 2025.5.11 -> 2026.5.8
-Date: Tue, 24 Feb 2026 23:21:36 +0000
-Message-ID: <493839.patch.df664420d9f2@nixpkgs.nixlore.dev>
-In-Reply-To: <493839@nixpkgs.nixlore.dev>
-References: <493839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: make --diff works with 'dry-activate'
+Date: Tue, 24 Feb 2026 23:22:07 +0000
+Message-ID: <493808.c3955287024@nixpkgs.nixlore.dev>
+In-Reply-To: <493808@nixpkgs.nixlore.dev>
+References: <493808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493839/commits/df664420d9f298dc8930ef63934932b22c94351a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808#issuecomment-3955287024
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tubeup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I noticed a possible incompatibility with `sudo-rs` in this branch, this isn't related to this pull request specifically but is slightly concerning; when pulling this nixpkgs branch and switching to it I got this warning on activation: `sudo: preserving the entire environment is not supported, '--preserve-env' is ignored` since I set `security.sudo-rs.enable = true;`
+> 
+> Will need to look into what is using `sudo --preserve-env` later, and why.
 
-diff --git a/pkgs/development/python-modules/tubeup/default.nix b/pkgs/development/python-modules/tubeup/default.nix
-index e53474418e18..60ef8a7af215 100644
---- a/pkgs/development/python-modules/tubeup/default.nix
-+++ b/pkgs/development/python-modules/tubeup/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tubeup";
--  version = "2025.5.11";
-+  version = "2026.5.8";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-LZ/kNtw5Tw3PtqQp4Dq2qOeXgofID5upFvpLMXUIuiM=";
-+    hash = "sha256-THVCOkKUk73a947eADGUeTiz6zVDWEfuZZe0mkvnatc=";
-   };
- 
-   build-system = [ setuptools ];
+Not related to this PR, but this one: https://github.com/NixOS/nixpkgs/pull/491848.
+
+This is going to probably be fixed in https://github.com/NixOS/nixpkgs/pull/493085. I would appreciate some tests here if possible @Elec3137.
+
+But just FYI, I don't support `sudo-rs` or `doas` or whatever. Supporting `nixos-rebuild-ng` with `sudo` is already difficult enough on its own (the code that manipulates the environment for `sudo` is probably one of the most complicated parts of `nixos-rebuild-ng`, especially when we include remote support). I would happily accept patches to fix the issues, but I also will not make `sudo` support worse just because it breaks `sudo-rs` or `doas`.
