@@ -1,15 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 61.0 -> 62.0
-Date: Tue, 24 Feb 2026 19:35:09 +0000
-Message-ID: <493693.merged.1771961709@nixpkgs.nixlore.dev>
-In-Reply-To: <493693@nixpkgs.nixlore.dev>
-References: <493693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celestegame: use fetchItchIo for source
+Date: Tue, 24 Feb 2026 19:38:04 +0000
+Message-ID: <493681.c3954318416@nixpkgs.nixlore.dev>
+In-Reply-To: <493681@nixpkgs.nixlore.dev>
+References: <493681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493693
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493681#issuecomment-3954318416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 31c222784d292f25bc6124dcf259a3a1976f74ff.
+@UlyssesZh wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
