@@ -1,19 +1,16 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: let it find zed-editor
-Date: Tue, 24 Feb 2026 11:42:48 +0000
-Message-ID: <493253.c3951141371@nixpkgs.nixlore.dev>
-In-Reply-To: <493253@nixpkgs.nixlore.dev>
-References: <493253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.*: fix build with Darwin sandbox enabled
+Date: Tue, 24 Feb 2026 11:48:31 +0000
+Message-ID: <493203.c3951173921@nixpkgs.nixlore.dev>
+In-Reply-To: <493203@nixpkgs.nixlore.dev>
+References: <493203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253#issuecomment-3951141371
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493203#issuecomment-3951173921
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://github.com/anomalyco/opencode/issues/14444
-
-I could patch it to look for something like `opencode-zed-launcher`, and then wrap opencode to find that. It could be a simple bash script that execs `zed "$@"` if present and `zeditor "$@"` otherwise.
-
-Would that be a good solution?
+Should be able to verify with `nix-build -A haskellPackages.foo --check --option sandbox false`
+For detecting these in the first place I did an inconsequential change to generic-builder and re-built `maintained`
