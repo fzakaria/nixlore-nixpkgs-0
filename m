@@ -1,58 +1,62 @@
-From: "different-name" <different-name@users.noreply.github.com>
+From: "diffy" <hello@different-name.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.srctools: fix build failure due to meson-python & pythoncapi-compat
-Date: Tue, 24 Feb 2026 21:37:32 +0000
-Message-ID: <493800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.srctools: relax meson-python dependency & fix pythoncapi-compat test failure Patched for https://github.com/python/pythoncapi-compat/pull/169
+Date: Tue, 24 Feb 2026 21:37:33 +0000
+Message-ID: <493800.patch.27668c34c63b@nixpkgs.nixlore.dev>
+In-Reply-To: <493800@nixpkgs.nixlore.dev>
+References: <493800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493800/commits/27668c34c63b19578a3503200a09248c1547541e
 X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #493634
-
-Build failure caused by two issues:
-
-1. meson-python was updated 0.18.0 -> 0.19.0, while srctools requires meson-python == 0.18.0
-2. For some reason, pythoncapi-compat tests are failing - see https://github.com/python/pythoncapi-compat/pull/169
-
-Relaxed deps for meson-python to >= 0.18.0
-Patched pythoncapi-compat to fix test import error
-
-Patch can be removed once PR for pythoncapi-compat is merged, and a new srctools release is made with a fixed version of pythoncapi-compat
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493800
-base-commit: c0cc4e1dd06031ceb46029f8d7f214d375ed79f9
+ .../development/python-modules/srctools/default.nix | 11 +++++++++++
+ .../python-modules/srctools/fix-tests.diff          | 13 +++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/srctools/fix-tests.diff
+
+diff --git a/pkgs/development/python-modules/srctools/default.nix b/pkgs/development/python-modules/srctools/default.nix
+index 3d5b242aef70..ad7adc5476b4 100644
+--- a/pkgs/development/python-modules/srctools/default.nix
++++ b/pkgs/development/python-modules/srctools/default.nix
+@@ -25,6 +25,17 @@ buildPythonPackage {
+     hash = "sha256-c+NmrTntpNTEI782aoC4bNpoKpWe4cqSAkxpYS5HH30=";
+   };
+ 
++  # TODO remove when https://github.com/python/pythoncapi-compat/pull/169 is merged
++  # and new srctools version is released with fix
++  patches = [
++    ./fix-tests.diff
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "meson-python == 0.18.0" "meson-python >= 0.18.0"
++  '';
++
+   build-system = [
+     meson
+     meson-python
+diff --git a/pkgs/development/python-modules/srctools/fix-tests.diff b/pkgs/development/python-modules/srctools/fix-tests.diff
+new file mode 100644
+index 000000000000..660da62df038
+--- /dev/null
++++ b/pkgs/development/python-modules/srctools/fix-tests.diff
+@@ -0,0 +1,13 @@
++diff --git a/src/pythoncapi-compat/tests/test_pythoncapi_compat.py b/src/pythoncapi-compat/tests/test_pythoncapi_compat.py
++index 8480415..4137489 100644
++--- a/src/pythoncapi-compat/tests/test_pythoncapi_compat.py
+++++ b/src/pythoncapi-compat/tests/test_pythoncapi_compat.py
++@@ -21,7 +21,7 @@ except ImportError:
++     faulthandler = None
++ 
++ # test.utils
++-from utils import run_command, command_stdout
+++from .utils import run_command, command_stdout
++ 
++ 
++ # Windows uses MSVC compiler
+\ No newline at end of file
