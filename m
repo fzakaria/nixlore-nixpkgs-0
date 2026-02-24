@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 12.2.0 -> 12.2.1
-Date: Tue, 24 Feb 2026 08:10:35 +0000
-Message-ID: <493547.merged.1771920635@nixpkgs.nixlore.dev>
-In-Reply-To: <493547@nixpkgs.nixlore.dev>
-References: <493547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 15.0.6 -> 15.0.7
+Date: Tue, 24 Feb 2026 08:27:34 +0000
+Message-ID: <493506.r3845966210@nixpkgs.nixlore.dev>
+In-Reply-To: <493506@nixpkgs.nixlore.dev>
+References: <493506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493547
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493506#pullrequestreview-3845966210
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3ee803b1bc8bc3f7e982f5df8b069c49eabe8f0.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
