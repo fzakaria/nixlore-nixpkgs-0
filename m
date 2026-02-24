@@ -1,57 +1,62 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "meowking" <mr.meowking@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backblaze-b2: fix build by relaxing docutils dependency
+Subject: [PATCH 2/2] sql-tap: init at 0.2.3
 Date: Tue, 24 Feb 2026 13:42:57 +0000
-Message-ID: <493623.c3951984954@nixpkgs.nixlore.dev>
-In-Reply-To: <493623@nixpkgs.nixlore.dev>
-References: <493623@nixpkgs.nixlore.dev>
+Message-ID: <493666.patch.4bd42fcc9806@nixpkgs.nixlore.dev>
+In-Reply-To: <493666@nixpkgs.nixlore.dev>
+References: <493666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493623#issuecomment-3951984954
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493666/commits/4bd42fcc9806f9a10935326e7f1743341102fa1b
+X-GitHub-Login: Ziqi-Yang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 493623`
-Commit: [`fc4696c43e73d0ce67646c5e37d96d209eb281e6`](https://github.com/NixOS/nixpkgs/commit/fc4696c43e73d0ce67646c5e37d96d209eb281e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc4696c43e73d0ce67646c5e37d96d209eb281e6..pull/493623/head))
-Merge: [`19b0005277c0964e379b28413a6aece04bae1edf`](https://github.com/NixOS/nixpkgs/commit/19b0005277c0964e379b28413a6aece04bae1edf)
-
-Logs: https://github.com/sedlund/nixpkgs-review-gha/actions/runs/22350688055
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/sq/sql-tap/package.nix | 37 +++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/sq/sql-tap/package.nix
 
-  :x: 2 packages failed to build:
-
-- backblaze-b2
-- backblaze-b2.dist
-
----
-
-Error logs: `x86_64-linux`
-
-backblaze-b2
-<pre>    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-b2/_internal/_cli/autocomplete_cache.py:23: in &lt;module&gt;
-    from b2._internal.arg_parser import DeprecatedActionMarker
-b2/_internal/arg_parser.py:21: in &lt;module&gt;
-    from rst2ansi import rst2ansi
-/nix/store/68qgprkjz1ymn41lpifplh5mcpjb5y0y-python3.13-rst2ansi-0.1.5/lib/python3.13/site-packages/rst2ansi/__init__.py:31: in &lt;module&gt;
-    from .visitor import Writer
-/nix/store/68qgprkjz1ymn41lpifplh5mcpjb5y0y-python3.13-rst2ansi-0.1.5/lib/python3.13/site-packages/rst2ansi/visitor.py:27: in &lt;module&gt;
-    from docutils.utils.error_reporting import SafeString
-E   ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-=========================== short test summary info ============================
-ERROR test/integration - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/integration - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/integration - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/unit - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/unit - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/unit - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/integration - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-ERROR test/unit - ModuleNotFoundError: No module named &#x27;docutils.utils.error_reporting&#x27;
-========================= 1 passed, 8 errors in 2.17s ==========================</pre>
+diff --git a/pkgs/by-name/sq/sql-tap/package.nix b/pkgs/by-name/sq/sql-tap/package.nix
+new file mode 100644
+index 000000000000..97d51f41edca
+--- /dev/null
++++ b/pkgs/by-name/sq/sql-tap/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "sql-tap";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "mickamy";
++    repo = "sql-tap";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-FVCpkOHoLMNr9IfJ9hjGEANDM2trzlDHqjwIgtnmB+0=";
++  };
++
++  vendorHash = "sha256-zf3NxbxX8X2/ZHBDjbp+cPOviODLTTDrY1LW//3lSDk=";
++
++  subPackages = [
++    "."
++    "cmd/sql-tapd"
++  ];
++
++  ldflags = [
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  meta = {
++    description = "Watch SQL traffic in real-time with a TUI";
++    homepage = "https://github.com/mickamy/sql-tap";
++    changelog = "https://github.com/mickamy/sql-tap/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Ziqi-Yang ];
++    mainProgram = "sql-tap";
++  };
++})
