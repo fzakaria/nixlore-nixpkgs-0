@@ -1,32 +1,28 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_9: 1.9.0 -> 1.9.1
-Date: Tue, 24 Feb 2026 09:24:02 +0000
-Message-ID: <493607.patch.bd1d4b447d29@nixpkgs.nixlore.dev>
-In-Reply-To: <493607@nixpkgs.nixlore.dev>
-References: <493607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store-frontend: 2.16.15 -> 2.16.16
+Date: Tue, 24 Feb 2026 09:27:47 +0000
+Message-ID: <493577.c3950312409@nixpkgs.nixlore.dev>
+In-Reply-To: <493577@nixpkgs.nixlore.dev>
+References: <493577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493607/commits/bd1d4b447d29c52ad1d1ec51e01fc6f7a8031e8e
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493577#issuecomment-3950312409
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.9.1
----
- pkgs/servers/kanidm/1_9.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/servers/kanidm/1_9.nix b/pkgs/servers/kanidm/1_9.nix
-index d55d5d3a3fe8..4636e28c2bce 100644
---- a/pkgs/servers/kanidm/1_9.nix
-+++ b/pkgs/servers/kanidm/1_9.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.9.0";
--  hash = "sha256-PAYD+CSvDVtx5SFRtTogbu7Az+9WFVeFL/76Dr/pOog=";
--  cargoHash = "sha256-razlbe5VEiWz427dShvWT/rVuvBh5Re/z1vXsVQGOgM=";
-+  version = "1.9.1";
-+  hash = "sha256-XO+rkPalM7xA9l3RNeA8X6ht57DBoaIB1Eo8JtFM4i4=";
-+  cargoHash = "sha256-IuBSMg8O9BbwmXK3BPWkJQf/X9y7OM314dOhCgbm2ZA=";
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
