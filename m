@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jotta-cli: 0.17.148769 -> 0.17.158308
-Date: Tue, 24 Feb 2026 07:37:15 +0000
-Message-ID: <493500.c3949796884@nixpkgs.nixlore.dev>
-In-Reply-To: <493500@nixpkgs.nixlore.dev>
-References: <493500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultralytics: 8.4.14 -> 8.4.15
+Date: Tue, 24 Feb 2026 07:42:21 +0000
+Message-ID: <493533.r3845757316@nixpkgs.nixlore.dev>
+In-Reply-To: <493533@nixpkgs.nixlore.dev>
+References: <493533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493500#issuecomment-3949796884
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493533#pullrequestreview-3845757316
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evenbrenden wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: evenbrenden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: evenbrenden is a maintainer of all touched packages.
+LGTM, thanks bot :)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: osbm <osbm@users.noreply.github.com>
