@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.18.0 -> 6.19.0
-Date: Tue, 24 Feb 2026 11:36:15 +0000
-Message-ID: <492683.c3951104985@nixpkgs.nixlore.dev>
-In-Reply-To: <492683@nixpkgs.nixlore.dev>
-References: <492683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.2.9 -> 2026.2.17
+Date: Tue, 24 Feb 2026 13:50:55 +0000
+Message-ID: <492747.r3848052745@nixpkgs.nixlore.dev>
+In-Reply-To: <492747@nixpkgs.nixlore.dev>
+References: <492747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492683#issuecomment-3951104985
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492747#pullrequestreview-3848052745
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2827
+I think you need to adjust the commit.
+
+First: it should start with `mise`. See that even CI was triggered for app named `update` because of the current commit.
+
+Second: the commit should contain versions.
+
+tl;dr commit message should be: `mise: 2026.2.9 -> 2026.2.17`
