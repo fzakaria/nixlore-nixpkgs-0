@@ -1,84 +1,57 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.aiohomematic-config: init at 2026.2.10
-Date: Tue, 24 Feb 2026 21:10:22 +0000
-Message-ID: <493788.patch.6c9fd42a693e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant-custom-components.homematicip_local: 2.2.4 -> 2.3.0
+Date: Tue, 24 Feb 2026 21:10:23 +0000
+Message-ID: <493788.patch.76654351126b@nixpkgs.nixlore.dev>
 In-Reply-To: <493788@nixpkgs.nixlore.dev>
 References: <493788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493788/commits/6c9fd42a693e9921be63ea13ef93e66e2018aefa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493788/commits/76654351126b78ec27618cd87f7a50a5947b548a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../aiohomematic-config/default.nix           | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohomematic-config/default.nix
+Diff: https://github.com/SukramJ/custom_homematic/compare/2.2.4...2.3.0
 
-diff --git a/pkgs/development/python-modules/aiohomematic-config/default.nix b/pkgs/development/python-modules/aiohomematic-config/default.nix
-new file mode 100644
-index 000000000000..a5da572ad6cb
---- /dev/null
-+++ b/pkgs/development/python-modules/aiohomematic-config/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  aiohomematic,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pydantic,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "aiohomematic-config";
-+  version = "2026.2.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sukramj";
-+    repo = "aiohomematic-config";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gb6cxo2gTQU95G76YE46/U1O0Tmj1CRq0+lMLkDQzfg=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohomematic
-+    pydantic
-+  ];
-+
-+  pythonImportsCheck = [ "aiohomematic_config" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/sukramj/aiohomematic-config/blob/${finalAttrs.src.tag}/changelog.md";
-+    description = "Presentation-layer library for Homematic device configuration UI";
-+    homepage = "https://github.com/sukramj/aiohomematic-config";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97cd9f6d1339..31feb1cce984 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -310,6 +310,8 @@ self: super: with self; {
+Changelog: https://github.com/SukramJ/custom_homematic/blob/2.3.0/changelog.md
+---
+ .../custom-components/homematicip_local/package.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index 7909b8c7a1b2..3809f21bc78c 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -4,6 +4,7 @@
+   buildHomeAssistantComponent,
+   fetchFromGitHub,
+   aiohomematic,
++  aiohomematic-config,
+   aiohomematic-test-support,
+   home-assistant,
+   pytest-homeassistant-custom-component,
+@@ -13,13 +14,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "SukramJ";
+   domain = "homematicip_local";
+-  version = "2.2.4";
++  version = "2.3.0";
  
-   aiohomematic = callPackage ../development/python-modules/aiohomematic { };
+   src = fetchFromGitHub {
+     owner = "SukramJ";
+     repo = "custom_homematic";
+     tag = version;
+-    hash = "sha256-LriphFQn7kpZdPox5//uAVddlNpALMk4pucyYOnfSSs=";
++    hash = "sha256-czRRDl+EhRTxtCzP+CV63wcKRX6r11+x6E4So4osrek=";
+   };
  
-+  aiohomematic-config = callPackage ../development/python-modules/aiohomematic-config { };
-+
-   aiohomematic-test-support = callPackage ../development/python-modules/aiohomematic-test-support { };
+   postPatch = ''
+@@ -31,6 +32,7 @@ buildHomeAssistantComponent rec {
  
-   aiohttp = callPackage ../development/python-modules/aiohttp { };
+   dependencies = [
+     aiohomematic
++    aiohomematic-config
+   ];
+ 
+   nativeCheckInputs = [
