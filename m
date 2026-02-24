@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-talk-desktop: 2.0.6 -> 2.1.1
-Date: Tue, 24 Feb 2026 09:11:33 +0000
-Message-ID: <493603.patch.72bd52bcfa07@nixpkgs.nixlore.dev>
-In-Reply-To: <493603@nixpkgs.nixlore.dev>
-References: <493603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store-frontend: 2.16.15 -> 2.16.16
+Date: Tue, 24 Feb 2026 09:12:45 +0000
+Message-ID: <493577.c3950237889@nixpkgs.nixlore.dev>
+In-Reply-To: <493577@nixpkgs.nixlore.dev>
+References: <493577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493603/commits/72bd52bcfa078f44394d607551906646d090d2c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493577#issuecomment-3950237889
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index ab1f669700c3..446ce2205822 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -31,11 +31,11 @@
- }:
- let
-   pname = "nextcloud-talk-desktop";
--  version = "2.0.6"; # Ensure both hashes (Linux and Darwin) are updated!
-+  version = "2.1.1"; # Ensure both hashes (Linux and Darwin) are updated!
- 
-   hashes = {
--    linux = "sha256-eEYNfVnM+qCYnirHdBG6oqBQzDio39J7tmh4BSTAF9g=";
--    darwin = "sha256-2A4Jjz0XoXxTdKq6xP0xhlBneysAkBHMbqfgaftJGFQ=";
-+    linux = "sha256-s6+p21KLoDvcQz0EgV7WYIwYc9JolZpqkxZ8iIol8Yg=";
-+    darwin = "sha256-rp6+bYb3Y8yEXYUY+cuDo7Lw6cq/EUnPjLIqscKeULc=";
-   };
- 
-   # Only x86_64-linux is supported with Darwin support being universal
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493577`
+Commit: [`48be97191e8f06d93d9b0947098123c98bad18e2`](https://github.com/NixOS/nixpkgs/commit/48be97191e8f06d93d9b0947098123c98bad18e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48be97191e8f06d93d9b0947098123c98bad18e2..pull/493577/head))
+Merge: [`abdc85c9008a5cbe3bd7e3de614c431468303b76`](https://github.com/NixOS/nixpkgs/commit/abdc85c9008a5cbe3bd7e3de614c431468303b76)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/22343896048
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sub-store-frontend
