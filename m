@@ -1,15 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: hooks: avoid fancy progress reporting by nextest
-Date: Tue, 24 Feb 2026 15:17:09 +0000
-Message-ID: <493654.merged.1771946229@nixpkgs.nixlore.dev>
-In-Reply-To: <493654@nixpkgs.nixlore.dev>
-References: <493654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-newsfeed: make it work with sphinx 9.1
+Date: Tue, 24 Feb 2026 15:17:48 +0000
+Message-ID: <493590.r3848621602@nixpkgs.nixlore.dev>
+In-Reply-To: <493590@nixpkgs.nixlore.dev>
+References: <493590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493654
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493590#pullrequestreview-3848621602
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95c8b0f689c60193915d57d079265411ff9d07c4.
+Approved.
+
+I am not exactly an expert, but lgtm and makes `khal` build fine.
+
+Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
