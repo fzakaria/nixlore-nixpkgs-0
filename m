@@ -1,50 +1,71 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gguf: 7789 -> 8147
-Date: Tue, 24 Feb 2026 23:50:09 +0000
-Message-ID: <493848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gguf: 7789 -> 8147
+Date: Tue, 24 Feb 2026 23:50:10 +0000
+Message-ID: <493848.patch.ab101274f74a@nixpkgs.nixlore.dev>
+In-Reply-To: <493848@nixpkgs.nixlore.dev>
+References: <493848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493848/commits/ab101274f74aa3e55707eba580c73b5b096eb580
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/ggml-org/llama.cpp/compare/b7789...b8147
-
-cc @sarahec @mitchmindtree
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493848
-base-commit: 82c45a94c91182b772436387a4dea88ac2945531
+ pkgs/development/python-modules/gguf/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gguf/default.nix b/pkgs/development/python-modules/gguf/default.nix
+index def6e73ea671..e1adc1ffe18f 100644
+--- a/pkgs/development/python-modules/gguf/default.nix
++++ b/pkgs/development/python-modules/gguf/default.nix
+@@ -10,26 +10,27 @@
+   numpy,
+   pyside6,
+   pyyaml,
++  requests,
+   sentencepiece,
+   tqdm,
+ 
+-  # check inputs
++  # tests
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "gguf";
+-  version = "7789";
++  version = "8147";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+-    tag = "b${version}";
+-    hash = "sha256-EQYyRSptjEmhe6AaOs3KV0N4aoGvK8Z+WBKacEYW8Wo=";
++    tag = "b${finalAttrs.version}";
++    hash = "sha256-/r/lWt+G14BsNqTBqeK4Po4QHU0GkpEBbIvt5rqB4jc=";
+   };
+ 
+-  sourceRoot = "${src.name}/gguf-py";
++  sourceRoot = "${finalAttrs.src.name}/gguf-py";
+ 
+   build-system = [ poetry-core ];
+ 
+@@ -37,6 +38,7 @@ buildPythonPackage rec {
+     numpy
+     pyside6
+     pyyaml
++    requests
+     sentencepiece
+     tqdm
+   ];
+@@ -54,4 +56,4 @@ buildPythonPackage rec {
+       sarahec
+     ];
+   };
+-}
++})
