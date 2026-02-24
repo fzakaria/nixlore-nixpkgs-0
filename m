@@ -1,17 +1,17 @@
-From: "Leha44581" <Leha44581@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksa: init at 2026.5.7.4397
-Date: Tue, 24 Feb 2026 16:12:29 +0000
-Message-ID: <492242.rc2848143755@nixpkgs.nixlore.dev>
-In-Reply-To: <492242.rc2830281300@nixpkgs.nixlore.dev>
-References: <492242@nixpkgs.nixlore.dev> <492242.rc2830281300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpg-error: Fix cross build for FreeBSD
+Date: Tue, 24 Feb 2026 16:29:19 +0000
+Message-ID: <492546.r3849109200@nixpkgs.nixlore.dev>
+In-Reply-To: <492546@nixpkgs.nixlore.dev>
+References: <492546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492242#discussion_r2848143755
-X-GitHub-Login: Leha44581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492546#pullrequestreview-3849109200
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ks/ksa/package.nix b/pkgs/by-name/ks/ksa/package.nix
+Approved.
 
-Nevermind, runs fine
+Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
