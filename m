@@ -1,48 +1,48 @@
-From: "fkokosinski" <fkokosinski@users.noreply.github.com>
+From: =?utf-8?q?Filip_Kokosi=C5=84ski?= <filip.kokosinski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootRaspberryPiAarch64: init
-Date: Tue, 24 Feb 2026 22:29:46 +0000
-Message-ID: <493816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootRaspberryPiAarch64: init
+Date: Tue, 24 Feb 2026 22:29:47 +0000
+Message-ID: <493816.patch.0e0ef46ea089@nixpkgs.nixlore.dev>
+In-Reply-To: <493816@nixpkgs.nixlore.dev>
+References: <493816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816/commits/0e0ef46ea0897a0d6c5a34c21437e899e98a28bf
 X-GitHub-Login: fkokosinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added U-Boot build using the generic `rpi_arm64_defconfig`. This is an upstream defconfig that can be used with e.g. Raspberry Pi 5 boards.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493816
-base-commit: d4b80dcd854167d7890ff2267b98b484d16c19e4
+ pkgs/misc/uboot/default.nix     | 6 ++++++
+ pkgs/top-level/all-packages.nix | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 78abd41049ac..c259637c0d05 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -752,6 +752,12 @@ in
+     filesToInstall = [ "u-boot.bin" ];
+   };
+ 
++  ubootRaspberryPiAarch64 = buildUBoot {
++    defconfig = "rpi_arm64_defconfig";
++    extraMeta.platforms = [ "aarch64-linux" ];
++    filesToInstall = [ "u-boot.bin" ];
++  };
++
+   ubootRaspberryPi2 = buildUBoot {
+     defconfig = "rpi_2_defconfig";
+     extraMeta.platforms = [ "armv7l-linux" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1741a298f230..dc974ab5749a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9072,6 +9072,7 @@ with pkgs;
+     ubootQuartz64B
+     ubootRadxaZero3W
+     ubootRaspberryPi
++    ubootRaspberryPiAarch64
+     ubootRaspberryPi2
+     ubootRaspberryPi3_32bit
+     ubootRaspberryPi3_64bit
