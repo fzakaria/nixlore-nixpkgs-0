@@ -1,46 +1,107 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "Myles Wirth" <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lakefs: init at 1.79.0
-Date: Tue, 24 Feb 2026 03:04:57 +0000
-Message-ID: <493539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lakefs: init at 1.79.0
+Date: Tue, 24 Feb 2026 03:04:58 +0000
+Message-ID: <493539.patch.85744ca11da6@nixpkgs.nixlore.dev>
+In-Reply-To: <493539@nixpkgs.nixlore.dev>
+References: <493539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493539/commits/85744ca11da6366062eded33b106160ac326f829
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493539
-base-commit: b5062102c31e146a6281763cd7ee207aea432014
+ pkgs/by-name/la/lakefs/package.nix | 82 ++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/la/lakefs/package.nix
+
+diff --git a/pkgs/by-name/la/lakefs/package.nix b/pkgs/by-name/la/lakefs/package.nix
+new file mode 100644
+index 000000000000..1ad8c3fbc909
+--- /dev/null
++++ b/pkgs/by-name/la/lakefs/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs_22,
++  installShellFiles,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "lakefs";
++  version = "1.79.0";
++
++  src = fetchFromGitHub {
++    owner = "treeverse";
++    repo = "lakeFS";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UL9JvrNvtHADI0POguLXMDNNvO1oKHXXwfr8tOyvFYc=";
++  };
++
++  webui = buildNpmPackage {
++    pname = "lakefs-webui";
++
++    inherit (finalAttrs) version src;
++
++    sourceRoot = "${finalAttrs.src.name}/webui";
++
++    nodejs = nodejs_22;
++
++    npmDepsHash = "sha256-Z9oOIKK6Hm/Bg3E37f4FqFFL1exMIf0KNEHQXIyox+Q=";
++
++    installPhase = ''
++      runHook preInstall
++      cp -r dist $out
++      runHook postInstall
++    '';
++  };
++
++  subPackages = [ "cmd/lakefs" ];
++  proxyVendor = true;
++  vendorHash = "sha256-6XOJBDdAERD6mcneQ7UFqAPGq+pXroNlzQGNvycpVBc=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/treeverse/lakefs/pkg/version.Version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  preBuild = ''
++    mkdir -p webui/dist
++    cp -r ${finalAttrs.webui}/* webui/dist/
++    go generate ./pkg/api/apigen ./pkg/auth ./pkg/authentication
++  '';
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd lakefs \
++      --bash <($out/bin/lakefs completion bash) \
++      --fish <($out/bin/lakefs completion fish) \
++      --zsh <($out/bin/lakefs completion zsh)
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Data version control for object storage (Git for data)";
++    homepage = "https://lakefs.io/";
++    downloadPage = "https://github.com/treeverse/lakeFS";
++    changelog = "https://github.com/treeverse/lakeFS/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ philocalyst ];
++    mainProgram = "lakefs";
++    platforms = lib.platforms.unix;
++  };
++})
