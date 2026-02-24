@@ -1,15 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nushell (mac)
-Date: Mon, 23 Feb 2026 14:51:21 +0000
-Message-ID: <485915.closed.1771858281@nixpkgs.nixlore.dev>
-In-Reply-To: <485915@nixpkgs.nixlore.dev>
-References: <485915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inja: include pkg-config pc file
+Date: Tue, 24 Feb 2026 06:51:52 +0000
+Message-ID: <485759.r3845550076@nixpkgs.nixlore.dev>
+In-Reply-To: <485759@nixpkgs.nixlore.dev>
+References: <485759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485915
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485759#pullrequestreview-3845550076
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
