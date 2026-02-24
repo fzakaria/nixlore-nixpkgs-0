@@ -1,32 +1,23 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/nixpkgs.config: make use of the module defined in config.nix
-Date: Tue, 24 Feb 2026 15:07:37 +0000
-Message-ID: <489889.rc2847730438@nixpkgs.nixlore.dev>
-In-Reply-To: <489889.rc2803482381@nixpkgs.nixlore.dev>
-References: <489889@nixpkgs.nixlore.dev> <489889.rc2803482381@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 15:24:00 +0000
+Message-ID: <489889.r3848550411@nixpkgs.nixlore.dev>
+In-Reply-To: <489889@nixpkgs.nixlore.dev>
+References: <489889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889#discussion_r2847730438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889#pullrequestreview-3848550411
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -6,9 +6,14 @@
-> [...]
-> +{
-> +  config,
-> +  lib,
-> +  ...
-> +}@args:
->  
->  let
-> +  docPrefix = args.docPrefix or "";
+Changes requested.
 
-You can't do `. or` or `?` on module arguments directly, because they're generated from the individual module's `functionArgs`. (otherwise a `{ ... }:` function is by definition strict, ie not lazy like it needs to be)
-This should work though:
+This doubles the module evaluation, leading to double the type checking, even in `packageOverrides` etc calls, as well as those unfree / insecure predicate functions.
 
-```suggestion
-  docPrefix = config._module.args.docPrefix or "";
-```
+I would prefer to let Nixpkgs to the module evaluation, by forwarding the definitions and putting `apply = _nativeMergeIgnored: pkgs.config;` in the option.
+That way we have better a better separation of concerns, and the types are only applied once, which might matter in some corner cases.
+
+The Nixpkgs function doesn't support accepting raw `options.config.definitionsWithLocations` (or similar) definitions yet.
+So that would have to be added. I'd have to look into the exact details; maybe the new `mkDefinition` is also helpful.
