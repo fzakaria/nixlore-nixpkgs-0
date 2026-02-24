@@ -1,62 +1,82 @@
-From: "diffy" <hello@different-name.dev>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.srctools: relax meson-python dependency & fix pythoncapi-compat test failure Patched for https://github.com/python/pythoncapi-compat/pull/169
-Date: Tue, 24 Feb 2026 21:37:33 +0000
-Message-ID: <493800.patch.27668c34c63b@nixpkgs.nixlore.dev>
-In-Reply-To: <493800@nixpkgs.nixlore.dev>
-References: <493800@nixpkgs.nixlore.dev>
+Subject: Build failure: openscad
+Date: Tue, 24 Feb 2026 21:37:42 +0000
+Message-ID: <493801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493800/commits/27668c34c63b19578a3503200a09248c1547541e
-X-GitHub-Login: different-name
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493801
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/srctools/default.nix | 11 +++++++++++
- .../python-modules/srctools/fix-tests.diff          | 13 +++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/srctools/fix-tests.diff
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/srctools/default.nix b/pkgs/development/python-modules/srctools/default.nix
-index 3d5b242aef70..ad7adc5476b4 100644
---- a/pkgs/development/python-modules/srctools/default.nix
-+++ b/pkgs/development/python-modules/srctools/default.nix
-@@ -25,6 +25,17 @@ buildPythonPackage {
-     hash = "sha256-c+NmrTntpNTEI782aoC4bNpoKpWe4cqSAkxpYS5HH30=";
-   };
- 
-+  # TODO remove when https://github.com/python/pythoncapi-compat/pull/169 is merged
-+  # and new srctools version is released with fix
-+  patches = [
-+    ./fix-tests.diff
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "meson-python == 0.18.0" "meson-python >= 0.18.0"
-+  '';
-+
-   build-system = [
-     meson
-     meson-python
-diff --git a/pkgs/development/python-modules/srctools/fix-tests.diff b/pkgs/development/python-modules/srctools/fix-tests.diff
-new file mode 100644
-index 000000000000..660da62df038
---- /dev/null
-+++ b/pkgs/development/python-modules/srctools/fix-tests.diff
-@@ -0,0 +1,13 @@
-+diff --git a/src/pythoncapi-compat/tests/test_pythoncapi_compat.py b/src/pythoncapi-compat/tests/test_pythoncapi_compat.py
-+index 8480415..4137489 100644
-+--- a/src/pythoncapi-compat/tests/test_pythoncapi_compat.py
-++++ b/src/pythoncapi-compat/tests/test_pythoncapi_compat.py
-+@@ -21,7 +21,7 @@ except ImportError:
-+     faulthandler = None
-+ 
-+ # test.utils
-+-from utils import run_command, command_stdout
-++from .utils import run_command, command_stdout
-+ 
-+ 
-+ # Windows uses MSVC compiler
-\ No newline at end of file
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Rebuild NixOS system which installs the package. 
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/322161367
+
+### Relevant log output
+
+```console
+/nix/store/9nmzd62x45ayp4vmswvn6z45h6bzrsla-binutils-2.44/bin/ld: cannot find -lboost_system: No such file or directory
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:932: openscad] Error 1
+```
+
+### Additional context
+
+Same error occurs building locally. 
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.19.2, NixOS, 26.05 (Yarara), 26.05.20260217.0182a36`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.94.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/w4cbe/.config/nix/nix.conf:/nix/store/xyg0jkkcvibnwasmiipfbx3qrrcbrcfp-plasma-workspace-6.6.0/etc/xdg/nix/nix.conf:/nix/store/w2rnc5m864hkvblw172ilrl06nx00ydg-kglobalacceld-6.6.0/etc/xdg/nix/nix.conf:/nix/store/4dql1byrxwdrls695awb7s7dqchsaipg-baloo-6.23.0/etc/xdg/nix/nix.conf:/home/w4cbe/.config/kdedefaults/nix/nix.conf:/home/w4cbe/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/w4cbe/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/w4cbe/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/w4cbe/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/w4cbe/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/qjr1fm8hzppvjmmhk4slxxpa9iv3djfd-lix-2.94.0/share`
+ - nixpkgs: `/nix/store/dx2qikyb4dyb6hbdfywbmsyla0z5a1h3-source`
+
+
+### Notify maintainers
+
+@hzeller 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493801
