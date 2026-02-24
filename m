@@ -1,40 +1,15 @@
-From: "Brian May" <brian@linuxpenguins.xyz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] modemmanager: 1.24.0 -> 1.24.2
-Date: Tue, 24 Feb 2026 07:31:02 +0000
-Message-ID: <493587.patch.749fb38d44df@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_[Backport_staging-25.11]_python3Packages.crypto?= =?utf-8?q?graphy:_46.0.2_->_46.0=E2=80=A6?=
+Date: Tue, 24 Feb 2026 07:31:03 +0000
+Message-ID: <493587.patch.485f140b468d@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/749fb38d44dfbb9133a7d9720d3b6533ca89d845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/485f140b468dafc05e7f5101244de54fafa02dea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb1b67d26d3ea1e4bd2e5d293672550bb71b6b84)
----
- pkgs/by-name/mo/modemmanager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mo/modemmanager/package.nix b/pkgs/by-name/mo/modemmanager/package.nix
-index d2f43bb42572..a7a73ee2c50f 100644
---- a/pkgs/by-name/mo/modemmanager/package.nix
-+++ b/pkgs/by-name/mo/modemmanager/package.nix
-@@ -32,14 +32,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "modemmanager";
--  version = "1.24.0";
-+  version = "1.24.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mobile-broadband";
-     repo = "ModemManager";
-     rev = version;
--    hash = "sha256-3jI75aR2esmv5dkE4TrdCHIcCvtdOBKnBC5XLEKoVFs=";
-+    hash = "sha256-rBLOqpx7Y2BB6/xvhIw+rDEXsLtePhHLBvfpSuJzQik=";
-   };
- 
-   patches = [
+[nixlore: commit 485f140b468dafc05e7f5101244de54fafa02dea is a merge and has no patch of its own.]
