@@ -1,17 +1,22 @@
-From: "yash-garg" <yash-garg@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.2.0 -> 26.2.1
-Date: Tue, 24 Feb 2026 16:14:58 +0000
-Message-ID: <493698.rc2848156464@nixpkgs.nixlore.dev>
-In-Reply-To: <493698.rc2848154048@nixpkgs.nixlore.dev>
-References: <493698@nixpkgs.nixlore.dev> <493698.rc2848154048@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opus-tools
+Date: Tue, 24 Feb 2026 16:15:35 +0000
+Message-ID: <493680.c3953219454@nixpkgs.nixlore.dev>
+In-Reply-To: <493680@nixpkgs.nixlore.dev>
+References: <493680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493698#discussion_r2848156464
-X-GitHub-Login: yash-garg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493680#issuecomment-3953219454
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+Clarification from the opus team,
 
-you might also need to update `missing-hashes.json` otherwise the build might fail
+> That is a failure building libopusenc (a dependency of opus-tools). libopusenc 0.3 was released to fix this. If you update to libopusenc 0.3 it should work with opus 1.6.1 and opus-tools 0.2.
+
+https://github.com/xiph/opus-tools/issues/105#issuecomment-3953063439
+
+
+Indeed, we should go for a forward fix of just updating things.
