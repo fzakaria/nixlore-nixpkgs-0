@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moor: 2.10.4 -> 2.10.5
-Date: Tue, 24 Feb 2026 03:56:37 +0000
-Message-ID: <493551.patch.c30af03d8f5e@nixpkgs.nixlore.dev>
-In-Reply-To: <493551@nixpkgs.nixlore.dev>
-References: <493551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.43.0 -> 0.44.0
+Date: Tue, 24 Feb 2026 03:57:00 +0000
+Message-ID: <493418.c3948800925@nixpkgs.nixlore.dev>
+In-Reply-To: <493418@nixpkgs.nixlore.dev>
+References: <493418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493551/commits/c30af03d8f5e2513d4cbad3cfc42e990e830e80f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493418#issuecomment-3948800925
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moor/package.nix b/pkgs/by-name/mo/moor/package.nix
-index f2d6e0bec28c..7f61e71a46ef 100644
---- a/pkgs/by-name/mo/moor/package.nix
-+++ b/pkgs/by-name/mo/moor/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "moor";
--  version = "2.10.4";
-+  version = "2.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "moor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UEOp+ht+F4uh48OcERRCuKZEt3cM2SAaVF9Hb3/U/NA=";
-+    hash = "sha256-Ib1+lPxTKBqW/I+zP+G0VHWbVQiMdKZ03MWBzOVPK0c=";
-   };
- 
-   vendorHash = "sha256-lz3cq2xL9byhLNbAwEvYOsP9WQsu0hqrWe2EDaLSeOQ=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493418`
+Commit: `2adc6d9fafa338f3cb2cf7b85c3c5012b0c434d7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tektoncd-cli
