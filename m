@@ -1,15 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-next-25.11] cacert 3.117 -> 3.121
-Date: Tue, 24 Feb 2026 13:26:41 +0000
-Message-ID: <493496.merged.1771939601@nixpkgs.nixlore.dev>
-In-Reply-To: <493496@nixpkgs.nixlore.dev>
-References: <493496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slipshow: 0.8.1 -> 0.9.0
+Date: Tue, 24 Feb 2026 13:39:49 +0000
+Message-ID: <493414.c3951948683@nixpkgs.nixlore.dev>
+In-Reply-To: <493414@nixpkgs.nixlore.dev>
+References: <493414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493496
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493414#issuecomment-3951948683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-25.11 as ec01da1f57d05bc4e109c3cc00cf868e6e5c9d1f.
+@eljamm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
