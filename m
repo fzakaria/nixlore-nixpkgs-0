@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utsushi: remove boost_system from autoconfig
-Date: Tue, 24 Feb 2026 16:29:00 +0000
-Message-ID: <493700.merged.1771950540@nixpkgs.nixlore.dev>
-In-Reply-To: <493700@nixpkgs.nixlore.dev>
-References: <493700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] signal-desktop: add darwin support
+Date: Tue, 24 Feb 2026 16:32:08 +0000
+Message-ID: <493702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493700
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c05a51a134f28517536a9076310326490fadb4e.
+Bot-based backport to `release-25.11`, triggered by a label in #491588.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493702
+base-commit: 9b2e7ee2fb71b7000a9c9d7aed3d85cdfd20eafd
