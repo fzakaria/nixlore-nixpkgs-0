@@ -1,45 +1,50 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfs_2_4: 2.4.0 -> 2.4.1
-Date: Tue, 24 Feb 2026 22:23:30 +0000
-Message-ID: <493812.patch.25b22531399f@nixpkgs.nixlore.dev>
-In-Reply-To: <493812@nixpkgs.nixlore.dev>
-References: <493812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openscad: apply boost 1.89 patch
+Date: Tue, 24 Feb 2026 22:24:53 +0000
+Message-ID: <493813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493812/commits/25b22531399f1b99b2d2bc964b9f96b806a87fd0
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493813
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.4.0...zfs-2.4.1
+openscad currently fails to build with boost 1.89
+applies archlinux upstream patch https://gitlab.archlinux.org/archlinux/packaging/packages/openscad/-/raw/ecc27e16ae6fee51c6806690d76f9ba326af79c1/boost-1.89.patch
 
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.4.1
+additionally versionCheckHook is added to test the executable
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/os-specific/linux/zfs/2_4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-index 9874986076d7..089954fba0a0 100644
---- a/pkgs/os-specific/linux/zfs/2_4.nix
-+++ b/pkgs/os-specific/linux/zfs/2_4.nix
-@@ -13,10 +13,10 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_2_4";
- 
-   kernelMinSupportedMajorMinor = "4.18";
--  kernelMaxSupportedMajorMinor = "6.18";
-+  kernelMaxSupportedMajorMinor = "6.19";
- 
-   # this package should point to the latest release.
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   tests = {
-     inherit (nixosTests.zfs) series_2_4;
-@@ -30,5 +30,5 @@ callPackage ./generic.nix args {
-     amarshall
-   ];
- 
--  hash = "sha256-v78Tn1Im9h8Sjd4XACYesPOD+hlUR3Cmg8XjcJXOuwM=";
-+  hash = "sha256-gapM2PNVOjhwGw6TAZF6QDxLza7oqOf1tpj7q0EN9Vg=";
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/493813
+base-commit: 97f8783ed5fb97dd06db8eed045d4633eb724832
