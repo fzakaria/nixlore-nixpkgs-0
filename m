@@ -1,50 +1,84 @@
-From: "Thane Gill" <me@thanegill.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-macos: 1.30.0-1 -> 2.0.14-1
-Date: Tue, 24 Feb 2026 23:11:20 +0000
-Message-ID: <493835.patch.55d576ea25e6@nixpkgs.nixlore.dev>
-In-Reply-To: <493835@nixpkgs.nixlore.dev>
-References: <493835@nixpkgs.nixlore.dev>
+Subject: Build failure: libsForQt5.kcmutils
+Date: Tue, 24 Feb 2026 23:11:47 +0000
+Message-ID: <493836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493835/commits/55d576ea25e66cff38766a85fc9ac694a222df92
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493836
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthing-macos/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sy/syncthing-macos/package.nix b/pkgs/by-name/sy/syncthing-macos/package.nix
-index 61a93cf2b8ae..245b0a166c12 100644
---- a/pkgs/by-name/sy/syncthing-macos/package.nix
-+++ b/pkgs/by-name/sy/syncthing-macos/package.nix
-@@ -3,15 +3,16 @@
-   fetchurl,
-   stdenv,
-   undmg,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syncthing-macos";
--  version = "1.30.0-1";
-+  version = "2.0.14-1";
- 
-   src = fetchurl {
-     url = "https://github.com/syncthing/syncthing-macos/releases/download/v${finalAttrs.version}/Syncthing-${finalAttrs.version}.dmg";
--    hash = "sha256-9kerr89PZ90fQwxPfqrSlujuLYY9THv6Ne/cUErt3YU=";
-+    hash = "sha256-5BjYwS2xcANqEXWadbppUwIGNd1UTQjzhWIAyATwWEU=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
-@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+
-   meta = {
-     description = "Official frugal and native macOS Syncthing application bundle";
-     homepage = "https://github.com/syncthing/syncthing-macos";
+- Unstable (26.05)
+
+### Steps to reproduce
+
+nix build .#libsForQt5.kcmutils 
+error: cycle detected in build of '/nix/store/fnc003fw0a4h6rq4vcwbydkh141r21zh-kcmutils-5.116.0.drv' in the references of output 'bin' from output 'out'
+
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+nix build .#libsForQt5.kcmutils 
+error: cycle detected in build of '/nix/store/fnc003fw0a4h6rq4vcwbydkh141r21zh-kcmutils-5.116.0.drv' in the references of output 'bin' from output 'out'
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.19.3-cachyos, NixOS, 26.05 (Yarara), 26.05.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/user/.config/nix/nix.conf:/home/user/.config/kdedefaults/nix/nix.conf:/nix/store/rssxk1kmjmz3jgcv02v5yahfdf4dz7vd-plasma-workspace-6.6.0/etc/xdg/nix/nix.conf:/nix/store/w2rnc5m864hkvblw172ilrl06nx00ydg-kglobalacceld-6.6.0/etc/xdg/nix/nix.conf:/nix/store/4dql1byrxwdrls695awb7s7dqchsaipg-baloo-6.23.0/etc/xdg/nix/nix.conf:/home/user/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/user/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/user/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/user/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/9lqr8i2cr813ggijip1s04f8jppwr731-lix-2.93.3/share`
+ - nixpkgs: `/nix/store/bvmq9kfpjvc8vcgl43lv4r8qc2fs8rh9-nixpkgs-patched`
+
+
+
+### Notify maintainers
+
+@ttuegel @nyanloutre
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493836
