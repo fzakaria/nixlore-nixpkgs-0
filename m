@@ -1,62 +1,60 @@
-From: "meowking" <mr.meowking@posteo.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sql-tap: init at 0.2.3
-Date: Tue, 24 Feb 2026 13:42:57 +0000
-Message-ID: <493666.patch.4bd42fcc9806@nixpkgs.nixlore.dev>
-In-Reply-To: <493666@nixpkgs.nixlore.dev>
-References: <493666@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gawk_5.3.2_=E2=86=92_5.4.0?=
+Date: Tue, 24 Feb 2026 13:43:51 +0000
+Message-ID: <493667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493666/commits/4bd42fcc9806f9a10935326e7f1743341102fa1b
-X-GitHub-Login: Ziqi-Yang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493667
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-tap/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/sq/sql-tap/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sq/sql-tap/package.nix b/pkgs/by-name/sq/sql-tap/package.nix
-new file mode 100644
-index 000000000000..97d51f41edca
---- /dev/null
-+++ b/pkgs/by-name/sq/sql-tap/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "sql-tap";
-+  version = "0.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "mickamy";
-+    repo = "sql-tap";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-FVCpkOHoLMNr9IfJ9hjGEANDM2trzlDHqjwIgtnmB+0=";
-+  };
-+
-+  vendorHash = "sha256-zf3NxbxX8X2/ZHBDjbp+cPOviODLTTDrY1LW//3lSDk=";
-+
-+  subPackages = [
-+    "."
-+    "cmd/sql-tapd"
-+  ];
-+
-+  ldflags = [
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  meta = {
-+    description = "Watch SQL traffic in real-time with a TUI";
-+    homepage = "https://github.com/mickamy/sql-tap";
-+    changelog = "https://github.com/mickamy/sql-tap/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Ziqi-Yang ];
-+    mainProgram = "sql-tap";
-+  };
-+})
+- Unstable (26.05)
+
+### Package name
+
+gawk
+
+### Upstream version
+
+5.4.0
+
+### Nixpkgs version
+
+5.3.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@dasJ @helsinki-Jo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493667
