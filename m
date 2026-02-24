@@ -1,15 +1,17 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: fix debug logging
-Date: Tue, 24 Feb 2026 22:43:00 +0000
-Message-ID: <487484.closed.1771972980@nixpkgs.nixlore.dev>
-In-Reply-To: <487484@nixpkgs.nixlore.dev>
-References: <487484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.2.8 -> 0.2.9
+Date: Tue, 24 Feb 2026 23:23:10 +0000
+Message-ID: <487496.c3955290560@nixpkgs.nixlore.dev>
+In-Reply-To: <487496@nixpkgs.nixlore.dev>
+References: <487496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487484
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487496#issuecomment-3955290560
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey Ingy!
+
+No worries, we reverted to 0.2.8
