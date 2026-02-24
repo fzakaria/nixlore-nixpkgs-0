@@ -1,33 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tpm2: fix access rights keystore
-Date: Tue, 24 Feb 2026 20:03:12 +0000
-Message-ID: <493760.c3954428931@nixpkgs.nixlore.dev>
-In-Reply-To: <493760@nixpkgs.nixlore.dev>
-References: <493760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.dbus: fix
+Date: Tue, 24 Feb 2026 20:05:21 +0000
+Message-ID: <493766.r3850253518@nixpkgs.nixlore.dev>
+In-Reply-To: <493766@nixpkgs.nixlore.dev>
+References: <493766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493760#issuecomment-3954428931
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493766#pullrequestreview-3850253518
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493760 --additional-package nixosTests.tpm2`
-Commit: `a324f9a521967a0812051ca310237b0b853d6584`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.tpm2.abrmd
-- nixosTests.tpm2.tpmrm
+The PR's base branch is set to `master`, but this PR causes 20018 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
