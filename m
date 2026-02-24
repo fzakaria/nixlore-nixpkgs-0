@@ -1,27 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mdbook-pagecrypt: init at 0.1.2
-Date: Tue, 24 Feb 2026 06:11:58 +0000
-Message-ID: <493544.rc2844740312@nixpkgs.nixlore.dev>
-In-Reply-To: <493544.patch.558fd9ef7bf6@nixpkgs.nixlore.dev>
-References: <493544@nixpkgs.nixlore.dev> <493544.patch.558fd9ef7bf6@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 06:14:48 +0000
+Message-ID: <493544.r3845342410@nixpkgs.nixlore.dev>
+In-Reply-To: <493544@nixpkgs.nixlore.dev>
+References: <493544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493544#discussion_r2844740312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493544#pullrequestreview-3845342410
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/mdbook-pagecrypt/package.nix b/pkgs/by-name/md/mdbook-pagecrypt/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    repo = "mdbook-pagecrypt";
-> +    rev = "v${version}";
-> +    hash = "sha256-pwEiqLJM4EXqt32j5h7aaJdcdauRtkvxSSu1wbtWr5E=";
-> +  };
-> +  cargoHash = "sha256-muhLJfOh5riSuymmu1NSemM+c+7Y1Ya/YG9TjFQgPkk=";
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ openssl ];
-> +  meta = {
+Changes requested.
 
-Please add a blank line between attributes and don't forget to add meta.mainProgram if any.
+Hello, 
+
+
+I added a few change request, let me know if you need some help. Don't forget to add yourself in the maintainer list within his PR. 
+
+The commits must be ordered correctly too. First the commit to add yourself, then the rest. 
+
+There's no need to close this PR and open a new one, everything can still be done in this one. 
+
+
+Thanks!
