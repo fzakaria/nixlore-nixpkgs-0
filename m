@@ -1,38 +1,34 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 145.0.7632.109-1 -> 145.0.7632.116-1
-Date: Tue, 24 Feb 2026 23:14:39 +0000
-Message-ID: <493793.r3851004671@nixpkgs.nixlore.dev>
-In-Reply-To: <493793@nixpkgs.nixlore.dev>
-References: <493793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.4 -> 15.5.5
+Date: Tue, 24 Feb 2026 23:15:01 +0000
+Message-ID: <493834.c3955259559@nixpkgs.nixlore.dev>
+In-Reply-To: <493834@nixpkgs.nixlore.dev>
+References: <493834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493793#pullrequestreview-3851004671
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493834#issuecomment-3955259559
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/bzc81a1zxgliykzi5gp5ndmdh94cyh5s-vm-test-run-chromium-ungoogled
-~~~
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 493793`
-Commit: `b239f0dadd08551af0e14a1872488f5b91947765`
+Command: `nixpkgs-review pr 493834`
+Commit: `7982ce7bd0765bfc9ed3ba09bbb3fc39234a4b92`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
+- bbedit
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bbedit
