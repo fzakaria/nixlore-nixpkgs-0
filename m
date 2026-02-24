@@ -1,36 +1,58 @@
 From: "Jonathan Hult" <Jonathan@JonathanHult.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jhult
-Date: Tue, 24 Feb 2026 03:23:07 +0000
-Message-ID: <493544.patch.c1791c210ae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdbook-pagecrypt: init at 0.1.2
+Date: Tue, 24 Feb 2026 03:23:08 +0000
+Message-ID: <493544.patch.558fd9ef7bf6@nixpkgs.nixlore.dev>
 In-Reply-To: <493544@nixpkgs.nixlore.dev>
 References: <493544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493544/commits/c1791c210ae08b47d7ba81742b654e8e17945718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493544/commits/558fd9ef7bf6ee2df42a922a3e87c21594356f1b
 X-GitHub-Login: jhult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/md/mdbook-pagecrypt/package.nix | 33 ++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdbook-pagecrypt/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 07748eb80747..2d21d7ce6b5a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12406,6 +12406,13 @@
-     githubId = 2881268;
-     name = "John Hollowell";
-   };
-+  jhult = {
-+    email = "Jonathan@JonathanHult.com";
-+    github = "jhult";
-+    githubId = 9849069;
-+    name = "Jonathan Hult";
-+    keys = [ { fingerprint = "DEE7 054C 5D43 ABEA C0F9  8BE4 3512 C8F8 2E2F 2A16"; } ];
+diff --git a/pkgs/by-name/md/mdbook-pagecrypt/package.nix b/pkgs/by-name/md/mdbook-pagecrypt/package.nix
+new file mode 100644
+index 000000000000..2dc4df32a5aa
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-pagecrypt/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  openssl,
++  pkg-config,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mdbook-pagecrypt";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "Wybxc";
++    repo = "mdbook-pagecrypt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-pwEiqLJM4EXqt32j5h7aaJdcdauRtkvxSSu1wbtWr5E=";
 +  };
-   jiegec = {
-     name = "Jiajie Chen";
-     email = "c@jia.je";
++
++  cargoHash = "sha256-muhLJfOh5riSuymmu1NSemM+c+7Y1Ya/YG9TjFQgPkk=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  meta = {
++    description = "Encrypt your mdBook-built site with password protection";
++    mainProgram = "mdbook-pagecrypt";
++    homepage = "https://github.com/Wybxc/mdbook-pagecrypt";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ jhult ];
++  };
++})
