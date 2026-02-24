@@ -1,103 +1,139 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-cli: no module named 'azure.mgmt.web.v2024_11_01'
-Date: Tue, 24 Feb 2026 16:55:10 +0000
-Message-ID: <493712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-prebuilt: 1.0.7 -> 1.0.8
+Date: Tue, 24 Feb 2026 16:57:01 +0000
+Message-ID: <493617.c3953451693@nixpkgs.nixlore.dev>
+In-Reply-To: <493617@nixpkgs.nixlore.dev>
+References: <493617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493712
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493617#issuecomment-3953451693
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 493617`
+Commit: `afa5fcc756a94946a3281636c55b6359601f9976`
 
-Cannot build azure-cli package.
+---
+### `aarch64-darwin`
 
-### Steps to reproduce
+  :x: 6 packages failed to build:
 
-Include `pkgs.azure-cli` package.
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
 
-### Expected behaviour
+  :white_check_mark: 78 packages built:
 
-Package can be built and installed.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-error: Cannot build '/nix/store/9xgghf3mizxrwdf4s2all33qh0vd3jmq-python3.13-azure-cli-2.81.0.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/6cmvzjzkdylk33dldx06z167sa744r96-python3.13-azure-cli-2.81.0-dist
-         /nix/store/zj23sic9nwvbvyv1fc3df5ivi42ncng8-python3.13-azure-cli-2.81.0
-       Last 25 log lines:
-       >     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-       >   File "/nix/store/c3jddixqrwap90rnmx652ymwwlvwf37r-python3.13-azure-cli-core-2.81.0/lib/python3.13/site-packages/azure/cli/core/__init__.py", line 549, in load_arguments
-       >     cmd.load_arguments()  # this loads the arguments via reflection
-       >     ~~~~~~~~~~~~~~~~~~^^
-       >   File "/nix/store/c3jddixqrwap90rnmx652ymwwlvwf37r-python3.13-azure-cli-core-2.81.0/lib/python3.13/site-packages/azure/cli/core/commands/__init__.py", line 321, in load_arguments
-       >     super().load_arguments()
-       >     ~~~~~~~~~~~~~~~~~~~~~~^^
-       >   File "/nix/store/1vdifsj4pxc194frjwmvi0qbqlk1hm5x-python3.13-knack-0.13.0/lib/python3.13/site-packages/knack/commands.py", line 104, in load_arguments
-       >     cmd_args = self.arguments_loader()
-       >   File "/nix/store/c3jddixqrwap90rnmx652ymwwlvwf37r-python3.13-azure-cli-core-2.81.0/lib/python3.13/site-packages/azure/cli/core/commands/command_operation.py", line 124, in arguments_loader
-       >     op = self.get_op_handler(self.op_path)
-       >   File "/nix/store/c3jddixqrwap90rnmx652ymwwlvwf37r-python3.13-azure-cli-core-2.81.0/lib/python3.13/site-packages/azure/cli/core/commands/command_operation.py", line 59, in get_op_handler
-       >     handler = import_module(mod_to_import)
-       >   File "/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/lib/python3.13/importlib/__init__.py", line 88, in import_module
-       >     return _bootstrap._gcd_import(name[level:], package, level)
-       >            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-       >   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
-       > ModuleNotFoundError: No module named 'azure.mgmt.web.v2024_11_01'
-       > To check existing issues, please visit: https://github.com/Azure/azure-cli/issues
-       For full logs, run:
-         nix log /nix/store/9xgghf3mizxrwdf4s2all33qh0vd3jmq-python3.13-azure-cli-2.81.0.drv
-```
-### Additional context
-
-_No response_
-
-### System metadata
-```console
-$ nix shell nixpkgs#nix-info --command nix-info --markdown
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.3.0, macOS 26.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/00k5v1i44s1dqjryvq6q414rnha8x6ld-source`
-```
-### Notify maintainers
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-prebuilt.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/493712
+python313Packages.langgraph-checkpoint-mongodb
+<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built langgraph_checkpoint_mongodb-0.3.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for langgraph_checkpoint_mongodb-0.3.0-py3-none-any.whl
+  - pymongo&lt;4.16,&gt;=4.12 not satisfied by version 4.16.0</pre>
