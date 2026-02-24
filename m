@@ -1,50 +1,40 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-rebuild-ng: make --diff works with 'dry-activate'
-Date: Tue, 24 Feb 2026 22:04:39 +0000
-Message-ID: <493808.patch.bee0c1144e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos-rebuild-ng: also warn --diff usage for other actions
+Date: Tue, 24 Feb 2026 22:04:40 +0000
+Message-ID: <493808.patch.ac1f2110139c@nixpkgs.nixlore.dev>
 In-Reply-To: <493808@nixpkgs.nixlore.dev>
 References: <493808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808/commits/bee0c1144e717aa457188860dc87a7867fd0cc6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808/commits/ac1f2110139ccfb94eceae1b3b75fcf87b31eb5c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also make it actually a no-op with dry-build, since it breaks this
-specific command.
 ---
- .../src/nixos_rebuild/__init__.py                | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index baf0c57c93b2..6d4c086dbc8d 100644
+index 6d4c086dbc8d..b5d927c51a3c 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -265,22 +265,12 @@ def parse_args(
+@@ -265,7 +265,16 @@ def parse_args(
      if args.no_build_nix:
          parser_warn("--no-build-nix is deprecated, we do not build nix anymore")
  
--    if args.diff and args.action not in (
--        # case for calling build_and_activate_system
--        # except excluding DRY_BUILD and DRY_ACTIVATE,
--        # in which --diff is uniquely a no-op
--        Action.SWITCH.value,
--        Action.BOOT.value,
--        Action.TEST.value,
--        Action.BUILD.value,
--        Action.BUILD_IMAGE.value,
--        Action.BUILD_VM.value,
--        Action.BUILD_VM_WITH_BOOTLOADER.value,
--    ):
-+    if args.action == Action.DRY_BUILD.value and args.diff:
+-    if args.action == Action.DRY_BUILD.value and args.diff:
++    if (
++        args.action
++        in (
++            Action.DRY_BUILD.value,  # --diff breaks dry-build
++            Action.EDIT.value,
++            Action.LIST_GENERATIONS.value,
++            Action.REPL.value,
++        )
++        and args.diff
++    ):
          parser_warn(f"--diff is a no-op with '{args.action}'")
-+        args.diff = False
+         args.diff = False
  
-     if args.action == Action.EDIT.value and (args.file or args.attr):
--        parser.error("--file and --attr are not supported with 'edit'")
-+        parser.error(f"--file and --attr are not supported with '{args.action}'")
- 
-     if (args.target_host or args.build_host) and args.action not in (
-         Action.SWITCH.value,
