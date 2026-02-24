@@ -1,19 +1,29 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lager: 0.1.0 -> 0.1.2
-Date: Tue, 24 Feb 2026 11:53:51 +0000
-Message-ID: <493363.c3951205726@nixpkgs.nixlore.dev>
-In-Reply-To: <493363@nixpkgs.nixlore.dev>
-References: <493363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reef: 0.2.0 -> 0.3.0
+Date: Tue, 24 Feb 2026 11:58:16 +0000
+Message-ID: <493460.rc2846553028@nixpkgs.nixlore.dev>
+In-Reply-To: <493460.patch.2559b76be186@nixpkgs.nixlore.dev>
+References: <493460@nixpkgs.nixlore.dev> <493460.patch.2559b76be186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493363#issuecomment-3951205726
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493460#discussion_r2846553028
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fetch this patch instead [arximboldi/lager@0eb1d3d](https://github.com/arximboldi/lager/commit/0eb1d3d3a6057723c5b57b3e0ee3e41924ff419a) ("Stop using Boost::system")
-> 
-> Well, before that, we should probably also bump it to 0.1.2
+> diff --git a/pkgs/by-name/re/reef/package.nix b/pkgs/by-name/re/reef/package.nix
+> @@ -8,16 +8,16 @@
+> [...]
+> +  version = "0.3.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ZStud";
+>      repo = "reef";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-FP7cnqYIICb4JCYk9ytvSp4yxW+xW2SUVqhELdTGLZQ=";
+> +    hash = lib.fakeHash;
 
-Probably, because the patch can't be applied against 0.1.0  ;)
+```suggestion
+    hash = "sha256-ytQ/nLfqdVkdpyVVOzQuVd8Ina0DUQJjLAtMgkn1KLU=";
+```
