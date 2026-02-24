@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python314Packages.ploomber-core: disable outdated tests; ...ploomber-extension:drop
-Date: Tue, 24 Feb 2026 02:20:57 +0000
-Message-ID: <491152.c3948507429@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 02:22:50 +0000
+Message-ID: <491152.c3948512232@nixpkgs.nixlore.dev>
 In-Reply-To: <491152@nixpkgs.nixlore.dev>
 References: <491152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152#issuecomment-3948507429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152#issuecomment-3948512232
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 491152 --package python3Packages.ploomber-core --pac
 Commit: `aa9259165a95296fb826c81a322f7422baebeaaa`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 12 packages built:
 
