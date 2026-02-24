@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.mypy-boto3-connectcases: 1.42.42 -> 1.42.55
-Date: Tue, 24 Feb 2026 19:16:15 +0000
-Message-ID: <493755.patch.e5b53bda3382@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.mypy-boto3-dynamodb: 1.42.41 -> 1.42.55
+Date: Tue, 24 Feb 2026 19:16:16 +0000
+Message-ID: <493755.patch.cbcf0837504c@nixpkgs.nixlore.dev>
 In-Reply-To: <493755@nixpkgs.nixlore.dev>
 References: <493755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493755/commits/e5b53bda3382a78ba2de7b4870d64e095136f6d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493755/commits/cbcf0837504c917ff16cd8552988a54560561546
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5fc0370d38c5..01aa90e1f19a 100644
+index 01aa90e1f19a..0391831f514b 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -347,8 +347,8 @@ in
-       "sha256-omWYUcr7Aj6r1F1kKAmM32fn9577UeUgqesnIiBIpPQ=";
+@@ -431,8 +431,8 @@ in
+       "sha256-VLjmuBf9xHv0qwv2F3l/14KptFqXVE0OmwPF/WC06NI=";
  
-   mypy-boto3-connectcases =
--    buildMypyBoto3Package "connectcases" "1.42.42"
--      "sha256-3L8y44S2aXjc3E6DRz87M0b5zlbI69YBJ+V9F9k71eo=";
-+    buildMypyBoto3Package "connectcases" "1.42.55"
-+      "sha256-wB3bSavhTTCIvF/5myLyIHItqPvNvudCzoB2tt8g1iM=";
+   mypy-boto3-dynamodb =
+-    buildMypyBoto3Package "dynamodb" "1.42.41"
+-      "sha256-YQLF7PJbHvSFJ0ypxq9563b2YgDNB1UV7dK5ZWX5iS0=";
++    buildMypyBoto3Package "dynamodb" "1.42.55"
++      "sha256-pEX0Oba8RTL9WSy39EREyPyPOXJxwNkIfnEvcfGW0vk=";
  
-   mypy-boto3-connectparticipant =
-     buildMypyBoto3Package "connectparticipant" "1.42.3"
+   mypy-boto3-dynamodbstreams =
+     buildMypyBoto3Package "dynamodbstreams" "1.42.3"
