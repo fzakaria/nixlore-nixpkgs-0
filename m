@@ -1,33 +1,24 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.13.1 -> 24.14.0
-Date: Tue, 24 Feb 2026 15:43:40 +0000
-Message-ID: <493691.patch.0873aea2d0da@nixpkgs.nixlore.dev>
-In-Reply-To: <493691@nixpkgs.nixlore.dev>
-References: <493691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kanidm_1_9: 1.9.0 -> 1.9.1
+Date: Tue, 24 Feb 2026 15:44:12 +0000
+Message-ID: <493692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493691/commits/0873aea2d0da1bcb710732147bb4761213f546e7
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493692
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #493607.
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 9c03efa9da32..270bf6fa4839 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.13.1";
--  sha256 = "b227bc868fb5e9ec8670620e2b25530eb12c17d43e6c7bc51bb38a660684192d";
-+  version = "24.14.0";
-+  sha256 = "9fe025ef4028aba95d16e7810518bf4a5e8abfb0bdc07d8a3fdbb0afd538d77f";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493692
+base-commit: 9b2e7ee2fb71b7000a9c9d7aed3d85cdfd20eafd
