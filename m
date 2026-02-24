@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv/cygwin: add cross bootstrap tools
-Date: Tue, 24 Feb 2026 02:17:16 +0000
-Message-ID: <475998.c3948495178@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 06:32:32 +0000
+Message-ID: <475998.c3949537408@nixpkgs.nixlore.dev>
 In-Reply-To: <475998@nixpkgs.nixlore.dev>
 References: <475998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475998#issuecomment-3948495178
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475998#issuecomment-3949537408
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've marked this ready because all the original dependencies are merged, and I think the change is still good.
+Can we just cross compile from a pure bootstrap platform and say, well, you need multiple types of builders if it isn't cached?
 
-Unfortunately it doesn't build at the moment due to regressions, which I'll fix and link in the top comment.
+I don't see why not.
