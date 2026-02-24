@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ncps: add options for cdc
-Date: Tue, 24 Feb 2026 23:31:27 +0000
-Message-ID: <493761.merged.1771975887@nixpkgs.nixlore.dev>
-In-Reply-To: <493761@nixpkgs.nixlore.dev>
-References: <493761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.4 -> 15.5.5
+Date: Tue, 24 Feb 2026 23:31:30 +0000
+Message-ID: <493834.c3955318380@nixpkgs.nixlore.dev>
+In-Reply-To: <493834@nixpkgs.nixlore.dev>
+References: <493834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493761
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493834#issuecomment-3955318380
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24d764956b7d7afc1777825b69f2f87e309c4a50.
+@NixOS/nixpkgs-merge-bot merge
