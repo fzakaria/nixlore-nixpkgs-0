@@ -1,17 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: fix build with extra tree-sitter grammars overrides
-Date: Tue, 24 Feb 2026 20:54:54 +0000
-Message-ID: <493346.r3850467220@nixpkgs.nixlore.dev>
-In-Reply-To: <493346@nixpkgs.nixlore.dev>
-References: <493346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-pagecrypt: init at 0.1.2
+Date: Tue, 24 Feb 2026 20:59:39 +0000
+Message-ID: <493544.rc2849515326@nixpkgs.nixlore.dev>
+In-Reply-To: <493544.rc2844734347@nixpkgs.nixlore.dev>
+References: <493544@nixpkgs.nixlore.dev> <493544.rc2844734347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493346#pullrequestreview-3850467220
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493544#discussion_r2849515326
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/md/mdbook-pagecrypt/package.nix b/pkgs/by-name/md/mdbook-pagecrypt/package.nix
+> @@ -0,0 +1,26 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  openssl,
+> +  pkg-config,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Perfect!
