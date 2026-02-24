@@ -1,17 +1,19 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpine: 2.26 -> 2.29.9
-Date: Tue, 24 Feb 2026 18:09:02 +0000
-Message-ID: <493558.r3849711942@nixpkgs.nixlore.dev>
-In-Reply-To: <493558@nixpkgs.nixlore.dev>
-References: <493558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: update description
+Date: Tue, 24 Feb 2026 18:09:26 +0000
+Message-ID: <493737.r3849713736@nixpkgs.nixlore.dev>
+In-Reply-To: <493737@nixpkgs.nixlore.dev>
+References: <493737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493558#pullrequestreview-3849711942
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493737#pullrequestreview-3849713736
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+Commit message needs to start with the package name, e.g.
+
+`cargo-shear: Update description`
