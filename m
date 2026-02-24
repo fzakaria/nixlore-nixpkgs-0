@@ -1,31 +1,33 @@
-From: "bodier123" <bodier123@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustscan: add bodier123 as maintainer
-Date: Tue, 24 Feb 2026 20:01:03 +0000
-Message-ID: <493768.patch.08e88a00bd25@nixpkgs.nixlore.dev>
-In-Reply-To: <493768@nixpkgs.nixlore.dev>
-References: <493768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tpm2: fix access rights keystore
+Date: Tue, 24 Feb 2026 20:03:12 +0000
+Message-ID: <493760.c3954428931@nixpkgs.nixlore.dev>
+In-Reply-To: <493760@nixpkgs.nixlore.dev>
+References: <493760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493768/commits/08e88a00bd253dc85611c6ddf33538c755ec7710
-X-GitHub-Login: bodier123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493760#issuecomment-3954428931
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustscan/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustscan/package.nix b/pkgs/by-name/ru/rustscan/package.nix
-index 3147d1c8a79d..477232599625 100644
---- a/pkgs/by-name/ru/rustscan/package.nix
-+++ b/pkgs/by-name/ru/rustscan/package.nix
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/RustScan/RustScan";
-     changelog = "https://github.com/RustScan/RustScan/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ bodier123 ];
-     mainProgram = "rustscan";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493760 --additional-package nixosTests.tpm2`
+Commit: `a324f9a521967a0812051ca310237b0b853d6584`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.tpm2.abrmd
+- nixosTests.tpm2.tpmrm
