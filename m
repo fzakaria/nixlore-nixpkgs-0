@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_[Backport_staging-25.11]_python3Packages.crypto?= =?utf-8?q?graphy:_46.0.2_->_46.0=E2=80=A6?=
-Date: Tue, 24 Feb 2026 07:31:03 +0000
-Message-ID: <493587.patch.485f140b468d@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.pillow: 12.1.0 -> 12.1.1
+Date: Tue, 24 Feb 2026 07:31:04 +0000
+Message-ID: <493587.patch.48b03458adf7@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/485f140b468dafc05e7f5101244de54fafa02dea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/48b03458adf722e7ad1003c5296e90aa6747d977
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 485f140b468dafc05e7f5101244de54fafa02dea is a merge and has no patch of its own.]
+https://pillow.readthedocs.io/en/stable/releasenotes/12.1.1.html
+(cherry picked from commit 0d08329ea869994518e76731736cc038dd29c97b)
+---
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 3b301afdc59b..bc4007bd63c9 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -44,14 +44,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pillow";
+-  version = "12.1.0";
++  version = "12.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-pillow";
+     repo = "pillow";
+     tag = version;
+-    hash = "sha256-QGtuxKpkx2FScQHj9lH4mhEAo6jE+NAR2sR5/zvHUuA=";
++    hash = "sha256-NlmNabyoHiakwvomjivTA7N304ovNCMDSaBLSmcmZ7w=";
+   };
+ 
+   build-system = [
