@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlcipher3: fix build by removing conan build dependency
-Date: Tue, 24 Feb 2026 23:23:53 +0000
-Message-ID: <493659.r3851033704@nixpkgs.nixlore.dev>
-In-Reply-To: <493659@nixpkgs.nixlore.dev>
-References: <493659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-newsfeed: make it work with sphinx 9.1
+Date: Tue, 24 Feb 2026 23:24:35 +0000
+Message-ID: <493590.r3851035528@nixpkgs.nixlore.dev>
+In-Reply-To: <493590@nixpkgs.nixlore.dev>
+References: <493590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493659#pullrequestreview-3851033704
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493590#pullrequestreview-3851035528
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Oh I see you already opened an upstream PR for this, in that case please use fetchpatch instead of vendoring the patch, and add a comment near the patch linking to the upstream PR.
