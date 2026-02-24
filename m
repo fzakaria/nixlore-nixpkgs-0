@@ -1,17 +1,17 @@
-From: "Badya" <Badya@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kotlin-lsp: init at 0.253.10629
-Date: Mon, 23 Feb 2026 15:11:39 +0000
-Message-ID: <435169.rc2841399602@nixpkgs.nixlore.dev>
-In-Reply-To: <435169.rc2841334543@nixpkgs.nixlore.dev>
-References: <435169@nixpkgs.nixlore.dev> <435169.rc2841334543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
+Date: Tue, 24 Feb 2026 23:45:05 +0000
+Message-ID: <435239.c3955371690@nixpkgs.nixlore.dev>
+In-Reply-To: <435239@nixpkgs.nixlore.dev>
+References: <435239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435169#discussion_r2841399602
-X-GitHub-Login: Badya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435239#issuecomment-3955371690
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Suggested `find` solution also LGTM https://github.com/NixOS/nixpkgs/pull/435169#discussion_r2670197981
+https://discourse.nixos.org/t/overriding-version-cant-find-new-cargohash/31502/10
