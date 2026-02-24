@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: harden service
-Date: Tue, 24 Feb 2026 17:51:41 +0000
-Message-ID: <491858.c3953755870@nixpkgs.nixlore.dev>
-In-Reply-To: <491858@nixpkgs.nixlore.dev>
-References: <491858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-bongocat: 1.3.2 -> 1.4.0
+Date: Tue, 24 Feb 2026 17:53:49 +0000
+Message-ID: <491855.merged.1771955629@nixpkgs.nixlore.dev>
+In-Reply-To: <491855@nixpkgs.nixlore.dev>
+References: <491855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491858#issuecomment-3953755870
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491855
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small nitpick, per commit conventions for nixos modules the `nixos/` prefix is expected on commit messages.
-
-https://github.com/NixOS/nixpkgs/blob/892a7e303b778091d050bd7b63a395ba15056b33/nixos/README.md#commit-conventions
+Merged into master as 5fd5943ad818c8f8c9be03e2e30e5cfc017776c5.
