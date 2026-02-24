@@ -1,92 +1,71 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.syne-tune: cleanup, fix
-Date: Tue, 24 Feb 2026 23:41:46 +0000
-Message-ID: <493846.patch.21d3a88769dd@nixpkgs.nixlore.dev>
-In-Reply-To: <493846@nixpkgs.nixlore.dev>
-References: <493846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] heaptrack: fix build with CMake 4 and Boost 1.89
+Date: Tue, 24 Feb 2026 23:44:37 +0000
+Message-ID: <493847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493846/commits/21d3a88769ddee6ff284b5e7904f28f38c974399
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493847
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/syne-tune/default.nix      | 32 ++++++-------------
- 1 file changed, 10 insertions(+), 22 deletions(-)
+```
+commit 60050a1c3ed896612d1366c779f3db26d02067ec
+Author: NAHO <90870942+trueNAHO@users.noreply.github.com>
+Date:   2026-02-25 00:24:34 +0100
 
-diff --git a/pkgs/development/python-modules/syne-tune/default.nix b/pkgs/development/python-modules/syne-tune/default.nix
-index c5cbaf7fc275..21645320fe63 100644
---- a/pkgs/development/python-modules/syne-tune/default.nix
-+++ b/pkgs/development/python-modules/syne-tune/default.nix
-@@ -36,7 +36,7 @@
-   ray,
-   writableTmpDirAsHomeHook,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "syne-tune";
-   version = "0.15.0";
-   pyproject = true;
-@@ -44,17 +44,10 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "syne-tune";
-     repo = "syne-tune";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-UNBpfC+aLXhkbyvCG2K00yedJnpYpfldqisZ/wDPtuA=";
-   };
- 
--  postPatch = ''
--    substituteInPlace syne_tune/optimizer/schedulers/synchronous/hyperband.py \
--     --replace-fail 'metric_val=np.NAN' 'metric_val=np.nan'
--    substituteInPlace syne_tune/optimizer/schedulers/synchronous/dehb.py \
--     --replace-fail 'result_failed.metric_val = np.NAN' 'result_failed.metric_val = np.nan'
--  '';
--
-   build-system = [
-     setuptools
-   ];
-@@ -108,12 +101,12 @@ buildPythonPackage rec {
-     writableTmpDirAsHomeHook
-   ]
-   ++ ray.optional-dependencies.tune
--  ++ optional-dependencies.blackbox-repository
--  ++ optional-dependencies.bore
--  ++ optional-dependencies.botorch
--  ++ optional-dependencies.gpsearchers
--  ++ optional-dependencies.kde
--  ++ optional-dependencies.sklearn;
-+  ++ finalAttrs.passthru.optional-dependencies.blackbox-repository
-+  ++ finalAttrs.passthru.optional-dependencies.bore
-+  ++ finalAttrs.passthru.optional-dependencies.botorch
-+  ++ finalAttrs.passthru.optional-dependencies.gpsearchers
-+  ++ finalAttrs.passthru.optional-dependencies.kde
-+  ++ finalAttrs.passthru.optional-dependencies.sklearn;
- 
-   disabledTests = [
-     # NameError: name 'HV' is not defined
-@@ -129,11 +122,6 @@ buildPythonPackage rec {
-     "test_cholesky_factorization"
-   ];
- 
--  disabledTestPaths = [
--    # legacy test
--    "tst/schedulers/test_legacy_schedulers_api.py"
--  ];
--
-   pythonImportsCheck = [
-     "syne_tune"
-   ];
-@@ -141,8 +129,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Large scale asynchronous hyperparameter and architecture optimization library";
-     homepage = "https://github.com/syne-tune/syne-tune";
--    changelog = "https://github.com/syne-tune/syne-tune/releases/tag/${src.tag}";
-+    changelog = "https://github.com/syne-tune/syne-tune/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ daspk04 ];
-   };
--}
-+})
+    heaptrack: fix build with CMake 4
+
+    Link: https://github.com/NixOS/nixpkgs/issues/445447
+
+ pkgs/by-name/he/heaptrack/cmake-minimum-required.patch | 10 ++++++++++
+ pkgs/by-name/he/heaptrack/package.nix                  |  2 ++
+ 2 files changed, 12 insertions(+)
+
+commit 1e6073cf9d25ba66b09527d847d31a50ddd29625
+Author: NAHO <90870942+trueNAHO@users.noreply.github.com>
+Date:   2026-02-25 00:25:11 +0100
+
+    heaptrack: fix build with boost 1.89
+
+ pkgs/by-name/he/heaptrack/boost-189.patch | 26 ++++++++++++++++++++++++++
+ pkgs/by-name/he/heaptrack/package.nix     |  5 ++++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+```
+CC: @Mrmaxmeier
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493847
+base-commit: 4d7e456a88d23cb2503669ed5217f564a33254bf
