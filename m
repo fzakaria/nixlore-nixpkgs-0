@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: helvum: unmaintained upstream
-Date: Tue, 24 Feb 2026 18:32:17 +0000
-Message-ID: <493707.c3953954926@nixpkgs.nixlore.dev>
-In-Reply-To: <493707@nixpkgs.nixlore.dev>
-References: <493707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: update description
+Date: Tue, 24 Feb 2026 18:33:41 +0000
+Message-ID: <493737.r3849828617@nixpkgs.nixlore.dev>
+In-Reply-To: <493737@nixpkgs.nixlore.dev>
+References: <493737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493707#issuecomment-3953954926
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493737#pullrequestreview-3849828617
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, then we should probably drop it.
+Approved.
+
+Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
