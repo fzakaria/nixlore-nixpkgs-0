@@ -1,27 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/initrd: refactor `secrets` option into `secretPaths` and `extraSecretsHook`
-Date: Tue, 24 Feb 2026 20:39:48 +0000
-Message-ID: <493445.rc2849433419@nixpkgs.nixlore.dev>
-In-Reply-To: <493445.rc2849299202@nixpkgs.nixlore.dev>
-References: <493445@nixpkgs.nixlore.dev> <493445.rc2849299202@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Tue, 24 Feb 2026 20:54:40 +0000
+Message-ID: <493446.c3954674713@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493445#discussion_r2849433419
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3954674713
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -650,21 +656,113 @@ in
-> [...]
-> +                '';
-> +              };
-> +            };
-> +
-> +            config = {
-> +              generateSecretCommand = lib.mkIf (config.source != null) (
-> +                pkgs.writeShellScript "copy-secret" ''
-> +                  cp -Lr ${config.source} "$1"
-
-done :)
+Will test, thanks.
