@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.87.188 -> 1.87.190
-Date: Tue, 24 Feb 2026 02:27:35 +0000
-Message-ID: <493360.c3948523986@nixpkgs.nixlore.dev>
-In-Reply-To: <493360@nixpkgs.nixlore.dev>
-References: <493360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] open-webui: 0.8.3 -> 0.8.5
+Date: Tue, 24 Feb 2026 02:27:40 +0000
+Message-ID: <493513.c3948524184@nixpkgs.nixlore.dev>
+In-Reply-To: <493513@nixpkgs.nixlore.dev>
+References: <493513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493360#issuecomment-3948523986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493513#issuecomment-3948524184
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@buckley310 wants to merge this PR.
+@codgician wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: buckley310 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: buckley310 is a maintainer of all touched packages.
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
