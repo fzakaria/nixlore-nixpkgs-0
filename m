@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.omnik_inverter: 2.6.4 -> 3.0.0
-Date: Tue, 24 Feb 2026 21:27:21 +0000
-Message-ID: <492895.merged.1771968441@nixpkgs.nixlore.dev>
-In-Reply-To: <492895@nixpkgs.nixlore.dev>
-References: <492895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: fix CJK fonts by default
+Date: Tue, 24 Feb 2026 21:41:36 +0000
+Message-ID: <492617.c3954892481@nixpkgs.nixlore.dev>
+In-Reply-To: <492617@nixpkgs.nixlore.dev>
+References: <492617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492895
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492617#issuecomment-3954892481
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97eda7be9bee92aa8663867f24dbdac8ba18c934.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6462
