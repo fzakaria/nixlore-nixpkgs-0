@@ -1,20 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] various: refactor and move to pkgs/by-name
-Date: Mon, 23 Feb 2026 22:56:17 +0000
-Message-ID: <491903.rc2843493333@nixpkgs.nixlore.dev>
-In-Reply-To: <491903.patch.ed82dd614128@nixpkgs.nixlore.dev>
-References: <491903@nixpkgs.nixlore.dev> <491903.patch.ed82dd614128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: fix for Darwin
+Date: Tue, 24 Feb 2026 00:41:24 +0000
+Message-ID: <491927.c3948195049@nixpkgs.nixlore.dev>
+In-Reply-To: <491927@nixpkgs.nixlore.dev>
+References: <491927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491903#discussion_r2843493333
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491927#issuecomment-3948195049
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icinga2-agent/package.nix b/pkgs/by-name/ic/icinga2-agent/package.nix
-> @@ -0,0 +1,8 @@
-> +{ icinga2 }:
-
-Note: this breaks overridability, for example `icinga2-agent.override { withMysql = true; }`.
-As a workaround people can override `icinga2` instead, but I don't think many people actually overrode this package.
+I was able to test this further over the last couple of days on Darwin (Mac Book M4) using `npx lmstudio install-cli` to install the command line tools. Everything works, just as it did prior to 0.3.8 last year.
