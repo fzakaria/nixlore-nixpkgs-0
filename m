@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] en-croissant: 0.13.0 -> 0.14.1
-Date: Tue, 24 Feb 2026 17:32:31 +0000
-Message-ID: <493564.merged.1771954351@nixpkgs.nixlore.dev>
-In-Reply-To: <493564@nixpkgs.nixlore.dev>
-References: <493564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_9: 1.9.0 -> 1.9.1
+Date: Tue, 24 Feb 2026 17:35:07 +0000
+Message-ID: <493692.c3953671489@nixpkgs.nixlore.dev>
+In-Reply-To: <493692@nixpkgs.nixlore.dev>
+References: <493692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493564
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493692#issuecomment-3953671489
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63b5125ed0e8c41b559ab4a02d1470b83d2d5660.
+Thanks!
