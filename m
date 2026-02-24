@@ -1,59 +1,29 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "sincorchetes" <sincorchetes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.49 -> 2.1.52
-Date: Tue, 24 Feb 2026 15:18:29 +0000
-Message-ID: <493686.c3952858659@nixpkgs.nixlore.dev>
-In-Reply-To: <493686@nixpkgs.nixlore.dev>
-References: <493686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: add agy compatibility symlink
+Date: Tue, 24 Feb 2026 15:22:37 +0000
+Message-ID: <493629.rc2847828091@nixpkgs.nixlore.dev>
+In-Reply-To: <493629.rc2847295151@nixpkgs.nixlore.dev>
+References: <493629@nixpkgs.nixlore.dev> <493629.rc2847295151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493686#issuecomment-3952858659
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493629#discussion_r2847828091
+X-GitHub-Login: sincorchetes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+> @@ -109,6 +109,12 @@ buildNpmPackage (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  postInstall = ''
+> +    # Create the 'agy' symlink for compatibility with tools expecting that name
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I appreciate the feedback, but I would like to clarify why this alias is necessary based on upstream documentation and issue reports.
 
-Command: `nixpkgs-review pr 493686`
-Commit: [`5c27698ede6c1d611bbe5d24e040e6871e73a54a`](https://github.com/NixOS/nixpkgs/commit/5c27698ede6c1d611bbe5d24e040e6871e73a54a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c27698ede6c1d611bbe5d24e040e6871e73a54a..pull/493686/head))
-Merge: [`331af67b8c347a51f38def79c8c123a7e9aced77`](https://github.com/NixOS/nixpkgs/commit/331af67b8c347a51f38def79c8c123a7e9aced77)
+According to the official discussion in google-gemini/gemini-cli#15553, the tool explicitly expects a binary named agy to interface with the Antigravity environment. Without this symlink, the CLI fails to detect the IDE, effectively breaking the primary integration for NixOS users.
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/22356842501
+Regarding the concern about 'strange behavior' or naming collisions: I have verified that there is currently no binary named agy in the entire Nixpkgs tree. Adding this alias isn't a custom hack, but rather a requirement for the software to function as intended by its developers.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+Given that this is the standard fix recommended by upstream for environments where the link isn't automatically created, I believe it belongs in the package derivation to ensure a working out-of-the-box experience.
