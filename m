@@ -1,19 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-duo: 8.57.1 -> 8.67.0
-Date: Tue, 24 Feb 2026 10:56:41 +0000
-Message-ID: <493402.r3846840241@nixpkgs.nixlore.dev>
-In-Reply-To: <493402@nixpkgs.nixlore.dev>
-References: <493402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.13.1 -> 1.14.1
+Date: Tue, 24 Feb 2026 11:02:40 +0000
+Message-ID: <493366.r3846886051@nixpkgs.nixlore.dev>
+In-Reply-To: <493366@nixpkgs.nixlore.dev>
+References: <493366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493402#pullrequestreview-3846840241
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493366#pullrequestreview-3846886051
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-FWIW I tested this update and it seems to work.
-
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Reviewed-by: pta2002 <pta2002@users.noreply.github.com>
