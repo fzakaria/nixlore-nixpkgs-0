@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ijson: 3.4.0.post0 -> 3.5.0
-Date: Tue, 24 Feb 2026 14:16:59 +0000
-Message-ID: <493678.patch.8da14d62120b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.azure-kusto-data: unpon ijson
+Date: Tue, 24 Feb 2026 14:17:00 +0000
+Message-ID: <493678.patch.b5eb9eaf5774@nixpkgs.nixlore.dev>
 In-Reply-To: <493678@nixpkgs.nixlore.dev>
 References: <493678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493678/commits/8da14d62120bbfcf9681f4ef4a0c53621708fae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493678/commits/b5eb9eaf577426c9aae8d8384a066dcaf6c5d2d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ijson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/azure-kusto-data/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ijson/default.nix b/pkgs/development/python-modules/ijson/default.nix
-index 4a9a252f9b06..a5171ad9ca43 100644
---- a/pkgs/development/python-modules/ijson/default.nix
-+++ b/pkgs/development/python-modules/ijson/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/azure-kusto-data/default.nix b/pkgs/development/python-modules/azure-kusto-data/default.nix
+index 678d5bfa09e3..e12333d8b9f3 100644
+--- a/pkgs/development/python-modules/azure-kusto-data/default.nix
++++ b/pkgs/development/python-modules/azure-kusto-data/default.nix
+@@ -39,6 +39,10 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "ijson";
--  version = "3.4.0.post0";
-+  version = "3.5.0";
-   pyproject = true;
+   build-system = [ uv-build ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mqAtxwuyRWcKbKf7pze5kq7rSJU2CYBiL35Wjb8j5B4=";
-+    hash = "sha256-lGiHYHIOP1IScxs8uNMCZ/mgRfs4+zhwJU57lQQkbzE=";
-   };
- 
-   build-system = [ setuptools ];
++  pythonRelaxDeps = [
++    "ijson"
++  ];
++
+   dependencies = [
+     azure-core
+     azure-identity
