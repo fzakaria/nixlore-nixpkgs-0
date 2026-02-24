@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-config-inspect: 0-unstable-2026-02-10 -> 0-unstable-2026-02-24
-Date: Tue, 24 Feb 2026 11:58:09 +0000
-Message-ID: <493639.patch.14385bf05fdc@nixpkgs.nixlore.dev>
-In-Reply-To: <493639@nixpkgs.nixlore.dev>
-References: <493639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages: Plasma 6.6.0 -> 6.6.1
+Date: Tue, 24 Feb 2026 11:58:19 +0000
+Message-ID: <493640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493639/commits/14385bf05fdcac4adbfe0441cf3cd0169cdd3671
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493640
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-config-inspect/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://kde.org/announcements/changelogs/plasma/6/6.6.0-6.6.1/
 
-diff --git a/pkgs/by-name/te/terraform-config-inspect/package.nix b/pkgs/by-name/te/terraform-config-inspect/package.nix
-index ea79eb61742e..302b1d434ae5 100644
---- a/pkgs/by-name/te/terraform-config-inspect/package.nix
-+++ b/pkgs/by-name/te/terraform-config-inspect/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule {
-   pname = "terraform-config-inspect";
--  version = "0-unstable-2026-02-10";
-+  version = "0-unstable-2026-02-24";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-config-inspect";
--    rev = "f4be3ba97d948a481dfaf17efe961b135d80741b";
--    hash = "sha256-KvjlgxcJExMdtWyaM+rMbSrY4X4sjtYEauZA6Tj3pn0=";
-+    rev = "813a9753022088a8e29290e3ba8806131a3329c2";
-+    hash = "sha256-kjX7tSU5p5kssqIDnxuLyfmUul8UH83Aeq7ftN0HJCM=";
-   };
- 
-   vendorHash = "sha256-iYrSk9JqxvhYSJuSv/nhZep41gRr644ZzGFWXMGQgyc=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493640
+base-commit: 89bb5c5da7a857869cc88ef9b856bffdff8af264
