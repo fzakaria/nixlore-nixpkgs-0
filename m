@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbeans: 28 -> 29
-Date: Tue, 24 Feb 2026 04:25:47 +0000
-Message-ID: <493499.c3948907637@nixpkgs.nixlore.dev>
-In-Reply-To: <493499@nixpkgs.nixlore.dev>
-References: <493499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2026.02 -> 2026.03
+Date: Tue, 24 Feb 2026 04:25:49 +0000
+Message-ID: <493536.c3948907726@nixpkgs.nixlore.dev>
+In-Reply-To: <493536@nixpkgs.nixlore.dev>
+References: <493536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493499#issuecomment-3948907637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493536#issuecomment-3948907726
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
