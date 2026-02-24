@@ -1,18 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZStud" <ZStud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
-Date: Tue, 24 Feb 2026 16:47:36 +0000
-Message-ID: <493475.c3953399601@nixpkgs.nixlore.dev>
-In-Reply-To: <493475@nixpkgs.nixlore.dev>
-References: <493475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reef: 0.2.0 -> 0.3.0
+Date: Tue, 24 Feb 2026 16:53:35 +0000
+Message-ID: <493460.c3953434202@nixpkgs.nixlore.dev>
+In-Reply-To: <493460@nixpkgs.nixlore.dev>
+References: <493460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475#issuecomment-3953399601
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493460#issuecomment-3953434202
+X-GitHub-Login: ZStud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had considered switching to a build bundle, but ultimately decided to keep the current implementation that includes `node_modules` for the following reasons:
-
-* Switching to build bundles would require special handling of npm dependencies related to node addons. It looks a little troublesome. I haven't debugged it in detail yet.
-* There needs to be an implementation that aligns with the implementation of `npm install @google/gemini-cli`. Fortunately, this version without bundles seems to behave consistently with `npm install @google/gemini-cli` and `npx @google/gemini-cli`.
+Hey, thanks for getting it set up! I have a lot going on right now, so I don't plan on updating it much past this point, minus some QOL but that'll be later. If I get some issue tickets that come up for some of the new stuff I've added, I'll download Nix and add myself as a maintainer.
