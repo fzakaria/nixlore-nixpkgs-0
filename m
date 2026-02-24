@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-duo: 8.57.1 -> 8.67.0
+Subject: Re: [PATCH 0/2] vaultwarden: 1.35.3 -> 1.35.4, vaultwarden.webvault: 2026.1.0+0 -> 2026.1.1+0
 Date: Tue, 24 Feb 2026 17:26:09 +0000
-Message-ID: <493402.merged.1771953969@nixpkgs.nixlore.dev>
-In-Reply-To: <493402@nixpkgs.nixlore.dev>
-References: <493402@nixpkgs.nixlore.dev>
+Message-ID: <493483.merged.1771953969@nixpkgs.nixlore.dev>
+In-Reply-To: <493483@nixpkgs.nixlore.dev>
+References: <493483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493402
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493483
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 391dad4ea25b433230fb7298c153c9c412f62ee5.
+Merged into master as 6b140108573db0ec57433bca9c72f590785708f4.
