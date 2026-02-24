@@ -1,48 +1,39 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv: fix missing expat
-Date: Tue, 24 Feb 2026 22:57:58 +0000
-Message-ID: <493831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv: fix missing expat
+Date: Tue, 24 Feb 2026 22:57:59 +0000
+Message-ID: <493831.patch.1a637cb7d9cf@nixpkgs.nixlore.dev>
+In-Reply-To: <493831@nixpkgs.nixlore.dev>
+References: <493831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493831/commits/1a637cb7d9cf20afb353b7e854afcc117348ff98
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Most likely due to f82cda2388c1a47a72d4ea44ff04086d7b241d2d.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493831
-base-commit: 739082dac7fd3e478e6a7ef969478588475d8581
+ pkgs/by-name/ma/makemkv/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ma/makemkv/package.nix b/pkgs/by-name/ma/makemkv/package.nix
+index d41778ef3915..6d4ffd64d016 100644
+--- a/pkgs/by-name/ma/makemkv/package.nix
++++ b/pkgs/by-name/ma/makemkv/package.nix
+@@ -2,6 +2,7 @@
+   autoPatchelfHook,
+   common-updater-scripts,
+   curl,
++  expat,
+   fetchurl,
+   ffmpeg,
+   lib,
+@@ -51,6 +52,7 @@ stdenv.mkDerivation (
+       qt5.wrapQtAppsHook
+     ];
+     buildInputs = [
++      expat
+       ffmpeg
+       openssl
+       qt5.qtbase
