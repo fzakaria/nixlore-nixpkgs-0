@@ -1,28 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-opnsense-exporter: 0.0.12 -> 0.0.13
+Subject: [PATCH 2/3] python313Packages.jupyter-sphinx: disable sphinx warning
 Date: Tue, 24 Feb 2026 18:37:30 +0000
-Message-ID: <493575.c3953980703@nixpkgs.nixlore.dev>
-In-Reply-To: <493575@nixpkgs.nixlore.dev>
-References: <493575@nixpkgs.nixlore.dev>
+Message-ID: <493747.patch.e9c8f14fcab7@nixpkgs.nixlore.dev>
+In-Reply-To: <493747@nixpkgs.nixlore.dev>
+References: <493747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493575#issuecomment-3953980703
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493747/commits/e9c8f14fcab73578e089f071a10d6f4f06862254
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paepckehh wants to merge this PR.
+---
+ pkgs/development/python-modules/jupyter-sphinx/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: paepckehh is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/development/python-modules/jupyter-sphinx/default.nix b/pkgs/development/python-modules/jupyter-sphinx/default.nix
+index ecde744368d1..4637ea3f1146 100644
+--- a/pkgs/development/python-modules/jupyter-sphinx/default.nix
++++ b/pkgs/development/python-modules/jupyter-sphinx/default.nix
+@@ -42,10 +42,15 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   disabledTests = [
+-    # https://github.com/jupyter/jupyter-sphinx/issues/280"
++    # https://github.com/jupyter/jupyter-sphinx/issues/280
+     "test_builder_priority"
+   ];
+ 
++  pytestFlags = [
++    # https://github.com/jupyter/jupyter-sphinx/issues/287
++    "-Wignore::sphinx.deprecation.RemovedInSphinx11Warning"
++  ];
++
+   preCheck = ''
+     export HOME=$TMPDIR
+   '';
