@@ -1,27 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pana: init at 0.23.10
-Date: Tue, 24 Feb 2026 02:13:13 +0000
-Message-ID: <491086.rc2844084230@nixpkgs.nixlore.dev>
-In-Reply-To: <491086.patch.888f99c271da@nixpkgs.nixlore.dev>
-References: <491086@nixpkgs.nixlore.dev> <491086.patch.888f99c271da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python314Packages.ploomber-core: disable outdated tests; ...ploomber-extension:drop
+Date: Tue, 24 Feb 2026 02:20:57 +0000
+Message-ID: <491152.c3948507429@nixpkgs.nixlore.dev>
+In-Reply-To: <491152@nixpkgs.nixlore.dev>
+References: <491152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491086#discussion_r2844084230
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152#issuecomment-3948507429
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pana/update.nix b/pkgs/by-name/pa/pana/update.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +      fi
-> +
-> +      # Convert to JSON
-> +      yq -o=json . pubspec.lock > "$package_dir/pubspec.lock.json"
-> +    }
-> +
-> +    main() {
-> +      version=$(get_version)
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/2d92cb8d5eb7bd81f5edd5011daddb1fba2ca79c/pkgs/README.md?plain=1#L1014
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 491152 --package python3Packages.ploomber-core --package python3Packages.pyspark --package python314Packages.jupysql --package python3Packages.jupysql --package python314Packages.pyspark --package python314Packages.ploomber-core`
+Commit: `aa9259165a95296fb826c81a322f7422baebeaaa`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python314Packages.jupysql
+- python314Packages.jupysql.dist (python314Packages.jupysql.dist.dist)
+- python314Packages.ploomber-core
+- python314Packages.ploomber-core.dist (python314Packages.ploomber-core.dist.dist)
+- python314Packages.pyspark
+- python314Packages.pyspark.dist (python314Packages.pyspark.dist.dist)
+- python3Packages.jupysql
+- python3Packages.jupysql.dist (python3Packages.jupysql.dist.dist)
+- python3Packages.ploomber-core
+- python3Packages.ploomber-core.dist (python3Packages.ploomber-core.dist.dist)
+- python3Packages.pyspark
+- python3Packages.pyspark.dist (python3Packages.pyspark.dist.dist)
