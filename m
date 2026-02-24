@@ -1,39 +1,60 @@
-From: "Bryce Berger" <bryce.z.berger@gmail.com>
+From: "bryceberger" <bryceberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust: hooks: avoid fancy progress reporting by nextest
-Date: Tue, 24 Feb 2026 13:01:49 +0000
-Message-ID: <493654.patch.92a51cfbfe9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: hooks: avoid fancy progress reporting by nextest
+Date: Tue, 24 Feb 2026 13:01:55 +0000
+Message-ID: <493654.c3951629462@nixpkgs.nixlore.dev>
 In-Reply-To: <493654@nixpkgs.nixlore.dev>
 References: <493654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493654/commits/92a51cfbfe9bd235e668c01128ad9b6ba27ede97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493654#issuecomment-3951629462
 X-GitHub-Login: bryceberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In [0.9.109], nextest added a `--show-progress=running` mode that
-shows an interactive view of currently running tests. This is nice in
-interactive use. However, it's very annoying when viewing logs after the
-fact, such as through `nix log ...`.
+## `nixpkgs-review` result
 
-`--show-progress=none` reverts to the simple interface, reporting a
-single line for each test run with no control codes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[0.9.109]: https://github.com/nextest-rs/nextest/releases/tag/cargo-nextest-0.9.109
+Command: `nixpkgs-review`
+Commit: `92a51cfbfe9bd235e668c01128ad9b6ba27ede97`
+
 ---
- pkgs/build-support/rust/hooks/cargo-nextest-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-index 056f705fb89c..a0ac1df9d3c1 100644
---- a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-@@ -12,6 +12,7 @@ cargoNextestHook() {
-     local flagsArray=(
-         "--target" "@rustcTargetSpec@"
-         "--offline"
-+        "--show-progress=none"
-     )
- 
-     if [[ -z ${dontUseCargoParallelTests-} ]]; then
+  :white_check_mark: 34 packages built:
+
+- air-formatter
+- castor
+- ctags-lsp
+- egglog
+- gurk-rs
+- jj-fzf
+- jj-vine
+- jujutsu
+- lazyjj
+- lua51Packages.lux-lua
+- lua52Packages.lux-lua
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- lua55Packages.lux-lua
+- luajitPackages.lux-lua
+- norgolith
+- prek
+- python-launcher
+- restate
+- rumdl
+- sandhole
+- skim
+- skim.man
+- skim.vim
+- tattoy
+- termusic
+- tests.rust-hooks.cargoNextestHook
+- the-way
+- vimPlugins.lazyjj-nvim
+- vimPlugins.skim
+- vimPlugins.skim-vim
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
