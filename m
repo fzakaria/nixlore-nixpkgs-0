@@ -1,31 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-25.11 iteration 4 - 2026-02-24
-Date: Tue, 24 Feb 2026 07:30:05 +0000
-Message-ID: <493587@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] lowdown: unset doInstallCheck instead of emptying installCheckPhase
+Date: Tue, 24 Feb 2026 07:30:06 +0000
+Message-ID: <493587.patch.88eb4509f919@nixpkgs.nixlore.dev>
+In-Reply-To: <493587@nixpkgs.nixlore.dev>
+References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/88eb4509f919f1af77fa5ad0a681cb19ba10b784
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/darwin-tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-25.11-small/tested#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-25.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-25.11: https://github.com/NixOS/nixpkgs/pull/483601
-
-##### Important breakages
-_nothing so far :-)_
-
+(cherry picked from commit 3bb7b6d06e1d0350b2681252ec9e5b32cdd9af04)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493587
-base-commit: 95f948fc13e0c7a822c87f5018a7842917ad08c6
+ pkgs/by-name/lo/lowdown/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
+index 0ed05f596982..d9ba6692ae52 100644
+--- a/pkgs/by-name/lo/lowdown/package.nix
++++ b/pkgs/by-name/lo/lowdown/package.nix
+@@ -97,9 +97,8 @@ stdenv.mkDerivation rec {
+       rm "$lib/lib/liblowdown.so"
+     '';
+ 
+-  doInstallCheck = true;
+-
+-  installCheckPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin || !enableDarwinSandbox) ''
++  doInstallCheck = !stdenv.hostPlatform.isDarwin || !enableDarwinSandbox;
++  installCheckPhase = ''
+     runHook preInstallCheck
+ 
+     echo '# TEST' > test.md
