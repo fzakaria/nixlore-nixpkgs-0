@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] actual-server: 26.2.0 -> 26.2.1
-Date: Tue, 24 Feb 2026 16:07:19 +0000
-Message-ID: <493698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] actual-server: 26.2.0 -> 26.2.1
+Date: Tue, 24 Feb 2026 16:07:20 +0000
+Message-ID: <493698.patch.3b5cb9ff75cd@nixpkgs.nixlore.dev>
+In-Reply-To: <493698@nixpkgs.nixlore.dev>
+References: <493698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493698/commits/3b5cb9ff75cdeee73fd28e10007c30b39e4437cc
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/actualbudget/actual/compare/v26.2.0...v26.2.1
 
 Changelog: https://actualbudget.org/docs/releases
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493698
-base-commit: 134e254d799796e967e06944c08bc4ec29717e14
+ pkgs/by-name/ac/actual-server/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+index 0575b638ce7b..6465f9c292ef 100644
+--- a/pkgs/by-name/ac/actual-server/package.nix
++++ b/pkgs/by-name/ac/actual-server/package.nix
+@@ -13,13 +13,13 @@
+ let
+   nodejs = nodejs_22;
+   yarn-berry = yarn-berry_4.override { inherit nodejs; };
+-  version = "26.2.0";
++  version = "26.2.1";
+   src = fetchFromGitHub {
+     name = "actualbudget-actual-source";
+     owner = "actualbudget";
+     repo = "actual";
+     tag = "v${version}";
+-    hash = "sha256-fnfDPN/9TfV1v/myNvCQ70Q0T2oW9XIyomsMdQKyoJo=";
++    hash = "sha256-8cRt1WKa4Yp6rE2Jzko0rKJoCp7+KSzVdtKcv/aKK8o=";
+   };
+   translations = fetchFromGitHub {
+     name = "actualbudget-translations-source";
+@@ -27,8 +27,8 @@ let
+     repo = "translations";
+     # Note to updaters: this repo is not tagged, so just update this to the Git
+     # tip at the time the update is performed.
+-    rev = "a7a0edce994520f3d473c92902992b4eccb81204";
+-    hash = "sha256-Kha3kPt9rKaw2i/S0nOOVba9QwWtb9SJV/1qs6YJHRE=";
++    rev = "3917dc0ea36608c3a1857518f0205d8ab4011d69";
++    hash = "sha256-g4GI+zIKZ63lL+NC+EMEk01GVlbUDVGey0UgqO6Fk+8=";
+   };
+ 
+ in
