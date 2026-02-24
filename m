@@ -1,83 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "mark4o" <mark4o@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inscriptis: fix build-system
-Date: Tue, 24 Feb 2026 17:37:30 +0000
-Message-ID: <493722.c3953683166@nixpkgs.nixlore.dev>
-In-Reply-To: <493722@nixpkgs.nixlore.dev>
-References: <493722@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opus-tools
+Date: Tue, 24 Feb 2026 17:37:31 +0000
+Message-ID: <493680.c3953683290@nixpkgs.nixlore.dev>
+In-Reply-To: <493680@nixpkgs.nixlore.dev>
+References: <493680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493722#issuecomment-3953683166
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493680#issuecomment-3953683290
+X-GitHub-Login: mark4o
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 493722`
-Commit: [`ce3f776ed652c5715092dc7ceb40f0f80bfc0a3d`](https://github.com/NixOS/nixpkgs/commit/ce3f776ed652c5715092dc7ceb40f0f80bfc0a3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce3f776ed652c5715092dc7ceb40f0f80bfc0a3d..pull/493722/head))
-Merge: [`c3af0b29c2a397349b7817885495a08c57547594`](https://github.com/NixOS/nixpkgs/commit/c3af0b29c2a397349b7817885495a08c57547594)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/22362359312
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- changedetection-io
-- changedetection-io.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inscriptis
-- python313Packages.inscriptis.dist
-- python314Packages.inscriptis
-- python314Packages.inscriptis.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- changedetection-io
-- changedetection-io.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inscriptis
-- python313Packages.inscriptis.dist
-- python314Packages.inscriptis
-- python314Packages.inscriptis.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- changedetection-io
-- changedetection-io.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inscriptis
-- python313Packages.inscriptis.dist
-- python314Packages.inscriptis
-- python314Packages.inscriptis.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- changedetection-io
-- changedetection-io.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inscriptis
-- python313Packages.inscriptis.dist
-- python314Packages.inscriptis
-- python314Packages.inscriptis.dist
+If you want a tarball then the official download link is https://downloads.xiph.org/releases/opus/libopusenc-0.3.tar.gz (linked from https://opus-codec.org/downloads/).  And yes https://gitlab.xiph.org/xiph/libopusenc is the official git repo; that will work also.
