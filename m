@@ -1,29 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fmodstudio: init at 2.03.14
-Date: Tue, 24 Feb 2026 19:23:13 +0000
-Message-ID: <491823.c3954251024@nixpkgs.nixlore.dev>
-In-Reply-To: <491823@nixpkgs.nixlore.dev>
-References: <491823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbedit: 15.5.4 -> 15.5.5
+Date: Tue, 24 Feb 2026 21:39:01 +0000
+Message-ID: <491726.c3954882332@nixpkgs.nixlore.dev>
+In-Reply-To: <491726@nixpkgs.nixlore.dev>
+References: <491726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491823#issuecomment-3954251024
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491726#issuecomment-3954882332
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 491823`
-Commit: `6099cd0c081d975deda7210d93da09efe77ae061`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- fmodstudio
-- icu56
-- icu56.dev
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2828
