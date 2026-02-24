@@ -1,27 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.43.0 -> 0.44.0
-Date: Tue, 24 Feb 2026 03:57:00 +0000
-Message-ID: <493418.c3948800925@nixpkgs.nixlore.dev>
-In-Reply-To: <493418@nixpkgs.nixlore.dev>
-References: <493418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-cli: resolve module failure and remove myself from maintainers
+Date: Tue, 24 Feb 2026 04:06:17 +0000
+Message-ID: <493501.r3844923232@nixpkgs.nixlore.dev>
+In-Reply-To: <493501@nixpkgs.nixlore.dev>
+References: <493501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493418#issuecomment-3948800925
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493501#pullrequestreview-3844923232
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493418`
-Commit: `2adc6d9fafa338f3cb2cf7b85c3c5012b0c434d7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tektoncd-cli
+Doesn't fix. Actually `./package.json` does not exist in the source repo. Upstream bug?
