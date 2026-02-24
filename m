@@ -1,22 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-bind-exporter: 0.7.0 -> 0.8.0, bind: add json_c support
-Date: Tue, 24 Feb 2026 18:31:27 +0000
-Message-ID: <489588.r3849817994@nixpkgs.nixlore.dev>
-In-Reply-To: <489588@nixpkgs.nixlore.dev>
-References: <489588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: init at 1.12.25
+Date: Tue, 24 Feb 2026 18:31:51 +0000
+Message-ID: <489829.rc2848885778@nixpkgs.nixlore.dev>
+In-Reply-To: <489829.rc2841902335@nixpkgs.nixlore.dev>
+References: <489829@nixpkgs.nixlore.dev> <489829.rc2841902335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489588#pullrequestreview-3849817994
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489829#discussion_r2848885778
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 2 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto b2b412fd48b63d1ac4217d8100a7a834438fd5e1 839b6aa3a1a7a39d9520935d728ca8261411c57f
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -0,0 +1,231 @@
+> [...]
+> +  alsa-lib,
+> +  eigen,
+> +  gtest,
+> +  nlohmann_json,
+> +  onnxruntime,
+> +
+> +  # optional features
+> +  cudaSupport ? onnxruntime.cudaSupport,
+
+I mean, I was specifically talking about a scenario of opting **_OUT_** of cudaSupport for one package when global cudaSupport is set to true, not opting **_IN_** when it's not.
+Just because there is another more supported way doesn't mean that it's always more convenient in each use case.
+I explained why I find the way it was done in #347526 technically more correct and convenient in more situations than just doing `config.cudaSupport` and why it doesn't make anything worse when used without overrides because it just aliases to `config.cudaSupport` in another package.
+
+But If it has to be `config.cudaSupport` for some reason you can just say that it has to, the only thing hurt will be convenience for some manual overrides.
+
+I don't want this PR to stay open longer than it already did so I will change it to `config.cudaSupport` for now and if you read through my comment again and change your mind then I can change it back to `onnxruntime.cudaSupport` upon request.
+
+**If not, you can mark the conversation as resolved because it's `config.cudaSupport` now.**
