@@ -1,45 +1,142 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnun: init at 1.6
-Date: Tue, 24 Feb 2026 00:44:21 +0000
-Message-ID: <493497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnun: init at 1.6
+Date: Tue, 24 Feb 2026 00:44:22 +0000
+Message-ID: <493497.patch.65399d6a0ac8@nixpkgs.nixlore.dev>
+In-Reply-To: <493497@nixpkgs.nixlore.dev>
+References: <493497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493497/commits/65399d6a0ac8131cc986cbb2edbad8f9353785c3
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493497
-base-commit: 8846d18cddfd9bc99e04ed82e5b5d3f04c8ee1aa
+ pkgs/by-name/gn/gnun/package.nix | 117 +++++++++++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnun/package.nix
+
+diff --git a/pkgs/by-name/gn/gnun/package.nix b/pkgs/by-name/gn/gnun/package.nix
+new file mode 100644
+index 000000000000..008f1f4b3143
+--- /dev/null
++++ b/pkgs/by-name/gn/gnun/package.nix
+@@ -0,0 +1,117 @@
++{
++  coreutils,
++  diffutils,
++  directoryListingUpdater,
++  fetchurl,
++  findutils,
++  gettext,
++  gnugrep,
++  lib,
++  libxml2,
++  po4a,
++  stdenvNoCC,
++  versionCheckHook,
++  wdiff,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "gnun";
++  version = "1.6";
++
++  src = fetchurl {
++    url = "mirror://gnu/gnun/gnun-${finalAttrs.version}.tar.gz";
++    hash = "sha256-fXS4VP/71ypZrSjRnHjyNZ5u/5ITY+JMeCqJtPxc5NY=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # Configure records absolute paths to these programs in the installed
++  # scripts and config.mk, and enables the matching features only when it
++  # finds them.
++  nativeBuildInputs = [
++    gettext
++    libxml2
++    po4a
++    wdiff
++  ];
++
++  # Install the bundled XHTML DTDs, which gnun-validate-html needs with
++  # --nonet.  The probe for system DTDs passes in the sandbox because
++  # xmllint exits with status 0 when it cannot load the DTD.
++  #
++  # Make GNUmakefile run msgcat and sed through the absolute paths in
++  # config.mk, as it does elsewhere, instead of from the user's PATH.
++  postPatch = ''
++    substituteInPlace configure \
++      --replace-fail "  have_dtds=yes" "  have_dtds=no"
++    substituteInPlace GNUmakefile \
++      --replace-fail "msgcat --use-first" "\$(MSGCAT) --use-first" \
++      --replace-fail "| sed '" "| \$(SED) '"
++  '';
++
++  # Configure never substitutes VALIDATE_FLAGS, so the literal placeholder
++  # would end up in config.mk and break validate-html-notify.
++  makeFlags = [ "VALIDATE_FLAGS=" ];
++
++  # Prepend the runtime PATH inside the scripts instead of wrapping them,
++  # since they print $0 into their output, and export it from config.mk
++  # for the recipes in GNUmakefile.  Diffutils is for wdiff, which runs
++  # diff from PATH, gettext is for po4a, which runs msgfmt and msgmerge
++  # from PATH, and gnugrep is for gnun-init-po.
++  postInstall =
++    let
++      runtimePath = lib.makeBinPath [
++        coreutils
++        diffutils
++        findutils
++        gettext
++        gnugrep
++      ];
++    in
++    ''
++      for script in $out/bin/* $out/libexec/gnun/{mailfail,update-localized-urls,validate-html-notify}; do
++        sed -i "1a export PATH=${runtimePath}\''${PATH:+:}\$PATH" "$script"
++      done
++      echo 'export PATH := ${runtimePath}$(if $(PATH),:$(PATH))' >> $out/share/gnun/config.mk
++    '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = directoryListingUpdater {
++    url = "https://ftp.gnu.org/gnu/gnun/";
++  };
++
++  meta = {
++    description = "Build system for www.gnu.org translations";
++    longDescription = ''
++      GNUnited Nations (GNUN) is a build system for www.gnu.org
++      translations.  It generates a PO template (.pot) for an original
++      HTML article, and merges the changes into all translations,
++      which are maintained as PO (.po) files.  Finally, it regenerates
++      the translations in HTML format.
++
++      The goal of GNUN is to make maintenance of gnu.org translations
++      easier and to avoid the effect of seriously outdated
++      translations when a particular team becomes inactive.
++
++      GNUN is pretty much tied to the layout and structure of GNU
++      Project's website and is not intended for use with other sites.
++
++      The GNUN package also contains GNU Web Translators Manual.
++
++      See also the trans-coord organizational project.
++    '';
++    homepage = "https://www.gnu.org/software/gnun";
++    license = with lib.licenses; [
++      gpl3Plus
++      fdl13Plus
++      # Bundled XHTML DTDs
++      w3c-19980720
++    ];
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "gnun-link-diff";
++    platforms = lib.platforms.all;
++  };
++})
