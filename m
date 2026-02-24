@@ -1,27 +1,17 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
-Date: Tue, 24 Feb 2026 19:24:04 +0000
-Message-ID: <484501.rc2849118911@nixpkgs.nixlore.dev>
-In-Reply-To: <484501.rc2838363621@nixpkgs.nixlore.dev>
-References: <484501@nixpkgs.nixlore.dev> <484501.rc2838363621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/git: support system-wide gitattributes
+Date: Tue, 24 Feb 2026 19:32:20 +0000
+Message-ID: <484471.r3749890551@nixpkgs.nixlore.dev>
+In-Reply-To: <484471@nixpkgs.nixlore.dev>
+References: <484471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#discussion_r2849118911
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484471#pullrequestreview-3749890551
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/mpv.nix b/nixos/modules/programs/mpv.nix
-> @@ -0,0 +1,257 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable (
-> +    lib.mkMerge [
-> +      {
-> +        assertions = [
-> +          {
-> +            assertion = (cfg.scripts == [ ]) || (cfg.package == pkgs.mpv);
+Approved.
 
-Done (I believe it's !=`, not `==` on the left-hand side).
+Reviewed-by: mushrowan <mushrowan@users.noreply.github.com>
