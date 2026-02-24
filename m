@@ -1,45 +1,28 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] alsa-lib: apply patch for CVE-2026-25068
-Date: Tue, 24 Feb 2026 07:31:45 +0000
-Message-ID: <493587.patch.49c0ad08b5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <493587@nixpkgs.nixlore.dev>
-References: <493587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 0.2.1 -> 0.4.3
+Date: Tue, 24 Feb 2026 07:37:16 +0000
+Message-ID: <493563.c3949796953@nixpkgs.nixlore.dev>
+In-Reply-To: <493563@nixpkgs.nixlore.dev>
+References: <493563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/49c0ad08b5b3bf10d434ceb68fc6766d68c11e50
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493563#issuecomment-3949796953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #488125
+@matthiasbeyer wants to merge this PR.
 
-(cherry picked from commit 4ba4d670a6e8847392fd905908d7f73b0498e559)
----
- pkgs/by-name/al/alsa-lib/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
-index d0768cf443e3..b2c7252329e8 100644
---- a/pkgs/by-name/al/alsa-lib/package.nix
-+++ b/pkgs/by-name/al/alsa-lib/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   alsa-topology-conf,
-   alsa-ucm-conf,
-   testers,
-@@ -23,6 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # "libs" field to declare locations for both native and 32bit plugins, in
-     # order to support apps with 32bit sound running on x86_64 architecture.
-     ./alsa-plugin-conf-multilib.patch
-+    (fetchpatch {
-+      name = "CVE-2026-25068.patch";
-+      url = "https://github.com/alsa-project/alsa-lib/commit/5f7fe33002d2d98d84f72e381ec2cccc0d5d3d40.patch";
-+      hash = "sha256-4memtcg+FDOctX6wgiCdmnlG+IUS+5rL1f3LcsWS5lw=";
-+    })
-   ];
- 
-   enableParallelBuilding = true;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
