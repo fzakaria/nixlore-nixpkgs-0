@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plotly: cleanup, fix build
-Date: Tue, 24 Feb 2026 09:32:52 +0000
-Message-ID: <493484.c3950337802@nixpkgs.nixlore.dev>
-In-Reply-To: <493484@nixpkgs.nixlore.dev>
-References: <493484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playball: 3.2.0 -> 3.3.0
+Date: Tue, 24 Feb 2026 09:33:02 +0000
+Message-ID: <493523.merged.1771925582@nixpkgs.nixlore.dev>
+In-Reply-To: <493523@nixpkgs.nixlore.dev>
+References: <493523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493484#issuecomment-3950337802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2826
+Merged into master as b3e311e12bee3df87586e37b78e42ccef943d492.
