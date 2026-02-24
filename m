@@ -1,19 +1,19 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 17.1.8 -> 17.2.1
-Date: Tue, 24 Feb 2026 11:09:52 +0000
-Message-ID: <493267.r3846934387@nixpkgs.nixlore.dev>
-In-Reply-To: <493267@nixpkgs.nixlore.dev>
-References: <493267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: let it find zed-editor
+Date: Tue, 24 Feb 2026 11:42:48 +0000
+Message-ID: <493253.c3951141371@nixpkgs.nixlore.dev>
+In-Reply-To: <493253@nixpkgs.nixlore.dev>
+References: <493253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493267#pullrequestreview-3846934387
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493253#issuecomment-3951141371
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Upstream issue: https://github.com/anomalyco/opencode/issues/14444
 
-Approved automatically following the successful run of `nixpkgs-review`.
+I could patch it to look for something like `opencode-zed-launcher`, and then wrap opencode to find that. It could be a simple bash script that execs `zed "$@"` if present and `zeditor "$@"` otherwise.
 
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Would that be a good solution?
