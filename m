@@ -1,56 +1,48 @@
-From: "Robert Sliwinski" <r@sliwi.org>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansible: use finalAttrs instead of rec
-Date: Tue, 24 Feb 2026 19:55:39 +0000
-Message-ID: <493762.patch.8a453ec3b454@nixpkgs.nixlore.dev>
-In-Reply-To: <493762@nixpkgs.nixlore.dev>
-References: <493762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spicedb-zed: 0.30.2 -> 0.35.0
+Date: Tue, 24 Feb 2026 19:56:36 +0000
+Message-ID: <493763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493762/commits/8a453ec3b4549d6cd4cad7d614a3cfb8e97b2b69
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493763
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/315337
----
- pkgs/development/python-modules/ansible/core.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/authzed/zed/compare/v0.30.2...v0.35.0
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index b7b07ad5120a..2851cef8ca6c 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -30,7 +30,7 @@
-   extraPackages ? _: [ ],
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ansible-core";
-   version = "2.20.3";
-   pyproject = true;
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-WLfLbQYYJOdMHApNnFZYiET4es3z2SeeLP0jbrFqxrU=";
-   };
- 
-@@ -102,7 +102,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   meta = {
--    changelog = "https://github.com/ansible/ansible/blob/v${version}/changelogs/CHANGELOG-v${lib.versions.majorMinor version}.rst";
-+    changelog = "https://github.com/ansible/ansible/blob/v${finalAttrs.version}/changelogs/CHANGELOG-v${lib.versions.majorMinor finalAttrs.version}.rst";
-     description = "Radically simple IT automation";
-     homepage = "https://www.ansible.com";
-     license = lib.licenses.gpl3Plus;
-@@ -111,4 +111,4 @@ buildPythonPackage rec {
-       robsliwi
-     ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493763
+base-commit: 65abdb778bfec232da5f536dd80ad81cc5ae62ac
