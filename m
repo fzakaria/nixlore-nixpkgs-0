@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2026-02-24
-Date: Tue, 24 Feb 2026 15:50:53 +0000
-Message-ID: <493688.c3953070034@nixpkgs.nixlore.dev>
-In-Reply-To: <493688@nixpkgs.nixlore.dev>
-References: <493688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.openssl: drop openssl_1_1 support
+Date: Tue, 24 Feb 2026 15:53:04 +0000
+Message-ID: <493615.r3848860597@nixpkgs.nixlore.dev>
+In-Reply-To: <493615@nixpkgs.nixlore.dev>
+References: <493615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493688#issuecomment-3953070034
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493615#pullrequestreview-3848860597
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will need some config changes for 7.0 to configure correctly.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
