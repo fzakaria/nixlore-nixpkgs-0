@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.3 -> 1.35.4, vaultwarden.webvault: 2026.1.0+0 -> 2026.1.1+0
-Date: Tue, 24 Feb 2026 17:26:48 +0000
-Message-ID: <493483.c3953625399@nixpkgs.nixlore.dev>
-In-Reply-To: <493483@nixpkgs.nixlore.dev>
-References: <493483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmux: init at 0.60.0
+Date: Tue, 24 Feb 2026 17:29:50 +0000
+Message-ID: <493537.c3953645417@nixpkgs.nixlore.dev>
+In-Reply-To: <493537@nixpkgs.nixlore.dev>
+References: <493537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493483#issuecomment-3953625399
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493537#issuecomment-3953645417
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result for [#493537](https://github.com/NixOS/nixpkgs/pull/493537)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-493483-to-release-25.11 origin/release-25.11
-cd .worktree/backport-493483-to-release-25.11
-git switch --create backport-493483-to-release-25.11
-git cherry-pick -x 356d0407b79bc946467670f4a4b0454d29ddca1c b6a5bcc79226435bf59d02bbf04bafe700aca8f9
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493537`
+Commit: [`32340a8522404279b28091426558d2d06a2058fc`](https://github.com/NixOS/nixpkgs/commit/32340a8522404279b28091426558d2d06a2058fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32340a8522404279b28091426558d2d06a2058fc..pull/493537/head))
+Merge: [`7a193e2554068052287da0665cb6f5bd616b79ad`](https://github.com/NixOS/nixpkgs/commit/7a193e2554068052287da0665cb6f5bd616b79ad)
+
+Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/22361940247
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cmux
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cmux
