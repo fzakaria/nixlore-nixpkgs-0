@@ -1,15 +1,34 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mihomo: add an option for processes info
-Date: Mon, 23 Feb 2026 02:48:34 +0000
-Message-ID: <436367.c3942233748@nixpkgs.nixlore.dev>
-In-Reply-To: <436367@nixpkgs.nixlore.dev>
-References: <436367@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 04:21:54 +0000
+Message-ID: <436367.rc2844412345@nixpkgs.nixlore.dev>
+In-Reply-To: <436367.patch.46f22dc20ad8@nixpkgs.nixlore.dev>
+References: <436367@nixpkgs.nixlore.dev> <436367.patch.46f22dc20ad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436367#issuecomment-3942233748
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436367#discussion_r2844412345
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is still important, that misses necessary permission in current module.
+> diff --git a/nixos/modules/services/networking/mihomo.nix b/nixos/modules/services/networking/mihomo.nix
+> @@ -10,6 +10,15 @@
+> [...]
+> +
+> +  AmbientCapabilities = lib.concatStringsSep " " (
+> +    lib.optional cfg.tunMode "CAP_NET_ADMIN"
+> +    ++ lib.optionals cfg.processesInfo [
+> +      "CAP_DAC_READ_SEARCH"
+> +      "CAP_SYS_PTRACE"
+> +    ]
+> +  );
+
+```suggestion
+  AmbientCapabilities =
+    lib.optional cfg.tunMode "CAP_NET_ADMIN"
+    ++ lib.optionals cfg.processesInfo [
+      "CAP_DAC_READ_SEARCH"
+      "CAP_SYS_PTRACE"
+    ];
+```
