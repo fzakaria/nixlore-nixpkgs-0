@@ -1,61 +1,30 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtkclient: 2.0.1-unstable-2025-09-26 -> 2.1.2
-Date: Tue, 24 Feb 2026 20:25:49 +0000
-Message-ID: <485467.r3850340339@nixpkgs.nixlore.dev>
-In-Reply-To: <485467@nixpkgs.nixlore.dev>
-References: <485467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.2
+Date: Tue, 24 Feb 2026 23:59:17 +0000
+Message-ID: <485482.rc2850121152@nixpkgs.nixlore.dev>
+In-Reply-To: <485482.rc2830280115@nixpkgs.nixlore.dev>
+References: <485482@nixpkgs.nixlore.dev> <485482.rc2830280115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485467#pullrequestreview-3850340339
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482#discussion_r2850121152
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/in/inventree-part-import/package.nix b/pkgs/by-name/in/inventree-part-import/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    version = "0.19.0";
+> +    src = fetchFromGitHub {
+> +      owner = "inventree";
+> +      repo = "inventree-python";
+> +      tag = "0.19.0";
+> +      hash = "sha256-38VGCFoJ7i+oB2LuqRwi5joe7Nd/VKlhWEZnZAg8z10=";
+> +    };
+> +  });
 
-Tested for basic functionality, didn't run into any issues. LGTM :)
+The issue is that it can lead to conflicts in user environments. In python land, at most one version of each package can be present in the environment.
+Hence, we try to avoid relying on such overrides as much as possible.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 485467`
-Commit: [`29ea62bd7f9c4d2024d37b2fe89cdfbdc5b890b9`](https://github.com/NixOS/nixpkgs/commit/29ea62bd7f9c4d2024d37b2fe89cdfbdc5b890b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29ea62bd7f9c4d2024d37b2fe89cdfbdc5b890b9..pull/485467/head))
-Merge: [`74aea591cc68b7f040805fb51e67d6197f2fc9a8`](https://github.com/NixOS/nixpkgs/commit/74aea591cc68b7f040805fb51e67d6197f2fc9a8)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/22368367963
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mtkclient
-- mtkclient.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mtkclient
-- mtkclient.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- mtkclient
-- mtkclient.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- mtkclient
-- mtkclient.dist
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Now, because this is a leaf package, it should not be an issue. I didn't notice at first.
