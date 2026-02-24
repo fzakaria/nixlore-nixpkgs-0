@@ -1,60 +1,48 @@
-From: "bryceberger" <bryceberger@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: hooks: avoid fancy progress reporting by nextest
-Date: Tue, 24 Feb 2026 13:01:55 +0000
-Message-ID: <493654.c3951629462@nixpkgs.nixlore.dev>
-In-Reply-To: <493654@nixpkgs.nixlore.dev>
-References: <493654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.11] sops: 3.11.0 -> 3.12.1, update meta.changelog URL
+Date: Tue, 24 Feb 2026 13:02:10 +0000
+Message-ID: <493655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493654#issuecomment-3951629462
-X-GitHub-Login: bryceberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493655
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport of #492592 and #492967
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-Commit: `92a51cfbfe9bd235e668c01128ad9b6ba27ede97`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- air-formatter
-- castor
-- ctags-lsp
-- egglog
-- gurk-rs
-- jj-fzf
-- jj-vine
-- jujutsu
-- lazyjj
-- lua51Packages.lux-lua
-- lua52Packages.lux-lua
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- lua55Packages.lux-lua
-- luajitPackages.lux-lua
-- norgolith
-- prek
-- python-launcher
-- restate
-- rumdl
-- sandhole
-- skim
-- skim.man
-- skim.vim
-- tattoy
-- termusic
-- tests.rust-hooks.cargoNextestHook
-- the-way
-- vimPlugins.lazyjj-nvim
-- vimPlugins.skim
-- vimPlugins.skim-vim
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+GitHub: https://github.com/NixOS/nixpkgs/pull/493655
+base-commit: 12e7188b8c774804377e7b82f45fa95ee87836cb
