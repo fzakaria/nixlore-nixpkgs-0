@@ -1,78 +1,24 @@
-From: "gl1tchxd" <contact@gl1tchxd.at>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tetro-tui: init at 3.6.1
-Date: Tue, 24 Feb 2026 10:57:05 +0000
-Message-ID: <493620.patch.53b7c86bdad5@nixpkgs.nixlore.dev>
-In-Reply-To: <493620@nixpkgs.nixlore.dev>
-References: <493620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] config: add stub `allowDeprecatedx86_64Darwin` option
+Date: Tue, 24 Feb 2026 10:57:08 +0000
+Message-ID: <493621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620/commits/53b7c86bdad529f75bcd1943f7fb991ddbe9bc7c
-X-GitHub-Login: gl1tchxd-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tetro-tui/package.nix | 53 +++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/te/tetro-tui/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #493099.
 
-diff --git a/pkgs/by-name/te/tetro-tui/package.nix b/pkgs/by-name/te/tetro-tui/package.nix
-new file mode 100644
-index 000000000000..438034625972
---- /dev/null
-+++ b/pkgs/by-name/te/tetro-tui/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tetro-tui";
-+  version = "3.6.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Strophox";
-+    repo = "tetro-tui";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-i/d+i6E0ClMAAjC6zB9Lt26LYEcjvR01MCzGne2EXNQ=";
-+  };
-+
-+  cargoHash = "sha256-LTHokF9T7nRvvzfQWSL9igTHmvV+w40Pm4z/i0y7goA=";
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "tetro-tui";
-+      desktopName = "Tetro TUI";
-+      exec = "tetro-tui";
-+      terminal = true;
-+      comment = "Cross-platform terminal game where tetrominos fall and stack";
-+      categories = [
-+        "Game"
-+        "ArcadeGame"
-+      ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cross-platform terminal game where tetrominos fall and stack";
-+    homepage = "https://github.com/Strophox/tetro-tui";
-+    changelog = "https://github.com/Strophox/tetro-tui/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ gl1tchxd ];
-+    mainProgram = "tetro-tui";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493621
+base-commit: fa900b40cbae94fa80ee1d69ba3ea523818cc663
