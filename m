@@ -1,39 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] gnutls: 3.8.11 -> 3.8.12
-Date: Tue, 24 Feb 2026 07:30:52 +0000
-Message-ID: <493587.patch.11ac5a7a7760@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] phpPackages.imagick: fix cross compilation
+Date: Tue, 24 Feb 2026 07:30:53 +0000
+Message-ID: <493587.patch.8096ec799765@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/11ac5a7a7760a3bcb6e27f9b2e205a3cc08099b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/8096ec799765c482a899ebfe951d1606a620cf27
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2026-1584 CVE-2025-14831
-https://lists.gnutls.org/pipermail/gnutls-help/2026-February/004914.html
-(cherry picked from commit c38793f70403f335423e097ba140afefc2395946)
+(cherry picked from commit 7a2727154913a70f3c7102e608a608a3e7c70672)
 ---
- pkgs/development/libraries/gnutls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/imagick/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index 2cce91e8115d..2f3a53bd1327 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -59,11 +59,11 @@ in
+diff --git a/pkgs/development/php-packages/imagick/default.nix b/pkgs/development/php-packages/imagick/default.nix
+index f3ed1d1d8e73..0d009970abf4 100644
+--- a/pkgs/development/php-packages/imagick/default.nix
++++ b/pkgs/development/php-packages/imagick/default.nix
+@@ -1,11 +1,9 @@
+ {
+   buildPecl,
+-  fetchpatch,
+   lib,
+   imagemagick,
+   pkg-config,
+   pcre2,
+-  php,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gnutls";
--  version = "3.8.11";
-+  version = "3.8.12";
+ buildPecl {
+@@ -15,7 +13,11 @@ buildPecl {
+   sha256 = "sha256-vaZ0YchU8g1hBXgrdpxST8NziLddRIHZUWRNIWf/7sY=";
  
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
--    hash = "sha256-kb0jxKhuvGFS6BMD0gz2zq65e8j4QmbQ+uxuKfF7qiA=";
-+    hash = "sha256-p7NBQhv9RZrPejdMpK87ngZgjc1715Kyv0cL6gErjlE=";
-   };
+   configureFlags = [ "--with-imagick=${imagemagick.dev}" ];
++
++  depsBuildBuild = [ pkg-config ];
++
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [ pcre2 ];
  
-   outputs = [
+   meta = {
