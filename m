@@ -1,8 +1,8 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_9: 1.9.0 -> 1.9.1
-Date: Tue, 24 Feb 2026 16:11:22 +0000
-Message-ID: <493692.closed.1771949482@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 16:11:26 +0000
+Message-ID: <493692.reopened.1771949486@nixpkgs.nixlore.dev>
 In-Reply-To: <493692@nixpkgs.nixlore.dev>
 References: <493692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
