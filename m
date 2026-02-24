@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 3.1.1 -> 3.1.3
-Date: Tue, 24 Feb 2026 17:54:00 +0000
-Message-ID: <493448.c3953767867@nixpkgs.nixlore.dev>
-In-Reply-To: <493448@nixpkgs.nixlore.dev>
-References: <493448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages-bulk-updater: init at 0.1.0
+Date: Tue, 24 Feb 2026 17:56:00 +0000
+Message-ID: <493379.c3953778300@nixpkgs.nixlore.dev>
+In-Reply-To: <493379@nixpkgs.nixlore.dev>
+References: <493379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493448#issuecomment-3953767867
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493379#issuecomment-3953778300
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I was going to run this through `nixpkgs-review-gha` like was done previously to sanity check the fix but the macOS runners for that seem to be hung up, as is frustratingly common for GitHub runners. No reason I can think of why it would be sitting there after over an hour of build time and no logs output for over half of that time.
+I'd rather wait on the issue that @Pandapip1 created about this in the `nixpkgs-update`. Changing this PR's state to draft.
