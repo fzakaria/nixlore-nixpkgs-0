@@ -1,37 +1,52 @@
-From: "crertel" <chris@kedagital.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.2.2 -> 0.4.4.1
-Date: Tue, 24 Feb 2026 19:08:35 +0000
-Message-ID: <493752.patch.7f7473cf1222@nixpkgs.nixlore.dev>
-In-Reply-To: <493752@nixpkgs.nixlore.dev>
-References: <493752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ndlocr-lite-cli: init at 2.0.0
+Date: Tue, 24 Feb 2026 19:08:51 +0000
+Message-ID: <493753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493752/commits/7f7473cf122274ca6dda5613484fa5254aedf7d4
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493753
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This PR adds [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite) as a new package. This is a CPU-only variant of [NDLOCR](https://github.com/ndl-lab/ndlocr_cli).
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 62fc10afcfd6..1e0a4772ee54 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,10 +7,10 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-darwin = "0.4.2-2";
--  hash_aarch64-darwin = "sha256-JadulYyHiXK+sQdp7Y6m5lQkkPkzut9O9Lc9kcW7bR4=";
--  version_x86_64-linux = "0.4.2-2";
--  hash_x86_64-linux = "sha256-JxGlqgsuLcW81mOIcntVFSHv19zSFouIChgz/egc+J0=";
-+  version_aarch64-darwin = "0.4.4-1";
-+  hash_aarch64-darwin = "sha256-M2dqD0eBStntn8Yz/4Ets9NDCW0S1AZ052qH+qCNIjE=";
-+  version_x86_64-linux = "0.4.4-1";
-+  hash_x86_64-linux = "sha256-K42P5HgYby9fsUfc/DsFEOSngofS3kHMcG2an1VQJAY=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+This PR only adds the CLI.
+
+Related upstream issue: https://github.com/ndl-lab/ndlocr-lite/issues/10
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493753
+base-commit: e13250446fac7deeaaf7ced2c723733dff778c56
