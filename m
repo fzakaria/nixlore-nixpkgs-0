@@ -1,32 +1,34 @@
-From: "xtqqczze" <45661989+xtqqczze@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-shear: update description
-Date: Tue, 24 Feb 2026 17:57:02 +0000
-Message-ID: <493737.patch.6f3b147fa014@nixpkgs.nixlore.dev>
-In-Reply-To: <493737@nixpkgs.nixlore.dev>
-References: <493737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: add missing deps to buildInputs
+Date: Tue, 24 Feb 2026 17:57:58 +0000
+Message-ID: <493604.c3953787735@nixpkgs.nixlore.dev>
+In-Reply-To: <493604@nixpkgs.nixlore.dev>
+References: <493604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493737/commits/6f3b147fa014540c2681d0efed7ba714661b62d7
-X-GitHub-Login: xtqqczze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493604#issuecomment-3953787735
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Boshen/cargo-shear/blob/7ea665b0f24b915d000a533b6d5573f04ecd9466/Cargo.toml#L5
----
- pkgs/by-name/ca/cargo-shear/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-shear/package.nix b/pkgs/by-name/ca/cargo-shear/package.nix
-index 3b5ac115fac6..4b7e7daf2093 100644
---- a/pkgs/by-name/ca/cargo-shear/package.nix
-+++ b/pkgs/by-name/ca/cargo-shear/package.nix
-@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Detect and remove unused dependencies from Cargo.toml";
-+    description = "Detect and fix unused/misplaced dependencies from Cargo.toml";
-     mainProgram = "cargo-shear";
-     homepage = "https://github.com/Boshen/cargo-shear";
-     changelog = "https://github.com/Boshen/cargo-shear/blob/v${finalAttrs.version}/CHANGELOG.md";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493604`
+Commit: `494d1a9add5767a1cdb64be3fe86f17733877ceb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
