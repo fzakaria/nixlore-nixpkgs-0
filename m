@@ -1,15 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csso-cli: fix source
-Date: Tue, 24 Feb 2026 02:12:26 +0000
-Message-ID: <490802.merged.1771899146@nixpkgs.nixlore.dev>
-In-Reply-To: <490802@nixpkgs.nixlore.dev>
-References: <490802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.10.3 -> 3.11.1
+Date: Tue, 24 Feb 2026 02:36:09 +0000
+Message-ID: <491032.merged.1771900569@nixpkgs.nixlore.dev>
+In-Reply-To: <491032@nixpkgs.nixlore.dev>
+References: <491032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490802
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491032
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d92cb8d5eb7bd81f5edd5011daddb1fba2ca79c.
+Merged into master as 89ec7f862cac3e2744a9617fd375098824184e01.
