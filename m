@@ -1,59 +1,48 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.29.5 -> 0.30.0
-Date: Tue, 24 Feb 2026 00:53:24 +0000
-Message-ID: <493452.c3948237873@nixpkgs.nixlore.dev>
-In-Reply-To: <493452@nixpkgs.nixlore.dev>
-References: <493452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joplin-cli: resolve module failure and remove myself from maintainers
+Date: Tue, 24 Feb 2026 00:54:21 +0000
+Message-ID: <493501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493452#issuecomment-3948237873
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493501
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Resolves #493469
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 493452`
-Commit: [`1ef1fbf4c2cd2aff1020fb3cd92b1906aca8f87f`](https://github.com/NixOS/nixpkgs/commit/1ef1fbf4c2cd2aff1020fb3cd92b1906aca8f87f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ef1fbf4c2cd2aff1020fb3cd92b1906aca8f87f..pull/493452/head))
-Merge: [`c1d859faaa9f7d950ec1151362b80a0b825b14e8`](https://github.com/NixOS/nixpkgs/commit/c1d859faaa9f7d950ec1151362b80a0b825b14e8)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/22331279417
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gemini-cli
-- gemini-cli-bin
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gemini-cli
-- gemini-cli-bin
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- gemini-cli
-- gemini-cli-bin
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- gemini-cli
-- gemini-cli-bin
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+GitHub: https://github.com/NixOS/nixpkgs/pull/493501
+base-commit: da24538e536da6d29998b4e5a6fda18762b463fd
