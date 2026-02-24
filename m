@@ -1,31 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: 2025.4.2 -> 2026.0.0
-Date: Tue, 24 Feb 2026 02:26:02 +0000
-Message-ID: <493400.c3948520261@nixpkgs.nixlore.dev>
-In-Reply-To: <493400@nixpkgs.nixlore.dev>
-References: <493400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.87.188 -> 1.87.190
+Date: Tue, 24 Feb 2026 02:27:35 +0000
+Message-ID: <493360.c3948523986@nixpkgs.nixlore.dev>
+In-Reply-To: <493360@nixpkgs.nixlore.dev>
+References: <493360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493400#issuecomment-3948520261
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493360#issuecomment-3948523986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@buckley310 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: buckley310 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: buckley310 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 493400`
-Commit: `e863a87b1ea35a58946024690483b4276a5f858a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- frigate
-- openvino
-- openvino.python
-- python313Packages.openvino
-- python314Packages.openvino
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
