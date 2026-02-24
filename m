@@ -1,72 +1,40 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] lowdown: 2.0.3 -> 2.0.4
-Date: Tue, 24 Feb 2026 07:30:09 +0000
-Message-ID: <493587.patch.2dd9fa9c642a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] publicsuffix-list: 0-unstable-2025-12-28 -> 0-unstable-2026-01-25
+Date: Tue, 24 Feb 2026 07:30:10 +0000
+Message-ID: <493587.patch.6d27dfd022a2@nixpkgs.nixlore.dev>
 In-Reply-To: <493587@nixpkgs.nixlore.dev>
 References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/2dd9fa9c642aa47297b4f8c71014b9bc8ebdd50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587/commits/6d27dfd022a202408c996a79646477a41b81efb9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version finally installs correctly named .dylibs on darwin!
-
-(cherry picked from commit 5d1fa9f208adc656e05e03b1b72e3aaa84d3cefa)
+(cherry picked from commit 363e4c1c1367469b7ab3e48955dfcc0db24b730b)
 ---
- pkgs/by-name/lo/lowdown/package.nix | 26 ++------------------------
- 1 file changed, 2 insertions(+), 24 deletions(-)
+ pkgs/by-name/pu/publicsuffix-list/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
-index 22e9d4347433..7ea55e19f137 100644
---- a/pkgs/by-name/lo/lowdown/package.nix
-+++ b/pkgs/by-name/lo/lowdown/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   pname = "lowdown${
-     lib.optionalString (stdenv.hostPlatform.isDarwin && !enableDarwinSandbox) "-unsandboxed"
-   }";
--  version = "2.0.3";
-+  version = "2.0.4";
+diff --git a/pkgs/by-name/pu/publicsuffix-list/package.nix b/pkgs/by-name/pu/publicsuffix-list/package.nix
+index 4d53a001b997..bdfb3b97e38e 100644
+--- a/pkgs/by-name/pu/publicsuffix-list/package.nix
++++ b/pkgs/by-name/pu/publicsuffix-list/package.nix
+@@ -7,13 +7,13 @@
  
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ stdenvNoCC.mkDerivation {
+   pname = "publicsuffix-list";
+-  version = "0-unstable-2025-12-28";
++  version = "0-unstable-2026-01-25";
  
-   src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    hash = "sha512-QJ+SOuL0BgvhUBscCuoAPeVcfUBGBmSZoSK5imQftwg8z8fQa7y4fjiq3FERx4dXVocchR8F4a43lL51KPWj/g==";
-+    sha512 = "649a508b7727df6e7e1203abb3853e05f167b64832fd5e1271f142ccf782e600b1de73c72dc02673d7b175effdc54f2c0f60318208a968af9f9763d09cf4f9ef";
+   src = fetchFromGitHub {
+     owner = "publicsuffix";
+     repo = "list";
+-    rev = "1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f";
+-    hash = "sha256-rQdum6XLgfXwzpKTneakFmC80tOmlPFrZ8C7dfEnlSo=";
++    rev = "6c40921fc61160568b101aff506d548ba3300ba6";
++    hash = "sha256-BOSau54FwCHNLordlN0+I708acXSogjnfKINpfMeYcc=";
    };
  
-   nativeBuildInputs = [
-@@ -81,28 +81,6 @@ stdenv.mkDerivation rec {
-     "install_static"
-   ];
- 
--  postInstall =
--    let
--      soVersion = "2";
--    in
--
--    # Check that soVersion is up to date even if we are not on darwin
--    lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
--      test -f $lib/lib/liblowdown.so.${soVersion} || \
--        die "postInstall: expected $lib/lib/liblowdown.so.${soVersion} is missing"
--    ''
--    # Versioned lib doesn't end in .dylib which is required by fixDarwinDylibNames
--    # <https://github.com/kristapsdz/lowdown/issues/168>.
--    + lib.optionalString (enableShared && stdenv.hostPlatform.isDarwin) ''
--      darwinDylib="$lib/lib/liblowdown.${soVersion}.dylib"
--      mv "$lib/lib/liblowdown.dylib.${soVersion}" "$darwinDylib"
--
--      # Make sure we are re-creating a symbolic link here
--      test -L "$lib/lib/liblowdown.dylib" || \
--        die "postInstall: expected $lib/lib/liblowdown.dylib to be a symlink"
--      ln -sf "$darwinDylib" "$lib/lib/liblowdown.dylib"
--    '';
--
-   doInstallCheck = !stdenv.hostPlatform.isDarwin || !enableDarwinSandbox;
-   installCheckPhase = ''
-     runHook preInstallCheck
+   dontBuild = true;
