@@ -1,65 +1,104 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.mediascanner2: 0.118 -> 0.200
-Date: Tue, 24 Feb 2026 17:24:27 +0000
-Message-ID: <493720.patch.aec7ec604b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <493720@nixpkgs.nixlore.dev>
-References: <493720@nixpkgs.nixlore.dev>
+Subject: Build failure: polyphone
+Date: Tue, 24 Feb 2026 17:25:12 +0000
+Message-ID: <493721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493720/commits/aec7ec604b6b6bbba36b0012ded742690b6f202d
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493721
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/services/mediascanner2/default.nix   | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/desktops/lomiri/services/mediascanner2/default.nix b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
-index 56370d078c1d..fa17efbedac3 100644
---- a/pkgs/desktops/lomiri/services/mediascanner2/default.nix
-+++ b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mediascanner2";
--  version = "0.118";
-+  version = "0.200";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/mediascanner2";
-     tag = finalAttrs.version;
--    hash = "sha256-ZJXJNDZUDor5EJ+rn7pQt7lLzoszZUQM3B+u1gBSMs8=";
-+    hash = "sha256-tTEbH5gXK+0y3r1LCxsZ6vr1FVyXWZaNAXaR6jcIP0Y=";
-   };
- 
-   outputs = [
-@@ -45,7 +45,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace src/qml/MediaScanner.*/CMakeLists.txt \
--      --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
-+      --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
-+  ''
-+  # https://gitlab.com/ubports/development/core/mediascanner2/-/commit/4268b8c0a7e99c1d12f43599b1ae76b5b27572ec
-+  # Remove when version > 0.200
-+  + ''
-+    substituteInPlace src/extractor/CMakeLists.txt src/qml/MediaScanner.0.1/CMakeLists.txt \
-+      --replace-fail 'msg(' 'message('
-   '';
- 
-   strictDeps = true;
-@@ -82,7 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkInputs = [ gtest ];
- 
--  cmakeFlags = [ (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck) ];
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
-+    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
-+  ];
- 
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Update to latest via nixos-rebuild, and polyphone fails to build.  Tried from master with the same results.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/322398153
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/3bfacrxggqmq0l3z7z8hv4v1xkqzs232-polyphone-2.4.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/fx39nggbxylsbjnsm37gx8fm2gh5ys6i-polyphone-2.4.1
+       Last 25 log lines:
+       > If this causes problems, reconfigure your locale. See the locale(1) manual
+       > for more information.
+       > Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+       > Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+       > If this causes problems, reconfigure your locale. See the locale(1) manual
+       > for more information.
+       > Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+       > Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+       > If this causes problems, reconfigure your locale. See the locale(1) manual
+       > for more information.
+       > Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+       > Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+       > If this causes problems, reconfigure your locale. See the locale(1) manual
+       > for more information.
+       > Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+       > Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+       > If this causes problems, reconfigure your locale. See the locale(1) manual
+       > for more information.
+       > Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+       > Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+       > If this causes problems, reconfigure your locale. See the locale(1) manual
+       > for more information.
+       > qmake: enabled parallel building
+       > qmake: enabled parallel installing
+       > substituteStream() in derivation polyphone-2.4.1: ERROR: pattern /nix/store/xkw1b8zpzlrzlbgln2ck3aaa3l0zqcg1-qtbase6-setup-hook/bin/lrelease doesn't match anything in file 'Makefile'
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.12, NixOS, 26.05 (Yarara), 26.05.20260217.0182a36`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/dx2qikyb4dyb6hbdfywbmsyla0z5a1h3-source`
+```
+
+### Notify maintainers
+
+@Maxdamantus
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/493721
