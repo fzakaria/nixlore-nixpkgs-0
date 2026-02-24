@@ -1,57 +1,31 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sidplayfp: Make passthru.tests.version check more precise
-Date: Tue, 24 Feb 2026 23:36:48 +0000
-Message-ID: <493845.patch.fa80b68d50b9@nixpkgs.nixlore.dev>
-In-Reply-To: <493845@nixpkgs.nixlore.dev>
-References: <493845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.4 -> 15.5.5
+Date: Tue, 24 Feb 2026 23:41:08 +0000
+Message-ID: <493834.c3955357821@nixpkgs.nixlore.dev>
+In-Reply-To: <493834@nixpkgs.nixlore.dev>
+References: <493834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493845/commits/fa80b68d50b9e05856baacb13c9baa03784b98ca
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493834#issuecomment-3955357821
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sidplayfp/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
-index 1be50ef68557..d6239612262f 100644
---- a/pkgs/by-name/si/sidplayfp/package.nix
-+++ b/pkgs/by-name/si/sidplayfp/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchFromGitHub,
-   gitUpdater,
-+  runCommand,
-   testers,
-   alsaSupport ? stdenv.hostPlatform.isLinux,
-   alsa-lib,
-@@ -10,6 +11,7 @@
-   pulseSupport ? stdenv.hostPlatform.isLinux,
-   libpulseaudio,
-   libsidplayfp,
-+  makeWrapper,
-   out123Support ? stdenv.hostPlatform.isDarwin,
-   mpg123,
-   perl,
-@@ -56,7 +58,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
-+      package =
-+        # sidplayfp prints its own version + libsidplayfp version, lets isolate just the one we care about
-+        runCommand "sidplayfp-print-version"
-+          {
-+            inherit (finalAttrs.finalPackage) pname version meta;
-+            nativeBuildInputs = [ makeWrapper ];
-+          }
-+          ''
-+            makeWrapper ${lib.getExe finalAttrs.finalPackage} $out/bin/${finalAttrs.finalPackage.meta.mainProgram} \
-+              --append-flags '| head -n1'
-+          '';
-     };
-     updateScript = gitUpdater {
-       rev-prefix = "v";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
