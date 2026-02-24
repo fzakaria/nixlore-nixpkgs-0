@@ -1,19 +1,17 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: use dynamic GID instead of hardcoded 2000
-Date: Tue, 24 Feb 2026 06:56:34 +0000
-Message-ID: <486209.r3845574194@nixpkgs.nixlore.dev>
-In-Reply-To: <486209@nixpkgs.nixlore.dev>
-References: <486209@nixpkgs.nixlore.dev>
+Subject: Re: beeper: journalctl spam
+Date: Tue, 24 Feb 2026 22:49:55 +0000
+Message-ID: <486164.c3955171614@nixpkgs.nixlore.dev>
+In-Reply-To: <486164@nixpkgs.nixlore.dev>
+References: <486164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486209#pullrequestreview-3845574194
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486164#issuecomment-3955171614
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for taking a look and for the detailed thoughts! Yes, that makes sense to me. I'll take a look at the PR.
 
-Fair enough. Looks good to me. Thanks.
-
-Reviewed-by: Atry <Atry@users.noreply.github.com>
+Let us know if anything changes with the beeper+appimage codebase, in case any flags show up that allow for adjustment.
