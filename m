@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask-cli: 0.12.8 -> 0.12.9, versionCheckHook, finalAttrs
-Date: Tue, 24 Feb 2026 17:45:08 +0000
-Message-ID: <493394.r3849576036@nixpkgs.nixlore.dev>
-In-Reply-To: <493394@nixpkgs.nixlore.dev>
-References: <493394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv: use sysconfdir /etc
+Date: Tue, 24 Feb 2026 17:53:49 +0000
+Message-ID: <493464.merged.1771955629@nixpkgs.nixlore.dev>
+In-Reply-To: <493464@nixpkgs.nixlore.dev>
+References: <493464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493394#pullrequestreview-3849576036
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493464
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Merged into master as 4275e36af4d43e39172e612e19d164270a86482d.
