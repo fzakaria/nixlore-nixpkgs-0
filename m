@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: 0.11.1 -> 0.11.2
-Date: Tue, 24 Feb 2026 06:01:37 +0000
-Message-ID: <492373.c3949347282@nixpkgs.nixlore.dev>
-In-Reply-To: <492373@nixpkgs.nixlore.dev>
-References: <492373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.1.2109 -> 9.1.2148
+Date: Tue, 24 Feb 2026 06:49:48 +0000
+Message-ID: <492412.c3949598398@nixpkgs.nixlore.dev>
+In-Reply-To: <492412@nixpkgs.nixlore.dev>
+References: <492412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492373#issuecomment-3949347282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492412#issuecomment-3949598398
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #493570
+I'd say this is suitable for merging directly to master.  The rebuild amount doesn't seem very high, and it's security-relevant (even though nothing critical apparently).  _It would need a force-push to remove the `master..staging` commits._
