@@ -1,27 +1,27 @@
 From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gearmulator: init at 2.1.1
-Date: Tue, 24 Feb 2026 15:40:45 +0000
-Message-ID: <478311.rc2847932843@nixpkgs.nixlore.dev>
-In-Reply-To: <478311.rc2794844169@nixpkgs.nixlore.dev>
-References: <478311@nixpkgs.nixlore.dev> <478311.rc2794844169@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 15:40:50 +0000
+Message-ID: <478311.c3953007949@nixpkgs.nixlore.dev>
+In-Reply-To: <478311@nixpkgs.nixlore.dev>
+References: <478311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478311#discussion_r2847932843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478311#issuecomment-3953007949
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gearmulator/package.nix b/pkgs/by-name/ge/gearmulator/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    libXcomposite
-> +    libXcursor
-> +    libXinerama
-> +    libXrandr
-> +    libXtst
-> +    libXdmcp
-> +    libXext
-> +    libXtst
+## `nixpkgs-review` result
 
-Fixed both issues in latest commit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `fc68b03d7fd087db6d2d61feaa7d217d5c5e1495`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gearmulator
