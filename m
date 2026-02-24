@@ -1,50 +1,38 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sidplayfp: 2.16.1 -> 2.16.2
-Date: Tue, 24 Feb 2026 23:36:46 +0000
-Message-ID: <493845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sidplayfp: 2.16.1 -> 2.16.2
+Date: Tue, 24 Feb 2026 23:36:47 +0000
+Message-ID: <493845.patch.ba05b5bc4c05@nixpkgs.nixlore.dev>
+In-Reply-To: <493845@nixpkgs.nixlore.dev>
+References: <493845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493845/commits/ba05b5bc4c05ac1e40153420a7bc575126308e8a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libsidplayfp/sidplayfp/releases/tag/v2.16.2
-
-(yes having to add `| head -n1` via `makeWrapper` wrapping is goofy, but if I just make it `command = "sidplayfp --version | head -n1"` then I get a spurious `No such file or directory` printed, which makes me think that *something* isn't really happy with that…)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493845
-base-commit: 32f5cbd534ff12359be05f897355d0fd5b503071
+ pkgs/by-name/si/sidplayfp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
+index e42ee4771568..1be50ef68557 100644
+--- a/pkgs/by-name/si/sidplayfp/package.nix
++++ b/pkgs/by-name/si/sidplayfp/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sidplayfp";
+-  version = "2.16.1";
++  version = "2.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "libsidplayfp";
+     repo = "sidplayfp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W9RuAUlnMMG/ihUxM5wvFDJz0x+6Syk+8ux+dx0Bnw8=";
++    hash = "sha256-zvV1BIKkJF/UAZnSgHFqNSiioUH5iB8I7SDqnWQnGj0=";
+   };
+ 
+   strictDeps = true;
