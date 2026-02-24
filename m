@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao: 2.5.0 -> 2.5.1
-Date: Tue, 24 Feb 2026 13:01:42 +0000
-Message-ID: <493410.merged.1771938102@nixpkgs.nixlore.dev>
-In-Reply-To: <493410@nixpkgs.nixlore.dev>
-References: <493410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.picosvg: fix test failures
+Date: Tue, 24 Feb 2026 13:15:09 +0000
+Message-ID: <493376.merged.1771938909@nixpkgs.nixlore.dev>
+In-Reply-To: <493376@nixpkgs.nixlore.dev>
+References: <493376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493410
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493376
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0cacc7986b1408869bb24a592d67251a7d79513.
+Merged into master as f6cfb3319d86f86b760a00bf4ae0be91ce4475ef.
