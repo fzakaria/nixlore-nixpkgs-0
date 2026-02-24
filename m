@@ -1,40 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-prefetch-git: use normal git
-Date: Tue, 24 Feb 2026 17:00:31 +0000
-Message-ID: <493713.patch.90d0658590e4@nixpkgs.nixlore.dev>
-In-Reply-To: <493713@nixpkgs.nixlore.dev>
-References: <493713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_9: 1.9.0 -> 1.9.1
+Date: Tue, 24 Feb 2026 17:00:46 +0000
+Message-ID: <493692.c3953471977@nixpkgs.nixlore.dev>
+In-Reply-To: <493692@nixpkgs.nixlore.dev>
+References: <493692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493713/commits/90d0658590e44d57e6b8b9b057d091e290f1cf15
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493692#issuecomment-3953471977
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/package-management/nix-prefetch-scripts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-index 498f7d3b7970..75b8f76e956f 100644
---- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-@@ -12,7 +12,7 @@
-   findutils,
-   fossil,
-   gawk,
--  gitMinimal,
-+  git,
-   git-lfs,
-   gnugrep,
-   gnused,
-@@ -77,7 +77,7 @@ rec {
-   nix-prefetch-git = mkPrefetchScript "git" ../../../build-support/fetchgit/nix-prefetch-git [
-     findutils
-     gawk
--    gitMinimal
-+    git
-     git-lfs
-     gnused
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493692 --additional-package kanidm_1_9.passthru.tests`
+Commit: `35c4906e212495100ad8404a90a9c99f02529ec2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kanidmWithSecretProvisioning_1_9
+- kanidm_1_9
+- kanidm_1_9.passthru.tests.kanidm
+- kanidm_1_9.passthru.tests.kanidm-provisioning
