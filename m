@@ -1,36 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jotta-cli: 0.17.148769 -> 0.17.158308
-Date: Tue, 24 Feb 2026 00:53:00 +0000
-Message-ID: <493500.patch.b0e9cf7d4849@nixpkgs.nixlore.dev>
-In-Reply-To: <493500@nixpkgs.nixlore.dev>
-References: <493500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.29.5 -> 0.30.0
+Date: Tue, 24 Feb 2026 00:53:24 +0000
+Message-ID: <493452.c3948237873@nixpkgs.nixlore.dev>
+In-Reply-To: <493452@nixpkgs.nixlore.dev>
+References: <493452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493500/commits/b0e9cf7d48497ea5b8bb0b5cd11c977110e93b2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493452#issuecomment-3948237873
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/jotta-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jo/jotta-cli/package.nix b/pkgs/by-name/jo/jotta-cli/package.nix
-index d96c105a3ed0..485630870b89 100644
---- a/pkgs/by-name/jo/jotta-cli/package.nix
-+++ b/pkgs/by-name/jo/jotta-cli/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jotta-cli";
--  version = "0.17.148769";
-+  version = "0.17.158308";
- 
-   src = fetchzip {
-     url = "https://repo.jotta.us/archives/linux/amd64/jotta-cli-${version}_linux_amd64.tar.gz";
--    hash = "sha256-uI5yYpyLa7gGg9eL1nG5MMwHZ2j2yH5/8n5sB/WgoQI=";
-+    hash = "sha256-KSm4SGK/NeBwixEzcu8mh1Ssr2tx1vBHT5QtvtwfMBE=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493452`
+Commit: [`1ef1fbf4c2cd2aff1020fb3cd92b1906aca8f87f`](https://github.com/NixOS/nixpkgs/commit/1ef1fbf4c2cd2aff1020fb3cd92b1906aca8f87f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ef1fbf4c2cd2aff1020fb3cd92b1906aca8f87f..pull/493452/head))
+Merge: [`c1d859faaa9f7d950ec1151362b80a0b825b14e8`](https://github.com/NixOS/nixpkgs/commit/c1d859faaa9f7d950ec1151362b80a0b825b14e8)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/22331279417
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
