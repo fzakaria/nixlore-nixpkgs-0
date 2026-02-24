@@ -1,50 +1,102 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop urlordjames
-Date: Tue, 24 Feb 2026 17:38:19 +0000
-Message-ID: <493726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop urlordjames
+Date: Tue, 24 Feb 2026 17:38:20 +0000
+Message-ID: <493726.patch.1894b35fe06c@nixpkgs.nixlore.dev>
+In-Reply-To: <493726@nixpkgs.nixlore.dev>
+References: <493726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493726/commits/1894b35fe06c83578830d1bfd54e86f934124110
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Aurlordjames) since 2023 despite 11 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2024-01-01+user-review-requested%3Aurlordjames). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
-
-@urlordjames if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493726
-base-commit: 63b5125ed0e8c41b559ab4a02d1470b83d2d5660
+ maintainers/maintainer-list.nix                      | 6 ------
+ pkgs/by-name/dn/dnd-tools/package.nix                | 2 +-
+ pkgs/by-name/dr/drogon/package.nix                   | 2 +-
+ pkgs/by-name/mn/mnamer/package.nix                   | 2 +-
+ pkgs/development/python-modules/leb128/default.nix   | 2 +-
+ pkgs/development/python-modules/teletype/default.nix | 2 +-
+ 6 files changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1d0d9e792952..8506c083d142 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27789,12 +27789,6 @@
+     githubId = 771193;
+     name = "Matej Urbas";
+   };
+-  urlordjames = {
+-    email = "urlordjames@gmail.com";
+-    github = "urlordjames";
+-    githubId = 32751441;
+-    name = "urlordjames";
+-  };
+   ursi = {
+     email = "masondeanm@aol.com";
+     github = "ursi";
+diff --git a/pkgs/by-name/dn/dnd-tools/package.nix b/pkgs/by-name/dn/dnd-tools/package.nix
+index 05d69cc16ff0..e5e6be9eb398 100644
+--- a/pkgs/by-name/dn/dnd-tools/package.nix
++++ b/pkgs/by-name/dn/dnd-tools/package.nix
+@@ -34,6 +34,6 @@ python3.pkgs.buildPythonApplication {
+     description = "Set of interactive command line tools for Dungeons and Dragons 5th Edition";
+     mainProgram = "dnd-tools";
+     license = lib.licenses.agpl3Only;
+-    maintainers = [ lib.maintainers.urlordjames ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/by-name/dr/drogon/package.nix b/pkgs/by-name/dr/drogon/package.nix
+index 46bc224617e7..9790bf30e6d7 100644
+--- a/pkgs/by-name/dr/drogon/package.nix
++++ b/pkgs/by-name/dr/drogon/package.nix
+@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/drogonframework/drogon";
+     description = "C++14/17 based HTTP web application framework";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ urlordjames ];
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+ })
+diff --git a/pkgs/by-name/mn/mnamer/package.nix b/pkgs/by-name/mn/mnamer/package.nix
+index b777968b6a93..d80ae16df58e 100644
+--- a/pkgs/by-name/mn/mnamer/package.nix
++++ b/pkgs/by-name/mn/mnamer/package.nix
+@@ -51,6 +51,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     description = "Intelligent and highly configurable media organization utility";
+     mainProgram = "mnamer";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ urlordjames ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/development/python-modules/leb128/default.nix b/pkgs/development/python-modules/leb128/default.nix
+index a19f9b92ed0c..42ef624c8e68 100644
+--- a/pkgs/development/python-modules/leb128/default.nix
++++ b/pkgs/development/python-modules/leb128/default.nix
+@@ -30,6 +30,6 @@ buildPythonPackage rec {
+     description = "Utility to encode and decode Little Endian Base 128";
+     homepage = "https://github.com/mohanson/leb128";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ urlordjames ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/teletype/default.nix b/pkgs/development/python-modules/teletype/default.nix
+index a5315b032689..51d008c0bab1 100644
+--- a/pkgs/development/python-modules/teletype/default.nix
++++ b/pkgs/development/python-modules/teletype/default.nix
+@@ -26,6 +26,6 @@ buildPythonPackage rec {
+     description = "High-level cross platform tty library";
+     homepage = "https://github.com/jkwill87/teletype";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ urlordjames ];
++    maintainers = [ ];
+   };
+ }
