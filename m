@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 3.1.1 -> 3.1.3
-Date: Tue, 24 Feb 2026 16:06:28 +0000
-Message-ID: <493448.c3953164537@nixpkgs.nixlore.dev>
-In-Reply-To: <493448@nixpkgs.nixlore.dev>
-References: <493448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.openstacksdk: 4.9.0 -> 4.10.0
+Date: Tue, 24 Feb 2026 16:07:11 +0000
+Message-ID: <493495.merged.1771949231@nixpkgs.nixlore.dev>
+In-Reply-To: <493495@nixpkgs.nixlore.dev>
+References: <493495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493448#issuecomment-3953164537
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, well, the full logs for the failed builds in GitHub CI do point not only at canvas but also at `gif_lib.h`. One way or the other, it is trying to use giflib. I'll apply the patch you alluded to and make sure it still builds on my system (which it should, of course) and we can move forward assuming that it depends on the environment owing to something non-deterministic in the Nix npm build tooling (on Darwin, at least).
+Merged into master as 134e254d799796e967e06944c08bc4ec29717e14.
