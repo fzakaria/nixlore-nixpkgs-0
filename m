@@ -1,17 +1,15 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: make --diff works with 'dry-activate'
-Date: Tue, 24 Feb 2026 23:02:13 +0000
-Message-ID: <493808.c3955214026@nixpkgs.nixlore.dev>
-In-Reply-To: <493808@nixpkgs.nixlore.dev>
-References: <493808@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sunshine
+Date: Tue, 24 Feb 2026 23:04:18 +0000
+Message-ID: <493758.c3955221704@nixpkgs.nixlore.dev>
+In-Reply-To: <493758@nixpkgs.nixlore.dev>
+References: <493758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808#issuecomment-3955214026
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493758#issuecomment-3955221704
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested it now, and sorry for missing the fact that `dry-build` fails with `--diff` to begin with.
-
-Aside from the fact that we warn on no-op only for `dry-build` and not for e.g. `repl`, everything looks good. For consistency, I suggest either removing the warning, or warning on all actions for which `--diff` is a no-op.
+Closing as per above (and I confirmed it builds with the above PR). If you believe this is in error, feel free to reopen.
