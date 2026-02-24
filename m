@@ -1,11 +1,11 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "witchwildterror" <witchwildterror@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: guitarix
-Date: Tue, 24 Feb 2026 17:17:08 +0000
-Message-ID: <493717@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.13-cypari2
+Date: Tue, 24 Feb 2026 17:19:09 +0000
+Message-ID: <493718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493717
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493718
+X-GitHub-Login: witchwildterror
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,7 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-Latest nixos-rebuild fails during compilation of guitarix.  Tried against master branch with same results.
+1. update to the latest nixos-unstable commit (2fc6539b481e1d2569f25f8799236694180c0993)
+2. install pkgs.sage (cypari2 is its dependency)
 
 ### Can Hydra reproduce this build failure?
 
@@ -24,41 +25,71 @@ Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/322298341
+https://hydra.nixos.org/build/322178912
 
 ### Relevant log output
 
 ```console
-error: Cannot build '/nix/store/3fja62dkxbx9zxvj7dambbvgaw3i648z-guitarix-0.47.0.drv'.
-       Reason: builder failed with exit code 1.
+$ sudo nixos-rebuild boot
+building the system configuration...
+error: Cannot build '/nix/store/y67crzqqwy5za4y8gwcsqm3jqjv3b0c4-python3.13-cypari2-2.2.4.drv'.
+       Reason: builder failed with exit code 2.
        Output paths:
-         /nix/store/8z6qg60c76jmmjlz9hxcf2ldmh5vjl05-guitarix-0.47.0
-       Last 25 log lines:
-       > Checking for program 'perl'              : /nix/store/4pfrhja4j3j5g4iwssn9w43sgihdf4wl-perl-5.42.0/bin/perl
-       > Checking for program 'intltool-merge'    : /nix/store/15fmiyvvrfrzfpysg3ybz7aclmksajxp-intltool-0.51.0/bin/intltool-merge
-       > Checking for 'g++' (C++ compiler)        : g++
-       > Checking for program 'pkg-config'        : pkg-config
-       > Checking for 'sndfile'                   : yes
-       > Checking for header fftw3.h              : yes
-       > Checking for 'fftw3f'                    : yes
-       > Checking for 'jackd1'                    : not found
-       > Checking for 'jackd2'                    : yes
-       > Checking for 'gmodule-export-2.0'        : yes
-       > Checking for 'libcurl'                   : yes
-       > /build/source/trunk/waftools/sassc.py:6: SyntaxWarning: invalid escape sequence '\*'
-       >   defn = re.compile(' *\* *([-a-zA-Z0-9_]+) *: *([-a-zA-Z0-9_.]+)').match
-       > Checking for program 'sassc'             : /nix/store/niydf68fyjp4wzcbm559brir4raakha2-sassc-3.6.2/bin/sassc
-       > Checking for 'gthread-2.0'               : yes
-       > Checking for 'glibmm-2.4'                : yes
-       > Checking for 'gtk+-3.0'                  : yes
-       > Checking for 'gtkmm-3.0'                 : yes
-       > Checking for 'giomm-2.4'                 : yes
-       > Checking for header ladspa.h             : yes
-       > Checking for 'lrdf'                      : yes
-       > Checking for 'lilv-0'                    : yes
-       > Checking for boost-system                : no
-       > The configuration failed
-       > (complete log in /build/source/trunk/build/config.log)
+         /nix/store/fdjbwm8sprn6z0rrqc3iz8k1qspa56dy-python3.13-cypari2-2.2.4-dist
+         /nix/store/p7m8cv930wm7vv66n2jydw9snvrs8djf-python3.13-cypari2-2.2.4
+       Last 22 log lines:
+       > Sourcing python-remove-tests-dir-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Sourcing python-remove-bin-bytecode-hook.sh
+       > Sourcing setuptools-build-hook
+       > Using setuptoolsBuildPhase
+       > Sourcing pypa-install-hook
+       > Using pypaInstallPhase
+       > Sourcing python-imports-check-hook.sh
+       > Using pythonImportsCheckPhase
+       > Sourcing python-namespaces-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/ychsrigk7zvgcgl1k5x4j268qzi4pm28-cypari2-2.2.4.tar.gz
+       > source root is cypari2-2.2.4
+       > setting SOURCE_DATE_EPOCH to timestamp 1761921560 of file "cypari2-2.2.4/uv.lock"
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Executing setuptoolsBuildPhase
+       > /nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13: can't open file '/build/cypari2-2.2.4/setup.py': [Errno 2] No such file or directory
+       For full logs, run:
+         nix log /nix/store/y67crzqqwy5za4y8gwcsqm3jqjv3b0c4-python3.13-cypari2-2.2.4.drv
+$ nix log /nix/store/y67crzqqwy5za4y8gwcsqm3jqjv3b0c4-python3.13-cypari2-2.2.4.drv | cat
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/ychsrigk7zvgcgl1k5x4j268qzi4pm28-cypari2-2.2.4.tar.gz
+source root is cypari2-2.2.4
+setting SOURCE_DATE_EPOCH to timestamp 1761921560 of file "cypari2-2.2.4/uv.lock"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing setuptoolsBuildPhase
+/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13: can't open file '/build/cypari2-2.2.4/setup.py': [Errno 2] No such file or directory
 ```
 
 ### Additional context
@@ -68,19 +99,17 @@ _No response_
 ### System metadata
 
 ```
-# nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.18.12, NixOS, 26.05 (Yarara), 26.05.20260217.0182a36`
+ - host os: `Linux 6.19.2, NixOS, 26.05 (Yarara), 26.05.20260217.0182a36`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos"`
  - nixpkgs: `/nix/store/dx2qikyb4dyb6hbdfywbmsyla0z5a1h3-source`
 ```
 
 ### Notify maintainers
 
-@Lord-Valen @anderssorby
+@timokau @7c6f434c @collares
 
 ---
 
@@ -101,4 +130,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/493717
+GitHub: https://github.com/NixOS/nixpkgs/issues/493718
