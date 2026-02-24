@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tiledb: fix build on darwin; libpqxx: use lib.meta.availableOn to only run tests when supported
-Date: Tue, 24 Feb 2026 13:15:35 +0000
-Message-ID: <491215.c3951737151@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 13:18:41 +0000
+Message-ID: <491215.c3951761614@nixpkgs.nixlore.dev>
 In-Reply-To: <491215@nixpkgs.nixlore.dev>
 References: <491215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491215#issuecomment-3951737151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491215#issuecomment-3951761614
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quickly see if I can fix darwin.
+Just need to make sure if we can safely remove libpqxx from buildInputs.
