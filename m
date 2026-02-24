@@ -1,50 +1,72 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "Martin Becze" <martin@becze.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octodns-providers.desec: init at 1.3.0
-Date: Tue, 24 Feb 2026 14:04:30 +0000
-Message-ID: <493676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octodns-providers.desec: init at 1.3.0
+Date: Tue, 24 Feb 2026 14:04:31 +0000
+Message-ID: <493676.patch.d8b31d65275f@nixpkgs.nixlore.dev>
+In-Reply-To: <493676@nixpkgs.nixlore.dev>
+References: <493676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493676/commits/d8b31d65275f3491be9767a21c6383d0d7368ee6
 X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-This packages the [desec plugin](https://github.com/rootshell-labs/octodns-desec) for octodns.
-
-## Things done
-
-
-- Built on platform:
-  - [X ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493676
-base-commit: 742edbfad7d914d745479c97a2d4724130d01579
+ .../oc/octodns/providers/desec/package.nix    | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/oc/octodns/providers/desec/package.nix
+
+diff --git a/pkgs/by-name/oc/octodns/providers/desec/package.nix b/pkgs/by-name/oc/octodns/providers/desec/package.nix
+new file mode 100644
+index 000000000000..61c57b140ba9
+--- /dev/null
++++ b/pkgs/by-name/oc/octodns/providers/desec/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  octodns,
++  pytestCheckHook,
++  requests,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "octodns-desec";
++  version = "1.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rootshell-labs";
++    repo = "octodns-desec";
++    tag = version;
++    hash = "sha256-tRviqrNkKYWj4a3EWCJEco8AnzFuRkvSCzZ1HrSye/I=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    octodns
++    requests
++  ];
++
++  env.OCTODNS_RELEASE = 1;
++
++  pythonImportsCheck = [ "octodns_desec" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "deSEC DNS provider for octoDNS";
++    homepage = "https://github.com/rootshell-labs/octodns-desec";
++    changelog = "https://github.com/rootshell-labs/octodns-desec/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.octodns ];
++  };
++}
