@@ -1,15 +1,15 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surface-control: 0.4.12-1 -> 0.5.0-1
-Date: Tue, 24 Feb 2026 21:35:19 +0000
-Message-ID: <483802.merged.1771968919@nixpkgs.nixlore.dev>
-In-Reply-To: <483802@nixpkgs.nixlore.dev>
-References: <483802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-ftl: 6.2.3 -> 6.4.1
+Date: Tue, 24 Feb 2026 21:37:15 +0000
+Message-ID: <483836.merged.1771969035@nixpkgs.nixlore.dev>
+In-Reply-To: <483836@nixpkgs.nixlore.dev>
+References: <483836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483836
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce3ca1d025c9c8b01cd453d08b70d0f3805cafe.
+Merged into master as c0cc4e1dd06031ceb46029f8d7f214d375ed79f9.
