@@ -1,48 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spicedb-zed: 0.30.2 -> 0.35.0
-Date: Tue, 24 Feb 2026 19:56:36 +0000
-Message-ID: <493763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spicedb-zed: 0.30.2 -> 0.35.0
+Date: Tue, 24 Feb 2026 19:56:37 +0000
+Message-ID: <493763.patch.faefda2b03aa@nixpkgs.nixlore.dev>
+In-Reply-To: <493763@nixpkgs.nixlore.dev>
+References: <493763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493763/commits/faefda2b03aa170536466b962888073ce4099998
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/authzed/zed/compare/v0.30.2...v0.35.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493763
-base-commit: 65abdb778bfec232da5f536dd80ad81cc5ae62ac
+ pkgs/by-name/sp/spicedb-zed/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spicedb-zed/package.nix b/pkgs/by-name/sp/spicedb-zed/package.nix
+index 32874cdf1455..426f44c06d90 100644
+--- a/pkgs/by-name/sp/spicedb-zed/package.nix
++++ b/pkgs/by-name/sp/spicedb-zed/package.nix
+@@ -8,19 +8,22 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "zed";
+-  version = "0.30.2";
++  version = "0.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "authzed";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ftSgp0zxUmSTJ7lFHxFdebKrCKbsRocDkfabVpyQ5Kg=";
++    hash = "sha256-DeqfzI5+UPsR358QnummTp/cYCr2bIotB2tB/NYYd1M=";
+   };
+ 
+-  vendorHash = "sha256-2AkknaufRhv79c9WQtcW5oSwMptkR+FB+1/OJazyGSM=";
++  vendorHash = "sha256-LnmY5GikIHgOBi0hWO5B5FyBymKSZZQMK5VnDj5Ge84=";
+ 
+   ldflags = [ "-X 'github.com/jzelinskie/cobrautil/v2.Version=${finalAttrs.src.tag}'" ];
+ 
++  # Version test expects '(devel)' but version is being set to the package version
++  checkFlags = [ "--skip=TestGetClientVersion" ];
++
+   preCheck = ''
+     export NO_COLOR=true
+   '';
