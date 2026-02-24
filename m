@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pretix: 2026.1.1 -> 2026.2.0
-Date: Tue, 24 Feb 2026 13:28:10 +0000
-Message-ID: <493651.merged.1771939690@nixpkgs.nixlore.dev>
-In-Reply-To: <493651@nixpkgs.nixlore.dev>
-References: <493651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backblaze-b2: fix build by relaxing docutils dependency
+Date: Tue, 24 Feb 2026 13:28:35 +0000
+Message-ID: <493623.rc2847152979@nixpkgs.nixlore.dev>
+In-Reply-To: <493623.patch.fc4696c43e73@nixpkgs.nixlore.dev>
+References: <493623@nixpkgs.nixlore.dev> <493623.patch.fc4696c43e73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493623#discussion_r2847152979
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd5570e32f8a77651c3128c631aad6f9b70f8a52.
+> diff --git a/pkgs/by-name/ba/backblaze-b2/package.nix b/pkgs/by-name/ba/backblaze-b2/package.nix
+> @@ -46,7 +44,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      setuptools
+>    ];
+>  
+> -  pythonRelaxDeps = [ "phx-class-registry" ];
+> +  pythonRelaxDeps = [
+> +    "doctutils"
+
+```suggestion
+    "docutils"
+```
