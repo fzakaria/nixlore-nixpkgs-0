@@ -1,15 +1,19 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: Add support for FreeBSD
-Date: Tue, 24 Feb 2026 20:46:05 +0000
-Message-ID: <492492.merged.1771965965@nixpkgs.nixlore.dev>
-In-Reply-To: <492492@nixpkgs.nixlore.dev>
-References: <492492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: fix debug logging as per #486164
+Date: Tue, 24 Feb 2026 23:45:36 +0000
+Message-ID: <492300.r3851090371@nixpkgs.nixlore.dev>
+In-Reply-To: <492300@nixpkgs.nixlore.dev>
+References: <492300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492492
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492300#pullrequestreview-3851090371
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 304cde9a3d52551388050b5a59895cfccf9e5082.
+Approved.
+
+👍
+
+Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
