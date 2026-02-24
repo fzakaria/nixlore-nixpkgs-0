@@ -1,45 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python314Packages.cliff: fix build after python 3.14.3 update
-Date: Tue, 24 Feb 2026 00:39:31 +0000
-Message-ID: <493495.patch.31655d889b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <493495@nixpkgs.nixlore.dev>
-References: <493495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-next-25.11] cacert 3.117 -> 3.121
+Date: Tue, 24 Feb 2026 00:41:51 +0000
+Message-ID: <493496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493495/commits/31655d889b0ae6f97b4737f7ca585039daf053e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493496
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cliff/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-index 0df619720321..1058424f75c9 100644
---- a/pkgs/development/python-modules/cliff/default.nix
-+++ b/pkgs/development/python-modules/cliff/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchpatch,
-   fetchPypi,
-   autopage,
-   cmd2,
-@@ -23,6 +24,14 @@ buildPythonPackage rec {
-     hash = "sha256-6Um1hbm2RUnehziM79Seh91jCVziufO5j5Ej182Uvho=";
-   };
- 
-+  patches = [
-+    # Fix compatibility with Python 3.14.3
-+    (fetchpatch {
-+      url = "https://github.com/openstack/cliff/commit/391261c849c994ca2d3f42926497e633047ed8c7.patch";
-+      hash = "sha256-jcjZKJlcJ8C4VKJejb/bjJ6Li4JjeC2xWK/nFWzIL2c=";
-+    })
-+  ];
-+
-   build-system = [
-     openstackdocstheme
-     pbr
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493496
+base-commit: edb262606fda00e6c1101af5b3c66185cc73e258
