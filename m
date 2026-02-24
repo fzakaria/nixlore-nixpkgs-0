@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: 2.53.0 -> 2.54.0
-Date: Tue, 24 Feb 2026 19:49:50 +0000
-Message-ID: <492977.merged.1771962590@nixpkgs.nixlore.dev>
-In-Reply-To: <492977@nixpkgs.nixlore.dev>
-References: <492977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.luxer_one: 0.2.0 -> 0.3.0
+Date: Tue, 24 Feb 2026 21:23:26 +0000
+Message-ID: <492890.merged.1771968206@nixpkgs.nixlore.dev>
+In-Reply-To: <492890@nixpkgs.nixlore.dev>
+References: <492890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492977
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492890
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e94670094ecd980ab78d704fe26f1c322248aef.
+Merged into master as 133eb0e74a89cdf89dc120d3d8484e7a6a83593e.
