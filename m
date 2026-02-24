@@ -1,15 +1,15 @@
 From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.13-cypari2
-Date: Tue, 24 Feb 2026 19:20:29 +0000
-Message-ID: <493718.closed.1771960829@nixpkgs.nixlore.dev>
-In-Reply-To: <493718@nixpkgs.nixlore.dev>
-References: <493718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sage: unbreak after staging-next merge
+Date: Tue, 24 Feb 2026 19:24:49 +0000
+Message-ID: <493747.merged.1771961089@nixpkgs.nixlore.dev>
+In-Reply-To: <493747@nixpkgs.nixlore.dev>
+References: <493747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493747
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 401368430333a834b6cd1def65e9b963d9a604a6.
