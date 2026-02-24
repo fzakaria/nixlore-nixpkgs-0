@@ -1,15 +1,44 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.19.4 -> 0.20.4
-Date: Tue, 24 Feb 2026 15:53:19 +0000
-Message-ID: <487040.c3953085058@nixpkgs.nixlore.dev>
-In-Reply-To: <487040@nixpkgs.nixlore.dev>
-References: <487040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-nixos: 2.1.1 -> 2.2.0
+Date: Tue, 24 Feb 2026 16:35:05 +0000
+Message-ID: <486948.c3953330527@nixpkgs.nixlore.dev>
+In-Reply-To: <486948@nixpkgs.nixlore.dev>
+References: <486948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487040#issuecomment-3953085058
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486948#issuecomment-3953330527
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately this doesn't seem to build with uv >= 0.10.0
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486948`
+Commit: `7f6ff75e988803bcee08ada8868ecb52e8091ecd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
