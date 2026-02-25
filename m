@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 9.0 -> 9.2
-Date: Wed, 25 Feb 2026 15:44:36 +0000
-Message-ID: <494059.c3960205127@nixpkgs.nixlore.dev>
-In-Reply-To: <494059@nixpkgs.nixlore.dev>
-References: <494059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: build by wlroots 0.18
+Date: Wed, 25 Feb 2026 15:44:45 +0000
+Message-ID: <494068.c3960206548@nixpkgs.nixlore.dev>
+In-Reply-To: <494068@nixpkgs.nixlore.dev>
+References: <494068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494059#issuecomment-3960205127
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494068#issuecomment-3960206548
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 494059`
-Commit: [`c95da334600cae0e8c6e18593c507d3a1973963e`](https://github.com/NixOS/nixpkgs/commit/c95da334600cae0e8c6e18593c507d3a1973963e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c95da334600cae0e8c6e18593c507d3a1973963e..pull/494059/head))
-Merge: [`9f27e09e3c3d2cccf726041242496b58d15b7554`](https://github.com/NixOS/nixpkgs/commit/9f27e09e3c3d2cccf726041242496b58d15b7554)
+Command: `nixpkgs-review pr 494068`
+Commit: [`f0a53cbe9e1207c96d48071d002118810d4dc63b`](https://github.com/NixOS/nixpkgs/commit/f0a53cbe9e1207c96d48071d002118810d4dc63b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0a53cbe9e1207c96d48071d002118810d4dc63b..pull/494068/head))
+Merge: [`b77fce87daa7cee449d355df545777e2e9ce36b4`](https://github.com/NixOS/nixpkgs/commit/b77fce87daa7cee449d355df545777e2e9ce36b4)
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/22402438028
+Logs: https://github.com/jchw-forks/nixpkgs-review-gha/actions/runs/22403562263
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- ardour
+- bottles
+- bottles-unwrapped
+- gamescope
+- nero-umu
+- opengamepadui
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- ardour
+- bottles
+- bottles-unwrapped
+- gamescope
