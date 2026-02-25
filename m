@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highlight: 4.18 -> 4.19
-Date: Wed, 25 Feb 2026 12:58:13 +0000
-Message-ID: <494018.patch.adb61b4058b0@nixpkgs.nixlore.dev>
-In-Reply-To: <494018@nixpkgs.nixlore.dev>
-References: <494018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.2.9 -> 1.2.13
+Date: Wed, 25 Feb 2026 13:00:41 +0000
+Message-ID: <493990.c3959111472@nixpkgs.nixlore.dev>
+In-Reply-To: <493990@nixpkgs.nixlore.dev>
+References: <493990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494018/commits/adb61b4058b09638a78ac94687fe1bc405f4206f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493990#issuecomment-3959111472
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/highlight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`opencode-desktop` is stuck in the loading state for over 6 minutes and still not starting
 
-diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
-index 8ced4e84e293..73af231b7e48 100644
---- a/pkgs/tools/text/highlight/default.nix
-+++ b/pkgs/tools/text/highlight/default.nix
-@@ -15,13 +15,13 @@
- let
-   self = stdenv.mkDerivation rec {
-     pname = "highlight";
--    version = "4.18";
-+    version = "4.19";
- 
-     src = fetchFromGitLab {
-       owner = "saalen";
-       repo = "highlight";
-       rev = "v${version}";
--      hash = "sha256-QYW6kj5cp+TVLXwj7kxbgj0kpN0n5qXYU3xZ5UW66vc=";
-+      hash = "sha256-4sPjTLgC4W77alpE/uZHOrnWKVXrWxeCtK70A6G87s8=";
-     };
- 
-     enableParallelBuilding = true;
+https://github.com/user-attachments/assets/1afc398d-0e64-473c-bd96-915f7c82e081
