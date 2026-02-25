@@ -1,19 +1,22 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-02-16 -> 0.0.27-unstable-2026-02-23
-Date: Wed, 25 Feb 2026 07:16:52 +0000
-Message-ID: <493852.r3852359840@nixpkgs.nixlore.dev>
-In-Reply-To: <493852@nixpkgs.nixlore.dev>
-References: <493852@nixpkgs.nixlore.dev>
+Subject: Re: Documentation missing on when to add a warning to aliases
+Date: Wed, 25 Feb 2026 07:20:54 +0000
+Message-ID: <493853.c3957328861@nixpkgs.nixlore.dev>
+In-Reply-To: <493853@nixpkgs.nixlore.dev>
+References: <493853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493852#pullrequestreview-3852359840
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493853#issuecomment-3957328861
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't care a lot about whether aliases should be warnAliases or not, but getting conflicting reviews on PRs is shitty and creates a deadlock situation.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+I'm sorry about the conflicting reviews situation, but I'd like to point out that there is a way out of the deadlock _right now_; split the PRs in two:
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+1. create alias
+2. convert alias to warnAlias
+
+The first one can be backported to stable immediately and then the deprecation cycle is just as fast as "direct warnAlias" on nixpkgs-unstable.
