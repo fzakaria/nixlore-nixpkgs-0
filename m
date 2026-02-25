@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpi: 5.0.9 -> 5.0.10
-Date: Wed, 25 Feb 2026 18:27:41 +0000
-Message-ID: <493865.c3961178572@nixpkgs.nixlore.dev>
-In-Reply-To: <493865@nixpkgs.nixlore.dev>
-References: <493865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.21-unstable-2026-01-22 -> 1.0.21-unstable-2026-02-11
+Date: Wed, 25 Feb 2026 18:33:49 +0000
+Message-ID: <493807.merged.1772044429@nixpkgs.nixlore.dev>
+In-Reply-To: <493807@nixpkgs.nixlore.dev>
+References: <493807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493865#issuecomment-3961178572
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493807
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test slurm
+Merged into staging as e484cb352da8bc8561197d18586180e8580454c6.
