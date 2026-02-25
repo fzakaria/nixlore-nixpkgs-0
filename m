@@ -1,48 +1,37 @@
-From: "wiredsource" <wiredsource@users.noreply.github.com>
+From: "Wiredsource" <wiredsource@yahoo.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update: github-copilot-cli version to 0.0.417
-Date: Wed, 25 Feb 2026 07:31:32 +0000
-Message-ID: <493928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update github-copilot-cli version to 0.0.417
+Date: Wed, 25 Feb 2026 07:31:33 +0000
+Message-ID: <493928.patch.7567660267e4@nixpkgs.nixlore.dev>
+In-Reply-To: <493928@nixpkgs.nixlore.dev>
+References: <493928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493928/commits/7567660267e44d464f39dd13d96ef90e64f4deae
 X-GitHub-Login: wiredsource
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 updated github copilot cli to 0.0.417
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493928
-base-commit: 9cb8c5161f9d0dd263d48d4c7c8f986b1fe05801
+ pkgs/by-name/gi/github-copilot-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
+index 01c1ed7a6154..9459aaa219b0 100644
+--- a/pkgs/by-name/gi/github-copilot-cli/package.nix
++++ b/pkgs/by-name/gi/github-copilot-cli/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "github-copilot-cli";
+-  version = "0.0.362";
++  version = "0.0.417";
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@github/copilot/-/copilot-${finalAttrs.version}.tgz";
+-    hash = "sha256-9mgxPqRvST5biM/0/GavF2yvgnIdk1Irdp/FcQTB1iU=";
++    hash = "sha256-7a1069ece84f247e98fdc01a09bc7c1c4661ca0e";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
