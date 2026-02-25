@@ -1,20 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.kiosk-mode: init at 10.0.1
-Date: Wed, 25 Feb 2026 22:48:27 +0000
-Message-ID: <494146.c3962598623@nixpkgs.nixlore.dev>
-In-Reply-To: <494146@nixpkgs.nixlore.dev>
-References: <494146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audio-mirroring: init at 0.1.0
+Date: Wed, 25 Feb 2026 22:48:37 +0000
+Message-ID: <494177.c3962599175@nixpkgs.nixlore.dev>
+In-Reply-To: <494177@nixpkgs.nixlore.dev>
+References: <494177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494146#issuecomment-3962598623
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494177#issuecomment-3962599175
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After changing the fetch version you need to update the hash.
+## `nixpkgs-review` result
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/5ymv3lbfj0g2bighqqydwp3aj0i2s8y1-kiosk-mode-pnpm-deps.drv':
-         specified: sha256-MPd4+aBdIJVIYs/Lc8krspEeXdHRcwO5aufotsl7nKU=
-            got:    sha256-4pTI5d1Mn/GtbjkOAyemxXN2k2rRj8kYS4t2C6OLVSc=
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494177`
+Commit: `5c6ff1111eede4b09cc437e46585cffd7fbb1479`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audio-mirroring
