@@ -1,16 +1,19 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.20.3 -> 0.21.0
-Date: Wed, 25 Feb 2026 17:53:38 +0000
-Message-ID: <493993.c3960980283@nixpkgs.nixlore.dev>
-In-Reply-To: <493993@nixpkgs.nixlore.dev>
-References: <493993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanata.services.default: init
+Date: Wed, 25 Feb 2026 18:07:10 +0000
+Message-ID: <494052.c3961055180@nixpkgs.nixlore.dev>
+In-Reply-To: <494052@nixpkgs.nixlore.dev>
+References: <494052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493993#issuecomment-3960980283
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494052#issuecomment-3961055180
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we build the web assets from source instead of downloading a CI artifact? I added the yarn stuff needed for that here: https://github.com/NixOS/nixpkgs/compare/master...nekowinston:nixpkgs:gts-0.21.0
-I've diffed the file trees in `$out/share/gotosocial/web` and all the files should be there.
+> It would be news to me that we actually **migrate** things already?
+
+The goal of the GSoC project is to develop these modules under supervision without any significant user-facing migration for the time being.
+
+I'll have to review this PR more carefully to see whether user-facing changes are required, but if so, I concur that'd be premature until a (new) RFC is approved.
