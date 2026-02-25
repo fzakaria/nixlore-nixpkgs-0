@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enum4linux-ng: 1.3.7 -> 1.3.10
-Date: Wed, 25 Feb 2026 09:28:59 +0000
-Message-ID: <493675.merged.1772011739@nixpkgs.nixlore.dev>
-In-Reply-To: <493675@nixpkgs.nixlore.dev>
-References: <493675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastgit: 0.0.2 -> 0.0.3
+Date: Wed, 25 Feb 2026 09:31:13 +0000
+Message-ID: <493696.merged.1772011873@nixpkgs.nixlore.dev>
+In-Reply-To: <493696@nixpkgs.nixlore.dev>
+References: <493696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493696
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a05caf0ba061234d9ccff5e238eaf0e083364e1d.
+Merged into master as 56108b6585562caab819b9d7c43ce1bc7cd4f9ca.
