@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: 0.1.9 -> 0.2.1
-Date: Wed, 25 Feb 2026 09:42:49 +0000
-Message-ID: <493946.c3958019918@nixpkgs.nixlore.dev>
-In-Reply-To: <493946@nixpkgs.nixlore.dev>
-References: <493946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: make --diff works with 'dry-activate'
+Date: Wed, 25 Feb 2026 09:42:51 +0000
+Message-ID: <493808.merged.1772012571@nixpkgs.nixlore.dev>
+In-Reply-To: <493808@nixpkgs.nixlore.dev>
+References: <493808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493946#issuecomment-3958019918
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493808
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging-nixos as 7de798ff93b0b413b1f1a5a4b495d7eb38b497dd.
