@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: fix darwin build
-Date: Wed, 25 Feb 2026 22:42:28 +0000
-Message-ID: <489725.r3857387084@nixpkgs.nixlore.dev>
-In-Reply-To: <489725@nixpkgs.nixlore.dev>
-References: <489725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] positron-bin: 2026.01.0-147 -> 2026.02.0-139
+Date: Wed, 25 Feb 2026 22:43:32 +0000
+Message-ID: <489757.merged.1772059412@nixpkgs.nixlore.dev>
+In-Reply-To: <489757@nixpkgs.nixlore.dev>
+References: <489757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489725#pullrequestreview-3857387084
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489757
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as c98577b6e6a3758197a76ea129080b94b88c8d70.
