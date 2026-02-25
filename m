@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3: splices do not compose correctly
-Date: Wed, 25 Feb 2026 18:49:17 +0000
-Message-ID: <476822.c3961292790@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 18:52:45 +0000
+Message-ID: <476822.c3961311461@nixpkgs.nixlore.dev>
 In-Reply-To: <476822@nixpkgs.nixlore.dev>
 References: <476822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476822#issuecomment-3961292790
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476822#issuecomment-3961311461
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rhelmot what you are reporting seems like a slightly different issue, that was supposed to be fixed here:
-
-- https://github.com/NixOS/nixpkgs/pull/482866
-
-Which has reached branch `master` just a day or two ago here:
-
-- https://github.com/NixOS/nixpkgs/pull/488406
-
-For this specific issue, you can follow:
-
-- https://github.com/NixOS/nixpkgs/issues/482970
+No, this is supposed to be exactly this issue. However I get the correct (same as `python3Packages.bcrypt`) `pkgsCross.x86_64-freebsd.buildPackages.python3Packages.bcrypt` on current nixos-unstable.
