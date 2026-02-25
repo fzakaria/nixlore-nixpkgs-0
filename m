@@ -1,32 +1,52 @@
-From: "Yethal" <26117918+Yethal@users.noreply.github.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oci-containers: set Restart to on-failure
-Date: Wed, 25 Feb 2026 02:31:27 +0000
-Message-ID: <493889.patch.599a845a8c50@nixpkgs.nixlore.dev>
-In-Reply-To: <493889@nixpkgs.nixlore.dev>
-References: <493889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mqtt-exporter: 1.9.0 -> 1.11.2
+Date: Wed, 25 Feb 2026 02:31:49 +0000
+Message-ID: <493890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493889/commits/599a845a8c5019c3c1747dff6076b57f3a7d6f95
-X-GitHub-Login: pkoenig10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493890
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f32dc452c8f2b3fc9925daabf9bf576a6174bda5)
----
- nixos/modules/virtualisation/oci-containers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Closes #493580
 
-diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-index aafe54d50729..d7b878884de2 100644
---- a/nixos/modules/virtualisation/oci-containers.nix
-+++ b/nixos/modules/virtualisation/oci-containers.nix
-@@ -536,7 +536,7 @@ let
-         ExecStartPre = [ "${preStartScript}/bin/pre-start" ];
-         TimeoutStartSec = 0;
-         TimeoutStopSec = 120;
--        Restart = "always";
-+        Restart = "on-failure";
-       }
-       // optionalAttrs (cfg.backend == "podman") {
-         Environment = "PODMAN_SYSTEMD_UNIT=%n";
+Update `mqtt-expoter` to version `1.11.2`. This also solves https://github.com/NixOS/nixpkgs/issues/493580
+
+The new upstream version also includes the patch we were applying, so that can be removed.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493890
+base-commit: 78ee442d65c1059239f01482e79d2dd5069248ee
