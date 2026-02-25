@@ -1,26 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.3 -> 1.35.4, vaultwarden.webvault: 2026.1.0+0 -> 2026.1.1+0
-Date: Wed, 25 Feb 2026 02:36:37 +0000
-Message-ID: <493483.rc2850498866@nixpkgs.nixlore.dev>
-In-Reply-To: <493483.rc2850481076@nixpkgs.nixlore.dev>
-References: <493483@nixpkgs.nixlore.dev> <493483.rc2850481076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sphinx-tabs: 3.4.7 -> 3.4.7-unstable-2026-01-24
+Date: Wed, 25 Feb 2026 04:42:44 +0000
+Message-ID: <493406.c3956739142@nixpkgs.nixlore.dev>
+In-Reply-To: <493406@nixpkgs.nixlore.dev>
+References: <493406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493483#discussion_r2850498866
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493406#issuecomment-3956739142
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-> @@ -80,6 +81,13 @@ let
->  
->                wait.until_not(EC.title_contains("Set a strong password"))
->  
-> +              wait.until_not(EC.title_contains("Join organization"))
-> +
-> +              # NOTE: When testing this locally, the extensions must not be installed, otherwise this screen does not appear
+## `nixpkgs-review` result
 
-```suggestion
-              # NOTE: When testing this locally, the Bitwarden browser extension must not be installed, otherwise this screen does not appear
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493406`
+Commit: `0ab28d2981c5c3ca69b55cf3bd2ece02cc4e1020`
+
+---
+### `x86_64-linux`
+
+  :x: 15 packages failed to build:
+
+- beets
+- beets-minimal
+- beets-minimal.dist
+- beets-minimal.doc
+- beets-minimal.man
+- beets.dist
+- beets.doc
+- beets.man
+- python313Packages.sphinx-toolbox
+- python313Packages.sphinx-toolbox.dist
+- python314Packages.sphinx-toolbox
+- python314Packages.sphinx-toolbox.dist
+- rocmPackages.rocm-docs-core
+- rocmPackages.rocm-docs-core.dist
+- supergee
+
+  :white_check_mark: 22 packages built:
+
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+- incus.agent_loader
+- incus.doc
+- python313Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes.dist
+- python313Packages.sphinx-notfound-page
+- python313Packages.sphinx-notfound-page.dist
+- python313Packages.sphinx-notfound-page.doc
+- python313Packages.sphinx-tabs
+- python313Packages.sphinx-tabs.dist
+- python313Packages.sphinx-tabs.doc
+- python314Packages.pallets-sphinx-themes
+- python314Packages.pallets-sphinx-themes.dist
+- python314Packages.sphinx-notfound-page
+- python314Packages.sphinx-notfound-page.dist
+- python314Packages.sphinx-notfound-page.doc
+- python314Packages.sphinx-tabs
+- python314Packages.sphinx-tabs.dist
+- python314Packages.sphinx-tabs.doc
