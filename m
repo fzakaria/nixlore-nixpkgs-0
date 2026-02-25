@@ -1,38 +1,17 @@
-From: "LuckShiba" <luckshiba@protonmail.com>
+From: "pkoenig10" <pkoenig10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dms-shell: 1.4.2 -> 1.4.3
-Date: Wed, 25 Feb 2026 02:28:46 +0000
-Message-ID: <493888.patch.775467335aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <493888@nixpkgs.nixlore.dev>
-References: <493888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/oci-containers: set Restart to on-failure when autoStart is disabled
+Date: Wed, 25 Feb 2026 02:31:26 +0000
+Message-ID: <493889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493888/commits/775467335aaffe51952019826606cdde07ef6116
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493889
+X-GitHub-Login: pkoenig10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dm/dms-shell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/485421 to `release-25.11`.
 
-diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
-index 1b380546267c..b7b73b002086 100644
---- a/pkgs/by-name/dm/dms-shell/package.nix
-+++ b/pkgs/by-name/dm/dms-shell/package.nix
-@@ -28,13 +28,13 @@ buildGoModule (
-   in
-   {
-     pname = "dms-shell";
--    version = "1.4.2";
-+    version = "1.4.3";
- 
-     src = fetchFromGitHub {
-       owner = "AvengeMedia";
-       repo = "DankMaterialShell";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-qPm0HLKFIN8nBiTJwA4Jq5R3KPNoMHBxkpVJ4DQ9PBI=";
-+      hash = "sha256-5T139SdJNObUXrZ5afKUL+e6U8wqRsSX+yzcGKqFAkc=";
-     };
- 
-     sourceRoot = "${finalAttrs.src.name}/core";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493889
+base-commit: a62a9a4db28f50151e07cdc10772b15d541c4d83
