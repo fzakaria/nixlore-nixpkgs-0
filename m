@@ -1,17 +1,31 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hardware.displaylink: fix unknown driver assertion
-Date: Wed, 25 Feb 2026 17:03:42 +0000
-Message-ID: <491981.c3960676518@nixpkgs.nixlore.dev>
-In-Reply-To: <491981@nixpkgs.nixlore.dev>
-References: <491981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
+Date: Wed, 25 Feb 2026 17:30:55 +0000
+Message-ID: <492023.rc2854392822@nixpkgs.nixlore.dev>
+In-Reply-To: <492023.rc2853336533@nixpkgs.nixlore.dev>
+References: <492023@nixpkgs.nixlore.dev> <492023.rc2853336533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981#issuecomment-3960676518
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2854392822
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 I believe the correct fix is to make displaylink use `services.xserver.drivers` instead of bypassing it (see https://github.com/NixOS/nixpkgs/issues/491861#issuecomment-3924789441). However, I don't own a display link device and this issue is blocking people from updating, so I submitted the smallest, most direct fix I could.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -699,6 +699,15 @@ in
+> [...]
+> +        # environment variable changes the flags given to `ffmpeg` improving compatibility.
+> +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
+> +          builtins.readFile (
+> +            pkgs.runCommandLocal "libavformat-major-version" { } ''
+> +              ${cfg.settings.ffmpeg.path}/bin/ffmpeg -version | grep -Po "libavformat\W+\K\d+" > $out
+> +            ''
+> +          )
+> +        );
 
-In terms of adding a separate `extraDriverNames` versus the `ignore` field, I have no preference but I also don't see why one is preferable over the other.
+It is typed as a package, that will be coerced to a string, so this will indeed cause issues like that. 
+
+This is to make sure people actually pass a package, but the rendering will be the outpath as a string.
+
+That also means that `lib.getExe` wouldn't work.
