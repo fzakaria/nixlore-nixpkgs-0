@@ -1,46 +1,35 @@
-From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
+From: "Brandon Chinn" <brandonchinn178@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hooky: init at 1.0.3
-Date: Wed, 25 Feb 2026 04:04:55 +0000
-Message-ID: <493902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add brandonchinn178
+Date: Wed, 25 Feb 2026 04:04:56 +0000
+Message-ID: <493902.patch.ada325a08069@nixpkgs.nixlore.dev>
+In-Reply-To: <493902@nixpkgs.nixlore.dev>
+References: <493902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902/commits/ada325a08069c73cbc1c5a76082f6ff0f7557b3f
 X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493902
-base-commit: 7e0073307c150460875816a92f35f75cc9b8a70f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 07748eb80747..6b87070c7773 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3860,6 +3860,12 @@
+     github = "brancz";
+     githubId = 4546722;
+   };
++  brandonchinn178 = {
++    email = "brandonchinn178@gmail.com";
++    name = "Brandon Chinn";
++    github = "brandonchinn178";
++    githubId = 6827922;
++  };
+   brantes = {
+     name = "Pedro Brantes";
+     email = "contact@brantes.simplelogin.com";
