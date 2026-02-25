@@ -1,31 +1,56 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/documentation.man: use {.note} macro for man-db note
-Date: Wed, 25 Feb 2026 19:29:19 +0000
-Message-ID: <494105.rc2854971656@nixpkgs.nixlore.dev>
-In-Reply-To: <494105.patch.d3e5636b621f@nixpkgs.nixlore.dev>
-References: <494105@nixpkgs.nixlore.dev> <494105.patch.d3e5636b621f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.10.4 -> 0.10.6
+Date: Wed, 25 Feb 2026 19:59:24 +0000
+Message-ID: <494091.c3961687839@nixpkgs.nixlore.dev>
+In-Reply-To: <494091@nixpkgs.nixlore.dev>
+References: <494091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494105#discussion_r2854971656
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494091#issuecomment-3961687839
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -282,8 +282,11 @@ in
-> [...]
->          description = ''
->            Whether to generate the manual page index caches at runtime using
-> -          a systemd service. Note that this is currently only supported by the
-> -          man-db module.
-> +          a systemd service.
-> +
-> +          ::: {.note}
-> +          that this is currently only supported by the man-db module.
+## `nixpkgs-review` result
 
-```suggestion
-          This is currently only supported by the man-db module.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-IMHO that fits better to the blue note box.
+Command: `nixpkgs-review pr 494091 --package uv.tests --package uv`
+Commit: `62c9b381236f09517df52e37c3967f76e2602351`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
