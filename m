@@ -1,19 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad: apply boost 1.89 patch
-Date: Wed, 25 Feb 2026 13:04:37 +0000
-Message-ID: <493813.r3854147536@nixpkgs.nixlore.dev>
-In-Reply-To: <493813@nixpkgs.nixlore.dev>
-References: <493813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.22.1
+Date: Wed, 25 Feb 2026 13:05:26 +0000
+Message-ID: <494003.c3959136313@nixpkgs.nixlore.dev>
+In-Reply-To: <494003@nixpkgs.nixlore.dev>
+References: <494003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493813#pullrequestreview-3854147536
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494003#issuecomment-3959136313
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Definitely fixes the problem for me, thank you! One comment about finishing some of the tidying you've done, but I don't think it's required to merge.
-
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+@daylinmorgan Since this is the next patch release after https://github.com/NixOS/nixpkgs/pull/491665#issuecomment-3921084585 were those issues addressed? I didn't get a chance to test it out yet
