@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shutdown: stop manually saving hwclock
-Date: Wed, 25 Feb 2026 22:08:52 +0000
-Message-ID: <494162.closed.1772057332@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 22:08:53 +0000
+Message-ID: <494162.reopened.1772057333@nixpkgs.nixlore.dev>
 In-Reply-To: <494162@nixpkgs.nixlore.dev>
 References: <494162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
