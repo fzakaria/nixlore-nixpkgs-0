@@ -1,27 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.kiosk-mode: init at 10.0.1
-Date: Wed, 25 Feb 2026 22:02:22 +0000
-Message-ID: <494146.rc2855738034@nixpkgs.nixlore.dev>
-In-Reply-To: <494146.patch.1cd129ecaefd@nixpkgs.nixlore.dev>
-References: <494146@nixpkgs.nixlore.dev> <494146.patch.1cd129ecaefd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutdown: stop manually saving hwclock
+Date: Wed, 25 Feb 2026 22:03:07 +0000
+Message-ID: <494162.r3857245644@nixpkgs.nixlore.dev>
+In-Reply-To: <494162@nixpkgs.nixlore.dev>
+References: <494162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494146#discussion_r2855738034
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494162#pullrequestreview-3857245644
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    repo = "kiosk-mode";
-> +    tag = "v${version}";
-> +    hash = "sha256-y8ck4Y8tmZkUv35n78u+PRc+i6wF6iuhYbQJ7wQPVqE=";
-> +  };
-> +
-> +  pnpmDeps = fetchPnpmDeps {
-> +    inherit pname version src;
-> +    fetcherVersion = 1;
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Use fetcherVersion = 3 for better reproducibility
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
