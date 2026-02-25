@@ -1,15 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape-with-extensions: set pname and version
-Date: Wed, 25 Feb 2026 06:50:02 +0000
-Message-ID: <493332.merged.1772002202@nixpkgs.nixlore.dev>
-In-Reply-To: <493332@nixpkgs.nixlore.dev>
-References: <493332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.clr: add $out/lib to libamdhip64.so's rpath
+Date: Wed, 25 Feb 2026 07:12:27 +0000
+Message-ID: <493411.r3852339578@nixpkgs.nixlore.dev>
+In-Reply-To: <493411@nixpkgs.nixlore.dev>
+References: <493411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493332
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493411#pullrequestreview-3852339578
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 914d0a5e25adb39c6a0d07c662a34e617857fedf.
+Approved.
+
+Sounds good to me
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
