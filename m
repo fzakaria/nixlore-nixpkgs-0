@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heaptrack: fix build with CMake 4 and Boost 1.89
-Date: Wed, 25 Feb 2026 00:16:19 +0000
-Message-ID: <493847.merged.1771978579@nixpkgs.nixlore.dev>
-In-Reply-To: <493847@nixpkgs.nixlore.dev>
-References: <493847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 147.0.4-1 -> 148.0-1
+Date: Wed, 25 Feb 2026 00:19:29 +0000
+Message-ID: <493791.merged.1771978769@nixpkgs.nixlore.dev>
+In-Reply-To: <493791@nixpkgs.nixlore.dev>
+References: <493791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493791
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9c641b2b7f593f940502073515d82414c842a87.
+Merged into master as 633c23ed32d4f5bee9166354a8dbd9e1bc5b3d4c.
