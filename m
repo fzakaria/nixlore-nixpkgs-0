@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-discord: rewrite using yarn{Config,Build}Hooks
-Date: Wed, 25 Feb 2026 18:42:36 +0000
-Message-ID: <493048.c3961253649@nixpkgs.nixlore.dev>
-In-Reply-To: <493048@nixpkgs.nixlore.dev>
-References: <493048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuinfo: 0-unstable-2026-01-30 -> 0-unstable-2026-02-18
+Date: Wed, 25 Feb 2026 19:04:32 +0000
+Message-ID: <492879.merged.1772046272@nixpkgs.nixlore.dev>
+In-Reply-To: <492879@nixpkgs.nixlore.dev>
+References: <492879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493048#issuecomment-3961253649
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492879
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last force push only deleted `pin.json` file which I forgot to remove earlier.
+Merged into master as 2eaecab8db722516bd317a524ffb630aedc6b39d.
