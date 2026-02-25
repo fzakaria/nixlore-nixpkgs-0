@@ -1,17 +1,29 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hardware.displaylink: fix unknown driver assertion
-Date: Wed, 25 Feb 2026 16:47:32 +0000
-Message-ID: <491981.r3855478729@nixpkgs.nixlore.dev>
-In-Reply-To: <491981@nixpkgs.nixlore.dev>
-References: <491981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
+Date: Wed, 25 Feb 2026 16:56:28 +0000
+Message-ID: <492023.rc2854220607@nixpkgs.nixlore.dev>
+In-Reply-To: <492023.rc2853336533@nixpkgs.nixlore.dev>
+References: <492023@nixpkgs.nixlore.dev> <492023.rc2853336533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981#pullrequestreview-3855478729
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2854220607
+X-GitHub-Login: bakhtiyarneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like with the proposed implementation, we define a (rather) complicated attribute set just to make it _not_ appear in the config.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -699,6 +699,15 @@ in
+> [...]
+> +        # environment variable changes the flags given to `ffmpeg` improving compatibility.
+> +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
+> +          builtins.readFile (
+> +            pkgs.runCommandLocal "libavformat-major-version" { } ''
+> +              ${cfg.settings.ffmpeg.path}/bin/ffmpeg -version | grep -Po "libavformat\W+\K\d+" > $out
+> +            ''
+> +          )
+> +        );
 
-How about we add a `services.xserver.extraDriverNames` and fix the assertion instead?
+Now that I think about it, it's not correct to use `ffmpeg.path`, because it could be a string, not a package, so it's not hermetic. Any ideas on how to fix this? 
+
+I guess I don't understand why it's not typed as a package in the first place. Do you know?
