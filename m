@@ -1,65 +1,48 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "Crocmagnon" <Crocmagnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-anymail: align dependencies with upstream, add optional dependencies that have extra dependencies
-Date: Wed, 25 Feb 2026 13:50:25 +0000
-Message-ID: <494032.c3959385861@nixpkgs.nixlore.dev>
-In-Reply-To: <494032@nixpkgs.nixlore.dev>
-References: <494032@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/services.lasuite-meet.caddy
+Date: Wed, 25 Feb 2026 13:51:52 +0000
+Message-ID: <494036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494032#issuecomment-3959385861
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494036
+X-GitHub-Login: Crocmagnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 494032`
-Commit: [`44415c9443a95563169ab4cbef2dbd728da23d41`](https://github.com/NixOS/nixpkgs/commit/44415c9443a95563169ab4cbef2dbd728da23d41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44415c9443a95563169ab4cbef2dbd728da23d41..pull/494032/head))
-Merge: [`caa820a34b3c7e831066f7bfa3233645004cc825`](https://github.com/NixOS/nixpkgs/commit/caa820a34b3c7e831066f7bfa3233645004cc825)
+### Describe the proposed module
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22399500839
+Add caddy config to the existing lasuite-meet module.
 
----
-### `x86_64-linux`
+### Additional context
 
-  :x: 1 package failed to build:
+There is already an nginx config.
 
-- glitchtip
+### Notify maintainers
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.django-anymail
-- python313Packages.django-anymail.dist
-- python314Packages.django-anymail
-- python314Packages.django-anymail.dist
+@soyouzpanda
 
 ---
-### `aarch64-linux`
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- glitchtip
 
-  :white_check_mark: 4 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- python313Packages.django-anymail
-- python313Packages.django-anymail.dist
-- python314Packages.django-anymail
-- python314Packages.django-anymail.dist
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- glitchtip
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.django-anymail
-- python313Packages.django-anymail.dist
-- python314Packages.django-anymail
-- python314Packages.django-anymail.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/494036
