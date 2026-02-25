@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jpalharini" <jpalharini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.23.0 -> 0.24.2
-Date: Wed, 25 Feb 2026 16:17:47 +0000
-Message-ID: <494063.merged.1772036267@nixpkgs.nixlore.dev>
-In-Reply-To: <494063@nixpkgs.nixlore.dev>
-References: <494063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimme-aws-creds: pin okta version
+Date: Wed, 25 Feb 2026 16:23:41 +0000
+Message-ID: <494062.c3960445908@nixpkgs.nixlore.dev>
+In-Reply-To: <494062@nixpkgs.nixlore.dev>
+References: <494062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494063
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494062#issuecomment-3960445908
+X-GitHub-Login: jpalharini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba0cf96ddcec5913dfd14458a9a83e174b0848f4.
+@jbgosselin can I get your eyes on this, please?
