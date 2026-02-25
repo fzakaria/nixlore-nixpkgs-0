@@ -1,22 +1,15 @@
-From: "ItsAzM8" <ItsAzM8@users.noreply.github.com>
+From: "tim-goto" <tim-goto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fixed nv-fabricmanager Build Phases
-Date: Wed, 25 Feb 2026 00:49:37 +0000
-Message-ID: <487858.rc2850246024@nixpkgs.nixlore.dev>
-In-Reply-To: <487858.rc2836370900@nixpkgs.nixlore.dev>
-References: <487858@nixpkgs.nixlore.dev> <487858.rc2836370900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.78.10 -> 2.98.0
+Date: Wed, 25 Feb 2026 09:18:16 +0000
+Message-ID: <487665.c3957879042@nixpkgs.nixlore.dev>
+In-Reply-To: <487665@nixpkgs.nixlore.dev>
+References: <487665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487858#discussion_r2850246024
-X-GitHub-Login: ItsAzM8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487665#issuecomment-3957879042
+X-GitHub-Login: tim-goto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-> @@ -31,6 +33,8 @@ stdenv.mkDerivation rec {
->      inherit sha256;
->    };
->  
-> +  nativeInstallCheckInputs = versionCheckHook;
-
-You're absolutely right. Will get on this soon.
+Thanks for the PR! They already released `2.92.0` as well if you don't mind updating again.
