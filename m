@@ -1,15 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-init: extend PATH with config instead of overriding
-Date: Wed, 25 Feb 2026 01:59:25 +0000
-Message-ID: <491409.c3956231376@nixpkgs.nixlore.dev>
-In-Reply-To: <491409@nixpkgs.nixlore.dev>
-References: <491409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: facilitate using mainProgram on darwin
+Date: Wed, 25 Feb 2026 06:20:25 +0000
+Message-ID: <491451.c3957107633@nixpkgs.nixlore.dev>
+In-Reply-To: <491451@nixpkgs.nixlore.dev>
+References: <491451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491409#issuecomment-3956231376
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491451#issuecomment-3957107633
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur doesn't this issue imply that things are going to break when we remove the patch that causes generators to get the manager's environment? Isn't that patch the only reason this PR fixes the issue correctly?
+> @drupol @rebmit updated with the latest feedback, confirmed it runs on my aarch64-darwin system
+
+Tested on aarch64-darwin, but not sure why a shell wrapper is being used.
+
+```
+❯ file ./result/bin/zotero
+./result/bin/zotero: a  /nix/store/vlfjhc9730i65q1xhzf51kzh58s9kxnp-bash-5.3p9/bin/bash -e script text executable, ASCII text
+```
