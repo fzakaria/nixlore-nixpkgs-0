@@ -1,27 +1,19 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ceres-solver: 2.1.0 -> 2.2.0, python3Packages.opensfm: update, cleanup
-Date: Wed, 25 Feb 2026 16:18:57 +0000
-Message-ID: <489592.rc2854012871@nixpkgs.nixlore.dev>
-In-Reply-To: <489592.patch.2ea79917df87@nixpkgs.nixlore.dev>
-References: <489592@nixpkgs.nixlore.dev> <489592.patch.2ea79917df87@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 16:19:07 +0000
+Message-ID: <489592.r3855213450@nixpkgs.nixlore.dev>
+In-Reply-To: <489592@nixpkgs.nixlore.dev>
+References: <489592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489592#discussion_r2854012871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489592#pullrequestreview-3855213450
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-> @@ -69,82 +57,92 @@ buildPythonPackage rec {
-> [...]
-> +  ++ lib.optionals (pythonAtLeast "3.14") [
-> +    # Fragile ref count assertion; fails with Python 3.14+
-> +    "test_shot_view_ref_count"
-> +  ]
->    ++ lib.optionals stdenv.hostPlatform.isDarwin [
->      "test_reconstruction_incremental"
->      "test_reconstruction_triangulation"
->    ];
+Changes requested.
 
-can you try remove these two line first, i will nixpkgs-review-gha with darwin machine
+opensfm is not friendlly to distro package manager, these vendored patches won't be acceptted by upstream, and make it hard to further upgrade opensfm later. 
+
+The best practice is to contribute to opensfm to be compatible with both system pybind11/glog/gtest and vendored one. However, this is beyond the work of both upstream and we distro maintainer.
