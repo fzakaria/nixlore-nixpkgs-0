@@ -1,15 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild-ng: rework env handling in process.run_wrapper
-Date: Wed, 25 Feb 2026 14:09:55 +0000
-Message-ID: <493085.merged.1772028595@nixpkgs.nixlore.dev>
-In-Reply-To: <493085@nixpkgs.nixlore.dev>
-References: <493085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.77.0 -> 1.78.0
+Date: Wed, 25 Feb 2026 14:12:41 +0000
+Message-ID: <493204.c3959527678@nixpkgs.nixlore.dev>
+In-Reply-To: <493204@nixpkgs.nixlore.dev>
+References: <493204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493085
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493204#issuecomment-3959527678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 8b362090f99cc5a25705aac6c5819e22c20c70fe.
+@daspk04 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: daspk04 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
