@@ -1,15 +1,17 @@
-From: "jgresty" <jgresty@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] boost 1.89 update build failures
-Date: Wed, 25 Feb 2026 05:44:48 +0000
-Message-ID: <485826.c3956993602@nixpkgs.nixlore.dev>
-In-Reply-To: <485826@nixpkgs.nixlore.dev>
-References: <485826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: fix missing email-builder
+Date: Wed, 25 Feb 2026 09:04:35 +0000
+Message-ID: <485939.c3957809869@nixpkgs.nixlore.dev>
+In-Reply-To: <485939@nixpkgs.nixlore.dev>
+References: <485939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-3956993602
-X-GitHub-Login: jgresty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485939#issuecomment-3957809869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ncmpcpp` has added support upstream (https://github.com/ncmpcpp/ncmpcpp/pull/636) however has not made a release with this commit
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6464
