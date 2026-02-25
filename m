@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 61.1 -> 62.0
-Date: Wed, 25 Feb 2026 16:22:05 +0000
-Message-ID: <491902.c3960436613@nixpkgs.nixlore.dev>
-In-Reply-To: <491902@nixpkgs.nixlore.dev>
-References: <491902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware.displaylink: fix unknown driver assertion
+Date: Wed, 25 Feb 2026 16:47:32 +0000
+Message-ID: <491981.r3855478729@nixpkgs.nixlore.dev>
+In-Reply-To: <491981@nixpkgs.nixlore.dev>
+References: <491981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491902#issuecomment-3960436613
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981#pullrequestreview-3855478729
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Looks like with the proposed implementation, we define a (rather) complicated attribute set just to make it _not_ appear in the config.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6467
+How about we add a `services.xserver.extraDriverNames` and fix the assertion instead?
