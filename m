@@ -1,67 +1,55 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "Julien Moutinho" <julm@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/61] doc/neovim: more details on how to configure providers
-Date: Wed, 25 Feb 2026 15:28:52 +0000
-Message-ID: <494069.patch.6d49e8dff014@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/61] riseup-vpn: workaround build failures
+Date: Wed, 25 Feb 2026 15:28:53 +0000
+Message-ID: <494069.patch.3c9627c22d33@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/6d49e8dff01410a400e6482fa6a36fd803750a5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/3c9627c22d33be10488828c8c26369388b8e6e1b
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see `:help provider` in neovim.
-
-Precised what language to use in customRc
+Fixes https://github.com/NixOS/nixpkgs/issues/493601
 ---
- doc/languages-frameworks/neovim.section.md | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/bitmask-vpn/default.nix     | 13 +++++++++++++
+ pkgs/tools/networking/bitmask-vpn/fix_paths.patch |  2 +-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
-index a73997c761d1..6834819c3c40 100644
---- a/doc/languages-frameworks/neovim.section.md
-+++ b/doc/languages-frameworks/neovim.section.md
-@@ -20,9 +20,12 @@ You can configure the former via:
+diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
+index 4242ac59a666..c2155696a775 100644
+--- a/pkgs/tools/networking/bitmask-vpn/default.nix
++++ b/pkgs/tools/networking/bitmask-vpn/default.nix
+@@ -125,6 +125,19 @@ buildGoModule rec {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
  
- ```nix
- neovim.override {
-+  withPython3 = true; # see `:h g:python3_host_prog`
-+  withNodeJs = false;
-+  withRuby = false;
-   configure = {
-     customRC = ''
--      # here your custom configuration goes!
-+      # here your custom viml configuration goes!
-     '';
-     packages.myVimPackage = with pkgs.vimPlugins; {
-       # See examples below on how to use custom packages.
-@@ -44,7 +47,7 @@ neovim-qt.override {
-   neovim = neovim.override {
-     configure = {
-       customRC = ''
--        # your custom configuration
-+        # your custom viml configuration
-       '';
-     };
-   };
-@@ -61,6 +64,8 @@ For instance, `sqlite-lua` needs `g:sqlite_clib_path` to be set to work. Nixpkgs
- - `wrapRc`: Nix, not being able to write in your `$HOME`, loads the
-   generated Neovim configuration via the `$VIMINIT` environment variable, i.e. : `export VIMINIT='lua dofile("/nix/store/…-init.lua")'`. This has side effects like preventing Neovim from sourcing your `init.lua` in `$XDG_CONFIG_HOME/nvim` (see bullet 7 of [`:help startup`](https://neovim.io/doc/user/starting.html#startup) in Neovim). Disable it if you want to generate your own wrapper. You can still reuse the generated vimscript init code via `neovim.passthru.initRc`.
- - `plugins`: A list of plugins to add to the wrapper.
-+- `withPython3`, `withNodeJs`, `withRuby` control when to enable neovim
-+  providers (see `:h provider`).
++  # Workaround qmake looking for lrelease in wrong package
++  # Issue: https://github.com/NixOS/nixpkgs/issues/214765
++  qmakeFlags = [
++    "QT_TOOL.lrelease.binary=${lib.getDev qttools}/bin/lrelease"
++  ];
++
++  preConfigure = ''
++    # Workaround QMAKE being set by qtbase-setup-hook.sh
++    # https://github.com/NixOS/nixpkgs/blob/f6ca41c08b059c0836d6868a4e43be346d8e2a7c/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh#L19
++    # to @qttools@/bin/qmake, which does not exist.
++    unset QMAKE
++  '';
++
+   # FIXME: building on Darwin currently fails
+   # due to missing debug symbols for Qt,
+   # this should be fixable once darwin.apple_sdk >= 10.13
+diff --git a/pkgs/tools/networking/bitmask-vpn/fix_paths.patch b/pkgs/tools/networking/bitmask-vpn/fix_paths.patch
+index afc444952fbb..87efa3fbaf51 100644
+--- a/pkgs/tools/networking/bitmask-vpn/fix_paths.patch
++++ b/pkgs/tools/networking/bitmask-vpn/fix_paths.patch
+@@ -10,4 +10,4 @@ index a858a81..ac43f52 100755
+ +    sed -i 's|@qtbase@/bin/lrelease|@qttools@/bin/lrelease|g' $QTBUILD/Makefile
+  }
  
- ```
- wrapNeovimUnstable neovim-unwrapped {
-@@ -85,6 +90,9 @@ wrapNeovimUnstable neovim-unwrapped {
-     (nvim-treesitter.withPlugins (p: [ p.nix p.python ]))
-     hex-nvim
-   ];
-+  withPython3 = true;
-+  withNodeJs = false;
-+  withRuby = false;
- }
- ```
- 
+- function renameOutput {
+\ No newline at end of file
++ function renameOutput {
