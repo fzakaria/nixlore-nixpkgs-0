@@ -1,15 +1,15 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "MarsIronPI" <MarsIronPI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ascii-chess: init at 1.2
-Date: Sun, 22 Feb 2026 10:39:01 +0000
-Message-ID: <477932.c3940680879@nixpkgs.nixlore.dev>
-In-Reply-To: <477932@nixpkgs.nixlore.dev>
-References: <477932@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: taisei
+Date: Wed, 25 Feb 2026 15:16:33 +0000
+Message-ID: <477573.c3960011208@nixpkgs.nixlore.dev>
+In-Reply-To: <477573@nixpkgs.nixlore.dev>
+References: <477573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477932#issuecomment-3940680879
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477573#issuecomment-3960011208
+X-GitHub-Login: MarsIronPI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Currently, I have no problem maintaining a large set of packages if that means a richer nixpkgs repository. However, I want this to be mutually beneficial, and with PRs like https://github.com/NixOS/nixpkgs/pull/446749 stuck in limbo, it feels like others don’t care.
+The PR is merged and [Hydra successfully builds Taisei](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.taisei.x86_64-linux).  Would #464870 be eligible for backporting to 25.11, or is it too big a change for stable?
