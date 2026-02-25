@@ -1,48 +1,30 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "octvs" <octvs@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lf: include icon files in the derivation
-Date: Wed, 25 Feb 2026 11:19:28 +0000
-Message-ID: <493991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lf: include icon files in the derivation
+Date: Wed, 25 Feb 2026 11:19:29 +0000
+Message-ID: <493991.patch.27c99e0c1911@nixpkgs.nixlore.dev>
+In-Reply-To: <493991@nixpkgs.nixlore.dev>
+References: <493991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493991/commits/27c99e0c1911fdadc0dccd3b6fbb77e4148b9b20
 X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_Accidentally closed #493327, here it is again._
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] ~[NixOS tests] in [nixos/tests].~
-  - [x] ~[Package tests] at `passthru.tests`.~
-  - [x] ~Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] ~Package update: when the change is major or breaking.~
-- NixOS Release Notes
-  - [x] ~Module addition: when adding a new NixOS module.~
-  - [x] ~Module update: when the change is significant.~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493991
-base-commit: 154d55d78649878684bc797cec119e66cceed8b5
+ pkgs/by-name/lf/lf/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/lf/lf/package.nix b/pkgs/by-name/lf/lf/package.nix
+index 1af0eb5e8f25..1387fbf8db4d 100644
+--- a/pkgs/by-name/lf/lf/package.nix
++++ b/pkgs/by-name/lf/lf/package.nix
+@@ -34,6 +34,7 @@ buildGoModule (finalAttrs: {
+ 
+   postInstall = ''
+     install -D --mode=444 lf.desktop $out/share/applications/lf.desktop
++    install -D --mode=444 -t $out/etc/ etc/icons.example etc/icons_colored.example
+     installManPage lf.1
+     installShellCompletion etc/lf.{bash,zsh,fish}
+   '';
