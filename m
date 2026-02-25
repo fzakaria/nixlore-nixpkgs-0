@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad
-Date: Wed, 25 Feb 2026 12:29:56 +0000
-Message-ID: <493801.c3958943918@nixpkgs.nixlore.dev>
-In-Reply-To: <493801@nixpkgs.nixlore.dev>
-References: <493801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.5 -> 2.32.6
+Date: Wed, 25 Feb 2026 12:29:58 +0000
+Message-ID: <493995.r3853958709@nixpkgs.nixlore.dev>
+In-Reply-To: <493995@nixpkgs.nixlore.dev>
+References: <493995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493801#issuecomment-3958943918
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493995#pullrequestreview-3853958709
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suspect this is fixed by #493813.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
