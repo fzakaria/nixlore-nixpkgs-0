@@ -1,73 +1,48 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs: remove AnchorJS dependency
-Date: Wed, 25 Feb 2026 20:54:55 +0000
-Message-ID: <494150.c3962013066@nixpkgs.nixlore.dev>
-In-Reply-To: <494150@nixpkgs.nixlore.dev>
-References: <494150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sd: 1.0.0 -> 1.1.0
+Date: Wed, 25 Feb 2026 21:01:59 +0000
+Message-ID: <494152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494150#issuecomment-3962013066
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494152
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/chmln/sd/releases/tag/v1.1.0
+Diff: https://github.com/chmln/sd/compare/v1.0.0...v1.1.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 494150`
-Commit: [`903ab863e37a49acba80dce7c3789c69a3f20b08`](https://github.com/NixOS/nixpkgs/commit/903ab863e37a49acba80dce7c3789c69a3f20b08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/903ab863e37a49acba80dce7c3789c69a3f20b08..pull/494150/head))
-Merge: [`7da72ffc2b13e44a41a1322e4c2e093ac9b6b65f`](https://github.com/NixOS/nixpkgs/commit/7da72ffc2b13e44a41a1322e4c2e093ac9b6b65f)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/22415309467
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- nixos-render-docs
-- nixos-render-docs.dist
-- nixpkgs-manual
-- tests.nixosOptionsDoc.commonMark
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- nixos-render-docs
-- nixos-render-docs.dist
-- nixpkgs-manual
-- tests.nixosOptionsDoc.commonMark
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- nixos-render-docs
-- nixos-render-docs.dist
-- nixpkgs-manual
-- tests.nixosOptionsDoc.commonMark
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- nixos-render-docs
-- nixos-render-docs.dist
-- nixpkgs-manual
-- tests.nixosOptionsDoc.commonMark
+GitHub: https://github.com/NixOS/nixpkgs/pull/494152
+base-commit: 51b1a06c971d633d6b77c3e894f8deaadddd5cfb
