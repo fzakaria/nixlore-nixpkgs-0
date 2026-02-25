@@ -2,14 +2,14 @@ From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_tree-sitter_0.25.10_=E2=86=92_0.26.3?=
 Date: Wed, 25 Feb 2026 09:43:59 +0000
-Message-ID: <485554.c3958026890@nixpkgs.nixlore.dev>
+Message-ID: <485554.closed.1772012639@nixpkgs.nixlore.dev>
 In-Reply-To: <485554@nixpkgs.nixlore.dev>
 References: <485554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485554#issuecomment-3958026890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485554
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completed
+Closed.
