@@ -1,17 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lidarr: build from source
-Date: Wed, 25 Feb 2026 12:36:22 +0000
-Message-ID: <492299.r3853991301@nixpkgs.nixlore.dev>
-In-Reply-To: <492299@nixpkgs.nixlore.dev>
-References: <492299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ci/eval,release}: migrate supported systems to `top-level`
+Date: Wed, 25 Feb 2026 14:36:17 +0000
+Message-ID: <492103.rc2853422084@nixpkgs.nixlore.dev>
+In-Reply-To: <492103.rc2838448642@nixpkgs.nixlore.dev>
+References: <492103@nixpkgs.nixlore.dev> <492103.rc2838448642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492299#pullrequestreview-3853991301
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492103#discussion_r2853422084
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -139,14 +136,36 @@ jobs:
+> [...]
+> +
+> +      - name: Load supported systems
+> +        id: systems
+> +        # We need to use jq here to ensure the output is one line.
+> +        run: |
+> +          jq -r '"systems=\(@json)"' \
+> +            trusted/pkgs/top-level/release-supported-systems.json \
+> +            >> "$GITHUB_OUTPUT"
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+I believe I have done this correctly now, and hopefully once this is merged and backported, pre‐merge CI on the follow‐up will succeed on a re‐run.
