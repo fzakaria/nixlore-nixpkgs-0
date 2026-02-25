@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 3.1.1 -> 3.1.3
-Date: Wed, 25 Feb 2026 00:04:52 +0000
-Message-ID: <493448.r3851143047@nixpkgs.nixlore.dev>
-In-Reply-To: <493448@nixpkgs.nixlore.dev>
-References: <493448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jjk.jjk: 0.8.2 -> 0.9.0
+Date: Wed, 25 Feb 2026 00:06:56 +0000
+Message-ID: <493514.merged.1771978016@nixpkgs.nixlore.dev>
+In-Reply-To: <493514@nixpkgs.nixlore.dev>
+References: <493514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493448#pullrequestreview-3851143047
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493514
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The build is also [hanging](https://github.com/gepbird/nixpkgs-review-gha/actions/runs/22374198425/job/64760486927) for me on GHA. If it works on regular darwin machines and hopefully Hydra, then it's not *too* bad.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 72374bd5694a47135bb1356b4bd54c713172ff2d.
