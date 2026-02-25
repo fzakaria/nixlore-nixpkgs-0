@@ -1,23 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpxsee: 15.10 -> 15.11
-Date: Wed, 25 Feb 2026 10:43:34 +0000
-Message-ID: <493859.rc2852250492@nixpkgs.nixlore.dev>
-In-Reply-To: <493859.rc2851860348@nixpkgs.nixlore.dev>
-References: <493859@nixpkgs.nixlore.dev> <493859.rc2851860348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vips: fix cross compilation on riscv
+Date: Wed, 25 Feb 2026 10:46:57 +0000
+Message-ID: <493985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493859#discussion_r2852250492
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
-> @@ -38,10 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
->      qtWrapperArgs+=(''${gappsWrapperArgs[@]})
->    '';
->  
-> -  preConfigure = ''
-> -    lrelease gpxsee.pro
+Bot-based backport to `release-25.11`, triggered by a label in #490363.
 
-That command fails, even on master.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493985
+base-commit: a8f149f603076946f259f4d03087fc1ec58bf81e
