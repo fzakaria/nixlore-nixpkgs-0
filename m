@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-release: 0.25.22 -> 1.1.1
-Date: Wed, 25 Feb 2026 12:15:49 +0000
-Message-ID: <494000.patch.60c5b98bdf44@nixpkgs.nixlore.dev>
-In-Reply-To: <494000@nixpkgs.nixlore.dev>
-References: <494000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.22.0 -> 0.22.1
+Date: Wed, 25 Feb 2026 12:17:24 +0000
+Message-ID: <493998.c3958875936@nixpkgs.nixlore.dev>
+In-Reply-To: <493998@nixpkgs.nixlore.dev>
+References: <493998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494000/commits/60c5b98bdf44449bcf7e577bcd0d59d4c4349d5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493998#issuecomment-3958875936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-release/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@JarvisCraft wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-release/package.nix b/pkgs/by-name/ca/cargo-release/package.nix
-index e2e677dbf97a..6fa1d7602c82 100644
---- a/pkgs/by-name/ca/cargo-release/package.nix
-+++ b/pkgs/by-name/ca/cargo-release/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-release";
--  version = "0.25.22";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "cargo-release";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NFI7UIHbo1xcH+pXim3ar8hvkn2EdIFpI2rpsivhVHg=";
-+    hash = "sha256-+whbVQs2zaPrckR8CZYS35DHqCOv/B/4bv+fffu+onw=";
-   };
- 
--  cargoHash = "sha256-RJfg11FyecDKFIsXx5c3R/qC5c81N3WYjd2pU4sw/ng=";
-+  cargoHash = "sha256-jqs1b6edoR1OgileF0T9LNw1QtxALn3Nz+QUF3R8epg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
