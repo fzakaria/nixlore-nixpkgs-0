@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywal16: 3.8.13 -> 3.8.14
-Date: Wed, 25 Feb 2026 22:28:05 +0000
-Message-ID: <493494.merged.1772058485@nixpkgs.nixlore.dev>
-In-Reply-To: <493494@nixpkgs.nixlore.dev>
-References: <493494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxlr-utility: 1.2.3 -> 1.2.4
+Date: Wed, 25 Feb 2026 22:29:03 +0000
+Message-ID: <493498.merged.1772058543@nixpkgs.nixlore.dev>
+In-Reply-To: <493498@nixpkgs.nixlore.dev>
+References: <493498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493498
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88ee5eb5a1feba6b50b3c2b636a5dd86ac57125d.
+Merged into master as 2a6e44741628b139bc6ce61b3669ab9a31ef6dd0.
