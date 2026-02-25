@@ -1,17 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gpytorch: fix build
-Date: Wed, 25 Feb 2026 16:01:34 +0000
-Message-ID: <493846.r3855215753@nixpkgs.nixlore.dev>
-In-Reply-To: <493846@nixpkgs.nixlore.dev>
-References: <493846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucio: 39.3.0 -> 39.3.1
+Date: Wed, 25 Feb 2026 16:05:30 +0000
+Message-ID: <494022.merged.1772035530@nixpkgs.nixlore.dev>
+In-Reply-To: <494022@nixpkgs.nixlore.dev>
+References: <494022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493846#pullrequestreview-3855215753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494022
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Merged into master as d2a7c8407a67122bb5dd821b00fd29347b3151bf.
