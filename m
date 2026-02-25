@@ -1,55 +1,42 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/61] appium-inspector: 2026.1.3 -> 2026.2.1
-Date: Wed, 25 Feb 2026 15:28:57 +0000
-Message-ID: <494069.patch.f83fc9b90414@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/61] yggdrasil: 0.5.12 -> 0.5.13
+Date: Wed, 25 Feb 2026 15:28:58 +0000
+Message-ID: <494069.patch.bbbc9cf0bb6e@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/f83fc9b90414bacb09943819276e499a6390e798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/bbbc9cf0bb6eebdb4af96b29fe9859604deb3bfc
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/appium-inspector/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
-index 14b4a78fc1de..16cc3002081a 100644
---- a/pkgs/by-name/ap/appium-inspector/package.nix
-+++ b/pkgs/by-name/ap/appium-inspector/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildNpmPackage,
-   copyDesktopItems,
--  electron_39,
-+  electron_40,
-   fetchFromGitHub,
-   makeDesktopItem,
-   makeWrapper,
-@@ -10,8 +10,8 @@
- }:
+diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
+index 13eed9ff34e1..049afee9bb99 100644
+--- a/pkgs/by-name/yg/yggdrasil/package.nix
++++ b/pkgs/by-name/yg/yggdrasil/package.nix
+@@ -7,16 +7,16 @@
  
- let
--  electron = electron_39;
--  version = "2026.1.3";
-+  electron = electron_40;
-+  version = "2026.2.1";
- in
+ buildGoModule (finalAttrs: {
+   pname = "yggdrasil";
+-  version = "0.5.12";
++  version = "0.5.13";
  
- buildNpmPackage {
-@@ -22,10 +22,10 @@ buildNpmPackage {
-     owner = "appium";
-     repo = "appium-inspector";
-     tag = "v${version}";
--    hash = "sha256-9WhSQq3is2qucL1cGQIYPuLM9VkCFIWq2XVU2QioRMo=";
-+    hash = "sha256-89u8MifBPh5AwaMFp+aGSzsiwp75Skca/t6OyDSzrGo=";
+   src = fetchFromGitHub {
+     owner = "yggdrasil-network";
+     repo = "yggdrasil-go";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-NlNQnYmK//p35pj2MInD6RVsajM/bGDhOuzOZZYoWRw=";
++    hash = "sha256-L4eNrytAklblRrAQPf4zzgvrtHaZWmpTMcOLwkKMPCc=";
    };
  
--  npmDepsHash = "sha256-2DNUTvZ6yFL9U8JKw4ZFR81a6Mv9rPXtRu/v/Il/Rhw=";
-+  npmDepsHash = "sha256-mwNn7TllWCtr4sif9Wc3FDtK2Icu72/iI+IllhBswHQ=";
-   npmFlags = [ "--ignore-scripts" ];
+-  vendorHash = "sha256-xZpUWIR3xTjhhNSwPoHx7GLUgcZJrWfF0FMExlluBmg=";
++  vendorHash = "sha256-z09K/ZDw9mM7lfqeyZzi0WRSedzgKED0Sywf1kJXlDk=";
  
-   nativeBuildInputs = [
+   subPackages = [
+     "cmd/genkeys"
