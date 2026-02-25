@@ -1,48 +1,117 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci: get supported systems from the target branch
-Date: Wed, 25 Feb 2026 12:04:44 +0000
-Message-ID: <493997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: get supported systems from the target branch
+Date: Wed, 25 Feb 2026 12:04:45 +0000
+Message-ID: <493997.patch.fcb9bf6c0593@nixpkgs.nixlore.dev>
+In-Reply-To: <493997@nixpkgs.nixlore.dev>
+References: <493997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493997/commits/fcb9bf6c05936a18958d89010b8cad0273d11936
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/492103, https://github.com/NixOS/nixpkgs/pull/492160.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493997
-base-commit: c07200849902a7fd6d4c3ea0f02c2d9629bc1bd3
+ .github/workflows/merge-group.yml    | 19 +++++++++++++------
+ ci/github-script/prepare.js          |  4 +++-
+ ci/github-script/supportedSystems.js | 10 ++++++++++
+ ci/supportedSystems.json             |  6 ------
+ 4 files changed, 26 insertions(+), 13 deletions(-)
+ create mode 100644 ci/github-script/supportedSystems.js
+ delete mode 100644 ci/supportedSystems.json
+
+diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+index 0c5291a9b725..cfe1f7b391a4 100644
+--- a/.github/workflows/merge-group.yml
++++ b/.github/workflows/merge-group.yml
+@@ -29,7 +29,7 @@ jobs:
+         with:
+           persist-credentials: false
+           sparse-checkout: |
+-            ci/supportedSystems.json
++            ci/github-script/supportedSystems.js
+ 
+       - id: prepare
+         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+@@ -39,6 +39,8 @@ jobs:
+         with:
+           script: |
+             const { classify } = require('./ci/supportedBranches.js')
++            const supportedSystems = require('./ci/github-script/supportedSystems.js')
++
+             const baseBranch = (
+               context.payload.merge_group?.base_ref ??
+               context.payload.pull_request.base.ref
+@@ -47,11 +49,16 @@ jobs:
+             core.setOutput('base', baseClassification)
+             core.info('base classification:', baseClassification)
+ 
+-            core.setOutput('mergedSha', context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA)
+-            core.info(`mergedSha: ${context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA}`)
+-            core.setOutput('targetSha', context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA)
+-            core.info(`targetSha: ${context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA}`)
+-            core.setOutput('systems', require('./ci/supportedSystems.json'))
++            const mergedSha = context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA
++            core.setOutput('mergedSha', mergedSha)
++            core.info(`mergedSha: ${mergedSha}`)
++
++            const targetSha = context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA
++            core.setOutput('targetSha', targetSha)
++            core.info(`targetSha: ${targetSha}`)
++
++            const systems = await supportedSystems({ github, context, targetSha })
++            core.setOutput('systems', systems)
+ 
+   check:
+     name: Check
+diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+index 005626c43ab5..dfe2d93f3d69 100644
+--- a/ci/github-script/prepare.js
++++ b/ci/github-script/prepare.js
+@@ -1,6 +1,7 @@
+ const { classify } = require('../supportedBranches.js')
+ const { postReview, dismissReviews } = require('./reviews.js')
+ const reviewKey = 'prepare'
++const supportedSystems = require('./supportedSystems.js')
+ 
+ module.exports = async ({ github, context, core, dry }) => {
+   const pull_number = context.payload.pull_request.number
+@@ -209,7 +210,8 @@ module.exports = async ({ github, context, core, dry }) => {
+     core.setOutput('mergedSha', mergedSha)
+     core.setOutput('targetSha', targetSha)
+ 
+-    core.setOutput('systems', require('../supportedSystems.json'))
++    const systems = await supportedSystems({ github, context, targetSha })
++    core.setOutput('systems', systems)
+ 
+     const files = (
+       await github.paginate(github.rest.pulls.listFiles, {
+diff --git a/ci/github-script/supportedSystems.js b/ci/github-script/supportedSystems.js
+new file mode 100644
+index 000000000000..2f7a762a0d05
+--- /dev/null
++++ b/ci/github-script/supportedSystems.js
+@@ -0,0 +1,10 @@
++module.exports = async ({ github, context, targetSha }) => {
++  const { content, encoding } = (
++    await github.rest.repos.getContent({
++      ...context.repo,
++      path: 'pkgs/top-level/release-supported-systems.json',
++      ref: targetSha,
++    })
++  ).data
++  return JSON.parse(Buffer.from(content, encoding).toString())
++}
+diff --git a/ci/supportedSystems.json b/ci/supportedSystems.json
+deleted file mode 100644
+index 44c18f1abf0e..000000000000
+--- a/ci/supportedSystems.json
++++ /dev/null
+@@ -1,6 +0,0 @@
+-[
+-  "aarch64-linux",
+-  "aarch64-darwin",
+-  "x86_64-linux",
+-  "x86_64-darwin"
+-]
