@@ -1,45 +1,46 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: only use glfw3-minecraft for linux
-Date: Wed, 25 Feb 2026 03:16:11 +0000
-Message-ID: <493894.c3956472582@nixpkgs.nixlore.dev>
-In-Reply-To: <493894@nixpkgs.nixlore.dev>
-References: <493894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piper-phonemize: drop espeak-ng pin
+Date: Wed, 25 Feb 2026 03:18:37 +0000
+Message-ID: <493896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493894#issuecomment-3956472582
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493896
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 493894`
-Commit: [`22a4a55dff3b03c1e1a737849fadf80d1b6e8eb9`](https://github.com/NixOS/nixpkgs/commit/22a4a55dff3b03c1e1a737849fadf80d1b6e8eb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22a4a55dff3b03c1e1a737849fadf80d1b6e8eb9..pull/493894/head))
-Merge: [`218dcda000f3a710d935f3ccbc1d2ca9b4bee258`](https://github.com/NixOS/nixpkgs/commit/218dcda000f3a710d935f3ccbc1d2ca9b4bee258)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22380426150
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hmcl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hmcl
+GitHub: https://github.com/NixOS/nixpkgs/pull/493896
+base-commit: f6ca41c08b059c0836d6868a4e43be346d8e2a7c
