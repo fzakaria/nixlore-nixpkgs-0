@@ -1,17 +1,17 @@
-From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
+From: "mnixry" <mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
-Date: Wed, 25 Feb 2026 07:14:58 +0000
-Message-ID: <492023.c3957303030@nixpkgs.nixlore.dev>
-In-Reply-To: <492023@nixpkgs.nixlore.dev>
-References: <492023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware.displaylink: fix unknown driver assertion
+Date: Wed, 25 Feb 2026 09:09:46 +0000
+Message-ID: <491981.c3957836545@nixpkgs.nixlore.dev>
+In-Reply-To: <491981@nixpkgs.nixlore.dev>
+References: <491981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#issuecomment-3957303030
-X-GitHub-Login: bakhtiyarneyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491981#issuecomment-3957836545
+X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The environment var should be for endusers to overwrite. We should focus on replacing the default (`59`) I think. Except it will be annoying to access the config from there 🤔
+Hi! Just checking in: this PR has been blocking [my NixOS configuration from building](https://github.com/mnixry/nixos-config/actions/runs/22388753184/job/64805182898) for about a week (I’m relying on the `services.xserver.videoDrivers` change).
 
-Can't the users overwrite it with `lib.mkForce`?
+Do you have an ETA for when this might be ready to merge, or is there anything currently blocking it (reviews, CI failures, design questions) that I could help with?
