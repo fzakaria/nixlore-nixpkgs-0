@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.findcrypt: 3.1.5 -> 3.1.6
-Date: Wed, 25 Feb 2026 22:56:13 +0000
-Message-ID: <490681.merged.1772060173@nixpkgs.nixlore.dev>
-In-Reply-To: <490681@nixpkgs.nixlore.dev>
-References: <490681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.roma: 1.5.5 -> 1.5.6
+Date: Wed, 25 Feb 2026 23:16:08 +0000
+Message-ID: <490948.r3857485907@nixpkgs.nixlore.dev>
+In-Reply-To: <490948@nixpkgs.nixlore.dev>
+References: <490948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490681
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490948#pullrequestreview-3857485907
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d06f2be1c2a7c94cda1c355a98ead825f5466af.
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
