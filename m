@@ -1,15 +1,78 @@
-From: "Isabell-Hauel" <Isabell-Hauel@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashpd-demo: upgrade outdated project link
-Date: Wed, 25 Feb 2026 10:11:03 +0000
-Message-ID: <493958.closed.1772014263@nixpkgs.nixlore.dev>
-In-Reply-To: <493958@nixpkgs.nixlore.dev>
-References: <493958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.8
+Date: Wed, 25 Feb 2026 10:11:54 +0000
+Message-ID: <493953.c3958185487@nixpkgs.nixlore.dev>
+In-Reply-To: <493953@nixpkgs.nixlore.dev>
+References: <493953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493958
-X-GitHub-Login: Isabell-Hauel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493953#issuecomment-3958185487
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493953 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic`
+Commit: `0a1467c1b952d8396663fb4a30d5777f45db5f64`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 45 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- nixpkgs-manual
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
