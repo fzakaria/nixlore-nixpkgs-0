@@ -1,23 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update gomuks-web (0.2025.11-unstable-2025-11-01 -> 0.2602.0)
-Date: Wed, 25 Feb 2026 20:21:05 +0000
-Message-ID: <492524.r3856716336@nixpkgs.nixlore.dev>
-In-Reply-To: <492524@nixpkgs.nixlore.dev>
-References: <492524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ocamlPackages.yocaml*: init at 3.0.0
+Date: Wed, 25 Feb 2026 20:53:51 +0000
+Message-ID: <492114.c3962006423@nixpkgs.nixlore.dev>
+In-Reply-To: <492114@nixpkgs.nixlore.dev>
+References: <492114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492524#pullrequestreview-3856716336
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492114#issuecomment-3962006423
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+i packaged the entire yocaml (and the few missing deps) in my own repo here https://github.com/stepbrobd/ysun/tree/master/pkgs a few months ago including liquid markdown git and omd
 
-gomuks-web.goModules fails to build
-
-> go: inconsistent vendoring in /build/source-patched:
-> [...]
->         To ignore the vendor directory, use -mod=readonly or -mod=mod.
->        To sync the vendor directory, run:
->                go mod vendor
+i didnt upstream because im vendoring a few of them with my weird mods
