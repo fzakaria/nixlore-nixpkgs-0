@@ -1,37 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
-Date: Wed, 25 Feb 2026 14:20:24 +0000
-Message-ID: <492023.rc2853336533@nixpkgs.nixlore.dev>
-In-Reply-To: <492023.patch.f83cd5b0ac27@nixpkgs.nixlore.dev>
-References: <492023@nixpkgs.nixlore.dev> <492023.patch.f83cd5b0ac27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jenkins: Switch from JDK21 to JDK25
+Date: Wed, 25 Feb 2026 14:54:59 +0000
+Message-ID: <491796.c3959843474@nixpkgs.nixlore.dev>
+In-Reply-To: <491796@nixpkgs.nixlore.dev>
+References: <491796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2853336533
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491796#issuecomment-3959843474
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -699,6 +699,15 @@ in
-> [...]
-> +        # environment variable changes the flags given to `ffmpeg` improving compatibility.
-> +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
-> +          builtins.readFile (
-> +            pkgs.runCommandLocal "libavformat-major-version" { } ''
-> +              ${cfg.settings.ffmpeg.path}/bin/ffmpeg -version | grep -Po "libavformat\W+\K\d+" > $out
-> +            ''
-> +          )
-> +        );
-
-```suggestion
-        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
-          builtins.readFile (
-            pkgs.runCommandLocal "libavformat-major-version" {
-              nativeBuildInputs = [ cfg.settings.ffmpeg.path ];
-            } ''
-              ffmpeg -version | grep -Po "libavformat\W+\K\d+" > $out
-            ''
-          )
-        );
-```
+@Stunkymonkey Done. Please take a look again.
