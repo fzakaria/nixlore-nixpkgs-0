@@ -1,32 +1,32 @@
 From: "Elias Hanelt" <eliash@beecorp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: set name and email for beeelias
-Date: Wed, 25 Feb 2026 23:56:53 +0000
-Message-ID: <494195.patch.186bba972a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spike-signalhound: enable strictDeps and __structuredAttrs (NPV-164, NPV-166)
+Date: Wed, 25 Feb 2026 23:56:54 +0000
+Message-ID: <494195.patch.e12ac6264b9d@nixpkgs.nixlore.dev>
 In-Reply-To: <494195@nixpkgs.nixlore.dev>
 References: <494195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494195/commits/186bba972a2d2537b3cc062b8b98d95b59f01de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494195/commits/e12ac6264b9d10fb29a36ad37554f9ab9618d2f2
 X-GitHub-Login: beeelias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/sp/spike-signalhound/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bbe7a6ea00aa..7852a84bde1f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3207,7 +3207,8 @@
-     githubId = 703631;
-   };
-   beeelias = {
--    name = "beeelias";
-+    name = "Elias Hanelt";
-+    email = "elias.hanelt@gmail.com";
-     github = "beeelias";
-     githubId = 236911673;
-   };
+diff --git a/pkgs/by-name/sp/spike-signalhound/package.nix b/pkgs/by-name/sp/spike-signalhound/package.nix
+index 82cd7e14c1b3..77283d2a0f55 100644
+--- a/pkgs/by-name/sp/spike-signalhound/package.nix
++++ b/pkgs/by-name/sp/spike-signalhound/package.nix
+@@ -37,6 +37,9 @@ stdenv.mkDerivation (
+     pname = "spike-signalhound";
+     version = "4.0.11";
+ 
++    strictDeps = true;
++    __structuredAttrs = true;
++
+     src = fetchurl {
+       url = "https://signalhound.com/sigdownloads/Spike/Spike%28Ubuntu22.04x64%29_${versionUnderscored}.zip";
+       hash = "sha256-5zM8TMJOt9w8s+feeuOOFXrnUe7JZu8SBdiBshp/qTo=";
