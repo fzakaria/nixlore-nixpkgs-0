@@ -1,36 +1,46 @@
-From: "Julien Moutinho" <julm@sourcephile.fr>
+From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: update julm
-Date: Wed, 25 Feb 2026 04:02:59 +0000
-Message-ID: <493900.patch.7cd3dfd84889@nixpkgs.nixlore.dev>
-In-Reply-To: <493900@nixpkgs.nixlore.dev>
-References: <493900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add brandonchinn178 as maintainer
+Date: Wed, 25 Feb 2026 04:03:14 +0000
+Message-ID: <493901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493900/commits/7cd3dfd84889219c04758a987cf70d605e9ea6b9
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493901
+X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 70b6c5dfd56a..156bf579f2d9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13318,10 +13318,12 @@
-     name = "Julius Rickert";
-   };
-   julm = {
--    email = "julm+nixpkgs@sourcephile.fr";
-+    email = "julm@sourcephile.fr";
-+    matrix = "@julm:matrix.org";
-     github = "ju1m";
-     githubId = 21160136;
-     name = "Julien Moutinho";
-+    keys = [ { fingerprint = "4FE4 6703 4C11 017B 429B  AC53 A58C D81C 3863 926F"; } ];
-   };
-   Julow = {
-     email = "jules@j3s.fr";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493901
+base-commit: 0ca1a30c8ff3bb3d3e17f78f364da805ee05a2d5
