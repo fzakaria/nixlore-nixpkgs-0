@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.164.2 -> 0.164.3
-Date: Wed, 25 Feb 2026 23:42:40 +0000
-Message-ID: <493857.merged.1772062960@nixpkgs.nixlore.dev>
-In-Reply-To: <493857@nixpkgs.nixlore.dev>
-References: <493857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-macos: 1.30.0-1 -> 2.0.14-1
+Date: Wed, 25 Feb 2026 23:43:05 +0000
+Message-ID: <493835.r3857558969@nixpkgs.nixlore.dev>
+In-Reply-To: <493835@nixpkgs.nixlore.dev>
+References: <493835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493857
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493835#pullrequestreview-3857558969
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1393b0f767fe154b4b8d3ceef06ac7cce523500d.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
