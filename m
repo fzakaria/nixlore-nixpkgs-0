@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: add riscv64-linux platform
-Date: Wed, 25 Feb 2026 00:54:28 +0000
-Message-ID: <489731.c3955681786@nixpkgs.nixlore.dev>
-In-Reply-To: <489731@nixpkgs.nixlore.dev>
-References: <489731@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linux-manual
+Date: Wed, 25 Feb 2026 02:10:13 +0000
+Message-ID: <489956.closed.1771985413@nixpkgs.nixlore.dev>
+In-Reply-To: <489956@nixpkgs.nixlore.dev>
+References: <489956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489731#issuecomment-3955681786
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489956
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you tag the maintainers of the grafana package ? The change looks good and I'm sure they ll merge it, I dont think it would be good practice for me to merge this without at least one of them seeing and approving.
+Closed.
