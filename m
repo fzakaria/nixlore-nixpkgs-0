@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: add pancaek as maintainer
-Date: Wed, 25 Feb 2026 23:09:17 +0000
-Message-ID: <492880.merged.1772060957@nixpkgs.nixlore.dev>
-In-Reply-To: <492880@nixpkgs.nixlore.dev>
-References: <492880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3: 3.4.0 -> 3.4.2, clean up rebuild avoidance
+Date: Wed, 25 Feb 2026 23:20:35 +0000
+Message-ID: <492764.c3962852339@nixpkgs.nixlore.dev>
+In-Reply-To: <492764@nixpkgs.nixlore.dev>
+References: <492764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492880
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492764#issuecomment-3962852339
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ce10d51204bc05b382abdbf4452b4400b489f77.
+builds when cherrypicked on master :+1:
