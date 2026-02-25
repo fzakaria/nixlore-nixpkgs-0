@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrserver: init at 141
-Date: Wed, 25 Feb 2026 02:44:20 +0000
-Message-ID: <472989.c3956379433@nixpkgs.nixlore.dev>
-In-Reply-To: <472989@nixpkgs.nixlore.dev>
-References: <472989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qt5.qtbase: prepare for structuredAttrs
+Date: Wed, 25 Feb 2026 11:09:52 +0000
+Message-ID: <472655.c3958516080@nixpkgs.nixlore.dev>
+In-Reply-To: <472655@nixpkgs.nixlore.dev>
+References: <472655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472989#issuecomment-3956379433
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472655#issuecomment-3958516080
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6463
+Need to be extra careful after https://github.com/NixOS/nixpkgs/pull/493988 - but I don't think the same issue applies since `makeSetupHook` doesn't have a `dev` output.
