@@ -1,10 +1,12 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n: auto update to highest stable version
-Date: Wed, 25 Feb 2026 19:05:22 +0000
-Message-ID: <494119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: auto update to highest stable version
+Date: Wed, 25 Feb 2026 19:05:23 +0000
+Message-ID: <494119.patch.36ba0bc39add@nixpkgs.nixlore.dev>
+In-Reply-To: <494119@nixpkgs.nixlore.dev>
+References: <494119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494119/commits/36ba0bc39add16a360a1b81fdfc52cb36d91c1f5
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Previously it updated to the version that GitHub marked as latest, but
 this could be a few versions behind sometimes.
-
-See https://github.com/NixOS/nixpkgs/pull/490983 for more context.
-
-Tested the update script, it updated to 2.9.4 which is also marked as latest, so it has the same behavior as before.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494119
-base-commit: 2eaecab8db722516bd317a524ffb630aedc6b39d
+ pkgs/by-name/n8/n8n/update.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/n8/n8n/update.sh b/pkgs/by-name/n8/n8n/update.sh
+index 4b1a8961cf22..bcf02c247da9 100755
+--- a/pkgs/by-name/n8/n8n/update.sh
++++ b/pkgs/by-name/n8/n8n/update.sh
+@@ -2,5 +2,6 @@
+ #!nix-shell --pure -i bash -p bash curl jq nix-update cacert git
+ set -euo pipefail
+ 
+-new_version="$(curl -s "https://api.github.com/repos/n8n-io/n8n/releases/latest" | jq --raw-output '.tag_name | ltrimstr("n8n@")')"
++new_version="$(curl -s "https://api.github.com/repos/n8n-io/n8n/releases?per_page=30" | \
++  jq --raw-output 'map(select(.prerelease | not) | .tag_name) | sort | last | ltrimstr("n8n@")')"
+ nix-update n8n --version "$new_version"
