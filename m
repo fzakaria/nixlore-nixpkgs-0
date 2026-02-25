@@ -1,73 +1,128 @@
 From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/61] ocamlPackages.gdal: init at 0.11.0
-Date: Wed, 25 Feb 2026 15:29:02 +0000
-Message-ID: <494069.patch.ac36ee7906b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/61] ocamlPackages.curl(_lwt): init at 0.10.0, mark ocurl as deprecated
+Date: Wed, 25 Feb 2026 15:29:03 +0000
+Message-ID: <494069.patch.0ec268bb40e6@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/ac36ee7906b7e66c6f8a07995ac48745d943ba9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/0ec268bb40e654ffbe41bb547052a79f08de16e2
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/gdal/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/gdal/default.nix
+ .../ocaml-modules/curl/default.nix            | 34 +++++++++++++++++++
+ pkgs/development/ocaml-modules/curl/lwt.nix   | 23 +++++++++++++
+ .../ocaml-modules/ocurl/default.nix           |  2 +-
+ pkgs/top-level/ocaml-packages.nix             |  5 ++-
+ 4 files changed, 62 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/ocaml-modules/curl/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/curl/lwt.nix
 
-diff --git a/pkgs/development/ocaml-modules/gdal/default.nix b/pkgs/development/ocaml-modules/gdal/default.nix
+diff --git a/pkgs/development/ocaml-modules/curl/default.nix b/pkgs/development/ocaml-modules/curl/default.nix
 new file mode 100644
-index 000000000000..4dc5e7b71a4f
+index 000000000000..4750685328b7
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/gdal/default.nix
++++ b/pkgs/development/ocaml-modules/curl/default.nix
 @@ -0,0 +1,34 @@
 +{
 +  buildDunePackage,
-+  ctypes-foreign,
++  pkg-config,
++  dune-configurator,
 +  fetchurl,
-+  gdal,
 +  lib,
++  curl,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "gdal";
-+  version = "0.11.0";
++  pname = "curl";
++  version = "0.10.0";
++  minimalOCamlVersion = "4.11";
 +  src = fetchurl {
-+    url = "https://github.com/ocaml-gdal/ocaml-gdal/archive/refs/tags/v${finalAttrs.version}.tar.gz";
-+    hash = "sha256-fW6bX4cv8eW2dsbv0SaeQwRpuPWB0mGzokQVjCaA8Z8=";
++    url = "https://github.com/ygrek/ocurl/releases/download/${finalAttrs.version}/curl-${finalAttrs.version}.tbz";
++    hash = "sha256-wU4hX9p/lCkqdY2a6Q97y8IVZMkZGQBkAR/M3PehKRQ=";
 +  };
-+  postPatch = ''
-+    substituteInPlace src/lib.ml \
-+      --replace-fail '"libgdal.so"' '"${gdal}/lib/libgdal.so"'
-+  '';
 +
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ dune-configurator ];
 +  propagatedBuildInputs = [
-+    ctypes-foreign
-+    gdal
++    curl
 +  ];
 +
++  checkInputs = [ ];
 +  doCheck = true;
 +
 +  meta = {
-+    description = "OCaml GDAL and OGR bindings";
-+    homepage = "https://github.com/ocaml-gdal/ocaml-gdal";
++    description = "Bindings to libcurl";
++    homepage = "https://ygrek.org/p/ocurl/";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.vog ];
 +  };
 +})
+diff --git a/pkgs/development/ocaml-modules/curl/lwt.nix b/pkgs/development/ocaml-modules/curl/lwt.nix
+new file mode 100644
+index 000000000000..2bed9772d809
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/curl/lwt.nix
+@@ -0,0 +1,23 @@
++{
++  buildDunePackage,
++  curl,
++  lib,
++  lwt,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "curl_lwt";
++  inherit (curl) version src;
++
++  propagatedBuildInputs = [
++    curl
++    lwt
++  ];
++
++  checkInputs = [ ];
++  doCheck = true;
++
++  meta = curl.meta // {
++    description = "Bindings to libcurl (lwt variant)";
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index 625e59ff5bb5..aed74a0360bf 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   createFindlibDestdir = true;
+   meta = {
+-    description = "OCaml bindings to libcurl";
++    description = "OCaml bindings to libcurl (deprecated)";
+     license = lib.licenses.mit;
+     homepage = "http://ygrek.org.ua/p/ocurl/";
+     maintainers = with lib.maintainers; [
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b751fbaebd43..cde3fca4fd0d 100644
+index b751fbaebd43..ccf100efe82a 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -701,6 +701,8 @@ let
+@@ -358,6 +358,9 @@ let
  
-         gd = callPackage ../development/ocaml-modules/gd { inherit (pkgs) gd; };
+         cudf = callPackage ../development/ocaml-modules/cudf { };
  
-+        gdal = callPackage ../development/ocaml-modules/gdal { inherit (pkgs) gdal; };
++        curl = callPackage ../development/ocaml-modules/curl { inherit (pkgs) curl; };
++        curl_lwt = callPackage ../development/ocaml-modules/curl/lwt.nix { };
 +
-         gen = callPackage ../development/ocaml-modules/gen { };
+         curly = callPackage ../development/ocaml-modules/curly {
+           inherit (pkgs) curl;
+         };
+@@ -1606,7 +1609,7 @@ let
  
-         gen_js_api = callPackage ../development/ocaml-modules/gen_js_api { };
+         octavius = callPackage ../development/ocaml-modules/octavius { };
+ 
+-        ocurl = callPackage ../development/ocaml-modules/ocurl { };
++        ocurl = callPackage ../development/ocaml-modules/ocurl { inherit (pkgs) curl; };
+ 
+         odate = callPackage ../development/ocaml-modules/odate { };
+ 
