@@ -1,81 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python312Packages.mypy-boto3-*: updates
-Date: Wed, 25 Feb 2026 11:00:46 +0000
-Message-ID: <493974.c3958464041@nixpkgs.nixlore.dev>
-In-Reply-To: <493974@nixpkgs.nixlore.dev>
-References: <493974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.1.9 -> 0.2.1
+Date: Wed, 25 Feb 2026 11:01:31 +0000
+Message-ID: <493973.merged.1772017291@nixpkgs.nixlore.dev>
+In-Reply-To: <493973@nixpkgs.nixlore.dev>
+References: <493973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493974#issuecomment-3958464041
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493974`
-Commit: `95ceeece7fc810704180ddb8ab32f4ce8c2d848a`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-
-  :white_check_mark: 24 packages built:
-
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-cloudwatch
-- python313Packages.mypy-boto3-cloudwatch.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-es
-- python313Packages.mypy-boto3-es.dist
-- python313Packages.mypy-boto3-medialive
-- python313Packages.mypy-boto3-medialive.dist
-- python313Packages.mypy-boto3-opensearch
-- python313Packages.mypy-boto3-opensearch.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-cloudwatch
-- python314Packages.mypy-boto3-cloudwatch.dist
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-ec2.dist
-- python314Packages.mypy-boto3-es
-- python314Packages.mypy-boto3-es.dist
-- python314Packages.mypy-boto3-medialive
-- python314Packages.mypy-boto3-medialive.dist
-- python314Packages.mypy-boto3-opensearch
-- python314Packages.mypy-boto3-opensearch.dist
-
----
-
-Error logs: `x86_64-linux`
-
-aws-sam-cli
-<pre>adding &#x27;samcli/vendor/serverlessrepo/parser.py&#x27;
-adding &#x27;samcli/vendor/serverlessrepo/publish.py&#x27;
-adding &#x27;aws_sam_cli-1.153.1.dist-info/METADATA&#x27;
-adding &#x27;aws_sam_cli-1.153.1.dist-info/WHEEL&#x27;
-adding &#x27;aws_sam_cli-1.153.1.dist-info/entry_points.txt&#x27;
-adding &#x27;aws_sam_cli-1.153.1.dist-info/top_level.txt&#x27;
-adding &#x27;aws_sam_cli-1.153.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built aws_sam_cli-1.153.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/aws_sam_cli-1.153.1...OK
-Repacking wheel as ./aws_sam_cli-1.153.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for aws_sam_cli-1.153.1-py3-none-any.whl
-  - ruamel-yaml~=0.18.16 not satisfied by version 0.19.1</pre>
+Merged into release-25.11 as 731388a8853f87c905183d19942bd3385907a088.
