@@ -1,40 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/46] whois: 5.6.5 -> 5.6.6
-Date: Wed, 25 Feb 2026 19:06:44 +0000
-Message-ID: <494120.patch.04e47512e933@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/46] ruff: 0.15.1 -> 0.15.2
+Date: Wed, 25 Feb 2026 19:06:45 +0000
+Message-ID: <494120.patch.bed0ea822662@nixpkgs.nixlore.dev>
 In-Reply-To: <494120@nixpkgs.nixlore.dev>
 References: <494120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494120/commits/04e47512e93333be7e9ce2cf3b5ee2d908d3396e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494120/commits/bed0ea82266287d7f4deadcc59c725f689678efb
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/rfc1036/whois/compare/v5.6.5...v5.6.6
----
- pkgs/by-name/wh/whois/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/astral-sh/ruff/compare/0.15.1...0.15.2
 
-diff --git a/pkgs/by-name/wh/whois/package.nix b/pkgs/by-name/wh/whois/package.nix
-index c95394a97f82..4503732b8681 100644
---- a/pkgs/by-name/wh/whois/package.nix
-+++ b/pkgs/by-name/wh/whois/package.nix
-@@ -11,14 +11,14 @@
- }:
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.2
+---
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 70a260c75721..304924e55e97 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,18 +16,18 @@
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "5.6.5";
-+  version = "5.6.6";
-   pname = "whois";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.15.1";
++  version = "0.15.2";
  
    src = fetchFromGitHub {
-     owner = "rfc1036";
-     repo = "whois";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zCaM3fMittoEzuMRELqc1ES8QPgZRXVjyHUfMsS5tJA=";
-+    hash = "sha256-RKiXQJoyy3wd/KXphhgjikdmIHl8nmjEzibjk5FKpBQ=";
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-Bj4ATRVYrKqigISNiDvgjUw4MLMwfgdID8MqaiVxz0g=";
++    hash = "sha256-Mcero8doPndU3hAIU/bFA8Boc98okKc+hDfdz4slx5M=";
    };
  
-   patches = [
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-IF60aGv56Kh+wDYyN7XzLBywepvAxv2HMqSOz+Su2b4=";
++  cargoHash = "sha256-3GCPejBOyLRZpanFrXHlaLWImMUEmoSejCazzG5sVfo=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
