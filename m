@@ -1,15 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-fail2ban-exporter: init at 0.10.3, nixos/prometheus-exporters/fail2ban: init
-Date: Wed, 25 Feb 2026 21:48:10 +0000
-Message-ID: <494160.c3962297543@nixpkgs.nixlore.dev>
-In-Reply-To: <494160@nixpkgs.nixlore.dev>
-References: <494160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: 0.6.25 -> 0.6.26-unstable-2026-03-01
+Date: Wed, 25 Feb 2026 21:50:09 +0000
+Message-ID: <494140.c3962306385@nixpkgs.nixlore.dev>
+In-Reply-To: <494140@nixpkgs.nixlore.dev>
+References: <494140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494160#issuecomment-3962297543
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494140#issuecomment-3962306385
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed a small mistake with regards to options doc.
+also see https://github.com/NixOS/nixpkgs/issues/493843, calibre-web will still fail to run until https://github.com/NixOS/nixpkgs/pull/493988 hits master
+
+temporary fix example: https://github.com/NixOS/nixpkgs/commit/3428d5442b9b5c3772c496cbbaf8ba52d86ef667
