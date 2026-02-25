@@ -1,32 +1,15 @@
-From: "Elias Hanelt" <eliash@beecorp.ai>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spike-signalhound: enable strictDeps and __structuredAttrs (NPV-164, NPV-166)
-Date: Wed, 25 Feb 2026 23:56:54 +0000
-Message-ID: <494195.patch.e12ac6264b9d@nixpkgs.nixlore.dev>
-In-Reply-To: <494195@nixpkgs.nixlore.dev>
-References: <494195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ducker: 0.6.2 -> 0.6.3
+Date: Wed, 25 Feb 2026 23:58:47 +0000
+Message-ID: <494148.merged.1772063927@nixpkgs.nixlore.dev>
+In-Reply-To: <494148@nixpkgs.nixlore.dev>
+References: <494148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494195/commits/e12ac6264b9d10fb29a36ad37554f9ab9618d2f2
-X-GitHub-Login: beeelias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494148
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spike-signalhound/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/sp/spike-signalhound/package.nix b/pkgs/by-name/sp/spike-signalhound/package.nix
-index 82cd7e14c1b3..77283d2a0f55 100644
---- a/pkgs/by-name/sp/spike-signalhound/package.nix
-+++ b/pkgs/by-name/sp/spike-signalhound/package.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation (
-     pname = "spike-signalhound";
-     version = "4.0.11";
- 
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-     src = fetchurl {
-       url = "https://signalhound.com/sigdownloads/Spike/Spike%28Ubuntu22.04x64%29_${versionUnderscored}.zip";
-       hash = "sha256-5zM8TMJOt9w8s+feeuOOFXrnUe7JZu8SBdiBshp/qTo=";
+Merged into master as 50a3ca02294101c8f46127c40fe3af6b3f96d644.
