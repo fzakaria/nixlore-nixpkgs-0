@@ -1,17 +1,15 @@
 From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-spice: 0.23.0 -> 0.24.2
-Date: Wed, 25 Feb 2026 15:52:10 +0000
-Message-ID: <494063.r3855163308@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 15:52:28 +0000
+Message-ID: <494063.c3960253317@nixpkgs.nixlore.dev>
 In-Reply-To: <494063@nixpkgs.nixlore.dev>
 References: <494063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494063#pullrequestreview-3855163308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494063#issuecomment-3960253317
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
