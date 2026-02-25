@@ -1,42 +1,48 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/46] nixos-rebuild-ng: fix --no-build-output for build-image with flakes
-Date: Wed, 25 Feb 2026 19:07:27 +0000
-Message-ID: <494120.patch.0598c823d73b@nixpkgs.nixlore.dev>
-In-Reply-To: <494120@nixpkgs.nixlore.dev>
-References: <494120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: fix --no-build-output for build-image with flakes
+Date: Wed, 25 Feb 2026 19:08:43 +0000
+Message-ID: <494121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494120/commits/0598c823d73b5a6c27f139e935024663d2bb3ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494121
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/services.py       | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Fix #494065.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index f5b9609e14f7..8a170a138326 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -103,8 +103,7 @@ def _get_system_attr(
-         case Action.BUILD_IMAGE if flake:
-             variants = nix.get_build_image_variants_flake(
-                 flake,
--                eval_flags=grouped_nix_args.flake_build_flags
--                | grouped_nix_args.flake_eval_flags,
-+                eval_flags=grouped_nix_args.flake_eval_flags,
-             )
-             _validate_image_variant(args.image_variant, variants)
-             attr = f"config.system.build.images.{args.image_variant}"
-@@ -264,8 +263,7 @@ def _activate_system(
-                 image_name = nix.get_build_image_name_flake(
-                     flake,
-                     args.image_variant,
--                    eval_flags=grouped_nix_args.flake_build_flags
--                    | grouped_nix_args.flake_eval_flags,
-+                    eval_flags=grouped_nix_args.flake_eval_flags,
-                 )
-             else:
-                 image_name = nix.get_build_image_name(
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494121
+base-commit: ee6b9bccaa8e876a20c4467d11dbb861e71daac0
