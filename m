@@ -1,36 +1,39 @@
-From: "Julien Moutinho" <julm@sourcephile.fr>
+From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <dev@ntr.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/61] maintainers: update julm
-Date: Wed, 25 Feb 2026 15:28:55 +0000
-Message-ID: <494069.patch.7cd3dfd84889@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/61] python3Packages.mautrix: fix build
+Date: Wed, 25 Feb 2026 15:28:56 +0000
+Message-ID: <494069.patch.f6c9cba6ba89@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/7cd3dfd84889219c04758a987cf70d605e9ea6b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/f6c9cba6ba89bd2d2f64c4a9e70e19b234784154
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dependency base58 was missing.
 ---
- maintainers/maintainer-list.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/mautrix/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 70b6c5dfd56a..156bf579f2d9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13318,10 +13318,12 @@
-     name = "Julius Rickert";
-   };
-   julm = {
--    email = "julm+nixpkgs@sourcephile.fr";
-+    email = "julm@sourcephile.fr";
-+    matrix = "@julm:matrix.org";
-     github = "ju1m";
-     githubId = 21160136;
-     name = "Julien Moutinho";
-+    keys = [ { fingerprint = "4FE4 6703 4C11 017B 429B  AC53 A58C D81C 3863 926F"; } ];
-   };
-   Julow = {
-     email = "jules@j3s.fr";
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 69caaedc1126..d90a1b89fbdc 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -8,6 +8,7 @@
+   attrs,
+   yarl,
+   # optional deps
++  base58,
+   python-magic,
+   python-olm,
+   unpaddedbase64,
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     detect_mimetype = [ python-magic ];
+     encryption = [
++      base58
+       python-olm
+       unpaddedbase64
+       pycryptodome
