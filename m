@@ -1,17 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu regression causing freezes, fix available upstream
-Date: Sun, 22 Feb 2026 00:59:40 +0000
-Message-ID: <466945.c3939818948@nixpkgs.nixlore.dev>
-In-Reply-To: <466945@nixpkgs.nixlore.dev>
-References: <466945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] processing: Move to gradle-based build
+Date: Wed, 25 Feb 2026 14:59:00 +0000
+Message-ID: <466611.c3959886978@nixpkgs.nixlore.dev>
+In-Reply-To: <466611@nixpkgs.nixlore.dev>
+References: <466611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3939818948
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466611#issuecomment-3959886978
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And why is this relevant to a closed issue on nixpkgs?
-
-This is, without it a shadow of a doubt, entirely AI driven.
+@uninsane Apologies for the ping, but any chance this could be queued for merging? The change enables future package updates (while also fixing functionality that was broken before) and has approval by upstream & by the nixpkgs maintainer.
