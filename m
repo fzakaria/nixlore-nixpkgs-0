@@ -1,17 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogcli: init at 0.11.0
-Date: Wed, 25 Feb 2026 03:42:03 +0000
-Message-ID: <493842.r3851637410@nixpkgs.nixlore.dev>
-In-Reply-To: <493842@nixpkgs.nixlore.dev>
-References: <493842@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calibre
+Date: Wed, 25 Feb 2026 03:51:27 +0000
+Message-ID: <493843.c3956561437@nixpkgs.nixlore.dev>
+In-Reply-To: <493843@nixpkgs.nixlore.dev>
+References: <493843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493842#pullrequestreview-3851637410
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493843#issuecomment-3956561437
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+🙇‍♂️ 
 
-overall lgtm, though. nice work
+> Testing a possible solution (but it needs to do some large rebuilds - will check in the morning).
+
+Yeah... that's why I gave up.
