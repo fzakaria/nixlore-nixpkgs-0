@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ashpd-demo: upgrade outdated project link
-Date: Wed, 25 Feb 2026 09:34:54 +0000
-Message-ID: <493958.closed.1772012094@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 09:34:55 +0000
+Message-ID: <493958.reopened.1772012095@nixpkgs.nixlore.dev>
 In-Reply-To: <493958@nixpkgs.nixlore.dev>
 References: <493958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
