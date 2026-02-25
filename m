@@ -1,19 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.kiosk-mode: init at 10.0.1
-Date: Wed, 25 Feb 2026 23:42:13 +0000
-Message-ID: <494146.r3857556717@nixpkgs.nixlore.dev>
-In-Reply-To: <494146@nixpkgs.nixlore.dev>
-References: <494146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-authentication-service: 1.11.0 -> 1.12.0
+Date: Wed, 25 Feb 2026 23:42:35 +0000
+Message-ID: <494191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494146#pullrequestreview-3857556717
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #493837.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494191
+base-commit: 1267bb4920d0fc06ea916734c11b0bf004bbe17e
