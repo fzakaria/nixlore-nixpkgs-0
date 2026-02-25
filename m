@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal_capi: 0.1.2 -> 0.2.0
-Date: Wed, 25 Feb 2026 08:57:25 +0000
-Message-ID: <493945.c3957771248@nixpkgs.nixlore.dev>
-In-Reply-To: <493945@nixpkgs.nixlore.dev>
-References: <493945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Wed, 25 Feb 2026 08:57:54 +0000
+Message-ID: <493933.r3852783671@nixpkgs.nixlore.dev>
+In-Reply-To: <493933@nixpkgs.nixlore.dev>
+References: <493933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493945#issuecomment-3957771248
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493933#pullrequestreview-3852783671
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+Please regenerate the files using `pkgs/servers/nextcloud/packages/generate.sh` instead of manually editing them.
