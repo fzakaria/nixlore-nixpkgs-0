@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etterna: fix replay directory
-Date: Tue, 24 Feb 2026 05:59:30 +0000
-Message-ID: <483528.merged.1771912770@nixpkgs.nixlore.dev>
-In-Reply-To: <483528@nixpkgs.nixlore.dev>
-References: <483528@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dovecot
+Date: Wed, 25 Feb 2026 00:35:16 +0000
+Message-ID: <483259.closed.1771979716@nixpkgs.nixlore.dev>
+In-Reply-To: <483259@nixpkgs.nixlore.dev>
+References: <483259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483528
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483259
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190bd5520f0dc99c69185d3800db30815e82a557.
+Closed.
