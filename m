@@ -1,41 +1,42 @@
-From: "Gustlik501" <Gustlik501@users.noreply.github.com>
+From: "Gustlik501" <sevcnikar.gregor2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spacetimedb: 1.12.0 -> 2.0.1
-Date: Wed, 25 Feb 2026 13:08:54 +0000
-Message-ID: <494021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spacetimedb: 1.12.0 -> 2.0.1
+Date: Wed, 25 Feb 2026 13:08:55 +0000
+Message-ID: <494021.patch.74d7cf70a78f@nixpkgs.nixlore.dev>
+In-Reply-To: <494021@nixpkgs.nixlore.dev>
+References: <494021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494021/commits/74d7cf70a78fdb5b35f24918ecd5a271b3cddf21
 X-GitHub-Login: Gustlik501
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Major update: `spacetimedb` `1.12.0`  -> `2.0.1` (upstream 2.0 includes breaking changes; see upgrade guide.)
-
-Upgrade guide: https://spacetimedb.com/docs/upgrade/
-Release: https://github.com/clockworklabs/SpacetimeDB/releases/tag/v2.0.1
-Diff: https://github.com/clockworklabs/SpacetimeDB/compare/v1.12.0...v2.0.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494021
-base-commit: bc00e2eac2c9b5038a630118a9ba9f36d866eeb0
+ pkgs/by-name/sp/spacetimedb/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
+index d229cb16ac21..f4c73e9a568a 100644
+--- a/pkgs/by-name/sp/spacetimedb/package.nix
++++ b/pkgs/by-name/sp/spacetimedb/package.nix
+@@ -15,16 +15,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "spacetimedb";
+-  version = "1.12.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "clockworklabs";
+     repo = "spacetimedb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JuZ9odvMTIOIG4G0M4IBS9I9mWV+dk6qltIgn2a/W9I=";
++    hash = "sha256-CVNL8AQRlOyj4sKwPwA4IjVb7zGCxywbPQP1z0QRA2Q=";
+   };
+ 
+-  cargoHash = "sha256-yAXcTNBITuBm7NPCTiS/RDaxMYgH6mq+ud3VsOELEqE=";
++  cargoHash = "sha256-v0QaccrTfIZy7csDYS0Hi+d4jbu0QSK36F1n5c6XadA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
