@@ -1,41 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tirith: 0.1.9 -> 0.2.1
-Date: Wed, 25 Feb 2026 08:41:50 +0000
-Message-ID: <493946.patch.5b1e2cc657aa@nixpkgs.nixlore.dev>
-In-Reply-To: <493946@nixpkgs.nixlore.dev>
-References: <493946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mautrix: fix build
+Date: Wed, 25 Feb 2026 08:43:18 +0000
+Message-ID: <493919.c3957696549@nixpkgs.nixlore.dev>
+In-Reply-To: <493919@nixpkgs.nixlore.dev>
+References: <493919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493946/commits/5b1e2cc657aa81d40f565768dae5dea69f0d9cce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493919#issuecomment-3957696549
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tirith/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tirith/package.nix b/pkgs/by-name/ti/tirith/package.nix
-index bfd823ef656e..fe8cc7c0de5a 100644
---- a/pkgs/by-name/ti/tirith/package.nix
-+++ b/pkgs/by-name/ti/tirith/package.nix
-@@ -8,15 +8,15 @@
- }:
- rustPlatform.buildRustPackage (final: {
-   pname = "tirith";
--  version = "0.1.9";
-+  version = "0.2.1";
-   src = fetchFromGitHub {
-     owner = "sheeki03";
-     repo = "tirith";
-     tag = "v${final.version}";
--    hash = "sha256-HrYpcVmHBNPB4I+Luq9EwZ003M5TU2FVHhP8CmRRi2I=";
-+    hash = "sha256-zm39lMApUtSrIcXZ7JGeR6ayqtg7dljfRGBYi8zH4UI=";
-   };
- 
--  cargoHash = "sha256-RxKK9jnIRsvj2fOVq1cv0B4SSb5EwvBk5eIUGC2H7dY=";
-+  cargoHash = "sha256-1363uY+um9U2zT2ss7Ysm8SOb2zf1SuRbc43P1bVlls=";
- 
-   cargoBuildFlags = [
-     "-p"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493919 --extra-nixpkgs-config '{ allowInsecurePredicate = _: true; }'`
+Commit: `f6c9cba6ba89bd2d2f64c4a9e70e19b234784154`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- maubot (python313Packages.maubot)
+- maubot.dist (python313Packages.maubot.dist)
+- mautrix-googlechat
+- mautrix-googlechat.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- nixpkgs-manual
+- python314Packages.maubot
+- python314Packages.maubot.dist
