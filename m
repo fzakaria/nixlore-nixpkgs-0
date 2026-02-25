@@ -1,15 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: popcorntime
-Date: Tue, 30 Dec 2025 17:58:40 +0000
-Message-ID: <473084.c3700082026@nixpkgs.nixlore.dev>
-In-Reply-To: <473084@nixpkgs.nixlore.dev>
-References: <473084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.147.1 -> 1.148.0
+Date: Wed, 25 Feb 2026 14:48:34 +0000
+Message-ID: <494056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473084#issuecomment-3700082026
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-las time I checked the popcorntime project evolved radically with a split of the community. The new sourcecode is completely different, with intention to pay. One of the previous contributors seemed to have saved the previous code and retagged the old release. I am not familiar enoughwith the project to differentiate between right and wrong but it seemed messed up https://www.reddit.com/r/PopcornTimeOriginal/comments/1oryozq/popcorntime_community_update/
+Bot-based backport to `release-25.11`, triggered by a label in #493703.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494056
+base-commit: 1ab9aa0ebb118aa4a4bff90c34fdc1b1a0fa902b
