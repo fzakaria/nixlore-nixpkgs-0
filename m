@@ -1,15 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: only use glfw3-minecraft for linux
-Date: Wed, 25 Feb 2026 04:08:54 +0000
-Message-ID: <493894.merged.1771992534@nixpkgs.nixlore.dev>
-In-Reply-To: <493894@nixpkgs.nixlore.dev>
-References: <493894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hmcl: only use glfw3-minecraft for linux
+Date: Wed, 25 Feb 2026 04:09:33 +0000
+Message-ID: <493903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493894
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692f2c9a9bfb58fec815bf04e0b0a27a51ee8bda.
+Bot-based backport to `release-25.11`, triggered by a label in #493894.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493903
+base-commit: a62a9a4db28f50151e07cdc10772b15d541c4d83
