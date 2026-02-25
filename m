@@ -1,52 +1,55 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bundlewrap: 4.24.0 -> 5.0.2
-Date: Wed, 25 Feb 2026 13:11:40 +0000
-Message-ID: <494025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bundlewrap: 4.24.0 -> 5.0.2
+Date: Wed, 25 Feb 2026 13:11:41 +0000
+Message-ID: <494025.patch.f1b9d52ba40d@nixpkgs.nixlore.dev>
+In-Reply-To: <494025@nixpkgs.nixlore.dev>
+References: <494025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494025/commits/f1b9d52ba40d4db3249951e2049b93840f99f869
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump due to new upstream release.
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/493734
-
-Changelog: https://github.com/bundlewrap/bundlewrap/blob/5.0.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494025
-base-commit: bc00e2eac2c9b5038a630118a9ba9f36d866eeb0
+ pkgs/development/python-modules/bundlewrap/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
+index 14b3f5ab212e..3efefe5656e4 100644
+--- a/pkgs/development/python-modules/bundlewrap/default.nix
++++ b/pkgs/development/python-modules/bundlewrap/default.nix
+@@ -8,7 +8,6 @@
+   librouteros,
+   mako,
+   packaging,
+-  passlib,
+   pyyaml,
+   requests,
+   setuptools,
+@@ -19,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "bundlewrap";
+-  version = "4.24.0";
++  version = "5.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bundlewrap";
+     repo = "bundlewrap";
+     tag = finalAttrs.version;
+-    hash = "sha256-ayLceqYZC4cNuz9C6v2+W2TuiGWQeLMssbvwZ0N0n78=";
++    hash = "sha256-kU76WvT4VE/78HTMjByoDHgkrg/5MlS5vnc6z6lAANw=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -37,7 +36,6 @@ buildPythonPackage (finalAttrs: {
+     jinja2
+     mako
+     packaging
+-    passlib
+     pyyaml
+     requests
+     tomlkit
