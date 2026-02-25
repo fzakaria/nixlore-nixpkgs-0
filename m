@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] search-vulns: 1.0.4 -> 1.0.5
-Date: Wed, 25 Feb 2026 17:13:44 +0000
-Message-ID: <494092.patch.cd48c2ad733f@nixpkgs.nixlore.dev>
-In-Reply-To: <494092@nixpkgs.nixlore.dev>
-References: <494092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.48.0 -> 1.49.1
+Date: Wed, 25 Feb 2026 17:15:11 +0000
+Message-ID: <494081.c3960739924@nixpkgs.nixlore.dev>
+In-Reply-To: <494081@nixpkgs.nixlore.dev>
+References: <494081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494092/commits/cd48c2ad733f417ce518e49a9607183164ba1cd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494081#issuecomment-3960739924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/search-vulns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@squat wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/search-vulns/package.nix b/pkgs/by-name/se/search-vulns/package.nix
-index b669d34839ac..29f15ffb29e4 100644
---- a/pkgs/by-name/se/search-vulns/package.nix
-+++ b/pkgs/by-name/se/search-vulns/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "search-vulns";
--  version = "1.0.4";
-+  version = "1.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ra1nb0rn";
-     repo = "search_vulns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lQyd5FmiBlno+BEXou70XOAv1hkwxIs0BCoNESYjjZM=";
-+    hash = "sha256-Or0B6ENoSpaoYwUsd2jrDKr5gHjORMxvTQzlkoNkPdw=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: squat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: squat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
