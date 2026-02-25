@@ -1,15 +1,17 @@
-From: "luxaritas" <luxaritas@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_lutris_0.5.19_=E2=86=92_0.5.20?=
-Date: Wed, 25 Feb 2026 20:22:16 +0000
-Message-ID: <493182.c3961820592@nixpkgs.nixlore.dev>
-In-Reply-To: <493182@nixpkgs.nixlore.dev>
-References: <493182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybugdb: 0.14.1 -> 0.14.2
+Date: Wed, 25 Feb 2026 21:42:37 +0000
+Message-ID: <493250.r3857160092@nixpkgs.nixlore.dev>
+In-Reply-To: <493250@nixpkgs.nixlore.dev>
+References: <493250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493182#issuecomment-3961820592
-X-GitHub-Login: luxaritas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493250#pullrequestreview-3857160092
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like lutris put out a quick patch release (0.5.22) which resolves the issue linked above, so probably updating to that and then backporting is the move
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
