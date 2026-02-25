@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-{bin,v2,v2-full}: set pname and version
-Date: Wed, 25 Feb 2026 06:44:50 +0000
-Message-ID: <493036.merged.1772001890@nixpkgs.nixlore.dev>
-In-Reply-To: <493036@nixpkgs.nixlore.dev>
-References: <493036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.11.1 -> 6.12.0
+Date: Wed, 25 Feb 2026 06:50:02 +0000
+Message-ID: <492972.merged.1772002202@nixpkgs.nixlore.dev>
+In-Reply-To: <492972@nixpkgs.nixlore.dev>
+References: <492972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493036
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef0a67d31b757879c96b907461b65963b3e1386e.
+Merged into master as 1bc7c4e2792c7503b2be64b024c8b669ff310ab4.
