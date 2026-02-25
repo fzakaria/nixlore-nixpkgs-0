@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pykaleidescape: 2022.2.3 -> 1.1.3
-Date: Wed, 25 Feb 2026 10:03:02 +0000
-Message-ID: <493965.c3958138237@nixpkgs.nixlore.dev>
-In-Reply-To: <493965@nixpkgs.nixlore.dev>
-References: <493965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: 0.1.9 -> 0.2.1
+Date: Wed, 25 Feb 2026 10:03:42 +0000
+Message-ID: <493946.merged.1772013822@nixpkgs.nixlore.dev>
+In-Reply-To: <493946@nixpkgs.nixlore.dev>
+References: <493946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493965#issuecomment-3958138237
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493965`
-Commit: `a150f158693933cfaf8c7c37a7ab8973e4400195`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pykaleidescape
-- python313Packages.pykaleidescape.dist
-- python314Packages.pykaleidescape
-- python314Packages.pykaleidescape.dist
-- tests.home-assistant-component-tests.kaleidescape
+Merged into master as d552929e51ec0e817606f62ce4512702e22707b3.
