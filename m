@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] vips: fix cross compilation on riscv
-Date: Wed, 25 Feb 2026 10:46:57 +0000
-Message-ID: <493985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vips: fix cross compilation on riscv
+Date: Wed, 25 Feb 2026 10:46:58 +0000
+Message-ID: <493985.patch.8e2a50ffcffc@nixpkgs.nixlore.dev>
+In-Reply-To: <493985@nixpkgs.nixlore.dev>
+References: <493985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493985/commits/8e2a50ffcffcd384779c84bf2bc136151331fe19
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #490363.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1262a9bcf735d0955cd6a9db8b95aa242f3571e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493985
-base-commit: a8f149f603076946f259f4d03087fc1ec58bf81e
+ pkgs/by-name/vi/vips/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+index a2213c1e1679..479f08c71231 100644
+--- a/pkgs/by-name/vi/vips/package.nix
++++ b/pkgs/by-name/vi/vips/package.nix
+@@ -44,6 +44,10 @@
+   withIntrospection ?
+     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
++  withDevDoc ?
++    !stdenv.hostPlatform.isDarwin
++    && !stdenv.hostPlatform.isFreeBSD
++    && !(stdenv.hostPlatform.isRiscV && stdenv.isLinux),
+ 
+   # passthru
+   testers,
+@@ -60,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+     "dev"
+   ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) [ "devdoc" ];
++  ++ lib.optionals withDevDoc [ "devdoc" ];
+ 
+   src = fetchFromGitHub {
+     owner = "libvips";
+@@ -85,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+   ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) [
++  ++ lib.optionals withDevDoc [
+     gi-docgen
+   ];
+ 
+@@ -131,9 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "spng" false) # we want to use libpng
+     (lib.mesonEnable "introspection" withIntrospection)
+   ]
+-  ++ lib.optional (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) (
+-    lib.mesonBool "docs" true
+-  )
++  ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
+   ++ lib.optional (imagemagick == null) (lib.mesonEnable "magick" false);
+ 
+   postFixup = ''
