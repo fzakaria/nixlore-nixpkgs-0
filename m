@@ -1,15 +1,41 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Gustlik501" <Gustlik501@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.22.1
-Date: Wed, 25 Feb 2026 13:05:26 +0000
-Message-ID: <494003.c3959136313@nixpkgs.nixlore.dev>
-In-Reply-To: <494003@nixpkgs.nixlore.dev>
-References: <494003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spacetimedb: 1.12.0 -> 2.0.1
+Date: Wed, 25 Feb 2026 13:08:54 +0000
+Message-ID: <494021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494003#issuecomment-3959136313
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494021
+X-GitHub-Login: Gustlik501
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daylinmorgan Since this is the next patch release after https://github.com/NixOS/nixpkgs/pull/491665#issuecomment-3921084585 were those issues addressed? I didn't get a chance to test it out yet
+Major update: `spacetimedb` `1.12.0`  -> `2.0.1` (upstream 2.0 includes breaking changes; see upgrade guide.)
+
+Upgrade guide: https://spacetimedb.com/docs/upgrade/
+Release: https://github.com/clockworklabs/SpacetimeDB/releases/tag/v2.0.1
+Diff: https://github.com/clockworklabs/SpacetimeDB/compare/v1.12.0...v2.0.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494021
+base-commit: bc00e2eac2c9b5038a630118a9ba9f36d866eeb0
