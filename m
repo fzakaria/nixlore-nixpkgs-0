@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.django-anymail
-Date: Wed, 25 Feb 2026 21:17:41 +0000
-Message-ID: <493914.closed.1772054261@nixpkgs.nixlore.dev>
-In-Reply-To: <493914@nixpkgs.nixlore.dev>
-References: <493914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyparty: 1.20.8 -> 1.20.10
+Date: Wed, 25 Feb 2026 21:23:43 +0000
+Message-ID: <493955.c3962173106@nixpkgs.nixlore.dev>
+In-Reply-To: <493955@nixpkgs.nixlore.dev>
+References: <493955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493914
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493955#issuecomment-3962173106
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the heads-up, let me update this.
