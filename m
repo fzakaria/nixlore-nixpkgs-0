@@ -1,59 +1,53 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: render icons from SVG
-Date: Wed, 25 Feb 2026 03:55:47 +0000
-Message-ID: <493864.c3956577140@nixpkgs.nixlore.dev>
-In-Reply-To: <493864@nixpkgs.nixlore.dev>
-References: <493864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tailscale: add peer relay server options
+Date: Wed, 25 Feb 2026 03:59:56 +0000
+Message-ID: <493899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493864#issuecomment-3956577140
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493899
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add `relayServerPort` and `relayServerStaticEndpoints` options to support [Tailscale Peer Relays](https://tailscale.com/docs/features/peer-relay).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Since Tailscale's `set` command modifies persistent state, both options support the following values:
+- `null` (default): Leaves the setting unmanaged by NixOS. This ensures no side effects for existing users who may have configured it manually.
+- Non-empty value: Enables or configures the setting. For `relayServerPort`, the corresponding UDP port is opened in the firewall if `openFirewall` is enabled.
+- Empty value (`""` for `relayServerPort`, `[ ]` for `relayServerStaticEndpoints`): Explicitly disables or clears the setting by passing an empty value to `tailscale set`. This is useful for clearing previously configured state.
 
-Command: `nixpkgs-review pr 493864`
-Commit: [`2d5a71e6c36cd6d8a405012653234380111f88e5`](https://github.com/NixOS/nixpkgs/commit/2d5a71e6c36cd6d8a405012653234380111f88e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d5a71e6c36cd6d8a405012653234380111f88e5..pull/493864/head))
-Merge: [`36c554eb742b14fbfb9b3098f16335e2456719e5`](https://github.com/NixOS/nixpkgs/commit/36c554eb742b14fbfb9b3098f16335e2456719e5)
+## Things done
 
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/22380033783
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- apkleaks
-- apkleaks.dist
-- jadx
+GitHub: https://github.com/NixOS/nixpkgs/pull/493899
+base-commit: b95002873b2e7729af12c4f0e5b5ada35a5e3d9d
