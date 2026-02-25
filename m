@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-02-13 -> 0-unstable-2026-02-23
-Date: Wed, 25 Feb 2026 21:41:53 +0000
-Message-ID: <493723.c3962266843@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 21:46:52 +0000
+Message-ID: <493723.merged.1772056012@nixpkgs.nixlore.dev>
 In-Reply-To: <493723@nixpkgs.nixlore.dev>
 References: <493723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493723#issuecomment-3962266843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493723
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vmfunc wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vmfunc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vmfunc is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 4795ccdaf6dcda3af4f1e16ce1a6c12b1316cf3d.
