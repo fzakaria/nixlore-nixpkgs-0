@@ -1,25 +1,26 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vikunja, vikunja-desktop 1.1.0 -> 2.0.0
-Date: Wed, 25 Feb 2026 15:39:37 +0000
-Message-ID: <494055.c3960165391@nixpkgs.nixlore.dev>
-In-Reply-To: <494055@nixpkgs.nixlore.dev>
-References: <494055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.53.0 -> 0.51.2
+Date: Wed, 25 Feb 2026 15:42:16 +0000
+Message-ID: <494027.rc2853814134@nixpkgs.nixlore.dev>
+In-Reply-To: <494027.patch.4b69e5b10279@nixpkgs.nixlore.dev>
+References: <494027@nixpkgs.nixlore.dev> <494027.patch.4b69e5b10279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494055#issuecomment-3960165391
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494027#discussion_r2853814134
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @kolaente you can add `-a vikunja.tests` to your review and it'll include building/running the nixos tests.
+> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+> @@ -10,17 +10,17 @@
+>  }:
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "pyrefly";
+> -  version = "0.53.0";
+> +  version = "0.51.2";
 
-I built manually:
-
+```diff
+-  version = "0.53.0";
++  version = "0.54.0";
 ```
-adam@nixos nixpkgs on HEAD (f9b564c) took 4s
-𑁱 nix build -f . vikunja.tests --print-out-paths
-/nix/store/m6fki3b8r5v7pdqa96b09jh9kfv623v0-vm-test-run-vikunja
-```
-
-I'd lean towards backporting all the upgrades to 25.11 given the security vulnerabilities, but @leona-ya is the maintainer who will need to make that call.
