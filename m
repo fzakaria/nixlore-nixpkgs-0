@@ -1,15 +1,19 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 1.1.2 -> 1.1.2-13-fe778e
-Date: Wed, 25 Feb 2026 22:53:47 +0000
-Message-ID: <494098.closed.1772060027@nixpkgs.nixlore.dev>
-In-Reply-To: <494098@nixpkgs.nixlore.dev>
-References: <494098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.13 -> 1.14.15
+Date: Wed, 25 Feb 2026 23:00:42 +0000
+Message-ID: <494074.rc2855931992@nixpkgs.nixlore.dev>
+In-Reply-To: <494074.patch.b5f5d0a9a126@nixpkgs.nixlore.dev>
+References: <494074@nixpkgs.nixlore.dev> <494074.patch.b5f5d0a9a126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494098
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494074#discussion_r2855931992
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+
+```suggestion
+```
+Linux 4.19 was removed in 24.11
