@@ -1,15 +1,77 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_partman: 5.4.1 -> 5.4.2
-Date: Wed, 25 Feb 2026 08:39:09 +0000
-Message-ID: <493646.merged.1772008749@nixpkgs.nixlore.dev>
-In-Reply-To: <493646@nixpkgs.nixlore.dev>
-References: <493646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
+Date: Wed, 25 Feb 2026 09:15:58 +0000
+Message-ID: <493755.c3957867303@nixpkgs.nixlore.dev>
+In-Reply-To: <493755@nixpkgs.nixlore.dev>
+References: <493755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493646
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493755#issuecomment-3957867303
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b742126a99cd57196311790f5c666cffdbe9249f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493755`
+Commit: `dd47f535480642a4a1773f66d161e7e6e8753642`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+
+  :white_check_mark: 20 packages built:
+
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-connectcases
+- python313Packages.mypy-boto3-connectcases.dist
+- python313Packages.mypy-boto3-dynamodb
+- python313Packages.mypy-boto3-dynamodb.dist
+- python313Packages.mypy-boto3-mediatailor
+- python313Packages.mypy-boto3-mediatailor.dist
+- python313Packages.mypy-boto3-quicksight
+- python313Packages.mypy-boto3-quicksight.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.mypy-boto3-connectcases
+- python314Packages.mypy-boto3-connectcases.dist
+- python314Packages.mypy-boto3-dynamodb
+- python314Packages.mypy-boto3-dynamodb.dist
+- python314Packages.mypy-boto3-mediatailor
+- python314Packages.mypy-boto3-mediatailor.dist
+- python314Packages.mypy-boto3-quicksight
+- python314Packages.mypy-boto3-quicksight.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+aws-sam-cli
+<pre>adding &#x27;samcli/vendor/serverlessrepo/parser.py&#x27;
+adding &#x27;samcli/vendor/serverlessrepo/publish.py&#x27;
+adding &#x27;aws_sam_cli-1.153.1.dist-info/METADATA&#x27;
+adding &#x27;aws_sam_cli-1.153.1.dist-info/WHEEL&#x27;
+adding &#x27;aws_sam_cli-1.153.1.dist-info/entry_points.txt&#x27;
+adding &#x27;aws_sam_cli-1.153.1.dist-info/top_level.txt&#x27;
+adding &#x27;aws_sam_cli-1.153.1.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built aws_sam_cli-1.153.1-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/aws_sam_cli-1.153.1...OK
+Repacking wheel as ./aws_sam_cli-1.153.1-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for aws_sam_cli-1.153.1-py3-none-any.whl
+  - ruamel-yaml~=0.18.16 not satisfied by version 0.19.1</pre>
