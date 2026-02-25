@@ -1,141 +1,64 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.87.2 -> 2.87.3
-Date: Wed, 25 Feb 2026 00:44:09 +0000
-Message-ID: <493858.c3955650761@nixpkgs.nixlore.dev>
-In-Reply-To: <493858@nixpkgs.nixlore.dev>
-References: <493858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] x265: enable multibitdepth on aarch64-linux
+Date: Wed, 25 Feb 2026 00:45:12 +0000
+Message-ID: <493861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493858#issuecomment-3955650761
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493861
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 493858`
-Commit: [`7168aba5148eaa03b8ea3d1b6edf4e0133e82d09`](https://github.com/NixOS/nixpkgs/commit/7168aba5148eaa03b8ea3d1b6edf4e0133e82d09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7168aba5148eaa03b8ea3d1b6edf4e0133e82d09..pull/493858/head))
-Merge: [`dda500ee94c5753d0e7d5d0467fdc4824c38b260`](https://github.com/NixOS/nixpkgs/commit/dda500ee94c5753d0e7d5d0467fdc4824c38b260)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/22376486474
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-493858-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/842k7pn507pw6gpvkzfz0cpfcvdwralb-gh-contribs-0.10.1 \
-  /nix/store/icqyi49hvbmd8z9vyqziir769ds71y7z-gh-f-1.9.0 \
-  /nix/store/mc6v2jdgfigbjppvqldjim79bzvs3mdp-gh-notify-0-unstable-2024-08-01 \
-  /nix/store/shpwzz85xhmain9jv6ky3bvansjn4jb6-gh-signoff-0.2.1 \
-  /nix/store/x0nqj95k7dbxw4d1vvsckqgl6lhmxhf1-gh-2.87.3 \
-  /nix/store/isbccljmlwhcdr4s8inl9gp2kx2agz8b-gitfetch-1.3.2 \
-  /nix/store/dya8pdrm6p9q4wkvcz549cn2p04wwzra-gitfetch-1.3.2-dist
+The `multibitdepthSupport` parameter currently excludes aarch64-linux:
+```nix
+multibitdepthSupport ? (
+  stdenv.hostPlatform.is64bit && !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux)
+),
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-493858-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/arwzxdy2ba1p4ak0b55ln1a5xvxdws4c-gh-2.87.3 \
-  /nix/store/rrkzyq65rzpj2b35w4mvvg09agl7yywr-gh-contribs-0.10.1 \
-  /nix/store/hihmqhp99w1f6lzkgx0xzv28f8anmhzs-gh-f-1.9.0 \
-  /nix/store/xbcqf8c4j2d4sz12vpqpqq5vqymsv2iq-gh-notify-0-unstable-2024-08-01 \
-  /nix/store/5999n54lzr759dw2rh8mrrgws3k36i31-gh-signoff-0.2.1 \
-  /nix/store/phcdsrkgyiqkza9gp9lfzip83czxy7bz-gitfetch-1.3.2 \
-  /nix/store/si383ncmfncl1005h9d9gsa7s1j9zphz-gitfetch-1.3.2-dist
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-493858-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/qwqpl8hwsqy9bqnj6y79k10sq9bpdr1n-gh-contribs-0.10.1 \
-  /nix/store/swsb018c47z0lx3z8irr6073wd6zr73z-gh-f-1.9.0 \
-  /nix/store/x42l6a9vhdq2fckk4r9ybj4a4aqabink-gh-notify-0-unstable-2024-08-01 \
-  /nix/store/d0p0mlcmvnz7lv67xkm5ck1v6sl374x6-gh-signoff-0.2.1 \
-  /nix/store/b7cbk3r89jy5xgcvyd5nf087bbyljl9v-gh-2.87.3 \
-  /nix/store/4rd0p4316y7ysvdw650rsryx1k3p2b40-gitfetch-1.3.2 \
-  /nix/store/z0z3lscw2v76xj0m96wbijiw99fi9lxf-gitfetch-1.3.2-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-493858-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/gkpngbiz6fys2nsxgxcd454j4ph78wxb-gh-2.87.3 \
-  /nix/store/a0wgvrb7a5pj5fdy4vmf02lvfijbf5lw-gh-contribs-0.10.1 \
-  /nix/store/qb0zfxb5ja8ysxvkbwqm9yfrxpqj0j13-gh-f-1.9.0 \
-  /nix/store/715cdfjmc5djg6v3hrhi6j2x00gssbda-gh-notify-0-unstable-2024-08-01 \
-  /nix/store/xh379zsvavdgxfs9hkwdndsdvxlh0kq7-gh-signoff-0.2.1 \
-  /nix/store/rw7vavsmv83pv21fzfi9w7ys1jnfi9a8-gitfetch-1.3.2 \
-  /nix/store/xi0vn4k5wb25r1hrvbnkryyvlfj1gas8-gitfetch-1.3.2-dist
-```
----
-### `x86_64-linux`
+This exclusion was added with the original multibitdepth support in #92052 (2020), back when x265 3.x didn't have 10-bit or 12-bit aarch64 assembly primitives. The `PFX` macro would expand to symbols like `x265_12bit_pixel_satd_4x4_neon` that didn't exist, causing link failures (see #154347 for details).
 
-  :white_check_mark: 7 packages built:
+x265 has had working aarch64 HBD support since 4.0 ([release notes](https://x265.readthedocs.io/en/master/releasenotes.html#version-4-0)).
 
-- gh (github-cli)
-- gh-contribs
-- gh-f
-- gh-notify
-- gh-signoff
-- gitfetch
-- gitfetch.dist
+Without multibitdepth, the only supported pixel format on aarch64 is `yuv420p` (8-bit). Any 10-bit input, which is common from modern cameras, causes ffmpeg's libx265 encoder to fail with:
+```
+[libx265] Invalid video pixel format: -1
+```
+I hit this running Home Assistant's `stream` component on a Raspberry Pi 5. Camera streams using HEVC would crash in PyAV's `avcodec_open2(libx265)` call.
+
+This PR removes the aarch64-linux exclusion so `multibitdepthSupport` is just `stdenv.hostPlatform.is64bit`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- gh (github-cli)
-- gh-contribs
-- gh-f
-- gh-notify
-- gh-signoff
-- gitfetch
-- gitfetch.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 7 packages built:
-
-- gh (github-cli)
-- gh-contribs
-- gh-f
-- gh-notify
-- gh-signoff
-- gitfetch
-- gitfetch.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 7 packages built:
-
-- gh (github-cli)
-- gh-contribs
-- gh-f
-- gh-notify
-- gh-signoff
-- gitfetch
-- gitfetch.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/493861
+base-commit: f4b10445c094552b9b21a5e509e703b0e8c44dce
