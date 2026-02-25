@@ -1,48 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] haskell.packages.ghc914: fix build of dependencies of cabal2nix
-Date: Wed, 25 Feb 2026 11:48:02 +0000
-Message-ID: <493994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] haskell.packages.ghc914.parallel: 3.2.2.0 -> 3.3.0.0
+Date: Wed, 25 Feb 2026 11:48:03 +0000
+Message-ID: <493994.patch.e8ac1faff9e0@nixpkgs.nixlore.dev>
+In-Reply-To: <493994@nixpkgs.nixlore.dev>
+References: <493994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493994/commits/e8ac1faff9e0b0ef66c8b7a29c72b8c029dbe3b1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cabal2nix itself needs 2.21.2 to reach nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493994
-base-commit: 89b61a4c827bf12b223642f59fcc0753efd528cb
+ pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+index 922a1bb72554..ddf329b1eb7e 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+@@ -74,6 +74,8 @@ with haskellLib;
+   # Version upgrades
+   #
+ 
++  parallel = doDistribute self.parallel_3_3_0_0;
++
+   #
+   # Jailbreaks
+   #
