@@ -1,78 +1,30 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC stable 1.0.8
-Date: Wed, 25 Feb 2026 10:12:02 +0000
-Message-ID: <493953.c3958186253@nixpkgs.nixlore.dev>
-In-Reply-To: <493953@nixpkgs.nixlore.dev>
-References: <493953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: simplify version definitions
+Date: Wed, 25 Feb 2026 10:12:28 +0000
+Message-ID: <493765.rc2852087135@nixpkgs.nixlore.dev>
+In-Reply-To: <493765.patch.303884b3cbcf@nixpkgs.nixlore.dev>
+References: <493765@nixpkgs.nixlore.dev> <493765.patch.303884b3cbcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493953#issuecomment-3958186253
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493765#discussion_r2852087135
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -12,10 +13,76 @@ let
+> [...]
+> +        tokenizer
+> +        xmlreader
+> +        xmlwriter
+> +        zip
+> +        zlib
+> +      ]
+> +      ++ lib.optional (lib.versionOlder version "8.4") all.imap
+> +      ++ lib.optional (lib.versionOlder version "8.5") all.opcache
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493953 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin-noxwayland`
-Commit: `0a1467c1b952d8396663fb4a30d5777f45db5f64`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 45 packages built:
-
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- examine
-- forecast
-- libcosmicAppHook
-- nixpkgs-manual
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+```suggestion
+      ++ lib.optionals (lib.versionOlder version "8.4") [ all.imap ]
+      ++ lib.optionals (lib.versionOlder version "8.5") [ all.opcache ]
+```
