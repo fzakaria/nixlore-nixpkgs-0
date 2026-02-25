@@ -1,18 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitmask-vpn: fix and standardize
-Date: Wed, 25 Feb 2026 21:11:36 +0000
-Message-ID: <493900.c3962104994@nixpkgs.nixlore.dev>
-In-Reply-To: <493900@nixpkgs.nixlore.dev>
-References: <493900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: init at 0.11.0
+Date: Wed, 25 Feb 2026 21:17:33 +0000
+Message-ID: <493842.r3857046674@nixpkgs.nixlore.dev>
+In-Reply-To: <493842@nixpkgs.nixlore.dev>
+References: <493842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493900#issuecomment-3962104994
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493842#pullrequestreview-3857046674
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why do the commit messages say riseup-vpn even though this is bitmask-vpn?
+Approved.
 
-@dotlambda, because `bitmask-vpn` is a build helper, while `riseup-vpn` is one of the actual packages using it.
-And because someone told me once to prefix commits with a package name for the CI.
+great. package lgtm. could you squash? https://ethancedwards.com/blog/howto-git-rebase
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
