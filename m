@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniserve: 0.32.0 -> 0.33.0
-Date: Wed, 25 Feb 2026 23:13:53 +0000
-Message-ID: <494182.patch.3776856c5224@nixpkgs.nixlore.dev>
-In-Reply-To: <494182@nixpkgs.nixlore.dev>
-References: <494182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 1.1.0 -> 1.1.1
+Date: Wed, 25 Feb 2026 23:13:57 +0000
+Message-ID: <494136.r3857478768@nixpkgs.nixlore.dev>
+In-Reply-To: <494136@nixpkgs.nixlore.dev>
+References: <494136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494182/commits/3776856c5224ab1824247b55a813f4d19c33368f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494136#pullrequestreview-3857478768
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miniserve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/miniserve/package.nix b/pkgs/by-name/mi/miniserve/package.nix
-index 1dd14eee2dd7..edad55816dd2 100644
---- a/pkgs/by-name/mi/miniserve/package.nix
-+++ b/pkgs/by-name/mi/miniserve/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "miniserve";
--  version = "0.32.0";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "svenstaro";
-     repo = "miniserve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9x2LGJwPf6QEvHvGD8i9Bz3tV8DNAtd9Wp9tXsbI2qo=";
-+    hash = "sha256-2uXZ2ItqgesAgm9/DDbFW3WKQ/VZfvTR2lQY6Gq9ohw=";
-   };
- 
--  cargoHash = "sha256-JVzWmo+28K1kG4QaiAkGgBr8kkdfqoylJBWi+Fo9L6c=";
-+  cargoHash = "sha256-xCdugvSw9IR9EDp/8ZxgqnFwTYHnF0o+ldk1AlSSzSc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: sellout <sellout@users.noreply.github.com>
