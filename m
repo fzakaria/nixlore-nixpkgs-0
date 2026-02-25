@@ -1,13 +1,13 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rstein" <rstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rspamd: Add extraArgs option to rspamd module
-Date: Wed, 25 Feb 2026 14:46:25 +0000
-Message-ID: <484133.rc2853485018@nixpkgs.nixlore.dev>
-In-Reply-To: <484133.patch.39105a7501f7@nixpkgs.nixlore.dev>
-References: <484133@nixpkgs.nixlore.dev> <484133.patch.39105a7501f7@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 17:41:24 +0000
+Message-ID: <484133.rc2854449108@nixpkgs.nixlore.dev>
+In-Reply-To: <484133.rc2853485018@nixpkgs.nixlore.dev>
+References: <484133@nixpkgs.nixlore.dev> <484133.rc2853485018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484133#discussion_r2853485018
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484133#discussion_r2854449108
+X-GitHub-Login: rstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -        ExecStart = "${cfg.package}/bin/rspamd ${optionalString cfg.debug "-d"} -c /etc/rspamd/rspamd.conf -f";
 > +        ExecStart = "${cfg.package}/bin/rspamd ${optionalString cfg.debug "-d"} ${toString cfg.extraArgs} -c /etc/rspamd/rspamd.conf -f";
 
-What happens if extraArgs contains an element that comes with blank, like: 
+I see where you are going. Wouldn't that be user error though?
+It would have to be set like `extraArgs = [ "--path=\"/foo bar/bin\"" ];`
 
-  --path=/foo bar/bin
-
-Will that be passed correctly?
+Alternatively, we could build this with an attrset, but that would be much more complex.
+Maybe a hint in the description of the option would suffice?
