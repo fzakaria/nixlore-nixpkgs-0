@@ -1,17 +1,24 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/athens: remove minio support
-Date: Wed, 25 Feb 2026 08:33:08 +0000
-Message-ID: <493931.c3957643287@nixpkgs.nixlore.dev>
-In-Reply-To: <493931@nixpkgs.nixlore.dev>
-References: <493931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.43.2 -> 1.43.3
+Date: Wed, 25 Feb 2026 08:35:13 +0000
+Message-ID: <493939.r3852667173@nixpkgs.nixlore.dev>
+In-Reply-To: <493939@nixpkgs.nixlore.dev>
+References: <493939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493931#issuecomment-3957643287
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493939#pullrequestreview-3852667173
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it worth mentioning this as a breaking change in release notes?
+Approved.
 
-I've added mkRemovedOptionModule, which is required. Not sure it's worth putting this into the release notes, I think a combined note should be enough.
+LGTM. Tested locally and seems to work.
+
+```
+> ./scalingo --version
+scalingo version 1.43.3
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>
