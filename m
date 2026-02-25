@@ -1,52 +1,31 @@
-From: "Isabell-Hauel" <Isabell-Hauel@users.noreply.github.com>
+From: "isabell" <isabell.hauel@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ashpd-demo: refactor meta.homepage
-Date: Wed, 25 Feb 2026 10:24:38 +0000
-Message-ID: <493982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ashpd-demo: update homepage
+Date: Wed, 25 Feb 2026 10:24:39 +0000
+Message-ID: <493982.patch.02bcde7aef7e@nixpkgs.nixlore.dev>
+In-Reply-To: <493982@nixpkgs.nixlore.dev>
+References: <493982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493982/commits/02bcde7aef7e654d7dcd0692d526e0589e926c5a
 X-GitHub-Login: Isabell-Hauel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta.homepage = "https://github.com/bilelmoussaoui/ashpd/tree/master/ashpd-demo"; is not available anymore
-I assume "https://bilelmoussaoui.github.io/ashpd/ashpd/#demo"; is the new adress of the ashpd-demo pkgs
-
-
-## Things done
-Cahanged meta.homepage from https://github.com/bilelmoussaoui/ashpd/tree/master/ashpd-demo to https://bilelmoussaoui.github.io/ashpd/ashpd/#demo 
-
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493982
-base-commit: 19edd90401f2cb94c178dcad5e99bfde53fbe1e6
+ pkgs/by-name/as/ashpd-demo/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/as/ashpd-demo/package.nix b/pkgs/by-name/as/ashpd-demo/package.nix
+index 8b986b420188..d4db568701ff 100644
+--- a/pkgs/by-name/as/ashpd-demo/package.nix
++++ b/pkgs/by-name/as/ashpd-demo/package.nix
+@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Tool for playing with XDG desktop portals";
+     mainProgram = "ashpd-demo";
+-    homepage = "https://github.com/bilelmoussaoui/ashpd/tree/master/ashpd-demo";
++    homepage = "https://github.com/bilelmoussaoui/ashpd/tree/main/demo/client";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jtojnar ];
+     platforms = lib.platforms.linux;
