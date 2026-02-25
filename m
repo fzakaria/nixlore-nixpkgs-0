@@ -1,15 +1,28 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tana: 1.510.1 -> 1.511.5
-Date: Wed, 25 Feb 2026 19:36:50 +0000
-Message-ID: <492708.c3961558608@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 19:38:18 +0000
+Message-ID: <492708.c3961567769@nixpkgs.nixlore.dev>
 In-Reply-To: <492708@nixpkgs.nixlore.dev>
 References: <492708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492708#issuecomment-3961558608
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492708#issuecomment-3961567769
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@massix wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: massix is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: massix is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
