@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yggdrasil: 0.5.12 -> 0.5.13
-Date: Wed, 25 Feb 2026 09:04:36 +0000
-Message-ID: <493952.patch.bbbc9cf0bb6e@nixpkgs.nixlore.dev>
-In-Reply-To: <493952@nixpkgs.nixlore.dev>
-References: <493952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.2.9 -> 2026.2.20
+Date: Wed, 25 Feb 2026 09:05:53 +0000
+Message-ID: <493904.c3957816315@nixpkgs.nixlore.dev>
+In-Reply-To: <493904@nixpkgs.nixlore.dev>
+References: <493904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493952/commits/bbbc9cf0bb6eebdb4af96b29fe9859604deb3bfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493904#issuecomment-3957816315
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index 13eed9ff34e1..049afee9bb99 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "yggdrasil";
--  version = "0.5.12";
-+  version = "0.5.13";
- 
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NlNQnYmK//p35pj2MInD6RVsajM/bGDhOuzOZZYoWRw=";
-+    hash = "sha256-L4eNrytAklblRrAQPf4zzgvrtHaZWmpTMcOLwkKMPCc=";
-   };
- 
--  vendorHash = "sha256-xZpUWIR3xTjhhNSwPoHx7GLUgcZJrWfF0FMExlluBmg=";
-+  vendorHash = "sha256-z09K/ZDw9mM7lfqeyZzi0WRSedzgKED0Sywf1kJXlDk=";
- 
-   subPackages = [
-     "cmd/genkeys"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493904`
+Commit: [`f922189dc1288a146be14ce6ae1f0647a41d4b4a`](https://github.com/NixOS/nixpkgs/commit/f922189dc1288a146be14ce6ae1f0647a41d4b4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f922189dc1288a146be14ce6ae1f0647a41d4b4a..pull/493904/head))
+Merge: [`336f2555b2ef356cb937f022045bd6db5df7b394`](https://github.com/NixOS/nixpkgs/commit/336f2555b2ef356cb937f022045bd6db5df7b394)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22387761253
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
