@@ -1,52 +1,55 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bitmask-vpn: fix and standardize
-Date: Wed, 25 Feb 2026 04:02:56 +0000
-Message-ID: <493900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] riseup-vpn: workaround build failures
+Date: Wed, 25 Feb 2026 04:02:57 +0000
+Message-ID: <493900.patch.3c9627c22d33@nixpkgs.nixlore.dev>
+In-Reply-To: <493900@nixpkgs.nixlore.dev>
+References: <493900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493900/commits/3c9627c22d33be10488828c8c26369388b8e6e1b
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fixes https://github.com/NixOS/nixpkgs/issues/493601
-- [X] Use `finalAttrs` instead of `rec`
-- [X] Update my entry in `maintainer-list.nix`
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Please note that I cannot merge myself.
-
+Fixes https://github.com/NixOS/nixpkgs/issues/493601
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493900
-base-commit: 692f2c9a9bfb58fec815bf04e0b0a27a51ee8bda
+ pkgs/tools/networking/bitmask-vpn/default.nix     | 13 +++++++++++++
+ pkgs/tools/networking/bitmask-vpn/fix_paths.patch |  2 +-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
+index 4242ac59a666..c2155696a775 100644
+--- a/pkgs/tools/networking/bitmask-vpn/default.nix
++++ b/pkgs/tools/networking/bitmask-vpn/default.nix
+@@ -125,6 +125,19 @@ buildGoModule rec {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
+ 
++  # Workaround qmake looking for lrelease in wrong package
++  # Issue: https://github.com/NixOS/nixpkgs/issues/214765
++  qmakeFlags = [
++    "QT_TOOL.lrelease.binary=${lib.getDev qttools}/bin/lrelease"
++  ];
++
++  preConfigure = ''
++    # Workaround QMAKE being set by qtbase-setup-hook.sh
++    # https://github.com/NixOS/nixpkgs/blob/f6ca41c08b059c0836d6868a4e43be346d8e2a7c/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh#L19
++    # to @qttools@/bin/qmake, which does not exist.
++    unset QMAKE
++  '';
++
+   # FIXME: building on Darwin currently fails
+   # due to missing debug symbols for Qt,
+   # this should be fixable once darwin.apple_sdk >= 10.13
+diff --git a/pkgs/tools/networking/bitmask-vpn/fix_paths.patch b/pkgs/tools/networking/bitmask-vpn/fix_paths.patch
+index afc444952fbb..87efa3fbaf51 100644
+--- a/pkgs/tools/networking/bitmask-vpn/fix_paths.patch
++++ b/pkgs/tools/networking/bitmask-vpn/fix_paths.patch
+@@ -10,4 +10,4 @@ index a858a81..ac43f52 100755
+ +    sed -i 's|@qtbase@/bin/lrelease|@qttools@/bin/lrelease|g' $QTBUILD/Makefile
+  }
+ 
+- function renameOutput {
+\ No newline at end of file
++ function renameOutput {
