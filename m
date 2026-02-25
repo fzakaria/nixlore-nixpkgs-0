@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magika: 1.0.1 -> 1.0.2
-Date: Wed, 25 Feb 2026 22:18:32 +0000
-Message-ID: <494086.merged.1772057912@nixpkgs.nixlore.dev>
-In-Reply-To: <494086@nixpkgs.nixlore.dev>
-References: <494086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: fix interactive cli missing stty
+Date: Wed, 25 Feb 2026 22:19:03 +0000
+Message-ID: <494109.rc2855795237@nixpkgs.nixlore.dev>
+In-Reply-To: <494109.patch.c26db9abb112@nixpkgs.nixlore.dev>
+References: <494109@nixpkgs.nixlore.dev> <494109.patch.c26db9abb112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494086
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494109#discussion_r2855795237
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c17eec485ec99609cbc0382020a88555629263f5.
+> diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+> @@ -38,6 +39,15 @@ buildGoModule (finalAttrs: {
+>      "-X github.com/openbao/openbao/version.buildDate=1970-01-01T00:00:00Z"
+>    ];
+>  
+> +  patches = [
+> +    # Fixes interactive CLI usage that needs stty https://github.com/openbao/openbao/pull/2535
+> +    (fetchpatch2 {
+> +      name = "pr2535-fix-interactive-cli.patch";
+> +      url = "https://github.com/openbao/openbao/commit/e3fec111e3f6fd543c79c08f46d2256cd93f78e7.patch";
+
+Because this is using `fetchpatch2` instead of `fetchpatch`, this should have had `?full_index=1` as explained in  #257446
