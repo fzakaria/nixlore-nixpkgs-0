@@ -1,22 +1,19 @@
-From: "bertbesser" <bertbesser@users.noreply.github.com>
+From: "altermo" <altermo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/keyd: command(chvt 2) doesn't work
-Date: Wed, 25 Feb 2026 21:26:20 +0000
-Message-ID: <479962.c3962189066@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 21:35:01 +0000
+Message-ID: <479962.c3962236328@nixpkgs.nixlore.dev>
 In-Reply-To: <479962@nixpkgs.nixlore.dev>
 References: <479962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479962#issuecomment-3962189066
-X-GitHub-Login: bertbesser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479962#issuecomment-3962236328
+X-GitHub-Login: altermo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For completeness, the command in question is:
-```
-[ids]
-k:1915:1028:95ac621f
+> Could it be that the service config is to restrictive?
 
-[main]
-space=command(echo hi > /tmp/hi)
-```
+Yep, after disabling all restrictions, it worked with the mapping `space="command(/run/current-system/sw/bin/chvt 2)";`
+
+Would like to have an option to disable restrictions...
