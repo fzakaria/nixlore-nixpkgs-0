@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theneosloth" <theneosloth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_18: 18.6.6 -> 18.7.0; teleport_17: 17.7.16 -> 17.7.19
-Date: Wed, 25 Feb 2026 01:00:34 +0000
-Message-ID: <493432.c3955718981@nixpkgs.nixlore.dev>
-In-Reply-To: <493432@nixpkgs.nixlore.dev>
-References: <493432@nixpkgs.nixlore.dev>
+Subject: Re: biboumi: Service fails with "Failed to open database file"
+Date: Wed, 25 Feb 2026 01:07:02 +0000
+Message-ID: <493443.c3955771427@nixpkgs.nixlore.dev>
+In-Reply-To: <493443@nixpkgs.nixlore.dev>
+References: <493443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493432#issuecomment-3955718981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493443#issuecomment-3955771427
+X-GitHub-Login: theneosloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #493866
+Seems similar to https://github.com/NixOS/nixpkgs/issues/258793
+
+I was able to get the service working by changing the systemd service config like the following
+
+```
+  systemd.services.biboumi.serviceConfig = {
+      RootDirectoryStartOnly = lib.mkForce false;
+      RootDirectory = lib.mkForce "";
+      BindPaths = lib.mkForce [];
+      BindReadOnlyPaths = lib.mkForce [];
+  };
+```
