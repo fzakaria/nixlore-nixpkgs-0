@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kladki" <Kladki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: 3.87.0 -> 3.88.0
-Date: Wed, 25 Feb 2026 13:00:53 +0000
-Message-ID: <494019.patch.49cfa0093c22@nixpkgs.nixlore.dev>
-In-Reply-To: <494019@nixpkgs.nixlore.dev>
-References: <494019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb_22: fix install
+Date: Wed, 25 Feb 2026 13:01:33 +0000
+Message-ID: <493774.rc2852925169@nixpkgs.nixlore.dev>
+In-Reply-To: <493774.rc2852318558@nixpkgs.nixlore.dev>
+References: <493774@nixpkgs.nixlore.dev> <493774.rc2852318558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494019/commits/49cfa0093c226ce7793f1b4ddf5fb7f3280c0fdb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493774#discussion_r2852925169
+X-GitHub-Login: Kladki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+> @@ -156,15 +156,24 @@ stdenv.mkDerivation (
+> [...]
+> -      mkdir -p $out/share/vscode/extensions/llvm-org.${vscodeExt.name}-${vscodeExt.version}/bin
+> -      ln -s $out/bin/*${vscodeExt.name} $out/share/vscode/extensions/llvm-org.${vscodeExt.name}-${vscodeExt.version}/bin
+> -    '';
+> +    postInstall =
+> +      let
+> +        # Needed after https://github.com/llvm/llvm-project/commit/5f0f0fcd62227fb864203acc1a57e3ebf7a254a3
+> +        packageJsonPath =
+> +          if (lib.versionAtLeast release_version "22") then
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 832648bceda2..6638dade8bda 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "adafruit-platformdetect";
--  version = "3.87.0";
-+  version = "3.88.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "adafruit_platformdetect";
-     inherit (finalAttrs) version;
--    hash = "sha256-RUkhGgTxydSCICkhBevVhaFYDYNTZye+jOLiHwyBFIY=";
-+    hash = "sha256-3CGI3bNIv9KgKpUzJjKUzA8XYr2fazsghmVH2YggzXE=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Applied.
