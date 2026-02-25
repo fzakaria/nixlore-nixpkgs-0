@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Frisk9571" <Frisk9571@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: fix HTTP method allowed for WebRTC API
-Date: Wed, 25 Feb 2026 19:01:34 +0000
-Message-ID: <485969.merged.1772046094@nixpkgs.nixlore.dev>
-In-Reply-To: <485969@nixpkgs.nixlore.dev>
-References: <485969@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] boost 1.89 update build failures
+Date: Wed, 25 Feb 2026 20:43:47 +0000
+Message-ID: <485826.c3961949994@nixpkgs.nixlore.dev>
+In-Reply-To: <485826@nixpkgs.nixlore.dev>
+References: <485826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485969
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-3961949994
+X-GitHub-Login: Frisk9571
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 818ccee14722848b20cfacba2faef387c8915b38.
+`gearlever` appears to be failing to build due to this issue too.
