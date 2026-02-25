@@ -1,124 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.sqlalchemy_1_3: init at 1.3.24
-Date: Wed, 25 Feb 2026 22:12:53 +0000
-Message-ID: <494169.patch.3272efb2540e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] szurubooru: reuse sqlalchemy_1_3
+Date: Wed, 25 Feb 2026 22:12:54 +0000
+Message-ID: <494169.patch.c9f97f6697b0@nixpkgs.nixlore.dev>
 In-Reply-To: <494169@nixpkgs.nixlore.dev>
 References: <494169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494169/commits/3272efb2540eaefb9fcf776b95ad8a75e480ca49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494169/commits/c9f97f6697b0c32982891a51c6e2aaa8dbad1c8a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last version before the major API changes done in 1.4.
+The override of sqlalchemy broke when it was moved to finalAttrs. Use a
+proper package instead. This is fine, since 1.3.x was a major tree before
+1.4.x broke compat and still builds/tests fine.
 ---
- .../python-modules/sqlalchemy/1_3.nix         | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlalchemy/1_3.nix
+ pkgs/servers/web-apps/szurubooru/server.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/1_3.nix b/pkgs/development/python-modules/sqlalchemy/1_3.nix
-new file mode 100644
-index 000000000000..19f181bae1cb
---- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy/1_3.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  greenlet,
-+
-+  # optionals
-+  cx-oracle,
-+  mysqlclient,
-+  pg8000,
-+  psycopg2,
-+  psycopg2cffi,
-+  # TODO: pymssql
-+  pymysql,
-+  pyodbc,
-+
-+  # tests
-+  mock,
-+  pytest-xdist,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "sqlalchemy";
-+  version = "1.3.24";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sqlalchemy";
-+    repo = "sqlalchemy";
-+    tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-+    hash = "sha256-6qAjyqMVrugABHssAQuql3z1YHTAOSm5hARJuJXJJvo=";
-+  };
-+
-+  postPatch = ''
-+    sed -i '/tag_build = dev/d' setup.cfg
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ greenlet ];
-+
-+  optional-dependencies = lib.fix (self: {
-+    mssql = [ pyodbc ];
-+    mssql_pymysql = [
-+      # TODO: pymssql
-+    ];
-+    mssql_pyodbc = [ pyodbc ];
-+    mysql = [ mysqlclient ];
-+    oracle = [ cx-oracle ];
-+    postgresql = [ psycopg2 ];
-+    postgresql_pg8000 = [ pg8000 ];
-+    postgresql_psycopg2binary = [ psycopg2 ];
-+    postgresql_psycopg2cffi = [ psycopg2cffi ];
-+    pymysql = [ pymysql ];
-+  });
-+
-+  nativeCheckInputs = [
-+    pytest-xdist
-+    pytestCheckHook
-+    mock
-+  ];
-+
-+  disabledTestPaths = [
-+    # typing correctness, not interesting
-+    "test/ext/mypy"
-+    # slow and high memory usage, not interesting
-+    "test/aaa_profiling"
-+  ];
-+
-+  pythonImportsCheck = [ "sqlalchemy" ];
-+
-+  meta = {
-+    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/${finalAttrs.src.tag})";
-+    description = "Database Toolkit for Python";
-+    homepage = "https://github.com/sqlalchemy/sqlalchemy";
-+    license = lib.licenses.mit;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0cb24d1bfa9c..97aefdfc9a68 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18156,6 +18156,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/web-apps/szurubooru/server.nix b/pkgs/servers/web-apps/szurubooru/server.nix
+index 910b9fc6a538..575ccc977009 100644
+--- a/pkgs/servers/web-apps/szurubooru/server.nix
++++ b/pkgs/servers/web-apps/szurubooru/server.nix
+@@ -21,17 +21,6 @@ let
+         };
+         doCheck = false;
+       });
+-
+-      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.3.23";
+-        src = fetchPypi {
+-          pname = "SQLAlchemy";
+-          inherit version;
+-          sha256 = "sha256-b8ozZyV4Zm9lfBMVUsTviXnBYG5JT3jNUZl0LfsmkYs=";
+-        };
+-
+-        doCheck = false;
+-      });
+     })
+   ];
  
-   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
+@@ -65,7 +54,7 @@ python.pkgs.buildPythonApplication {
+     pyrfc3339
+     pytz
+     pyyaml
+-    sqlalchemy
++    sqlalchemy_1_3
+     yt-dlp
+   ];
  
-+  sqlalchemy_1_3 = callPackage ../development/python-modules/sqlalchemy/1_3.nix { };
-+
-   sqlalchemy_1_4 = callPackage ../development/python-modules/sqlalchemy/1_4.nix { };
- 
-   sqlcipher3 = callPackage ../development/python-modules/sqlcipher3 { };
