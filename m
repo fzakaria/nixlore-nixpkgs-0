@@ -1,52 +1,23 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
-Date: Wed, 25 Feb 2026 23:14:42 +0000
-Message-ID: <493475.c3962806878@nixpkgs.nixlore.dev>
-In-Reply-To: <493475@nixpkgs.nixlore.dev>
-References: <493475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextpnr, trellis: update to fix Boost 1.87+ compatibility
+Date: Wed, 25 Feb 2026 23:27:51 +0000
+Message-ID: <493397.rc2856012733@nixpkgs.nixlore.dev>
+In-Reply-To: <493397.patch.ff95747b956a@nixpkgs.nixlore.dev>
+References: <493397@nixpkgs.nixlore.dev> <493397.patch.ff95747b956a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475#issuecomment-3962806878
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493397#discussion_r2856012733
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
+> @@ -23,7 +23,7 @@ let
+>    };
+>  
+>    pname = "nextpnr";
+> -  version = "0.9";
+> +  version = "0.9-unstable-2025-01-23";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493475`
-Commit: `15f1b7e619537a8fd452e2fa2cef12cddea502d0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+Can you add a comment explaining why we are packaging this specific commit instead of the last release?
