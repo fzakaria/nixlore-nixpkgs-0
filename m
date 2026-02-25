@@ -1,45 +1,28 @@
-From: "Teddy See" <teddy@tsee.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pianoteq.stage_9: init at 9.1.2
-Date: Wed, 25 Feb 2026 16:06:58 +0000
-Message-ID: <494080.patch.86185f6eb9c4@nixpkgs.nixlore.dev>
-In-Reply-To: <494080@nixpkgs.nixlore.dev>
-References: <494080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.23.0 -> 0.24.2
+Date: Wed, 25 Feb 2026 16:12:16 +0000
+Message-ID: <494063.c3960377008@nixpkgs.nixlore.dev>
+In-Reply-To: <494063@nixpkgs.nixlore.dev>
+References: <494063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494080/commits/86185f6eb9c4c01917b2ec7cc8bd330547a05ccd
-X-GitHub-Login: htsee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494063#issuecomment-3960377008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pianoteq/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+@vinnymeller wants to merge this PR.
 
-diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
-index d3c1bed7b345..d596c8b20be0 100644
---- a/pkgs/applications/audio/pianoteq/default.nix
-+++ b/pkgs/applications/audio/pianoteq/default.nix
-@@ -314,9 +314,22 @@ let
-         inherit hash;
-       };
-     };
-+  mkStage9 =
-+    hash:
-+    mkPianoteq {
-+      name = "stage";
-+      version = version9;
-+      mainProgram = "Pianoteq 9 STAGE";
-+      startupWMClass = "Pianoteq STAGE";
-+      src = fetchPianoteqWithLogin {
-+        name = "pianoteq_setup_v${versionForFile version9}.tar.xz";
-+        inherit hash;
-+      };
-+    };
- in
- {
-   trial_9 = mkTrial9 "sha256-1ofPL6F12Gv+k2rZBadOa5Iyukuji6vdww87ufdKjM8=";
-+  stage_9 = mkStage9 "sha256-Jvm/AhBwgj5INW8U48rJjgDB7j/Z1VnYKczvtrpl/AY=";
- 
-   standard_8 = mkStandard version8 "sha256-ZDGB/SOOz+sWz7P+sNzyaipEH452n8zq5LleO3ztSXc=";
-   stage_8 = mkStage version8 "";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vinnymeller is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
