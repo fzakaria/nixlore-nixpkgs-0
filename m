@@ -1,23 +1,23 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextpnr, trellis: update to fix Boost 1.87+ compatibility
-Date: Wed, 25 Feb 2026 23:49:14 +0000
-Message-ID: <493397.rc2856070299@nixpkgs.nixlore.dev>
-In-Reply-To: <493397.rc2856012733@nixpkgs.nixlore.dev>
-References: <493397@nixpkgs.nixlore.dev> <493397.rc2856012733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyorc: unpin protobuf
+Date: Wed, 25 Feb 2026 23:49:36 +0000
+Message-ID: <493380.rc2856071176@nixpkgs.nixlore.dev>
+In-Reply-To: <493380.patch.f96261f8abd1@nixpkgs.nixlore.dev>
+References: <493380@nixpkgs.nixlore.dev> <493380.patch.f96261f8abd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493397#discussion_r2856070299
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493380#discussion_r2856071176
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
-> @@ -23,7 +23,7 @@ let
->    };
+> diff --git a/pkgs/development/python-modules/pyorc/default.nix b/pkgs/development/python-modules/pyorc/default.nix
+> @@ -40,7 +40,7 @@ buildPythonPackage rec {
 >  
->    pname = "nextpnr";
-> -  version = "0.9";
-> +  version = "0.9-unstable-2025-01-23";
+>    buildInputs = [
+>      pkgs.lz4
+> -    pkgs.protobuf_31
+> +    pkgs.protobuf_33
 
-Also I'm running nix-review right now (https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/22418237799), aarch64-darwin and x86_64-linux finished successfully, x86_64-darwin still running, aarch64-linux not run because it lost connection twice, probably because of memory.
+Can't we simply unpin it now?
