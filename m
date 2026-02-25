@@ -1,89 +1,72 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] minimal-bootstrap.musl{,-static}: Add libssp_nonshared.a
-Date: Wed, 25 Feb 2026 18:18:57 +0000
-Message-ID: <494106.patch.594f5583a6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] minimal-bootstrap.gcc*: patch for i686-unknown-linux-musl
+Date: Wed, 25 Feb 2026 18:18:58 +0000
+Message-ID: <494106.patch.de462461c3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <494106@nixpkgs.nixlore.dev>
 References: <494106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494106/commits/594f5583a6df0261ec4044a74425ae082e0869e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494106/commits/de462461c3e2adbdc9dcd81d8ae4275b82052571
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit in part unblocks support for the i686-unknown-linux-musl
-target. On that architecture, GCC assumes the libc provides the
-__stack_chk_fail_local symbol. musl 1.2.6 doesn't, so we patch it
-similarly to how Alpine Linux does.
 ---
- .../linux/minimal-bootstrap/musl/default.nix           | 10 ++++++++++
- .../linux/minimal-bootstrap/musl/static.nix            |  9 +++++++++
- 2 files changed, 19 insertions(+)
+ .../linux/minimal-bootstrap/gcc/common.nix    |  1 +
+ .../gcc/musl-libssp_nonshared.patch           | 34 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/musl-libssp_nonshared.patch
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
-index 1a715a0158fa..97a9ea7e1889 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
-@@ -78,6 +78,12 @@ bash.runCommand "${pname}-${version}"
-     sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
-       src/misc/wordexp.c
- 
-+    # See: https://gitlab.alpinelinux.org/alpine/aports/-/blob/cd7cc21cfae56585beb41ed96844d44b60020c13/main/musl/APKBUILD
-+    cat <<EOF > __stack_chk_fail_local.c
-+      extern void __stack_chk_fail(void);
-+      void __attribute__((visibility ("hidden"))) __stack_chk_fail_local(void) { __stack_chk_fail(); }
-+    EOF
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix
+index 6eaf611e1b40..a5b736855e3f 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix
+@@ -19,6 +19,7 @@ let
+       hash = "sha256-Cn7rvg1FI7H/26GzSe4pv5VW/gvwbwGqivAqEeawkwk=";
+     })
+     ./configure-skip-target-libs-hooks.patch
++    ./musl-libssp_nonshared.patch
+   ];
+ in
+ {
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/musl-libssp_nonshared.patch b/pkgs/os-specific/linux/minimal-bootstrap/gcc/musl-libssp_nonshared.patch
+new file mode 100644
+index 000000000000..7a24c00c9860
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/musl-libssp_nonshared.patch
+@@ -0,0 +1,34 @@
++From c557286adc46536fe033df400c50a880b672cfd6 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Timo=20Ter=C3=A4s?= <timo.teras@iki.fi>
++Date: Fri, 21 Aug 2020 07:03:00 +0000
++Subject: [PATCH] Alpine musl package provides libssp_nonshared.a. We link to
++ it unconditionally, as otherwise we get link failures if some objects are
++ -fstack-protector built and final link happens with -fno-stack-protector.
++ This seems to be the common case when bootstrapping gcc, the piepatches do
++ not seem to fully fix the crosstoolchain and bootstrap sequence wrt.
++ stack-protector flag usage.
 +
-     # Configure
-     bash ./configure \
-       --prefix=$out \
-@@ -88,6 +94,8 @@ bash.runCommand "${pname}-${version}"
- 
-     # Build
-     make -j $NIX_BUILD_CORES
-+    gcc -c __stack_chk_fail_local.c -o __stack_chk_fail_local.o
-+    ar r libssp_nonshared.a __stack_chk_fail_local.o
- 
-     # Install
-     make -j $NIX_BUILD_CORES install
-@@ -97,4 +105,6 @@ bash.runCommand "${pname}-${version}"
-     mkdir -p $bin
-     mv $out/bin $bin/bin
-     ln -s $out/lib/libc.so $bin/bin/ldd
++---
++ gcc/gcc.cc | 3 +--
++ 1 file changed, 1 insertion(+), 2 deletions(-)
 +
-+    cp libssp_nonshared.a $out/lib/
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-index 27bfc63aa75f..fa6c9b9fc463 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-@@ -81,6 +81,12 @@ bash.runCommand "${pname}-${version}"
-     sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
-       src/misc/wordexp.c
- 
-+    # See: https://gitlab.alpinelinux.org/alpine/aports/-/blob/cd7cc21cfae56585beb41ed96844d44b60020c13/main/musl/APKBUILD
-+    cat <<EOF > __stack_chk_fail_local.c
-+      extern void __stack_chk_fail(void);
-+      void __attribute__((visibility ("hidden"))) __stack_chk_fail_local(void) { __stack_chk_fail(); }
-+    EOF
++diff --git a/gcc/gcc.cc b/gcc/gcc.cc
++index 7b0d3d2743b..e46e976a2e8 100644
++--- a/gcc/gcc.cc
+++++ b/gcc/gcc.cc
++@@ -1017,8 +1017,12 @@ proper position among the other output files.  */
++ 
++ #ifndef LINK_SSP_SPEC
++ #ifdef TARGET_LIBC_PROVIDES_SSP
+++#if DEFAULT_LIBC == LIBC_MUSL
+++#define LINK_SSP_SPEC "-lssp_nonshared"
+++#else
++ #define LINK_SSP_SPEC "%{fstack-protector|fstack-protector-all" \
++ 		       "|fstack-protector-strong|fstack-protector-explicit:}"
+++#endif
++ #else
++ #define LINK_SSP_SPEC "%{fstack-protector|fstack-protector-all" \
++ 		       "|fstack-protector-strong|fstack-protector-explicit" \
++-- 
++2.50.1
 +
-     # Configure
-     export CC="${binutilsTargetPrefix}gcc -B${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version} -Wl,-rpath,${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}"
-     bash ./configure \
-@@ -91,12 +97,15 @@ bash.runCommand "${pname}-${version}"
- 
-     # Build
-     make -j $NIX_BUILD_CORES
-+    $CC -c __stack_chk_fail_local.c -o __stack_chk_fail_local.o
-+    ${binutilsTargetPrefix}ar r libssp_nonshared.a __stack_chk_fail_local.o
- 
-     # Install
-     make -j $NIX_BUILD_CORES install
-     mkdir -p $out/bin
-     ln -s ../lib/libc.so $out/bin/ldd
-     ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
-+    cp libssp_nonshared.a $out/lib/
- 
-     # Strip
-     # Ignore failures, because strip may fail on non-elf files.
