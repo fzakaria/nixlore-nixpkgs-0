@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gguf: 7789 -> 8147
-Date: Wed, 25 Feb 2026 00:10:35 +0000
-Message-ID: <493848.c3955467288@nixpkgs.nixlore.dev>
-In-Reply-To: <493848@nixpkgs.nixlore.dev>
-References: <493848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heaptrack: fix build with CMake 4 and Boost 1.89
+Date: Wed, 25 Feb 2026 00:10:47 +0000
+Message-ID: <493847.r3851157561@nixpkgs.nixlore.dev>
+In-Reply-To: <493847@nixpkgs.nixlore.dev>
+References: <493847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493848#issuecomment-3955467288
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493847#pullrequestreview-3851157561
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures are unrelated and caused by `xgrammars`.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
