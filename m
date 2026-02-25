@@ -1,18 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation missing on when to add a warning to aliases
-Date: Wed, 25 Feb 2026 20:08:27 +0000
-Message-ID: <493853.c3961737838@nixpkgs.nixlore.dev>
-In-Reply-To: <493853@nixpkgs.nixlore.dev>
-References: <493853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guake: fix build with newer python version
+Date: Wed, 25 Feb 2026 20:22:15 +0000
+Message-ID: <493932.rc2855268306@nixpkgs.nixlore.dev>
+In-Reply-To: <493932.patch.b409ece8d9a3@nixpkgs.nixlore.dev>
+References: <493932@nixpkgs.nixlore.dev> <493932.patch.b409ece8d9a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493853#issuecomment-3961737838
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493932#discussion_r2855268306
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An alternative solution could be to make the warnings actionable by adding other way aliases on stable.
-> So instead of backporting package renames we would create `newname = oldname;` aliases on stable for all `oldname = warnAlias "beep boop" newname;` aliases on unstable.
+> diff --git a/pkgs/by-name/gu/guake/package.nix b/pkgs/by-name/gu/guake/package.nix
+> @@ -66,18 +66,19 @@ python311Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> -  propagatedBuildInputs = with python311Packages; [
+> +  propagatedBuildInputs = with python313Packages; [
+>      dbus-python
+>      pycairo
+>      pygobject3
+>      setuptools-scm
+>      pyyaml
+> +    distutils
 
-Yes, that makes more sense.
+I think this is only needed for building and should go into `build-system`.
