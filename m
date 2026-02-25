@@ -1,53 +1,110 @@
-From: "eetwas" <eetwas@users.noreply.github.com>
+From: "etwas" <ein@etwas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
-Date: Wed, 25 Feb 2026 20:05:46 +0000
-Message-ID: <494138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
+Date: Wed, 25 Feb 2026 20:05:47 +0000
+Message-ID: <494138.patch.5b77ac046cb8@nixpkgs.nixlore.dev>
+In-Reply-To: <494138@nixpkgs.nixlore.dev>
+References: <494138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138/commits/5b77ac046cb837cc71fa74bd6ffc36c15e617fc1
 X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix mitmproxy build failure due to python dependency updates (as seen in #493860).
-
-These fixes include pinning aioquic to version 1.2.0 for mitmproxy due to breaking changes within the 1.3.0 update and mitmproxy not yet having a patch ready for it (see https://github.com/mitmproxy/mitmproxy/pull/7953 as well as https://github.com/aiortc/aioquic/commit/773ec8afaeefe1343d328359b7f367163adf2c50).
-I am happy for feedback on this, since this solution is less than ideal, but with the 1.3.0 update already having been committed, this felt like the quickest least intrusive way to solve this issue.
-
-Closes #493860
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494138
-base-commit: 4795ccdaf6dcda3af4f1e16ce1a6c12b1316cf3d
+ .../python-modules/mitmproxy/default.nix      | 34 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 18986c0ad7c0..975fef721a06 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -9,6 +9,7 @@
+   certifi,
+   cryptography,
+   fetchFromGitHub,
++  fetchPypi,
+   flask,
+   h11,
+   h2,
+@@ -24,9 +25,11 @@
+   pyparsing,
+   pyperclip,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytest-timeout,
+   pytest-xdist,
+   pytestCheckHook,
++  pythonRelaxDepsHook,
+   requests,
+   ruamel-yaml,
+   setuptools,
+@@ -37,6 +40,18 @@
+   zstandard,
+ }:
+ 
++let
++  # Workaround for https://github.com/mitmproxy/mitmproxy/pull/7953
++  # nixpkgs' aioquic was updated to 1.3.0, which contains breaking changes that are unpatched in mitmproxy as of right now
++  aioquic' = aioquic.overrideAttrs (old: rec {
++    version = "1.2.0";
++    src = fetchPypi {
++      pname = "aioquic";
++      inherit version;
++      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
++    };
++  });
++in
+ buildPythonPackage rec {
+   pname = "mitmproxy";
+   version = "12.2.1";
+@@ -50,19 +65,23 @@ buildPythonPackage rec {
+   };
+ 
+   pythonRelaxDeps = [
+-    "urwid"
+-    "zstandard"
+-
+     # requested by maintainer
+     "brotli"
+     # just keep those
+     "typing-extensions"
++
++    "urwid"
++    "asgiref"
++    "pyparsing"
++    "ruamel.yaml"
++    "tornado"
++    "wsproto"
+   ];
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    aioquic
++    aioquic'
+     argon2-cffi
+     asgiref
+     brotli
+@@ -92,6 +111,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     hypothesis
+     pytest-asyncio
++    pytest-cov-stub
+     pytest-timeout
+     pytest-xdist
+     pytestCheckHook
+@@ -100,6 +120,12 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  postPatch = ''
++    # Rename to fix pytest exception
++    substituteInPlace pyproject.toml \
++      --replace-warn "[tool.pytest.individual_coverage]" "[tool.mitmproxy.individual_coverage]"
++  '';
++
+   preCheck = ''
+     export HOME=$(mktemp -d)
+   '';
