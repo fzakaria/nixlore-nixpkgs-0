@@ -1,48 +1,39 @@
-From: "purpole" <purpole@users.noreply.github.com>
+From: "David Schneider" <101905225+purpole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sccmhunter: 1.1.10 -> 2.0.0
-Date: Wed, 25 Feb 2026 18:47:50 +0000
-Message-ID: <494116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sccmhunter: 1.1.10 -> 2.0.0
+Date: Wed, 25 Feb 2026 18:47:51 +0000
+Message-ID: <494116.patch.239b950d44ad@nixpkgs.nixlore.dev>
+In-Reply-To: <494116@nixpkgs.nixlore.dev>
+References: <494116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494116/commits/239b950d44ad67933f0e505066413c4e2cd8f6a6
 X-GitHub-Login: purpole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated `sccmhunter` from `1.1.10` to `2.0.0`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR (for result see this comment: https://github.com/NixOS/nixpkgs/pull/494116#issuecomment-3961324297). See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494116
-base-commit: 892be3c620414fdd65e75d28c0443a1529e08d6e
+ pkgs/by-name/sc/sccmhunter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
+index c0e68e1107b4..fca62c6e2832 100644
+--- a/pkgs/by-name/sc/sccmhunter/package.nix
++++ b/pkgs/by-name/sc/sccmhunter/package.nix
+@@ -7,14 +7,14 @@
+ }:
+ python312Packages.buildPythonApplication (finalAttrs: {
+   pname = "sccmhunter";
+-  version = "1.1.10";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "garrettfoster13";
+     repo = "sccmhunter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-657xwD5Sk8vU3MSGj7Yuu/lh7SRS25VFk/igKhq1pks=";
++    hash = "sha256-aWZx5KfsuhyT08OmYFHKVO8Sr9g5WHXpKLpijo2TAPI=";
+   };
+ 
+   build-system = with python312Packages; [
