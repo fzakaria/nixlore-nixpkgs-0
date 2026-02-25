@@ -1,50 +1,88 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycdlib: init at 1.15.0
-Date: Wed, 25 Feb 2026 13:32:32 +0000
-Message-ID: <494030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycdlib: init at 1.15.0
+Date: Wed, 25 Feb 2026 13:32:33 +0000
+Message-ID: <494030.patch.2e9997b1a551@nixpkgs.nixlore.dev>
+In-Reply-To: <494030@nixpkgs.nixlore.dev>
+References: <494030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494030/commits/2e9997b1a551760c497fdb05504cbc04ea8e6cff
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PyCdlib is a pure python library to parse, write (master), and create ISO9660 files, suitable for writing to a CD or USB.
-
-https://clalancette.github.io/pycdlib/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494030
-base-commit: 5fa4dd8fa3c24383b25723438593547156785081
+ .../python-modules/pycdlib/default.nix        | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycdlib/default.nix
+
+diff --git a/pkgs/development/python-modules/pycdlib/default.nix b/pkgs/development/python-modules/pycdlib/default.nix
+new file mode 100644
+index 000000000000..c70487766e36
+--- /dev/null
++++ b/pkgs/development/python-modules/pycdlib/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pycdlib";
++  version = "1.15.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "clalancette";
++    repo = "pycdlib";
++    tag = "v${version}";
++    hash = "sha256-BD33nA60x6YvwkYGXPA0E6s8N/XhWaY/+tTRbFN9ai4=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    # These tests require a Fedora-patched genisoimage
++    "tests/integration/test_hybrid.py"
++    "tests/integration/test_parse.py"
++    "tests/tools/test_pycdlib_genisoimage.py"
++  ];
++
++  disabledTests = [
++    # Timezone-dependent tests fail in the sandbox
++    "test_volumedescdate_new_nonzero"
++    "test_gmtoffset_from_tm"
++    "test_gmtoffset_from_tm_day_rollover"
++    "test_gmtoffset_from_tm_2023_rollover"
++  ];
++
++  pythonImportsCheck = [ "pycdlib" ];
++
++  meta = {
++    description = "Pure python library to read and write ISO9660 files";
++    homepage = "https://github.com/clalancette/pycdlib";
++    license = lib.licenses.lgpl2Only;
++    maintainers = with lib.maintainers; [ Enzime ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e7aedf94dae3..739714cafb0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13199,6 +13199,8 @@ self: super: with self; {
+ 
+   pycdio = callPackage ../development/python-modules/pycdio { };
+ 
++  pycdlib = callPackage ../development/python-modules/pycdlib { };
++
+   pycec = callPackage ../development/python-modules/pycec { };
+ 
+   pycep-parser = callPackage ../development/python-modules/pycep-parser { };
