@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] torch-mlir: init at unstable-2026-02-12
-Date: Wed, 25 Feb 2026 23:33:23 +0000
-Message-ID: <490242.rc2856028434@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 23:33:54 +0000
+Message-ID: <490242.rc2856029806@nixpkgs.nixlore.dev>
 In-Reply-To: <490242.patch.55427e0e13f6@nixpkgs.nixlore.dev>
 References: <490242@nixpkgs.nixlore.dev> <490242.patch.55427e0e13f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490242#discussion_r2856028434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490242#discussion_r2856029806
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/to/torch-mlir/package.nix b/pkgs/by-name/to/torch-mlir/package.nix
 > @@ -0,0 +1,92 @@
 > [...]
-> +    hash = "sha256-o1HG5JuKRMEnl2PrEu5KQi4iqBe0Doh1SET2W/OjGoI=";
-> +  };
+> +  '';
 > +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    ninja
-> +    pkg-config
-> +    git
+> +  meta = {
+> +    description = "Torch-MLIR compiler infrastructure and Python bindings";
+> +    homepage = "https://github.com/llvm/torch-mlir";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = [ ];
 
-gitMinimal should work too
+We usually don't accept new packages without a maintaner, please add yourself
