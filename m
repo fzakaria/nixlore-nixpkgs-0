@@ -1,27 +1,15 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guake: fix build with newer python version
-Date: Wed, 25 Feb 2026 23:30:38 +0000
-Message-ID: <493932.rc2856020372@nixpkgs.nixlore.dev>
-In-Reply-To: <493932.rc2855268306@nixpkgs.nixlore.dev>
-References: <493932@nixpkgs.nixlore.dev> <493932.rc2855268306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnmic: 0.44.0 -> 0.44.1
+Date: Wed, 25 Feb 2026 23:31:15 +0000
+Message-ID: <493949.merged.1772062275@nixpkgs.nixlore.dev>
+In-Reply-To: <493949@nixpkgs.nixlore.dev>
+References: <493949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493932#discussion_r2856020372
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493949
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guake/package.nix b/pkgs/by-name/gu/guake/package.nix
-> @@ -66,18 +66,19 @@ python311Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> -  propagatedBuildInputs = with python311Packages; [
-> +  propagatedBuildInputs = with python313Packages; [
->      dbus-python
->      pycairo
->      pygobject3
->      setuptools-scm
->      pyyaml
-> +    distutils
-
-Added -- out of curiousity, what is `build-system`? Seems like something unique to `buildPythonApplication`?
+Merged into master as b638f2392fa19b5415105a8a32acbd65bf802854.
