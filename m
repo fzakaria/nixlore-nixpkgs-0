@@ -1,37 +1,50 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fava: fix build
-Date: Wed, 25 Feb 2026 09:10:50 +0000
-Message-ID: <493954.patch.84b9dbb9c928@nixpkgs.nixlore.dev>
-In-Reply-To: <493954@nixpkgs.nixlore.dev>
-References: <493954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] copyparty: 1.20.8 -> 1.20.10
+Date: Wed, 25 Feb 2026 09:12:13 +0000
+Message-ID: <493955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493954/commits/84b9dbb9c928a78d97313e73798b14f86f165174
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493955
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has been merged but the patch hasn't been removed in the
-(automatic?) updating of the package.
----
- pkgs/development/python-modules/fava/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
-index 0c2db1d6bb9b..7f83827ad604 100644
---- a/pkgs/development/python-modules/fava/default.nix
-+++ b/pkgs/development/python-modules/fava/default.nix
-@@ -58,12 +58,6 @@ buildPythonPackage {
- 
-   patches = [
-     ./dont-compile-frontend.patch
--    # https://github.com/beancount/fava/pull/2176
--    (fetchpatch2 {
--      name = "fix-have-excel-replacement.patch";
--      url = "https://github.com/beancount/fava/commit/36eba34495d189cd391fae0276aa1b6c94940203.patch?full_index=1";
--      hash = "sha256-XSkzygnq8eHkIcp1TT7J3NdcLCIwUxDoyipO4M9M3nE=";
--    })
-   ];
- 
-   postPatch = ''
+Changelog: https://github.com/9001/copyparty/releases/tag/v1.20.9
+This contains an XSS vulnerability mitigation and should be backported.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493955
+base-commit: 97f8783ed5fb97dd06db8eed045d4633eb724832
