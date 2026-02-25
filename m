@@ -1,15 +1,15 @@
 From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/61] bitmask-vpn: fix and standardize (#493900)
-Date: Wed, 25 Feb 2026 15:29:38 +0000
-Message-ID: <494069.patch.203535560384@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/61] python3Packages.tyro: 1.0.5 -> 1.0.8 (#493992)
+Date: Wed, 25 Feb 2026 15:29:39 +0000
+Message-ID: <494069.patch.689486cf2d23@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/203535560384ba15ff862bf7f1bdd747a4f92288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/689486cf2d23de04d0f87d1b80f8ce7790008022
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 203535560384ba15ff862bf7f1bdd747a4f92288 is a merge and has no patch of its own.]
+[nixlore: commit 689486cf2d23de04d0f87d1b80f8ce7790008022 is a merge and has no patch of its own.]
