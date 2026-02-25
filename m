@@ -1,78 +1,89 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] minimal-bootstrap.glibc: fix for cross-compilation
-Date: Wed, 25 Feb 2026 18:18:56 +0000
-Message-ID: <494106.patch.27e645c60c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] minimal-bootstrap.musl{,-static}: Add libssp_nonshared.a
+Date: Wed, 25 Feb 2026 18:18:57 +0000
+Message-ID: <494106.patch.594f5583a6df@nixpkgs.nixlore.dev>
 In-Reply-To: <494106@nixpkgs.nixlore.dev>
 References: <494106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494106/commits/27e645c60c68b79db0131b9e0dfc337b7bedfac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494106/commits/594f5583a6df0261ec4044a74425ae082e0869e4
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit in part unblocks support for the i686-unknown-linux-musl
+target. On that architecture, GCC assumes the libc provides the
+__stack_chk_fail_local symbol. musl 1.2.6 doesn't, so we patch it
+similarly to how Alpine Linux does.
 ---
- .../linux/minimal-bootstrap/glibc/default.nix | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../linux/minimal-bootstrap/musl/default.nix           | 10 ++++++++++
+ .../linux/minimal-bootstrap/musl/static.nix            |  9 +++++++++
+ 2 files changed, 19 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
-index 61bfdb18620c..c237774c87e3 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
-@@ -27,14 +27,8 @@ let
-     url = "mirror://gnu/libc/glibc-${version}.tar.xz";
-     hash = "sha256-N/YA8r7zxegwAUcFlWiyouQKetbMxlzpQlVtSUKcxmc=";
-   };
--
--  linkerFile =
--    {
--      x86_64-linux = "ld-linux-x86-64";
--      i686-linux = "ld-linux";
--    }
--    .${buildPlatform.system};
--
-+  # FIXME: eventually, prefix unconditionally
-+  binutilsTargetPrefix = "";
- in
- bash.runCommand "${pname}-${version}"
-   {
-@@ -71,10 +65,17 @@ bash.runCommand "${pname}-${version}"
-     # Configure
-     mkdir build
-     cd build
--    # libstdc++.so is built against musl and fails to link
--    export CXX=false
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
+index 1a715a0158fa..97a9ea7e1889 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
+@@ -78,6 +78,12 @@ bash.runCommand "${pname}-${version}"
+     sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
+       src/misc/wordexp.c
+ 
++    # See: https://gitlab.alpinelinux.org/alpine/aports/-/blob/cd7cc21cfae56585beb41ed96844d44b60020c13/main/musl/APKBUILD
++    cat <<EOF > __stack_chk_fail_local.c
++      extern void __stack_chk_fail(void);
++      void __attribute__((visibility ("hidden"))) __stack_chk_fail_local(void) { __stack_chk_fail(); }
++    EOF
 +
-     export CFLAGS="-B${libgcc}/lib -L${libgcc}/lib -Wl,-rpath,${gcc}/lib,-rpath,${libgcc} -O2 -Wno-error=attribute-alias -Wno-error=maybe-uninitialized -fexceptions"
-+    export AR=${binutils}/bin/${binutilsTargetPrefix}ar
-+    export OBJCOPY=${binutils}/bin/${binutilsTargetPrefix}objcopy
-+    export OBJDUMP=${binutils}/bin/${binutilsTargetPrefix}objdump
-+    export NM=${binutils}/bin/${binutilsTargetPrefix}nm
-+    export READELF=${binutils}/bin/${binutilsTargetPrefix}readelf
-+    export STRIP=${binutils}/bin/${binutilsTargetPrefix}strip
-     export LDFLAGS="-L${libgcc}/lib -L${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version} -B${libgcc}/lib -B${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}"
-+    # libstdc++.so is built against musl and fails to link
-+    export CXX=false
-     bash ../configure \
+     # Configure
+     bash ./configure \
        --prefix=$out \
-       --build=${buildPlatform.config} \
-@@ -85,7 +86,8 @@ bash.runCommand "${pname}-${version}"
-       --disable-build-nscd \
-       --disable-profile \
-       --disable-timezone-tools \
--      --disable-mathvec
-+      --disable-mathvec \
-+      --with-binutils=${binutils}/bin
+@@ -88,6 +94,8 @@ bash.runCommand "${pname}-${version}"
  
      # Build
-     make -j $NIX_BUILD_CORES sysdep-LDFLAGS="$LDFLAGS"
-@@ -93,7 +95,7 @@ bash.runCommand "${pname}-${version}"
-     # Install
-     make -j $NIX_BUILD_CORES INSTALL_UNCOMPRESSED=yes install
-     ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
--    find $out/{bin,sbin,lib,libexec} -type f -exec strip --strip-unneeded {} + || true
-+    find $out/{bin,sbin,lib,libexec} -type f -exec ${binutilsTargetPrefix}strip --strip-unneeded {} + || true
+     make -j $NIX_BUILD_CORES
++    gcc -c __stack_chk_fail_local.c -o __stack_chk_fail_local.o
++    ar r libssp_nonshared.a __stack_chk_fail_local.o
  
-     # localedef + iconv() are never invoked downstream of this glibc
-     rm -rf $out/share/i18n $out/lib/gconv $out/share/locale
+     # Install
+     make -j $NIX_BUILD_CORES install
+@@ -97,4 +105,6 @@ bash.runCommand "${pname}-${version}"
+     mkdir -p $bin
+     mv $out/bin $bin/bin
+     ln -s $out/lib/libc.so $bin/bin/ldd
++
++    cp libssp_nonshared.a $out/lib/
+   ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
+index 27bfc63aa75f..fa6c9b9fc463 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
+@@ -81,6 +81,12 @@ bash.runCommand "${pname}-${version}"
+     sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
+       src/misc/wordexp.c
+ 
++    # See: https://gitlab.alpinelinux.org/alpine/aports/-/blob/cd7cc21cfae56585beb41ed96844d44b60020c13/main/musl/APKBUILD
++    cat <<EOF > __stack_chk_fail_local.c
++      extern void __stack_chk_fail(void);
++      void __attribute__((visibility ("hidden"))) __stack_chk_fail_local(void) { __stack_chk_fail(); }
++    EOF
++
+     # Configure
+     export CC="${binutilsTargetPrefix}gcc -B${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version} -Wl,-rpath,${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}"
+     bash ./configure \
+@@ -91,12 +97,15 @@ bash.runCommand "${pname}-${version}"
+ 
+     # Build
+     make -j $NIX_BUILD_CORES
++    $CC -c __stack_chk_fail_local.c -o __stack_chk_fail_local.o
++    ${binutilsTargetPrefix}ar r libssp_nonshared.a __stack_chk_fail_local.o
+ 
+     # Install
+     make -j $NIX_BUILD_CORES install
+     mkdir -p $out/bin
+     ln -s ../lib/libc.so $out/bin/ldd
+     ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
++    cp libssp_nonshared.a $out/lib/
+ 
+     # Strip
+     # Ignore failures, because strip may fail on non-elf files.
