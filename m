@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.7.10 -> 0.7.11
-Date: Wed, 25 Feb 2026 23:26:06 +0000
-Message-ID: <493940.merged.1772061966@nixpkgs.nixlore.dev>
-In-Reply-To: <493940@nixpkgs.nixlore.dev>
-References: <493940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markitdown-mcp: 0.1.5b1 -> 0.1.5
+Date: Wed, 25 Feb 2026 23:27:13 +0000
+Message-ID: <493942.merged.1772062033@nixpkgs.nixlore.dev>
+In-Reply-To: <493942@nixpkgs.nixlore.dev>
+References: <493942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493942
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7b23b22d619c91c6c1b8da532bffd381f711ea.
+Merged into master as 57218e45e9dd4608c42cd8000879591936ef7fc0.
