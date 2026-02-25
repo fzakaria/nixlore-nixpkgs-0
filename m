@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tev: 2.8.2 -> 2.9.0
-Date: Wed, 25 Feb 2026 14:12:44 +0000
-Message-ID: <494033.c3959527939@nixpkgs.nixlore.dev>
-In-Reply-To: <494033@nixpkgs.nixlore.dev>
-References: <494033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.8
+Date: Wed, 25 Feb 2026 14:12:48 +0000
+Message-ID: <493953.r3854526712@nixpkgs.nixlore.dev>
+In-Reply-To: <493953@nixpkgs.nixlore.dev>
+References: <493953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494033#issuecomment-3959527939
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493953#pullrequestreview-3854526712
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tom94 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Tom94 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Tom94 is a maintainer of all touched packages.
+LGTM
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>
