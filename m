@@ -1,43 +1,52 @@
-From: "connorads" <connorads@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.gradio: 6.5.1 requires tomlkit<0.14.0 but nixpkgs has 0.14.0
-Date: Wed, 25 Feb 2026 13:11:16 +0000
-Message-ID: <494024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bundlewrap: 4.24.0 -> 5.0.2
+Date: Wed, 25 Feb 2026 13:11:40 +0000
+Message-ID: <494025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494024
-X-GitHub-Login: connorads
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494025
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Version bump due to new upstream release.
 
-- Unstable (26.05)
+Supersedes https://github.com/NixOS/nixpkgs/pull/493734
 
-### Describe the bug
+Changelog: https://github.com/bundlewrap/bundlewrap/blob/5.0.2/CHANGELOG.md
 
-Building `python3Packages.gradio` (6.5.1) fails during `pythonRuntimeDepsCheckHook` on darwin:
-```
-- tomlkit<0.14.0,>=0.12.0 not satisfied by version 0.14.0
-```
-Gradio 6.5.1 declares a strict upper bound on tomlkit (`<0.14.0`) but nixpkgs now ships tomlkit 0.14.0. This breaks `rembg` which depends on gradio.
+## Things done
 
-### Steps to reproduce
-```shell
-nix build github:NixOS/nixpkgs/nixpkgs-unstable#python3Packages.gradio
-```
-### Expected behaviour
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-`python3Packages.gradio` builds successfully, or the tomlkit upper bound is relaxed via `pythonRelaxDeps`.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Relevant log output
-```
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for gradio-6.5.1-py3-none-any.whl
-  - tomlkit<0.14.0,>=0.12.0 not satisfied by version 0.14.0
-```
-Note: there is also a secondary issue where `passthru.tests.sans-reverse-dependencies` calls `gradio.override { ... }` which fails after applying `overridePythonAttrs` (the `override` attribute is stripped). Any local workaround needs to preserve `override` from the original package.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494024
+GitHub: https://github.com/NixOS/nixpkgs/pull/494025
+base-commit: bc00e2eac2c9b5038a630118a9ba9f36d866eeb0
