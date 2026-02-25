@@ -1,17 +1,17 @@
-From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.91.1 -> 4.115.0
-Date: Tue, 24 Feb 2026 19:50:36 +0000
-Message-ID: <486785.c3954373336@nixpkgs.nixlore.dev>
-In-Reply-To: <486785@nixpkgs.nixlore.dev>
-References: <486785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
+Date: Wed, 25 Feb 2026 02:29:27 +0000
+Message-ID: <486997.c3956336521@nixpkgs.nixlore.dev>
+In-Reply-To: <486997@nixpkgs.nixlore.dev>
+References: <486997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486785#issuecomment-3954373336
-X-GitHub-Login: ConnorNelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#issuecomment-3956336521
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see now all the tests are queued up. 
+> So we'll need some sort of change log entry for that?
 
-And also that there is a difference between a maintainer and committer in nixpkgs.
+The release notes entry looks fine. Sorry for not getting back sooner.
