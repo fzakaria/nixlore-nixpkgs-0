@@ -1,15 +1,17 @@
-From: "novahahn" <novahahn@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zapzap: crashes when autostarted
-Date: Wed, 25 Feb 2026 16:17:25 +0000
-Message-ID: <493772.c3960406654@nixpkgs.nixlore.dev>
-In-Reply-To: <493772@nixpkgs.nixlore.dev>
-References: <493772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron_{38,39,40}: updates
+Date: Wed, 25 Feb 2026 16:19:47 +0000
+Message-ID: <493809.r3855320596@nixpkgs.nixlore.dev>
+In-Reply-To: <493809@nixpkgs.nixlore.dev>
+References: <493809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493772#issuecomment-3960406654
-X-GitHub-Login: novahahn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493809#pullrequestreview-3855320596
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's broken again after an unrelated change (turning on autostart for KeepassXC). Maybe there's a race condition somewhere.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
