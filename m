@@ -1,31 +1,72 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr-xilinx: init at 0.8.2-unstable-2026-02-25
-Date: Wed, 25 Feb 2026 23:06:53 +0000
-Message-ID: <494173.rc2855950651@nixpkgs.nixlore.dev>
-In-Reply-To: <494173.rc2855922845@nixpkgs.nixlore.dev>
-References: <494173@nixpkgs.nixlore.dev> <494173.rc2855922845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.instructor: 1.14.4 -> 1.14.5
+Date: Wed, 25 Feb 2026 23:07:30 +0000
+Message-ID: <494122.c3962727601@nixpkgs.nixlore.dev>
+In-Reply-To: <494122@nixpkgs.nixlore.dev>
+References: <494122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494173#discussion_r2855950651
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494122#issuecomment-3962727601
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextpnr-xilinx/package.nix b/pkgs/by-name/ne/nextpnr-xilinx/package.nix
-> @@ -0,0 +1,83 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  git,
-> +  python312,
+## `nixpkgs-review` result
 
-I tried, but I get 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> No version of Boost::Python 3.x could be found
+Command: `nixpkgs-review pr 494122`
+Commit: `44843cf9820ff94ab3a70d8a055a8c6a25cf3e45`
 
-So for now I think we need `python312`
+---
+### `x86_64-linux`
 
-.
+  :white_check_mark: 8 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python314Packages.instructor
+- python314Packages.instructor.dist
+- shell-gpt
+- shell-gpt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python314Packages.instructor
+- python314Packages.instructor.dist
+- shell-gpt
+- shell-gpt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python314Packages.instructor
+- python314Packages.instructor.dist
+- shell-gpt
+- shell-gpt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python314Packages.instructor
+- python314Packages.instructor.dist
+- shell-gpt
+- shell-gpt.dist
