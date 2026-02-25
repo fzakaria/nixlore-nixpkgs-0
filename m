@@ -1,76 +1,72 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.b2sdk: 2.10.2 -> 2.10.3
-Date: Wed, 25 Feb 2026 22:07:39 +0000
-Message-ID: <494165.patch.ffbfb58cc36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] backblaze-b2: 4.5.1 -> 4.6.0
+Date: Wed, 25 Feb 2026 22:07:40 +0000
+Message-ID: <494165.patch.28428c7f605b@nixpkgs.nixlore.dev>
 In-Reply-To: <494165@nixpkgs.nixlore.dev>
 References: <494165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494165/commits/ffbfb58cc36f4a70592584d5974aadd6355bfcf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494165/commits/28428c7f605b2d2e08311559e8eb5dcda07a5873
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/b2sdk/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/by-name/ba/backblaze-b2/package.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index ba6469bfdc56..74bb155da240 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -4,8 +4,8 @@
-   fetchFromGitHub,
-   logfury,
-   annotated-types,
--  packaging,
--  pdm-backend,
-+  hatchling,
-+  hatch-vcs,
-   pytest-lazy-fixtures,
-   pytest-mock,
-   pytest-timeout,
-@@ -14,27 +14,30 @@
-   pythonOlder,
-   requests,
-   responses,
-+  tenacity,
-   tqdm,
-   typing-extensions,
- }:
+diff --git a/pkgs/by-name/ba/backblaze-b2/package.nix b/pkgs/by-name/ba/backblaze-b2/package.nix
+index 1948edf4aebc..2bd1ddf273a4 100644
+--- a/pkgs/by-name/ba/backblaze-b2/package.nix
++++ b/pkgs/by-name/ba/backblaze-b2/package.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "2.10.2";
-+  version = "2.10.3";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "backblaze-b2";
+-  version = "4.5.1";
++  version = "4.6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Backblaze";
-     repo = "b2-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-RWHD1ARPSKHmGKY0xdCBn3Qj4GxAfn4o8eacMQ5RT1k=";
-+    hash = "sha256-Gu4MRfjNWuwEFn13U49dEndWA/HNPwrQdX9VEz1ny+M=";
+     repo = "B2_Command_Line_Tool";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0BF4+L47Cx7GNGeNm8nJkEfTLYb6jLxSH3WE+h9B6zA=";
++    hash = "sha256-/JCvCydW+oaPSs94Crfia9VFNSuHO02j6n+CFnxMKDE=";
    };
  
--  build-system = [ pdm-backend ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
-   dependencies = [
-     annotated-types
--    packaging
-     logfury
-     requests
-   ]
-@@ -46,6 +49,7 @@ buildPythonPackage rec {
-     pytest-timeout
-     pytestCheckHook
-     responses
-+    tenacity
-     tqdm
+   patches = [ ./0001-fix-error-with-pytest-4.0.patch ];
+@@ -28,28 +28,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     argcomplete
    ];
  
+-  build-system = with python3Packages; [
+-    pdm-backend
+-  ];
++  build-system = with python3Packages; [ pdm-backend ];
+ 
+   dependencies = with python3Packages; [
+     argcomplete
+     arrow
+     b2sdk
+-    phx-class-registry
+     docutils
++    platformdirs
+     rst2ansi
++    setuptools
+     tabulate
+     tqdm
+-    platformdirs
+-    packaging
+-    setuptools
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "docutils"
+-    "phx-class-registry"
+-  ];
++  pythonRelaxDeps = [ "docutils" ];
+ 
+   nativeCheckInputs = with python3Packages; [
+     backoff
