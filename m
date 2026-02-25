@@ -1,97 +1,48 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] electron-source.electron_40: 40.6.0 -> 40.6.1
-Date: Wed, 25 Feb 2026 20:33:12 +0000
-Message-ID: <494145.patch.c81e8ada9c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] electron_39-bin: 39.6.1 -> 39.7.0
+Date: Wed, 25 Feb 2026 20:33:13 +0000
+Message-ID: <494145.patch.9ada2276788c@nixpkgs.nixlore.dev>
 In-Reply-To: <494145@nixpkgs.nixlore.dev>
 References: <494145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494145/commits/c81e8ada9c1742d0337d421f63d934027ab1b8a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494145/commits/9ada2276788c6b0e912dd83268742804c7b34b0b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v40.6.1
-- Diff: https://github.com/electron/electron/compare/refs/tags/v40.6.0...v40.6.1
+- Changelog: https://github.com/electron/electron/releases/tag/v39.7.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v39.6.1...v39.7.0
 
-(cherry picked from commit 5c24f8e449165640a8c9f0d544852e5b9416dcba)
+(cherry picked from commit 1aeb1e4c56bb3180a329043a9ee95a212bb5102b)
 ---
- pkgs/development/tools/electron/info.json | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 7cd1a5505387..febdee5322f9 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -4004,7 +4004,7 @@
-         "version": "39.7.0"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index e2a3bde36ee4..582b8024e40b 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -34,14 +34,14 @@
+     },
+     "39": {
+         "hashes": {
+-            "aarch64-darwin": "287d3bbff9709e37abb9a8c2780e6227f99a165c066dc870a104e173ef4bfe95",
+-            "aarch64-linux": "fb5f0d71b908f9e49e845cda014ddcafa0637bbf21d811ad30ac799cb453d0a9",
+-            "armv7l-linux": "6346f457f12ac728eacb63a782873438580291b853d7c2f387387da363cd021e",
+-            "headers": "0awfmgrz47ga410rv83f0zppw4vrxxdd3ya4yzd2mmpkcxr80sr9",
+-            "x86_64-darwin": "a9d801eaa52cdfbcb0e238c77b264ef04dc3831e4ff960b666f9bd414cdcac27",
+-            "x86_64-linux": "2c8ce4905bfeba655df1f8528981361225a3c8f2eb3e9fd1df1f7c2a6e0a03fa"
++            "aarch64-darwin": "cc1c92a06401d52f1cf90ae7e49427ad9dea30d312d5a716b45244154df63567",
++            "aarch64-linux": "0154dfe256dbef46abd34257be10cab37cb4b117a144dbbf73d22159fa28abfb",
++            "armv7l-linux": "aa909cf4fbf33353c406e3d8f8850ca59353246ba8d9119b15e00aa8af105113",
++            "headers": "1275z4rmfxd7q947ch09wmwhynizfs3q2nn5wgqbm257nyssz7x0",
++            "x86_64-darwin": "3653bc907606b45f2a296d4c1f249ec5f85742bfc3f4315de5874b2196e15f9f",
++            "x86_64-linux": "de81784fe56041b2a8549d233e2adb8776916c10fa5caa1f2d2e098a2e9b6185"
+         },
+-        "version": "39.6.1"
++        "version": "39.7.0"
      },
      "40": {
--        "chrome": "144.0.7559.177",
-+        "chrome": "144.0.7559.220",
-         "chromium": {
-             "deps": {
-                 "gn": {
-@@ -4013,15 +4013,15 @@
-                     "version": "0-unstable-2025-12-01"
-                 }
-             },
--            "version": "144.0.7559.177"
-+            "version": "144.0.7559.220"
-         },
-         "chromium_npm_hash": "sha256-13sgV/5BD7QvDLBAEmoLN5vongw+S5v5znvZcctxhWc=",
-         "deps": {
-             "src": {
-                 "args": {
--                    "hash": "sha256-dTlmKYKWyqOBqqwKEaziVlvGE7uFea3oTyM+lQgmVME=",
-+                    "hash": "sha256-xhpHN17f2QmdgE9e7IQrjTmzhAjlnByQkWuuwwVOv4Y=",
-                     "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
--                    "tag": "144.0.7559.177",
-+                    "tag": "144.0.7559.220",
-                     "url": "https://chromium.googlesource.com/chromium/src.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -4060,10 +4060,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-K8ucr3C7TW8MZeqYKK/penpQF7Vd+hT67dneGng+/bA=",
-+                    "hash": "sha256-CSkADthZGvO9akWZLwZinLtXhn9n2IIqlO+Z9mwMz/M=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v40.6.0"
-+                    "tag": "v40.6.1"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -4920,8 +4920,8 @@
-             },
-             "src/third_party/pdfium": {
-                 "args": {
--                    "hash": "sha256-PX3jg11+zGfEIiOewgO4s9Knfw5a1shhFl8BZfioXng=",
--                    "rev": "66c6bc40966122935d37eef739deb988581214d4",
-+                    "hash": "sha256-+0iNpsO+2NdPnFCnqEPAA70ymJo+IyB+MGLeBl6U9KE=",
-+                    "rev": "53909bbc260e7bc9fe54f2e77bb0ad653dc345fe",
-                     "url": "https://pdfium.googlesource.com/pdfium.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -5339,8 +5339,8 @@
-             },
-             "src/v8": {
-                 "args": {
--                    "hash": "sha256-7jQ1WrY2+8s0tDjl4qzaZz/xdWrePiVvuJDI00YLd9k=",
--                    "rev": "0f9ccaeb4a88dbff7a7c86e998ceea7d6f947950",
-+                    "hash": "sha256-KfnEtvzb7S6aMxj+5fiES/+jvAwfOTi4pQ48tbK7ObA=",
-+                    "rev": "3d1baf826e1286e35d04e9991ba0a669e26d25a3",
-                     "url": "https://chromium.googlesource.com/v8/v8.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -5349,6 +5349,6 @@
-         "electron_yarn_hash": "sha256-+7UFFBC4awv3Eg7aB5fKgIysAA2QIpds7s7xN2DuoP8=",
-         "modules": "143",
-         "node": "24.13.1",
--        "version": "40.6.0"
-+        "version": "40.6.1"
-     }
- }
+         "hashes": {
