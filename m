@@ -1,15 +1,15 @@
-From: "Frisk9571" <Frisk9571@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] boost 1.89 update build failures
-Date: Wed, 25 Feb 2026 20:43:47 +0000
-Message-ID: <485826.c3961949994@nixpkgs.nixlore.dev>
-In-Reply-To: <485826@nixpkgs.nixlore.dev>
-References: <485826@nixpkgs.nixlore.dev>
+Subject: Re: nixos-facter-modules: NVIDIA driver incorrectly added to initrd modules, causing build failure
+Date: Wed, 25 Feb 2026 21:29:52 +0000
+Message-ID: <485579.c3962211767@nixpkgs.nixlore.dev>
+In-Reply-To: <485579@nixpkgs.nixlore.dev>
+References: <485579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-3961949994
-X-GitHub-Login: Frisk9571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485579#issuecomment-3962211767
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gearlever` appears to be failing to build due to this issue too.
+I did reproduce the issue today trying to fresh install my laptop and going crazy for a good half-hour.
