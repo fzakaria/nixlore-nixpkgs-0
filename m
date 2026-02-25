@@ -1,52 +1,90 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
-Date: Wed, 25 Feb 2026 22:55:09 +0000
-Message-ID: <494180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
+Date: Wed, 25 Feb 2026 22:55:10 +0000
+Message-ID: <494180.patch.950fb1481288@nixpkgs.nixlore.dev>
+In-Reply-To: <494180@nixpkgs.nixlore.dev>
+References: <494180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180/commits/950fb1481288d847df22b78698d918936fdea7ef
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.mathutils: 3.3.0 -> 5.1.0**
-- **freecad: use lib.cmakeBool where applicable**
-- **freecad: fix cmake configure by patching SetupBoost.cmake**
-
 ---
+ .../python-modules/mathutils/default.nix      | 42 +++++++++++--------
+ 1 file changed, 25 insertions(+), 17 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/494180
-base-commit: 0eb596f5de8aa36882b001b3fba228de93ce4961
+diff --git a/pkgs/development/python-modules/mathutils/default.nix b/pkgs/development/python-modules/mathutils/default.nix
+index 8703e0104cd8..d1dfe06b8fcd 100644
+--- a/pkgs/development/python-modules/mathutils/default.nix
++++ b/pkgs/development/python-modules/mathutils/default.nix
+@@ -1,42 +1,50 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitLab,
+-  pythonAtLeast,
++  fetchPypi,
+ 
+   # build-system
+   setuptools,
++
++  # nativeBuildInputs
++  pkg-config,
++
++  # buildInputs
++  eigen,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "mathutils";
+-  version = "3.3.0";
++  version = "5.1.0";
+   pyproject = true;
+ 
+-  src = fetchFromGitLab {
+-    owner = "ideasman42";
+-    repo = "blender-mathutils";
+-    rev = "d63d623a9e580a567eb6acb7dbed7cad0e4f8c28";
+-    hash = "sha256-c28kt2ADw4wHNLN0CBPcJU/kqm6g679QRaICk4WwaBc=";
++  # No tags on GitLab
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-sXGvnWtUoSE4yd6tT1kwo/qvkjh8xf+qgvGPvuFVQWg=";
+   };
+ 
+-  # error: implicit declaration of function ‘_PyLong_AsInt’; did you mean ‘PyLong_AsInt’? [-Wimplicit-function-declaration]
+-  # https://github.com/python/cpython/issues/108444
+-  postPatch = lib.optionalString (pythonAtLeast "3.13") ''
+-    substituteInPlace src/generic/py_capi_utils.{c,h} \
+-      --replace-fail "_PyLong_AsInt" "PyLong_AsInt"
+-  '';
+-
+   build-system = [
+     setuptools
+   ];
+ 
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    eigen
++  ];
++
+   pythonImportsCheck = [ "mathutils" ];
+ 
++  # no tests
++  doCheck = false;
++
+   meta = {
+     description = "General math utilities library providing Matrix, Vector, Quaternion, Euler and Color classes, written in C for speed";
+     homepage = "https://gitlab.com/ideasman42/blender-mathutils";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ autra ];
+   };
+-}
++})
