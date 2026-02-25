@@ -1,43 +1,190 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/61] batman-adv: 2025.5 -> 2026.0
-Date: Wed, 25 Feb 2026 15:28:59 +0000
-Message-ID: <494069.patch.ade63b8b0ba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/61] ocamlPackages.pgx: init at 2.3
+Date: Wed, 25 Feb 2026 15:29:00 +0000
+Message-ID: <494069.patch.a2ebc3011dac@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/ade63b8b0ba51ab1aa73db8386467de6dc65e64e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/a2ebc3011dac6492214df4e1ebc7ffb01927096d
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.open-mesh.org/news/126
 ---
- pkgs/os-specific/linux/batman-adv/version.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../development/ocaml-modules/pgx/default.nix | 45 +++++++++++++++++++
+ pkgs/development/ocaml-modules/pgx/eio.nix    | 29 ++++++++++++
+ pkgs/development/ocaml-modules/pgx/lwt.nix    | 23 ++++++++++
+ .../ocaml-modules/pgx/lwt_unix.nix            | 24 ++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  8 ++++
+ 5 files changed, 129 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/pgx/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/pgx/eio.nix
+ create mode 100644 pkgs/development/ocaml-modules/pgx/lwt.nix
+ create mode 100644 pkgs/development/ocaml-modules/pgx/lwt_unix.nix
 
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index 34e10fe37192..606d6fea7846 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,14 +1,14 @@
- {
--  version = "2025.5";
-+  version = "2026.0";
+diff --git a/pkgs/development/ocaml-modules/pgx/default.nix b/pkgs/development/ocaml-modules/pgx/default.nix
+new file mode 100644
+index 000000000000..97ae2ff1d30a
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pgx/default.nix
+@@ -0,0 +1,45 @@
++{
++  alcotest,
++  buildDunePackage,
++  camlp-streams,
++  fetchurl,
++  hex,
++  ipaddr,
++  lib,
++  ppx_compare,
++  ppx_custom_printf,
++  ppx_sexp_conv,
++  re,
++  uuidm,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "pgx";
++  version = "2.3";
++  minimalOCamlVersion = "4.08";
++  src = fetchurl {
++    url = "https://github.com/pgx-ocaml/pgx/archive/refs/tags/${finalAttrs.version}.tar.gz";
++    hash = "sha256-Rp9PXsWI4cBc1YHD7uqKATrRt5tgNJowbaAFg1aeVKM=";
++  };
++
++  propagatedBuildInputs = [
++    camlp-streams
++    hex
++    ipaddr
++    ppx_compare
++    ppx_custom_printf
++    ppx_sexp_conv
++    re
++    uuidm
++  ];
++
++  checkInputs = [ alcotest ];
++  doCheck = true;
++
++  meta = {
++    description = "Pure-OCaml PostgreSQL client library";
++    homepage = "https://github.com/pgx-ocaml/pgx";
++    license = lib.licenses.lgpl2Only;
++    maintainers = [ lib.maintainers.vog ];
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/pgx/eio.nix b/pkgs/development/ocaml-modules/pgx/eio.nix
+new file mode 100644
+index 000000000000..18a0f2126b65
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pgx/eio.nix
+@@ -0,0 +1,29 @@
++{
++  alcotest,
++  base64,
++  buildDunePackage,
++  eio,
++  eio_main,
++  pgx,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "pgx_eio";
++  inherit (pgx) version src;
++
++  propagatedBuildInputs = [
++    eio
++    pgx
++  ];
++
++  checkInputs = [
++    alcotest
++    base64
++    eio_main
++  ];
++  doCheck = true;
++
++  meta = pgx.meta // {
++    description = "Pgx using Eio for IO";
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/pgx/lwt.nix b/pkgs/development/ocaml-modules/pgx/lwt.nix
+new file mode 100644
+index 000000000000..55531389c535
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pgx/lwt.nix
+@@ -0,0 +1,23 @@
++{
++  buildDunePackage,
++  logs,
++  lwt,
++  pgx,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "pgx_lwt";
++  inherit (pgx) version src;
++
++  propagatedBuildInputs = [
++    logs
++    lwt
++    pgx
++  ];
++
++  doCheck = true;
++
++  meta = pgx.meta // {
++    description = "Pgx using Lwt for IO";
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/pgx/lwt_unix.nix b/pkgs/development/ocaml-modules/pgx/lwt_unix.nix
+new file mode 100644
+index 000000000000..b9fdb01d85c5
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pgx/lwt_unix.nix
+@@ -0,0 +1,24 @@
++{
++  alcotest-lwt,
++  base64,
++  buildDunePackage,
++  pgx,
++  pgx_lwt,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "pgx_lwt_unix";
++  inherit (pgx) version src;
++
++  propagatedBuildInputs = [ pgx_lwt ];
++
++  checkInputs = [
++    alcotest-lwt
++    base64
++  ];
++  doCheck = true;
++
++  meta = pgx.meta // {
++    description = "Pgx using Lwt and Unix libraries for IO";
++  };
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b751fbaebd43..0c48e9b6a0b8 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1720,6 +1720,14 @@ let
  
-   # To get these, run:
-   #
-   # ```
--  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2025.5/$tool-2025.5.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-+  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.0/$tool-2026.0.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-   # ```
-   sha256 = {
--    alfred = "sha256-dcEsHDw5zbIkb2H8pdTZ9h4kD+KCcSn6t6A97vhV/+g=";
--    batctl = "sha256-HgvNSfku7aDXa8aDVirfNmAk4u5MGZ+kAgNva5PLsUc=";
--    batman-adv = "sha256-GtvoI5kelxjjB/N2bqlkBf4fKEwZvLmMZi16H6oyTDU=";
-+    alfred = "sha256-35EVL+Mftjd6JM6TEwRFlzUQRpr5N35MycX10l4451E=";
-+    batctl = "sha256-tLcNrmIBBuRe492x9RL2kHVpKxI0PQUhJnQDyyEqSiY=";
-+    batman-adv = "sha256-lGHWE8T4OgojOp9wBq1tFed514nEm9NePMCNfiiG/Ko=";
-   };
- }
+         pgsolver = callPackage ../development/ocaml-modules/pgsolver { };
+ 
++        pgx = callPackage ../development/ocaml-modules/pgx { };
++
++        pgx_eio = callPackage ../development/ocaml-modules/pgx/eio.nix { };
++
++        pgx_lwt = callPackage ../development/ocaml-modules/pgx/lwt.nix { };
++
++        pgx_lwt_unix = callPackage ../development/ocaml-modules/pgx/lwt_unix.nix { };
++
+         phylogenetics = callPackage ../development/ocaml-modules/phylogenetics { };
+ 
+         piaf = callPackage ../development/ocaml-modules/piaf { };
