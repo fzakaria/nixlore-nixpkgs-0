@@ -1,24 +1,48 @@
-From: "eetwas" <eetwas@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
-Date: Wed, 25 Feb 2026 21:47:22 +0000
-Message-ID: <494138.rc2855681203@nixpkgs.nixlore.dev>
-In-Reply-To: <494138.rc2855571539@nixpkgs.nixlore.dev>
-References: <494138@nixpkgs.nixlore.dev> <494138.rc2855571539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librsvg: 2.61.3 -> 2.61.4
+Date: Wed, 25 Feb 2026 21:47:53 +0000
+Message-ID: <494161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138#discussion_r2855681203
-X-GitHub-Login: eetwas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494161
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-> @@ -102,6 +122,10 @@ buildPythonPackage rec {
->  
->    preCheck = ''
->      export HOME=$(mktemp -d)
-> +
-> +    # Pytest does not work due to this config option name
-> +    substituteInPlace /build/source/pyproject.toml \
+Changes: https://gitlab.gnome.org/GNOME/librsvg/-/tags/2.61.4
 
-true, my bad
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494161
+base-commit: f136e6a25c4c39d17c1295e61cdbbe26683afcee
