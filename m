@@ -1,132 +1,50 @@
-From: "Roland Coeurjoly" <rolandcoeurjoly@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr-xilinx: init at 0.8.2-unstable-2026-02-25
-Date: Wed, 25 Feb 2026 22:35:29 +0000
-Message-ID: <494173.patch.982fdfe48eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <494173@nixpkgs.nixlore.dev>
-References: <494173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exo: 1.0.67 -> 1.0.68
+Date: Wed, 25 Feb 2026 22:36:08 +0000
+Message-ID: <494174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494173/commits/982fdfe48eb5053dbe2a503c66f5f4aab47e263b
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494174
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextpnr-xilinx/package.nix | 107 +++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/ne/nextpnr-xilinx/package.nix
 
-diff --git a/pkgs/by-name/ne/nextpnr-xilinx/package.nix b/pkgs/by-name/ne/nextpnr-xilinx/package.nix
-new file mode 100644
-index 000000000000..09d2fc588f53
---- /dev/null
-+++ b/pkgs/by-name/ne/nextpnr-xilinx/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  gitMinimal,
-+  nix-update-script,
-+  python312,
-+  python312Packages,
-+  eigen,
-+  llvmPackages,
-+}:
-+
-+let
-+  prjxrayDb = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "prjxray-db";
-+    rev = "381966a746cb4cf4a7f854f0e53caa3bf74fbe62";
-+    hash = "sha256-tQ1KfYj6kQq3fKBv6PAsqxm9btMNWFd5fT9UzOGMlkE=";
-+  };
-+
-+  nextpnrXilinxMeta = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "nextpnr-xilinx-meta";
-+    rev = "491aefcc15be159efc8ad8bff2a1a4b93fe487fe";
-+    hash = "sha256-oRVFPzdw9ctzT6iQ8YI3Q92LZTIlRPBZvJVjMqvDJQE=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nextpnr-xilinx";
-+  version = "0.8.2-unstable-2026-02-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "openXC7";
-+    repo = "nextpnr-xilinx";
-+    rev = "72d8217b80cafed22cbac1253a2f23ca1ee10806";
-+    hash = "sha256-YIwJfh6epUDGfWwHS0zjfcrx5A68NUY6gxyuEBb0g3A=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gitMinimal
-+    python312
-+  ];
-+
-+  buildInputs = [
-+    # Newer python fails with 'No version of Boost::Python 3.x could be found'
-+    python312Packages.boost
-+    python312
-+    eigen
-+  ]
-+  ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
-+
-+  cmakeFlags = [
-+    "-DCURRENT_GIT_VERSION=${lib.substring 0 7 finalAttrs.src.rev}"
-+    "-DARCH=xilinx"
-+    "-DBUILD_GUI=OFF"
-+    "-DBUILD_TESTS=OFF"
-+    "-DUSE_OPENMP=ON"
-+  ];
-+
-+  postPatch = ''
-+    # Boost.System is header-only in modern Boost; requiring the component fails
-+    # with CMake's FindBoost in nixpkgs.
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "set(boost_libs filesystem thread program_options iostreams system)" \
-+                     "set(boost_libs filesystem thread program_options iostreams)"
-+
-+    # GCC 15 requires explicit <cstdint> include for uint8_t in vendored json11.
-+    substituteInPlace 3rdparty/json11/json11.cpp \
-+      --replace-fail "#include <climits>" $'#include <climits>\n#include <cstdint>'
-+
-+    rm -rf xilinx/external/prjxray-db xilinx/external/nextpnr-xilinx-meta
-+    ln -s ${prjxrayDb} xilinx/external/prjxray-db
-+    ln -s ${nextpnrXilinxMeta} xilinx/external/nextpnr-xilinx-meta
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp nextpnr-xilinx bbasm $out/bin/
-+
-+    mkdir -p $out/share/nextpnr/external
-+    ln -s ${prjxrayDb} $out/share/nextpnr/external/prjxray-db
-+    cp -r ../xilinx/external/nextpnr-xilinx-meta $out/share/nextpnr/external/
-+    cp -r ../xilinx/python $out/share/nextpnr/
-+    cp ../xilinx/constids.inc $out/share/nextpnr/
-+
-+    runHook postInstall
-+  '';
-+
-+  strictDeps = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Place and route tool for Xilinx 7-series FPGAs";
-+    homepage = "https://github.com/openXC7/nextpnr-xilinx";
-+    license = lib.licenses.isc;
-+    mainProgram = "nextpnr-xilinx";
-+    maintainers = with lib.maintainers; [ rcoeurjoly ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## Things done
+
+Diff: https://github.com/exo-explore/exo/compare/v1.0.67...v1.0.68
+Changelog: https://github.com/exo-explore/exo/releases/tag/v1.0.68
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494174
+base-commit: 3d9b7e7c067c4c7037e531ddcf52aaa2746f0fa5
