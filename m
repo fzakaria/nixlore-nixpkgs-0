@@ -1,27 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
-Date: Wed, 25 Feb 2026 02:59:01 +0000
-Message-ID: <486143.rc2850550817@nixpkgs.nixlore.dev>
-In-Reply-To: <486143.rc2753463838@nixpkgs.nixlore.dev>
-References: <486143@nixpkgs.nixlore.dev> <486143.rc2753463838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprprop: 0.1-unstable-2025-12-18 -> 0.1-unstable-2026-02-19
+Date: Wed, 25 Feb 2026 10:48:06 +0000
+Message-ID: <486483.r3853420897@nixpkgs.nixlore.dev>
+In-Reply-To: <486483@nixpkgs.nixlore.dev>
+References: <486483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#discussion_r2850550817
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486483#pullrequestreview-3853420897
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
-> @@ -61,41 +65,54 @@ let
-> [...]
-> -      command = "mailpit version --no-release-check";
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +    version="$($out/bin/mailpit version --no-release-check)"
-> +    echo "$version" | grep -q ${version} || (echo -e "ERROR: Couldn't find version ${version} in\n$version"; exit 1)
-> +    runHook postInstallCheck
-> +  '';
+Approved.
 
-@stephank please review.
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
