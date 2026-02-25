@@ -1,55 +1,48 @@
-From: "adamgrav" <adamgrav@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.2.9 -> 1.2.13
-Date: Wed, 25 Feb 2026 11:46:19 +0000
-Message-ID: <493990.c3958713295@nixpkgs.nixlore.dev>
-In-Reply-To: <493990@nixpkgs.nixlore.dev>
-References: <493990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] haskell.packages.ghc914: fix build of dependencies of cabal2nix
+Date: Wed, 25 Feb 2026 11:48:02 +0000
+Message-ID: <493994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493990#issuecomment-3958713295
-X-GitHub-Login: adamgrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493994
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+cabal2nix itself needs 2.21.2 to reach nixpkgs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 493990`
-Commit: [`cf91b0d0ddab95c05e2e1ca80557813a0791e6e7`](https://github.com/NixOS/nixpkgs/commit/cf91b0d0ddab95c05e2e1ca80557813a0791e6e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf91b0d0ddab95c05e2e1ca80557813a0791e6e7..pull/493990/head))
-Merge: [`b3b555a66c48405828d7415b0557e4c23733e092`](https://github.com/NixOS/nixpkgs/commit/b3b555a66c48405828d7415b0557e4c23733e092)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/ollybeck/nixpkgs-review-gha/actions/runs/22394362443
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/493994
+base-commit: 89b61a4c827bf12b223642f59fcc0753efd528cb
