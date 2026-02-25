@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "KaoriLovedCakes" <KaoriLovedCakes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gpytorch: fix build
-Date: Wed, 25 Feb 2026 17:23:57 +0000
-Message-ID: <493846.merged.1772040237@nixpkgs.nixlore.dev>
-In-Reply-To: <493846@nixpkgs.nixlore.dev>
-References: <493846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanata.services.default: init
+Date: Wed, 25 Feb 2026 17:24:03 +0000
+Message-ID: <494052.c3960785033@nixpkgs.nixlore.dev>
+In-Reply-To: <494052@nixpkgs.nixlore.dev>
+References: <494052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493846
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494052#issuecomment-3960785033
+X-GitHub-Login: KaoriLovedCakes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2adbe4cf481c912940cd9c94b5a23a0209bb7d3b.
+Sorry for the oversight, I'm working on adding a test.
+
+Migrating was mentioned as a [GSoC idea](https://github.com/NixOS/GSoC/blob/main/ideas/2026.md?plain=1#L45), so I attempted this as a proof of concept. Maybe I should make it a draft instead?
