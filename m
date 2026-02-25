@@ -1,310 +1,68 @@
-From: "PygmySurfer" <PygmySurfer@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: gimme-aws-creds
-Date: Wed, 25 Feb 2026 15:22:28 +0000
-Message-ID: <494067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gamescope: build by wlroots 0.18
+Date: Wed, 25 Feb 2026 15:25:14 +0000
+Message-ID: <494068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494067
-X-GitHub-Login: PygmySurfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494068
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Technically, gamescope already uses wlroots 0.18. Only the build inputs from wlroots 0.17 are passed in, since gamescope has its own vendored copy of wlroots 0.18.
 
-- Unstable (26.05)
+I went ahead and verified: the only difference between the derivations is that lcms2 is added to the build inputs.
 
-### Steps to reproduce
-
-`sudo darwin-rebuild switch --flake .#hostName`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/322570803
-
-### Relevant log output
-```console
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/83n30c07lqaj09281g9z1sn9q9xaksx2-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tests/user_interface_mock.py"
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Executing setuptoolsBuildPhase
-setup.py build flags: ''
-/nix/store/zrm7dnnhidq7d9rh9n60xmrf8i4z11x8-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py:289: UserWarning: Unknown distribution option: 'test_suite'
-  warnings.warn(msg)
-/nix/store/zrm7dnnhidq7d9rh9n60xmrf8i4z11x8-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
-!!
-
-        ********************************************************************************
-        Please consider removing the following classifiers in favor of a SPDX license expression:
-
-        License :: OSI Approved :: Apache Software License
-
-        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
-        ********************************************************************************
-
-!!
-  self._finalize_license_expression()
-running bdist_wheel
-/nix/store/zrm7dnnhidq7d9rh9n60xmrf8i4z11x8-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:135: SetuptoolsDeprecationWarning: bdist_wheel.universal is deprecated
-!!
-
-        ********************************************************************************
-        With Python 2.7 end-of-life, support for building universal wheels
-        (i.e., wheels that support both Python 2 and Python 3)
-        is being obviated.
-        Please discontinue using this option, or if you still need it,
-        file an issue with pypa/setuptools describing your use case.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-        ********************************************************************************
-
-!!
-  self.finalize_options()
-running build
-running build_py
-creating build/lib/gimme_aws_creds
-copying gimme_aws_creds/dummy_webauthn.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/config.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/okta_identity_engine.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/ui.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/__init__.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/okta_classic.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/aws.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/duo_universal.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/webauthn.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/default.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/common.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/errors.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/u2f.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/main.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/duo.py -> build/lib/gimme_aws_creds
-copying gimme_aws_creds/registered_authenticators.py -> build/lib/gimme_aws_creds
-running build_scripts
-creating build/scripts-3.13
-copying and adjusting bin/gimme-aws-creds -> build/scripts-3.13
-copying bin/gimme-aws-creds.cmd -> build/scripts-3.13
-copying bin/gimme-aws-creds-autocomplete.sh -> build/scripts-3.13
-changing mode of build/scripts-3.13/gimme-aws-creds from 644 to 755
-changing mode of build/scripts-3.13/gimme-aws-creds.cmd from 644 to 755
-changing mode of build/scripts-3.13/gimme-aws-creds-autocomplete.sh from 644 to 755
-/nix/store/zrm7dnnhidq7d9rh9n60xmrf8i4z11x8-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
-!!
-
-        ********************************************************************************
-        Please avoid running ``setup.py`` directly.
-        Instead, use pypa/build, pypa/installer or other
-        standards-based tools.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-
-        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
-        ********************************************************************************
-
-!!
-  self.initialize_options()
-installing to build/bdist.macosx-14.0-arm64/wheel
-running install
-running install_lib
-creating build/bdist.macosx-14.0-arm64/wheel
-creating build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds
-copying build/lib/gimme_aws_creds/dummy_webauthn.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/config.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/okta_identity_engine.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/ui.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/__init__.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/okta_classic.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/aws.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/duo_universal.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/webauthn.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/default.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/common.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/errors.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/u2f.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/main.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/duo.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-copying build/lib/gimme_aws_creds/registered_authenticators.py -> build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds
-running install_egg_info
-running egg_info
-creating gimme_aws_creds.egg-info
-writing gimme_aws_creds.egg-info/PKG-INFO
-writing dependency_links to gimme_aws_creds.egg-info/dependency_links.txt
-writing requirements to gimme_aws_creds.egg-info/requires.txt
-writing top-level names to gimme_aws_creds.egg-info/top_level.txt
-writing manifest file 'gimme_aws_creds.egg-info/SOURCES.txt'
-reading manifest file 'gimme_aws_creds.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-warning: no files found matching 'LICENSE.txt'
-adding license file 'LICENSE'
-adding license file 'NOTICE'
-writing manifest file 'gimme_aws_creds.egg-info/SOURCES.txt'
-Copying gimme_aws_creds.egg-info to build/bdist.macosx-14.0-arm64/wheel/./gimme_aws_creds-2.8.2-py3.13.egg-info
-running install_scripts
-creating build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts
-copying build/scripts-3.13/gimme-aws-creds -> build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts
-copying build/scripts-3.13/gimme-aws-creds-autocomplete.sh -> build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts
-copying build/scripts-3.13/gimme-aws-creds.cmd -> build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts
-changing mode of build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts/gimme-aws-creds to 755
-changing mode of build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts/gimme-aws-creds-autocomplete.sh to 755
-changing mode of build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.data/scripts/gimme-aws-creds.cmd to 755
-creating build/bdist.macosx-14.0-arm64/wheel/gimme_aws_creds-2.8.2.dist-info/WHEEL
-creating 'dist/gimme_aws_creds-2.8.2-py2.py3-none-any.whl' and adding 'build/bdist.macosx-14.0-arm64/wheel' to it
-adding 'gimme_aws_creds/__init__.py'
-adding 'gimme_aws_creds/aws.py'
-adding 'gimme_aws_creds/common.py'
-adding 'gimme_aws_creds/config.py'
-adding 'gimme_aws_creds/default.py'
-adding 'gimme_aws_creds/dummy_webauthn.py'
-adding 'gimme_aws_creds/duo.py'
-adding 'gimme_aws_creds/duo_universal.py'
-adding 'gimme_aws_creds/errors.py'
-adding 'gimme_aws_creds/main.py'
-adding 'gimme_aws_creds/okta_classic.py'
-adding 'gimme_aws_creds/okta_identity_engine.py'
-adding 'gimme_aws_creds/registered_authenticators.py'
-adding 'gimme_aws_creds/u2f.py'
-adding 'gimme_aws_creds/ui.py'
-adding 'gimme_aws_creds/webauthn.py'
-adding 'gimme_aws_creds-2.8.2.data/scripts/gimme-aws-creds'
-adding 'gimme_aws_creds-2.8.2.data/scripts/gimme-aws-creds-autocomplete.sh'
-adding 'gimme_aws_creds-2.8.2.data/scripts/gimme-aws-creds.cmd'
-adding 'gimme_aws_creds-2.8.2.dist-info/licenses/LICENSE'
-adding 'gimme_aws_creds-2.8.2.dist-info/licenses/NOTICE'
-adding 'gimme_aws_creds-2.8.2.dist-info/METADATA'
-adding 'gimme_aws_creds-2.8.2.dist-info/WHEEL'
-adding 'gimme_aws_creds-2.8.2.dist-info/top_level.txt'
-adding 'gimme_aws_creds-2.8.2.dist-info/RECORD'
-removing build/bdist.macosx-14.0-arm64/wheel
-/nix/var/nix/builds/nix-80043-1313577585/source/dist /nix/var/nix/builds/nix-80043-1313577585/source
-Unpacking to: unpacked/gimme_aws_creds-2.8.2...OK
-Repacking wheel as ./gimme_aws_creds-2.8.2-py2.py3-none-any.whl...OK
-/nix/var/nix/builds/nix-80043-1313577585/source
-Finished executing setuptoolsBuildPhase
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Executing pypaInstallPhase
-Successfully installed gimme_aws_creds-2.8.2-py2.py3-none-any.whl
-Finished executing pypaInstallPhase
-Running phase: pythonOutputDistPhase
-@nix { "action": "setPhase", "phase": "pythonOutputDistPhase" }
-Executing pythonOutputDistPhase
-Finished executing pythonOutputDistPhase
-Running phase: fixupPhase
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-checking for references to /nix/var/nix/builds/nix-80043-1313577585/ in /nix/store/b6nj6cmz8gvrmr2jmz1cvz1y6plw0ck8-gimme-aws-creds-2.8.2...
-patching script interpreter paths in /nix/store/b6nj6cmz8gvrmr2jmz1cvz1y6plw0ck8-gimme-aws-creds-2.8.2
-stripping (with command strip and flags -S) in  /nix/store/b6nj6cmz8gvrmr2jmz1cvz1y6plw0ck8-gimme-aws-creds-2.8.2/lib /nix/store/b6nj6cmz8gvrmr2jmz1cvz1y6plw0ck8-gimme-aws-creds-2.8.2/bin
-checking for references to /nix/var/nix/builds/nix-80043-1313577585/ in /nix/store/n73sfyja3zckdnsvdk1v8bbl5934x7fh-gimme-aws-creds-2.8.2-dist...
-patching script interpreter paths in /nix/store/n73sfyja3zckdnsvdk1v8bbl5934x7fh-gimme-aws-creds-2.8.2-dist
-Rewriting #!/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/bin/python3.13 to #!/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12
-wrapping `/nix/store/b6nj6cmz8gvrmr2jmz1cvz1y6plw0ck8-gimme-aws-creds-2.8.2/bin/gimme-aws-creds'...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { "action": "setPhase", "phase": "installCheckPhase" }
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { "action": "setPhase", "phase": "pythonCatchConflictsPhase" }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { "action": "setPhase", "phase": "pythonRemoveBinBytecodePhase" }
-Running phase: pythonImportsCheckPhase
-@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: gimme_aws_creds
-Running phase: pytestCheckPhase
-@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
-Executing pytestCheckPhase
-pytest flags: -m pytest -k not\ \(test_build_factor_name_webauthn_registered\)
-[1m============================= test session starts ==============================[0m
-platform darwin -- Python 3.13.12, pytest-9.0.2, pluggy-1.6.0
-rootdir: /nix/var/nix/builds/nix-80043-1313577585/source
-configfile: pyproject.toml
-[1mcollecting ... [0m[1m
-collecting 13 items / 1 error                                                  [0m[1m
-collected 50 items / 1 error / 1 deselected / 49 selected                      [0m
-
-==================================== ERRORS ====================================
-[31m[1m_____________________ ERROR collecting tests/test_main.py ______________________[0m
-[31mImportError while importing test module '/nix/var/nix/builds/nix-80043-1313577585/source/tests/test_main.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/nix/store/h2y0a3x6hgznqq54rjszbi2x0rdnlgvb-python3-3.13.12/lib/python3.13/importlib/__init__.py:88: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_main.py:6: in <module>
-    from gimme_aws_creds.main import GimmeAWSCreds
-gimme_aws_creds/main.py:27: in <module>
-    from okta.api_client import APIClient
-E   ImportError: cannot import name 'APIClient' from 'okta.api_client' (/nix/store/zbrhcjfr228l2xj49kbbjvwmiaz7qng1-python3.13-okta-3.1.0/lib/python3.13/site-packages/okta/api_client.py)[0m
-[36m[1m=========================== short test summary info ============================[0m
-[31mERROR[0m tests/test_main.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-[31m======================== [33m1 deselected[0m, [31m[1m1 error[0m[31m in 3.49s[0m[31m ========================[0m
+Diff of derivation
 ```
-### Additional context
+diff --git a/nix/store/232gcj4s19sv6zzx2r8z89jlbssf132r-gamescope-3.16.20.drv b/nix/store/navy3xl9nrwx908qip5v3r7hxh8120rk-gamescope-3.16.20.drv
+index b4472db6e0ca..0a5f8ea29c90 100644
+--- a/nix/store/232gcj4s19sv6zzx2r8z89jlbssf132r-gamescope-3.16.20.drv
++++ b/nix/store/navy3xl9nrwx908qip5v3r7hxh8120rk-gamescope-3.16.20.drv
+@@ -1 +1 @@
+ Derive([("out","/nix/store/5
+-jk6vjv2ykd55bzb5rj13fq6hadf2vla
++ljaqlca8n8mfn0k095s6mncg1nk3vxg
+ -gamescope-3.16.20","","")],[("/nix/store/0c4aq0f8djzdz6wj6invszglbp4r8cbm-wayland-scanner-1.24.0.drv",["dev"]),("/nix/store/0yf4qwx2j2hynq5j0k1l01jpxmr08xhg-libcap-2.77.drv",["dev"]),("/nix/store/10chqyh36xx7jg0lmzmz5kwgjn90rd4q-meson-1.10.1.drv",["out"]),("/nix/store/1vsmbjn6qscs627qjy38sx7sig3lz81v-libinput-1.29.2.drv",["dev"]),("/nix/store/3v0p7ar8jamvbjhxycj0mbz5wyh0iczz-libxcb-errors-1.0.1.drv",["dev"]),("/nix/store/47wrxvnq81536rjmfs6f4chrbfnyqshc-xprop-1.2.8.drv",["out"]),("/nix/store/4bqkd9nxc4nbs0gfgfk6hzdhwj35p92z-wayland-protocols-1.47.drv",["out"]),("/nix/store/4sflgpi32p1q6znl8c320hncgs1sp9d5-pkg-config-wrapper-0.29.2.drv",["out"]),("/nix/store/6j4r0x9927ci1c7wfvvrr8sy88l9izjw-wayland-1.24.0.drv",["dev"]),("/nix/store/71g65hf0w0jba5r7fc9786njjx1v5rr9-bash-5.3p9.drv",["out"]),("/nix/store/7p4bydr4blmyabm8n995yc6xpkfk2nhd-libx11-1.8.12.drv",["dev"]),("/nix/store/8p7vijh4pnk7j3jffqar0bcq6x52lfgn-libxext-1.3.7.drv",["dev"]),("/nix/store/9sqyqgv97qqp5bi398dlm8f8vaagg9xq-libdecor-0.2.5.drv",["dev"]),("/nix/store/a51j3nmwa6jskd8qy74wjawg1fcwb2y9-cmake-4.1.2.drv",["out"]),("/nix/store/arwdkac5w8wng44yxjqlyh1xc9shvb3a-libxi-1.8.2.drv",["dev"]),("/nix/store/ay0skgdxqcsr38daychivwy97j982i1h-vulkan-loader-1.4.341.0.drv",["dev","out"]),("/nix/store/bpad3kdlchyaa8j83pbq2qs5phf2hjc7-libavif-1.3.0.drv",["dev"]),("/nix/store/cjkrbjygc5ndwvh9cg33iqk1p5aiq0a6-libxres-1.2.3.drv",["dev"]),("/nix/store/cy31jlqac1640vvmdwr1baphjrqvppfv-libxcomposite-0.4.7.drv",["dev"]),("/nix/store/dv8k62wqmp62bsj967qcqab9akm558ar-stb-0-unstable-2023-01-29.drv",["out"]),("/nix/store/g3jn5k5ankwfxbws7gbbs8rj3p035sd5-libglvnd-1.7.0.drv",["dev"]),("/nix/store/g4im1iawnzv3iw7klavl58qa4dxyq9dg-libei-1.5.0.drv",["out"]),("/nix/store/g4kpf1wrzs36jvqas9810lxpycfl1agl-libdisplay-info-0.3.0.drv",["out"]),("/nix/store/hcqs2vmi3m2rkpf98nya4hbr113fmw42-libxcb-1.17.0.drv",["dev"]),("/nix/store/hvjx2md50w1xk6qycvjyldpq0487lcql-gbenchmark-1.9.4.drv",["out"]),("/nix/store/if7vfb9n1qvmf7h35jc7bzrgpzmy294h-glm-1.0.2.drv",["out"]),("/nix/store/ipfvs60xafdzyb7hdv4scl0f2afgswnh-pixman-0.46.4.drv",["out"]),("/nix/store/jijdlgzj37k7h30ya1ljprswxjmg946n-libxcb-render-util-0.3.10.drv",["dev"]),("/nix/store/kdf5yvl26davw822xy154v1bghpfpbn5-4ce1a91fb219f570b0871071a2ec8ac97d90c0bc.diff.drv",["out"]),("/nix/store/kip6iyrs98zdf9m4fmk7cfld8lda39bw-pipewire-1.4.10.drv",["dev"]),("/nix/store/lbi7s1gh87lc2mw79czx7ky817m2ivln-libxcursor-1.2.3.drv",["dev"]),("/nix/store/lmvxacc3hirfnfayxywzb91zq20qcvph-libxmu-1.3.1.drv",["dev"]),("/nix/store/mfl1j2mmnd7b4j97b653raqnrszim5ff-make-binary-wrapper-hook.drv",["out"]),("/nix/store/ndrvv2w7javplvczr8awdg5ljvprf8zq-libxdamage-1.1.7.drv",["dev"]),("/nix/store/nmsm38bdg51jrk31k5wrzlbhxg3998pc-ninja-1.13.2.drv",["out"]),("/nix/store/nx4bb7wpmq48wcv9y4aww4bs65j7gb9h-libxxf86vm-1.1.7.drv",["dev"]),("/nix/store/q8mll3d3hv258ib9qypkvpvs24kmdkz8-hwdata-0.404.drv",["out"]),("/nix/store/qh8i16a5a2i21wlbl5qxivggsc52q8aw-sdl2-compat-2.32.64.drv",["dev"]),("/nix/store/rmfqfhpwcifhmcmi24dljykgrmx0fpq6-git.drv",["out"]),("/nix/store/rzk44pd4vfrzh6v5kg5abp83x22v0wg1-libliftoff-0.5.0.drv",["out"]),("/nix/store/s1lqhrh6k8cibxj5481rgwnv4iidxp6a-libxkbcommon-1.11.0.drv",["dev"]),("/nix/store/s1xwskq8mmirknxqn30sa8bwbb902167-stdenv-linux.drv",["out"]),("/nix/store/s2h0lp0m59cpragags7p355hhj7vrh1s-python3-3.13.12.drv",["out"]),("/nix/store/sasnhv9bx39hlx3b8qdnksf27qnip1ak-v4l-utils-1.32.0.drv",["dev"]),("/nix/store/sx9ilc38b0wzn72j33q6qxbg1zv91sn7-seatd-0.9.2.drv",["dev"]),("/nix/store/vbg0z739yxndlp2anc58x7sa2mzf4w62-mesa-libgbm-25.1.0.drv",["out"]),("/nix/store/vqdprdiidhcl18xna53la3m8x0nmgsmc-xwayland-24.1.9.drv",["out"]),("/nix/store/wc0awffwqnk9y8j46ln8wwcsc2rscfda-source.drv",["out"]),("/nix/store/x6b7sqnprhaw6ciaivxqbarqykvhrhx0-lcms2-2.18.drv",["dev"]),("/nix/store/x6sk28f6y8b1zhzykswjjgmfj0r3jhjm-xwininfo-1.1.6.drv",["out"]),("/nix/store/xgj8z8xaplllb4yj695lmsz26lri612p-glslang-16.2.0.drv",["dev"]),("/nix/store/xivvlhj283qvzm1f43mf9bkdbwfcd7n7-libxcb-wm-0.4.2.drv",["dev"]),("/nix/store/xk47lhhagqsmc8w5nks9023gb805bn15-luajit-2.1.1741730670.drv",["out"]),("/nix/store/xki37wjr182gh3wlhmmjas0vxzhc6pr1-source.drv",["out"]),("/nix/store/xlsgy5195wgs3xsp8qv7xpb763nrv519-patchelf-0.18.0-unstable-2025-08-13.drv",["out"]),("/nix/store/ygr7mlmsrblbqmay0x0b4ry50pdhazxd-libxtst-1.2.5.drv",["out"]),("/nix/store/za8zrkp2g8z8wxvs2p6jqdi8aw8dlnwl-libdrm-2.4.131.drv",["dev"]),("/nix/store/zd2d35xly2dbh312fldq4dm95gh7a8zj-libxrender-0.9.12.drv",["dev"]),("/nix/store/zx070i8avbiwc7vz5fcwxl2h13rx5ajs-libxcb-image-0.4.1.drv",["dev"])],["/nix/store/34n3w4pdkxn4vv0yr8mw7l2vmhzx4c5v-gamescopereaper.patch","/nix/store/fbijw6qf0b1h2frv275x36wa9vavasbx-shaders-path.patch","/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh","/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"],"x86_64-linux","/nix/store/2hjsch59amjs3nbgh7ahcfzm2bfwl8zi-bash-5.3p9/bin/bash",["-e","/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh","/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"],[("NIX_MAIN_PROGRAM","gamescope"),("__structuredAttrs",""),("buildInputs","/nix/store/6yhggj3nvdnw6sjazy37gsm777i6dcq7-pipewire-1.4.10-dev /nix/store/m3b3fnv33pzhhbadwg3qdqpcjvlg83jn-hwdata-0.404 /nix/store/hppiap02zqbx9d3bh0xpzbmnp5ai2d11-libx11-1.8.12-dev /nix/store/lhzl3z3rgn2zif730ww2fyb1d8gfrnk1-libxcb-1.17.0-dev /nix/store/blr5zdnxfckm1690cdx6anmh3s17sx5p-wayland-1.24.0-dev /nix/store/djsln0xc25vs7cng9vdd7zljb0i1flyk-wayland-protocols-1.47 /nix/store/5vq341gkk6ydjw8zkxskg9kzq2j71zpk-vulkan-loader-1.4.341.0-dev /nix/store/ish3i81wmmjigpnwldqav0m7xx268whl-libliftoff-0.5.0 /nix/store/lh0swn5rqchl3njjl9n37rl43i5qiakr-libdisplay-info-0.3.0 /nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev /nix/store/6hga7ryjvv3f94lpi5d2qmsacs14ixmj-libcap-2.77-dev /nix/store/ixxx8nb52qxl25lix063rb35lk94p7r8-libxkbcommon-1.11.0-dev /nix/store/6nmmqzmb1sw5fdyd4fs2yfara8gcidd9-mesa-libgbm-25.1.0 /nix/store/s60msvirzaknyjgpsc8yyld1qg5i3hn5-pixman-0.46.4 /nix/store/nsvinpilr39fw19xcj8nizaspjjk5209-seatd-0.9.2-dev /nix/store/5vq341gkk6ydjw8zkxskg9kzq2j71zpk-vulkan-loader-1.4.341.0-dev /nix/store/blr5zdnxfckm1690cdx6anmh3s17sx5p-wayland-1.24.0-dev /nix/store/djsln0xc25vs7cng9vdd7zljb0i1flyk-wayland-protocols-1.47 /nix/store/hppiap02zqbx9d3bh0xpzbmnp5ai2d11-libx11-1.8.12-dev /nix/store/1ssj40scx81hsxriwzmwrdwj9j9y19jp-libxcb-errors-1.0.1-dev /nix/store/p0qjpj7da5pmr4m7mq5gpsh9gvdqnb7z-libxcb-image-0.4.1-dev /nix/store/yg9jd5q345c1xq4zwzik3wh9hhfsf8hx-libxcb-render-util-0.3.10-dev /nix/store/cmkhcjaky7nc8cr1j7v84rwhfmy34g4h-libxcb-wm-0.4.2-dev /nix/store/ps0i6lzz3r7g77kfq6y36v98iaxg2dc1-xwayland-24.1.9 /nix/store/65
++rix70m2gbnmdjpn36ipxj8mxip2hxd-lcms2-2.18-dev /nix/store
+ /hkrxxm9zaq7sk5r4641af435blrj0rs1-libxcomposite-0.4.7-dev /nix/store/95slvq54fq3i2253cbarw474073amznp-libxcursor-1.2.3-dev /nix/store/v0p05yhqamh1w8avs6g7gyyg7w2zjcc8-libxdamage-1.1.7-dev /nix/store/7cxd1fc7plwpfr1k4l9d58xv46dingpw-libxext-1.3.7-dev /nix/store/84npw6vm45bid1glazws5j15ibc8nm61-libxi-1.8.2-dev /nix/store/xr3fbzqmnpy4jc1ychjnhnfjwiyhhjjz-libxmu-1.3.1-dev /nix/store/xr8bh0qk2d1jj3yvi2k8flhdal3svy0q-libxrender-0.9.12-dev /nix/store/706fqv1jk3w4cwij85biqjg9dw5v84ws-libxres-1.2.3-dev /nix/store/dsiscq5967bw476v50xq294qq4kwhzvs-libxtst-1.2.5 /nix/store/i1icx7y6gm7md9mhxql4i0kw303139sv-libxxf86vm-1.1.7-dev /nix/store/k3cpr762l5psk2s5ff89yyl67s4jxaw6-libavif-1.3.0-dev /nix/store/6g92fqnx6cwza2243r78p7rqmay8ssik-libdrm-2.4.131-dev /nix/store/v0r9hcsvddbb91wm8pzbib1jr98qimrw-libei-1.5.0 /nix/store/9668vm336d1v4z53yx7x57savnvh1bbx-sdl2-compat-2.32.64-dev /nix/store/22x05q9pd7m11kwym4flkq8zlh9j93r2-libdecor-0.2.5-dev /nix/store/kiw1h4pbwcfxcfr8ipkb8915avawq3q8-libinput-1.29.2-dev /nix/store/ixxx8nb52qxl25lix063rb35lk94p7r8-libxkbcommon-1.11.0-dev /nix/store/n0fmlcfrfhp0q6hnhlynszajmsq6zkkd-gbenchmark-1.9.4 /nix/store/s60msvirzaknyjgpsc8yyld1qg5i3hn5-pixman-0.46.4 /nix/store/6hga7ryjvv3f94lpi5d2qmsacs14ixmj-libcap-2.77-dev /nix/store/65rix70m2gbnmdjpn36ipxj8mxip2hxd-lcms2-2.18-dev /nix/store/7rk2ic67w77kvirns0c14151q253jxra-luajit-2.1.1741730670"),("builder","/nix/store/2hjsch59amjs3nbgh7ahcfzm2bfwl8zi-bash-5.3p9/bin/bash"),("cmakeFlags",""),("configureFlags",""),("depsBuildBuild","/nix/store/1nv3i8mpypy3d516f4pd95m0w72r73jy-pkg-config-wrapper-0.29.2"),("depsBuildBuildPropagated",""),("depsBuildTarget",""),("depsBuildTargetPropagated",""),("depsHostHost",""),("depsHostHostPropagated",""),("depsTargetTarget",""),("depsTargetTargetPropagated",""),("doCheck",""),("doInstallCheck",""),("mesonFlags","-Denable_gamescope=true -Denable_gamescope_wsi_layer=false -Dglm_include_dir=/nix/store/n86w3samll36nmayl4w4b8c13n9saib0-glm-1.0.2/include -Dstb_include_dir=/nix/store/gf4qg96gci07mzs2a7ng5i5xz0p82ccq-stb-0-unstable-2023-01-29/include/stb"),("mesonInstallFlags","--skip-subprojects"),("name","gamescope-3.16.20"),("nativeBuildInputs","/nix/store/qds74v6m6fky8cpwrgd7jwfy3clga3i9-meson-1.10.1 /nix/store/1nv3i8mpypy3d516f4pd95m0w72r73jy-pkg-config-wrapper-0.29.2 /nix/store/4siii6hvzs9ymbq37k04vcpx6xnybz21-ninja-1.13.2 /nix/store/3njk768xl6ia4hdvp9gh2cqr3n5w3sya-wayland-scanner-1.24.0-dev /nix/store/1m0z4ixir10fg7ba7g131js04bxgv265-cmake-4.1.2 /nix/store/bckcp8nkmnd77lxhqj6kgh78ikybhvg4-git /nix/store/vnipz01anjnx9psrraiak58085lhw75b-make-binary-wrapper-hook /nix/store/g6rm2n1pj97gwblrqrbc3wm2zhkk57cz-glslang-16.2.0-dev /nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12 /nix/store/m3b3fnv33pzhhbadwg3qdqpcjvlg83jn-hwdata-0.404 /nix/store/bjwc1qsdwiz4xxy6jz2c5f0sjnq3srw8-v4l-utils-1.32.0-dev"),("out","/nix/store/5
+-jk6vjv2ykd55bzb5rj13fq6hadf2vla
++ljaqlca8n8mfn0k095s6mncg1nk3vxg
+ -gamescope-3.16.20"),("outputs","out"),("patches","/nix/store/fbijw6qf0b1h2frv275x36wa9vavasbx-shaders-path.patch /nix/store/34n3w4pdkxn4vv0yr8mw7l2vmhzx4c5v-gamescopereaper.patch /nix/store/ymwhqbbx3qigmjgwvwdz9d654x15v1qp-4ce1a91fb219f570b0871071a2ec8ac97d90c0bc.diff"),("pname","gamescope"),("postInstall","# using patchelf unstable because the stable version corrupts the binary\n/nix/store/hhp05alxwa9nsk7yqdh2x9a7w3q9ad4m-patchelf-0.18.0-unstable-2025-08-13/bin/patchelf $out/bin/gamescope \\\n  --add-rpath /nix/store/1il4q8s87v0p8xp1g2q8mmbswbwkj23l-vulkan-loader-1.4.341.0/lib --add-needed libvulkan.so.1\n\n# --debug-layers flag expects these in the path\nwrapProgram \"$out/bin/gamescope\" \\\n  --prefix PATH : /nix/store/4kljicprjqg8hwf0dqw88gw9jy0lb859-xprop-1.2.8/bin:/nix/store/g49xskmhajpkim7ai75g5wrk84b97sj0-xwininfo-1.1.6/bin\n\n# Install ReShade shaders\nmkdir -p $out/share/gamescope/reshade\ncp -r /nix/store/8gvk5549pbj354cxij1sci9yzx5hrf55-source/* $out/share/gamescope/reshade/\n"),("postPatch","substituteInPlace src/reshade_effect_manager.cpp --replace-fail \"@out@\" \"$out\"\n\n# Patching shebangs in the main `libdisplay-info` build\npatchShebangs subprojects/libdisplay-info/tool/gen-search-table.py\n\n# Replace gamescopereeaper with absolute path\nsubstituteInPlace src/Utils/Process.cpp --subst-var-by \"gamescopereaper\" \"$out/bin/gamescopereaper\"\npatchShebangs default_extras_install.sh\n"),("propagatedBuildInputs",""),("propagatedNativeBuildInputs",""),("src","/nix/store/h01xw1ia0ffbkw6w5p9x7xzx9k0m22xc-source"),("stdenv","/nix/store/zkiy4zv8wz3v95bj6fdmkqwql8x1vnhb-stdenv-linux"),("strictDeps","1"),("system","x86_64-linux"),("version","3.16.20")])
+~
+```
+## Things done
 
-_No response_
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### System metadata
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.3.0, macOS 26.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.26.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/ibkqqv0s59z3yalkc3y1gw4aiscwhxkp-source`
-
-### Notify maintainers
-
-@jbgosselin
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/494067
+GitHub: https://github.com/NixOS/nixpkgs/pull/494068
+base-commit: 591f7d7864e0d61734a4e741c5dbbee5cf98298f
