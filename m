@@ -1,15 +1,29 @@
-From: "JeffersonBledsoe" <JeffersonBledsoe@users.noreply.github.com>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flyctl: 0.3.209 -> 0.4.15
-Date: Wed, 25 Feb 2026 10:23:13 +0000
-Message-ID: <473544.c3958251729@nixpkgs.nixlore.dev>
-In-Reply-To: <473544@nixpkgs.nixlore.dev>
-References: <473544@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 18:39:41 +0000
+Message-ID: <473544.rc2854717268@nixpkgs.nixlore.dev>
+In-Reply-To: <473544.rc2837646584@nixpkgs.nixlore.dev>
+References: <473544@nixpkgs.nixlore.dev> <473544.rc2837646584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473544#issuecomment-3958251729
-X-GitHub-Login: JeffersonBledsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473544#discussion_r2854717268
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to bump this to '[0.4.15](https://github.com/superfly/flyctl/releases/tag/v0.4.15)' before merge once the hash mismatch issue is resolved?
+> diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
+> @@ -7,22 +7,23 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "superfly";
+>      repo = "flyctl";
+>      rev = "v${version}";
+>      leaveDotGit = true;
+> -    hash = "sha256-hzKKCwGTaz1MFQ1+F9piNBnaEDZJwJqoerR1c/uzSsQ=";
+> +    hash = "sha256-0jHarrKDPr78RZYUKMzoPQ3gB1YTKbc+nOCCcY3hfVs=";
+
+Thanks for your example @marcin-serwin!
+
+Pushed a fix using postFetch to extract VCS info before removing .git, and patched Commit() to use a package-level var that gets injected via substituteInPlace in preBuild.
