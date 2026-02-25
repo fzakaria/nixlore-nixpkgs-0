@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zeroad
-Date: Wed, 25 Feb 2026 22:26:47 +0000
-Message-ID: <493870.c3962492977@nixpkgs.nixlore.dev>
-In-Reply-To: <493870@nixpkgs.nixlore.dev>
-References: <493870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-02-16 -> 0.0.27-unstable-2026-02-23
+Date: Wed, 25 Feb 2026 22:30:18 +0000
+Message-ID: <493852.merged.1772058618@nixpkgs.nixlore.dev>
+In-Reply-To: <493852@nixpkgs.nixlore.dev>
+References: <493852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493870#issuecomment-3962492977
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493852
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be fixed by https://github.com/NixOS/nixpkgs/pull/492298
+Merged into master as 252296ae9bdfa2dc25315ef377dbab1c5abe040d.
