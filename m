@@ -1,47 +1,87 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audio-mirroring: init at 0.1.0
-Date: Wed, 25 Feb 2026 22:41:17 +0000
-Message-ID: <494177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audio-mirroring: init at 0.1.0
+Date: Wed, 25 Feb 2026 22:41:18 +0000
+Message-ID: <494177.patch.5c6ff1111eed@nixpkgs.nixlore.dev>
+In-Reply-To: <494177@nixpkgs.nixlore.dev>
+References: <494177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494177/commits/5c6ff1111eede4b09cc437e46585cffd7fbb1479
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494177
-base-commit: d52d447107441f15e724c8252e462133b9b1da72
+ pkgs/by-name/au/audio-mirroring/package.nix | 62 +++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/au/audio-mirroring/package.nix
+
+diff --git a/pkgs/by-name/au/audio-mirroring/package.nix b/pkgs/by-name/au/audio-mirroring/package.nix
+new file mode 100644
+index 000000000000..da613a692432
+--- /dev/null
++++ b/pkgs/by-name/au/audio-mirroring/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  cargo,
++  desktop-file-utils,
++  fetchFromGitHub,
++  glib,
++  gtk4,
++  libadwaita,
++  meson,
++  ninja,
++  pipewire,
++  pkg-config,
++  rustPlatform,
++  rustc,
++  stdenv,
++  wrapGAppsHook4,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "audio-mirroring";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "mkg20001";
++    repo = "audio-mirroring";
++    tag = "v${version}";
++    hash = "sha256-GMgFrA8fxaB4W+FDkxfe++RBSChbh59RvWZZwmd/CRo=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-tTnrwtLw251aQaM2zUh/sS4MGlmRbZxFROgTRwo9ZlU=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++    rustPlatform.bindgenHook
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    desktop-file-utils
++    glib
++    gtk4
++    libadwaita
++    pipewire
++  ];
++
++  meta = with lib; {
++    description = "Audio Mirroring for Linux";
++    homepage = "https://github.com/mkg20001/audio-mirroring";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ mkg20001 ];
++    platforms = platforms.linux;
++    mainProgram = "audio-mirroring";
++  };
++}
