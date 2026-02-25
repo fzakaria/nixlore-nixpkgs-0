@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
-Date: Wed, 25 Feb 2026 01:04:36 +0000
-Message-ID: <492341.c3955751604@nixpkgs.nixlore.dev>
-In-Reply-To: <492341@nixpkgs.nixlore.dev>
-References: <492341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grind: init at v0.8.1-alpha
+Date: Wed, 25 Feb 2026 02:05:02 +0000
+Message-ID: <492538.rc2850428961@nixpkgs.nixlore.dev>
+In-Reply-To: <492538.patch.9444f970dfc5@nixpkgs.nixlore.dev>
+References: <492538@nixpkgs.nixlore.dev> <492538.patch.9444f970dfc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-3955751604
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492538#discussion_r2850428961
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now have hardware on the way, so I can probably test this in a few days.
+> diff --git a/pkgs/by-name/gr/grind/package.nix b/pkgs/by-name/gr/grind/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Java builds, without the headache";
+> +    homepage = "https://github.com/AnharHussainMiah/grind";
+> +    downloadPage = "https://github.com/AnharHussainMiah/grind/releases";
+> +    changelog = "https://github.com/AnharHussainMiah/grind/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.gpl3;
+
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
