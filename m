@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markdown: 3.10.1 -> 3.10.2
-Date: Wed, 25 Feb 2026 18:40:16 +0000
-Message-ID: <493797.merged.1772044816@nixpkgs.nixlore.dev>
-In-Reply-To: <493797@nixpkgs.nixlore.dev>
-References: <493797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpi: 5.0.9 -> 5.0.10
+Date: Wed, 25 Feb 2026 18:45:05 +0000
+Message-ID: <493865.merged.1772045105@nixpkgs.nixlore.dev>
+In-Reply-To: <493865@nixpkgs.nixlore.dev>
+References: <493865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493865
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8aa148daadb679a04c29679d9050eedbab290291.
+Merged into staging as 765a79f9247f240598727408a8eb1761d6297637.
