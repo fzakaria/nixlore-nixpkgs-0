@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: 3.75.2 -> 3.75.3
-Date: Wed, 25 Feb 2026 23:30:25 +0000
-Message-ID: <493948.merged.1772062225@nixpkgs.nixlore.dev>
-In-Reply-To: <493948@nixpkgs.nixlore.dev>
-References: <493948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guake: fix build with newer python version
+Date: Wed, 25 Feb 2026 23:30:38 +0000
+Message-ID: <493932.rc2856020372@nixpkgs.nixlore.dev>
+In-Reply-To: <493932.rc2855268306@nixpkgs.nixlore.dev>
+References: <493932@nixpkgs.nixlore.dev> <493932.rc2855268306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493948
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493932#discussion_r2856020372
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3459ff1a059b3aac7d6b928b31bd7cfe274dab0b.
+> diff --git a/pkgs/by-name/gu/guake/package.nix b/pkgs/by-name/gu/guake/package.nix
+> @@ -66,18 +66,19 @@ python311Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> -  propagatedBuildInputs = with python311Packages; [
+> +  propagatedBuildInputs = with python313Packages; [
+>      dbus-python
+>      pycairo
+>      pygobject3
+>      setuptools-scm
+>      pyyaml
+> +    distutils
+
+Added -- out of curiousity, what is `build-system`? Seems like something unique to `buildPythonApplication`?
