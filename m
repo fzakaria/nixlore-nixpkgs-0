@@ -1,63 +1,60 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eden: 0.1.1 -> 0.2.0-rc1
-Date: Wed, 25 Feb 2026 00:00:59 +0000
-Message-ID: <493850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eden: 0.1.1 -> 0.2.0-rc1
+Date: Wed, 25 Feb 2026 00:01:00 +0000
+Message-ID: <493850.patch.22f1fa7ccf5b@nixpkgs.nixlore.dev>
+In-Reply-To: <493850@nixpkgs.nixlore.dev>
+References: <493850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493850/commits/22f1fa7ccf5b5b96e66db07384b22c0df72c1174
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.eden-emu.dev/eden-emu/eden/releases/tag/v0.2.0-rc1
-
-Hey, this isn't a full release, but a release candidate.
-If I should wait for a full release, just let me know and I put this pull request into draft.
-
-The patch for aarch64 didn't apply to the new version, so I've updated it as well.
-The rest of the build system didn't change for us, as far as I know.
-
-Have a great day!
-
-This version brings a some new features like
-
-> - Updates and DLC without installing to NAND
-> - A grid and icon-only view for desktop
-> - Direct mod import from a folder or zip file
-> - Turbo and Slow mode toggles
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493850
-base-commit: b7234e1c17a7376b9b7de810acd50d95019ab254
+ pkgs/by-name/ed/eden/aarch64-disable-fastmem.patch | 8 ++++----
+ pkgs/by-name/ed/eden/package.nix                   | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ed/eden/aarch64-disable-fastmem.patch b/pkgs/by-name/ed/eden/aarch64-disable-fastmem.patch
+index de9a50a070c9..65d9e0b5d8df 100644
+--- a/pkgs/by-name/ed/eden/aarch64-disable-fastmem.patch
++++ b/pkgs/by-name/ed/eden/aarch64-disable-fastmem.patch
+@@ -1,11 +1,11 @@
+ diff --git a/src/common/settings.cpp b/src/common/settings.cpp
+-index 2c88356888..96198006b7 100644
++index c952567e63..ac19b9cf84 100644
+ --- a/src/common/settings.cpp
+ +++ b/src/common/settings.cpp
+-@@ -176,7 +176,7 @@ bool IsFastmemEnabled() {
+-     if (values.cpu_accuracy.GetValue() == CpuAccuracy::Unsafe) {
++@@ -178,7 +178,7 @@ bool IsFastmemEnabled() {
++         return bool(values.cpuopt_fastmem);
++     else if (values.cpu_accuracy.GetValue() == CpuAccuracy::Unsafe)
+          return bool(values.cpuopt_unsafe_host_mmu);
+-     }
+ -#if !defined(__APPLE__) && !defined(__linux__) && !defined(__ANDROID__) && !defined(_WIN32)
+ +#if !defined(__APPLE__) && !defined(__linux__) && !defined(__ANDROID__) && !defined(_WIN32) || (defined(__linux__) && defined(__aarch64__))
+      return false;
+diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
+index 03a9d3ed524e..0573d8b07756 100644
+--- a/pkgs/by-name/ed/eden/package.nix
++++ b/pkgs/by-name/ed/eden/package.nix
+@@ -90,14 +90,14 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eden";
+-  version = "0.1.1";
++  version = "0.2.0-rc1";
+ 
+   src = fetchFromGitea {
+     domain = "git.eden-emu.dev";
+     owner = "eden-emu";
+     repo = "eden";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tkro7ZHgn2809Utf/Li5+OiseywyQKH15eqphxlJZQQ=";
++    hash = "sha256-6vUtNI4lqPffcCpctVv0tDfoqTShaUDGNPEOmfmnkbU=";
+   };
+ 
+   nativeBuildInputs = [
