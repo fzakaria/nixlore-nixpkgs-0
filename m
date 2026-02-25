@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 5.9.1 -> 5.9.2
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 147.0.4-1 -> 148.0-1
 Date: Wed, 25 Feb 2026 00:20:03 +0000
-Message-ID: <493854.patch.715d868b2c56@nixpkgs.nixlore.dev>
-In-Reply-To: <493854@nixpkgs.nixlore.dev>
-References: <493854@nixpkgs.nixlore.dev>
+Message-ID: <493855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493854/commits/715d868b2c56522a6d47b3150ec9c34640970dfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #493791.
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 289997157cbd..2de933e8f274 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "myks";
--  version = "5.9.1";
-+  version = "5.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8vHDWex+xv9E+MYh2FFWj34WJhmfLr+eioVzAm50/TI=";
-+    hash = "sha256-xDggxh9IkfFwKFS5U3SmL4HCbMw3J+N+vYNKfmh0E44=";
-   };
- 
-   vendorHash = "sha256-b1uLNz8dSJnJ0tevdm79x9YVas+Wh9//4o+k6fEckZA=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493855
+base-commit: b857e3695286e8633a1300b5c17c69b372c53b6e
