@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spedread: 2.6.2 -> 2.7.0
-Date: Wed, 25 Feb 2026 20:26:13 +0000
-Message-ID: <494144.patch.9ba50a3d8b60@nixpkgs.nixlore.dev>
-In-Reply-To: <494144@nixpkgs.nixlore.dev>
-References: <494144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-25.11] electron_{38,39,40}: updates
+Date: Wed, 25 Feb 2026 20:33:07 +0000
+Message-ID: <494145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494144/commits/9ba50a3d8b607167f793bb5f719b62ba806d1f66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494145
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spedread/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #493809.
 
-diff --git a/pkgs/by-name/sp/spedread/package.nix b/pkgs/by-name/sp/spedread/package.nix
-index 50aa4bff1cdc..6601c650c69a 100644
---- a/pkgs/by-name/sp/spedread/package.nix
-+++ b/pkgs/by-name/sp/spedread/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spedread";
--  version = "2.6.2";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Darazaki";
-     repo = "Spedread";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZGIW0FmrVgjoUKjbF6wTxihVu3QMD7BpfZY6YOyfXlg=";
-+    hash = "sha256-3Ykucgw2LkW22gn4nroCO22CbfLB9DGeyyv+PS3fv2U=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494145
+base-commit: 1267bb4920d0fc06ea916734c11b0bf004bbe17e
