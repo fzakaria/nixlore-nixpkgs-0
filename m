@@ -1,48 +1,97 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] speedtest-tracker: init at 1.13.10, nixos/speedtest-tracker: init module
-Date: Wed, 25 Feb 2026 07:28:35 +0000
-Message-ID: <493927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] speedtest-tracker: init at 1.13.10
+Date: Wed, 25 Feb 2026 07:28:36 +0000
+Message-ID: <493927.patch.1d9a649ed174@nixpkgs.nixlore.dev>
+In-Reply-To: <493927@nixpkgs.nixlore.dev>
+References: <493927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493927/commits/1d9a649ed174279bcaf77d1827d3f8d06a61acbe
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have never packaged a PHP package/module, please tell me if its not the recommended way.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/493927
-base-commit: 5a22af774a9d7a16a4e7fd0e274457e86c2a9251
+ pkgs/by-name/sp/speedtest-tracker/package.nix | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/sp/speedtest-tracker/package.nix
+
+diff --git a/pkgs/by-name/sp/speedtest-tracker/package.nix b/pkgs/by-name/sp/speedtest-tracker/package.nix
+new file mode 100644
+index 000000000000..e27192d78402
+--- /dev/null
++++ b/pkgs/by-name/sp/speedtest-tracker/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  nodejs,
++  fetchNpmDeps,
++  buildPackages,
++  php84,
++  nixosTests,
++  dataDir ? "/var/lib/speedtest-tracker",
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "speedtest-tracker";
++  version = "1.13.10";
++
++  src = fetchFromGitHub {
++    owner = "alexjustesen";
++    repo = "speedtest-tracker";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X/ShdTGAb7qPqYlZ71rxGzAetPRexlaDQ4AYvwouddc=";
++  };
++
++  buildInputs = [ php84 ];
++
++  nativeBuildInputs = [
++    nodejs
++    buildPackages.npmHooks.npmConfigHook
++    php84.packages.composer
++    php84.composerHooks2.composerInstallHook
++  ];
++
++  composerVendor = php84.mkComposerVendor {
++    inherit (finalAttrs) pname src version;
++    composerNoScripts = true;
++    composerStrictValidation = false;
++    strictDeps = true;
++    vendorHash = "sha256-fS0Wstv6uHOE5WaDWSL4nbgpHCLM442zmPoER7ZRhfg=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    name = "${finalAttrs.pname}-npm-deps";
++    hash = "sha256-qWBVonPKqyB6OrDkR1ihtVac/b0Qd++Q/W4nk/VPm9E=";
++  };
++
++  preInstall = ''
++    npm run build
++  '';
++
++  postInstall = ''
++    chmod -R u+w $out/share
++    mv $out/share/php/speedtest-tracker/* $out/
++    rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
++    ln -s ${dataDir}/storage $out/storage
++    ln -s ${dataDir}/cache $out/bootstrap/cache
++  '';
++
++  passthru = {
++    phpPackage = php84;
++    tests = nixosTests.speedtest-tracker;
++  };
++
++  meta = {
++    description = "Speedtest Tracker is a self-hosted application that monitors the performance and uptime of your internet connection";
++    homepage = "https://github.com/alexjustesen/speedtest-tracker";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ katexochen ];
++    platforms = lib.platforms.linux;
++  };
++})
