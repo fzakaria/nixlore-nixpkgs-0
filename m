@@ -1,31 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb_22: fix install
-Date: Wed, 25 Feb 2026 10:56:56 +0000
-Message-ID: <493774.rc2852318558@nixpkgs.nixlore.dev>
-In-Reply-To: <493774.patch.034613e2bbbd@nixpkgs.nixlore.dev>
-References: <493774@nixpkgs.nixlore.dev> <493774.patch.034613e2bbbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.1.9 -> 0.2.1
+Date: Wed, 25 Feb 2026 10:57:01 +0000
+Message-ID: <493973.c3958442493@nixpkgs.nixlore.dev>
+In-Reply-To: <493973@nixpkgs.nixlore.dev>
+References: <493973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493774#discussion_r2852318558
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493973#issuecomment-3958442493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
-> @@ -156,15 +156,24 @@ stdenv.mkDerivation (
-> [...]
-> -      mkdir -p $out/share/vscode/extensions/llvm-org.${vscodeExt.name}-${vscodeExt.version}/bin
-> -      ln -s $out/bin/*${vscodeExt.name} $out/share/vscode/extensions/llvm-org.${vscodeExt.name}-${vscodeExt.version}/bin
-> -    '';
-> +    postInstall =
-> +      let
-> +        # Needed after https://github.com/llvm/llvm-project/commit/5f0f0fcd62227fb864203acc1a57e3ebf7a254a3
-> +        packageJsonPath =
-> +          if (lib.versionAtLeast release_version "22") then
+@ToasterUwU wants to merge this PR.
 
-[nit]
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
 
-```suggestion
-          if lib.versionAtLeast release_version "22" then
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
