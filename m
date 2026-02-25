@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildRustPackage: use cargoHash from finalAttrs
-Date: Wed, 25 Feb 2026 07:38:40 +0000
-Message-ID: <472287.rc2851377966@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 07:41:41 +0000
+Message-ID: <472287.rc2851389666@nixpkgs.nixlore.dev>
 In-Reply-To: <472287.rc2652902876@nixpkgs.nixlore.dev>
 References: <472287@nixpkgs.nixlore.dev> <472287.rc2652902876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287#discussion_r2851377966
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287#discussion_r2851389666
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        else if args.cargoHash or null == null then
 > +        else if finalAttrs.cargoHash == null then
 
-@Prince213 What do you think? Some people seems to be asking for this feature on Discord again.
-
-https://discourse.nixos.org/t/overriding-version-cant-find-new-cargohash/31502/10
+I'll look into this later in the day.
