@@ -1,15 +1,24 @@
-From: "tim-goto" <tim-goto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: 2.78.10 -> 2.98.0
-Date: Wed, 25 Feb 2026 09:18:16 +0000
-Message-ID: <487665.c3957879042@nixpkgs.nixlore.dev>
-In-Reply-To: <487665@nixpkgs.nixlore.dev>
-References: <487665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.36.0 -> 1.36.1
+Date: Wed, 25 Feb 2026 13:59:14 +0000
+Message-ID: <487857.c3959440458@nixpkgs.nixlore.dev>
+In-Reply-To: <487857@nixpkgs.nixlore.dev>
+References: <487857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487665#issuecomment-3957879042
-X-GitHub-Login: tim-goto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487857#issuecomment-3959440458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! They already released `2.92.0` as well if you don't mind updating again.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-487857-to-release-25.11 origin/release-25.11
+cd .worktree/backport-487857-to-release-25.11
+git switch --create backport-487857-to-release-25.11
+git cherry-pick -x 5670313dd34e541df4d34f47d07022d1c55de032
+```
