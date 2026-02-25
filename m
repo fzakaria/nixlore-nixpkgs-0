@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] matrix-authentication-service: 1.11.0 -> 1.12.0
-Date: Wed, 25 Feb 2026 23:42:35 +0000
-Message-ID: <494191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-authentication-service: 1.11.0 -> 1.12.0
+Date: Wed, 25 Feb 2026 23:42:36 +0000
+Message-ID: <494191.patch.b66bc87242ca@nixpkgs.nixlore.dev>
+In-Reply-To: <494191@nixpkgs.nixlore.dev>
+References: <494191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494191/commits/b66bc87242ca308a4281b83e119bbabee16ef2ab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #493837.
+Diff: https://github.com/element-hq/matrix-authentication-service/compare/v1.11.0...v1.12.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.12.0
+(cherry picked from commit 68f149957935b9e3e0bbc1a493c994037661dfee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494191
-base-commit: 1267bb4920d0fc06ea916734c11b0bf004bbe17e
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 7ec3dead5e54..0edb7c4942f3 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -18,21 +18,21 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+-  version = "1.11.0";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vP/4QzsuA+guUBNFJWytdPiAuHh5+D+UMpRwb/9Lbxc=";
++    hash = "sha256-fHAho52KO43Vot+JliR80glC0AY1cqZzz/ZxecGk9P8=";
+   };
+ 
+-  cargoHash = "sha256-MLWjY+Rw4PkKb1zqZaDGpGsKPlGTDNpPRzyz/w1HfZ0=";
++  cargoHash = "sha256-H8ZXf8h7JWhhDTjOJSIBtc2R2Cdlt9+3wJpJrxAnQ8o=";
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
+-    hash = "sha256-CXS5o1qYXPS5armoT9jLq4vv5ni3hht3ZCMXtNAGBQY=";
++    hash = "sha256-LiuAlyZerLQgOAl7n2MnDQrRFg7aQTncB1iXtnSOLzc=";
+   };
+ 
+   npmRoot = "frontend";
