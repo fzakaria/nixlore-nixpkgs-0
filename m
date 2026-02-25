@@ -1,17 +1,50 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "atimofeev" <atimofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.5.6 -> 4.5.7
-Date: Wed, 25 Feb 2026 17:31:41 +0000
-Message-ID: <494057.r3855720345@nixpkgs.nixlore.dev>
-In-Reply-To: <494057@nixpkgs.nixlore.dev>
-References: <494057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cato-client: 5.5.0.2620 -> 5.6.0.4138
+Date: Wed, 25 Feb 2026 17:32:04 +0000
+Message-ID: <494095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494057#pullrequestreview-3855720345
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494095
+X-GitHub-Login: atimofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://support.catonetworks.com/hc/en-us/articles/11276525937053-Summary-of-Cato-Linux-Client-Releases
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Minimal changes, as seen in release notes, but will help to avoid upgrade attempts by cato-client itself.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494095
+base-commit: 2adbe4cf481c912940cd9c94b5a23a0209bb7d3b
