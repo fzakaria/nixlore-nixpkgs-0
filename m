@@ -1,15 +1,24 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.torchaudio: 2.9.1 -> 2.10.0"
-Date: Wed, 25 Feb 2026 02:10:12 +0000
-Message-ID: <493879.c3956273879@nixpkgs.nixlore.dev>
-In-Reply-To: <493879@nixpkgs.nixlore.dev>
-References: <493879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linux-manual: fix for Linux 6.19
+Date: Wed, 25 Feb 2026 02:10:53 +0000
+Message-ID: <493883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493879#issuecomment-3956273879
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493883
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry didn’t notice that (just doing my post-staging nixos-unstable update now). It should be okay then. I might punt on doing a build though for a bit since torch on master is not cached and I don't feel like burning the CPU right now.
+Bot-based backport to `release-25.11`, triggered by a label in #490939.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493883
+base-commit: 848fd2a7b88981ed6538536fea5c994bff531d61
