@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnmic: 0.44.0 -> 0.44.1
-Date: Wed, 25 Feb 2026 08:56:39 +0000
-Message-ID: <493949.patch.08c0dd0754f8@nixpkgs.nixlore.dev>
-In-Reply-To: <493949@nixpkgs.nixlore.dev>
-References: <493949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.43.2 -> 1.43.3
+Date: Wed, 25 Feb 2026 08:56:57 +0000
+Message-ID: <493939.c3957769058@nixpkgs.nixlore.dev>
+In-Reply-To: <493939@nixpkgs.nixlore.dev>
+References: <493939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493949/commits/08c0dd0754f80c28f6fb846af424874ea83f41bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493939#issuecomment-3957769058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnmic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@cimm wants to merge this PR.
 
-diff --git a/pkgs/by-name/gn/gnmic/package.nix b/pkgs/by-name/gn/gnmic/package.nix
-index 796405687779..99ba63a9502c 100644
---- a/pkgs/by-name/gn/gnmic/package.nix
-+++ b/pkgs/by-name/gn/gnmic/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gnmic";
--  version = "0.44.0";
-+  version = "0.44.1";
- 
-   src = fetchFromGitHub {
-     owner = "openconfig";
-     repo = "gnmic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gIKhJ8BaJq/IXXOJrY+n8BoAxKxDDXvEc3JDXGcOxW0=";
-+    hash = "sha256-aAVjc5U0/fd9hOKCyVMopInkX4geJvuy48nHecKKzUQ=";
-   };
- 
--  vendorHash = "sha256-osVsIqluU4la2oDWGbjDQq0sM9uCiWgsar5H/XNudV0=";
-+  vendorHash = "sha256-V6tnsCszkruLnAOCCysOYmPioHNQpdsQu0GZUf+36SE=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: cimm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cimm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
