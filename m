@@ -1,130 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.instructor: 1.14.4 -> 1.14.5
-Date: Wed, 25 Feb 2026 20:00:46 +0000
-Message-ID: <494122.c3961696069@nixpkgs.nixlore.dev>
-In-Reply-To: <494122@nixpkgs.nixlore.dev>
-References: <494122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
+Date: Wed, 25 Feb 2026 20:05:46 +0000
+Message-ID: <494138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494122#issuecomment-3961696069
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix mitmproxy build failure due to python dependency updates (as seen in #493860).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+These fixes include pinning aioquic to version 1.2.0 for mitmproxy due to breaking changes within the 1.3.0 update and mitmproxy not yet having a patch ready for it (see https://github.com/mitmproxy/mitmproxy/pull/7953 as well as https://github.com/aiortc/aioquic/commit/773ec8afaeefe1343d328359b7f367163adf2c50).
+I am happy for feedback on this, since this solution is less than ideal, but with the 1.3.0 update already having been committed, this felt like the quickest least intrusive way to solve this issue.
 
-Command: `nixpkgs-review pr 494122`
-Commit: `5d68b3de51a5808021a649403ab5db1d4dcb936f`
+Closes #493860
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 2 packages failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 6 packages built:
-
-- python313Packages.instructor
-- python313Packages.instructor.dist
-- python314Packages.instructor
-- python314Packages.instructor.dist
-- shell-gpt
-- shell-gpt.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.instructor
-- python313Packages.instructor.dist
-- python314Packages.instructor
-- python314Packages.instructor.dist
-- shell-gpt
-- shell-gpt.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.instructor
-- python313Packages.instructor.dist
-- python314Packages.instructor
-- python314Packages.instructor.dist
-- shell-gpt
-- shell-gpt.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.instructor
-- python313Packages.instructor.dist
-- python314Packages.instructor
-- python314Packages.instructor.dist
-- shell-gpt
-- shell-gpt.dist
-
----
-
-Error logs: `x86_64-linux`
-
-crewai
-<pre>  /nix/store/lkl47vib5c59aimgz9f8ryqnpl8i8bqb-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: &#x27;/build/source/pytest-cache-files-b012bm6_&#x27;
-    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/llms/test_tool_call_streaming.py::TestGeminiToolCallStreaming::test_gemini_streaming_emits_tool_call_events - ImportError: Google Gen AI native provider not available, to install: uv ad...
-FAILED tests/llms/test_tool_call_streaming.py::TestGeminiToolCallStreaming::test_gemini_streaming_multiple_tool_calls_unique_ids - ImportError: Google Gen AI native provider not available, to install: uv ad...
-FAILED tests/llms/test_tool_call_streaming.py::TestAzureToolCallStreaming::test_azure_streaming_emits_tool_call_events - ImportError: Azure AI Inference native provider not available, to install: ...
-FAILED tests/llms/test_tool_call_streaming.py::TestAnthropicToolCallStreaming::test_anthropic_streaming_emits_tool_call_events - ModuleNotFoundError: No module named &#x27;anthropic&#x27;
-FAILED tests/utilities/test_events.py::test_agent_emits_execution_error_event - AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;invoke&#x27;
-FAILED tests/llms/test_tool_call_streaming.py::TestOpenAIToolCallStreaming::test_openai_streaming_emits_tool_call_events - openai.APIConnectionError: Connection error.
-FAILED tests/llms/test_tool_call_streaming.py::TestToolCallStreamingEventStructure::test_tool_call_event_accumulates_arguments - openai.APIConnectionError: Connection error.
-FAILED tests/llms/test_tool_call_streaming.py::TestToolCallStreamingEventStructure::test_tool_call_events_have_consistent_tool_id - openai.APIConnectionError: Connection error.
-FAILED tests/llms/test_tool_call_streaming.py::TestMixedStreamingEvents::test_streaming_distinguishes_text_and_tool_calls - openai.APIConnectionError: Connection error.
-ERROR tests/a2a/test_a2a_integration.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_agent_card.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_task.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/agents/test_a2a_trust_completion_status.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/age...
-ERROR tests/agents/test_agent_a2a_wrapping.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/age...
-===== 9 failed, 1213 passed, 1 skipped, 9044 warnings, 5 errors in 16.59s ======</pre>
-
----
-
-Error logs: `aarch64-linux`
-
-crewai
-<pre>  /nix/store/ymrm6q2syggj4hampp8npj7qy1dw7mpn-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: &#x27;/build/source/pytest-cache-files-_hkhlvsm&#x27;
-    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/utilities/test_events.py::test_agent_emits_execution_error_event - AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;invoke&#x27;
-FAILED tests/llms/test_tool_call_streaming.py::TestToolCallStreamingEventStructure::test_tool_call_events_have_consistent_tool_id - openai.APIConnectionError: Connection error.
-FAILED tests/llms/test_tool_call_streaming.py::TestOpenAIToolCallStreaming::test_openai_streaming_emits_tool_call_events - openai.APIConnectionError: Connection error.
-FAILED tests/llms/test_tool_call_streaming.py::TestMixedStreamingEvents::test_streaming_distinguishes_text_and_tool_calls - openai.APIConnectionError: Connection error.
-FAILED tests/llms/test_tool_call_streaming.py::TestGeminiToolCallStreaming::test_gemini_streaming_emits_tool_call_events - ImportError: Google Gen AI native provider not available, to install: uv ad...
-FAILED tests/llms/test_tool_call_streaming.py::TestGeminiToolCallStreaming::test_gemini_streaming_multiple_tool_calls_unique_ids - ImportError: Google Gen AI native provider not available, to install: uv ad...
-FAILED tests/llms/test_tool_call_streaming.py::TestAzureToolCallStreaming::test_azure_streaming_emits_tool_call_events - ImportError: Azure AI Inference native provider not available, to install: ...
-FAILED tests/llms/test_tool_call_streaming.py::TestAnthropicToolCallStreaming::test_anthropic_streaming_emits_tool_call_events - ModuleNotFoundError: No module named &#x27;anthropic&#x27;
-FAILED tests/llms/test_tool_call_streaming.py::TestToolCallStreamingEventStructure::test_tool_call_event_accumulates_arguments - openai.APIConnectionError: Connection error.
-ERROR tests/a2a/test_a2a_integration.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_agent_card.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_task.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/agents/test_a2a_trust_completion_status.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/age...
-ERROR tests/agents/test_agent_a2a_wrapping.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/age...
-===== 9 failed, 1213 passed, 1 skipped, 2841 warnings, 5 errors in 20.58s ======</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/494138
+base-commit: 4795ccdaf6dcda3af4f1e16ce1a6c12b1316cf3d
