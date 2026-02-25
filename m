@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.35.1 -> 0.35.2
-Date: Wed, 25 Feb 2026 12:19:23 +0000
-Message-ID: <493999.c3958886481@nixpkgs.nixlore.dev>
-In-Reply-To: <493999@nixpkgs.nixlore.dev>
-References: <493999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-release: 0.25.22 -> 1.1.1
+Date: Wed, 25 Feb 2026 12:19:55 +0000
+Message-ID: <494000.r3853903554@nixpkgs.nixlore.dev>
+In-Reply-To: <494000@nixpkgs.nixlore.dev>
+References: <494000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493999#issuecomment-3958886481
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494000#pullrequestreview-3853903554
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
