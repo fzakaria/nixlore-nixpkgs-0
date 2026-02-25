@@ -1,128 +1,86 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/61] ocamlPackages.curl(_lwt): init at 0.10.0, mark ocurl as deprecated
-Date: Wed, 25 Feb 2026 15:29:03 +0000
-Message-ID: <494069.patch.0ec268bb40e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/61] python3Packages.tyro: 1.0.5 -> 1.0.8
+Date: Wed, 25 Feb 2026 15:29:04 +0000
+Message-ID: <494069.patch.6c410c0960eb@nixpkgs.nixlore.dev>
 In-Reply-To: <494069@nixpkgs.nixlore.dev>
 References: <494069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/0ec268bb40e654ffbe41bb547052a79f08de16e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494069/commits/6c410c0960eb64eca7587ed9d1f8e6e15e220c5e
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/curl/default.nix            | 34 +++++++++++++++++++
- pkgs/development/ocaml-modules/curl/lwt.nix   | 23 +++++++++++++
- .../ocaml-modules/ocurl/default.nix           |  2 +-
- pkgs/top-level/ocaml-packages.nix             |  5 ++-
- 4 files changed, 62 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/curl/default.nix
- create mode 100644 pkgs/development/ocaml-modules/curl/lwt.nix
+Add universal-pathlib to nativeCheckInputs to satisfy upath tests.
 
-diff --git a/pkgs/development/ocaml-modules/curl/default.nix b/pkgs/development/ocaml-modules/curl/default.nix
-new file mode 100644
-index 000000000000..4750685328b7
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/curl/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  buildDunePackage,
-+  pkg-config,
-+  dune-configurator,
-+  fetchurl,
-+  lib,
-+  curl,
-+}:
-+
-+buildDunePackage (finalAttrs: {
-+  pname = "curl";
-+  version = "0.10.0";
-+  minimalOCamlVersion = "4.11";
-+  src = fetchurl {
-+    url = "https://github.com/ygrek/ocurl/releases/download/${finalAttrs.version}/curl-${finalAttrs.version}.tbz";
-+    hash = "sha256-wU4hX9p/lCkqdY2a6Q97y8IVZMkZGQBkAR/M3PehKRQ=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [
-+    curl
+Disable three Python 3.13 tests that are build-environment specific:
+
+- test_bash_path_completion_marker: requires bash programmable completion builtin compgen, unavailable in the stdenv build shell.
+
+- test_similar_arguments_subcommands_multiple_contains_match
+
+- test_similar_arguments_subcommands_multiple_contains_match_cascading
+
+  These two assert a literal class-b) substring that is split by line wrapping with long pytest argv[0] paths in Nix builds.
+
+Resolves #493873.
+---
+ .../python-modules/tyro/default.nix           | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
+index 82c71552339d..c7e5298da2a8 100644
+--- a/pkgs/development/python-modules/tyro/default.nix
++++ b/pkgs/development/python-modules/tyro/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonAtLeast,
+ 
+   # build-system
+   hatchling,
+@@ -23,18 +24,19 @@
+   pydantic,
+   pytestCheckHook,
+   torch,
++  universal-pathlib,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tyro";
+-  version = "1.0.5";
++  version = "1.0.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "brentyi";
+     repo = "tyro";
+     tag = "v${version}";
+-    hash = "sha256-/6z3XDN5WdVPVfA1LckpIAUis3dNOwg5hobR2sHlocA=";
++    hash = "sha256-GTgbzGIIZrkMUgjqMWZVXRVhp9mcxfnDQ/dRApotjww=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -57,6 +59,20 @@ buildPythonPackage rec {
+     pydantic
+     pytestCheckHook
+     torch
++    universal-pathlib
 +  ];
 +
-+  checkInputs = [ ];
-+  doCheck = true;
++  disabledTests = lib.optionals (pythonAtLeast "3.13") [
++    # Bash path completion relies on the programmable-completion builtin `compgen`,
++    # which is unavailable in the stdenv build shell.
++    "test_bash_path_completion_marker"
 +
-+  meta = {
-+    description = "Bindings to libcurl";
-+    homepage = "https://ygrek.org/p/ocurl/";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vog ];
-+  };
-+})
-diff --git a/pkgs/development/ocaml-modules/curl/lwt.nix b/pkgs/development/ocaml-modules/curl/lwt.nix
-new file mode 100644
-index 000000000000..2bed9772d809
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/curl/lwt.nix
-@@ -0,0 +1,23 @@
-+{
-+  buildDunePackage,
-+  curl,
-+  lib,
-+  lwt,
-+}:
++    # In Nix builds, the long `python -m pytest` argv[0] path gets line-wrapped in
++    # argparse error output, splitting `class-b` and `)` so this literal-match fails.
++    "test_similar_arguments_subcommands_multiple_contains_match"
 +
-+buildDunePackage (finalAttrs: {
-+  pname = "curl_lwt";
-+  inherit (curl) version src;
-+
-+  propagatedBuildInputs = [
-+    curl
-+    lwt
-+  ];
-+
-+  checkInputs = [ ];
-+  doCheck = true;
-+
-+  meta = curl.meta // {
-+    description = "Bindings to libcurl (lwt variant)";
-+  };
-+})
-diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
-index 625e59ff5bb5..aed74a0360bf 100644
---- a/pkgs/development/ocaml-modules/ocurl/default.nix
-+++ b/pkgs/development/ocaml-modules/ocurl/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
++    # Same wrapped-output literal-match issue as above for the cascading-args variant.
++    "test_similar_arguments_subcommands_multiple_contains_match_cascading"
+   ];
  
-   createFindlibDestdir = true;
-   meta = {
--    description = "OCaml bindings to libcurl";
-+    description = "OCaml bindings to libcurl (deprecated)";
-     license = lib.licenses.mit;
-     homepage = "http://ygrek.org.ua/p/ocurl/";
-     maintainers = with lib.maintainers; [
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b751fbaebd43..ccf100efe82a 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -358,6 +358,9 @@ let
- 
-         cudf = callPackage ../development/ocaml-modules/cudf { };
- 
-+        curl = callPackage ../development/ocaml-modules/curl { inherit (pkgs) curl; };
-+        curl_lwt = callPackage ../development/ocaml-modules/curl/lwt.nix { };
-+
-         curly = callPackage ../development/ocaml-modules/curly {
-           inherit (pkgs) curl;
-         };
-@@ -1606,7 +1609,7 @@ let
- 
-         octavius = callPackage ../development/ocaml-modules/octavius { };
- 
--        ocurl = callPackage ../development/ocaml-modules/ocurl { };
-+        ocurl = callPackage ../development/ocaml-modules/ocurl { inherit (pkgs) curl; };
- 
-         odate = callPackage ../development/ocaml-modules/odate { };
- 
+   pythonImportsCheck = [ "tyro" ];
