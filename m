@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmox-backup-client: 4.0.14 -> 4.1.4
-Date: Wed, 25 Feb 2026 10:44:32 +0000
-Message-ID: <493266.merged.1772016272@nixpkgs.nixlore.dev>
-In-Reply-To: <493266@nixpkgs.nixlore.dev>
-References: <493266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] rke2_1_{32,33,34}: update
+Date: Wed, 25 Feb 2026 12:52:42 +0000
+Message-ID: <493275.merged.1772023962@nixpkgs.nixlore.dev>
+In-Reply-To: <493275@nixpkgs.nixlore.dev>
+References: <493275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493266
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493275
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae803d0a60e08640bb6d9d5d85c0d2ecf49a2ff6.
+Merged into release-25.11 as fc2cf3651b62641be43f0112262e22d29fb6c82a.
