@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.versatile_thermostat: 9.0.1 -> 9.0.2
-Date: Wed, 25 Feb 2026 20:32:31 +0000
-Message-ID: <494099.merged.1772051551@nixpkgs.nixlore.dev>
-In-Reply-To: <494099@nixpkgs.nixlore.dev>
-References: <494099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: 4.0.0-unstable-2026-02-06 -> 4.0.0-unstable-2026-05-08
+Date: Wed, 25 Feb 2026 20:34:09 +0000
+Message-ID: <494107.r3856784637@nixpkgs.nixlore.dev>
+In-Reply-To: <494107@nixpkgs.nixlore.dev>
+References: <494107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494099
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494107#pullrequestreview-3856784637
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2611b6b0086b648a01bc7c0e94be7ee6d19ed0e.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
