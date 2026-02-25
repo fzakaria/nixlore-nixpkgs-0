@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacectl: 1.18.3 -> 1.18.4
-Date: Wed, 25 Feb 2026 00:53:51 +0000
-Message-ID: <493569.c3955680022@nixpkgs.nixlore.dev>
-In-Reply-To: <493569@nixpkgs.nixlore.dev>
-References: <493569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.price-parser: fix build-system
+Date: Wed, 25 Feb 2026 00:55:20 +0000
+Message-ID: <493714.c3955684347@nixpkgs.nixlore.dev>
+In-Reply-To: <493714@nixpkgs.nixlore.dev>
+References: <493714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493569#issuecomment-3955680022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493714#issuecomment-3955684347
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+changedetection-io builds on x86_64-linux atop master.
