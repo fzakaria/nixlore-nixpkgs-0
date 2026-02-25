@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.43.2 -> 1.43.3
-Date: Wed, 25 Feb 2026 08:56:57 +0000
-Message-ID: <493939.c3957769058@nixpkgs.nixlore.dev>
-In-Reply-To: <493939@nixpkgs.nixlore.dev>
-References: <493939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_capi: 0.1.2 -> 0.2.0
+Date: Wed, 25 Feb 2026 08:57:21 +0000
+Message-ID: <493945.c3957771008@nixpkgs.nixlore.dev>
+In-Reply-To: <493945@nixpkgs.nixlore.dev>
+References: <493945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493939#issuecomment-3957769058
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493945#issuecomment-3957771008
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cimm wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: cimm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cimm is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 493945`
+Commit: `aec83e5688b182829eef1c701ff674e9ea6a1dc4`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- temporal_capi
