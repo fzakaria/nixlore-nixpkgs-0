@@ -1,26 +1,31 @@
-From: "theneosloth" <theneosloth@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: biboumi: Service fails with "Failed to open database file"
-Date: Wed, 25 Feb 2026 01:07:02 +0000
-Message-ID: <493443.c3955771427@nixpkgs.nixlore.dev>
-In-Reply-To: <493443@nixpkgs.nixlore.dev>
-References: <493443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_35: 1.35.0+k3s3 -> 1.35.1+k3s1
+Date: Wed, 25 Feb 2026 01:43:26 +0000
+Message-ID: <493389.r3851376978@nixpkgs.nixlore.dev>
+In-Reply-To: <493389@nixpkgs.nixlore.dev>
+References: <493389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493443#issuecomment-3955771427
-X-GitHub-Login: theneosloth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493389#pullrequestreview-3851376978
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems similar to https://github.com/NixOS/nixpkgs/issues/258793
+Approved.
 
-I was able to get the service working by changing the systemd service config like the following
+## `nixpkgs-review` result
 
-```
-  systemd.services.biboumi.serviceConfig = {
-      RootDirectoryStartOnly = lib.mkForce false;
-      RootDirectory = lib.mkForce "";
-      BindPaths = lib.mkForce [];
-      BindReadOnlyPaths = lib.mkForce [];
-  };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493389`
+Commit: `9988230f8de6c713d4179d6347f9d960306d0da7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k3s_1_35
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
