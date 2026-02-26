@@ -1,40 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmlbird: migrate to by-name, modernize derivation
-Date: Thu, 26 Feb 2026 02:54:39 +0000
-Message-ID: <494220.c3963650540@nixpkgs.nixlore.dev>
-In-Reply-To: <494220@nixpkgs.nixlore.dev>
-References: <494220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_opencilk: init at 19.1.7 (OpenCilk v3.0)
+Date: Thu, 26 Feb 2026 02:56:35 +0000
+Message-ID: <494221.r3858129438@nixpkgs.nixlore.dev>
+In-Reply-To: <494221@nixpkgs.nixlore.dev>
+References: <494221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494220#issuecomment-3963650540
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494221#pullrequestreview-3858129438
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 494220`
-Commit: [`502f05e8fc5711ca99c1596433b3c6fc3f60f8be`](https://github.com/NixOS/nixpkgs/commit/502f05e8fc5711ca99c1596433b3c6fc3f60f8be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/502f05e8fc5711ca99c1596433b3c6fc3f60f8be..pull/494220/head))
-Merge: [`8dc9849427dbb1f2081725c21cd4e88558893c56`](https://github.com/NixOS/nixpkgs/commit/8dc9849427dbb1f2081725c21cd4e88558893c56)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/22425680271
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The PR's base branch is set to `master`, but this PR causes 63455 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
