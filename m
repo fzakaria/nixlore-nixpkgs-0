@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodemon: 3.1.11 -> 3.1.14
-Date: Thu, 26 Feb 2026 18:40:33 +0000
-Message-ID: <494449.patch.96a9d7e6ec2e@nixpkgs.nixlore.dev>
-In-Reply-To: <494449@nixpkgs.nixlore.dev>
-References: <494449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] various: migrate fetchPnpmDeps from fetcherVersion = 1 to fetcherVersion = 3 (part 4)
+Date: Thu, 26 Feb 2026 18:40:57 +0000
+Message-ID: <494402.c3968496486@nixpkgs.nixlore.dev>
+In-Reply-To: <494402@nixpkgs.nixlore.dev>
+References: <494402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494449/commits/96a9d7e6ec2e603e1eec345bf65cc2cdcc71e476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494402#issuecomment-3968496486
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nodemon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/nodemon/package.nix b/pkgs/by-name/no/nodemon/package.nix
-index 0a189b1fd392..0544eda6bdb0 100644
---- a/pkgs/by-name/no/nodemon/package.nix
-+++ b/pkgs/by-name/no/nodemon/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "nodemon";
--  version = "3.1.11";
-+  version = "3.1.14";
- 
-   src = fetchFromGitHub {
-     owner = "remy";
-     repo = "nodemon";
-     rev = "v${version}";
--    hash = "sha256-nW3JTbz5fJ7nEqsB1ER7N3IiOu2GkUl5o9vZQZzkfxI=";
-+    hash = "sha256-Kk42VjCmbkAfYzZEh4njyA4fodjmeCxIDraAZ8Hsd4g=";
-   };
- 
--  npmDepsHash = "sha256-cZHfaUWhKZYKRe4Foc2UymZ8hTPrGLzlcXe1gMsW1pU=";
-+  npmDepsHash = "sha256-XjbzoF83qhdvtKt22Onrm0hH+Bjh724Zm+qVoZsY/pM=";
- 
-   dontNpmBuild = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494402`
+Commit: [`03e08826fbd685b9e1f3c26e92be41f1a6b187d2`](https://github.com/NixOS/nixpkgs/commit/03e08826fbd685b9e1f3c26e92be41f1a6b187d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03e08826fbd685b9e1f3c26e92be41f1a6b187d2..pull/494402/head))
+Merge: [`2dd4e144281a1fa2cf8f4867edcf1136ff367038`](https://github.com/NixOS/nixpkgs/commit/2dd4e144281a1fa2cf8f4867edcf1136ff367038)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22453325493
+
+---
+### `x86_64-linux`
+
+  :x: 7 packages failed to build:
+
+- flood
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- vikunja
+- vikunja-desktop
+
+  :white_check_mark: 19 packages built:
+
+- discourse
+- discourseAllPlugins
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- tailwindcss-language-server
+- taler-challenger
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- taze
+- textlint
+- tsx
+- vtsls
+- vue-language-server
+- wealthfolio
+- zammad
+- zenn-cli
+- zigbee2mqtt
