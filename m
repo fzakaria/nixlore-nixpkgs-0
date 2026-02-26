@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] zenn-cli: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 15:19:19 +0000
-Message-ID: <494402.patch.bddb13076221@nixpkgs.nixlore.dev>
-In-Reply-To: <494402@nixpkgs.nixlore.dev>
-References: <494402@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] syncyomi: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 15:19:20 +0000
+Message-ID: <494401.patch.ece83df89bb3@nixpkgs.nixlore.dev>
+In-Reply-To: <494401@nixpkgs.nixlore.dev>
+References: <494401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494402/commits/bddb13076221c7a9a0dd585417ad9807bec41022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494401/commits/ece83df89bb340008467caa1113a9d63c00d29b2
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zenn-cli/package.nix | 4 ++--
+ pkgs/by-name/sy/syncyomi/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenn-cli/package.nix b/pkgs/by-name/ze/zenn-cli/package.nix
-index f8e8cf443630..432303a01549 100644
---- a/pkgs/by-name/ze/zenn-cli/package.nix
-+++ b/pkgs/by-name/ze/zenn-cli/package.nix
-@@ -40,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-       pnpmWorkspaces
-       ;
-     pnpm = pnpm_10;
--    fetcherVersion = 1;
--    hash = "sha256-WXsS5/J08n/dWV5MbyX4vK7j1mfiUoLdzwmzyqoX3FA=";
-+    fetcherVersion = 3;
-+    hash = "sha256-uxeZnYZzwyNOZN1x1f6tzcYgPbJhSc3gTdsfaE+967w=";
-   };
+diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
+index 08767a2d5635..6f15c2c4eb80 100644
+--- a/pkgs/by-name/sy/syncyomi/package.nix
++++ b/pkgs/by-name/sy/syncyomi/package.nix
+@@ -49,8 +49,8 @@ buildGoModule (finalAttrs: {
+         sourceRoot
+         ;
+       pnpm = pnpm_9;
+-      fetcherVersion = 1;
+-      hash = "sha256-Gg4nOxqWb692GvvwE7AJKQzGrrLLW7haaooEkUZW7FQ=";
++      fetcherVersion = 3;
++      hash = "sha256-hRMHvfzfjOzvcCHFhDLxuq2qZ3mi4/333nEcQANbJ/o=";
+     };
  
-   preBuild = ''
+     nativeBuildInputs = [
