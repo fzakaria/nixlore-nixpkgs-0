@@ -1,18 +1,33 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Overriding beets requires a `packageOverrides` argument to `python3.override` for `pyrate-limiter`
-Date: Thu, 26 Feb 2026 17:09:47 +0000
-Message-ID: <493689.c3967973668@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 17:40:02 +0000
+Message-ID: <493689.c3968155179@nixpkgs.nixlore.dev>
 In-Reply-To: <493689@nixpkgs.nixlore.dev>
 References: <493689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493689#issuecomment-3967973668
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493689#issuecomment-3968155179
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please see the expression at pkgs/by-name/be/beets/package.nix - you need to use a `python` derivation with a `packageOverrides` argument.
-> […](#)
-
-i tried using the method from @purcell's post above but it still fails trying to install `python3.13-requests-ratelimiter-0.8.0`. is there something else i need to update to test this properly?
+Yeah, I was illustrating what you'd need even *without* this new temporary override. It would look something like this, I think:
+```
+      beets = (let
+                python = pkgs.python3.override {
+                  self = pkgs.python3;
+                  packageOverrides = self: super: {
+                    pyrate-limiter = super.pyrate-limiter_2;
+                  };
+                };
+              in
+                python.pkgs.toPythonApplication (
+                python.pkgs.beets.override {
+                  pluginOverrides = {
+                    web.enable = true;
+                  };
+               }
+             ))
+```
+and after the other PR is merged, it'll go back to the prior version.
