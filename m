@@ -1,23 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpxsee: 15.10 -> 15.11
-Date: Thu, 26 Feb 2026 06:39:40 +0000
-Message-ID: <493859.rc2857208384@nixpkgs.nixlore.dev>
-In-Reply-To: <493859.rc2851860348@nixpkgs.nixlore.dev>
-References: <493859@nixpkgs.nixlore.dev> <493859.rc2851860348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 2.1.0 -> 3.0.0
+Date: Thu, 26 Feb 2026 07:16:28 +0000
+Message-ID: <493891.c3964595068@nixpkgs.nixlore.dev>
+In-Reply-To: <493891@nixpkgs.nixlore.dev>
+References: <493891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493859#discussion_r2857208384
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493891#issuecomment-3964595068
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
-> @@ -38,10 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
->      qtWrapperArgs+=(''${gappsWrapperArgs[@]})
->    '';
->  
-> -  preConfigure = ''
-> -    lrelease gpxsee.pro
-
-The same result with `lrelease-pro`. So let's use `lrelease lang/*.ts` instead.
+Looks like you accidentally added two unrelated commits about `lager` to this branch. Could you please drop those commits from the PR?
