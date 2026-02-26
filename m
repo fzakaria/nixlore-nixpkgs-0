@@ -1,13 +1,13 @@
-From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hooky: init at 1.0.3
-Date: Thu, 26 Feb 2026 03:26:54 +0000
-Message-ID: <493902.rc2856684234@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 03:29:40 +0000
+Message-ID: <493902.rc2856689574@nixpkgs.nixlore.dev>
 In-Reply-To: <493902.rc2855958370@nixpkgs.nixlore.dev>
 References: <493902@nixpkgs.nixlore.dev> <493902.rc2855958370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902#discussion_r2856684234
-X-GitHub-Login: brandonchinn178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902#discussion_r2856689574
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  license = lib.licenses.bsd3;
 > +  mainProgram = "hooky";
 
-hm I copied it from https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/au/autosubst2/package.nix; is that an old format?
-
-I just pushed a change; does that work?
+Yeah it seams like haskell.mkDerivation does not support meta, lets revert to old state then
