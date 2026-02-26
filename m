@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boost177: add patch to fix a typo
-Date: Thu, 26 Feb 2026 21:49:32 +0000
-Message-ID: <487785.closed.1772142572@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 21:49:39 +0000
+Message-ID: <487785.reopened.1772142579@nixpkgs.nixlore.dev>
 In-Reply-To: <487785@nixpkgs.nixlore.dev>
 References: <487785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
