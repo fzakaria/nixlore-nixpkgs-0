@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 1.146.0 -> 1.151.0
-Date: Wed, 25 Feb 2026 20:06:38 +0000
-Message-ID: <477530.c3961727591@nixpkgs.nixlore.dev>
-In-Reply-To: <477530@nixpkgs.nixlore.dev>
-References: <477530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hammerspoon: init at 1.1.0
+Date: Thu, 26 Feb 2026 15:59:59 +0000
+Message-ID: <477520.c3967545694@nixpkgs.nixlore.dev>
+In-Reply-To: <477520@nixpkgs.nixlore.dev>
+References: <477520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477530#issuecomment-3961727591
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#issuecomment-3967545694
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-477530-to-release-25.11 origin/release-25.11
-cd .worktree/backport-477530-to-release-25.11
-git switch --create backport-477530-to-release-25.11
-git cherry-pick -x 145f09e1c7bde3f7ce34ff2b650fa1ebe55310e9
-```
+Let me know if there's any more work I could help with? There is a [2.0.0](https://github.com/cmsj/Hammerspoon2) coming soon -- so maybe we could package that instead, as it has a more modern toolchain?
