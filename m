@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lx-music-desktop: 2.12.0 -> 2.12.1
-Date: Thu, 26 Feb 2026 15:34:15 +0000
-Message-ID: <493208.merged.1772120055@nixpkgs.nixlore.dev>
-In-Reply-To: <493208@nixpkgs.nixlore.dev>
-References: <493208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: Add iplvan support
+Date: Thu, 26 Feb 2026 15:45:54 +0000
+Message-ID: <493244.rc2859785405@nixpkgs.nixlore.dev>
+In-Reply-To: <493244.rc2858771522@nixpkgs.nixlore.dev>
+References: <493244@nixpkgs.nixlore.dev> <493244.rc2858771522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493208
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493244#discussion_r2859785405
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 95fe45377d60036564500338d2d33e1804ee4eed.
+> diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
+> @@ -436,6 +436,82 @@ let
+> [...]
+> +      nodes.client =
+> +        { pkgs, ... }:
+> +        {
+> +          environment.systemPackages = [ pkgs.iptables ]; # to debug firewall rules
+> +          virtualisation.interfaces.enp1s0.vlan = 1;
+> +          networking = {
+> +            useNetworkd = networkd;
+> +            firewall.logReversePathDrops = true; # to debug firewall rules
+
+not needed, I removed it.
