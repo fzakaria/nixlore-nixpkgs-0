@@ -1,24 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: fix Japanese text selection with patched luajit
-Date: Thu, 26 Feb 2026 20:51:27 +0000
-Message-ID: <478448.c3969162816@nixpkgs.nixlore.dev>
-In-Reply-To: <478448@nixpkgs.nixlore.dev>
-References: <478448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
+Date: Thu, 26 Feb 2026 21:27:03 +0000
+Message-ID: <478074.r3863633394@nixpkgs.nixlore.dev>
+In-Reply-To: <478074@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#issuecomment-3969162816
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#pullrequestreview-3863633394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could you rebase/address my last commebt please ?
+Approved.
 
-Hi,
+LGTM
 
-Sorry for the delay
-I will take a look at this. Thank you for your review and the time you spent on this matter.
-I do not fully share your opinion regarding the change,
-However i take it into account and I will address the changes accordingly.
-
-Best Regards
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
