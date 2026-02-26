@@ -1,42 +1,34 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deno has a Command Injection via Incomplete shell metacharacter blocklist in node:child_process
-Date: Thu, 26 Feb 2026 14:08:19 +0000
-Message-ID: <494379@nixpkgs.nixlore.dev>
+Subject: Xmind Attachment Insufficient UI Warning Remote Code Execution Vulnerability
+Date: Thu, 26 Feb 2026 14:08:21 +0000
+Message-ID: <494380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494380
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27190](https://nvd.nist.gov/vuln/detail/CVE-2026-27190)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0334)
-- affected package maintainers: cc @ofalvai, @06kellyjac
+- [CVE-2026-0777](https://nvd.nist.gov/vuln/detail/CVE-2026-0777)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0335)
+- affected package maintainers: cc @michalrus
 
 ## Description
 
-Deno is a JavaScript, TypeScript, and WebAssembly runtime. Prior to 2.6.8, a command injection vulnerability exists in Deno's node:child_process implementation. This vulnerability is fixed in 2.6.8.
+Xmind Attachment Insufficient UI Warning Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Xmind. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.
 
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+The specific flaw exists within the handling of attachments. When opening an attachment, the user interface fails to warn the user of unsafe actions. An attacker can leverage this vulnerability to execute code in the context of current user. Was ZDI-CAN-26034.
 
 Affected packages
-- `deno` (2.5.6@nixos-25.11, 2.6.9@nixos-unstable)
+- `xmind` (25.07.03033-202507241842@nixos-25.11, 26.01.03145-202510170359@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/denoland/deno/security/advisories/GHSA-hmh4-3xvx-q5hr
-Upstream patch: https://github.com/denoland/deno/commit/9132ad958c83a0d0b199de12b69b877f63edab4c
+ZDI advisory: https://www.zerodayinitiative.com/advisories/ZDI-26-069/
+
+Apparently mitigated in 26.02
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494379
+GitHub: https://github.com/NixOS/nixpkgs/issues/494380
