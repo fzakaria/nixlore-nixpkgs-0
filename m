@@ -1,17 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Thu, 26 Feb 2026 19:59:53 +0000
-Message-ID: <491124.r3863267513@nixpkgs.nixlore.dev>
-In-Reply-To: <491124@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 12.22.0 -> 12.23.1
+Date: Thu, 26 Feb 2026 22:18:11 +0000
+Message-ID: <491507.r3863840661@nixpkgs.nixlore.dev>
+In-Reply-To: <491507@nixpkgs.nixlore.dev>
+References: <491507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#pullrequestreview-3863267513
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491507#pullrequestreview-3863840661
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
