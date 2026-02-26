@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Wed, 25 Feb 2026 23:02:33 +0000
-Message-ID: <463029.rc2855937634@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 09:21:52 +0000
+Message-ID: <463029.rc2857907711@nixpkgs.nixlore.dev>
 In-Reply-To: <463029.rc2854906434@nixpkgs.nixlore.dev>
 References: <463029@nixpkgs.nixlore.dev> <463029.rc2854906434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2855937634
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2857907711
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +                "--output=cat",
 > +                "--since=now",
 
-I don't know if it is more idiomatic, however I want to ensure the correctness of the code and right now I don't trust this code to be fully corrected, especially considering the user may call `nixos-rebuild switch` multiple times.
+OK, I looked into this some more, and it turns out that if you don't pass `--unit`, `systemd-run` will generate a unique unit name as well, so that removes my worry that it would be 'non-idiomatic'.
 
-The only way we can ensure that the code is corrected is by appending a random string to the service name.
+It also changes the behavior: apparently systemd makes sure there's no two invocations of the same unit run in parallel, by name. I suspect `--unit` was added here intentionally with that in mind - two switches running in parallel sounds messy and dangerous. Also, if I want to see, say, yesterday's switch log, it's convenient when it doesn't have a hard-to-find unit name.
+
+There seems to be a way we can have our cake and eat it, too, though: apparently each systemd unit invocation has an 'invocation id', and we can call `journalctl` with `--invocation=xyz` instead of `--since=now` to tail the logs of that specific invocation. That would mean a bit of a refactor, but seems like the way to go. I'll look into it later.
