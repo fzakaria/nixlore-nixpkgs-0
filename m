@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-tools: 2025.1.1 -> 2026.1
-Date: Thu, 26 Feb 2026 04:01:08 +0000
-Message-ID: <491410.merged.1772078468@nixpkgs.nixlore.dev>
-In-Reply-To: <491410@nixpkgs.nixlore.dev>
-References: <491410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
+Date: Thu, 26 Feb 2026 14:38:37 +0000
+Message-ID: <491124.c3967051744@nixpkgs.nixlore.dev>
+In-Reply-To: <491124@nixpkgs.nixlore.dev>
+References: <491124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491410
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#issuecomment-3967051744
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2fde73533024e19947a95a9c9b47675831dc797.
+> Why don't you install shell completions?
+
+Ah, I forgot about it, just updated
