@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] taler-wallet-core: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 15:19:12 +0000
-Message-ID: <494402.patch.1f87138f859a@nixpkgs.nixlore.dev>
-In-Reply-To: <494402@nixpkgs.nixlore.dev>
-References: <494402@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] jellyseerr: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 15:19:13 +0000
+Message-ID: <494400.patch.460bb88d1edf@nixpkgs.nixlore.dev>
+In-Reply-To: <494400@nixpkgs.nixlore.dev>
+References: <494400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494402/commits/1f87138f859a0681168b17bb0104e400a8a8cfcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494400/commits/460bb88d1edf97b67b62e823f20ce8d37d9fcf61
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taler-wallet-core/package.nix | 4 ++--
+ pkgs/by-name/je/jellyseerr/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
-index e490ee3477c2..ca4a6daed17f 100644
---- a/pkgs/by-name/ta/taler-wallet-core/package.nix
-+++ b/pkgs/by-name/ta/taler-wallet-core/package.nix
-@@ -61,8 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
+index 130986325b0b..6cb7b8b855e4 100644
+--- a/pkgs/by-name/je/jellyseerr/package.nix
++++ b/pkgs/by-name/je/jellyseerr/package.nix
+@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
    pnpmDeps = fetchPnpmDeps {
      inherit (finalAttrs) pname version src;
-     pnpm = pnpm';
+     inherit pnpm;
 -    fetcherVersion = 1;
--    hash = "sha256-jwoSvqE0hqRxu76vDtUOpZxvi4SsmKukfpmp5G6ZV/I=";
+-    hash = "sha256-3df72m/ARgfelBLE6Bhi8+ThHytowVOBL2Ndk7auDgg=";
 +    fetcherVersion = 3;
-+    hash = "sha256-a1ym/UpUufUPTGL3dozZ9Jb0eX1XVB7Hahek25eLvc4=";
++    hash = "sha256-kCM6oNfBlVsjItzBDxSbeLu0+53I5XzxcerpCTEvZ0M=";
    };
  
-   buildInputs = [ nodejs_20 ];
+   buildInputs = [ sqlite ];
