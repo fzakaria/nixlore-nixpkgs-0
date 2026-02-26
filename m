@@ -1,27 +1,17 @@
 From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
-Date: Thu, 26 Feb 2026 19:02:18 +0000
-Message-ID: <486143.rc2860799630@nixpkgs.nixlore.dev>
-In-Reply-To: <486143.rc2753463838@nixpkgs.nixlore.dev>
-References: <486143@nixpkgs.nixlore.dev> <486143.rc2753463838@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 19:02:24 +0000
+Message-ID: <486143.r3863006068@nixpkgs.nixlore.dev>
+In-Reply-To: <486143@nixpkgs.nixlore.dev>
+References: <486143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#discussion_r2860799630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#pullrequestreview-3863006068
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
-> @@ -61,41 +65,54 @@ let
-> [...]
-> -      command = "mailpit version --no-release-check";
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +    version="$($out/bin/mailpit version --no-release-check)"
-> +    echo "$version" | grep -q ${version} || (echo -e "ERROR: Couldn't find version ${version} in\n$version"; exit 1)
-> +    runHook postInstallCheck
-> +  '';
+Approved.
 
-Sorry for the delay, and thanks again for working on this. 👍
+Reviewed-by: stephank <stephank@users.noreply.github.com>
