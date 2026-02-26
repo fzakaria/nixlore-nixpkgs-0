@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asio: fix build with boost 1.89
-Date: Thu, 26 Feb 2026 02:33:59 +0000
-Message-ID: <492215.c3963599707@nixpkgs.nixlore.dev>
-In-Reply-To: <492215@nixpkgs.nixlore.dev>
-References: <492215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Thu, 26 Feb 2026 02:34:12 +0000
+Message-ID: <492341.rc2856570996@nixpkgs.nixlore.dev>
+In-Reply-To: <492341.patch.7abc4361f831@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev> <492341.patch.7abc4361f831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492215#issuecomment-3963599707
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#discussion_r2856570996
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/li/libraop/package.nix b/pkgs/by-name/li/libraop/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "music-assistant";
+> +    repo = "libraop";
+> +    # we try to closely match the commit used in the last music-assistant release from
+> +    # https://github.com/music-assistant/server/tree/dev/music_assistant/providers/airplay/bin
+> +    rev = "f49284282ea4ea740d07fabc230b4182f8c69a74";
+> +    fetchSubmodules = true;
 
-https://discourse.nixos.org/t/nix-shell-p-supertux-fails/75662/5
+Ewww. Can we unvendor more?
