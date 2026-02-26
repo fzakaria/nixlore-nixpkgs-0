@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] synchrony: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Subject: [PATCH 09/15] zenn-cli: migrate from fetcherVersion = 1 to fetcherVersion = 3
 Date: Thu, 26 Feb 2026 15:19:19 +0000
-Message-ID: <494401.patch.6ed9ad3f1c38@nixpkgs.nixlore.dev>
-In-Reply-To: <494401@nixpkgs.nixlore.dev>
-References: <494401@nixpkgs.nixlore.dev>
+Message-ID: <494402.patch.bddb13076221@nixpkgs.nixlore.dev>
+In-Reply-To: <494402@nixpkgs.nixlore.dev>
+References: <494402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494401/commits/6ed9ad3f1c38bff0bedc0786936a3295167537a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494402/commits/bddb13076221c7a9a0dd585417ad9807bec41022
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/synchrony/package.nix | 4 ++--
+ pkgs/by-name/ze/zenn-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sy/synchrony/package.nix b/pkgs/by-name/sy/synchrony/package.nix
-index 6ae8a3244c62..dea713c14c70 100644
---- a/pkgs/by-name/sy/synchrony/package.nix
-+++ b/pkgs/by-name/sy/synchrony/package.nix
-@@ -30,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_9;
+diff --git a/pkgs/by-name/ze/zenn-cli/package.nix b/pkgs/by-name/ze/zenn-cli/package.nix
+index f8e8cf443630..432303a01549 100644
+--- a/pkgs/by-name/ze/zenn-cli/package.nix
++++ b/pkgs/by-name/ze/zenn-cli/package.nix
+@@ -40,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+       pnpmWorkspaces
+       ;
+     pnpm = pnpm_10;
 -    fetcherVersion = 1;
--    hash = "sha256-+hS4UK7sncCxv6o5Yl72AeY+LSGLnUTnKosAYB6QsP0=";
+-    hash = "sha256-WXsS5/J08n/dWV5MbyX4vK7j1mfiUoLdzwmzyqoX3FA=";
 +    fetcherVersion = 3;
-+    hash = "sha256-c6wtu/3tNCobLqJaB3hB9HP34ObijBQ/9ZcIzGetaT0=";
++    hash = "sha256-uxeZnYZzwyNOZN1x1f6tzcYgPbJhSc3gTdsfaE+967w=";
    };
  
-   buildPhase = ''
+   preBuild = ''
