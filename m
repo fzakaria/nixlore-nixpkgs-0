@@ -1,46 +1,53 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] coturn: 4.8.0 -> 4.9.0
-Date: Thu, 26 Feb 2026 23:54:24 +0000
-Message-ID: <494520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coturn: switch to finalAttrs pattern
+Date: Thu, 26 Feb 2026 23:54:25 +0000
+Message-ID: <494520.patch.5a541e12bb5d@nixpkgs.nixlore.dev>
+In-Reply-To: <494520@nixpkgs.nixlore.dev>
+References: <494520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494520/commits/5a541e12bb5dda280c8db0c315c026486152c452
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: partial backport of 6b612491068732c34396a47428309ee9f711353e
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494520
-base-commit: 07e7eeae8febc567461f31e93ceb9ddd1831b10d
+ pkgs/by-name/co/coturn/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
+index 71143d692017..dd9b4bed60b4 100644
+--- a/pkgs/by-name/co/coturn/package.nix
++++ b/pkgs/by-name/co/coturn/package.nix
+@@ -12,14 +12,14 @@
+   systemdMinimal,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "coturn";
+   version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coturn";
+     repo = "coturn";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-YeEyEGtlzzltEssPez7BIS3Wcfd+HgDgmrKyxOVu9PA=";
+   };
+ 
+@@ -63,10 +63,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "TURN server";
+     homepage = "https://coturn.net/";
+-    changelog = "https://github.com/coturn/coturn/blob/${version}/ChangeLog";
++    changelog = "https://github.com/coturn/coturn/blob/${finalAttrs.version}/ChangeLog";
+     license = with lib.licenses; [ bsd3 ];
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ _0x4A6F ];
+     broken = stdenv.hostPlatform.isDarwin; # 2018-10-21
+   };
+-}
++})
