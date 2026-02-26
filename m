@@ -1,30 +1,28 @@
-From: "jagadam97" <jagadam97@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-cpp: build failure due to boost 1.89
-Date: Thu, 26 Feb 2026 17:08:45 +0000
-Message-ID: <494422.c3967966806@nixpkgs.nixlore.dev>
-In-Reply-To: <494422@nixpkgs.nixlore.dev>
-References: <494422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.57.2 -> 0.58.0
+Date: Thu, 26 Feb 2026 17:12:16 +0000
+Message-ID: <494324.c3967988583@nixpkgs.nixlore.dev>
+In-Reply-To: <494324@nixpkgs.nixlore.dev>
+References: <494324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494422#issuecomment-3967966806
-X-GitHub-Login: jagadam97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494324#issuecomment-3967988583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@genga898 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 494422`
-Commit: `540331bbfef962c4183784d9e02aa8e909706853`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- avro-cpp
-- kcat
-- libserdes
-- libserdes.dev
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
