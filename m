@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "neonvoidx" <neonvoidx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 9.0.2 -> 9.0.3
-Date: Thu, 26 Feb 2026 14:19:40 +0000
-Message-ID: <493557.c3966934891@nixpkgs.nixlore.dev>
-In-Reply-To: <493557@nixpkgs.nixlore.dev>
-References: <493557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.14.1 -> 0.16.0
+Date: Thu, 26 Feb 2026 14:24:20 +0000
+Message-ID: <493565.c3966965289@nixpkgs.nixlore.dev>
+In-Reply-To: <493565@nixpkgs.nixlore.dev>
+References: <493565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493557#issuecomment-3966934891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493565#issuecomment-3966965289
+X-GitHub-Login: neonvoidx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> > ah I see, is that automatic or do you have to request it explicitly in discord or something? Still trying to figure out nixpkgs maintenance process myself
+> 
+> If you know any you can ask them but it's all a waiting game, there aren't a ton of committers and there are thousands upon thousands of PRs
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-493557-to-release-25.11 origin/release-25.11
-cd .worktree/backport-493557-to-release-25.11
-git switch --create backport-493557-to-release-25.11
-git cherry-pick -x be9129363793a23a3d4bf863cf12fe9864a492af
-```
+I'll put a PR review request in the discord
