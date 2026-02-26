@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-problem-detector: 1.35.1 -> 1.35.2
-Date: Thu, 26 Feb 2026 21:51:30 +0000
-Message-ID: <494378.merged.1772142690@nixpkgs.nixlore.dev>
-In-Reply-To: <494378@nixpkgs.nixlore.dev>
-References: <494378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dalle-mini: drop
+Date: Thu, 26 Feb 2026 21:52:31 +0000
+Message-ID: <494437.r3863736150@nixpkgs.nixlore.dev>
+In-Reply-To: <494437@nixpkgs.nixlore.dev>
+References: <494437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494378
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494437#pullrequestreview-3863736150
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ffcaafa59de0765319e2c533fc02c224ebb5ad9.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
