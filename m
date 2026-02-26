@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2025.11.26 -> 2026.02.24
-Date: Thu, 26 Feb 2026 08:49:06 +0000
-Message-ID: <494292.patch.200ca816fa3b@nixpkgs.nixlore.dev>
-In-Reply-To: <494292@nixpkgs.nixlore.dev>
-References: <494292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-manager-tui: 1.2.2 -> 1.2.4
+Date: Thu, 26 Feb 2026 08:50:56 +0000
+Message-ID: <494230.c3965072062@nixpkgs.nixlore.dev>
+In-Reply-To: <494230@nixpkgs.nixlore.dev>
+References: <494230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494292/commits/200ca816fa3b70a91f7ebf237c233bc2cace0e48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494230#issuecomment-3965072062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/abcmidi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@VuiMuich wants to merge this PR.
 
-diff --git a/pkgs/by-name/ab/abcmidi/package.nix b/pkgs/by-name/ab/abcmidi/package.nix
-index 94562d1bb5da..6d5dd308d444 100644
---- a/pkgs/by-name/ab/abcmidi/package.nix
-+++ b/pkgs/by-name/ab/abcmidi/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "abcmidi";
--  version = "2025.11.26";
-+  version = "2026.02.24";
- 
-   src = fetchFromGitHub {
-     owner = "sshlien";
-     repo = "abcmidi";
-     tag = finalAttrs.version;
--    hash = "sha256-OBlkk5Fq3ep+wZqFfSXNqrXtznisNFjn9uDVj/Q4Odk=";
-+    hash = "sha256-Hy0ICuMK4pCaJn/36QwkCfEI5kgmkWyr9V4RhMpGQes=";
-   };
- 
-   # TODO: remove once https://github.com/sshlien/abcmidi/pull/15 merged
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: VuiMuich is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: VuiMuich is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
