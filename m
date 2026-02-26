@@ -1,17 +1,29 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Connection to the local host terminated.
-Date: Thu, 26 Feb 2026 22:45:42 +0000
-Message-ID: <493934.c3969677583@nixpkgs.nixlore.dev>
-In-Reply-To: <493934@nixpkgs.nixlore.dev>
-References: <493934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperpyyaml: mark broken for ruamel-yaml 0.19
+Date: Thu, 26 Feb 2026 22:51:56 +0000
+Message-ID: <493996.rc2861688092@nixpkgs.nixlore.dev>
+In-Reply-To: <493996.rc2856023544@nixpkgs.nixlore.dev>
+References: <493996@nixpkgs.nixlore.dev> <493996.rc2856023544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3969677583
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493996#discussion_r2861688092
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So `container-shell@.service` sets `PAMName=login` hence it's (trying) to load the `login` config that loads `lastlog2`
+> diff --git a/pkgs/development/python-modules/hyperpyyaml/default.nix b/pkgs/development/python-modules/hyperpyyaml/default.nix
+> @@ -32,7 +33,14 @@ buildPythonPackage rec {
+> [...]
+> +    # requires ruamel.yaml>=0.17.28,<0.19.0 or tests fail
+> +    (ruamel-yaml.overrideAttrs {
+> +      src = fetchPypi {
+> +        pname = "ruamel.yaml";
+> +        version = "0.18.16";
+> +        hash = "sha256-puWHUS88mYsiJdaKofNREcKfrRSu1WGibnP6tynsXlo=";
+> +      };
+> +    })
 
-I guess the `login` binary itself has no problem loading it; as `login` itself links against `libpam` directly.  But systemd does not; it goes through dlopen; hence running into the problem
+I'm everywhere haha!
+
+Ok, now it makes sense that I had an impression of _déjà vu_ on this one...
