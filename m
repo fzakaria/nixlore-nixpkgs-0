@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dart: 3.11.0 -> 3.11.2
-Date: Thu, 26 Feb 2026 03:06:05 +0000
-Message-ID: <494223.patch.6e8097455932@nixpkgs.nixlore.dev>
-In-Reply-To: <494223@nixpkgs.nixlore.dev>
-References: <494223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supertux: fix build with boost 1.89
+Date: Thu, 26 Feb 2026 03:06:15 +0000
+Message-ID: <494224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494223/commits/6e809745593242f1238b599604d0aef2611c6d8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494224
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dart/source/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`supertux` fails to build with `boost 1.89`.
+This PR fixes the build using the upstream recommended method (https://github.com/boostorg/system/issues/132#issuecomment-3146378680).
 
-diff --git a/pkgs/development/compilers/dart/source/default.nix b/pkgs/development/compilers/dart/source/default.nix
-index 8afe8b6a2962..e8b7a1856aee 100644
---- a/pkgs/development/compilers/dart/source/default.nix
-+++ b/pkgs/development/compilers/dart/source/default.nix
-@@ -28,7 +28,7 @@
- }:
- 
- let
--  version = "3.11.0";
-+  version = "3.11.2";
- 
-   tools = callPackage ../../flutter/engine/tools.nix { inherit (stdenv) hostPlatform buildPlatform; };
- 
-@@ -80,7 +80,7 @@ let
- 
-         outputHashAlgo = "sha256";
-         outputHashMode = "recursive";
--        outputHash = "sha256-7y6kNpjWpc8+4Rhv+GuMnV5xHCQ5om2/3woZOJ8wYSc=";
-+        outputHash = "sha256-jo+sf3VqQOHiQ2u/aPb2EBWK6frBbqmgbUaBqXwgOkY=";
-       }
-       ''
-         mkdir source
+Tracking: https://github.com/NixOS/nixpkgs/issues/485826.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494224
+base-commit: 184f35f2123f46405de9a32d3dcb3ebf06a07b0e
