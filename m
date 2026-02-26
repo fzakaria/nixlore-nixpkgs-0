@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss-mdns: mDNS hostname resolution fails when loaded via nsncd
-Date: Thu, 26 Feb 2026 18:34:13 +0000
-Message-ID: <494438.c3968461428@nixpkgs.nixlore.dev>
-In-Reply-To: <494438@nixpkgs.nixlore.dev>
-References: <494438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-mergetool: init at 1.1.0
+Date: Thu, 26 Feb 2026 18:36:53 +0000
+Message-ID: <494217.r3862886490@nixpkgs.nixlore.dev>
+In-Reply-To: <494217@nixpkgs.nixlore.dev>
+References: <494217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494438#issuecomment-3968461428
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494217#pullrequestreview-3862886490
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a glibc bug. The getaddrinfo call in the nscd protocol cannot return the scope identifier, so that info gets lost when querying over ns(n)cd. It's the same with glibc-nscd.
+Approved.
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>
