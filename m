@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
-Date: Thu, 26 Feb 2026 02:30:22 +0000
-Message-ID: <492341.rc2856563216@nixpkgs.nixlore.dev>
-In-Reply-To: <492341.patch.c6be07d7b5a8@nixpkgs.nixlore.dev>
-References: <492341@nixpkgs.nixlore.dev> <492341.patch.c6be07d7b5a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asio: fix build with boost 1.89
+Date: Thu, 26 Feb 2026 02:33:59 +0000
+Message-ID: <492215.c3963599707@nixpkgs.nixlore.dev>
+In-Reply-To: <492215@nixpkgs.nixlore.dev>
+References: <492215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#discussion_r2856563216
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492215#issuecomment-3963599707
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cliairplay/package.nix b/pkgs/by-name/cl/cliairplay/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    zlib
-> +  ];
-> +
-> +  meta = {
-> +    description = "Command line interface for audio streaming to AirPlay 2 devices";
-> +    homepage = "https://github.com/music-assistant/cliairplay";
-> +    license = lib.licenses.gpl2Plus;
-> +    maintainers = [ ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You want it, you maintain it.
+https://discourse.nixos.org/t/nix-shell-p-supertux-fails/75662/5
