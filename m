@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: 1.11.3 -> 1.12.0
-Date: Thu, 26 Feb 2026 11:49:40 +0000
-Message-ID: <494261.c3966128157@nixpkgs.nixlore.dev>
-In-Reply-To: <494261@nixpkgs.nixlore.dev>
-References: <494261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.samplerate: fix build on python 3.14
+Date: Thu, 26 Feb 2026 11:51:24 +0000
+Message-ID: <494299.merged.1772106684@nixpkgs.nixlore.dev>
+In-Reply-To: <494299@nixpkgs.nixlore.dev>
+References: <494299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494261#issuecomment-3966128157
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494299
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Henry-Hiles shall I split the commit into two?
+Merged into master as 48fc9883989079ee562ac0c6a1804017edb48c42.
