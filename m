@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.4.2.2 -> 0.4.5.2
-Date: Thu, 26 Feb 2026 21:17:46 +0000
-Message-ID: <494480.r3863597725@nixpkgs.nixlore.dev>
-In-Reply-To: <494480@nixpkgs.nixlore.dev>
-References: <494480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cohere: 5.20.5 -> 5.20.7
+Date: Thu, 26 Feb 2026 21:18:38 +0000
+Message-ID: <494124.merged.1772140718@nixpkgs.nixlore.dev>
+In-Reply-To: <494124@nixpkgs.nixlore.dev>
+References: <494124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494480#pullrequestreview-3863597725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494124
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 13a0acb453682da314886c9e157623d4338e1cb8.
