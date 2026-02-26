@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.6.0 -> 2.7.0
-Date: Thu, 26 Feb 2026 23:41:39 +0000
-Message-ID: <494390.c3969883750@nixpkgs.nixlore.dev>
-In-Reply-To: <494390@nixpkgs.nixlore.dev>
-References: <494390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psycopg: skip failing test
+Date: Thu, 26 Feb 2026 23:42:53 +0000
+Message-ID: <494510.c3969887315@nixpkgs.nixlore.dev>
+In-Reply-To: <494510@nixpkgs.nixlore.dev>
+References: <494510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494390#issuecomment-3969883750
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494510#issuecomment-3969887315
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+4-5 hours ago: https://github.com/NixOS/infra/commits/main/ [flake.lock: Update](https://github.com/NixOS/infra/commit/aadf347162a2b8c9e930fb41f6fb117765e5a1d1), maybe kernel bug?
