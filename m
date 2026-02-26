@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edhm-ui: init at 3.0.63
-Date: Thu, 26 Feb 2026 08:55:49 +0000
-Message-ID: <482955.c3965099705@nixpkgs.nixlore.dev>
-In-Reply-To: <482955@nixpkgs.nixlore.dev>
-References: <482955@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.bcrypt
+Date: Thu, 26 Feb 2026 16:10:50 +0000
+Message-ID: <482970.c3967611756@nixpkgs.nixlore.dev>
+In-Reply-To: <482970@nixpkgs.nixlore.dev>
+References: <482970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482955#issuecomment-3965099705
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482970#issuecomment-3967611756
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6468
+Thanks for confirming and closing the issue :)
