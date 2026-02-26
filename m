@@ -1,74 +1,50 @@
-From: "vinylen" <victor@viclab.me>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.flow-nvim: init at 2.0.2-unstable-2026-02-25
-Date: Thu, 26 Feb 2026 14:56:27 +0000
-Message-ID: <494394.patch.0f5a209e9d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <494394@nixpkgs.nixlore.dev>
-References: <494394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.15.2 -> 0.15.3
+Date: Thu, 26 Feb 2026 15:01:31 +0000
+Message-ID: <494395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494394/commits/0f5a209e9d2de374fb5720bdb0eb5302caa5e757
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494395
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix |  7 +++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 3 files changed, 21 insertions(+)
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.3
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index c5434d85a6eb..cff7dac62928 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5422,6 +5422,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  flow-nvim = buildVimPlugin {
-+    pname = "flow.nvim";
-+    version = "2.0.2-unstable-2026-02-25";
-+    src = fetchFromGitHub {
-+      owner = "0xstepit";
-+      repo = "flow.nvim";
-+      rev = "1fe4ff584b53298e41a9f8cf108f23967cc9280c";
-+      hash = "sha256-fc3H89D2xW2GZuJiHDgRJz5zYt8FQ4Azqh0o5HGcgLw=";
-+    };
-+    meta.homepage = "https://github.com/0xstepit/flow.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   fluent-vim = buildVimPlugin {
-     pname = "fluent.vim";
-     version = "0-unstable-2025-04-26";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 64b86ec1a5f7..567be4336b8b 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1255,6 +1255,13 @@ assertNoAdditions {
-     dependencies = [ self.nvzone-volt ];
-   };
- 
-+  flow-nvim = super.flow-nvim.overrideAttrs {
-+    nvimSkipModules = [
-+      # Optional barbecue integration requires flow.setup() first.
-+      "barbecue.theme.flow"
-+    ];
-+  };
-+
-   flutter-tools-nvim = super.flutter-tools-nvim.overrideAttrs {
-     # Optional dap integration
-     checkInputs = [ self.nvim-dap ];
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f52c88b888f6..786aef23203e 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -415,6 +415,7 @@ https://github.com/ncm2/float-preview.nvim/,,
- https://github.com/nvzone/floaterm/,HEAD,
- https://github.com/liangxianzhe/floating-input.nvim/,HEAD,
- https://github.com/floobits/floobits-neovim/,,
-+https://github.com/0xstepit/flow.nvim/,HEAD,
- https://github.com/projectfluent/fluent.vim/,HEAD,
- https://github.com/nvim-flutter/flutter-tools.nvim/,HEAD,
- https://github.com/nvim-focus/focus.nvim/,HEAD,
+Since ruff 0.15.2, the `find_ruff_bin` routine now lives in `_find_ruff.py`
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494395
+base-commit: 60df84c90ad1826b2601ca28ca8d3cd3567bb9fe
