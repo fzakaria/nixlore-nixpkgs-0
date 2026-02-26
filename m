@@ -1,17 +1,29 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.guidata: 3.13.4 -> 3.14.2; fix tests
-Date: Thu, 26 Feb 2026 17:23:49 +0000
-Message-ID: <494421.r3862483008@nixpkgs.nixlore.dev>
-In-Reply-To: <494421@nixpkgs.nixlore.dev>
-References: <494421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.49 -> 2.1.59
+Date: Thu, 26 Feb 2026 17:24:44 +0000
+Message-ID: <494260.c3968072075@nixpkgs.nixlore.dev>
+In-Reply-To: <494260@nixpkgs.nixlore.dev>
+References: <494260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494421#pullrequestreview-3862483008
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494260#issuecomment-3968072075
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494260`
+Commit: `cc984214a5d926a6fe333b8ec42c60e8d7dc4f6a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
