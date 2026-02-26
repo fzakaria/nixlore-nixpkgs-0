@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_opencloud-idp-web:_apply_patch_to_fix_broken_ko?= =?utf-8?q?pano_tarball,_migrate_=E2=80=A6?=
-Date: Thu, 26 Feb 2026 07:22:05 +0000
-Message-ID: <494213.merged.1772090525@nixpkgs.nixlore.dev>
-In-Reply-To: <494213@nixpkgs.nixlore.dev>
-References: <494213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.TypedExtraction: init at 0.2.0
+Date: Thu, 26 Feb 2026 07:23:14 +0000
+Message-ID: <494153.merged.1772090594@nixpkgs.nixlore.dev>
+In-Reply-To: <494153@nixpkgs.nixlore.dev>
+References: <494153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494213
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494153
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24ceec816df86348bf73ae1b0a8b833463cd556d.
+Merged into master as 618764abcacdd259827a7ba863d1a3bb1dc9af0c.
