@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apko: 1.1.9 -> 1.1.11
-Date: Thu, 26 Feb 2026 17:00:43 +0000
-Message-ID: <494429.patch.fb70cb8c06f8@nixpkgs.nixlore.dev>
-In-Reply-To: <494429@nixpkgs.nixlore.dev>
-References: <494429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.guidata: 3.13.4 -> 3.14.2; fix tests
+Date: Thu, 26 Feb 2026 17:01:03 +0000
+Message-ID: <494421.c3967916351@nixpkgs.nixlore.dev>
+In-Reply-To: <494421@nixpkgs.nixlore.dev>
+References: <494421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494429/commits/fb70cb8c06f8095928b447cc8692fa92fa825c28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494421#issuecomment-3967916351
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index 7fd9433743b1..988c6ea5f160 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "apko";
--  version = "1.1.9";
-+  version = "1.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "apko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gYLLKejvyQTbDEua51RxxQy1aSUsp8EJrg/7b5xrEBs=";
-+    hash = "sha256-vBX1uFYIDOLrws6LQ2lccPxCwNVes8mw2Mx4uXSZhm0=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-Iv9aRb4soepckHl0cQMb3TqHjiNn19QLFCprTunWiO8=";
-+  vendorHash = "sha256-9UWCqFSKCrjPUaOypcmkk6TvMZE9xPLPj06fEzduqMY=";
- 
-   excludedPackages = [
-     "internal/gen-jsonschema"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494421`
+Commit: `2f3d6b6d49d7c8ecefa9a03c052f47723a3cd9d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.guidata
+- python313Packages.guidata.dist
+- python313Packages.plotpy
+- python313Packages.plotpy.dist
