@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.6 -> 1.10.7
-Date: Thu, 26 Feb 2026 14:19:41 +0000
-Message-ID: <494385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hedgedoc: 1.10.6 -> 1.10.7
+Date: Thu, 26 Feb 2026 14:19:42 +0000
+Message-ID: <494385.patch.49daad72a7d5@nixpkgs.nixlore.dev>
+In-Reply-To: <494385@nixpkgs.nixlore.dev>
+References: <494385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494385/commits/49daad72a7d5ef0b1ef7683e3e987d3178029b08
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #494061.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/hedgedoc/hedgedoc/compare/1.10.6...1.10.7
+(cherry picked from commit 24c4c0f25f6c1762bb426a2938514c6078ed7151)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494385
-base-commit: 6cd4e3a7b25c9354f048820ab9cdd6eda297415d
+ pkgs/by-name/he/hedgedoc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
+index 8288642bcaa3..f55fa38d5f2e 100644
+--- a/pkgs/by-name/he/hedgedoc/package.nix
++++ b/pkgs/by-name/he/hedgedoc/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hedgedoc";
+-  version = "1.10.6";
++  version = "1.10.7";
+ 
+   src = fetchFromGitHub {
+     owner = "hedgedoc";
+     repo = "hedgedoc";
+     tag = finalAttrs.version;
+-    hash = "sha256-Utun/xGSYV20HJNwvV8q4iekRNE+oBx1kSo3rx5IZTQ=";
++    hash = "sha256-9HbvnnvC1eWoOxPE6yW2GcULgIrXDZ4B+mt7ZYz4j/Q=";
+   };
+ 
+   # Generate this file with:
