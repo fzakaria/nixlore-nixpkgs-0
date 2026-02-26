@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swt: 4.34 -> 4.41
-Date: Wed, 25 Feb 2026 17:57:05 +0000
-Message-ID: <482179.c3960997499@nixpkgs.nixlore.dev>
-In-Reply-To: <482179@nixpkgs.nixlore.dev>
-References: <482179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bintools-wrapper: Also define `RC<suffix>`
+Date: Thu, 26 Feb 2026 02:09:19 +0000
+Message-ID: <482391.c3963494867@nixpkgs.nixlore.dev>
+In-Reply-To: <482391@nixpkgs.nixlore.dev>
+References: <482391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482179#issuecomment-3960997499
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482391#issuecomment-3963494867
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested that dependent packages work with this update? I suspect at least `tuxguitar` doesn't.
+This seems to break things like freetype which use the `RC` variable when using LLVM. See #494211 for an example.
