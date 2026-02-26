@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-xml: 0-unstable-2023-01-17 -> rel-0.0.2-unstable-2023-01-17
-Date: Thu, 26 Feb 2026 08:56:39 +0000
-Message-ID: <494294.patch.564e3b5c1785@nixpkgs.nixlore.dev>
-In-Reply-To: <494294@nixpkgs.nixlore.dev>
-References: <494294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.93.3 -> 3.93.4
+Date: Thu, 26 Feb 2026 08:57:03 +0000
+Message-ID: <494288.c3965106438@nixpkgs.nixlore.dev>
+In-Reply-To: <494288@nixpkgs.nixlore.dev>
+References: <494288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494294/commits/564e3b5c1785d850977d5a8c085d8963e155fdb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494288#issuecomment-3965106438
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 87b94bfa0e78..c4900de0c842 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -2994,7 +2994,7 @@
-   };
- 
-   xml = {
--    version = "0-unstable-2023-01-17";
-+    version = "rel-0.0.2-unstable-2023-01-17";
-     url = "github:RenjiSann/tree-sitter-xml";
-     rev = "48a7c2b6fb9d515577e115e6788937e837815651";
-     hash = "sha256-8c/XtnffylxiqX3Q7VFWlrk/655FG2pwqYrftGpnVxI=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494288`
+Commit: `6851131247eac19de42f5a4a7512c1d3849a16d4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog
