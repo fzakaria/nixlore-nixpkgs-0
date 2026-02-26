@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 2.44.1 -> 2.45.0
-Date: Thu, 26 Feb 2026 08:17:47 +0000
-Message-ID: <494257.merged.1772093867@nixpkgs.nixlore.dev>
-In-Reply-To: <494257@nixpkgs.nixlore.dev>
-References: <494257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2026.2.1 -> 2026.2.2
+Date: Thu, 26 Feb 2026 08:18:58 +0000
+Message-ID: <494218.r3859232305@nixpkgs.nixlore.dev>
+In-Reply-To: <494218@nixpkgs.nixlore.dev>
+References: <494218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494257
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494218#pullrequestreview-3859232305
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 838bb54f71efdbbd8f56b59c328995d4870bede9.
+Approved.
+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
