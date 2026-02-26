@@ -1,30 +1,27 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prometheus: Drop `versionCheckProgramArg`
-Date: Thu, 26 Feb 2026 09:30:14 +0000
-Message-ID: <494305.patch.e8c5545f11bf@nixpkgs.nixlore.dev>
-In-Reply-To: <494305@nixpkgs.nixlore.dev>
-References: <494305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.16.0 -> 1.16.2
+Date: Thu, 26 Feb 2026 09:30:24 +0000
+Message-ID: <494303.c3965318186@nixpkgs.nixlore.dev>
+In-Reply-To: <494303@nixpkgs.nixlore.dev>
+References: <494303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494305/commits/e8c5545f11bfc74b2d0315b52a9d7b92f179022a
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494303#issuecomment-3965318186
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index 447956b6f3da..fae4e2500a89 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -200,7 +200,6 @@ buildGoModule (finalAttrs: {
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
--  versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-   passthru = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494303`
+Commit: `5293ade07b52a432be927664aef36bdb283016fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mediamtx
