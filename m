@@ -1,96 +1,103 @@
-From: "etwas" <ein@etwas.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitmproxy: move aioquic v1.2.0 to top-level module definition
-Date: Thu, 26 Feb 2026 19:21:10 +0000
-Message-ID: <494462.patch.ef7a1aaacc26@nixpkgs.nixlore.dev>
-In-Reply-To: <494462@nixpkgs.nixlore.dev>
-References: <494462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.prana-api-client: init at 0.12.0
+Date: Thu, 26 Feb 2026 19:23:04 +0000
+Message-ID: <494434.c3968707134@nixpkgs.nixlore.dev>
+In-Reply-To: <494434@nixpkgs.nixlore.dev>
+References: <494434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494462/commits/ef7a1aaacc263e1b5e092afce704693c1ac0ff70
-X-GitHub-Login: eetwas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494434#issuecomment-3968707134
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mitmproxy/default.nix       | 18 ++----------------
- pkgs/top-level/python-packages.nix             | 10 ++++++++++
- 2 files changed, 12 insertions(+), 16 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 975fef721a06..04289631d194 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  aioquic,
-+  aioquic_1_2,
-   argon2-cffi,
-   asgiref,
-   bcrypt,
-@@ -9,7 +9,6 @@
-   certifi,
-   cryptography,
-   fetchFromGitHub,
--  fetchPypi,
-   flask,
-   h11,
-   h2,
-@@ -29,7 +28,6 @@
-   pytest-timeout,
-   pytest-xdist,
-   pytestCheckHook,
--  pythonRelaxDepsHook,
-   requests,
-   ruamel-yaml,
-   setuptools,
-@@ -40,18 +38,6 @@
-   zstandard,
- }:
- 
--let
--  # Workaround for https://github.com/mitmproxy/mitmproxy/pull/7953
--  # nixpkgs' aioquic was updated to 1.3.0, which contains breaking changes that are unpatched in mitmproxy as of right now
--  aioquic' = aioquic.overrideAttrs (old: rec {
--    version = "1.2.0";
--    src = fetchPypi {
--      pname = "aioquic";
--      inherit version;
--      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
--    };
--  });
--in
- buildPythonPackage rec {
-   pname = "mitmproxy";
-   version = "12.2.1";
-@@ -81,7 +67,7 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    aioquic'
-+    aioquic_1_2
-     argon2-cffi
-     asgiref
-     brotli
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21b64b48e01d..ec4b0203c571 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -458,6 +458,16 @@ self: super: with self; {
- 
-   aioquic = callPackage ../development/python-modules/aioquic { };
- 
-+  aioquic_1_2 = self.aioquic.overrideAttrs rec {
-+    version = "1.2.0";
-+
-+    src = pkgs.fetchPypi {
-+      pname = "aioquic";
-+      inherit version;
-+      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
-+    };
-+  };
-+
-   aioraven = callPackage ../development/python-modules/aioraven { };
- 
-   aiorecollect = callPackage ../development/python-modules/aiorecollect { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494434`
+Commit: [`86347dc201e188a2b25c1723a39dd607de7cb4c0`](https://github.com/NixOS/nixpkgs/commit/86347dc201e188a2b25c1723a39dd607de7cb4c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86347dc201e188a2b25c1723a39dd607de7cb4c0..pull/494434/head))
+Merge: [`1430f43c69a31c989fa8b5ae2407240ecef221cf`](https://github.com/NixOS/nixpkgs/commit/1430f43c69a31c989fa8b5ae2407240ecef221cf)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/22457383588
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-component-tests.prana
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.prana-api-client
+- python313Packages.prana-api-client.dist
+- python314Packages.prana-api-client
+- python314Packages.prana-api-client.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+tests.home-assistant-component-tests.prana
+<pre>  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/build/source/homeassistant/components/prana/switch.py&quot;, line 6, in &lt;module&gt;
+    from aioesphomeapi import dataclass
+ModuleNotFoundError: No module named &#x27;aioesphomeapi&#x27;
+--------------------------- snapshot report summary ----------------------------
+11 snapshots unused.
+
+Re-run pytest with --snapshot-update to delete unused snapshots.
+=========================== short test summary info ============================
+FAILED tests/components/prana/test_init.py::test_async_setup_entry_and_unload_entry - AssertionError: assert &lt;ConfigEntryState.SETUP_ERROR: &#x27;setup_error&#x27;&gt; is &lt;Co...
+FAILED tests/components/prana/test_init.py::test_device_info_registered - assert None is not None
+FAILED tests/components/prana/test_switch.py::test_switches - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[winter-_winter] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[heater-_heater] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[auto-_auto] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[bound-_bound] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[auto_plus-_auto_plus] - assert []
+========================= 8 failed, 6 passed in 1.09s ==========================</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-component-tests.prana
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.prana-api-client
+- python313Packages.prana-api-client.dist
+- python314Packages.prana-api-client
+- python314Packages.prana-api-client.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+tests.home-assistant-component-tests.prana
+<pre>  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/build/source/homeassistant/components/prana/switch.py&quot;, line 6, in &lt;module&gt;
+    from aioesphomeapi import dataclass
+ModuleNotFoundError: No module named &#x27;aioesphomeapi&#x27;
+--------------------------- snapshot report summary ----------------------------
+11 snapshots unused.
+
+Re-run pytest with --snapshot-update to delete unused snapshots.
+=========================== short test summary info ============================
+FAILED tests/components/prana/test_init.py::test_async_setup_entry_and_unload_entry - AssertionError: assert &lt;ConfigEntryState.SETUP_ERROR: &#x27;setup_error&#x27;&gt; is &lt;Co...
+FAILED tests/components/prana/test_init.py::test_device_info_registered - assert None is not None
+FAILED tests/components/prana/test_switch.py::test_switches - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[winter-_winter] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[heater-_heater] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[auto-_auto] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[bound-_bound] - assert []
+FAILED tests/components/prana/test_switch.py::test_switches_actions[auto_plus-_auto_plus] - assert []
+========================= 8 failed, 6 passed in 0.90s ==========================</pre>
