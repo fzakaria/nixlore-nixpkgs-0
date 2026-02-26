@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] rquickshare: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Subject: [PATCH 04/15] textlint: migrate from fetcherVersion = 1 to fetcherVersion = 3
 Date: Thu, 26 Feb 2026 15:19:14 +0000
-Message-ID: <494401.patch.07af3796c590@nixpkgs.nixlore.dev>
-In-Reply-To: <494401@nixpkgs.nixlore.dev>
-References: <494401@nixpkgs.nixlore.dev>
+Message-ID: <494402.patch.cf2031103c92@nixpkgs.nixlore.dev>
+In-Reply-To: <494402@nixpkgs.nixlore.dev>
+References: <494402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494401/commits/07af3796c590107c4915496fd16afaa05b8f83ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494402/commits/cf2031103c92d2a0f1db86893a98d8aa6780d3d8
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rq/rquickshare/package.nix | 4 ++--
+ pkgs/by-name/te/textlint/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-index b64182d66359..0efad9ae980c 100644
---- a/pkgs/by-name/rq/rquickshare/package.nix
-+++ b/pkgs/by-name/rq/rquickshare/package.nix
-@@ -50,8 +50,8 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
+index 279c11080103..ddb43b9e6b20 100644
+--- a/pkgs/by-name/te/textlint/package.nix
++++ b/pkgs/by-name/te/textlint/package.nix
+@@ -58,8 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
+       patches
        ;
      pnpm = pnpm_9;
-     postPatch = "cd ${pnpmRoot}";
 -    fetcherVersion = 1;
--    hash = "sha256-VbdMaIEL1e+0U+ny4qbk1Mmkuc3cahKakKKYowCBK5Q=";
+-    hash = "sha256-TyKtH4HjCDTydVd/poG05Yh5nRSfcrSPzFLEE3Oq2uo=";
 +    fetcherVersion = 3;
-+    hash = "sha256-ESm7YVVbsfjpgYeNf3aVhJawpWhbeNdo0u7cBzLmEMw=";
++    hash = "sha256-TYMhAcmfWHbj/0yLNYiJXWd1GiYb+zqBLj2/83cGbzg=";
    };
  
-   cargoRoot = "app/main/src-tauri";
+   nativeBuildInputs = [
