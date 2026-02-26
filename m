@@ -1,50 +1,607 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi,kodiPackages.*: migrate to by-name
-Date: Thu, 26 Feb 2026 18:15:11 +0000
-Message-ID: <494445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: migrate to by-name
+Date: Thu, 26 Feb 2026 18:15:12 +0000
+Message-ID: <494445.patch.ded867dee811@nixpkgs.nixlore.dev>
+In-Reply-To: <494445@nixpkgs.nixlore.dev>
+References: <494445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494445/commits/ded867dee8119dacbc825b3eb6f0920437fe76c2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate kodi and kodiPackages to by-name, keep in top-level
-- Added kodiPackagesFile function arguments to fix nixpkgs-vet evaluation error
-- update all top-level references to point to new location
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494445
-base-commit: d3b2247023482f655370e941275666b271d7e4f6
+ .../kodi/addons/a4ksubtitles/default.nix      |  32 --
+ .../addons/addon-update-script/default.nix    |  27 -
+ .../kodi/addons/archive_tool/default.nix      |  33 --
+ .../video/kodi/addons/arrow/default.nix       |  38 --
+ .../kodi/addons/arteplussept/default.nix      |  40 --
+ .../kodi/addons/bluetooth-manager/default.nix |  24 -
+ .../video/kodi/addons/certifi/default.nix     |  47 --
+ .../video/kodi/addons/certifi/env.patch       |  86 ---
+ .../video/kodi/addons/chardet/default.nix     |  31 --
+ .../controller-topology-project/default.nix   |  43 --
+ .../video/kodi/addons/dateutil/default.nix    |  40 --
+ .../video/kodi/addons/defusedxml/default.nix  |  32 --
+ .../video/kodi/addons/formula1/default.nix    |  36 --
+ .../video/kodi/addons/future/default.nix      |  32 --
+ .../video/kodi/addons/iagl/default.nix        |  42 --
+ .../video/kodi/addons/idna/default.nix        |  31 --
+ .../video/kodi/addons/infotagger/default.nix  |  33 --
+ .../addons/inputstream-adaptive/default.nix   |  69 ---
+ .../inputstream-ffmpegdirect/default.nix      |  36 --
+ .../kodi/addons/inputstream-rtmp/default.nix  |  36 --
+ .../kodi/addons/inputstreamhelper/default.nix |  39 --
+ .../video/kodi/addons/invidious/default.nix   |  43 --
+ .../video/kodi/addons/jellycon/default.nix    |  67 ---
+ .../video/kodi/addons/jellyfin/default.nix    |  57 --
+ .../jellyfin/no-strict-zip-timestamp.patch    |  15 -
+ .../video/kodi/addons/joystick/default.nix    |  32 --
+ .../kodi/addons/jurialmunkey/default.nix      |  36 --
+ .../video/kodi/addons/keymap/default.nix      |  38 --
+ .../kodi/addons/kodi-platform/default.nix     |  26 -
+ .../video/kodi/addons/kodi-six/default.nix    |  32 --
+ .../kodi/addons/libretro-2048/default.nix     |  38 --
+ .../kodi/addons/libretro-fuse/default.nix     |  38 --
+ .../kodi/addons/libretro-genplus/default.nix  |  37 --
+ .../video/kodi/addons/libretro-gw/default.nix |  38 --
+ .../kodi/addons/libretro-mgba/default.nix     |  37 --
+ .../kodi/addons/libretro-nestopia/default.nix |  38 --
+ .../kodi/addons/libretro-snes9x/default.nix   |  37 --
+ .../video/kodi/addons/libretro/default.nix    |  30 -
+ .../video/kodi/addons/mediacccde/default.nix  |  38 --
+ .../kodi/addons/mediathekview/default.nix     |  30 -
+ .../video/kodi/addons/myconnpy/default.nix    |  31 --
+ .../video/kodi/addons/netflix/default.nix     |  39 --
+ .../video/kodi/addons/orftvthek/default.nix   |  35 --
+ .../video/kodi/addons/osmc-skin/default.nix   |  25 -
+ .../video/kodi/addons/pdfreader/default.nix   |  26 -
+ .../kodi/addons/plex-for-kodi/default.nix     |  51 --
+ .../plex-for-kodi/plex-template-dir.patch     |  79 ---
+ .../kodi/addons/plugin-cache/default.nix      |  32 --
+ .../kodi/addons/pvr-hdhomerun/default.nix     |  33 --
+ .../video/kodi/addons/pvr-hts/default.nix     |  35 --
+ .../kodi/addons/pvr-iptvsimple/default.nix    |  44 --
+ .../kodi/addons/pvr-vdr-vnsi/default.nix      |  29 -
+ .../kodi/addons/radioparadise/default.nix     |  37 --
+ .../video/kodi/addons/raiplay/default.nix     |  38 --
+ .../kodi/addons/requests-cache/default.nix    |  36 --
+ .../video/kodi/addons/requests/default.nix    |  42 --
+ .../video/kodi/addons/robotocjksc/default.nix |  25 -
+ .../video/kodi/addons/routing/default.nix     |  31 --
+ .../addons/screensaver-asteroids/default.nix  |  35 --
+ .../video/kodi/addons/sendtokodi/default.nix  |  49 --
+ .../addons/sendtokodi/use-yt-dlp-only.patch   |  18 -
+ .../video/kodi/addons/signals/default.nix     |  31 --
+ .../video/kodi/addons/simplecache/default.nix |  32 --
+ .../video/kodi/addons/simplejson/default.nix  |  32 --
+ .../video/kodi/addons/six/default.nix         |  32 --
+ .../kodi/addons/skyvideoitalia/default.nix    |  40 --
+ .../video/kodi/addons/somafm/default.nix      |  32 --
+ .../kodi/addons/sponsorblock/default.nix      |  35 --
+ .../kodi/addons/steam-controller/default.nix  |  26 -
+ .../kodi/addons/steam-launcher/default.nix    |  50 --
+ .../kodi/addons/steam-library/default.nix     |  34 --
+ .../kodi/addons/texturemaker/default.nix      |  30 -
+ .../kodi/addons/trakt-module/default.nix      |  40 --
+ .../video/kodi/addons/trakt/default.nix       |  38 --
+ .../kodi/addons/typing_extensions/default.nix |  31 --
+ .../video/kodi/addons/upnext/default.nix      |  32 --
+ .../video/kodi/addons/urllib3/default.nix     |  32 --
+ .../kodi/addons/vfs-libarchive/default.nix    |  42 --
+ .../video/kodi/addons/vfs-rar/default.nix     |  28 -
+ .../video/kodi/addons/vfs-sftp/default.nix    |  34 --
+ .../addons/visualization-fishbmc/default.nix  |  36 --
+ .../addons/visualization-goom/default.nix     |  36 --
+ .../addons/visualization-matrix/default.nix   |  36 --
+ .../visualization-pictureit/default.nix       |  36 --
+ .../addons/visualization-projectm/default.nix |  38 --
+ .../visualization-shadertoy/default.nix       |  38 --
+ .../addons/visualization-spectrum/default.nix |  36 --
+ .../visualization-starburst/default.nix       |  36 --
+ .../addons/visualization-waveform/default.nix |  36 --
+ .../video/kodi/addons/websocket/default.nix   |  37 --
+ .../video/kodi/addons/xbmcswift2/default.nix  |  29 -
+ .../video/kodi/addons/youtube/default.nix     |  38 --
+ .../video/kodi/build-kodi-addon.nix           |  36 --
+ .../video/kodi/build-kodi-binary-addon.nix    |  66 ---
+ pkgs/applications/video/kodi/default.nix      |  21 -
+ pkgs/applications/video/kodi/unwrapped.nix    | 512 ------------------
+ pkgs/applications/video/kodi/wrapper.nix      |  53 --
+ .../ko/kodi/addons/a4ksubtitles/package.nix   |  32 ++
+ .../addons/addon-update-script/package.nix    |  27 +
+ .../ko/kodi/addons/archive_tool/package.nix   |  33 ++
+ pkgs/by-name/ko/kodi/addons/arrow/package.nix |  38 ++
+ .../ko/kodi/addons/arteplussept/package.nix   |  40 ++
+ .../kodi/addons/bluetooth-manager/package.nix |  24 +
+ pkgs/by-name/ko/kodi/addons/certifi/env.patch |  86 +++
+ .../ko/kodi/addons/certifi/package.nix        |  47 ++
+ .../ko/kodi/addons/chardet/package.nix        |  31 ++
+ .../controller-topology-project/package.nix   |  43 ++
+ .../ko/kodi/addons/dateutil/package.nix       |  40 ++
+ .../ko/kodi/addons/defusedxml/package.nix     |  32 ++
+ .../ko/kodi/addons/formula1/package.nix       |  36 ++
+ .../by-name/ko/kodi/addons/future/package.nix |  32 ++
+ pkgs/by-name/ko/kodi/addons/iagl/package.nix  |  42 ++
+ pkgs/by-name/ko/kodi/addons/idna/package.nix  |  31 ++
+ .../ko/kodi/addons/infotagger/package.nix     |  33 ++
+ .../addons/inputstream-adaptive/package.nix   |  69 +++
+ .../inputstream-ffmpegdirect/package.nix      |  36 ++
+ .../kodi/addons/inputstream-rtmp/package.nix  |  36 ++
+ .../kodi/addons/inputstreamhelper/package.nix |  39 ++
+ .../ko/kodi/addons/invidious/package.nix      |  43 ++
+ .../ko/kodi/addons/jellycon/package.nix       |  67 +++
+ .../jellyfin/no-strict-zip-timestamp.patch    |  15 +
+ .../ko/kodi/addons/jellyfin/package.nix       |  57 ++
+ .../ko/kodi/addons/joystick/package.nix       |  32 ++
+ .../ko/kodi/addons/jurialmunkey/package.nix   |  36 ++
+ .../by-name/ko/kodi/addons/keymap/package.nix |  38 ++
+ .../ko/kodi/addons/kodi-platform/package.nix  |  26 +
+ .../ko/kodi/addons/kodi-six/package.nix       |  32 ++
+ .../ko/kodi/addons/libretro-2048/package.nix  |  38 ++
+ .../ko/kodi/addons/libretro-fuse/package.nix  |  38 ++
+ .../kodi/addons/libretro-genplus/package.nix  |  37 ++
+ .../ko/kodi/addons/libretro-gw/package.nix    |  38 ++
+ .../ko/kodi/addons/libretro-mgba/package.nix  |  37 ++
+ .../kodi/addons/libretro-nestopia/package.nix |  38 ++
+ .../kodi/addons/libretro-snes9x/package.nix   |  37 ++
+ .../ko/kodi/addons/libretro/package.nix       |  30 +
+ .../ko/kodi/addons/mediacccde/package.nix     |  38 ++
+ .../ko/kodi/addons/mediathekview/package.nix  |  30 +
+ .../ko/kodi/addons/myconnpy/package.nix       |  31 ++
+ .../ko/kodi/addons/netflix/package.nix        |  39 ++
+ .../ko/kodi/addons/orftvthek/package.nix      |  35 ++
+ .../ko/kodi/addons/osmc-skin/package.nix      |  25 +
+ .../ko/kodi/addons/pdfreader/package.nix      |  26 +
+ .../ko/kodi/addons/plex-for-kodi/package.nix  |  51 ++
+ .../plex-for-kodi/plex-template-dir.patch     |  79 +++
+ .../ko/kodi/addons/plugin-cache/package.nix   |  32 ++
+ .../ko/kodi/addons/pvr-hdhomerun/package.nix  |  33 ++
+ .../ko/kodi/addons/pvr-hts/package.nix        |  35 ++
+ .../ko/kodi/addons/pvr-iptvsimple/package.nix |  44 ++
+ .../ko/kodi/addons/pvr-vdr-vnsi/package.nix   |  29 +
+ .../ko/kodi/addons/radioparadise/package.nix  |  37 ++
+ .../ko/kodi/addons/raiplay/package.nix        |  38 ++
+ .../ko/kodi/addons/requests-cache/package.nix |  36 ++
+ .../ko/kodi/addons/requests/package.nix       |  42 ++
+ .../ko/kodi/addons/robotocjksc/package.nix    |  25 +
+ .../ko/kodi/addons/routing/package.nix        |  31 ++
+ .../addons/screensaver-asteroids/package.nix  |  35 ++
+ .../ko/kodi/addons/sendtokodi/package.nix     |  49 ++
+ .../addons/sendtokodi/use-yt-dlp-only.patch   |  18 +
+ .../ko/kodi/addons/signals/package.nix        |  31 ++
+ .../ko/kodi/addons/simplecache/package.nix    |  32 ++
+ .../ko/kodi/addons/simplejson/package.nix     |  32 ++
+ pkgs/by-name/ko/kodi/addons/six/package.nix   |  32 ++
+ .../ko/kodi/addons/skyvideoitalia/package.nix |  40 ++
+ .../by-name/ko/kodi/addons/somafm/package.nix |  32 ++
+ .../ko/kodi/addons/sponsorblock/package.nix   |  35 ++
+ .../kodi/addons/steam-controller/package.nix  |  26 +
+ .../ko/kodi/addons/steam-launcher/package.nix |  50 ++
+ .../ko/kodi/addons/steam-library/package.nix  |  34 ++
+ .../ko/kodi/addons/texturemaker/package.nix   |  30 +
+ .../ko/kodi/addons/trakt-module/package.nix   |  40 ++
+ pkgs/by-name/ko/kodi/addons/trakt/package.nix |  38 ++
+ .../kodi/addons/typing_extensions/package.nix |  31 ++
+ .../by-name/ko/kodi/addons/upnext/package.nix |  32 ++
+ .../ko/kodi/addons/urllib3/package.nix        |  32 ++
+ .../ko/kodi/addons/vfs-libarchive/package.nix |  42 ++
+ .../ko/kodi/addons/vfs-rar/package.nix        |  28 +
+ .../ko/kodi/addons/vfs-sftp/package.nix       |  34 ++
+ .../addons/visualization-fishbmc/package.nix  |  36 ++
+ .../addons/visualization-goom/package.nix     |  36 ++
+ .../addons/visualization-matrix/package.nix   |  36 ++
+ .../visualization-pictureit/package.nix       |  36 ++
+ .../addons/visualization-projectm/package.nix |  38 ++
+ .../visualization-shadertoy/package.nix       |  38 ++
+ .../addons/visualization-spectrum/package.nix |  36 ++
+ .../visualization-starburst/package.nix       |  36 ++
+ .../addons/visualization-waveform/package.nix |  36 ++
+ .../ko/kodi/addons/websocket/package.nix      |  37 ++
+ .../ko/kodi/addons/xbmcswift2/package.nix     |  29 +
+ .../ko/kodi/addons/youtube/package.nix        |  38 ++
+ pkgs/by-name/ko/kodi/build-kodi-addon.nix     |  36 ++
+ .../ko/kodi/build-kodi-binary-addon.nix       |  66 +++
+ pkgs/by-name/ko/kodi/package.nix              |  26 +
+ pkgs/by-name/ko/kodi/unwrapped.nix            | 512 ++++++++++++++++++
+ pkgs/by-name/ko/kodi/wrapper.nix              |  53 ++
+ pkgs/top-level/all-packages.nix               |   9 +-
+ pkgs/top-level/kodi-packages.nix              | 194 ++++---
+ 196 files changed, 4190 insertions(+), 4168 deletions(-)
+ delete mode 100644 pkgs/applications/video/kodi/addons/a4ksubtitles/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/addon-update-script/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/archive_tool/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/arrow/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/arteplussept/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/bluetooth-manager/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/certifi/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/certifi/env.patch
+ delete mode 100644 pkgs/applications/video/kodi/addons/chardet/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/controller-topology-project/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/dateutil/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/defusedxml/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/formula1/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/future/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/iagl/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/idna/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/infotagger/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/inputstream-rtmp/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/invidious/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/jellycon/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/jellyfin/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/jellyfin/no-strict-zip-timestamp.patch
+ delete mode 100644 pkgs/applications/video/kodi/addons/joystick/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/jurialmunkey/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/keymap/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/kodi-platform/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/kodi-six/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-2048/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-fuse/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-genplus/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-gw/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-mgba/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro-snes9x/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/libretro/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/mediacccde/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/mediathekview/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/myconnpy/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/netflix/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/orftvthek/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/osmc-skin/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/pdfreader/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/plex-for-kodi/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/plex-for-kodi/plex-template-dir.patch
+ delete mode 100644 pkgs/applications/video/kodi/addons/plugin-cache/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/pvr-hdhomerun/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/pvr-hts/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/pvr-vdr-vnsi/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/radioparadise/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/raiplay/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/requests-cache/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/requests/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/robotocjksc/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/routing/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/sendtokodi/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch
+ delete mode 100644 pkgs/applications/video/kodi/addons/signals/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/simplecache/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/simplejson/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/six/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/skyvideoitalia/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/somafm/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/sponsorblock/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/steam-controller/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/steam-launcher/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/steam-library/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/texturemaker/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/trakt-module/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/trakt/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/typing_extensions/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/upnext/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/urllib3/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/vfs-libarchive/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/vfs-rar/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/vfs-sftp/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-goom/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-matrix/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-pictureit/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-projectm/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-starburst/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/websocket/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/addons/youtube/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/build-kodi-addon.nix
+ delete mode 100644 pkgs/applications/video/kodi/build-kodi-binary-addon.nix
+ delete mode 100644 pkgs/applications/video/kodi/default.nix
+ delete mode 100644 pkgs/applications/video/kodi/unwrapped.nix
+ delete mode 100644 pkgs/applications/video/kodi/wrapper.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/a4ksubtitles/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/addon-update-script/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/archive_tool/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/arrow/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/arteplussept/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/bluetooth-manager/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/certifi/env.patch
+ create mode 100644 pkgs/by-name/ko/kodi/addons/certifi/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/chardet/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/controller-topology-project/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/dateutil/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/defusedxml/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/formula1/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/future/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/iagl/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/idna/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/infotagger/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/inputstream-adaptive/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/inputstream-ffmpegdirect/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/inputstream-rtmp/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/inputstreamhelper/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/invidious/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/jellycon/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/jellyfin/no-strict-zip-timestamp.patch
+ create mode 100644 pkgs/by-name/ko/kodi/addons/jellyfin/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/joystick/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/jurialmunkey/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/keymap/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/kodi-platform/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/kodi-six/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-2048/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-fuse/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-genplus/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-gw/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-mgba/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-nestopia/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro-snes9x/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/libretro/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/mediacccde/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/mediathekview/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/myconnpy/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/netflix/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/orftvthek/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/osmc-skin/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/pdfreader/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/plex-for-kodi/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/plex-for-kodi/plex-template-dir.patch
+ create mode 100644 pkgs/by-name/ko/kodi/addons/plugin-cache/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/pvr-hdhomerun/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/pvr-hts/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/pvr-iptvsimple/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/pvr-vdr-vnsi/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/radioparadise/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/raiplay/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/requests-cache/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/requests/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/robotocjksc/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/routing/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/screensaver-asteroids/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/sendtokodi/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/sendtokodi/use-yt-dlp-only.patch
+ create mode 100644 pkgs/by-name/ko/kodi/addons/signals/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/simplecache/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/simplejson/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/six/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/skyvideoitalia/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/somafm/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/sponsorblock/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/steam-controller/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/steam-launcher/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/steam-library/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/texturemaker/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/trakt-module/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/trakt/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/typing_extensions/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/upnext/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/urllib3/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/vfs-libarchive/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/vfs-rar/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/vfs-sftp/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-fishbmc/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-goom/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-matrix/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-pictureit/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-projectm/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-shadertoy/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-spectrum/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-starburst/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/visualization-waveform/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/websocket/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/xbmcswift2/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/addons/youtube/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/build-kodi-addon.nix
+ create mode 100644 pkgs/by-name/ko/kodi/build-kodi-binary-addon.nix
+ create mode 100644 pkgs/by-name/ko/kodi/package.nix
+ create mode 100644 pkgs/by-name/ko/kodi/unwrapped.nix
+ create mode 100644 pkgs/by-name/ko/kodi/wrapper.nix
+
+[nixlore: this patch is 289807 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/video/kodi/addons/a4ksubtitles/default.nix b/pkgs/applications/video/kodi/addons/a4ksubtitles/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/addon-update-script/default.nix b/pkgs/applications/video/kodi/addons/addon-update-script/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/archive_tool/default.nix b/pkgs/applications/video/kodi/addons/archive_tool/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/arrow/default.nix b/pkgs/applications/video/kodi/addons/arrow/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/arteplussept/default.nix b/pkgs/applications/video/kodi/addons/arteplussept/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/bluetooth-manager/default.nix b/pkgs/applications/video/kodi/addons/bluetooth-manager/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/certifi/default.nix b/pkgs/applications/video/kodi/addons/certifi/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/certifi/env.patch b/pkgs/applications/video/kodi/addons/certifi/env.patch
+diff --git a/pkgs/applications/video/kodi/addons/chardet/default.nix b/pkgs/applications/video/kodi/addons/chardet/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/controller-topology-project/default.nix b/pkgs/applications/video/kodi/addons/controller-topology-project/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/dateutil/default.nix b/pkgs/applications/video/kodi/addons/dateutil/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/defusedxml/default.nix b/pkgs/applications/video/kodi/addons/defusedxml/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/formula1/default.nix b/pkgs/applications/video/kodi/addons/formula1/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/future/default.nix b/pkgs/applications/video/kodi/addons/future/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/iagl/default.nix b/pkgs/applications/video/kodi/addons/iagl/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/idna/default.nix b/pkgs/applications/video/kodi/addons/idna/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/infotagger/default.nix b/pkgs/applications/video/kodi/addons/infotagger/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix b/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix b/pkgs/applications/video/kodi/addons/inputstream-ffmpegdirect/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/inputstream-rtmp/default.nix b/pkgs/applications/video/kodi/addons/inputstream-rtmp/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix b/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/jellycon/default.nix b/pkgs/applications/video/kodi/addons/jellycon/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/jellyfin/default.nix b/pkgs/applications/video/kodi/addons/jellyfin/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/jellyfin/no-strict-zip-timestamp.patch b/pkgs/applications/video/kodi/addons/jellyfin/no-strict-zip-timestamp.patch
+diff --git a/pkgs/applications/video/kodi/addons/joystick/default.nix b/pkgs/applications/video/kodi/addons/joystick/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/jurialmunkey/default.nix b/pkgs/applications/video/kodi/addons/jurialmunkey/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/keymap/default.nix b/pkgs/applications/video/kodi/addons/keymap/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/kodi-platform/default.nix b/pkgs/applications/video/kodi/addons/kodi-platform/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/kodi-six/default.nix b/pkgs/applications/video/kodi/addons/kodi-six/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-2048/default.nix b/pkgs/applications/video/kodi/addons/libretro-2048/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-fuse/default.nix b/pkgs/applications/video/kodi/addons/libretro-fuse/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-genplus/default.nix b/pkgs/applications/video/kodi/addons/libretro-genplus/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-gw/default.nix b/pkgs/applications/video/kodi/addons/libretro-gw/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-mgba/default.nix b/pkgs/applications/video/kodi/addons/libretro-mgba/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix b/pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro-snes9x/default.nix b/pkgs/applications/video/kodi/addons/libretro-snes9x/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/libretro/default.nix b/pkgs/applications/video/kodi/addons/libretro/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/mediacccde/default.nix b/pkgs/applications/video/kodi/addons/mediacccde/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/mediathekview/default.nix b/pkgs/applications/video/kodi/addons/mediathekview/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/myconnpy/default.nix b/pkgs/applications/video/kodi/addons/myconnpy/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/netflix/default.nix b/pkgs/applications/video/kodi/addons/netflix/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/orftvthek/default.nix b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/osmc-skin/default.nix b/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/pdfreader/default.nix b/pkgs/applications/video/kodi/addons/pdfreader/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/plex-for-kodi/default.nix b/pkgs/applications/video/kodi/addons/plex-for-kodi/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/plex-for-kodi/plex-template-dir.patch b/pkgs/applications/video/kodi/addons/plex-for-kodi/plex-template-dir.patch
+diff --git a/pkgs/applications/video/kodi/addons/plugin-cache/default.nix b/pkgs/applications/video/kodi/addons/plugin-cache/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/pvr-hdhomerun/default.nix b/pkgs/applications/video/kodi/addons/pvr-hdhomerun/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix b/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/pvr-vdr-vnsi/default.nix b/pkgs/applications/video/kodi/addons/pvr-vdr-vnsi/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/radioparadise/default.nix b/pkgs/applications/video/kodi/addons/radioparadise/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/raiplay/default.nix b/pkgs/applications/video/kodi/addons/raiplay/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/requests-cache/default.nix b/pkgs/applications/video/kodi/addons/requests-cache/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/requests/default.nix b/pkgs/applications/video/kodi/addons/requests/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/robotocjksc/default.nix b/pkgs/applications/video/kodi/addons/robotocjksc/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/routing/default.nix b/pkgs/applications/video/kodi/addons/routing/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix b/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch b/pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch
+diff --git a/pkgs/applications/video/kodi/addons/signals/default.nix b/pkgs/applications/video/kodi/addons/signals/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/simplecache/default.nix b/pkgs/applications/video/kodi/addons/simplecache/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/simplejson/default.nix b/pkgs/applications/video/kodi/addons/simplejson/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/six/default.nix b/pkgs/applications/video/kodi/addons/six/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/skyvideoitalia/default.nix b/pkgs/applications/video/kodi/addons/skyvideoitalia/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/somafm/default.nix b/pkgs/applications/video/kodi/addons/somafm/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/sponsorblock/default.nix b/pkgs/applications/video/kodi/addons/sponsorblock/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/steam-controller/default.nix b/pkgs/applications/video/kodi/addons/steam-controller/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/steam-launcher/default.nix b/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/steam-library/default.nix b/pkgs/applications/video/kodi/addons/steam-library/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/texturemaker/default.nix b/pkgs/applications/video/kodi/addons/texturemaker/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/trakt-module/default.nix b/pkgs/applications/video/kodi/addons/trakt-module/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/trakt/default.nix b/pkgs/applications/video/kodi/addons/trakt/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/typing_extensions/default.nix b/pkgs/applications/video/kodi/addons/typing_extensions/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/upnext/default.nix b/pkgs/applications/video/kodi/addons/upnext/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/urllib3/default.nix b/pkgs/applications/video/kodi/addons/urllib3/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/vfs-libarchive/default.nix b/pkgs/applications/video/kodi/addons/vfs-libarchive/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/vfs-rar/default.nix b/pkgs/applications/video/kodi/addons/vfs-rar/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/vfs-sftp/default.nix b/pkgs/applications/video/kodi/addons/vfs-sftp/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix b/pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-goom/default.nix b/pkgs/applications/video/kodi/addons/visualization-goom/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-matrix/default.nix b/pkgs/applications/video/kodi/addons/visualization-matrix/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-pictureit/default.nix b/pkgs/applications/video/kodi/addons/visualization-pictureit/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-projectm/default.nix b/pkgs/applications/video/kodi/addons/visualization-projectm/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix b/pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix b/pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-starburst/default.nix b/pkgs/applications/video/kodi/addons/visualization-starburst/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix b/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/websocket/default.nix b/pkgs/applications/video/kodi/addons/websocket/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/youtube/default.nix b/pkgs/applications/video/kodi/addons/youtube/default.nix
+diff --git a/pkgs/applications/video/kodi/build-kodi-addon.nix b/pkgs/applications/video/kodi/build-kodi-addon.nix
+diff --git a/pkgs/applications/video/kodi/build-kodi-binary-addon.nix b/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/a4ksubtitles/package.nix b/pkgs/by-name/ko/kodi/addons/a4ksubtitles/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/addon-update-script/package.nix b/pkgs/by-name/ko/kodi/addons/addon-update-script/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/archive_tool/package.nix b/pkgs/by-name/ko/kodi/addons/archive_tool/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/arrow/package.nix b/pkgs/by-name/ko/kodi/addons/arrow/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/arteplussept/package.nix b/pkgs/by-name/ko/kodi/addons/arteplussept/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/bluetooth-manager/package.nix b/pkgs/by-name/ko/kodi/addons/bluetooth-manager/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/certifi/env.patch b/pkgs/by-name/ko/kodi/addons/certifi/env.patch
+diff --git a/pkgs/by-name/ko/kodi/addons/certifi/package.nix b/pkgs/by-name/ko/kodi/addons/certifi/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/chardet/package.nix b/pkgs/by-name/ko/kodi/addons/chardet/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/controller-topology-project/package.nix b/pkgs/by-name/ko/kodi/addons/controller-topology-project/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/dateutil/package.nix b/pkgs/by-name/ko/kodi/addons/dateutil/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/defusedxml/package.nix b/pkgs/by-name/ko/kodi/addons/defusedxml/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/formula1/package.nix b/pkgs/by-name/ko/kodi/addons/formula1/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/future/package.nix b/pkgs/by-name/ko/kodi/addons/future/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/iagl/package.nix b/pkgs/by-name/ko/kodi/addons/iagl/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/idna/package.nix b/pkgs/by-name/ko/kodi/addons/idna/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/infotagger/package.nix b/pkgs/by-name/ko/kodi/addons/infotagger/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/inputstream-adaptive/package.nix b/pkgs/by-name/ko/kodi/addons/inputstream-adaptive/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/inputstream-ffmpegdirect/package.nix b/pkgs/by-name/ko/kodi/addons/inputstream-ffmpegdirect/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/inputstream-rtmp/package.nix b/pkgs/by-name/ko/kodi/addons/inputstream-rtmp/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/inputstreamhelper/package.nix b/pkgs/by-name/ko/kodi/addons/inputstreamhelper/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/invidious/package.nix b/pkgs/by-name/ko/kodi/addons/invidious/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/jellycon/package.nix b/pkgs/by-name/ko/kodi/addons/jellycon/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/jellyfin/no-strict-zip-timestamp.patch b/pkgs/by-name/ko/kodi/addons/jellyfin/no-strict-zip-timestamp.patch
+diff --git a/pkgs/by-name/ko/kodi/addons/jellyfin/package.nix b/pkgs/by-name/ko/kodi/addons/jellyfin/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/joystick/package.nix b/pkgs/by-name/ko/kodi/addons/joystick/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/jurialmunkey/package.nix b/pkgs/by-name/ko/kodi/addons/jurialmunkey/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/keymap/package.nix b/pkgs/by-name/ko/kodi/addons/keymap/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/kodi-platform/package.nix b/pkgs/by-name/ko/kodi/addons/kodi-platform/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/kodi-six/package.nix b/pkgs/by-name/ko/kodi/addons/kodi-six/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-2048/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-2048/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-fuse/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-fuse/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-genplus/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-genplus/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-gw/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-gw/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-mgba/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-mgba/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-nestopia/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-nestopia/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro-snes9x/package.nix b/pkgs/by-name/ko/kodi/addons/libretro-snes9x/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/libretro/package.nix b/pkgs/by-name/ko/kodi/addons/libretro/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/mediacccde/package.nix b/pkgs/by-name/ko/kodi/addons/mediacccde/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/mediathekview/package.nix b/pkgs/by-name/ko/kodi/addons/mediathekview/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/myconnpy/package.nix b/pkgs/by-name/ko/kodi/addons/myconnpy/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/netflix/package.nix b/pkgs/by-name/ko/kodi/addons/netflix/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/orftvthek/package.nix b/pkgs/by-name/ko/kodi/addons/orftvthek/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/osmc-skin/package.nix b/pkgs/by-name/ko/kodi/addons/osmc-skin/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/pdfreader/package.nix b/pkgs/by-name/ko/kodi/addons/pdfreader/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/plex-for-kodi/package.nix b/pkgs/by-name/ko/kodi/addons/plex-for-kodi/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/plex-for-kodi/plex-template-dir.patch b/pkgs/by-name/ko/kodi/addons/plex-for-kodi/plex-template-dir.patch
+diff --git a/pkgs/by-name/ko/kodi/addons/plugin-cache/package.nix b/pkgs/by-name/ko/kodi/addons/plugin-cache/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/pvr-hdhomerun/package.nix b/pkgs/by-name/ko/kodi/addons/pvr-hdhomerun/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/pvr-hts/package.nix b/pkgs/by-name/ko/kodi/addons/pvr-hts/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/pvr-iptvsimple/package.nix b/pkgs/by-name/ko/kodi/addons/pvr-iptvsimple/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/pvr-vdr-vnsi/package.nix b/pkgs/by-name/ko/kodi/addons/pvr-vdr-vnsi/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/radioparadise/package.nix b/pkgs/by-name/ko/kodi/addons/radioparadise/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/raiplay/package.nix b/pkgs/by-name/ko/kodi/addons/raiplay/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/requests-cache/package.nix b/pkgs/by-name/ko/kodi/addons/requests-cache/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/requests/package.nix b/pkgs/by-name/ko/kodi/addons/requests/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/robotocjksc/package.nix b/pkgs/by-name/ko/kodi/addons/robotocjksc/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/routing/package.nix b/pkgs/by-name/ko/kodi/addons/routing/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/screensaver-asteroids/package.nix b/pkgs/by-name/ko/kodi/addons/screensaver-asteroids/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/sendtokodi/package.nix b/pkgs/by-name/ko/kodi/addons/sendtokodi/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/sendtokodi/use-yt-dlp-only.patch b/pkgs/by-name/ko/kodi/addons/sendtokodi/use-yt-dlp-only.patch
+diff --git a/pkgs/by-name/ko/kodi/addons/signals/package.nix b/pkgs/by-name/ko/kodi/addons/signals/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/simplecache/package.nix b/pkgs/by-name/ko/kodi/addons/simplecache/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/simplejson/package.nix b/pkgs/by-name/ko/kodi/addons/simplejson/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/six/package.nix b/pkgs/by-name/ko/kodi/addons/six/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/skyvideoitalia/package.nix b/pkgs/by-name/ko/kodi/addons/skyvideoitalia/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/somafm/package.nix b/pkgs/by-name/ko/kodi/addons/somafm/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/sponsorblock/package.nix b/pkgs/by-name/ko/kodi/addons/sponsorblock/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/steam-controller/package.nix b/pkgs/by-name/ko/kodi/addons/steam-controller/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/steam-launcher/package.nix b/pkgs/by-name/ko/kodi/addons/steam-launcher/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/steam-library/package.nix b/pkgs/by-name/ko/kodi/addons/steam-library/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/texturemaker/package.nix b/pkgs/by-name/ko/kodi/addons/texturemaker/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/trakt-module/package.nix b/pkgs/by-name/ko/kodi/addons/trakt-module/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/trakt/package.nix b/pkgs/by-name/ko/kodi/addons/trakt/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/typing_extensions/package.nix b/pkgs/by-name/ko/kodi/addons/typing_extensions/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/upnext/package.nix b/pkgs/by-name/ko/kodi/addons/upnext/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/urllib3/package.nix b/pkgs/by-name/ko/kodi/addons/urllib3/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/vfs-libarchive/package.nix b/pkgs/by-name/ko/kodi/addons/vfs-libarchive/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/vfs-rar/package.nix b/pkgs/by-name/ko/kodi/addons/vfs-rar/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/vfs-sftp/package.nix b/pkgs/by-name/ko/kodi/addons/vfs-sftp/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-fishbmc/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-fishbmc/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-goom/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-goom/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-matrix/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-matrix/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-pictureit/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-pictureit/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-projectm/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-projectm/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-shadertoy/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-shadertoy/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-spectrum/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-spectrum/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-starburst/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-starburst/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/visualization-waveform/package.nix b/pkgs/by-name/ko/kodi/addons/visualization-waveform/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/websocket/package.nix b/pkgs/by-name/ko/kodi/addons/websocket/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/xbmcswift2/package.nix b/pkgs/by-name/ko/kodi/addons/xbmcswift2/package.nix
+diff --git a/pkgs/by-name/ko/kodi/addons/youtube/package.nix b/pkgs/by-name/ko/kodi/addons/youtube/package.nix
+diff --git a/pkgs/by-name/ko/kodi/build-kodi-addon.nix b/pkgs/by-name/ko/kodi/build-kodi-addon.nix
+diff --git a/pkgs/by-name/ko/kodi/build-kodi-binary-addon.nix b/pkgs/by-name/ko/kodi/build-kodi-binary-addon.nix
+diff --git a/pkgs/by-name/ko/kodi/package.nix b/pkgs/by-name/ko/kodi/package.nix
+diff --git a/pkgs/by-name/ko/kodi/unwrapped.nix b/pkgs/by-name/ko/kodi/unwrapped.nix
+diff --git a/pkgs/by-name/ko/kodi/wrapper.nix b/pkgs/by-name/ko/kodi/wrapper.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ded867dee8119dacbc825b3eb6f0920437fe76c2.patch
