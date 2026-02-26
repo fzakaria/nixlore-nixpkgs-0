@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: 1.5.5 -> 1.5.6
-Date: Thu, 26 Feb 2026 17:17:50 +0000
-Message-ID: <494412.merged.1772126270@nixpkgs.nixlore.dev>
-In-Reply-To: <494412@nixpkgs.nixlore.dev>
-References: <494412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] vim: 9.1.1869 -> 9.1.2148
+Date: Thu, 26 Feb 2026 17:19:52 +0000
+Message-ID: <494365.merged.1772126392@nixpkgs.nixlore.dev>
+In-Reply-To: <494365@nixpkgs.nixlore.dev>
+References: <494365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494412
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494365
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80a94288fadf20a9ce1dc11653676bce2196896e.
+Merged into release-25.11 as 3b7080affa3142f035891aabab1e568fd444c7e5.
