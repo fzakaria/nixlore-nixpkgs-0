@@ -1,15 +1,15 @@
-From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {sigrok-cli, libsigrok, pulseview, libsigrok-sipeed}: bump version, init libsigrok fork
-Date: Thu, 26 Feb 2026 13:30:13 +0000
-Message-ID: <483165.c3966649369@nixpkgs.nixlore.dev>
-In-Reply-To: <483165@nixpkgs.nixlore.dev>
-References: <483165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate 0.17.0-beta2
+Date: Thu, 26 Feb 2026 15:36:28 +0000
+Message-ID: <483174.closed.1772120188@nixpkgs.nixlore.dev>
+In-Reply-To: <483174@nixpkgs.nixlore.dev>
+References: <483174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165#issuecomment-3966649369
-X-GitHub-Login: AwesomeQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483174
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann please review
+Closed without merging.
