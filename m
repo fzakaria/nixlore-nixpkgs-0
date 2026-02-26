@@ -1,50 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 2.3.0 -> 2.3.1
-Date: Thu, 26 Feb 2026 22:42:47 +0000
-Message-ID: <494506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiohomematic: 2026.2.25 -> 2026.2.27
+Date: Thu, 26 Feb 2026 22:42:48 +0000
+Message-ID: <494506.patch.22882e5cf549@nixpkgs.nixlore.dev>
+In-Reply-To: <494506@nixpkgs.nixlore.dev>
+References: <494506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494506/commits/22882e5cf549e3c800f3b0a9dffbd123f2a15259
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/homematicip_local/compare/2.3.0...2.3.1
+Diff: https://github.com/SukramJ/aiohomematic/compare/2026.2.25...2026.2.27
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.3.1/changelog.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.2.27/changelog.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494506
-base-commit: 520d43290816df6953f85d6caeeb95ab90765111
+ pkgs/development/python-modules/aiohomematic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
+index 7049f67a50cb..cab013487ceb 100644
+--- a/pkgs/development/python-modules/aiohomematic/default.nix
++++ b/pkgs/development/python-modules/aiohomematic/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohomematic";
+-  version = "2026.2.25";
++  version = "2026.2.27";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SukramJ";
+     repo = "aiohomematic";
+     tag = version;
+-    hash = "sha256-nGrcmrIakIrVFvGclVT4aUdCjAdmH9jHGTUr+ZSFXm4=";
++    hash = "sha256-BwEW1U9ARTZ5QQh3XZ1J1zh9/pDCtp4PG6FGAYdxGBg=";
+   };
+ 
+   build-system = [ setuptools ];
