@@ -1,34 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pypy3Packages.zopfli: replace setuptools version pin for pypy
-Date: Thu, 26 Feb 2026 18:17:07 +0000
-Message-ID: <494447.patch.957d7443453c@nixpkgs.nixlore.dev>
-In-Reply-To: <494447@nixpkgs.nixlore.dev>
-References: <494447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
+Date: Thu, 26 Feb 2026 18:20:33 +0000
+Message-ID: <494138.rc2860618502@nixpkgs.nixlore.dev>
+In-Reply-To: <494138.patch.5b77ac046cb8@nixpkgs.nixlore.dev>
+References: <494138@nixpkgs.nixlore.dev> <494138.patch.5b77ac046cb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494447/commits/957d7443453c3d11cb74aa35c181d1ec9f75ca20
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138#discussion_r2860618502
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zopfli/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+> @@ -37,6 +40,18 @@
+> [...]
+> +  aioquic' = aioquic.overrideAttrs (old: rec {
+> +    version = "1.2.0";
+> +    src = fetchPypi {
+> +      pname = "aioquic";
+> +      inherit version;
+> +      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
+> +    };
+> +  });
 
-diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
-index 5d6b2f1ef79f..e602cd3ce333 100644
---- a/pkgs/development/python-modules/zopfli/default.nix
-+++ b/pkgs/development/python-modules/zopfli/default.nix
-@@ -17,6 +17,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-qO6ZKyVJ4JDNPwF4v2Bt1Bop4GE6BM31BUIkZixy3OY=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools<72.2.0" "setuptools"
-+  '';
-+
-   build-system = [ setuptools-scm ];
- 
-   buildInputs = [ zopfli ];
+It was recently pointed out to me (in https://github.com/NixOS/nixpkgs/pull/478074#discussion_r2824253865 with reference to https://github.com/NixOS/nixpkgs/pull/421201) that for version-pinning I should create a separate `python3Packages.foobar_123` package instead of overriding package attributes like this.  Does this also apply here, or is overriding fine in this case?
