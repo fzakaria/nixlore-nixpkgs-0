@@ -1,76 +1,119 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.omitempty: init at 0.1.1
-Date: Thu, 26 Feb 2026 08:53:54 +0000
-Message-ID: <494293.patch.acd64b290f97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.yardstick: init at 0.16.1
+Date: Thu, 26 Feb 2026 08:53:55 +0000
+Message-ID: <494293.patch.29d9bb2ce045@nixpkgs.nixlore.dev>
 In-Reply-To: <494293@nixpkgs.nixlore.dev>
 References: <494293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494293/commits/acd64b290f97a2c89bffdbe0e6b1ad5e05e88eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494293/commits/29d9bb2ce045f0a0eaa4318286fe3e76737177e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go's omitempty for Python
+Module to compare vulnerability scanners results
 
-https://github.com/bfontaine/omitempty
+https://github.com/anchore/yardstick
 ---
- .../python-modules/omitempty/default.nix      | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/omitempty/default.nix
+ .../python-modules/yardstick/default.nix      | 77 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yardstick/default.nix
 
-diff --git a/pkgs/development/python-modules/omitempty/default.nix b/pkgs/development/python-modules/omitempty/default.nix
+diff --git a/pkgs/development/python-modules/yardstick/default.nix b/pkgs/development/python-modules/yardstick/default.nix
 new file mode 100644
-index 000000000000..e5f2dbcb4168
+index 000000000000..315df02cd4e4
 --- /dev/null
-+++ b/pkgs/development/python-modules/omitempty/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/yardstick/default.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  click,
++  dataclass-wizard,
++  dataclasses-json,
 +  fetchFromGitHub,
-+  setuptools,
++  gitpython,
++  hatchling,
++  importlib-metadata,
++  mergedeep,
++  omitempty,
++  prompt-toolkit,
++  pygments,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytest-mock,
++  pytestCheckHook,
++  pyyaml,
++  requests,
++  tabulate,
++  uv-dynamic-versioning,
++  xxhash,
++  zstandard,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "omitempty";
-+  version = "0.1.1";
++  pname = "yardstick";
++  version = "0.16.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bfontaine";
-+    repo = "omitempty";
-+    tag = finalAttrs.version;
-+    hash = "sha256-XQ887ArfxXnPJcCksgS5Zkg9VAfGRxu0wapewsnqdpY=";
++    owner = "anchore";
++    repo = "yardstick";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4Kwgm2gmgOam7AVzlGYT3QhAyJf14h3pZohrhbzprpg=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
++  ];
 +
-+  pythonImportsCheck = [ "omitempty" ];
++  dependencies = [
++    click
++    dataclass-wizard
++    dataclasses-json
++    gitpython
++    importlib-metadata
++    mergedeep
++    omitempty
++    prompt-toolkit
++    pygments
++    pyyaml
++    requests
++    tabulate
++    xxhash
++    zstandard
++  ];
 +
-+  # Tests are outdated
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "yardstick" ];
 +
 +  meta = {
-+    description = "Go's omitempty for Python";
-+    homepage = "https://github.com/bfontaine/omitempty";
-+    changelog = "https://github.com/bfontaine/omitempty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Module to compare vulnerability scanners results";
++    homepage = "https://github.com/anchore/yardstick";
++    changelog = "https://github.com/anchore/yardstick/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1bcb6529dc79..d1fcea480028 100644
+index d1fcea480028..648410cc92be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11307,6 +11307,8 @@ self: super: with self; {
+@@ -21175,6 +21175,8 @@ self: super: with self; {
  
-   omemo-dr = callPackage ../development/python-modules/omemo-dr { };
+   yaramod = callPackage ../development/python-modules/yaramod { };
  
-+  omitempty = callPackage ../development/python-modules/omitempty { };
++  yardstick = callPackage ../development/python-modules/yardstick { };
 +
-   omnikinverter = callPackage ../development/python-modules/omnikinverter { };
+   yarg = callPackage ../development/python-modules/yarg { };
  
-   omnilogic = callPackage ../development/python-modules/omnilogic { };
+   yargy = callPackage ../development/python-modules/yargy { };
