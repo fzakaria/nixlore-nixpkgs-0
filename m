@@ -1,43 +1,28 @@
-From: "undefined" <i@undefined.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-mongodb-exporter: add gssapi support
-Date: Thu, 26 Feb 2026 19:51:44 +0000
-Message-ID: <494469.patch.9dcad0adead6@nixpkgs.nixlore.dev>
-In-Reply-To: <494469@nixpkgs.nixlore.dev>
-References: <494469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.24.47 -> 1.24.51
+Date: Thu, 26 Feb 2026 19:54:18 +0000
+Message-ID: <494464.c3968868244@nixpkgs.nixlore.dev>
+In-Reply-To: <494464@nixpkgs.nixlore.dev>
+References: <494464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494469/commits/9dcad0adead60796573df1f74d39646825d60995
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494464#issuecomment-3968868244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: DESPsyched <priyanshu.tripathi@deshaw.com>
----
- pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@theobori wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix b/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix
-index 55a4168b977c..b8f48225a31f 100644
---- a/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  krb5,
-+  withGssapi ? true,
- }:
- 
- buildGoModule rec {
-@@ -17,6 +19,10 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-1yTSQ3ktAtUfy2nKm98hFX+A7eR0z5FoKbM2vAJQWbU=";
- 
-+  buildInputs = lib.optionals withGssapi [ krb5 ];
-+
-+  tags = lib.optionals withGssapi [ "gssapi" ];
-+
-   ldflags = [
-     "-s"
-     "-w"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: theobori is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theobori is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
