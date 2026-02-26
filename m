@@ -1,111 +1,112 @@
 From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.realtime: 2.7.0 -> 2.28.0
-Date: Thu, 26 Feb 2026 23:14:53 +0000
-Message-ID: <494511.patch.9e740a0a4f3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.supabase: 2.27.2 -> 2.28.0
+Date: Thu, 26 Feb 2026 23:14:54 +0000
+Message-ID: <494511.patch.89f6b2876cef@nixpkgs.nixlore.dev>
 In-Reply-To: <494511@nixpkgs.nixlore.dev>
 References: <494511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/9e740a0a4f3c7403e1b1e7f20d62208e48fdd105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/89f6b2876cefae1ccee1f852ca54f3e9b43cd7f3
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/realtime/default.nix       | 53 +++++++++++--------
- 1 file changed, 30 insertions(+), 23 deletions(-)
+ .../python-modules/supabase/default.nix       | 36 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 2 files changed, 26 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/realtime/default.nix b/pkgs/development/python-modules/realtime/default.nix
-index 66ee2e1fb5c2..ab3354b2f0d5 100644
---- a/pkgs/development/python-modules/realtime/default.nix
-+++ b/pkgs/development/python-modules/realtime/default.nix
-@@ -1,58 +1,65 @@
- {
--  lib,
+diff --git a/pkgs/development/python-modules/supabase/default.nix b/pkgs/development/python-modules/supabase/default.nix
+index e0daa7a83294..685a72ccbb20 100644
+--- a/pkgs/development/python-modules/supabase/default.nix
++++ b/pkgs/development/python-modules/supabase/default.nix
+@@ -2,50 +2,60 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-+  lib,
-   poetry-core,
--  pydantic,
--  typing-extensions,
--  websockets,
-   aiohttp,
-+  websockets,
-+  typing-extensions,
-+  pydantic,
-   pytest-asyncio,
--  pytestCheckHook,
-+  pytest-cov-stub,
+-  poetry-core,
+-  gotrue,
+-  postgrest,
++  uv-build,
+   realtime,
+-  storage3,
+-  supafunc,
++  supabase-functions,
++  supabase-auth,
++  postgrest,
+   httpx,
++  yarl,
++  storage3,
+   pytestCheckHook,
    python-dotenv,
-+  pytestCheckHook,
-+  pythonRelaxDepsHook,
+   pytest-asyncio,
++  pytest-cov-stub,
  }:
  
  buildPythonPackage rec {
--  pname = "realtime-py";
--  version = "2.7.0";
-+  pname = "realtime";
+   pname = "supabase";
+-  version = "2.27.2";
 +  version = "2.28.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "supabase";
--    repo = "realtime-py";
-+    repo = "supabase-py";
+     repo = "supabase-py";
      tag = "v${version}";
--    hash = "sha256-cWWgVs+ZNRvBje3kuDQS5L5utkY3z7MluGFNmjf9LFc=";
+-    hash = "sha256-TRATa+lDRm2MDuARXfBRWnWYUak8i1fW7rr5ujWN8TY=";
 +    hash = "sha256-nK+IZRrKjNy84EC8krBvAZll5E0+jV3bLJh8qIVRElI=";
    };
  
-+  sourceRoot = "${src.name}/src/realtime";
-+
-+  build-system = [ poetry-core ];
-+
-   dependencies = [
--    pydantic
--    typing-extensions
-     websockets
-+    typing-extensions
-+    pydantic
-   ];
- 
--  pythonRelaxDeps = [
--    "websockets"
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+
-+  pythonRelaxDeps = [ "websockets" ];
- 
-   nativeCheckInputs = [
-     aiohttp
--    pytest-asyncio
-     pytestCheckHook
-+    pytest-cov-stub
-     python-dotenv
-+    pytest-asyncio
-   ];
- 
-   pythonImportsCheck = [ "realtime" ];
- 
 -  build-system = [ poetry-core ];
--
--  # requires running Supabase
--  doCheck = false;
-+  disabledTestPaths = [
-+    "tests/test_connection.py"
-+    "tests/test_presence.py"
-+  ];
++  sourceRoot = "${src.name}/src/supabase";
+ 
+-  # FIXME remove for supabase >= 2.18.0
+-  pythonRelaxDeps = true;
++  build-system = [ uv-build ];
++
++  doCheck = true;
+ 
+   dependencies = [
+-    postgrest
+     realtime
+-    gotrue
++    supabase-auth
++    supabase-functions
++    postgrest
+     httpx
++    yarl
+     storage3
+-    supafunc
+   ];
+ 
+   nativeBuildInputs = [
+     pytestCheckHook
+     python-dotenv
+     pytest-asyncio
++    pytest-cov-stub
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
++  '';
++
+   pythonImportsCheck = [ "supabase" ];
  
    meta = {
--    changelog = "https://github.com/supabase/realtime-py/blob/${src.tag}/CHANGELOG.md";
--    homepage = "https://github.com/supabase/realtime-py";
--    license = lib.licenses.mit;
--    description = "Python Realtime Client for Supabase";
-+    description = "Client library for Supabase Functions";
-+    homepage = "https://github.com/supabase/supabase-py";
-+    changelog = "https://github.com/supabase/supabase-py/blob/v${src.tag}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [ siegema ];
-+    license = lib.licenses.mit;
-   };
- }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dd19136a6ac9..dd593c2bc094 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18529,7 +18529,9 @@ self: super: with self; {
+ 
+   supabase = callPackage ../development/python-modules/supabase { };
+ 
+-  supabase-functions = self.supafunc;
++  supabase-auth = callPackage ../development/python-modules/supabase-auth { };
++
++  supabase-functions = callPackage ../development/python-modules/supabase-functions { };
+ 
+   supafunc = callPackage ../development/python-modules/supafunc { };
+ 
