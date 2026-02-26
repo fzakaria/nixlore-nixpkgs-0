@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] pgrok: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 15:19:09 +0000
-Message-ID: <494401.patch.01f46b08eb79@nixpkgs.nixlore.dev>
-In-Reply-To: <494401@nixpkgs.nixlore.dev>
-References: <494401@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] goofcord: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 15:19:10 +0000
+Message-ID: <494400.patch.fb7791755e14@nixpkgs.nixlore.dev>
+In-Reply-To: <494400@nixpkgs.nixlore.dev>
+References: <494400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494401/commits/01f46b08eb79040ac4d029058a7314159f98cc71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494400/commits/fb7791755e14f21b6afcbf74624b5043d93b3dac
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pg/pgrok/package.nix | 4 ++--
+ pkgs/by-name/go/goofcord/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pg/pgrok/package.nix b/pkgs/by-name/pg/pgrok/package.nix
-index d432451da45a..c51ce4967215 100644
---- a/pkgs/by-name/pg/pgrok/package.nix
-+++ b/pkgs/by-name/pg/pgrok/package.nix
-@@ -41,8 +41,8 @@ buildGoModule {
-       src
-       ;
-     pnpm = pnpm_9;
+diff --git a/pkgs/by-name/go/goofcord/package.nix b/pkgs/by-name/go/goofcord/package.nix
+index bef68c681061..1e53cb891323 100644
+--- a/pkgs/by-name/go/goofcord/package.nix
++++ b/pkgs/by-name/go/goofcord/package.nix
+@@ -46,8 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
 -    fetcherVersion = 1;
--    hash = "sha256-o6wxO8EGRmhcYggJnfxDkH+nbt+isc8bfHji8Hu9YKg=";
+-    hash = "sha256-8dSyU9arSvISc2kDWbg/CP6L4sZjZi/Zv7TZN4ONOjQ=";
 +    fetcherVersion = 3;
-+    hash = "sha256-gVwwLTOA8rXsy8xg4uGPJyBdQ8yUqkiul9W5oKw6kGI=";
++    hash = "sha256-NKind57XDW7I5XNmjAu4cqkK5UVNAaKewpfOTNzF2BM=";
    };
  
-   vendorHash = "sha256-l/tUO7fevi+zUmUp6CQoVNrzMF7LIzbo2Qsa/ez6LiA=";
+   env = {
