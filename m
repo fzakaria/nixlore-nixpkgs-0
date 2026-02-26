@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] janet: 1.39.1 -> 1.41.2, fix cross-compilation
-Date: Thu, 26 Feb 2026 23:27:06 +0000
-Message-ID: <494316.merged.1772148426@nixpkgs.nixlore.dev>
-In-Reply-To: <494316@nixpkgs.nixlore.dev>
-References: <494316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psycopg: skip failing test
+Date: Thu, 26 Feb 2026 23:27:46 +0000
+Message-ID: <494510.c3969841233@nixpkgs.nixlore.dev>
+In-Reply-To: <494510@nixpkgs.nixlore.dev>
+References: <494510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494316
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494510#issuecomment-3969841233
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d1dbe659b775bc924fc7ea6e2ecf5225a9630d24.
+> They worked fine when I merged the update. I'd like to understand why the fail now.
+
+Yes, this is weird. Especially as everything was building fine ~4-5 hours ago.
+It doesn't make sense.
+Nonetheless, I can very reliably reproduce the build failure on `master`, on all four platforms.
