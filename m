@@ -1,15 +1,28 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg/cross/enable build packages
-Date: Thu, 26 Feb 2026 19:18:59 +0000
-Message-ID: <486364.c3968688506@nixpkgs.nixlore.dev>
-In-Reply-To: <486364@nixpkgs.nixlore.dev>
-References: <486364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
+Date: Thu, 26 Feb 2026 19:28:08 +0000
+Message-ID: <486143.c3968732458@nixpkgs.nixlore.dev>
+In-Reply-To: <486143@nixpkgs.nixlore.dev>
+References: <486143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364#issuecomment-3968688506
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#issuecomment-3968732458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![I am once again asking for your approval on this pr](https://i.imgflip.com/al6qqx.jpg)
+@stephank wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: stephank is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: stephank is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
