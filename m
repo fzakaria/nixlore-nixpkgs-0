@@ -1,13 +1,13 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Thu, 26 Feb 2026 10:02:27 +0000
-Message-ID: <463029.rc2858100370@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 10:23:35 +0000
+Message-ID: <463029.rc2858192468@nixpkgs.nixlore.dev>
 In-Reply-To: <463029.rc2854906434@nixpkgs.nixlore.dev>
 References: <463029@nixpkgs.nixlore.dev> <463029.rc2854906434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2858100370
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2858192468
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +                "--output=cat",
 > +                "--since=now",
 
-> I am actually pushing for having unique names for the activation unit since this is a long standing bug after the systemd-run was introduced: we should not block activation if there is an active nixos-rebuild-switch-to-configuration stuck for some reason.
->
-> switch-to-activation handles multiple simultanous activations without an issue, so we should just let it do its job.
+Take with a grain of salt my affirmation about `switch-to-activation{-ng}` handling multiple activations correctly, since I never looked at the code. This is why I would like a input from the maintainer @jmbaur.
 
-OK, even simpler :smile: .
+> This does make the logs harder to find later, but that might be fine I guess. Do you know of a convenient way to find those past invocations?
 
-This does make the logs harder to find later, but that might be fine I guess. Do you know of a convenient way to find those past invocations?
+What about using the timestamp as a unique name? If we use it with nanoseconds accuracy it is very unlikely we will ever crash, and it will be very easy to now what is the most recent activation: https://docs.python.org/3/library/time.html#time.time_ns.
+
+If nanoseconds numbers are too big, we can switch to milliseconds, should be good enough.
