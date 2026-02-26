@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ldap3: add optional support for GSSAPI
-Date: Thu, 26 Feb 2026 21:17:27 +0000
-Message-ID: <489070.closed.1772140647@nixpkgs.nixlore.dev>
-In-Reply-To: <489070@nixpkgs.nixlore.dev>
-References: <489070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
+Date: Thu, 26 Feb 2026 21:21:36 +0000
+Message-ID: <489526.rc2861347737@nixpkgs.nixlore.dev>
+In-Reply-To: <489526.patch.5898d99924c1@nixpkgs.nixlore.dev>
+References: <489526@nixpkgs.nixlore.dev> <489526.patch.5898d99924c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#discussion_r2861347737
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/de/deno/librusty_v8.nix b/pkgs/by-name/de/deno/librusty_v8.nix
+> @@ -1,12 +1,145 @@
+> [...]
+> +  };
+> +
+> +  checkFlags = [
+> +    "--skip=scope::tests::deref_types"
+> +    "--skip=tests::clear_all_context_slots"
+> +    "--skip=ui"
+> +    "--skip=scope"
+> +  ];
+
+A short comment why we decided to skip those would be nice.
