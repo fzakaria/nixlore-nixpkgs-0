@@ -1,22 +1,24 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
-Date: Thu, 26 Feb 2026 19:09:28 +0000
-Message-ID: <494341.r3863042600@nixpkgs.nixlore.dev>
-In-Reply-To: <494341@nixpkgs.nixlore.dev>
-References: <494341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: symlink /bin/microsoft-edge to /bin/microsoft-edge-stable
+Date: Thu, 26 Feb 2026 19:12:18 +0000
+Message-ID: <494405.rc2860839042@nixpkgs.nixlore.dev>
+In-Reply-To: <494405.rc2860667127@nixpkgs.nixlore.dev>
+References: <494405@nixpkgs.nixlore.dev> <494405.rc2860667127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#pullrequestreview-3863042600
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494405#discussion_r2860839042
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+> @@ -272,6 +275,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  postInstall = lib.optionalString withSymlink ''
 
-It'd be nice if someone with a mac could test this. If not, can `passthru.denshi` have its own meta.platforms attribute that works? I don't know
+Either approach works for me. I used that method previously in a closed PR but wasn't certain if it was the optimal solution. This time, I followed the pattern established by the other google-chrome maintainer.
 
-looking good, great work :)
-i'm fine with this being merged as-is
-
-Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
+Since I maintain both `microsoft-edge` and `google-chrome` I see some benefit to having both as similar as possible to simplify maintenance but if you prefer in installPhase I'm okay with it.
