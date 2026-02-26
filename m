@@ -1,20 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
-Date: Tue, 24 Feb 2026 01:53:16 +0000
-Message-ID: <459764.rc2844029499@nixpkgs.nixlore.dev>
-In-Reply-To: <459764.patch.eba382e248bb@nixpkgs.nixlore.dev>
-References: <459764@nixpkgs.nixlore.dev> <459764.patch.eba382e248bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: build with OpenShadingLanguage support; openimageio: build with python; openshadinglanguage: improve; openusd: improve
+Date: Thu, 26 Feb 2026 22:19:43 +0000
+Message-ID: <459786.c3969566721@nixpkgs.nixlore.dev>
+In-Reply-To: <459786@nixpkgs.nixlore.dev>
+References: <459786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764#discussion_r2844029499
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459786#issuecomment-3969566721
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/telegram-delete-all-messages/package.nix b/pkgs/by-name/te/telegram-delete-all-messages/package.nix
-
-```suggestion
-```
-
-This is the default in `python3Packages.buildPythonApplication` right now.
+I don't expect that the unresolved comments are worth blocking for.  `blender` still builds for me with this + current nixpkgs master.
