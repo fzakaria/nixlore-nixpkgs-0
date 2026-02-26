@@ -1,39 +1,34 @@
-From: "con-f-use" <con-f-use@gmx.net>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] devpi-ldap: remove pytest-flake8
-Date: Thu, 26 Feb 2026 14:18:16 +0000
-Message-ID: <494383.patch.ce34102151c5@nixpkgs.nixlore.dev>
-In-Reply-To: <494383@nixpkgs.nixlore.dev>
-References: <494383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tor-browser: 15.0.6 -> 15.0.7
+Date: Thu, 26 Feb 2026 14:18:35 +0000
+Message-ID: <494369.c3966928629@nixpkgs.nixlore.dev>
+In-Reply-To: <494369@nixpkgs.nixlore.dev>
+References: <494369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494383/commits/ce34102151c570825caba734256f6d3db07f132e
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494369#issuecomment-3966928629
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer needed and causes fresh breakage due to update in nixpkgs.
----
- pkgs/development/python-modules/devpi-ldap/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-index ed788598d476..d5cb45aa8995 100644
---- a/pkgs/development/python-modules/devpi-ldap/default.nix
-+++ b/pkgs/development/python-modules/devpi-ldap/default.nix
-@@ -6,7 +6,6 @@
-   ldap3,
-   mock,
-   pytest-cov-stub,
--  pytest-flake8,
-   pytestCheckHook,
-   pythonOlder,
-   pythonAtLeast,
-@@ -46,7 +45,6 @@ buildPythonPackage (finalAttrs: {
-     devpi-server
-     mock
-     pytest-cov-stub
--    pytest-flake8
-     pytestCheckHook
-     webtest
-   ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494369`
+Commit: [`99affd259d079935528bf0e9a6e77a257ae064fd`](https://github.com/NixOS/nixpkgs/commit/99affd259d079935528bf0e9a6e77a257ae064fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99affd259d079935528bf0e9a6e77a257ae064fd..pull/494369/head))
+Merge: [`25e20a9312936449f5385f08c9ab03fd74106d9c`](https://github.com/NixOS/nixpkgs/commit/25e20a9312936449f5385f08c9ab03fd74106d9c)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22445897739
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tor-browser
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
