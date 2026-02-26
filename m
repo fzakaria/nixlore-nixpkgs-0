@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxp: 1.56.0 -> 1.64.0
-Date: Thu, 26 Feb 2026 22:13:24 +0000
-Message-ID: <493668.r3863823559@nixpkgs.nixlore.dev>
-In-Reply-To: <493668@nixpkgs.nixlore.dev>
-References: <493668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmctl: 10.11.11 -> 10.11.12
+Date: Thu, 26 Feb 2026 22:24:23 +0000
+Message-ID: <493556.merged.1772144663@nixpkgs.nixlore.dev>
+In-Reply-To: <493556@nixpkgs.nixlore.dev>
+References: <493556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493668#pullrequestreview-3863823559
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493556
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Diff looks good and briefly tested.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 0e7b727f455ac44a70b494820ec300db8f3abb9b.
