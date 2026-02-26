@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wyoming-faster-whisper: 2.5.0 -> 3.1.0
-Date: Thu, 26 Feb 2026 15:50:08 +0000
-Message-ID: <493887.rc2859807691@nixpkgs.nixlore.dev>
-In-Reply-To: <493887.rc2859803277@nixpkgs.nixlore.dev>
-References: <493887@nixpkgs.nixlore.dev> <493887.rc2859803277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: Switch from Ruby 3.3 to 3.4
+Date: Thu, 26 Feb 2026 16:12:25 +0000
+Message-ID: <494051.merged.1772122345@nixpkgs.nixlore.dev>
+In-Reply-To: <494051@nixpkgs.nixlore.dev>
+References: <494051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493887#discussion_r2859807691
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494051
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-> @@ -80,14 +113,6 @@ in
->              '';
->            };
->  
-> -          useTransformers = mkOption {
-
-Do they work in submodules now?
-
-This is `services.wyoming-faster-whisper.servers.<name>.useTransformers`.
+Merged into master as d3222e208e76487e4820890c191c1b4a68a5fba9.
