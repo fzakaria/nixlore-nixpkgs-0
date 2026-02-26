@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-25.11] navidrome: 0.59.0 -> 0.60.3
-Date: Thu, 26 Feb 2026 08:59:32 +0000
-Message-ID: <494296.closed.1772096372@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 08:59:33 +0000
+Message-ID: <494296.reopened.1772096373@nixpkgs.nixlore.dev>
 In-Reply-To: <494296@nixpkgs.nixlore.dev>
 References: <494296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
