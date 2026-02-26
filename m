@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kevinpita" <kevinpita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] volt: 1.5.0 -> 1.5.1
-Date: Thu, 26 Feb 2026 09:02:15 +0000
-Message-ID: <494297.patch.e655daf805cf@nixpkgs.nixlore.dev>
-In-Reply-To: <494297@nixpkgs.nixlore.dev>
-References: <494297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignite-cli: 28.11.0 -> 29.8.0
+Date: Thu, 26 Feb 2026 09:02:41 +0000
+Message-ID: <494295.c3965143413@nixpkgs.nixlore.dev>
+In-Reply-To: <494295@nixpkgs.nixlore.dev>
+References: <494295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494297/commits/e655daf805cfd49b0eae0c21ca62f47fc11a3da3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494295#issuecomment-3965143413
+X-GitHub-Login: kevinpita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/volt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vo/volt/package.nix b/pkgs/by-name/vo/volt/package.nix
-index fae896c4273c..ae6a213f2724 100644
---- a/pkgs/by-name/vo/volt/package.nix
-+++ b/pkgs/by-name/vo/volt/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "volt";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "hqnna";
-     repo = "volt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o/wMeZca7ttTwRSqp5l6XmurDT1oClq7nvfv6WgnSj8=";
-+    hash = "sha256-P14jLoONO3eFJ6DzHigAkZXZ++gcBHpJuK7+sVcBARM=";
-   };
- 
--  cargoHash = "sha256-HIae9ZpFsa/XCkoesAaiWaotNloYCz+Km9cICM6r4qE=";
-+  cargoHash = "sha256-3E4fZRxB+kF4fW7WCl+sLkDaQt0Z0tgGfzixvSNZP1c=";
- 
-   meta = {
-     description = "Ergonomic terminal settings editor for the Amp coding agent";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494295`
+Commit: `2e03cd6071f972ff66ef2bcaa2030f0ba683a2bf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ignite-cli
