@@ -1,50 +1,53 @@
-From: "jagadam97" <jagadam97@users.noreply.github.com>
+From: "jagadam97" <dineshjagadam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avro-cpp: build failure due to boost 1.89
-Date: Thu, 26 Feb 2026 16:26:15 +0000
-Message-ID: <494422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avro-cpp: build failure due to boost 1.89
+Date: Thu, 26 Feb 2026 16:26:16 +0000
+Message-ID: <494422.patch.540331bbfef9@nixpkgs.nixlore.dev>
+In-Reply-To: <494422@nixpkgs.nixlore.dev>
+References: <494422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494422/commits/540331bbfef962c4183784d9e02aa8e909706853
 X-GitHub-Login: jagadam97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Boost 1.89.0 removed the separate system component (it was header-only for a while and now the cmake target is gone). The avro-cpp CMakeLists.txt at line 82 requests system which no longer exists as a compiled library
-
- Resolves #494312
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494422
-base-commit: 5a4de535e79f79ede2f2a15af67024b4c94441de
+ .../0004-remove-boost-system-component.patch      | 15 +++++++++++++++
+ pkgs/by-name/av/avro-cpp/package.nix              |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/av/avro-cpp/0004-remove-boost-system-component.patch
+
+diff --git a/pkgs/by-name/av/avro-cpp/0004-remove-boost-system-component.patch b/pkgs/by-name/av/avro-cpp/0004-remove-boost-system-component.patch
+new file mode 100644
+index 000000000000..1a816e8c7736
+--- /dev/null
++++ b/pkgs/by-name/av/avro-cpp/0004-remove-boost-system-component.patch
+@@ -0,0 +1,15 @@
++Remove boost_system component from find_package
++
++Boost 1.89.0 removed the separate boost_system compiled library.
++The boost::system headers are still available through the core Boost package.
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -79,7 +79,7 @@ endif ()
++
++
++ find_package (Boost 1.38 REQUIRED
++-    COMPONENTS filesystem iostreams program_options regex system)
+++    COMPONENTS filesystem iostreams program_options regex)
++
++ include(FetchContent)
++ FetchContent_Declare(
+diff --git a/pkgs/by-name/av/avro-cpp/package.nix b/pkgs/by-name/av/avro-cpp/package.nix
+index 9a2a7990b0c1..10d576356304 100644
+--- a/pkgs/by-name/av/avro-cpp/package.nix
++++ b/pkgs/by-name/av/avro-cpp/package.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0001-get-rid-of-fmt-fetchcontent.patch
+     ./0002-fix-fmt-name-formatter.patch
+     ./0003-fix-fmt-type-formatter.patch
++    ./0004-remove-boost-system-component.patch
+   ];
+ 
+   nativeBuildInputs = [
