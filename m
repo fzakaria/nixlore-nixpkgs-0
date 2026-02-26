@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coturn: 4.8.0 -> 4.9.0
-Date: Thu, 26 Feb 2026 23:47:04 +0000
-Message-ID: <493576.c3969899801@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 23:49:18 +0000
+Message-ID: <493576.c3969906270@nixpkgs.nixlore.dev>
 In-Reply-To: <493576@nixpkgs.nixlore.dev>
 References: <493576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493576#issuecomment-3969899801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493576#issuecomment-3969906270
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
