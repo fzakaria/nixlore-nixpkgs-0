@@ -1,27 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jchempaint: init at 3.4-SNAPSHOT-2025-10-15
-Date: Mon, 09 Feb 2026 17:42:06 +0000
-Message-ID: <454739.rc2783781343@nixpkgs.nixlore.dev>
-In-Reply-To: <454739.rc2778448327@nixpkgs.nixlore.dev>
-References: <454739@nixpkgs.nixlore.dev> <454739.rc2778448327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsduck: 3.40-4165 -> 3.44-4676; build fixes
+Date: Thu, 26 Feb 2026 08:21:31 +0000
+Message-ID: <454832.c3964926198@nixpkgs.nixlore.dev>
+In-Reply-To: <454832@nixpkgs.nixlore.dev>
+References: <454832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454739#discussion_r2783781343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#issuecomment-3964926198
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jc/jchempaint/package.nix b/pkgs/by-name/jc/jchempaint/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +maven.buildMavenPackage rec {
-> +  pname = "jchempaint";
-> +  version = "3.4-SNAPSHOT-2025-10-15"; # "3.4-SNAPSHOT" is the version given in the pom.xml
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "JChemPaint";
-> +    repo = "jchempaint";
-> +    tag = "nightly";
+## `nixpkgs-review` result
 
-I assume this will output a commit hash we can use, so yes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454832`
+Commit: `f30f305b54dd9dc0aa80467e2158594866870d59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
