@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyaes: raise on default IV
-Date: Thu, 26 Feb 2026 17:31:46 +0000
-Message-ID: <491877.r3862529877@nixpkgs.nixlore.dev>
-In-Reply-To: <491877@nixpkgs.nixlore.dev>
-References: <491877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
+Date: Thu, 26 Feb 2026 17:35:24 +0000
+Message-ID: <492023.rc2860401249@nixpkgs.nixlore.dev>
+In-Reply-To: <492023.rc2860337688@nixpkgs.nixlore.dev>
+References: <492023@nixpkgs.nixlore.dev> <492023.rc2860337688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491877#pullrequestreview-3862529877
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2860401249
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -699,6 +699,15 @@ in
+>        environment = {
+>          CONFIG_FILE = "/run/frigate/frigate.yml";
+>          HOME = "/var/lib/frigate";
+> +        # Extract libavformat version in the same way Docker scripts in frigate directory do. This
+> +        # environment variable changes the flags given to `ffmpeg` improving compatibility.
+> +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
+> +          builtins.readFile (
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I guess the only way to do this without IFD is in Python in Frigate itself at runtime. Will take a stab at it after dinner.
