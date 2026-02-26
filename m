@@ -1,51 +1,48 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.31.0 -> 1.37.1
-Date: Thu, 26 Feb 2026 11:09:51 +0000
-Message-ID: <494326.c3965909968@nixpkgs.nixlore.dev>
-In-Reply-To: <494326@nixpkgs.nixlore.dev>
-References: <494326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/taskchampion-sync-server: use DynamicUser after 26.05
+Date: Thu, 26 Feb 2026 11:11:21 +0000
+Message-ID: <494338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494326#issuecomment-3965909968
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494338
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR makes taskchampion-sync-server use DynamicUser after 26.05.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 494326`
-Commit: [`48423e1f15f3e430fa056d3119b0590495f02c1f`](https://github.com/NixOS/nixpkgs/commit/48423e1f15f3e430fa056d3119b0590495f02c1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48423e1f15f3e430fa056d3119b0590495f02c1f..pull/494326/head))
-Merge: [`d0c5059cd6dcdb8e98b87dec3b0f82fc1b8db1fc`](https://github.com/NixOS/nixpkgs/commit/d0c5059cd6dcdb8e98b87dec3b0f82fc1b8db1fc)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/22439000687
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/494338
+base-commit: 3a374016ad35404c6620abd8ede20470c1b461d3
