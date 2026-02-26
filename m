@@ -1,102 +1,107 @@
 From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.storage3: 0.12.2 -> 2.28.0
-Date: Thu, 26 Feb 2026 23:14:52 +0000
-Message-ID: <494511.patch.b205372699b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.realtime: 2.7.0 -> 2.28.0
+Date: Thu, 26 Feb 2026 23:14:53 +0000
+Message-ID: <494511.patch.9e740a0a4f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <494511@nixpkgs.nixlore.dev>
 References: <494511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/b205372699b80c62ed6545fe1367bea52a917887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/9e740a0a4f3c7403e1b1e7f20d62208e48fdd105
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/storage3/default.nix       | 55 ++++++++++++++-----
- 1 file changed, 40 insertions(+), 15 deletions(-)
+ .../python-modules/realtime/default.nix       | 53 +++++++++++--------
+ 1 file changed, 30 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/storage3/default.nix b/pkgs/development/python-modules/storage3/default.nix
-index c5d0dc277fd6..caf58fab05d3 100644
---- a/pkgs/development/python-modules/storage3/default.nix
-+++ b/pkgs/development/python-modules/storage3/default.nix
-@@ -1,43 +1,68 @@
+diff --git a/pkgs/development/python-modules/realtime/default.nix b/pkgs/development/python-modules/realtime/default.nix
+index 66ee2e1fb5c2..ab3354b2f0d5 100644
+--- a/pkgs/development/python-modules/realtime/default.nix
++++ b/pkgs/development/python-modules/realtime/default.nix
+@@ -1,58 +1,65 @@
  {
 -  lib,
    buildPythonPackage,
    fetchFromGitHub,
--  poetry-core,
--  python-dateutil,
 +  lib,
-+  uv-build,
-   httpx,
--  h2,
+   poetry-core,
+-  pydantic,
+-  typing-extensions,
+-  websockets,
+   aiohttp,
++  websockets,
++  typing-extensions,
 +  pydantic,
-+  yarl,
-+  pyiceberg,
-   deprecation,
-+  pytest-asyncio,
+   pytest-asyncio,
+-  pytestCheckHook,
 +  pytest-cov-stub,
-+  python-dotenv,
+   python-dotenv,
 +  pytestCheckHook,
++  pythonRelaxDepsHook,
  }:
  
  buildPythonPackage rec {
-   pname = "storage3";
--  version = "0.12.2";
+-  pname = "realtime-py";
+-  version = "2.7.0";
++  pname = "realtime";
 +  version = "2.28.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "supabase";
--    repo = "storage-py";
+-    repo = "realtime-py";
 +    repo = "supabase-py";
      tag = "v${version}";
--    hash = "sha256-ACilbwSCNEsXyr2lUTkhOgfw/SiTnwj+rA07tnuFy5A=";
+-    hash = "sha256-cWWgVs+ZNRvBje3kuDQS5L5utkY3z7MluGFNmjf9LFc=";
 +    hash = "sha256-nK+IZRrKjNy84EC8krBvAZll5E0+jV3bLJh8qIVRElI=";
    };
  
-+  sourceRoot = "${src.name}/src/storage";
++  sourceRoot = "${src.name}/src/realtime";
 +
-+  build-system = [ uv-build ];
++  build-system = [ poetry-core ];
 +
    dependencies = [
--    python-dateutil
-     httpx
--    h2
+-    pydantic
+-    typing-extensions
+     websockets
++    typing-extensions
 +    pydantic
-+    yarl
-+    pyiceberg
-     deprecation
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "websockets"
 -  ];
-+  ]
-+  ++ httpx.optional-dependencies.http2;
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
++  pythonRelaxDeps = [ "websockets" ];
+ 
+   nativeCheckInputs = [
+     aiohttp
+-    pytest-asyncio
+     pytestCheckHook
++    pytest-cov-stub
+     python-dotenv
++    pytest-asyncio
+   ];
+ 
+   pythonImportsCheck = [ "realtime" ];
  
 -  build-system = [ poetry-core ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov-stub
-+    python-dotenv
-+  ];
- 
-   pythonImportsCheck = [ "storage3" ];
- 
--  # tests fail due to mock server not starting
+-
+-  # requires running Supabase
+-  doCheck = false;
 +  disabledTestPaths = [
-+    "tests/_sync/"
-+    "tests/_async/"
++    "tests/test_connection.py"
++    "tests/test_presence.py"
 +  ];
  
    meta = {
--    homepage = "https://github.com/supabase/storage-py";
+-    changelog = "https://github.com/supabase/realtime-py/blob/${src.tag}/CHANGELOG.md";
+-    homepage = "https://github.com/supabase/realtime-py";
 -    license = lib.licenses.mit;
--    description = "Supabase Storage client for Python.";
+-    description = "Python Realtime Client for Supabase";
 +    description = "Client library for Supabase Functions";
 +    homepage = "https://github.com/supabase/supabase-py";
 +    changelog = "https://github.com/supabase/supabase-py/blob/v${src.tag}/CHANGELOG.md";
