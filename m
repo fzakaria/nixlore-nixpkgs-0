@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] wireshark: add brotli support
-Date: Thu, 26 Feb 2026 17:48:53 +0000
-Message-ID: <494439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: add brotli support
+Date: Thu, 26 Feb 2026 17:48:54 +0000
+Message-ID: <494439.patch.ab04f0590878@nixpkgs.nixlore.dev>
+In-Reply-To: <494439@nixpkgs.nixlore.dev>
+References: <494439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494439/commits/ab04f059087870f0ff7abd8a80e16530311678bd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485263.
+Currently if wireshark-qt is used, wireshark will have brotli support, as
+Qt propagated deps seems to be leaking. This changes so that
+brotli support is explicitly added, ie. it works in wireshark-cli as well.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a94081e38255ae3204d518499e933ed663bbe036)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494439
-base-commit: 3b7080affa3142f035891aabab1e568fd444c7e5
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 338fb7055b78..9d5a98ac5f1a 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -47,6 +47,7 @@
+   wrapGAppsHook3,
+   zlib-ng,
+   zstd,
++  brotli,
+ 
+   withQt ? true,
+   qt6 ? null,
+@@ -127,6 +128,7 @@ stdenv.mkDerivation rec {
+     speexdsp
+     zlib-ng
+     zstd
++    brotli
+   ]
+   ++ lib.optionals withQt (
+     with qt6;
