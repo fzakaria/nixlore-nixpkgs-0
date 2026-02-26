@@ -1,48 +1,61 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-httpd: 0.23.0 -> 0.24.0
-Date: Thu, 26 Feb 2026 16:54:33 +0000
-Message-ID: <494428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-httpd: 0.23.0 -> 0.24.0
+Date: Thu, 26 Feb 2026 16:54:34 +0000
+Message-ID: <494428.patch.36930b738b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <494428@nixpkgs.nixlore.dev>
+References: <494428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494428/commits/36930b738b1ddb4b32228f519cff6fb85b9ceb54
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/radicle-httpd/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494428
-base-commit: 4326e117670285283bc55989eb4b50d5f4ef0ef5
+ pkgs/by-name/ra/radicle-explorer/package.nix | 2 +-
+ pkgs/by-name/ra/radicle-httpd/package.nix    | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index 75a993bf3aec..3a268662b20a 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -75,7 +75,7 @@ lib.fix (
+       # radicle-httpd using a more limited sparse checkout we need to carry a
+       # separate hash.
+       src = radicle-httpd.src.override {
+-        hash = "sha256-Zt9RiuloWmb1eL6f2Gotvy+FMTUvSokOEGOIBrBeO/E=";
++        hash = "sha256-8lMUPt2eVlspMlRxUjOvjtCsd/EXg0IDSVjXxMVzbe4=";
+         sparseCheckout = [ ];
+       };
+ 
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index befead34f38f..2546734433e8 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -15,7 +15,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-httpd";
+-  version = "0.23.0";
++  version = "0.24.0";
+ 
+   env.RADICLE_VERSION = finalAttrs.version;
+ 
+@@ -25,12 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+     tag = "releases/${finalAttrs.version}";
+     sparseCheckout = [ "radicle-httpd" ];
+-    hash = "sha256-OpDW6qJOHN4f4smhc1vNO0DRzJW6114gQV4K1ZNicag=";
++    hash = "sha256-749hFe7GJz/YUmocW5MO7uKWLTo3W4wJYSXdIURcRtg=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/radicle-httpd";
+ 
+-  cargoHash = "sha256-m/2pP1mCU4SvPXU3qWOpbh3H/ykTOGgERYcP8Iu5DDs=";
++  cargoHash = "sha256-6uHukSsNnnk11tudFnNvNd+ZXmwGxMSYArsiaCaabWk=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
