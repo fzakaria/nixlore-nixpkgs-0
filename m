@@ -1,56 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xgrammar: skip failing test
-Date: Thu, 26 Feb 2026 18:58:17 +0000
-Message-ID: <494444.c3968580312@nixpkgs.nixlore.dev>
-In-Reply-To: <494444@nixpkgs.nixlore.dev>
-References: <494444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.90.0 -> 8.0.0
+Date: Thu, 26 Feb 2026 18:58:49 +0000
+Message-ID: <494253.c3968583031@nixpkgs.nixlore.dev>
+In-Reply-To: <494253@nixpkgs.nixlore.dev>
+References: <494253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494444#issuecomment-3968580312
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494253#issuecomment-3968583031
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@eclairevoyant wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eclairevoyant is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eclairevoyant is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 494444`
-Commit: `8b37f1b3a9cee4f7261fbf91235e14f48c2a45d4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- vllm (python313Packages.vllm)
-- vllm.dist (python313Packages.vllm.dist)
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
-- python314Packages.xgrammar
-- python314Packages.xgrammar.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
-- python314Packages.xgrammar
-- python314Packages.xgrammar.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
-- python314Packages.xgrammar
-- python314Packages.xgrammar.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
