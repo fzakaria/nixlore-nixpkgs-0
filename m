@@ -1,48 +1,38 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit-podman: 121 -> 122
-Date: Thu, 26 Feb 2026 09:16:41 +0000
-Message-ID: <494300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpit-podman: 121 -> 122
+Date: Thu, 26 Feb 2026 09:16:42 +0000
+Message-ID: <494300.patch.f2cfa9c6cd36@nixpkgs.nixlore.dev>
+In-Reply-To: <494300@nixpkgs.nixlore.dev>
+References: <494300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494300/commits/f2cfa9c6cd3609659195b011d9ca7c9d2ceeb062
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release notes: https://github.com/cockpit-project/cockpit-podman/releases/tag/122
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494300
-base-commit: 459f4774860ade37fae0b035636625c0c92eeb36
+ pkgs/by-name/co/cockpit-podman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/cockpit-podman/package.nix b/pkgs/by-name/co/cockpit-podman/package.nix
+index dd33eabc71ac..4d307716ef70 100644
+--- a/pkgs/by-name/co/cockpit-podman/package.nix
++++ b/pkgs/by-name/co/cockpit-podman/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cockpit-podman";
+-  version = "121";
++  version = "122";
+ 
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit-podman";
+     tag = finalAttrs.version;
+-    hash = "sha256-xjBt+4WbbLYOUJwjKhQMayXfLOqS1xw6klo99WH/0vM=";
++    hash = "sha256-NQFWlapbHOrzr5U6KDUIUPJPcCxfEk1VGVm4ChCHcpI=";
+ 
+     fetchSubmodules = true;
+     postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
