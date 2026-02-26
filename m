@@ -1,34 +1,29 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-files: 36 -> 37
-Date: Thu, 26 Feb 2026 09:18:13 +0000
-Message-ID: <494298.c3965246120@nixpkgs.nixlore.dev>
-In-Reply-To: <494298@nixpkgs.nixlore.dev>
-References: <494298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/n8n: fix eval error with default values
+Date: Thu, 26 Feb 2026 09:19:03 +0000
+Message-ID: <494127.r3859582605@nixpkgs.nixlore.dev>
+In-Reply-To: <494127@nixpkgs.nixlore.dev>
+References: <494127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494298#issuecomment-3965246120
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494127#pullrequestreview-3859582605
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for the fix. I assumed the simple scenario was already tested, so I made my changes with confidence I shouldn't have had...
 
-Command: `nixpkgs-review pr 494298`
-Commit: `acb736ad53835a8d7e9dd938a0cb4c9902897cd4`
+Two nixpkgs questions:
+- When running `nixpkgs-review pr --package nixosTests.n8n 494127`, I'm getting:
+```
+--------- Report for 'x86_64-linux' ---------
+1 package marked as broken and skipped:
+nixosTests.n8n
+```
+Do you need to have something special configured on your host to run tests that way?
+- Aren't all maintainers pinged on issues on the packages they maintain?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockpit-files
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockpit-files
+Reviewed-by: sweenu <sweenu@users.noreply.github.com>
