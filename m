@@ -1,19 +1,17 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/documentation.man: use {.note} macro for man-db note
-Date: Thu, 26 Feb 2026 08:11:10 +0000
-Message-ID: <494105.r3859178026@nixpkgs.nixlore.dev>
-In-Reply-To: <494105@nixpkgs.nixlore.dev>
-References: <494105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: auto update to highest stable version
+Date: Thu, 26 Feb 2026 08:50:33 +0000
+Message-ID: <494119.r3859415617@nixpkgs.nixlore.dev>
+In-Reply-To: <494119@nixpkgs.nixlore.dev>
+References: <494119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494105#pullrequestreview-3859178026
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494119#pullrequestreview-3859415617
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-:+1:
-
-Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
+Reviewed-by: sweenu <sweenu@users.noreply.github.com>
