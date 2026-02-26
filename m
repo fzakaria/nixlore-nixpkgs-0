@@ -1,36 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxcfs: 6.0.5 -> 6.0.6
-Date: Thu, 26 Feb 2026 21:29:56 +0000
-Message-ID: <493741.c3969341652@nixpkgs.nixlore.dev>
-In-Reply-To: <493741@nixpkgs.nixlore.dev>
-References: <493741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayscriber: 0.9.10 -> 0.9.11
+Date: Thu, 26 Feb 2026 21:30:01 +0000
+Message-ID: <493589.c3969342147@nixpkgs.nixlore.dev>
+In-Reply-To: <493589@nixpkgs.nixlore.dev>
+References: <493589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493741#issuecomment-3969341652
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493589#issuecomment-3969342147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@leiserfg wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: leiserfg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: leiserfg is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 493741 --additional-package lxcfs.tests`
-Commit: `955bdf78e2cbdac33f5d746f44aa98a55ad5a964`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lxcfs
-- lxcfs.tests.incus-lts
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lxcfs
-- lxcfs.tests.incus-lts
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
