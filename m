@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: fix build
-Date: Thu, 26 Feb 2026 22:58:00 +0000
-Message-ID: <494505.closed.1772146680@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 22:58:03 +0000
+Message-ID: <494505.reopened.1772146683@nixpkgs.nixlore.dev>
 In-Reply-To: <494505@nixpkgs.nixlore.dev>
 References: <494505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
