@@ -1,29 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperpyyaml: mark broken for ruamel-yaml 0.19
-Date: Thu, 26 Feb 2026 22:51:56 +0000
-Message-ID: <493996.rc2861688092@nixpkgs.nixlore.dev>
-In-Reply-To: <493996.rc2856023544@nixpkgs.nixlore.dev>
-References: <493996@nixpkgs.nixlore.dev> <493996.rc2856023544@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Connection to the local host terminated.
+Date: Thu, 26 Feb 2026 23:00:21 +0000
+Message-ID: <493934.c3969736224@nixpkgs.nixlore.dev>
+In-Reply-To: <493934@nixpkgs.nixlore.dev>
+References: <493934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493996#discussion_r2861688092
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3969736224
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hyperpyyaml/default.nix b/pkgs/development/python-modules/hyperpyyaml/default.nix
-> @@ -32,7 +33,14 @@ buildPythonPackage rec {
-> [...]
-> +    # requires ruamel.yaml>=0.17.28,<0.19.0 or tests fail
-> +    (ruamel-yaml.overrideAttrs {
-> +      src = fetchPypi {
-> +        pname = "ruamel.yaml";
-> +        version = "0.18.16";
-> +        hash = "sha256-puWHUS88mYsiJdaKofNREcKfrRSu1WGibnP6tynsXlo=";
-> +      };
-> +    })
+Was wondering why this isn't caught by this test:
 
-I'm everywhere haha!
+https://github.com/NixOS/nixpkgs/blob/52e3d319c552476ecac87dddb99e0899b8ed6d8f/nixos/tests/systemd-machinectl.nix#L163
 
-Ok, now it makes sense that I had an impression of _déjà vu_ on this one...
+But seems that even though we get
+
+```
+Connection to the local host terminated.
+```
+
+`machinectl` exits with exit code 0 lol
+
+
+> Note that machinectl shell does not propagate the exit code/status of the invoked shell process. Use
+> systemd-run instead if that information is required (see below).
