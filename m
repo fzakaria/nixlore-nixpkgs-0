@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-scq30: 2.4.0 -> 2.5.0
-Date: Thu, 26 Feb 2026 17:49:22 +0000
-Message-ID: <494440.patch.8e1f495a2023@nixpkgs.nixlore.dev>
-In-Reply-To: <494440@nixpkgs.nixlore.dev>
-References: <494440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix build error for makemkv package.
+Date: Thu, 26 Feb 2026 17:50:57 +0000
+Message-ID: <494441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494440/commits/8e1f495a202324518f5b12035916026dc4cd5c92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494441
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-scq30/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Seems like `makemkv` has added expat to its dependencies. I've temporarily fixed the build locally by replacing it with:
+```
+(makemkv.overrideAttrs (old: {
+  buildInputs = old.buildInputs ++ [ pkgs.expat ];
+}))
+```
+Hopefully this PR should fix that.
 
-diff --git a/pkgs/by-name/op/open-scq30/package.nix b/pkgs/by-name/op/open-scq30/package.nix
-index 9de1c2aa4e74..59c378c9e151 100644
---- a/pkgs/by-name/op/open-scq30/package.nix
-+++ b/pkgs/by-name/op/open-scq30/package.nix
-@@ -26,13 +26,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "open-scq30";
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Oppzippy";
-     repo = "OpenSCQ30";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BSh10x0cbxfds/3m7XrWmVI1/9Li/Uh9OZA6I9gH8qE=";
-+    hash = "sha256-mt6h5Kkx1lY1TSndtOS7AGiol24UQIWolBUNWALgA6I=";
-   };
- 
-   nativeBuildInputs = [
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libxi
-   ];
- 
--  cargoHash = "sha256-410iXY9Ae3CPRX82LmbkWh+huna6YwBV2gtdfc3ap90=";
-+  cargoHash = "sha256-Gu7uh+qSBhm2qBX0wH3BJECN9n2KUv4XnzCuBu+ONlw=";
- 
-   env.INSTALL_PREFIX = placeholder "out";
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494441
+base-commit: fe0360e3d2c6364bd9a3cba991d6e097b5a4b48d
