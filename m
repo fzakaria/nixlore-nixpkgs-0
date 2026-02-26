@@ -1,27 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/taskchampion-sync-server: use DynamicUser after 26.05
-Date: Thu, 26 Feb 2026 20:06:49 +0000
-Message-ID: <494338.rc2861061163@nixpkgs.nixlore.dev>
-In-Reply-To: <494338.rc2860044532@nixpkgs.nixlore.dev>
-References: <494338@nixpkgs.nixlore.dev> <494338.rc2860044532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers: drop squalus
+Date: Thu, 26 Feb 2026 20:07:25 +0000
+Message-ID: <494472.merged.1772136445@nixpkgs.nixlore.dev>
+In-Reply-To: <494472@nixpkgs.nixlore.dev>
+References: <494472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494338#discussion_r2861061163
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494472
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/taskchampion-sync-server.nix b/nixos/modules/services/misc/taskchampion-sync-server.nix
-> @@ -59,28 +59,28 @@ in
-> [...]
-> -    users.users.${cfg.user} = lib.mkIf (cfg.user == defaultUser) {
-> +    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall) [ cfg.port ];
-> +    users.users.${cfg.user} = lib.mkIf (!cfg.dynamicUser && cfg.user == defaultUser) {
->        isSystemUser = true;
->        inherit (cfg) group;
->      };
-> -    users.groups.${cfg.group} = lib.mkIf (cfg.group == defaultGroup) { };
-> -    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall) [ cfg.port ];
-
-Done.
+Merged into release-25.11 as 201e91055ed5feff87bf445684c47ebac5ddfffb.
