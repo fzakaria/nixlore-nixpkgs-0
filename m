@@ -1,40 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bc-detect-secrets: 1.5.45 -> 1.5.46
-Date: Thu, 26 Feb 2026 08:07:29 +0000
-Message-ID: <494277.patch.47259c9936d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bc-detect-secrets: migrate to finalAttrs
+Date: Thu, 26 Feb 2026 08:07:30 +0000
+Message-ID: <494277.patch.2637a1dfb618@nixpkgs.nixlore.dev>
 In-Reply-To: <494277@nixpkgs.nixlore.dev>
 References: <494277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494277/commits/47259c9936d50548742f006bf4c36700cca47429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494277/commits/2637a1dfb6189826cb4240e903130cf342575bec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/detect-secrets/compare/1.5.45...1.5.46
 ---
- pkgs/development/python-modules/bc-detect-secrets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bc-detect-secrets/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bc-detect-secrets/default.nix b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-index e734f3579f8f..145f619fbc5b 100644
+index 145f619fbc5b..94c022309c03 100644
 --- a/pkgs/development/python-modules/bc-detect-secrets/default.nix
 +++ b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-@@ -17,14 +17,14 @@
+@@ -15,7 +15,7 @@
+   writableTmpDirAsHomeHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "bc-detect-secrets";
--  version = "1.5.45";
-+  version = "1.5.46";
+   version = "1.5.46";
    pyproject = true;
- 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "bridgecrewio";
      repo = "detect-secrets";
-     tag = version;
--    hash = "sha256-/0VHhKcYcXYXosInjsgBf6eR7kcfLiLSyxFuaIqTbiQ=";
-+    hash = "sha256-7Zq2Sb2W96nnJQ0xIfkcExg/ZOCPulipCyqrarvykwE=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-7Zq2Sb2W96nnJQ0xIfkcExg/ZOCPulipCyqrarvykwE=";
    };
  
-   build-system = [ setuptools ];
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+     responses
+     writableTmpDirAsHomeHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   disabledTests = [
+     # Tests are failing for various reasons (missing git repo, missing test data, etc.)
+@@ -70,4 +70,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
