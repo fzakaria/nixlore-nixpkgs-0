@@ -1,46 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libunistring: 1.4.1 -> 1.4.2
-Date: Thu, 26 Feb 2026 21:22:23 +0000
-Message-ID: <494490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libunistring: 1.4.1 -> 1.4.2
+Date: Thu, 26 Feb 2026 21:22:24 +0000
+Message-ID: <494490.patch.6a558123863f@nixpkgs.nixlore.dev>
+In-Reply-To: <494490@nixpkgs.nixlore.dev>
+References: <494490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494490/commits/6a558123863fabb44c05f8eba1bc7e7709d7d9fd
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494490
-base-commit: 487235215b58169bfe6f082d60715f7e3e7fe761
+ pkgs/development/libraries/libunistring/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libunistring/default.nix b/pkgs/development/libraries/libunistring/default.nix
+index 5e74e9ec0e9b..9a0bb2387e80 100644
+--- a/pkgs/development/libraries/libunistring/default.nix
++++ b/pkgs/development/libraries/libunistring/default.nix
+@@ -22,11 +22,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libunistring";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libunistring/libunistring-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ElQq12GUcO/ZWmIxdNzUs2TySDyvcIxr7oN8tTpUy50=";
++    hash = "sha256-6CZksXAGTmIzGWISayWdRS1Tsie7SpOrIAQNhG/sAdg=";
+   };
+ 
+   outputs = [
