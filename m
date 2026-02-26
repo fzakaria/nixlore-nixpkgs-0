@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Connection to the local host terminated.
-Date: Thu, 26 Feb 2026 21:23:36 +0000
-Message-ID: <493934.c3969312780@nixpkgs.nixlore.dev>
-In-Reply-To: <493934@nixpkgs.nixlore.dev>
-References: <493934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-ldap3: remove setuptools pkg_resources usage
+Date: Thu, 26 Feb 2026 21:25:59 +0000
+Message-ID: <494053.merged.1772141159@nixpkgs.nixlore.dev>
+In-Reply-To: <494053@nixpkgs.nixlore.dev>
+References: <494053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3969312780
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494053
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check if https://github.com/NixOS/nixpkgs/pull/480686 fixes the issue to shell into nixos containers?
-
-Could also explicitly put `console.enable = true;` in your container config to see if that helps
+Merged into master as 0389caa1f5cbcde3b30c4dd9ec8ad16259311b12.
