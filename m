@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/documentation.man: use {.note} macro for man-db note
-Date: Thu, 26 Feb 2026 15:37:10 +0000
-Message-ID: <494105.merged.1772120230@nixpkgs.nixlore.dev>
-In-Reply-To: <494105@nixpkgs.nixlore.dev>
-References: <494105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: 4.0.0-unstable-2026-02-06 -> 4.0.0-unstable-2026-05-08
+Date: Thu, 26 Feb 2026 20:25:56 +0000
+Message-ID: <494107.r3863372143@nixpkgs.nixlore.dev>
+In-Reply-To: <494107@nixpkgs.nixlore.dev>
+References: <494107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494105
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494107#pullrequestreview-3863372143
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e10b6dcba5714860a466bd65f4b19c9839dff92.
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
