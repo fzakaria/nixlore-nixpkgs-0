@@ -1,15 +1,19 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pipewire: 1.4.10 -> 1.6.0, pipewire and wireplumber: move to by-name, modernize
-Date: Thu, 26 Feb 2026 16:04:08 +0000
-Message-ID: <492490.c3967571665@nixpkgs.nixlore.dev>
-In-Reply-To: <492490@nixpkgs.nixlore.dev>
-References: <492490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update gomuks-web (0.2025.11-unstable-2025-11-01 -> 0.2602.0)
+Date: Thu, 26 Feb 2026 16:41:20 +0000
+Message-ID: <492524.r3862190757@nixpkgs.nixlore.dev>
+In-Reply-To: <492524@nixpkgs.nixlore.dev>
+References: <492524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492490#issuecomment-3967571665
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492524#pullrequestreview-3862190757
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't this be mentioned in the nixpkgs release notes, as it not a breaking change but a major one, no?
+Approved.
+
+Builds and runs
+
+Reviewed-by: yuyuyureka <yuyuyureka@users.noreply.github.com>
