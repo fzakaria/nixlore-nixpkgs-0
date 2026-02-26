@@ -1,61 +1,44 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_opencilk: init at 19.1.7 (OpenCilk v3.0)
-Date: Thu, 26 Feb 2026 02:57:07 +0000
-Message-ID: <494221.rc2856620493@nixpkgs.nixlore.dev>
-In-Reply-To: <494221.patch.d85a2a88ef17@nixpkgs.nixlore.dev>
-References: <494221@nixpkgs.nixlore.dev> <494221.patch.d85a2a88ef17@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 02:57:08 +0000
+Message-ID: <494221.r3858130795@nixpkgs.nixlore.dev>
+In-Reply-To: <494221@nixpkgs.nixlore.dev>
+References: <494221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494221#discussion_r2856620493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494221#pullrequestreview-3858130795
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -158,6 +159,29 @@ makeScopeWithSplicing' {
-> [...]
-> +          ln -sf ${targetLlvmPackages.cheetah}/lib/*.* "$rsrc/lib/" 2>/dev/null || true
-> +
-> +          # Merge cheetah cilk headers into clang resource include directory
-> +          rm "$rsrc/include"
-> +          mkdir -p "$rsrc/include"
-> +          ln -s ${lib.getLib cc}/lib/clang/${clangVersion}/include/* "$rsrc/include/"
-> +          cp -rs ${targetLlvmPackages.cheetah}/include/* "$rsrc/include/"
->          '';
+## Pull request overview
 
-The OpenCilk-specific `rm "$rsrc/include"` will fail on FreeBSD: in `mkExtraBuildCommands0` FreeBSD uses `-idirafter .../include` and does not create `$rsrc/include` at all, so `rm` returns non-zero and aborts the wrapper build.
+Adds an OpenCilk-based LLVM package set (`llvmPackages_opencilk`) to nixpkgs, built from an assembled “monorepo” source and extending the clang wrappers to support `-fopencilk` via the Cheetah runtime and Cilk productivity tools.
 
-Make the removal conditional on `!stdenv.targetPlatform.isFreeBSD` and/or use `rm -f` (and only rebuild `$rsrc/include` when it exists / is a symlink).
-```suggestion
-        + lib.optionalString isOpenCilk (
-          if stdenv.targetPlatform.isFreeBSD then ''
-            # On FreeBSD, clang does not use -resource-dir for standard headers, so
-            # mkExtraBuildCommands0 does not create "$rsrc/include". Skip rebuilding
-            # the resource include directory to avoid failing on a missing path.
-            :
-          '' else ''
-            # Merge cheetah runtime and headers into resource root for -fopencilk support
-            rm -f "$rsrc/lib"
-            mkdir -p "$rsrc/lib"
-            for d in ${targetLlvmPackages.compiler-rt.out}/lib/*/; do
-              subdir=$(basename "$d")
-              mkdir -p "$rsrc/lib/$subdir"
-              ln -s "$d"* "$rsrc/lib/$subdir/"
-            done
-            ln -sf ${targetLlvmPackages.compiler-rt.out}/lib/*.* "$rsrc/lib/" 2>/dev/null || true
-            for d in ${targetLlvmPackages.cheetah}/lib/*/; do
-              subdir=$(basename "$d")
-              mkdir -p "$rsrc/lib/$subdir"
-              ln -s "$d"* "$rsrc/lib/$subdir/"
-            done
-            ln -sf ${targetLlvmPackages.cheetah}/lib/*.* "$rsrc/lib/" 2>/dev/null || true
+**Changes:**
+- Introduce `llvmPackages_opencilk` as a new LLVM package set entry and expose it in `all-packages.nix`.
+- Add an OpenCilk monorepo source assembler and new packages `cheetah` and `cilktools`.
+- Adjust shared LLVM packaging to be more tolerant of monorepo sources without `passthru`, and copy root LICENSE files needed by OpenCilk CMake.
 
-            # Merge cheetah cilk headers into clang resource include directory
-            rm -f "$rsrc/include"
-            mkdir -p "$rsrc/include"
-            ln -s ${lib.getLib cc}/lib/clang/${clangVersion}/include/* "$rsrc/include/"
-            cp -rs ${targetLlvmPackages.cheetah}/include/* "$rsrc/include/"
-          ''
-        );
-```
+### Reviewed changes
+
+Copilot reviewed 10 out of 10 changed files in this pull request and generated 3 comments.
+
+Show a summary per file
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Exposes `llvmPackages_opencilk` at top-level. |
+| pkgs/development/compilers/llvm/default.nix | Registers the `opencilk` LLVM variant and threads `isOpenCilk` through the package set builder. |
+| pkgs/development/compilers/llvm/common/tblgen.nix | Copies additional LICENSE files into reduced monorepo source for tblgen builds. |
+| pkgs/development/compilers/llvm/common/opencilk-source.nix | Assembles OpenCilk sources from multiple GitHub repos into a monorepo-like layout. |
+| pkgs/development/compilers/llvm/common/llvm/default.nix | Guards `passthru` usage and copies root LICENSE files into llvm source snapshot. |
+| pkgs/development/compilers/llvm/common/default.nix | Adds `isOpenCilk` handling: merges Cheetah runtime/headers into clang resource root and wires `cheetah` into wrappers; defines `cheetah`/`cilktools` packages. |
+| pkgs/development/compilers/llvm/common/compiler-rt/default.nix | Guards `passthru` usage for monorepo source snapshots. |
+| pkgs/development/compilers/llvm/common/clang/default.nix | Guards `passthru` usage for monorepo source snapshots. |
+| pkgs/development/compilers/llvm/common/cilktools/default.nix | New OpenCilk productivity tools derivation. |
+| pkgs/development/compilers/llvm/common/cheetah/default.nix | New OpenCilk runtime (Cheetah) derivation. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
