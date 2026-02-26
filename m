@@ -1,34 +1,46 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "arch-fan" <arch-fan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stuntrally: fix build with boost 1.89
-Date: Thu, 26 Feb 2026 07:33:24 +0000
-Message-ID: <494266.patch.72bc7bff1c16@nixpkgs.nixlore.dev>
-In-Reply-To: <494266@nixpkgs.nixlore.dev>
-References: <494266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.3.9 -> 1.3.10
+Date: Thu, 26 Feb 2026 07:34:10 +0000
+Message-ID: <494267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494266/commits/72bc7bff1c16bc01ead0386d71ac86986fbf1947
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494267
+X-GitHub-Login: arch-fan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stuntrally/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/st/stuntrally/package.nix b/pkgs/by-name/st/stuntrally/package.nix
-index d24d33ed54f2..f95558204b65 100644
---- a/pkgs/by-name/st/stuntrally/package.nix
-+++ b/pkgs/by-name/st/stuntrally/package.nix
-@@ -51,6 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace src/vdrift/paths.cpp \
-       --replace-fail "@GAME_DATA_DIR@" "$out/share/stuntrally3/data" \
-       --replace-fail "@GAME_CONFIG_DIR@" "$out/share/stuntrally3/config"
-+
-+    # Fix build with boost 1.89
-+    substituteInPlace CMake/AddMissingTargets.cmake --replace-fail \
-+      'find_package(Boost REQUIRED COMPONENTS system thread filesystem)' \
-+      'find_package(Boost REQUIRED COMPONENTS thread filesystem)'
-   '';
- 
-   strictDeps = true;
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494267
+base-commit: 618764abcacdd259827a7ba863d1a3bb1dc9af0c
