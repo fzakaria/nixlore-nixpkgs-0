@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/67] vtsls: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 01:46:45 +0000
-Message-ID: <494210.patch.5284d1cf3fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/67] vue-language-server: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 01:46:46 +0000
+Message-ID: <494210.patch.66e19ef99f1a@nixpkgs.nixlore.dev>
 In-Reply-To: <494210@nixpkgs.nixlore.dev>
 References: <494210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494210/commits/5284d1cf3fcebbe24402802599cd6bb6e2221854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494210/commits/66e19ef99f1a54510a73dae0a32bc138263a260d
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vt/vtsls/package.nix | 4 ++--
+ pkgs/by-name/vu/vue-language-server/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
-index c1999351dc10..c4c71278a15d 100644
---- a/pkgs/by-name/vt/vtsls/package.nix
-+++ b/pkgs/by-name/vt/vtsls/package.nix
-@@ -46,8 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
-       version
-       ;
-     pnpm = pnpm';
+diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
+index efaf36d47cee..0dfd4cf9e06d 100644
+--- a/pkgs/by-name/vu/vue-language-server/package.nix
++++ b/pkgs/by-name/vu/vue-language-server/package.nix
+@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
 -    fetcherVersion = 1;
--    hash = "sha256-SdqeTYRH60CyU522+nBo0uCDnzxDP48eWBAtGTL/pqg=";
+-    hash = "sha256-QLey523pqhjOBn4xhN9mZTKRAC96imVka+li7C4BXQY=";
 +    fetcherVersion = 3;
-+    hash = "sha256-1P2ph8ZX6/KptkLP4wk0dZzuvnYCLOWorM1b9+otKsE=";
++    hash = "sha256-TqOqwdVs2FsmyCXlu9mde+ZKTE7E30HCZtwgAV3KTds=";
    };
  
-   # Patches to get submodule sha from file instead of 'git submodule status'
+   nativeBuildInputs = [
