@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.midea-local: 6.5.0 -> 6.6.0
-Date: Thu, 26 Feb 2026 08:28:30 +0000
-Message-ID: <494286.closed.1772094510@nixpkgs.nixlore.dev>
-In-Reply-To: <494286@nixpkgs.nixlore.dev>
-References: <494286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.laspy: cleanup, fix build
+Date: Thu, 26 Feb 2026 08:28:39 +0000
+Message-ID: <494196.r3859288511@nixpkgs.nixlore.dev>
+In-Reply-To: <494196@nixpkgs.nixlore.dev>
+References: <494196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494286
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494196#pullrequestreview-3859288511
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
