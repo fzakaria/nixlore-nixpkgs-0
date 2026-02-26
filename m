@@ -1,26 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yt-dlp: exclude secretstorage dependency on Darwin
-Date: Thu, 26 Feb 2026 21:54:27 +0000
-Message-ID: <493943.rc2861471327@nixpkgs.nixlore.dev>
-In-Reply-To: <493943.rc2859457918@nixpkgs.nixlore.dev>
-References: <493943@nixpkgs.nixlore.dev> <493943.rc2859457918@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Connection to the local host terminated.
+Date: Thu, 26 Feb 2026 21:56:14 +0000
+Message-ID: <493934.c3969466751@nixpkgs.nixlore.dev>
+In-Reply-To: <493934@nixpkgs.nixlore.dev>
+References: <493934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493943#discussion_r2861471327
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3969466751
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -65,10 +67,13 @@ python3Packages.buildPythonApplication rec {
->        yt-dlp-ejs # keep pinned version in sync!
->      ];
->      curl-cffi = [ python3Packages.curl-cffi ];
-> -    secretstorage = with python3Packages; [
-> -      cffi
-> -      secretstorage
-> -    ];
-> +    secretstorage = lib.optionals dbusSupport (
-
-I don't see why the current PR code is a problem, with `!dbusSupport` it will simply return an empty list. Concating an empty list is a no-op.
+I tried to manually enable it inside a container's config, and it didn't change anything. I see the same errors, and the same issue in the journal.
