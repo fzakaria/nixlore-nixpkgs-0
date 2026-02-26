@@ -1,27 +1,15 @@
-From: "eetwas" <eetwas@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
-Date: Thu, 26 Feb 2026 19:36:25 +0000
-Message-ID: <494138.rc2860937079@nixpkgs.nixlore.dev>
-In-Reply-To: <494138.rc2860618502@nixpkgs.nixlore.dev>
-References: <494138@nixpkgs.nixlore.dev> <494138.rc2860618502@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_prometheus:_3.9.0_=E2=86=92_3.10.0?=
+Date: Thu, 26 Feb 2026 19:36:46 +0000
+Message-ID: <494305.merged.1772134606@nixpkgs.nixlore.dev>
+In-Reply-To: <494305@nixpkgs.nixlore.dev>
+References: <494305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138#discussion_r2860937079
-X-GitHub-Login: eetwas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494305
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-> @@ -37,6 +40,18 @@
-> [...]
-> +  aioquic' = aioquic.overrideAttrs (old: rec {
-> +    version = "1.2.0";
-> +    src = fetchPypi {
-> +      pname = "aioquic";
-> +      inherit version;
-> +      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
-> +    };
-> +  });
-
-cc  #494462
+Merged into master as 938f1864b2c11f08f51ef5ecfc054f085ccaf1db.
