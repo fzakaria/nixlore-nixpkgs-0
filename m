@@ -1,30 +1,27 @@
-From: "jagadam97" <jagadam97@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-cpp: build failure due to boost 1.89
-Date: Thu, 26 Feb 2026 16:31:42 +0000
-Message-ID: <494422.c3967736010@nixpkgs.nixlore.dev>
-In-Reply-To: <494422@nixpkgs.nixlore.dev>
-References: <494422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/taskchampion-sync-server: use DynamicUser after 26.05
+Date: Thu, 26 Feb 2026 16:32:26 +0000
+Message-ID: <494338.rc2860044532@nixpkgs.nixlore.dev>
+In-Reply-To: <494338.patch.95fc26d18a19@nixpkgs.nixlore.dev>
+References: <494338@nixpkgs.nixlore.dev> <494338.patch.95fc26d18a19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494422#issuecomment-3967736010
-X-GitHub-Login: jagadam97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494338#discussion_r2860044532
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/taskchampion-sync-server.nix b/nixos/modules/services/misc/taskchampion-sync-server.nix
+> @@ -59,28 +59,28 @@ in
+> [...]
+> -    users.users.${cfg.user} = lib.mkIf (cfg.user == defaultUser) {
+> +    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall) [ cfg.port ];
+> +    users.users.${cfg.user} = lib.mkIf (!cfg.dynamicUser && cfg.user == defaultUser) {
+>        isSystemUser = true;
+>        inherit (cfg) group;
+>      };
+> -    users.groups.${cfg.group} = lib.mkIf (cfg.group == defaultGroup) { };
+> -    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall) [ cfg.port ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494422`
-Commit: `540331bbfef962c4183784d9e02aa8e909706853`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- avro-cpp
-- kcat
-- libserdes
-- libserdes.dev
+Nit: The position change of the `firewall` line is a diff noise.
