@@ -1,50 +1,38 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbao: interactive CLI patch makes use of full_index
-Date: Thu, 26 Feb 2026 09:30:00 +0000
-Message-ID: <494304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbao: interactive CLI patch makes use of full_index
+Date: Thu, 26 Feb 2026 09:30:01 +0000
+Message-ID: <494304.patch.5b5f6cc48308@nixpkgs.nixlore.dev>
+In-Reply-To: <494304@nixpkgs.nixlore.dev>
+References: <494304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494304/commits/5b5f6cc48308ce4bcb1d9c1e4230db5558570ce1
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/494109#discussion_r2855795237 mentioned rightfully that fetchpatch2 needs `full_index` passed.
+https://github.com/NixOS/nixpkgs/pull/494109#discussion_r2855795237
+mentioned rightfully that fetchpatch2 needs `full_index` passed.
 
-Follow up from https://github.com/NixOS/nixpkgs/pull/494109.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Change-Id: Id12bd8668ea10af2548bea4a4173dc11eef756dc
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494304
-base-commit: 459f4774860ade37fae0b035636625c0c92eeb36
+ pkgs/by-name/op/openbao/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 717e13c13fec..35c7920708e5 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -43,8 +43,8 @@ buildGoModule (finalAttrs: {
+     # Fixes interactive CLI usage that needs stty https://github.com/openbao/openbao/pull/2535
+     (fetchpatch2 {
+       name = "pr2535-fix-interactive-cli.patch";
+-      url = "https://github.com/openbao/openbao/commit/e3fec111e3f6fd543c79c08f46d2256cd93f78e7.patch";
+-      hash = "sha256-Q/hmJj+JbpWjDhXp+p2qjlAMSUVP279Ca7ihh/9khOQ=";
++      url = "https://github.com/openbao/openbao/commit/e3fec111e3f6fd543c79c08f46d2256cd93f78e7.patch?full_index=1";
++      hash = "sha256-ixpWKfVT1dPAjF7RKS2tBpAr1YAqNkvf4/L7Be/C8Es=";
+     })
+   ];
+ 
