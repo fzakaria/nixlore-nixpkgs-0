@@ -1,26 +1,50 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix --no-build-output for build-image with flakes
-Date: Thu, 26 Feb 2026 10:05:15 +0000
-Message-ID: <494121.c3965540660@nixpkgs.nixlore.dev>
-In-Reply-To: <494121@nixpkgs.nixlore.dev>
-References: <494121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prosody: add ldap authentication option
+Date: Thu, 26 Feb 2026 10:06:27 +0000
+Message-ID: <494314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494121#issuecomment-3965540660
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494314
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Fixes my use-case:
+Prosody supports LDAP authentication through the `auth_ldap` module, but it is currently impossible to setup due to the restriction on the `authentication` field.
 
-```shell
-$ rm -f result && nix run 'github:nixos/nixpkgs/606d1be5f7dc2833e7173ca03200a620dd0727ad#nixos-rebuild-ng' -- build-image --no-build-output --image-variant virtualbox --flake './#base'
-building the system configuration...
-Done. The disk image can be found in /nix/store/csgbi1rx7v5ic3kpi91lp3qw21h65qjf-nixos-ova-virtualbox-25.11.20251130.8bb5646-vendor-034b31b-x86_64-linux/base-25.11.20251130.8bb5646-vendor-034b31b-x86_64-linux.ova
+LDAP authentication requires other changes, but this is the only one currently impossible to do with the current state of the module.
 
-$ ls result
-ls: cannot access 'result': No such file or directory
-```
+## Things done
 
-Thank you!
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494314
+base-commit: 881516049dba80b44917ec96e7b76fdeb52dca50
