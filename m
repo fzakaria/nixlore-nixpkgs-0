@@ -1,17 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sacnview: init at v3.0.0-beta.2
-Date: Wed, 25 Feb 2026 20:54:16 +0000
-Message-ID: <491093.c3962008874@nixpkgs.nixlore.dev>
-In-Reply-To: <491093@nixpkgs.nixlore.dev>
-References: <491093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-02-03 -> 0-unstable-2026-03-04
+Date: Thu, 26 Feb 2026 00:24:30 +0000
+Message-ID: <491333.r3857683918@nixpkgs.nixlore.dev>
+In-Reply-To: <491333@nixpkgs.nixlore.dev>
+References: <491333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491093#issuecomment-3962008874
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491333#pullrequestreview-3857683918
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, that sounds complicated, would that entail changing the Makefile to look in to a packaged version of that library? I’m not at all familiar with C++ development.
+Approved.
 
-Maybe there's a cmake flag you can set? Otherwise it would probably require a patch.
+Reviewed-by: otavio <otavio@users.noreply.github.com>
