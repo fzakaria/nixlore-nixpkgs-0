@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Haennetz" <Haennetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: breakfix for cgo flag issue in 25.11-release
-Date: Thu, 26 Feb 2026 09:11:08 +0000
-Message-ID: <493362.c3965189325@nixpkgs.nixlore.dev>
-In-Reply-To: <493362@nixpkgs.nixlore.dev>
-References: <493362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.8.7 -> 2.8.8
+Date: Thu, 26 Feb 2026 09:27:45 +0000
+Message-ID: <493511.c3965303059@nixpkgs.nixlore.dev>
+In-Reply-To: <493511@nixpkgs.nixlore.dev>
+References: <493511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493362#issuecomment-3965189325
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493511#issuecomment-3965303059
+X-GitHub-Login: Haennetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/494296
+@NixOS/nixpkgs-merge-bot merge
