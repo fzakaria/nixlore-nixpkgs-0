@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] radicle-httpd: 0.23.0 -> 0.24.0
-Date: Thu, 26 Feb 2026 18:14:03 +0000
-Message-ID: <494435.merged.1772129643@nixpkgs.nixlore.dev>
-In-Reply-To: <494435@nixpkgs.nixlore.dev>
-References: <494435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.2 -> 0.15.3
+Date: Thu, 26 Feb 2026 18:14:24 +0000
+Message-ID: <494395.r3862766567@nixpkgs.nixlore.dev>
+In-Reply-To: <494395@nixpkgs.nixlore.dev>
+References: <494395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494435
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494395#pullrequestreview-3862766567
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8c13b5b3bfa5676328c7e9ab9882ed47ddbc3cb4.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
