@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python314Packages.guidata
-Date: Thu, 26 Feb 2026 16:23:40 +0000
-Message-ID: <493550.c3967687995@nixpkgs.nixlore.dev>
-In-Reply-To: <493550@nixpkgs.nixlore.dev>
-References: <493550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grayjay: 16 -> 17
+Date: Thu, 26 Feb 2026 19:09:26 +0000
+Message-ID: <493552.r3863042408@nixpkgs.nixlore.dev>
+In-Reply-To: <493552@nixpkgs.nixlore.dev>
+References: <493552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493550#issuecomment-3967687995
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493552#pullrequestreview-3863042408
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue can be fixed with:
+Approved.
 
-- https://github.com/NixOS/nixpkgs/pull/494421
-
-Your review is welcome.
+Reviewed-by: samfundev <samfundev@users.noreply.github.com>
