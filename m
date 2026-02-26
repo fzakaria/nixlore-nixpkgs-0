@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 3.6.2 -> 3.7.0
-Date: Thu, 26 Feb 2026 10:08:11 +0000
-Message-ID: <494231.merged.1772100491@nixpkgs.nixlore.dev>
-In-Reply-To: <494231@nixpkgs.nixlore.dev>
-References: <494231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linux_zen: 6.18.9 -> 6.18.13
+Date: Thu, 26 Feb 2026 10:13:10 +0000
+Message-ID: <494313.merged.1772100790@nixpkgs.nixlore.dev>
+In-Reply-To: <494313@nixpkgs.nixlore.dev>
+References: <494313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494231
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494313
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c97aa3f2ba6e1913dd794917564df0fb11a20a05.
+Merged into release-25.11 as b7ab35426966d3a57a48d3d09608bb9fca15fdd2.
