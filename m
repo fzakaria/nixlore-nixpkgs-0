@@ -1,34 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: 1.5.5 -> 1.5.6
-Date: Thu, 26 Feb 2026 16:13:36 +0000
-Message-ID: <494412.r3862021918@nixpkgs.nixlore.dev>
-In-Reply-To: <494412@nixpkgs.nixlore.dev>
-References: <494412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.svgdigitizer: 0.14.1 -> 0.14.2
+Date: Thu, 26 Feb 2026 16:15:43 +0000
+Message-ID: <494248.merged.1772122543@nixpkgs.nixlore.dev>
+In-Reply-To: <494248@nixpkgs.nixlore.dev>
+References: <494248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494412#pullrequestreview-3862021918
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494248
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Test passes locally 🤔
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494412 --additional-package bazarr.tests`
-Commit: `7a14f3bea8ce941043a9237e1ccca5fe8183316e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bazarr
-- bazarr.tests.smoke-test
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Merged into master as 5a4de535e79f79ede2f2a15af67024b4c94441de.
