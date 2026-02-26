@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmlgui: migrate to by-name
-Date: Thu, 26 Feb 2026 04:57:21 +0000
-Message-ID: <492532.r3858455728@nixpkgs.nixlore.dev>
-In-Reply-To: <492532@nixpkgs.nixlore.dev>
-References: <492532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: 0.27.1 -> 0.28.0
+Date: Thu, 26 Feb 2026 06:29:25 +0000
+Message-ID: <492298.c3964404593@nixpkgs.nixlore.dev>
+In-Reply-To: <492298@nixpkgs.nixlore.dev>
+References: <492298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492532#pullrequestreview-3858455728
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492298#issuecomment-3964404593
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@OPNA2608 You're the one who has the arm device, sorry :(
