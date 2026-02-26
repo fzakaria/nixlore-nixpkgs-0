@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg/cross/enable build packages
-Date: Thu, 26 Feb 2026 19:38:01 +0000
-Message-ID: <486364.r3863163712@nixpkgs.nixlore.dev>
-In-Reply-To: <486364@nixpkgs.nixlore.dev>
-References: <486364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
+Date: Thu, 26 Feb 2026 19:40:37 +0000
+Message-ID: <486143.merged.1772134837@nixpkgs.nixlore.dev>
+In-Reply-To: <486143@nixpkgs.nixlore.dev>
+References: <486143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364#pullrequestreview-3863163712
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into master as b1420745ddcedbee080f2051811e535a5af67b46.
