@@ -1,66 +1,78 @@
 From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.supabase-auth: init at 2.28.0
-Date: Thu, 26 Feb 2026 23:14:51 +0000
-Message-ID: <494511.patch.b7e27aa8844c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.storage3: 0.12.2 -> 2.28.0
+Date: Thu, 26 Feb 2026 23:14:52 +0000
+Message-ID: <494511.patch.b205372699b8@nixpkgs.nixlore.dev>
 In-Reply-To: <494511@nixpkgs.nixlore.dev>
 References: <494511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/b7e27aa8844c6e613c9ffbd61dfcf53b781bd9d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/b205372699b80c62ed6545fe1367bea52a917887
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/supabase-auth/default.nix  | 66 +++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/supabase-auth/default.nix
+ .../python-modules/storage3/default.nix       | 55 ++++++++++++++-----
+ 1 file changed, 40 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/supabase-auth/default.nix b/pkgs/development/python-modules/supabase-auth/default.nix
-new file mode 100644
-index 000000000000..013e4711eecb
---- /dev/null
-+++ b/pkgs/development/python-modules/supabase-auth/default.nix
-@@ -0,0 +1,66 @@
-+{
+diff --git a/pkgs/development/python-modules/storage3/default.nix b/pkgs/development/python-modules/storage3/default.nix
+index c5d0dc277fd6..caf58fab05d3 100644
+--- a/pkgs/development/python-modules/storage3/default.nix
++++ b/pkgs/development/python-modules/storage3/default.nix
+@@ -1,43 +1,68 @@
+ {
+-  lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
+-  python-dateutil,
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
 +  uv-build,
-+  httpx,
+   httpx,
+-  h2,
 +  pydantic,
-+  pyjwt,
-+  pytestCheckHook,
-+  faker,
-+  respx,
-+  pytest-mock,
++  yarl,
++  pyiceberg,
+   deprecation,
 +  pytest-asyncio,
-+}:
-+buildPythonPackage rec {
-+  pname = "supabase-auth";
++  pytest-cov-stub,
++  python-dotenv,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "storage3";
+-  version = "0.12.2";
 +  version = "2.28.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "supabase";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "supabase";
+-    repo = "storage-py";
 +    repo = "supabase-py";
-+    tag = "v${version}";
+     tag = "v${version}";
+-    hash = "sha256-ACilbwSCNEsXyr2lUTkhOgfw/SiTnwj+rA07tnuFy5A=";
 +    hash = "sha256-nK+IZRrKjNy84EC8krBvAZll5E0+jV3bLJh8qIVRElI=";
-+  };
-+
-+  sourceRoot = "${src.name}/src/auth";
+   };
+ 
++  sourceRoot = "${src.name}/src/storage";
 +
 +  build-system = [ uv-build ];
 +
-+  dependencies = [
-+    httpx
+   dependencies = [
+-    python-dateutil
+     httpx
+-    h2
 +    pydantic
-+    pyjwt
++    yarl
++    pyiceberg
+     deprecation
+-  ];
 +  ]
-+  ++ httpx.optional-dependencies.http2
-+  ++ pyjwt.optional-dependencies.crypto;
-+
++  ++ httpx.optional-dependencies.http2;
+ 
+-  build-system = [ poetry-core ];
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
 +      --replace-fail 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
@@ -68,24 +80,27 @@ index 000000000000..013e4711eecb
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    faker
-+    respx
-+    pytest-mock
 +    pytest-asyncio
++    pytest-cov-stub
++    python-dotenv
 +  ];
-+
+ 
+   pythonImportsCheck = [ "storage3" ];
+ 
+-  # tests fail due to mock server not starting
 +  disabledTestPaths = [
 +    "tests/_sync/"
 +    "tests/_async/"
 +  ];
-+
-+  pythonImportsCheck = [ "supabase_auth" ];
-+
-+  meta = {
-+    description = "Client library for Supabase Auth";
-+    homepage = "https://github.com/supabase/supabase-py/";
+ 
+   meta = {
+-    homepage = "https://github.com/supabase/storage-py";
+-    license = lib.licenses.mit;
+-    description = "Supabase Storage client for Python.";
++    description = "Client library for Supabase Functions";
++    homepage = "https://github.com/supabase/supabase-py";
 +    changelog = "https://github.com/supabase/supabase-py/blob/v${src.tag}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ siegema ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ macbucheron ];
-+  };
-+}
+   };
+ }
