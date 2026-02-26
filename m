@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Connection to the local host terminated.
-Date: Thu, 26 Feb 2026 22:11:14 +0000
-Message-ID: <493934.c3969529697@nixpkgs.nixlore.dev>
-In-Reply-To: <493934@nixpkgs.nixlore.dev>
-References: <493934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-kusto-data: 6.0.1 -> 6.0.2
+Date: Thu, 26 Feb 2026 22:27:08 +0000
+Message-ID: <493851.merged.1772144828@nixpkgs.nixlore.dev>
+In-Reply-To: <493851@nixpkgs.nixlore.dev>
+References: <493851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3969529697
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493851
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am so sorry I was debugging this on a 258.3 machine. I can indeed reproduce this on 259. Argh!
+Merged into master as 5044a0a34bbe5ad027a03a222576192bd743ead3.
