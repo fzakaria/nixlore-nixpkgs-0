@@ -1,17 +1,20 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Mon, 23 Feb 2026 12:43:08 +0000
-Message-ID: <452306.c3944549806@nixpkgs.nixlore.dev>
-In-Reply-To: <452306@nixpkgs.nixlore.dev>
-References: <452306@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 11:18:40 +0000
+Message-ID: <452306.rc2858448595@nixpkgs.nixlore.dev>
+In-Reply-To: <452306.patch.324f837bf1a8@nixpkgs.nixlore.dev>
+References: <452306@nixpkgs.nixlore.dev> <452306.patch.324f837bf1a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#issuecomment-3944549806
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#discussion_r2858448595
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works for me too now
+> diff --git a/pkgs/development/compilers/llvm/common/flang-rt/default.nix b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
 
-Great. Let's see if someone could help with merging.
+[nit]
+```suggestion
+    if stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion minDarwinVersion then
+```
