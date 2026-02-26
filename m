@@ -1,47 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rancher: 2.13.2 -> 2.13.3
-Date: Thu, 26 Feb 2026 02:47:09 +0000
-Message-ID: <494219.patch.2f1bffa3bf36@nixpkgs.nixlore.dev>
-In-Reply-To: <494219@nixpkgs.nixlore.dev>
-References: <494219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xmlbird: migrate to by-name, modernize derivation
+Date: Thu, 26 Feb 2026 02:48:24 +0000
+Message-ID: <494220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494219/commits/2f1bffa3bf360a949b005615aae7ccc85424c547
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494220
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rancher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request reorganizes and modernizes the packaging of the `xmlbird` library. The package definition has been moved to a new location and updated to follow current best practices, including improvements to the build environment and source fetching.
 
-diff --git a/pkgs/by-name/ra/rancher/package.nix b/pkgs/by-name/ra/rancher/package.nix
-index 7993c5e89e02..372887580537 100644
---- a/pkgs/by-name/ra/rancher/package.nix
-+++ b/pkgs/by-name/ra/rancher/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "rancher";
--  version = "2.13.2";
-+  version = "2.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5nGUxdhMhhwDaVRwURis3FElMonwoe8h6M09EDwf+Bc=";
-+    hash = "sha256-/bax1qW79DelgeOpp6PuQ7jNsB/Z82T7vxmlO5DmxtQ=";
-   };
- 
-   env.CGO_ENABLED = 0;
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     "-static"
-   ];
- 
--  vendorHash = "sha256-CQkM7zC5RPCguGp6dxBSjnDkWe11hp5v6QwZ6kRAXQE=";
-+  vendorHash = "sha256-9PpU28Uy/cQgQZT2MSA/kNh2+PFSDcGxkSWpBHUpKCg=";
- 
-   postInstall = ''
-     mv $out/bin/cli $out/bin/rancher
+**Package relocation and modernization:**
+
+* Moved the `xmlbird` package from `pkgs/tools/misc/birdfont/xmlbird.nix` to `pkgs/by-name/xm/xmlbird/package.nix` to align with the new package organization scheme.
+* Updated the package definition to use `gccStdenv` (now aliased as `stdenv` within the file) and modernized the use of `mkDerivation` to accept an attribute set argument (`finalAttrs`).
+* Updated the source URL and hash attribute from `sha256` to `hash` for consistency with current Nixpkgs conventions, and used the `finalAttrs.version` variable for better maintainability.
+
+**Top-level package reference update:**
+
+* Removed the old reference to `xmlbird` in `all-packages.nix` to reflect the new package location and prevent duplicate or outdated definitions.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494220
+base-commit: 611fb32a13d208066217a56267331013501f9f09
