@@ -1,79 +1,28 @@
-From: "Florian RICHER" <florian.richer@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] husky: 8.0.3 -> 9.1.7
-Date: Thu, 26 Feb 2026 15:07:10 +0000
-Message-ID: <494397.patch.99c1c4b80854@nixpkgs.nixlore.dev>
-In-Reply-To: <494397@nixpkgs.nixlore.dev>
-References: <494397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volt: 1.5.0 -> 1.5.1
+Date: Thu, 26 Feb 2026 15:07:44 +0000
+Message-ID: <494297.c3967223570@nixpkgs.nixlore.dev>
+In-Reply-To: <494297@nixpkgs.nixlore.dev>
+References: <494297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494397/commits/99c1c4b80854b21bdca66d36b5492219755fadf2
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494297#issuecomment-3967223570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/husky/package.nix | 37 ++++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 8 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/hu/husky/package.nix b/pkgs/by-name/hu/husky/package.nix
-index e97d02d42084..24fe9383b68a 100644
---- a/pkgs/by-name/hu/husky/package.nix
-+++ b/pkgs/by-name/hu/husky/package.nix
-@@ -2,27 +2,48 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+
-+  nix-update-script,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "husky";
--  version = "8.0.3";
-+  version = "9.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "typicode";
-     repo = "husky";
--    rev = "v${version}";
--    hash = "sha256-KoF2+vikgFyCGjfKeaqkC720UVMuvCIn9ApDPKbudsA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rjj6kG0f9dbwc3MOS3sXBp1tNOfbOgWAQzm7MbImMk8=";
-   };
- 
--  npmDepsHash = "sha256-u1dndTKvInobva+71yI2vPiwrW9vqzAJ2sDAqT9YJsg=";
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    install -Dm755 bin.js husky -t $out/lib/node_modules/husky
-+    install -Dm644 index.js -t $out/lib/node_modules/husky
-+    ln -s ../lib/node_modules/husky/bin.js $out/bin/husky
-+
-+    runHook postInstall
-+  '';
-+
-+  # The project is dependency free
-+  dontNpmBuild = true;
-+  forceEmptyCache = true;
-+  npmDepsHash = "sha256-68/85gX0/9wZNOTpiy3AHqTW6FU9RoaeCKf8IQPOqys=";
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Git hooks made easy";
-     mainProgram = "husky";
-     homepage = "https://github.com/typicode/husky";
--    changelog = "https://github.com/typicode/husky/releases/tag/v${version}";
-+    changelog = "https://github.com/typicode/husky/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      iamanaws
-+      mrdev023
-+    ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
