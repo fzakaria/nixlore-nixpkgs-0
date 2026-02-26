@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synergy: fix missing include to <cstdint>
-Date: Thu, 26 Feb 2026 16:49:00 +0000
-Message-ID: <487730.c3967839961@nixpkgs.nixlore.dev>
-In-Reply-To: <487730@nixpkgs.nixlore.dev>
-References: <487730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost177: add patch to fix a typo
+Date: Thu, 26 Feb 2026 21:49:32 +0000
+Message-ID: <487785.closed.1772142572@nixpkgs.nixlore.dev>
+In-Reply-To: <487785@nixpkgs.nixlore.dev>
+References: <487785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487730#issuecomment-3967839961
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487785
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6471
+Closed without merging.
