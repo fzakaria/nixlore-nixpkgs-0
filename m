@@ -1,27 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crosspatch: init at 1.1.5
-Date: Thu, 26 Feb 2026 19:43:37 +0000
-Message-ID: <494465.rc2860970327@nixpkgs.nixlore.dev>
-In-Reply-To: <494465.patch.f050240f8f65@nixpkgs.nixlore.dev>
-References: <494465@nixpkgs.nixlore.dev> <494465.patch.f050240f8f65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.16.0 -> 1.16.2
+Date: Thu, 26 Feb 2026 19:44:01 +0000
+Message-ID: <494303.c3968813502@nixpkgs.nixlore.dev>
+In-Reply-To: <494303@nixpkgs.nixlore.dev>
+References: <494303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494465#discussion_r2860970327
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494303#issuecomment-3968813502
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crosspatch/package.nix b/pkgs/by-name/cr/crosspatch/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  desktopItem = makeDesktopItem {
-> +    inherit name;
-> +    desktopName = "CrossPatch";
-> +    exec = lib.getExe crosspatch;
-> +  };
-> +in
-> +symlinkJoin {
-
-can we used the standard builder (stdenv.mkDerivation) ?
+@fpletz thank you for prompt review !
