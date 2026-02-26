@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python313Packages.picosvg: disable failing tests"
-Date: Thu, 26 Feb 2026 00:03:01 +0000
-Message-ID: <493869.r3857623730@nixpkgs.nixlore.dev>
-In-Reply-To: <493869@nixpkgs.nixlore.dev>
-References: <493869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskell.packages.ghc914: fix build of dependencies of cabal2nix
+Date: Thu, 26 Feb 2026 00:09:05 +0000
+Message-ID: <493994.r3857643187@nixpkgs.nixlore.dev>
+In-Reply-To: <493994@nixpkgs.nixlore.dev>
+References: <493994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493869#pullrequestreview-3857623730
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493994#pullrequestreview-3857643187
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: 9999years <9999years@users.noreply.github.com>
