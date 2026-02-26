@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/67] rmfakecloud: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 01:46:31 +0000
-Message-ID: <494210.patch.8646f7f162c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/67] rquickshare: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 01:46:32 +0000
+Message-ID: <494210.patch.48d19f7058ea@nixpkgs.nixlore.dev>
 In-Reply-To: <494210@nixpkgs.nixlore.dev>
 References: <494210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494210/commits/8646f7f162c80fdbd5074ea010db48e143e92d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494210/commits/48d19f7058ea085da3c76bfadd67fce6e9acf279
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rm/rmfakecloud/package.nix | 4 ++--
+ pkgs/by-name/rq/rquickshare/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
-index 30f2153b2ed9..627640ac1fb2 100644
---- a/pkgs/by-name/rm/rmfakecloud/package.nix
-+++ b/pkgs/by-name/rm/rmfakecloud/package.nix
-@@ -34,8 +34,8 @@ buildGoModule rec {
-     sourceRoot = "${src.name}/ui";
-     pnpmLock = "${src}/ui/pnpm-lock.yaml";
+diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+index b64182d66359..0efad9ae980c 100644
+--- a/pkgs/by-name/rq/rquickshare/package.nix
++++ b/pkgs/by-name/rq/rquickshare/package.nix
+@@ -50,8 +50,8 @@ rustPlatform.buildRustPackage rec {
+       ;
      pnpm = pnpm_9;
+     postPatch = "cd ${pnpmRoot}";
 -    fetcherVersion = 1;
--    hash = "sha256-uywmHN9HWKi0CaqTg9uEio2XCu6ap9v2xtbodW/6b4Q=";
+-    hash = "sha256-VbdMaIEL1e+0U+ny4qbk1Mmkuc3cahKakKKYowCBK5Q=";
 +    fetcherVersion = 3;
-+    hash = "sha256-YhcPR7aObZiV0FibcogjrOGNo2+syUuusaW+yx1HRv8=";
++    hash = "sha256-ESm7YVVbsfjpgYeNf3aVhJawpWhbeNdo0u7cBzLmEMw=";
    };
-   preBuild = lib.optionals enableWebui ''
-     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
+ 
+   cargoRoot = "app/main/src-tauri";
