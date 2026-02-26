@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfyaml: 0.9.4 -> 0.9.5
-Date: Thu, 26 Feb 2026 18:06:32 +0000
-Message-ID: <494370.c3968300200@nixpkgs.nixlore.dev>
-In-Reply-To: <494370@nixpkgs.nixlore.dev>
-References: <494370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.90.0 -> 8.0.0
+Date: Thu, 26 Feb 2026 18:08:36 +0000
+Message-ID: <494253.rc2860562384@nixpkgs.nixlore.dev>
+In-Reply-To: <494253.rc2860538556@nixpkgs.nixlore.dev>
+References: <494253@nixpkgs.nixlore.dev> <494253.rc2860538556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494370#issuecomment-3968300200
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494253#discussion_r2860562384
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilkecan wants to merge this PR.
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -163,15 +163,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      fetcherVersion = 1;
+>      hash =
+>        if withAppleEmojis then
+> -        "sha256-sXDAAbrRFgOT+wRZqHAjEudmcUdBEbpkPWJpiB+MqDw="
+> +        "sha256-XNXUKAZPBFtqLe3rvS8KwzefkyDT2vBIkmzQSMPbPyY="
+>        else
+> -        "sha256-uEXm4lFTJ7U9I/I1UiETy1fIHzAPP7tr9SsPQ5lWsFw=";
+> +        "sha256-vMdflxD6DTznu9NVDYMEBGCrSWa6hIxpY+OkQu6JKnE=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ilkecan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ilkecan is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+I could give updating the fetcher version a shot as there have been some issues with the hashes changing per system on older versions.
