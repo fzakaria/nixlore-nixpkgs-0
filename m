@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-psycopg2: 2.9.21.20260724 -> 2.9.21.20261204
-Date: Thu, 26 Feb 2026 10:26:32 +0000
-Message-ID: <494317.patch.c299476ba174@nixpkgs.nixlore.dev>
-In-Reply-To: <494317@nixpkgs.nixlore.dev>
-References: <494317@nixpkgs.nixlore.dev>
+Subject: MLflow Use of Default Password Authentication Bypass Vulnerability
+Date: Thu, 26 Feb 2026 10:30:19 +0000
+Message-ID: <494318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494317/commits/c299476ba1749fbd180fc76c844b0bf416766784
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494318
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-psycopg2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-2635](https://nvd.nist.gov/vuln/detail/CVE-2026-2635)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0314)
+- affected package maintainers: cc @tbenst
 
-diff --git a/pkgs/development/python-modules/types-psycopg2/default.nix b/pkgs/development/python-modules/types-psycopg2/default.nix
-index 0b5c0640f26d..844d2a0ba456 100644
---- a/pkgs/development/python-modules/types-psycopg2/default.nix
-+++ b/pkgs/development/python-modules/types-psycopg2/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-psycopg2";
--  version = "2.9.21.20260724";
-+  version = "2.9.21.20261204";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_psycopg2";
-     inherit version;
--    hash = "sha256-2zEDHDfegjorIceHy4SDIXT92iqZqLGvZIIG8ZzDL4w=";
-+    hash = "sha256-MR/AYzlNmIU51hSbCuQxyjb1g87tAK7AwZemu3sJP+I=";
-   };
- 
-   build-system = [ setuptools ];
+## Description
+
+MLflow Use of Default Password Authentication Bypass Vulnerability. This vulnerability allows remote attackers to bypass authentication on affected installations of MLflow. Authentication is not required to exploit this vulnerability.
+
+The specific flaw exists within the basic_auth.ini file. The file contains hard-coded default credentials. An attacker can leverage this vulnerability to bypass authentication and execute arbitrary code in the context of the administrator. Was ZDI-CAN-28256.
+
+Affected packages
+- `mlflow-server` (3.3.1@nixos-25.11, 3.3.1@nixos-unstable)
+- `pkgsRocm.mlflow-server` (3.3.1@nixos-25.11, 3.3.1@nixos-unstable)
+- `python312Packages.mlflow` (3.3.1@nixos-25.11)
+- `python313Packages.mlflow` (3.3.1@nixos-25.11, 3.3.1@nixos-unstable)
+- `python314Packages.mlflow` (3.3.1@nixos-unstable)
+- `pkgsRocm.python3Packages.mlflow` (3.3.1@nixos-25.11, 3.3.1@nixos-unstable)
+
+## Additional comment
+```
+Upstream PR: https://github.com/mlflow/mlflow/pull/19260
+ZDI advisory: https://www.zerodayinitiative.com/advisories/ZDI-26-111/
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/494318
