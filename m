@@ -1,32 +1,21 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmctl: 10.11.11 -> 10.11.12
-Date: Thu, 26 Feb 2026 22:10:23 +0000
-Message-ID: <493556.c3969525568@nixpkgs.nixlore.dev>
-In-Reply-To: <493556@nixpkgs.nixlore.dev>
-References: <493556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxp: 1.56.0 -> 1.64.0
+Date: Thu, 26 Feb 2026 22:13:24 +0000
+Message-ID: <493668.r3863823559@nixpkgs.nixlore.dev>
+In-Reply-To: <493668@nixpkgs.nixlore.dev>
+References: <493668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493556#issuecomment-3969525568
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493668#pullrequestreview-3863823559
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 493556`
-Commit: `9fc101f6ed1ee364830c586f857e736274d44ebb`
+Diff looks good and briefly tested.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mattermost
-- mmctl
-- nixpkgs-manual
-
-/nix/store/47s86avg2w7waghi3flikff95z5r6d3b-vm-test-run-mattermost
-/nix/store/cr280k60i7kkxkva6qk3vk47nkqjid3a-mattermost-10.11.12
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
