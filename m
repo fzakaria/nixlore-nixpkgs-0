@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Thu, 26 Feb 2026 13:48:25 +0000
-Message-ID: <490985.rc2859147845@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 13:50:11 +0000
+Message-ID: <490985.rc2859158380@nixpkgs.nixlore.dev>
 In-Reply-To: <490985.patch.716e8be9571e@nixpkgs.nixlore.dev>
 References: <490985@nixpkgs.nixlore.dev> <490985.patch.716e8be9571e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2859147845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2859158380
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
 > @@ -1,168 +1,540 @@
 > [...]
-> -        Static configuration for Traefik.
-> -      '';
-> -      type = format.type;
-> -      default = {
-> -        entryPoints.http.address = ":80";
-> +          ::: {.note}
-> +          Using this option has precedence over {option}`services.traefik.static.settings`.
-> +          :::
+> +                filter (attr: cfg.dynamic.${attr} != opt.dynamic.${attr}.default) [
+> +                  "files"
+> +                  "dir"
+> +                  "file"
+> +                  "settings" # TODO: Drop in 26.11.
+> +                ]
+> +              )
+> +            }
 
-This note should be removed, as an assertion prevents both from being used. You can copy the note from dynamic.file instead.
+I did ensure that this works in a repl, but it would be nice to make sure this assertion triggers properly with the nixos test, too.
