@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-manager-tui: 1.2.2 -> 1.2.4
-Date: Thu, 26 Feb 2026 08:50:56 +0000
-Message-ID: <494230.c3965072062@nixpkgs.nixlore.dev>
-In-Reply-To: <494230@nixpkgs.nixlore.dev>
-References: <494230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone-ui: 3.4.2 -> 3.4.3
+Date: Thu, 26 Feb 2026 08:50:58 +0000
+Message-ID: <494259.c3965072175@nixpkgs.nixlore.dev>
+In-Reply-To: <494259@nixpkgs.nixlore.dev>
+References: <494259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494230#issuecomment-3965072062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494259#issuecomment-3965072175
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VuiMuich wants to merge this PR.
+@genga898 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: VuiMuich is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: VuiMuich is a maintainer of all touched packages.
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
