@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.4
-Date: Thu, 26 Feb 2026 14:27:48 +0000
-Message-ID: <490694.c3966988775@nixpkgs.nixlore.dev>
-In-Reply-To: <490694@nixpkgs.nixlore.dev>
-References: <490694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiotools: init at 2.2.3
+Date: Thu, 26 Feb 2026 16:07:03 +0000
+Message-ID: <490797.merged.1772122023@nixpkgs.nixlore.dev>
+In-Reply-To: <490797@nixpkgs.nixlore.dev>
+References: <490797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490694#issuecomment-3966988775
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490797
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 25.11 is still impacted by the security issues, can we backport the upgrades without introducing a breaking change?
+Merged into master as a1d16b61a5723b598ccaa989f674153d12d56adf.
