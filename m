@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ImageMagick Has Heap Out-of-Bounds Read in DCM Decoder (ReadDCMImage)
-Date: Thu, 26 Feb 2026 15:55:21 +0000
-Message-ID: <494333.closed.1772121321@nixpkgs.nixlore.dev>
-In-Reply-To: <494333@nixpkgs.nixlore.dev>
-References: <494333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgpkg: 0.47.0 -> 0.47.2
+Date: Thu, 26 Feb 2026 15:57:22 +0000
+Message-ID: <494415.c3967529056@nixpkgs.nixlore.dev>
+In-Reply-To: <494415@nixpkgs.nixlore.dev>
+References: <494415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494333
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494415#issuecomment-3967529056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@BenChand wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: BenChand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: BenChand is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
