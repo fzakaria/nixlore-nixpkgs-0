@@ -1,39 +1,19 @@
 From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filezilla: 3.69.5 -> 3.69.6, libfilezilla: 0.52.0 -> 0.54.1
-Date: Thu, 26 Feb 2026 15:59:14 +0000
-Message-ID: <490522.c3967540810@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 15:59:15 +0000
+Message-ID: <490522.r3861930131@nixpkgs.nixlore.dev>
 In-Reply-To: <490522@nixpkgs.nixlore.dev>
 References: <490522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490522#issuecomment-3967540810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490522#pullrequestreview-3861930131
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 490522`
-Commit: [`c028b599551c840aaf6a202fbaa196e442c2b84c`](https://github.com/NixOS/nixpkgs/commit/c028b599551c840aaf6a202fbaa196e442c2b84c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c028b599551c840aaf6a202fbaa196e442c2b84c..pull/490522/head))
-Merge: [`15a8e3ac7e9993a4a2efae7c281df85bb9b3ac97`](https://github.com/NixOS/nixpkgs/commit/15a8e3ac7e9993a4a2efae7c281df85bb9b3ac97)
-
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/22449642463
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- filezilla
-- libfilezilla
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- filezilla
-- libfilezilla
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
