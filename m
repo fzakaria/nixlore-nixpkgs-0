@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: synergy: 1.14.6.19-stable -> 1.20.0
-Date: Thu, 26 Feb 2026 16:49:01 +0000
-Message-ID: <486784.c3967840037@nixpkgs.nixlore.dev>
-In-Reply-To: <486784@nixpkgs.nixlore.dev>
-References: <486784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
+Date: Thu, 26 Feb 2026 20:19:58 +0000
+Message-ID: <486997.rc2861110600@nixpkgs.nixlore.dev>
+In-Reply-To: <486997.rc2855565384@nixpkgs.nixlore.dev>
+References: <486997@nixpkgs.nixlore.dev> <486997.rc2855565384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486784#issuecomment-3967840037
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#discussion_r2861110600
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12476,18 +12476,15 @@ with pkgs;
+>  
+>    wibo = pkgsi686Linux.callPackage ../applications/emulators/wibo { };
+>  
+> -  winePackagesFor = wineBuild: callPackage ./wine-packages.nix { inherit wineBuild; };
+> +  winePackages = callPackage ./wine-packages.nix { };
+> +  winePackages_stable = winePackages.stable;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6471
+> (See also `llvmPackages_*` putting different versions together at the top level.)
+
+On the other hand, there are no `llvmPackages.*` attrs equivalent to the `llvmPackages_*` attrs, while `winePackages_stable` is equivalent to `winePackages.stable`.
+
+For consistency, I'd probably go for either adding no aliases at all or for adding `winePackages_*` aliases for all `winePackages.*` attrs (maybe excluding the `*Full` ones?). But yeah, matter of taste :)
+(...and a nitpick, of course)
