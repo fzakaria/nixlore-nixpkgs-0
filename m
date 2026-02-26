@@ -1,41 +1,51 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Moodle: moodle: uncontrolled resource consumption in tex formula editor leading to denial of service
-Date: Thu, 26 Feb 2026 11:09:42 +0000
-Message-ID: <494337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.31.0 -> 1.37.1
+Date: Thu, 26 Feb 2026 11:09:51 +0000
+Message-ID: <494326.c3965909968@nixpkgs.nixlore.dev>
+In-Reply-To: <494326@nixpkgs.nixlore.dev>
+References: <494326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494337
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494326#issuecomment-3965909968
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-26047](https://nvd.nist.gov/vuln/detail/CVE-2026-26047)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0325)
-- affected package maintainers: cc @freezeboy
+## `nixpkgs-review` result
 
-## Description
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-A denial-of-service vulnerability was identified in Moodle’s TeX formula editor. When rendering TeX content using mimetex, insufficient execution time limits could allow specially crafted formulas to consume excessive server resources. An authenticated user could abuse this behavior to degrade performance or cause service interruption.
+Command: `nixpkgs-review pr 494326`
+Commit: [`48423e1f15f3e430fa056d3119b0590495f02c1f`](https://github.com/NixOS/nixpkgs/commit/48423e1f15f3e430fa056d3119b0590495f02c1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48423e1f15f3e430fa056d3119b0590495f02c1f..pull/494326/head))
+Merge: [`d0c5059cd6dcdb8e98b87dec3b0f82fc1b8db1fc`](https://github.com/NixOS/nixpkgs/commit/d0c5059cd6dcdb8e98b87dec3b0f82fc1b8db1fc)
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-
-Affected packages
-- `moodle` (5.0.4@nixos-25.11, 5.1.1@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://moodle.org/mod/forum/discuss.php?d=473316#p1896307
-```
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/22439000687
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494337
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
