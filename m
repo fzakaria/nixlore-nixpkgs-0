@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertux: fix build with boost 1.89
-Date: Thu, 26 Feb 2026 10:57:13 +0000
-Message-ID: <494224.merged.1772103433@nixpkgs.nixlore.dev>
-In-Reply-To: <494224@nixpkgs.nixlore.dev>
-References: <494224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qualysclient: 0.0.4.8.3 -> 0.0.4.8.4
+Date: Thu, 26 Feb 2026 10:57:16 +0000
+Message-ID: <494167.r3860137478@nixpkgs.nixlore.dev>
+In-Reply-To: <494167@nixpkgs.nixlore.dev>
+References: <494167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494224
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494167#pullrequestreview-3860137478
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2d8bdabb37bb3723ad2926be20e3920a164beab.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
