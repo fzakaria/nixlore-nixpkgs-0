@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers: drop squalus
-Date: Thu, 26 Feb 2026 20:07:25 +0000
-Message-ID: <494472.merged.1772136445@nixpkgs.nixlore.dev>
-In-Reply-To: <494472@nixpkgs.nixlore.dev>
-References: <494472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.9 -> 1.3.10
+Date: Thu, 26 Feb 2026 20:08:19 +0000
+Message-ID: <494267.c3968939611@nixpkgs.nixlore.dev>
+In-Reply-To: <494267@nixpkgs.nixlore.dev>
+References: <494267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494472
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494267#issuecomment-3968939611
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 201e91055ed5feff87bf445684c47ebac5ddfffb.
+Tested on `aarch64-darwin`.
