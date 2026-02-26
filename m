@@ -1,50 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.15.2 -> 0.15.3
-Date: Thu, 26 Feb 2026 18:13:42 +0000
-Message-ID: <494395.c3968348734@nixpkgs.nixlore.dev>
-In-Reply-To: <494395@nixpkgs.nixlore.dev>
-References: <494395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] radicle-httpd: 0.23.0 -> 0.24.0
+Date: Thu, 26 Feb 2026 18:14:03 +0000
+Message-ID: <494435.merged.1772129643@nixpkgs.nixlore.dev>
+In-Reply-To: <494435@nixpkgs.nixlore.dev>
+References: <494435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494395#issuecomment-3968348734
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494435
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494395 --package ruff.tests --package ruff`
-Commit: `1d4f0fd18c1de6b036ea5d479666f752c83b7c9f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff
-- ruff.tests.nixos-test-driver-busybox
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff
-- ruff.tests.nixos-test-driver-busybox
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ruff
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ruff
+Merged into release-25.11 as 8c13b5b3bfa5676328c7e9ab9882ed47ddbc3cb4.
