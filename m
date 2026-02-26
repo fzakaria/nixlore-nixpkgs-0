@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.18 -> 0.0.19
-Date: Thu, 26 Feb 2026 17:31:20 +0000
-Message-ID: <494388.merged.1772127080@nixpkgs.nixlore.dev>
-In-Reply-To: <494388@nixpkgs.nixlore.dev>
-References: <494388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.guidata: 3.13.4 -> 3.14.2; fix tests
+Date: Thu, 26 Feb 2026 17:31:24 +0000
+Message-ID: <494421.c3968108652@nixpkgs.nixlore.dev>
+In-Reply-To: <494421@nixpkgs.nixlore.dev>
+References: <494421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494388
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494421#issuecomment-3968108652
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9489c21b124356cf2e9369245fc1a52640b346b6.
+> This fixes the build. `gbuild` is broken, but that's an upstream issue: [PlotPyStack/guidata#99](https://github.com/PlotPyStack/guidata/issues/99)
+
+Thanks for the approval. Let's give them a day or two to reply.
