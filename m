@@ -1,43 +1,44 @@
 From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.supabase-functions: init at 2.28.0
-Date: Thu, 26 Feb 2026 23:14:50 +0000
-Message-ID: <494511.patch.7f64a2f923cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.supabase-auth: init at 2.28.0
+Date: Thu, 26 Feb 2026 23:14:51 +0000
+Message-ID: <494511.patch.b7e27aa8844c@nixpkgs.nixlore.dev>
 In-Reply-To: <494511@nixpkgs.nixlore.dev>
 References: <494511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/7f64a2f923cd45eecc9edc81e247696c0e38ce76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511/commits/b7e27aa8844c6e613c9ffbd61dfcf53b781bd9d0
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../supabase-functions/default.nix            | 60 +++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/supabase-functions/default.nix
+ .../python-modules/supabase-auth/default.nix  | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/supabase-auth/default.nix
 
-diff --git a/pkgs/development/python-modules/supabase-functions/default.nix b/pkgs/development/python-modules/supabase-functions/default.nix
+diff --git a/pkgs/development/python-modules/supabase-auth/default.nix b/pkgs/development/python-modules/supabase-auth/default.nix
 new file mode 100644
-index 000000000000..b80b56c3fd65
+index 000000000000..013e4711eecb
 --- /dev/null
-+++ b/pkgs/development/python-modules/supabase-functions/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/supabase-auth/default.nix
+@@ -0,0 +1,66 @@
 +{
++  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  httpx,
-+  lib,
-+  pyjwt,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  strenum,
 +  uv-build,
-+  yarl,
++  httpx,
++  pydantic,
++  pyjwt,
++  pytestCheckHook,
++  faker,
++  respx,
++  pytest-mock,
++  pytest-asyncio,
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "supabase-functions";
++  pname = "supabase-auth";
 +  version = "2.28.0";
 +  pyproject = true;
 +
@@ -48,20 +49,18 @@ index 000000000000..b80b56c3fd65
 +    hash = "sha256-nK+IZRrKjNy84EC8krBvAZll5E0+jV3bLJh8qIVRElI=";
 +  };
 +
-+  sourceRoot = "${src.name}/src/functions";
++  sourceRoot = "${src.name}/src/auth";
 +
 +  build-system = [ uv-build ];
 +
 +  dependencies = [
-+    strenum
-+    yarl
 +    httpx
++    pydantic
++    pyjwt
 +  ]
-+  ++ httpx.optional-dependencies.http2;
++  ++ httpx.optional-dependencies.http2
++  ++ pyjwt.optional-dependencies.crypto;
 +
-+  # Upstream pins `uv_build>=0.8.3,<0.9.0`, but nixpkgs ships `uv-build` 0.9.x.
-+  # Relax the upper bound to accept the 0.9 series, consistent with uv’s documentation examples:
-+  # https://docs.astral.sh/uv/concepts/build-backend/#using-the-uv-build-backend
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
 +      --replace-fail 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
@@ -69,17 +68,24 @@ index 000000000000..b80b56c3fd65
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pyjwt
++    faker
++    respx
++    pytest-mock
 +    pytest-asyncio
 +  ];
 +
-+  pythonImportsCheck = [ "supabase_functions" ];
++  disabledTestPaths = [
++    "tests/_sync/"
++    "tests/_async/"
++  ];
++
++  pythonImportsCheck = [ "supabase_auth" ];
 +
 +  meta = {
-+    description = "Client library for Supabase Functions";
-+    homepage = "https://github.com/supabase/supabase-py";
++    description = "Client library for Supabase Auth";
++    homepage = "https://github.com/supabase/supabase-py/";
 +    changelog = "https://github.com/supabase/supabase-py/blob/v${src.tag}/CHANGELOG.md";
-+    maintainers = with lib.maintainers; [ macbucheron ];
 +    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ macbucheron ];
 +  };
 +}
