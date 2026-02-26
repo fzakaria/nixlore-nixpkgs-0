@@ -1,18 +1,51 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRaspberryPiAarch64: init
-Date: Thu, 26 Feb 2026 19:00:01 +0000
-Message-ID: <493816.c3968588714@nixpkgs.nixlore.dev>
-In-Reply-To: <493816@nixpkgs.nixlore.dev>
-References: <493816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpxsee: 15.10 -> 15.11
+Date: Thu, 26 Feb 2026 19:03:45 +0000
+Message-ID: <493859.c3968606049@nixpkgs.nixlore.dev>
+In-Reply-To: <493859@nixpkgs.nixlore.dev>
+References: <493859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816#issuecomment-3968588714
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493859#issuecomment-3968606049
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Cryolitia per the doc, `rpi_arm64_defconfig` supports [many RPi boards](https://docs.u-boot.org/en/latest/board/broadcom/raspberrypi.html). Knowing that, can't we replace `ubootRaspberryPi3_64bit` and `ubootRaspberryPi4_64bit` with the new `ubootRaspberryPiAarch64`?
-> 
+## `nixpkgs-review` result
 
-I prefer to remove all the rpi uboot, like we're removing all rpi kernel in nixpkgs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 493859`
+Commit: [`5ad249216c75cb0d19e1ed54edd54d79d4bd7579`](https://github.com/NixOS/nixpkgs/commit/5ad249216c75cb0d19e1ed54edd54d79d4bd7579) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ad249216c75cb0d19e1ed54edd54d79d4bd7579..pull/493859/head))
+Merge: [`aaf75097b0a2f3e86456083af62659d70c402d5e`](https://github.com/NixOS/nixpkgs/commit/aaf75097b0a2f3e86456083af62659d70c402d5e)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22456151627
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
