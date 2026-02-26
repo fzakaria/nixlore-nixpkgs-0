@@ -1,31 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf: add hythera as maintainer
-Date: Thu, 26 Feb 2026 19:56:51 +0000
-Message-ID: <494471.patch.e467be56ef7b@nixpkgs.nixlore.dev>
-In-Reply-To: <494471@nixpkgs.nixlore.dev>
-References: <494471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers: drop squalus
+Date: Thu, 26 Feb 2026 19:57:25 +0000
+Message-ID: <494472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494471/commits/e467be56ef7b0fefa329cc6448953095c9ce695a
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2b71655e7b9eea81129fac1b9ec930773d5deee)
----
- pkgs/by-name/li/librewolf-unwrapped/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #485391.
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/package.nix b/pkgs/by-name/li/librewolf-unwrapped/package.nix
-index b84d93e24397..a3826334a130 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/package.nix
-@@ -31,6 +31,7 @@ in
-     maintainers = with lib.maintainers; [
-       dwrege
-       fpletz
-+      hythera
-     ];
-     platforms = lib.platforms.unix;
-     broken = stdenv.buildPlatform.is32bit;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494472
+base-commit: 2950caed4806f741e3793e71638f5de0ba4643f6
