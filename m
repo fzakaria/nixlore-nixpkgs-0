@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 4.6.3 -> 4.6.4
-Date: Thu, 26 Feb 2026 14:02:00 +0000
-Message-ID: <494377.patch.ca8f86d4820f@nixpkgs.nixlore.dev>
-In-Reply-To: <494377@nixpkgs.nixlore.dev>
-References: <494377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
+Date: Thu, 26 Feb 2026 14:02:56 +0000
+Message-ID: <494138.c3966836435@nixpkgs.nixlore.dev>
+In-Reply-To: <494138@nixpkgs.nixlore.dev>
+References: <494138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494377/commits/ca8f86d4820f9e507fdce6d2fe5118924a060132
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138#issuecomment-3966836435
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-3203, CVE-2026-3202 and CVE-2026-3201.
-
-https://www.wireshark.org/security/wnpa-sec-2026-07.html
-https://www.wireshark.org/security/wnpa-sec-2026-06.html
-https://www.wireshark.org/security/wnpa-sec-2026-05.html
----
- pkgs/by-name/wi/wireshark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
-index 5293c378af7e..fe93c80535cd 100644
---- a/pkgs/by-name/wi/wireshark/package.nix
-+++ b/pkgs/by-name/wi/wireshark/package.nix
-@@ -59,7 +59,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wireshark-${if withQt then "qt" else "cli"}";
--  version = "4.6.3";
-+  version = "4.6.4";
- 
-   outputs = [
-     "out"
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "wireshark";
-     owner = "wireshark";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DthYkAW6UYnsDLQf2h3jgJB8RZoasjREWV1NTtZv7PQ=";
-+    hash = "sha256-h254dXxloBC5xQYcpeaLlAj2Ip4eQWHYSPPJLkIwQZw=";
-   };
- 
-   patches = [
+Thanks for opening the PR btw. That helps me a lot while fixing other things ❤️
