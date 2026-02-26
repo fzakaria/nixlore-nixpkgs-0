@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makemkv: unable to install due to upstream server error
-Date: Thu, 26 Feb 2026 12:07:28 +0000
-Message-ID: <494346.c3966207258@nixpkgs.nixlore.dev>
-In-Reply-To: <494346@nixpkgs.nixlore.dev>
-References: <494346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.29.2
+Date: Thu, 26 Feb 2026 12:07:34 +0000
+Message-ID: <494320.c3966207673@nixpkgs.nixlore.dev>
+In-Reply-To: <494320@nixpkgs.nixlore.dev>
+References: <494320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494346#issuecomment-3966207258
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494320#issuecomment-3966207673
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-skip-rebuilding-packages-that-fail-due-to-an-upstream-error/75677/1
+Whoops. Almost merged this PR as I was on the wrong tab :sweat_smile:
