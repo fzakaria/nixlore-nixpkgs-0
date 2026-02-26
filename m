@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] goaway: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Subject: [PATCH 03/15] pgrok: migrate from fetcherVersion = 1 to fetcherVersion = 3
 Date: Thu, 26 Feb 2026 15:19:09 +0000
-Message-ID: <494400.patch.11d503906227@nixpkgs.nixlore.dev>
-In-Reply-To: <494400@nixpkgs.nixlore.dev>
-References: <494400@nixpkgs.nixlore.dev>
+Message-ID: <494401.patch.01f46b08eb79@nixpkgs.nixlore.dev>
+In-Reply-To: <494401@nixpkgs.nixlore.dev>
+References: <494401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494400/commits/11d5039062272478e8bdce33a0425b2d8a88925f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494401/commits/01f46b08eb79040ac4d029058a7314159f98cc71
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goaway/package.nix | 4 ++--
+ pkgs/by-name/pg/pgrok/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/goaway/package.nix b/pkgs/by-name/go/goaway/package.nix
-index edbbd99ac19b..0c2cdd335551 100644
---- a/pkgs/by-name/go/goaway/package.nix
-+++ b/pkgs/by-name/go/goaway/package.nix
-@@ -28,8 +28,8 @@ let
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
-       sourceRoot = "${finalAttrs.src.name}/client";
--      fetcherVersion = 1;
--      hash = "sha256-cJLJMJNDPr73w5IiB1/zIloIdsUhqI+o/JqoKNwNweI=";
-+      fetcherVersion = 3;
-+      hash = "sha256-1YZf32lDwX3e9EC0Uixyo+yDczfU4/ZSlG+jFZwf+38=";
-     };
+diff --git a/pkgs/by-name/pg/pgrok/package.nix b/pkgs/by-name/pg/pgrok/package.nix
+index d432451da45a..c51ce4967215 100644
+--- a/pkgs/by-name/pg/pgrok/package.nix
++++ b/pkgs/by-name/pg/pgrok/package.nix
+@@ -41,8 +41,8 @@ buildGoModule {
+       src
+       ;
+     pnpm = pnpm_9;
+-    fetcherVersion = 1;
+-    hash = "sha256-o6wxO8EGRmhcYggJnfxDkH+nbt+isc8bfHji8Hu9YKg=";
++    fetcherVersion = 3;
++    hash = "sha256-gVwwLTOA8rXsy8xg4uGPJyBdQ8yUqkiul9W5oKw6kGI=";
+   };
  
-     pnpmRoot = "client";
+   vendorHash = "sha256-l/tUO7fevi+zUmUp6CQoVNrzMF7LIzbo2Qsa/ez6LiA=";
