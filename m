@@ -1,29 +1,45 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] supabase-py: 2.27.2 -> 2.28.0
-Date: Thu, 26 Feb 2026 23:40:27 +0000
-Message-ID: <494511.c3969880360@nixpkgs.nixlore.dev>
-In-Reply-To: <494511@nixpkgs.nixlore.dev>
-References: <494511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] coturn: 4.7.0 -> 4.8.0
+Date: Thu, 26 Feb 2026 23:41:00 +0000
+Message-ID: <494514.c3969881958@nixpkgs.nixlore.dev>
+In-Reply-To: <494514@nixpkgs.nixlore.dev>
+References: <494514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494511#issuecomment-3969880360
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494514#issuecomment-3969881958
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 494511` Commit: `f8836c1ace5bfff05ce4522e9153372df228486f`
-> ### `x86_64-linux`
-> ❌ 2 packages failed to build:
-> 
-> 
-> ✅ 20 packages built:
-> 
-> 
-> Error logs: `x86_64-linux`
+## `nixpkgs-review` result for [#494514](https://github.com/NixOS/nixpkgs/pull/494514)
 
-`python3Packages.exegol` is already failing on `master` due to `storage3` runtime dependency checks (missing `pydantic`). This PR updates the Supabase stack and fixes the `storage3` issue, but `exegol` still fails due to a strict `pydantic~=2.11.1` constraint vs nixpkgs `pydantic 2.12.x`. This should be handled in a follow-up PR (update `exegol` and/or relax the constraint).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494514`
+Commit: [`9677af825968e35a237c3105efd0b2b328d76b56`](https://github.com/NixOS/nixpkgs/commit/9677af825968e35a237c3105efd0b2b328d76b56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9677af825968e35a237c3105efd0b2b328d76b56..pull/494514/head))
+Merge: [`fd467745db46e5f82862f705097a9908b2de4411`](https://github.com/NixOS/nixpkgs/commit/fd467745db46e5f82862f705097a9908b2de4411)
+
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/22465883924
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coturn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coturn
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
