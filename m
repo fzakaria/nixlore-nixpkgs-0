@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.publicsuffixlist: 1.0.2.20260220 -> 1.0.2.20260226
-Date: Thu, 26 Feb 2026 08:35:01 +0000
-Message-ID: <494272.c3964993044@nixpkgs.nixlore.dev>
-In-Reply-To: <494272@nixpkgs.nixlore.dev>
-References: <494272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602251 -> 0.1.202602261
+Date: Thu, 26 Feb 2026 08:35:42 +0000
+Message-ID: <494273.c3964996270@nixpkgs.nixlore.dev>
+In-Reply-To: <494273@nixpkgs.nixlore.dev>
+References: <494273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494272#issuecomment-3964993044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494273#issuecomment-3964996270
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,55 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 494272`
-Commit: `1f3447c687fc47b21f50972993d5867088fb8316`
+Command: `nixpkgs-review pr 494273`
+Commit: `d47efcceb36d0630b5c93c15e519ff1b1a6a7dc0`
 
 ---
 ### `x86_64-linux`
 
   :x: 2 packages failed to build:
 
-- parsedmarc
-- parsedmarc.dist
+- prowler
+- prowler.dist
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 8 packages built:
 
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- python314Packages.checkdmarc
-- python314Packages.checkdmarc.dist
-- python314Packages.publicsuffixlist
-- python314Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
-
----
-
-Error logs: `x86_64-linux`
-
-parsedmarc
-<pre>Sourcing unittest-check-hook
-Using unittestCheckPhase
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/b7dl8ibsdvnjblnvaywd1jl6yaaq3ziw-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/tests.py&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-ERROR Failed to validate `build-system` in pyproject.toml: Unknown properties: requires_python</pre>
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
