@@ -1,227 +1,442 @@
-From: "Luna Heyman" <luna@toodeluna.net>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crosspatch: init at 1.1.5
-Date: Thu, 26 Feb 2026 19:41:20 +0000
-Message-ID: <494465.patch.f050240f8f65@nixpkgs.nixlore.dev>
-In-Reply-To: <494465@nixpkgs.nixlore.dev>
-References: <494465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] deno: 2.5.6 -> 2.6.10
+Date: Thu, 26 Feb 2026 19:41:26 +0000
+Message-ID: <494427.c3968798081@nixpkgs.nixlore.dev>
+In-Reply-To: <494427@nixpkgs.nixlore.dev>
+References: <494427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494465/commits/f050240f8f65db7e26ff864a77614149113ac71a
-X-GitHub-Login: luna-the-tuna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494427#issuecomment-3968798081
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crosspatch/dependencies.json | 122 +++++++++++++++++++
- pkgs/by-name/cr/crosspatch/package.nix       |  72 +++++++++++
- 2 files changed, 194 insertions(+)
- create mode 100644 pkgs/by-name/cr/crosspatch/dependencies.json
- create mode 100644 pkgs/by-name/cr/crosspatch/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crosspatch/dependencies.json b/pkgs/by-name/cr/crosspatch/dependencies.json
-new file mode 100644
-index 000000000000..0d003eaf03de
---- /dev/null
-+++ b/pkgs/by-name/cr/crosspatch/dependencies.json
-@@ -0,0 +1,122 @@
-+[
-+  {
-+    "pname": "CUE4Parse",
-+    "version": "1.1.0",
-+    "hash": "sha256-OdcUExbfYsWKEveSjyRcYfKgUWh3dw+BHQlP94z6LDI="
-+  },
-+  {
-+    "pname": "DotNetZip",
-+    "version": "1.16.0",
-+    "hash": "sha256-RlzHkO7DxCvRkr+gpM8Abs34XbovmBTmXfO7LtnE75E="
-+  },
-+  {
-+    "pname": "Infrablack.UE4Config",
-+    "version": "0.7.2.97",
-+    "hash": "sha256-KoaJXzmFsaQxTRmGfDkFW1votjcmdDouYZANXK4kksw="
-+  },
-+  {
-+    "pname": "K4os.Compression.LZ4",
-+    "version": "1.3.6",
-+    "hash": "sha256-Vo2ofh0MNkxcvJZUkNPqft/IoA1QcU/awItB2i17rfs="
-+  },
-+  {
-+    "pname": "K4os.Compression.LZ4.Streams",
-+    "version": "1.3.6",
-+    "hash": "sha256-rnIDo/2WIlA7enlNxXMKyMjRu+VQPHtuCMqK3w1zQf4="
-+  },
-+  {
-+    "pname": "K4os.Hash.xxHash",
-+    "version": "1.0.8",
-+    "hash": "sha256-ILTWT8NFB7itGpDloJh65B5ZuWHrN2dOUQdm8gNy4W8="
-+  },
-+  {
-+    "pname": "LZMA-SDK",
-+    "version": "22.1.1",
-+    "hash": "sha256-PI79dMSrLSmoJzQLSFxgfhDqdkyNvdlzFhxWbdrMKXs="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "3.1.0",
-+    "hash": "sha256-cnygditsEaU86bnYtIthNMymAHqaT/sf9Gjykhzqgb0="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "3.1.1",
-+    "hash": "sha256-ByV7aEFjGR4L4Tudg4KaJ96lnzr7RhOxzWGE0p5XFRY="
-+  },
-+  {
-+    "pname": "Microsoft.Win32.SystemEvents",
-+    "version": "4.7.0",
-+    "hash": "sha256-GHxnD1Plb32GJWVWSv0Y51Kgtlb+cdKgOYVBYZSgVF4="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.3",
-+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
-+  },
-+  {
-+    "pname": "Serilog",
-+    "version": "3.1.1",
-+    "hash": "sha256-L263y8jkn7dNFD2jAUK6mgvyRTqFe39i1tRhVZsNZTI="
-+  },
-+  {
-+    "pname": "Serilog.Sinks.Console",
-+    "version": "5.0.0",
-+    "hash": "sha256-UOVlegJLhs0vK1ml2DZCjFE5roDRZsGCAqD/53ZaZWI="
-+  },
-+  {
-+    "pname": "System.CommandLine",
-+    "version": "2.0.0-beta4.22272.1",
-+    "hash": "sha256-zSO+CYnMH8deBHDI9DHhCPj79Ce3GOzHCyH1/TiHxcc="
-+  },
-+  {
-+    "pname": "System.Drawing.Common",
-+    "version": "4.7.0",
-+    "hash": "sha256-D3qG+xAe78lZHvlco9gHK2TEAM370k09c6+SQi873Hk="
-+  },
-+  {
-+    "pname": "System.IO.Pipelines",
-+    "version": "6.0.3",
-+    "hash": "sha256-v+FOmjRRKlDtDW6+TfmyMiiki010YGVTa0EwXu9X7ck="
-+  },
-+  {
-+    "pname": "System.Memory",
-+    "version": "4.5.5",
-+    "hash": "sha256-EPQ9o1Kin7KzGI5O3U3PUQAZTItSbk9h/i4rViN3WiI="
-+  },
-+  {
-+    "pname": "System.Runtime.CompilerServices.Unsafe",
-+    "version": "6.0.0",
-+    "hash": "sha256-bEG1PnDp7uKYz/OgLOWs3RWwQSVYm+AnPwVmAmcgp2I="
-+  },
-+  {
-+    "pname": "System.Security.AccessControl",
-+    "version": "4.7.0",
-+    "hash": "sha256-/9ZCPIHLdhzq7OW4UKqTsR0O93jjHd6BRG1SRwgHE1g="
-+  },
-+  {
-+    "pname": "System.Security.Permissions",
-+    "version": "4.7.0",
-+    "hash": "sha256-BGgXMLUi5rxVmmChjIhcXUxisJjvlNToXlyaIbUxw40="
-+  },
-+  {
-+    "pname": "System.Security.Principal.Windows",
-+    "version": "4.7.0",
-+    "hash": "sha256-rWBM2U8Kq3rEdaa1MPZSYOOkbtMGgWyB8iPrpIqmpqg="
-+  },
-+  {
-+    "pname": "System.Text.Encoding.CodePages",
-+    "version": "4.7.1",
-+    "hash": "sha256-OUA8ttAKGgqD5KUwtnO2OewBF/tJI0nO3YcunK5qMPg="
-+  },
-+  {
-+    "pname": "System.Windows.Extensions",
-+    "version": "4.7.0",
-+    "hash": "sha256-yW+GvQranReaqPw5ZFv+mSjByQ5y1pRLl05JIEf3tYU="
-+  },
-+  {
-+    "pname": "ZstdSharp.Port",
-+    "version": "0.7.3",
-+    "hash": "sha256-uHmJzDeHPAr0u35lKwBDwWgoybM0ckP0gfSNDmTWcGk="
-+  }
-+]
-diff --git a/pkgs/by-name/cr/crosspatch/package.nix b/pkgs/by-name/cr/crosspatch/package.nix
-new file mode 100644
-index 000000000000..1ae388c7cf83
---- /dev/null
-+++ b/pkgs/by-name/cr/crosspatch/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  buildDotnetModule,
-+  copyDesktopItems,
-+  fetchFromGitHub,
-+  lib,
-+  makeDesktopItem,
-+  makeWrapper,
-+  python3,
-+  stdenv,
-+}:
-+let
-+  name = "crosspatch";
-+  version = "1.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "NickPlayzGITHUB";
-+    repo = "CrossPatch";
-+    hash = "sha256-Ux+tLP5Hv8ecnuITMqLiuX0YtF2ENZ7ezi2gNKfuNcM=";
-+    tag = version;
-+  };
-+
-+  python = python3.withPackages (ps: [
-+    ps.patool
-+    ps.py7zr
-+    ps.pyqtdarktheme
-+    ps.pyside6
-+    ps.rarfile
-+    ps.requests
-+  ]);
-+
-+  parser = buildDotnetModule rec {
-+    inherit version src;
-+    pname = "crosspatch-parser";
-+    sourceRoot = "${src.name}/tools/CrossPatchParser";
-+    nugetDeps = ./dependencies.json;
-+    meta.mainProgram = "CrossPatchParser";
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit version src;
-+  pname = name;
-+  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ copyDesktopItems ];
-+
-+  postPatch = ''
-+    mkdir "$out"
-+    cp -r "$src/src" "$out/src"
-+    substituteInPlace "$out/src/PakInspector.py" --replace 'possible_paths = _possible_parser_paths()' 'possible_paths = ["${lib.getExe parser}"]'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    mkdir -p "$out/bin"
-+    makeWrapper "${lib.getExe python}" "$out/bin/crosspatch" --add-flag "$out/src/CrossPatch.py"
-+    runHook postBuild
-+  '';
-+
-+  desktopItems = lib.singleton (makeDesktopItem {
-+    inherit name;
-+    desktopName = "CrossPatch";
-+    exec = "crosspatch";
-+  });
-+
-+  meta = {
-+    mainProgram = "crosspatch";
-+    description = "A mod Manager for Sonic Racing: CrossWorlds";
-+    homepage = "https://github.com/NickPlayzGITHUB/CrossPatch";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ toodeluna ];
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494427`
+Commit: `a4ba06781988baf033a324ec5957c3bf2161a549`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- clipgrab
+- stremio
+- tartube
+- tartube.dist
+
+  :white_check_mark: 409 packages built:
+
+- adl
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- alpaca
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- auto-editor
+- backgroundremover
+- backgroundremover.dist
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+- botamusique
+- castero
+- castero.dist
+- catt
+- catt.dist
+- celluloid
+- clapper
+- clapper-enhancers
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- delfin
+- deno
+- dmlive
+- dra-cla
+- era
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gleam
+- gonic
+- gophertube
+- gpodder
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- home-assistant-component-tests.media_extractor
+- hydrus
+- hydrus.doc
+- hypnotix
+- invidtui
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jellyfin-tui
+- jellytui
+- jftui
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kikoplay
+- klipperscreen
+- kodiPackages.sendtokodi
+- linux-wallpaperengine
+- liquidsoap
+- lollypop
+- memento
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- minitube
+- monophony
+- monophony.dist
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mopidy-youtube.dist (mopidyPackages.mopidy-youtube.dist)
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-handler
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- newelle
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pinchflat
+- pipe-viewer
+- pipe-viewer.devdoc
+- pipeline
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bgutil-ytdlp-pot-provider
+- python312Packages.bgutil-ytdlp-pot-provider.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.kokoro
+- python312Packages.kokoro.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-node-parser-docling
+- python312Packages.llama-index-node-parser-docling.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-milvus
+- python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tubeup
+- python312Packages.tubeup.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.yark
+- python312Packages.yark.dist
+- python312Packages.yt-dlp
+- python312Packages.yt-dlp.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.baselines
+- python313Packages.baselines.dist
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.moviepy
+- python313Packages.moviepy.dist
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- python313Packages.yark
+- python313Packages.yark.dist
+- yt-dlp (python313Packages.yt-dlp)
+- yt-dlp.dist (python313Packages.yt-dlp.dist)
+- qimgv
+- qtgreet
+- quarto
+- quartoMinimal
+- radio-cli
+- radioboat
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sharedown
+- shira
+- shira.dist
+- silverbullet
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- somafm-cli
+- spotdl
+- spotdl.dist
+- subtitleedit
+- svp
+- switchfin
+- szurubooru.server
+- szurubooru.server.dist
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tomato-c
+- tts
+- tts.dist
+- tuba
+- varia
+- vidcutter
+- vidcutter.dist
+- video-downloader
+- windmill
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdl-sub
+- ytdl-sub.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist
+- ytui-music
