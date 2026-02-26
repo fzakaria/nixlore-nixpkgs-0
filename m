@@ -1,27 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: fix build error and aioquic dependency issue
-Date: Thu, 26 Feb 2026 18:20:33 +0000
-Message-ID: <494138.rc2860618502@nixpkgs.nixlore.dev>
-In-Reply-To: <494138.patch.5b77ac046cb8@nixpkgs.nixlore.dev>
-References: <494138@nixpkgs.nixlore.dev> <494138.patch.5b77ac046cb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: fix postPatch for pypy; pypy3Packages.sphinx: update pypy test paths; pypy3Packages.zopfli: replace setuptools version pin for pypy
+Date: Thu, 26 Feb 2026 18:22:20 +0000
+Message-ID: <494447.r3862807463@nixpkgs.nixlore.dev>
+In-Reply-To: <494447@nixpkgs.nixlore.dev>
+References: <494447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494138#discussion_r2860618502
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494447#pullrequestreview-3862807463
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-> @@ -37,6 +40,18 @@
-> [...]
-> +  aioquic' = aioquic.overrideAttrs (old: rec {
-> +    version = "1.2.0";
-> +    src = fetchPypi {
-> +      pname = "aioquic";
-> +      inherit version;
-> +      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
-> +    };
-> +  });
-
-It was recently pointed out to me (in https://github.com/NixOS/nixpkgs/pull/478074#discussion_r2824253865 with reference to https://github.com/NixOS/nixpkgs/pull/421201) that for version-pinning I should create a separate `python3Packages.foobar_123` package instead of overriding package attributes like this.  Does this also apply here, or is overriding fine in this case?
+The PR's base branch is set to `master`, but this PR causes 9679 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
