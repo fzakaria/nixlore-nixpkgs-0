@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] cargo-tauri: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 15:20:20 +0000
-Message-ID: <494404.patch.79382379b6ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] daed: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 15:20:21 +0000
+Message-ID: <494404.patch.10e9daaba686@nixpkgs.nixlore.dev>
 In-Reply-To: <494404@nixpkgs.nixlore.dev>
 References: <494404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494404/commits/79382379b6ee6edaeec94a0089688ce988665f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494404/commits/10e9daaba686c592847eaa50df0bfa97774fbec1
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-tauri/test-app.nix | 4 ++--
+ pkgs/by-name/da/daed/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-index c755d8d40dad..0ba48a2a21ec 100644
---- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-@@ -33,8 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_9;
+diff --git a/pkgs/by-name/da/daed/package.nix b/pkgs/by-name/da/daed/package.nix
+index dc72a39e9e79..3a7ff752a325 100644
+--- a/pkgs/by-name/da/daed/package.nix
++++ b/pkgs/by-name/da/daed/package.nix
+@@ -34,8 +34,8 @@ let
+         src
+         ;
+       pnpm = pnpm_9;
+-      fetcherVersion = 1;
+-      hash = "sha256-+yLpSbDzr1OV/bmUUg6drOvK1ok3cBd+RRV7Qrrlp+Q=";
++      fetcherVersion = 3;
++      hash = "sha256-FBZk7qeYNi7JX99Sk1qe52YUE8GUYINJKid0mEBXMjU=";
+     };
  
--    fetcherVersion = 1;
--    hash = "sha256-gHniZv847JFrmKnTUZcgyWhFl/ovJ5IfKbbM5I21tZc=";
-+    fetcherVersion = 3;
-+    hash = "sha256-/g+2jZQq3nTJnKpj0PlT6zB3UcUBE2ND8797XRwVZ0s=";
-   };
- 
-   nativeBuildInputs = [
+     nativeBuildInputs = [
