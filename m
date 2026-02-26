@@ -1,46 +1,24 @@
-From: "BloodStainedCrow" <BloodStainedCrow@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enabling lfs for flake calculates incorrect narHash
-Date: Thu, 26 Feb 2026 14:19:28 +0000
-Message-ID: <494384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.6 -> 1.10.7
+Date: Thu, 26 Feb 2026 14:19:41 +0000
+Message-ID: <494385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494384
-X-GitHub-Login: BloodStainedCrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a [flake.nix](https://github.com/BloodStainedCrow/FactoryGame/blob/master/flake.nix), which enables git-lfs for itself:
-```nix
-inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-codium.url = "github:nixos/nixpkgs?ref=91c9a64ce2a84e648d0cf9671274bb9c2fb9ba60";
-    [...]
-  };
-inputs.self.lfs = true;
-outputs = [...];
-```
-After adding it to the inputs of another flake:
-```nix
-inputs = {
-  factory_game = {
-    inputs.nixpkgs.follows = "nixpkgs";
-    url = "git+https://github.com/BloodStainedCrow/FactoryGame.git?ref=master";
-  };
-};
-```
-(Note: Using `git+` instead of `github:` since the latter does not support lfs)
+Bot-based backport to `release-25.11`, triggered by a label in #494061.
 
-and then building this flake, immediately results in a narHash mismatch:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Full error
-```
-error: mismatch in field 'narHash' of input '{"__final":true,"lastModified":1771523185,"lfs":true,"narHash":"sha256-gEG1QSb7jOx8WFUXHyo0shXSK7JsKrQkxvFhoazmLwE=","ref":"master","rev":"0ffa7000cd403156dc2236296d29d738fc10d8e4","revCount":304,"shallow":true,"type":"git","url":"https://github.com/BloodStainedCrow/FactoryGame.git"}', got '{"__final":true,"lastModified":1771523185,"lfs":true,"narHash":"sha256-2Z42B+0IgrugH15YeLn64gc53v598ogSNsDBxhh8WwU=","ref":"master","rev":"0ffa7000cd403156dc2236296d29d738fc10d8e4","revCount":304,"shallow":true,"type":"git","url":"https://github.com/BloodStainedCrow/FactoryGame.git"}
-```
-My guess is that the initial calculation does not take lfs into account.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-This is fixable by adding to `&lfs=1` the input url.
-Ideally the user of a flake should not need to know whether it is using git-lfs at all, but if this is working as intended, nix should at least show a better error message, hinting users to the correct solution.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494384
+GitHub: https://github.com/NixOS/nixpkgs/pull/494385
+base-commit: 6cd4e3a7b25c9354f048820ab9cdd6eda297415d
