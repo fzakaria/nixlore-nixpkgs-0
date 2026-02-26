@@ -1,45 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmail-desktop: 1.0.9 -> 1.1.0
-Date: Thu, 26 Feb 2026 13:52:10 +0000
-Message-ID: <494325.c3966779198@nixpkgs.nixlore.dev>
-In-Reply-To: <494325@nixpkgs.nixlore.dev>
-References: <494325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tor-browser: 15.0.6 -> 15.0.7
+Date: Thu, 26 Feb 2026 13:55:48 +0000
+Message-ID: <494369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494325#issuecomment-3966779198
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #493685.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 494325`
-Commit: [`61fd4f5a5a7379413d31d128824aad7a035127ad`](https://github.com/NixOS/nixpkgs/commit/61fd4f5a5a7379413d31d128824aad7a035127ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61fd4f5a5a7379413d31d128824aad7a035127ad..pull/494325/head))
-Merge: [`d3bbb1a87b28f17462b4c884da0b5b523c228c80`](https://github.com/NixOS/nixpkgs/commit/d3bbb1a87b28f17462b4c884da0b5b523c228c80)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/22444853187
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fastmail-desktop
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fastmail-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/494369
+base-commit: 65dc63feb20b748ad9c4daa8003623443641373b
