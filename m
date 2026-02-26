@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
-Date: Thu, 26 Feb 2026 19:02:57 +0000
-Message-ID: <486143.c3968602353@nixpkgs.nixlore.dev>
-In-Reply-To: <486143@nixpkgs.nixlore.dev>
-References: <486143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkg/cross/enable build packages
+Date: Thu, 26 Feb 2026 19:18:59 +0000
+Message-ID: <486364.c3968688506@nixpkgs.nixlore.dev>
+In-Reply-To: <486364@nixpkgs.nixlore.dev>
+References: <486364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#issuecomment-3968602353
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364#issuecomment-3968688506
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+![I am once again asking for your approval on this pr](https://i.imgflip.com/al6qqx.jpg)
