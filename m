@@ -1,19 +1,28 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calibre: 8.16.2 -> 9.4.0; python3.13 -> python3.14; fix build
-Date: Thu, 26 Feb 2026 20:52:03 +0000
-Message-ID: <494483.c3969165347@nixpkgs.nixlore.dev>
-In-Reply-To: <494483@nixpkgs.nixlore.dev>
-References: <494483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 3.5.12 -> 3.5.13
+Date: Thu, 26 Feb 2026 20:54:31 +0000
+Message-ID: <494343.c3969178354@nixpkgs.nixlore.dev>
+In-Reply-To: <494343@nixpkgs.nixlore.dev>
+References: <494343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494483#issuecomment-3969165347
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494343#issuecomment-3969178354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes:
+@fugidev wants to merge this PR.
 
-- Last time this came up, I thought updating to python 3.14 was going to be tricky, but it turns out speechd was the only package that needed some massaging.
-- I tested the speech feature, and it seems to work. Calibre doesn't use the piper-tts python module, so there's no need to rebuild piper-tts for python3.14. In fact, piper-tts _doesn't_ build for python3.14 because it depends on `aws-sam-translator` which doesn't build on python3.14.
-- This PR is affected by https://github.com/NixOS/nixpkgs/issues/493843 and won't build until https://github.com/NixOS/nixpkgs/pull/493988 lands on master.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: fugidev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fugidev is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
