@@ -1,57 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] janet: 1.39.1 -> 1.41.2, fix cross-compilation
-Date: Thu, 26 Feb 2026 10:22:55 +0000
-Message-ID: <494316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] janet: 1.39.1 -> 1.40.1
+Date: Thu, 26 Feb 2026 10:22:56 +0000
+Message-ID: <494316.patch.bfddc8dc74b1@nixpkgs.nixlore.dev>
+In-Reply-To: <494316@nixpkgs.nixlore.dev>
+References: <494316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494316/commits/bfddc8dc74b1f22bdf29d0f92555ebcb1d48ecb1
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-* CVE-2026-2240 / https://github.com/NixOS/nixpkgs/issues/488991
-* CVE-2026-2241 / https://github.com/NixOS/nixpkgs/issues/488992
-* CVE-2026-2242 / https://github.com/NixOS/nixpkgs/issues/488995
-
-Changes:
-https://github.com/janet-lang/janet/releases/tag/v1.40.0
-https://github.com/janet-lang/janet/releases/tag/v1.40.1
-https://github.com/janet-lang/janet/releases/tag/v1.41.1
-https://github.com/janet-lang/janet/releases/tag/v1.41.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changes: https://github.com/janet-lang/janet/releases/tag/v1.40.0
+         https://github.com/janet-lang/janet/releases/tag/v1.40.1
+(cherry picked from commit ae21cbf3dac66214e10dff0bc38ea51354c0a65c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494316
-base-commit: b7ab35426966d3a57a48d3d09608bb9fca15fdd2
+ pkgs/development/interpreters/janet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index d3fce93c8832..97b2057f72d6 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "janet";
+-  version = "1.39.1";
++  version = "1.40.1";
+ 
+   src = fetchFromGitHub {
+     owner = "janet-lang";
+     repo = "janet";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Hd8DueT9f7vmK0QFJdRx7FgZ8BYh5prQyM++5Yb6tg4=";
++    hash = "sha256-BV5hVg85QgN8DXiMF2kA3IQNuvWjcsyciiuQP5+c+7c=";
+   };
+ 
+   postPatch = ''
