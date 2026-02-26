@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 72.9 -> 72.10
-Date: Thu, 26 Feb 2026 07:43:30 +0000
-Message-ID: <494090.merged.1772091810@nixpkgs.nixlore.dev>
-In-Reply-To: <494090@nixpkgs.nixlore.dev>
-References: <494090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: 0.5.7 -> 0.6.0
+Date: Thu, 26 Feb 2026 08:00:22 +0000
+Message-ID: <494114.r3859109871@nixpkgs.nixlore.dev>
+In-Reply-To: <494114@nixpkgs.nixlore.dev>
+References: <494114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494090
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494114#pullrequestreview-3859109871
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c38c88962fbd3a89447db1f5fa94772d83b851e.
+Approved.
+
+Reviewed-by: Builditluc <Builditluc@users.noreply.github.com>
