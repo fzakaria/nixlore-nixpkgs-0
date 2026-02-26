@@ -1,51 +1,27 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.9.0 -> 0.9.1
-Date: Thu, 26 Feb 2026 14:34:24 +0000
-Message-ID: <494364.c3967029459@nixpkgs.nixlore.dev>
-In-Reply-To: <494364@nixpkgs.nixlore.dev>
-References: <494364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.18 -> 0.0.19
+Date: Thu, 26 Feb 2026 14:36:25 +0000
+Message-ID: <494388.c3967040064@nixpkgs.nixlore.dev>
+In-Reply-To: <494388@nixpkgs.nixlore.dev>
+References: <494388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494364#issuecomment-3967029459
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494388#issuecomment-3967040064
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 494364`
-Commit: [`f1de260016c298d70cabf20002d49eccc43aa5e4`](https://github.com/NixOS/nixpkgs/commit/f1de260016c298d70cabf20002d49eccc43aa5e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1de260016c298d70cabf20002d49eccc43aa5e4..pull/494364/head))
-Merge: [`734d2be20d65756f8ce3b1e41aefc1d9146a34e9`](https://github.com/NixOS/nixpkgs/commit/734d2be20d65756f8ce3b1e41aefc1d9146a34e9)
-
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/22444050181
+Command: `nixpkgs-review pr 494388`
+Commit: `df16ec6edc44fa29142d994b5c73ea4bf138aa7d`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- sandhole
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sandhole
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sandhole
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sandhole
+- ty
