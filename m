@@ -1,53 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.laspy: cleanup, fix build
-Date: Thu, 26 Feb 2026 00:19:02 +0000
-Message-ID: <494196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lazsip: minor cosmetic change
+Date: Thu, 26 Feb 2026 00:19:03 +0000
+Message-ID: <494196.patch.f7a3bf23bb52@nixpkgs.nixlore.dev>
+In-Reply-To: <494196@nixpkgs.nixlore.dev>
+References: <494196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494196/commits/f7a3bf23bb5275aa46d7408987852fc21f1938e4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **lazsip: minor cosmetic change**
-- **python3Packages.laszip: 0.2.3 -> 0.3.0**
-- **python3Packages.laspy: cleanup, fix build**
-- **python3Packages.py3dtiles: fix build**
-
 ---
+ pkgs/by-name/la/laszip/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/494196
-base-commit: 9ba5125b0af861b99b667722068c5124892980f6
+diff --git a/pkgs/by-name/la/laszip/package.nix b/pkgs/by-name/la/laszip/package.nix
+index 63cac46b7522..9051a6d15750 100644
+--- a/pkgs/by-name/la/laszip/package.nix
++++ b/pkgs/by-name/la/laszip/package.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "LASzip";
+     repo = "LASzip";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-v/oLU69zqDW1o1HTlay7GDh1Kbmv1rarII2Fz5HWCqg=";
+   };
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
+     homepage = "https://laszip.org";
+-    changelog = "https://github.com/LASzip/LASzip/releases/tag/${finalAttrs.src.rev}";
++    changelog = "https://github.com/LASzip/LASzip/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.lgpl2;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
