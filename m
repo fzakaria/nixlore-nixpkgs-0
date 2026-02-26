@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] folo: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Subject: [PATCH 01/15] overlayed: migrate from fetcherVersion = 1 to fetcherVersion = 3
 Date: Thu, 26 Feb 2026 15:19:07 +0000
-Message-ID: <494400.patch.61a01ba020bf@nixpkgs.nixlore.dev>
-In-Reply-To: <494400@nixpkgs.nixlore.dev>
-References: <494400@nixpkgs.nixlore.dev>
+Message-ID: <494401.patch.5daa71efee49@nixpkgs.nixlore.dev>
+In-Reply-To: <494401@nixpkgs.nixlore.dev>
+References: <494401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494400/commits/61a01ba020bf29f5c8e7f554556e9bd5d012096c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494401/commits/5daa71efee490ebe34616141900517e24ef0dc75
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/folo/package.nix | 4 ++--
+ pkgs/by-name/ov/overlayed/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folo/package.nix b/pkgs/by-name/fo/folo/package.nix
-index d0d2e7bc09d7..56385c1c24be 100644
---- a/pkgs/by-name/fo/folo/package.nix
-+++ b/pkgs/by-name/fo/folo/package.nix
-@@ -38,8 +38,8 @@ stdenv.mkDerivation rec {
-       src
-       ;
-     pnpm = pnpm_10;
+diff --git a/pkgs/by-name/ov/overlayed/package.nix b/pkgs/by-name/ov/overlayed/package.nix
+index 7749ffcb8158..87891f774e09 100644
+--- a/pkgs/by-name/ov/overlayed/package.nix
++++ b/pkgs/by-name/ov/overlayed/package.nix
+@@ -36,8 +36,8 @@ rustPlatform.buildRustPackage rec {
+   pnpmDeps = fetchPnpmDeps {
+     inherit pname version src;
+     pnpm = pnpm_9;
 -    fetcherVersion = 1;
--    hash = "sha256-6I10NSmTDd/wmL/HfAgLH+G2MDfuPmrTePNDDy08nRA=";
+-    hash = "sha256-+yyxoodcDfqJ2pkosd6sMk77/71RDsGthedo1Oigwto=";
 +    fetcherVersion = 3;
-+    hash = "sha256-EP7bpbJUcKmHm7KMlKc0Fz2u0niQ3jC7YN/9pp7vucE=";
++    hash = "sha256-KJZuucXB7BEMnqPmgytveG/IBEzq4mgMo9ZJHPe/gVs=";
    };
  
-   env = {
+   nativeBuildInputs = [
