@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gn: 0-unstable-2025-12-01 -> 0-unstable-2026-01-07
-Date: Thu, 26 Feb 2026 20:37:38 +0000
-Message-ID: <494479.patch.a1ef7ce8a89a@nixpkgs.nixlore.dev>
-In-Reply-To: <494479@nixpkgs.nixlore.dev>
-References: <494479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmstudio: 0.4.2.2 -> 0.4.5.2
+Date: Thu, 26 Feb 2026 20:40:13 +0000
+Message-ID: <494480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494479/commits/a1ef7ce8a89a409a3ed57470b434a32cbf810609
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494480
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Changelog.](https://lmstudio.ai/changelog/lmstudio-v0.4.5)
 
-diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
-index edfc0f2536e5..6dc3f07a3613 100644
---- a/pkgs/by-name/gn/gn/package.nix
-+++ b/pkgs/by-name/gn/gn/package.nix
-@@ -11,11 +11,11 @@
-   version ?
-     # This is a workaround for update-source-version to be able to update this
-     let
--      _version = "0-unstable-2025-12-01";
-+      _version = "0-unstable-2026-01-07";
-     in
-     _version,
--  rev ? "6e0b557db44b3c164094e57687d20ba036a80667",
--  hash ? "sha256-04h38X/hqWwMiAOVsVu4OUrt8N+S7yS/JXc5yvRGo1I=",
-+  rev ? "5550ba0f4053c3cbb0bff3d60ded9d867b6fa371",
-+  hash ? "sha256-SoXVnpCuNee80N4YdsTEHQd3jZNoHOwKVP6O8a67Ym0=",
- }:
- 
- stdenv.mkDerivation {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494480
+base-commit: 4dbb691a220dace80d3da98214b6694d0d0605a3
