@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
-Date: Thu, 26 Feb 2026 17:35:24 +0000
-Message-ID: <492023.rc2860401249@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 17:45:02 +0000
+Message-ID: <492023.rc2860447429@nixpkgs.nixlore.dev>
 In-Reply-To: <492023.rc2860337688@nixpkgs.nixlore.dev>
 References: <492023@nixpkgs.nixlore.dev> <492023.rc2860337688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2860401249
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2860447429
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
 > +          builtins.readFile (
 
-I guess the only way to do this without IFD is in Python in Frigate itself at runtime. Will take a stab at it after dinner.
+Or by generating a script that can be sourced in preStart?
