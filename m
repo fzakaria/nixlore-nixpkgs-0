@@ -1,15 +1,45 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqprime:_8.18_=E2=86=92_8.20?=
-Date: Thu, 26 Feb 2026 07:20:01 +0000
-Message-ID: <494039.c3964611295@nixpkgs.nixlore.dev>
-In-Reply-To: <494039@nixpkgs.nixlore.dev>
-References: <494039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.9.9 -> 0.9.10
+Date: Thu, 26 Feb 2026 07:46:59 +0000
+Message-ID: <494041.c3964753619@nixpkgs.nixlore.dev>
+In-Reply-To: <494041@nixpkgs.nixlore.dev>
+References: <494041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494039#issuecomment-3964611295
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494041#issuecomment-3964753619
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/427
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494041`
+Commit: [`9d239c3e23167fb54fede7a00dc492667039b69a`](https://github.com/NixOS/nixpkgs/commit/9d239c3e23167fb54fede7a00dc492667039b69a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d239c3e23167fb54fede7a00dc492667039b69a..pull/494041/head))
+Merge: [`95a35f6c3b4529b46d99ff07bbe0973bd25a2af6`](https://github.com/NixOS/nixpkgs/commit/95a35f6c3b4529b46d99ff07bbe0973bd25a2af6)
+
+Logs: https://github.com/mourogurt/nixpkgs-review-gha/actions/runs/22432510471
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
