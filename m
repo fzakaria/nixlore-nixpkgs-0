@@ -1,42 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hdfury: 1.5.0 -> 1.6.0
-Date: Thu, 26 Feb 2026 08:08:04 +0000
-Message-ID: <494280.patch.301b4c82a5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <494280@nixpkgs.nixlore.dev>
-References: <494280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koboredux: use fetchItchIo
+Date: Thu, 26 Feb 2026 08:09:50 +0000
+Message-ID: <494281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494280/commits/301b4c82a5e1a905ea8031e8ecfb83f0ed6b536c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494281
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/glenndehaan/python-hdfury/compare/1.5.0...1.6.0
+See #470088
 
-Changelog: https://github.com/glenndehaan/python-hdfury/releases/tag/1.6.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/hdfury/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hdfury/default.nix b/pkgs/development/python-modules/hdfury/default.nix
-index a656d8124a52..c9e621f04026 100644
---- a/pkgs/development/python-modules/hdfury/default.nix
-+++ b/pkgs/development/python-modules/hdfury/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hdfury";
--  version = "1.5.0";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "glenndehaan";
-     repo = "python-hdfury";
-     tag = finalAttrs.version;
--    hash = "sha256-UVJgmCwsvtx/Zq2qqTI8E1DmC4ayoWWI7duaommUQ2I=";
-+    hash = "sha256-ndJpxFebSsfXQ1aUe20Ajbgks3gA3KXo8kY5FaJ/BW0=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/494281
+base-commit: a22cb6c84abb36a3d8f9f419bb6dd056993e42b8
