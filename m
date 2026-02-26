@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqprime:_8.18_=E2=86=92_8.20?=
-Date: Thu, 26 Feb 2026 09:59:29 +0000
-Message-ID: <494039.merged.1772099969@nixpkgs.nixlore.dev>
-In-Reply-To: <494039@nixpkgs.nixlore.dev>
-References: <494039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: enable multibitdepth on aarch64-linux
+Date: Thu, 26 Feb 2026 10:47:02 +0000
+Message-ID: <493867.r3860077136@nixpkgs.nixlore.dev>
+In-Reply-To: <493867@nixpkgs.nixlore.dev>
+References: <493867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494039
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493867#pullrequestreview-3860077136
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e61d38ae96ffee305573226ab6b0571a2978f269.
+Approved.
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>
