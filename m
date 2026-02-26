@@ -1,17 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roma: 1.5.5 -> 1.5.6
-Date: Wed, 25 Feb 2026 23:16:08 +0000
-Message-ID: <490948.r3857485907@nixpkgs.nixlore.dev>
-In-Reply-To: <490948@nixpkgs.nixlore.dev>
-References: <490948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.requests-hardened: init at 1.2.0
+Date: Thu, 26 Feb 2026 12:39:11 +0000
+Message-ID: <490605.r3860663848@nixpkgs.nixlore.dev>
+In-Reply-To: <490605@nixpkgs.nixlore.dev>
+References: <490605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490948#pullrequestreview-3857485907
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490605#pullrequestreview-3860663848
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
