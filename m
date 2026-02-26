@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "AuricViolet" <AuricViolet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: add comments for all patches
-Date: Thu, 26 Feb 2026 10:57:13 +0000
-Message-ID: <469930.merged.1772103433@nixpkgs.nixlore.dev>
-In-Reply-To: <469930@nixpkgs.nixlore.dev>
-References: <469930@nixpkgs.nixlore.dev>
+Subject: Re: ALVR: Errors with 'Failed to create VAAPI encoder'
+Date: Thu, 26 Feb 2026 12:41:37 +0000
+Message-ID: <469740.c3966382390@nixpkgs.nixlore.dev>
+In-Reply-To: <469740@nixpkgs.nixlore.dev>
+References: <469740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469930
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469740#issuecomment-3966382390
+X-GitHub-Login: AuricViolet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69fa44b3028edec3495613d0efde41d7abc8687a.
+I was able to test on CachyOS and Arch on the same hardware....seems it's also failing. Funnily enough Wivrn works great for me.
