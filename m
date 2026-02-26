@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.10.6 -> 1.10.7
-Date: Thu, 26 Feb 2026 14:19:42 +0000
-Message-ID: <494061.c3966935097@nixpkgs.nixlore.dev>
-In-Reply-To: <494061@nixpkgs.nixlore.dev>
-References: <494061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/documentation.man: use {.note} macro for man-db note
+Date: Thu, 26 Feb 2026 15:26:24 +0000
+Message-ID: <494105.rc2859676588@nixpkgs.nixlore.dev>
+In-Reply-To: <494105.rc2854971656@nixpkgs.nixlore.dev>
+References: <494105@nixpkgs.nixlore.dev> <494105.rc2854971656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494061#issuecomment-3966935097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494105#discussion_r2859676588
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #494385
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -282,8 +282,11 @@ in
+> [...]
+>          description = ''
+>            Whether to generate the manual page index caches at runtime using
+> -          a systemd service. Note that this is currently only supported by the
+> -          man-db module.
+> +          a systemd service.
+> +
+> +          ::: {.note}
+> +          that this is currently only supported by the man-db module.
+
+> IMHO that fits better to the blue note box.
+
+Done.
