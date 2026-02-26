@@ -1,41 +1,53 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages.nix
-Date: Thu, 26 Feb 2026 06:04:07 +0000
-Message-ID: <494249.patch.e12866f812ae@nixpkgs.nixlore.dev>
-In-Reply-To: <494249@nixpkgs.nixlore.dev>
-References: <494249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.11] traccar: 6.10.0 -> 6.12.0
+Date: Thu, 26 Feb 2026 06:10:15 +0000
+Message-ID: <494250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494249/commits/e12866f812ae38a439528bf83256fc57ab86603a
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494250
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Superseded by  https://github.com/NixOS/nixpkgs/pull/495871
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b740f4aebd7a..ff7400f0f718 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4388,8 +4388,9 @@
-     "openevse" =
-       ps: with ps; [
-         ifaddr
-+        python-openevse-http
-         zeroconf
--      ]; # missing inputs: python-openevse-http
-+      ];
-     "openexchangerates" =
-       ps: with ps; [
-         aioopenexchangerates
-@@ -7801,6 +7802,7 @@
-     "openai_conversation"
-     "openalpr_cloud"
-     "openerz"
-+    "openevse"
-     "openexchangerates"
-     "opengarage"
-     "openhardwaremonitor"
+Original PR:
+https://github.com/NixOS/nixpkgs/pull/492972
+
+closes: https://github.com/NixOS/nixpkgs/issues/493814, https://github.com/NixOS/nixpkgs/issues/493817, https://github.com/NixOS/nixpkgs/issues/493818, https://github.com/NixOS/nixpkgs/issues/493819
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494250
+base-commit: 62d6ba015932d293e7f828a746d260fbdf99dbb0
