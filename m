@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.6.3 -> 4.6.4
-Date: Thu, 26 Feb 2026 17:28:11 +0000
-Message-ID: <494377.r3862509267@nixpkgs.nixlore.dev>
-In-Reply-To: <494377@nixpkgs.nixlore.dev>
-References: <494377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.guidata: 3.13.4 -> 3.14.2; fix tests
+Date: Thu, 26 Feb 2026 17:29:33 +0000
+Message-ID: <494421.c3968097907@nixpkgs.nixlore.dev>
+In-Reply-To: <494421@nixpkgs.nixlore.dev>
+References: <494421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494377#pullrequestreview-3862509267
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494421#issuecomment-3968097907
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+This fixes the build. `gbuild` is broken, but that's an upstream issue: https://github.com/PlotPyStack/guidata/issues/99
