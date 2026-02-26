@@ -1,49 +1,72 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: 7.90.0 -> 8.0.0
-Date: Thu, 26 Feb 2026 06:27:09 +0000
-Message-ID: <494253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 7.90.0 -> 8.0.0
+Date: Thu, 26 Feb 2026 06:27:10 +0000
+Message-ID: <494253.patch.775bf22e7b59@nixpkgs.nixlore.dev>
+In-Reply-To: <494253@nixpkgs.nixlore.dev>
+References: <494253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494253/commits/775bf22e7b59b1ed8c7d414e9c153cf570472a28
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v8.0.0
-Diff: https://github.com/signalapp/Signal-Desktop/compare/v7.90.0...v8.0.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494253
-base-commit: 5cb930dd992abfca5733d50a0d05e4adf96cb305
+ pkgs/by-name/si/signal-desktop/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 1b7554e31d49..a5594d081bcb 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -55,13 +55,13 @@ let
+     '';
+   });
+ 
+-  version = "7.90.0";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "Signal-Desktop";
+     tag = "v${version}";
+-    hash = "sha256-MkvIv9ohFtu4e3IK4hciWC32xiw18/kdm7pHEc436Bc=";
++    hash = "sha256-7Z9VoqNYTrAdIAeXVijJofThYuMMcDTVykwdWrpOmX0=";
+   };
+ 
+   sticker-creator = stdenv.mkDerivation (finalAttrs: {
+@@ -72,8 +72,8 @@ let
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname src version;
+       inherit pnpm;
+-      fetcherVersion = 1;
+-      hash = "sha256-m/JxsKnVhcya7dUz1MBMQKwEdqoV3xQiGOoT4egh3K4=";
++      fetcherVersion = 3;
++      hash = "sha256-WbdYcI5y01gdS9AIzy4VZZ6eFaTHaVPscTawLSsHzlc=";
+     };
+ 
+     strictDeps = true;
+@@ -160,18 +160,18 @@ stdenv.mkDerivation (finalAttrs: {
+       patches
+       ;
+     inherit pnpm;
+-    fetcherVersion = 1;
++    fetcherVersion = 3;
+     hash =
+       if withAppleEmojis then
+-        "sha256-sXDAAbrRFgOT+wRZqHAjEudmcUdBEbpkPWJpiB+MqDw="
++        "sha256-BsHBdN9pk3Fi6HRJuMmMD9QU/iie2m1jZy/zSsIO6Q8="
+       else
+-        "sha256-uEXm4lFTJ7U9I/I1UiETy1fIHzAPP7tr9SsPQ5lWsFw=";
++        "sha256-3HLBKd2KzGWUuhIWCPx2teub9isYMHKYw0cgPVOueQI=";
+   };
+ 
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
+-    SOURCE_DATE_EPOCH = 1771441806;
++    SOURCE_DATE_EPOCH = 1772057792;
+   }
+   // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+     # Disable code signing during local macOS builds.
