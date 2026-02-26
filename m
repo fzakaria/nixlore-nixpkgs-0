@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.59 -> 3.16.63
-Date: Thu, 26 Feb 2026 21:17:31 +0000
-Message-ID: <494054.r3863596759@nixpkgs.nixlore.dev>
-In-Reply-To: <494054@nixpkgs.nixlore.dev>
-References: <494054@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Connection to the local host terminated.
+Date: Thu, 26 Feb 2026 21:20:44 +0000
+Message-ID: <493934.c3969300843@nixpkgs.nixlore.dev>
+In-Reply-To: <493934@nixpkgs.nixlore.dev>
+References: <493934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494054#pullrequestreview-3863596759
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3969300843
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Ah but that's not what OP said. They said just run `machinectl shell` (connecting to the local machine).  Does that also not work for you?
