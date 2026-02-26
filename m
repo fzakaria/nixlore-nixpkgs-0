@@ -1,27 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "Haennetz" <Haennetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
-Date: Thu, 26 Feb 2026 05:33:14 +0000
-Message-ID: <493475.rc2857013839@nixpkgs.nixlore.dev>
-In-Reply-To: <493475.patch.d5725f96cf8f@nixpkgs.nixlore.dev>
-References: <493475@nixpkgs.nixlore.dev> <493475.patch.d5725f96cf8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.8.7 -> 2.8.8
+Date: Thu, 26 Feb 2026 07:21:08 +0000
+Message-ID: <493511.r3858933513@nixpkgs.nixlore.dev>
+In-Reply-To: <493511@nixpkgs.nixlore.dev>
+References: <493511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475#discussion_r2857013839
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493511#pullrequestreview-3858933513
+X-GitHub-Login: Haennetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -73,38 +73,30 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> -    mkdir -p $out/{bin,share/gemini-cli}
->  
-> +    mkdir -p $out/{bin,share}
-> +    cp -r bundle $out/share/gemini-cli
-> +
-> +    # We only want to keep optionalDependencies (like @lydell/node-pty) to keep the closure size small,
-> +    # as regular dependencies are already bundled via esbuild into gemini.js.
-> +    jq '.dependencies = {} | del(.devDependencies) | del(.workspaces)' package.json > package.json.tmp && mv package.json.tmp package.json
+Approved.
 
-Maybe also create PR to upstream?
+Reviewed-by: Haennetz <Haennetz@users.noreply.github.com>
