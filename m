@@ -1,29 +1,29 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.huggingface: reintroduce at 0.36.2
-Date: Thu, 26 Feb 2026 15:36:04 +0000
-Message-ID: <494409.patch.fe689974f042@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.transformers_4: reintroduce at 4.57.6
+Date: Thu, 26 Feb 2026 15:36:05 +0000
+Message-ID: <494409.patch.23bfb601c00b@nixpkgs.nixlore.dev>
 In-Reply-To: <494409@nixpkgs.nixlore.dev>
 References: <494409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494409/commits/fe689974f042923beedd73e11f1d4eb10ecad055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494409/commits/23bfb601c00bab046ee5a483267ad4b7ce1fcfac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/huggingface-hub/0.nix      | 124 ++++++++++++++++++
+ .../python-modules/transformers/4.nix         | 208 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 126 insertions(+)
- create mode 100644 pkgs/development/python-modules/huggingface-hub/0.nix
+ 2 files changed, 210 insertions(+)
+ create mode 100644 pkgs/development/python-modules/transformers/4.nix
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/0.nix b/pkgs/development/python-modules/huggingface-hub/0.nix
+diff --git a/pkgs/development/python-modules/transformers/4.nix b/pkgs/development/python-modules/transformers/4.nix
 new file mode 100644
-index 000000000000..1ca7b24da37f
+index 000000000000..273c3d60fb75
 --- /dev/null
-+++ b/pkgs/development/python-modules/huggingface-hub/0.nix
-@@ -0,0 +1,124 @@
++++ b/pkgs/development/python-modules/transformers/4.nix
+@@ -0,0 +1,208 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,130 +34,214 @@ index 000000000000..1ca7b24da37f
 +
 +  # dependencies
 +  filelock,
-+  fsspec,
-+  hf-xet,
++  huggingface-hub,
++  numpy,
++  protobuf,
 +  packaging,
 +  pyyaml,
++  regex,
 +  requests,
++  tokenizers,
++  safetensors,
 +  tqdm,
-+  typing-extensions,
 +
 +  # optional-dependencies
-+  # cli
-+  inquirerpy,
-+  # inference
-+  aiohttp,
-+  # torch
-+  torch,
-+  safetensors,
-+  # hf_transfer
-+  hf-transfer,
-+  # fastai
-+  toml,
-+  fastai,
-+  fastcore,
-+  # tensorflow
++  diffusers,
++  scikit-learn,
 +  tensorflow,
-+  pydot,
-+  graphviz,
-+  # tensorflow-testing
-+  keras,
-+
-+  # tests
-+  versionCheckHook,
++  onnxconverter-common,
++  opencv4,
++  tf2onnx,
++  torch,
++  accelerate,
++  faiss,
++  datasets,
++  jax,
++  jaxlib,
++  flax,
++  optax,
++  ftfy,
++  onnxruntime,
++  onnxruntime-tools,
++  cookiecutter,
++  sagemaker,
++  fairscale,
++  optuna,
++  ray,
++  pydantic,
++  uvicorn,
++  fastapi,
++  starlette,
++  librosa,
++  phonemizer,
++  torchaudio,
++  pillow,
++  timm,
++  torchvision,
++  av,
++  sentencepiece,
++  hf-xet,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "huggingface-hub";
-+  version = "0.36.2";
++buildPythonPackage (finalAttrs: {
++  pname = "transformers";
++  version = "4.57.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "huggingface";
-+    repo = "huggingface_hub";
-+    tag = "v${version}";
-+    hash = "sha256-cUp5Mm8vgJI/0N/9inQVedGWRde8lioduFoccq6b7UE=";
++    repo = "transformers";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-a78ornUAYlOpr30iFdq1oUiWQTm6GeT0iq8ras5i3DQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    filelock
-+    fsspec
-+    hf-xet
++    huggingface-hub
++    numpy
 +    packaging
 +    pyyaml
++    regex
 +    requests
++    tokenizers
++    safetensors
 +    tqdm
-+    typing-extensions
 +  ];
 +
-+  optional-dependencies = {
-+    all = [
++  pythonRelaxDeps = [ "huggingface-hub" ];
 +
-+    ];
-+    cli = [
-+      inquirerpy
-+    ];
-+    inference = [
-+      aiohttp
-+    ];
-+    torch = [
-+      torch
-+      safetensors
-+    ]
-+    ++ safetensors.optional-dependencies.torch;
-+    hf_transfer = [
-+      hf-transfer
-+    ];
-+    fastai = [
-+      toml
-+      fastai
-+      fastcore
-+    ];
-+    tensorflow = [
-+      tensorflow
-+      pydot
-+      graphviz
-+    ];
-+    tensorflow-testing = [
-+      tensorflow
-+      keras
-+    ];
-+    hf_xet = [
-+      hf-xet
-+    ];
-+  };
++  optional-dependencies =
++    let
++      audio = [
++        librosa
++        # pyctcdecode
++        phonemizer
++        # kenlm
++      ];
++      vision = [ pillow ];
++    in
++    {
++      agents = [
++        diffusers
++        accelerate
++        datasets
++        torch
++        sentencepiece
++        opencv4
++        pillow
++      ];
++      ja = [
++        # fugashi
++        # ipadic
++        # rhoknp
++        # sudachidict_core
++        # sudachipy
++        # unidic
++        # unidic_lite
++      ];
++      sklearn = [ scikit-learn ];
++      tf = [
++        tensorflow
++        onnxconverter-common
++        tf2onnx
++        # tensorflow-text
++        # keras-nlp
++      ];
++      torch = [
++        torch
++        accelerate
++      ];
++      retrieval = [
++        faiss
++        datasets
++      ];
++      flax = [
++        jax
++        jaxlib
++        flax
++        optax
++      ];
++      hf_xet = [
++        hf-xet
++      ];
++      tokenizers = [ tokenizers ];
++      ftfy = [ ftfy ];
++      onnxruntime = [
++        onnxruntime
++        onnxruntime-tools
++      ];
++      onnx = [
++        onnxconverter-common
++        tf2onnx
++        onnxruntime
++        onnxruntime-tools
++      ];
++      modelcreation = [ cookiecutter ];
++      sagemaker = [ sagemaker ];
++      deepspeed = [
++        # deepspeed
++        accelerate
++      ];
++      fairscale = [ fairscale ];
++      optuna = [ optuna ];
++      ray = [ ray ] ++ ray.optional-dependencies.tune;
++      # sigopt = [ sigopt ];
++      # integrations = ray ++ optuna ++ sigopt;
++      serving = [
++        pydantic
++        uvicorn
++        fastapi
++        starlette
++      ];
++      audio = audio;
++      speech = [ torchaudio ] ++ audio;
++      torch-speech = [ torchaudio ] ++ audio;
++      tf-speech = audio;
++      flax-speech = audio;
++      timm = [ timm ];
++      torch-vision = [ torchvision ] ++ vision;
++      # natten = [ natten ];
++      # codecarbon = [ codecarbon ];
++      video = [
++        av
++      ];
++      sentencepiece = [
++        sentencepiece
++        protobuf
++      ];
++    };
 +
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "version";
++  # Many tests require internet access.
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "huggingface_hub" ];
++  pythonImportsCheck = [ "transformers" ];
 +
 +  meta = {
-+    description = "Download and publish models and other files on the huggingface.co hub";
-+    mainProgram = "hf";
-+    homepage = "https://github.com/huggingface/huggingface_hub";
-+    changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/v${version}";
++    broken = lib.versionAtLeast huggingface-hub.version "1.0";
++    homepage = "https://github.com/huggingface/transformers";
++    description = "Natural Language Processing for TensorFlow 2.0 and PyTorch";
++    mainProgram = "transformers-cli";
++    changelog = "https://github.com/huggingface/transformers/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      osbm
++      pashashocky
++      happysalada
 +    ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e707fbef7e0e..72a6c4eb265d 100644
+index 72a6c4eb265d..15d499c9bd01 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7184,6 +7184,8 @@ self: super: with self; {
+@@ -19397,6 +19397,8 @@ self: super: with self; {
  
-   huggingface-hub = callPackage ../development/python-modules/huggingface-hub { };
+   transformers = callPackage ../development/python-modules/transformers { };
  
-+  huggingface-hub_0 = callPackage ../development/python-modules/huggingface-hub/0.nix { };
++  transformers_4 = callPackage ../development/python-modules/transformers/4.nix { };
 +
-   human-readable = callPackage ../development/python-modules/human-readable { };
+   transforms3d = callPackage ../development/python-modules/transforms3d { };
  
-   humanfriendly = callPackage ../development/python-modules/humanfriendly { };
+   transitions = callPackage ../development/python-modules/transitions { };
