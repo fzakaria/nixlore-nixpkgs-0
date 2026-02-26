@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binaryen: 125 -> 126
-Date: Thu, 26 Feb 2026 15:17:11 +0000
-Message-ID: <494399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binaryen: 125 -> 126
+Date: Thu, 26 Feb 2026 15:17:12 +0000
+Message-ID: <494399.patch.b958384f3dac@nixpkgs.nixlore.dev>
+In-Reply-To: <494399@nixpkgs.nixlore.dev>
+References: <494399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494399/commits/b958384f3dac47fa6e65f1cfd8bab16b6537b26c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,48 @@ Content-Transfer-Encoding: 8bit
 Fixes CVE-2025-14956 and CVE-2025-14957.
 
 https://github.com/WebAssembly/binaryen/blob/version_126/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494399
-base-commit: 360b78b5de92154bbe2ae12a79eea01b35b2f5ec
+ pkgs/development/compilers/binaryen/default.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index 5955fea3e628..2da75d6c9dd2 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -4,7 +4,6 @@
+   cmake,
+   python3,
+   fetchFromGitHub,
+-  fetchpatch2,
+   emscripten,
+   gtest,
+   lit,
+@@ -21,26 +20,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "binaryen";
+-  version = "125";
++  version = "126";
+ 
+   src = fetchFromGitHub {
+     owner = "WebAssembly";
+     repo = "binaryen";
+     rev = "version_${version}";
+-    hash = "sha256-QG8ZhvjcTbhIfYkVfrjxd97v9KaG/A8jO69rPg99/ME=";
++    hash = "sha256-6KnPVIEtguuMHopm2vf6s+KZ3Ymf2rjFE/aXy1Kbn5E=";
+   };
+ 
+-  patches = [
+-    # TODO: remove at next release
+-    # fix build on aarch64/riscv64 with gcc15 but bug exists on all platforms.
+-    (fetchpatch2 {
+-      name = "fix-uninitialized-small-vector.patch";
+-      # https://github.com/WebAssembly/binaryen/pull/8094
+-      url = "https://github.com/WebAssembly/binaryen/commit/3ff3762bf7c83edcdfccad522de640f2b0928ae2.patch?full_index=1";
+-      hash = "sha256-lhrXQJAaQ/4ofnpyVqhD08IuDxPRc7UPyZ8DoCfM9NE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     python3
