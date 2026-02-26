@@ -1,33 +1,44 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/67] aonsoku: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Thu, 26 Feb 2026 01:45:55 +0000
-Message-ID: <494210.patch.03b79188a5fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/67] apache-airflow: migrate from fetcherVersion = 1 to fetcherVersion = 3
+Date: Thu, 26 Feb 2026 01:45:56 +0000
+Message-ID: <494210.patch.b756bcb9fa8b@nixpkgs.nixlore.dev>
 In-Reply-To: <494210@nixpkgs.nixlore.dev>
 References: <494210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494210/commits/03b79188a5fa0e1c9ae5c600ea59b7913c279593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494210/commits/b756bcb9fa8be0ab827432bb8042ca371ac547dc
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ao/aonsoku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ap/apache-airflow/python-package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ao/aonsoku/package.nix b/pkgs/by-name/ao/aonsoku/package.nix
-index c3e14803bb14..105044b9de54 100644
---- a/pkgs/by-name/ao/aonsoku/package.nix
-+++ b/pkgs/by-name/ao/aonsoku/package.nix
-@@ -29,8 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_8;
--    fetcherVersion = 1;
--    hash = "sha256-h1rcM+H2c0lk7bpGeQT5ue9bQIggrCFHkj4o7KxnH08=";
-+    fetcherVersion = 3;
-+    hash = "sha256-gOPjNZCljr8OvU/xLs9ZQ27dl3RatscXddOyPfSVdoE=";
-   };
+diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
+index d08ed53b8079..91a9ed77403f 100644
+--- a/pkgs/by-name/ap/apache-airflow/python-package.nix
++++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
+@@ -111,8 +111,8 @@ let
+     pnpmDeps = fetchPnpmDeps {
+       pname = "airflow-ui";
+       inherit sourceRoot src version;
+-      fetcherVersion = 1;
+-      hash = "sha256-UcEFQkDZ9Ye+VfyJ9rdZKe0wilTgO4dMsULABWfL2Co=";
++      fetcherVersion = 3;
++      hash = "sha256-ccLGYaAYJWSgegO+IfVZv1WdZ5YjhYYTZivqtDjdoOk=";
+     };
  
-   cargoRoot = "src-tauri";
+     buildPhase = ''
+@@ -140,8 +140,8 @@ let
+     pnpmDeps = fetchPnpmDeps {
+       pname = "simple-auth-manager-ui";
+       inherit sourceRoot src version;
+-      fetcherVersion = 1;
+-      hash = "sha256-8nZdWnhERUkiaY8USyy/a/j+dMksjmEzCabSkysndSE=";
++      fetcherVersion = 3;
++      hash = "sha256-ccLGYaAYJWSgegO+IfVZv1WdZ5YjhYYTZivqtDjdoOk=";
+     };
+ 
+     buildPhase = ''
