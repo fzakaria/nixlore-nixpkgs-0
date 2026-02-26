@@ -1,33 +1,32 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supertux: fix build with boost 1.89
-Date: Thu, 26 Feb 2026 03:06:16 +0000
-Message-ID: <494224.patch.b236e34e5130@nixpkgs.nixlore.dev>
-In-Reply-To: <494224@nixpkgs.nixlore.dev>
-References: <494224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mastodon: 4.5.6 -> 4.5.7
+Date: Thu, 26 Feb 2026 03:07:34 +0000
+Message-ID: <494209.c3963691072@nixpkgs.nixlore.dev>
+In-Reply-To: <494209@nixpkgs.nixlore.dev>
+References: <494209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494224/commits/b236e34e513003271e80749c66c5e92ae7040465
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494209#issuecomment-3963691072
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supertux/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/supertux/package.nix b/pkgs/by-name/su/supertux/package.nix
-index ad73a29dfeca..49d2eee58529 100644
---- a/pkgs/by-name/su/supertux/package.nix
-+++ b/pkgs/by-name/su/supertux/package.nix
-@@ -55,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace external/discord-sdk/CMakeLists.txt --replace-fail \
-       'cmake_minimum_required (VERSION 3.2.0)' \
-       'cmake_minimum_required (VERSION 4.0)'
-+    # Fix build with boost 1.89.
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'find_package(Boost REQUIRED COMPONENTS filesystem system date_time locale)' \
-+      'find_package(Boost REQUIRED COMPONENTS filesystem date_time locale)'
-   '';
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494209 --package nixosTests.mastodon --package mastodon`
+Commit: `cf8b5df9697df8e450d718ae0fcc421c13902805`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.mastodon.remote-databases
+- nixosTests.mastodon.standard
+
+  :white_check_mark: 1 package built:
+
+- mastodon
