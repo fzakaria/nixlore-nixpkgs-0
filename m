@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-kusto-ingest: 6.0.1 -> 6.0.2
-Date: Thu, 26 Feb 2026 00:21:39 +0000
-Message-ID: <494197.patch.9dc9c107a7c4@nixpkgs.nixlore.dev>
-In-Reply-To: <494197@nixpkgs.nixlore.dev>
-References: <494197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tinygrad: skip failing test on aarch64-darwin
+Date: Thu, 26 Feb 2026 00:22:52 +0000
+Message-ID: <494198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494197/commits/9dc9c107a7c4a73af41b051f5295880cf037b0d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494198
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-kusto-ingest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+```
+=========================== short test summary info ============================
+FAILED test/test_ops.py::TestOpsUint8::test_cast - Exception: forward pass failed shape (2, 3, 64, 64):
+Arrays are not equal
 
-diff --git a/pkgs/development/python-modules/azure-kusto-ingest/default.nix b/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-index e6bef7142123..b711107e7f05 100644
---- a/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-+++ b/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-kusto-ingest";
--  version = "6.0.1";
-+  version = "6.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-kusto-python";
-     tag = "v${version}";
--    hash = "sha256-ZwPF6YLb2w+Thds36UeQdx64SJqKHFXSQVv39YYQOHA=";
-+    hash = "sha256-jg8VueMohp7z45va5Z+cF0Hz+RMW4Vd5AchJX/wngLc=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+Mismatched elements: 6288 / 24576 (25.6%)
+First 5 mismatches are at indices:
+ [0, 0, 0, 14]: 255 (ACTUAL), 0 (DESIRED)
+ [0, 0, 0, 15]: 255 (ACTUAL), 0 (DESIRED)
+ [0, 0, 0, 16]: 255 (ACTUAL), 0 (DESIRED)
+ [0, 0, 0, 24]: 255 (ACTUAL), 0 (DESIRED)
+ [0, 0, 0, 26]: 255 (ACTUAL), 0 (DESIRED)
+Max absolute difference among violations: 1
+Max relative difference among violations: inf
+ ACTUAL: array([[[[  0,   0,   0, ..., 255,   0, 255],
+         [255,   0,   1, ...,   0, 255,   0],
+         [  0,   0,   0, ...,   0,   0, 255],...
+ DESIRED: array([[[[0, 0, 0, ..., 0, 0, 0],
+         [0, 0, 1, ..., 0, 0, 0],
+         [0, 0, 0, ..., 0, 0, 0],...
+= 1 failed, 2531 passed, 503 skipped, 44 xfailed, 16 warnings in 83.37s (0:01:23) =
+```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494198
+base-commit: 89b61a4c827bf12b223642f59fcc0753efd528cb
