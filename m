@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
-Date: Thu, 26 Feb 2026 17:22:53 +0000
-Message-ID: <492023.rc2860337688@nixpkgs.nixlore.dev>
-In-Reply-To: <492023.patch.f83cd5b0ac27@nixpkgs.nixlore.dev>
-References: <492023@nixpkgs.nixlore.dev> <492023.patch.f83cd5b0ac27@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 17:24:42 +0000
+Message-ID: <492023.rc2860347803@nixpkgs.nixlore.dev>
+In-Reply-To: <492023.rc2860337688@nixpkgs.nixlore.dev>
+References: <492023@nixpkgs.nixlore.dev> <492023.rc2860337688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2860337688
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2860347803
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,17 @@ Content-Transfer-Encoding: 8bit
 > +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
 > +          builtins.readFile (
 
-This looks like import-from-derivation to me. Is that forbidden in nixpkgs, but allowed in NixOS, or was this missed during review?
+Hrm, I saw this during review but dismissed it because it's in the module. But it might prevent the NixOS test from being built on hydra.
+
+```
+┃        error: cannot build '/nix/store/biyfcc9nzswi8s8jxil1mbnpr6b5dhys-libavformat-major-version.drv^out' during evaluation because the option 'allow-import-from-derivation' is disabled
+┃ 
+┃        note: trace involved the following derivations:
+┃        derivation 'vm-test-run-frigate'
+┃        derivation 'nixos-test-driver-frigate'
+┃        derivation 'nixos-vm'
+┃        derivation 'nixos-system-machine-test'
+┃        derivation 'etc'
+┃        derivation 'system-units'
+┃        derivation 'unit-frigate.service'
+```
