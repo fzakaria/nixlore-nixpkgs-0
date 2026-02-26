@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/haskell/upload-nixos-package-list: ignore aliases
-Date: Thu, 26 Feb 2026 09:33:35 +0000
-Message-ID: <494005.r3859669204@nixpkgs.nixlore.dev>
-In-Reply-To: <494005@nixpkgs.nixlore.dev>
-References: <494005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqprime:_8.18_=E2=86=92_8.20?=
+Date: Thu, 26 Feb 2026 09:59:29 +0000
+Message-ID: <494039.merged.1772099969@nixpkgs.nixlore.dev>
+In-Reply-To: <494039@nixpkgs.nixlore.dev>
+References: <494039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494005#pullrequestreview-3859669204
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494039
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as e61d38ae96ffee305573226ab6b0571a2978f269.
