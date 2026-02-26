@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboredux: use fetchItchIo
-Date: Thu, 26 Feb 2026 09:37:03 +0000
-Message-ID: <494281.merged.1772098623@nixpkgs.nixlore.dev>
-In-Reply-To: <494281@nixpkgs.nixlore.dev>
-References: <494281@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: backblaze-b2
+Date: Thu, 26 Feb 2026 09:37:05 +0000
+Message-ID: <494282.c3965356703@nixpkgs.nixlore.dev>
+In-Reply-To: <494282@nixpkgs.nixlore.dev>
+References: <494282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494281
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494282#issuecomment-3965356703
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e74e2afe6ec06b36ecdeda3b5a5b95fcc008800.
+It seems like this has already been fixed by #494165.
