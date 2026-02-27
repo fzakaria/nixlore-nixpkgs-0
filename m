@@ -1,29 +1,15 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mastodon may allow unconfirmed FASP to make subscriptions
-Date: Fri, 27 Feb 2026 12:45:15 +0000
-Message-ID: <494807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add fuse support
+Date: Fri, 27 Feb 2026 12:45:17 +0000
+Message-ID: <494804.closed.1772196317@nixpkgs.nixlore.dev>
+In-Reply-To: <494804@nixpkgs.nixlore.dev>
+References: <494804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494807
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27468](https://nvd.nist.gov/vuln/detail/CVE-2026-27468)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0444)
-
-## Description
-
-Mastodon is a free, open-source social network server based on ActivityPub. FASP registration requires manual approval by an administrator. In versions 4.4.0 through 4.4.13 and 4.5.0 through 4.5.6, actions performed by a FASP to subscribe to account/content lifecycle events or to backfill content did not check properly whether the FASP was actually approved. This only affects Mastodon servers that have opted in to testing the experimental FASP feature by setting the environment variable `EXPERIMENTAL_FEATURES` to a value including `fasp`. An attacker can make subscriptions and request content backfill without approval by an administrator. Done once, this leads to minor information leak of URIs that are publicly available anyway. But done several times this is a serious vector for DOS, putting pressure on the sidekiq worker responsible for the `fasp` queue. The fix is included in the 4.4.14 and 4.5.7 releases. Admins that are actively testing the experimental "fasp" feature should update their systems. Servers not using the experimental feature flag `fasp` are not affected.
-
-Affected packages
-- `mastodon` (4.5.6@nixos-25.11, 4.5.6@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/mastodon/mastodon/security/advisories/GHSA-qgmm-vr4c-ggjg
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/494807
+Closed without merging.
