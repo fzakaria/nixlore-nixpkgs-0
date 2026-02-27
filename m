@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 2.35.0 -> 2.43.0
+Subject: Re: [PATCH 0/1] yaml-language-server: 1.20.0 -> 1.21.0
 Date: Fri, 27 Feb 2026 21:37:30 +0000
-Message-ID: <494450.merged.1772228250@nixpkgs.nixlore.dev>
-In-Reply-To: <494450@nixpkgs.nixlore.dev>
-References: <494450@nixpkgs.nixlore.dev>
+Message-ID: <494533.merged.1772228250@nixpkgs.nixlore.dev>
+In-Reply-To: <494533@nixpkgs.nixlore.dev>
+References: <494533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494450
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494533
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71da71bc51c9fb02170309923715ccdf92854945.
+Merged into master as bd860159e583f8901d5b8140ffd80f4b8a184050.
