@@ -1,19 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psycopg: skip failing test
-Date: Fri, 27 Feb 2026 00:42:08 +0000
-Message-ID: <494510.c3970070953@nixpkgs.nixlore.dev>
-In-Reply-To: <494510@nixpkgs.nixlore.dev>
-References: <494510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] discordo: 0-unstable-2026-02-17 -> 0-unstable-2026-02-26
+Date: Fri, 27 Feb 2026 00:42:10 +0000
+Message-ID: <494534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494510#issuecomment-3970070953
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken on 2.7.2 for me. :thinking: 
+Bot-based backport to `release-25.11`, triggered by a label in #494255.
 
-Also broken on 2.7.1.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Fine on 2.7.0.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494534
+base-commit: aa366028f1c2f390f680730aedcd78650a97c102
