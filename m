@@ -1,57 +1,28 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbted: init at 1.5.2-unstable-2026-02-27
-Date: Fri, 27 Feb 2026 15:41:55 +0000
-Message-ID: <494845.patch.b44428ffce59@nixpkgs.nixlore.dev>
-In-Reply-To: <494845@nixpkgs.nixlore.dev>
-References: <494845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sizelint: 0.1.4 -> 0.1.5
+Date: Fri, 27 Feb 2026 15:43:07 +0000
+Message-ID: <494824.c3973638870@nixpkgs.nixlore.dev>
+In-Reply-To: <494824@nixpkgs.nixlore.dev>
+References: <494824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494845/commits/b44428ffce59130710f10121798a454f47275b67
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494824#issuecomment-3973638870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nbted/package.nix | 32 +++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/nb/nbted/package.nix
+@a-kenji wants to merge this PR.
 
-diff --git a/pkgs/by-name/nb/nbted/package.nix b/pkgs/by-name/nb/nbted/package.nix
-new file mode 100644
-index 000000000000..93caf4fa8d13
---- /dev/null
-+++ b/pkgs/by-name/nb/nbted/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nbted";
-+  version = "1.5.2-unstable-2026-02-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "C4K3";
-+    repo = "nbted";
-+    rev = "ce89021a2d84e80331ef7fdc84fa9c53fa80a671";
-+    hash = "sha256-TCllGon6x4gWlZYIxzcH0GXs/+M57VepyyGz8RyG1o8=";
-+  };
-+
-+  cargoHash = "sha256-IMF5vc9p/+M/gMrUxOE3eojdATfera5dD62kcJEpzd8=";
-+
-+  env.VERGEN_GIT_SHA = finalAttrs.src.rev;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Command-line NBT editor";
-+    homepage = "https://github.com/C4K3/nbted";
-+    license = lib.licenses.cc0;
-+    maintainers = with lib.maintainers; [ jaredmontoya ];
-+    mainProgram = "nbted";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: a-kenji is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: a-kenji is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
