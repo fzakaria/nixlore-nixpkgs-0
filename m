@@ -1,57 +1,59 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbted: init at 1.5.2-unstable-2026-02-27
-Date: Fri, 27 Feb 2026 19:14:30 +0000
-Message-ID: <494845.r3868631799@nixpkgs.nixlore.dev>
-In-Reply-To: <494845@nixpkgs.nixlore.dev>
-References: <494845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
+Date: Fri, 27 Feb 2026 19:15:38 +0000
+Message-ID: <494912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494845#pullrequestreview-3868631799
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hydra: https://hydra.nixos.org/build/321712858
 
-Package builds and works fine, changes LGTM 👍
+Fixes #494500 (strange bug where building on 3.13 worked, but no other version did)
 
-## `nixpkgs-review` result
+1. Split `devpi-server` into a python library and an entry in `pkgs/by-name`. Rationale: `devpi-server` is a ~~floor wax and a dessert topping~~ [library with a standalone CLI](https://devpi.net/docs/devpi/devpi/stable/%2Bd/index.html), was built using `buildPythonApplication`, and was failing to be found as a runtime dependency. Packaging it as a library with a standalone CLI app solved the issue.
+2. `python3Packages.devpi-ldap` was having missing dependency issues with build system file `setuptools_changelog_shortener`. Since we're not PyPi, we don't need to embed a generated changelog file. Patched out.
+3. Stubbed out code coverage reports.
+4. Since we're on pytest, `mock` -> `pytest-mock`
+5. Since this is shipping from unstable, disabled the bulk python updater script (these scripts have a tendency to revert packages to the base stable version).
+6. Added `packaging-legacy` so each part will complete passthru tests.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Python 3.14 tracker: #475732
 
-Command: `nixpkgs-review pr 494845`
-Commit: [`b44428ffce59130710f10121798a454f47275b67`](https://github.com/NixOS/nixpkgs/commit/b44428ffce59130710f10121798a454f47275b67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b44428ffce59130710f10121798a454f47275b67..pull/494845/head))
-Merge: [`75dc9a5aedafbf6849afa1445a004ccc69675d85`](https://github.com/NixOS/nixpkgs/commit/75dc9a5aedafbf6849afa1445a004ccc69675d85)
+## Things done
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/22499666436
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nbted
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nbted
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nbted
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nbted
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/494912
+base-commit: 9042715e7f27fe3c79f83a11e88cd35b5a884ec9
