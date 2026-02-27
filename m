@@ -1,30 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: n8n: Expression Sandbox Escape Leads to RCE
-Date: Fri, 27 Feb 2026 11:40:51 +0000
-Message-ID: <494737@nixpkgs.nixlore.dev>
+Subject: Rucio WebUI has Username Enumeration via Login Error Message
+Date: Fri, 27 Feb 2026 11:41:08 +0000
+Message-ID: <494738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494738
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27577](https://nvd.nist.gov/vuln/detail/CVE-2026-27577)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0395)
-- affected package maintainers: cc @gepbird
+- [CVE-2026-25138](https://nvd.nist.gov/vuln/detail/CVE-2026-25138)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0396)
+- affected package maintainers: cc @veprbl
 
 ## Description
 
-n8n is an open source workflow automation platform. Prior to versions 2.10.1, 2.9.3, and 1.123.22, additional exploits in the expression evaluation of n8n have been identified and patched following CVE-2025-68613. An authenticated user with permission to create or modify workflows could abuse crafted expressions in workflow parameters to trigger unintended system command execution on the host running n8n. The issues have been fixed in n8n versions 2.10.1, 2.9.3, and 1.123.22. Users should upgrade to one of these versions or later to remediate all known vulnerabilities. If upgrading is not immediately possible, administrators should consider the following temporary mitigations. Limit workflow creation and editing permissions to fully trusted users only, and/or deploy n8n in a hardened environment with restricted operating system privileges and network access to reduce the impact of potential exploitation. These workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.
+Rucio is a software framework that provides functionality to organize, manage, and access large volumes of scientific data using customizable policies. Prior to versions 35.8.3, 38.5.4, and 39.3.1, the WebUI login endpoint returns distinct error messages depending on whether a supplied username exists, allowing unauthenticated attackers to enumerate valid usernames. Versions 35.8.3, 38.5.4, and 39.3.1 fix the issue.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `n8n` (1.123.17@nixos-25.11, 2.6.4@nixos-unstable)
+- `rucio` (38.5.1@nixos-25.11, 39.3.0@nixos-unstable)
+- `python312Packages.rucio` (38.5.1@nixos-25.11)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/n8n-io/n8n/security/advisories/GHSA-vpcf-gvg4-6qwr
+Upstream advisory: https://github.com/rucio/rucio/security/advisories/GHSA-38wq-6q2w-hcf9
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494737
+GitHub: https://github.com/NixOS/nixpkgs/issues/494738
