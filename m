@@ -1,38 +1,73 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pipilina" <pipilina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python314Packages.boto3-stubs: 1.42.57 -> 1.42.59
-Date: Fri, 27 Feb 2026 22:49:17 +0000
-Message-ID: <495012.patch.fd70377248be@nixpkgs.nixlore.dev>
-In-Reply-To: <495012@nixpkgs.nixlore.dev>
-References: <495012@nixpkgs.nixlore.dev>
+Subject: services.k3s with role = "agent" fails on aarch64 (arm64) - k3s binary internally calls k3s-agent subprocess not found in PATH
+Date: Fri, 27 Feb 2026 22:49:19 +0000
+Message-ID: <495013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495012/commits/fd70377248be99c2d1d3866878a562aee1adae64
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495013
+X-GitHub-Login: pipilina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+System:
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index badb39a19970..eaf3691b90a2 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.42.57";
-+  version = "1.42.59";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-i+hnFoIEBs4JlvcqpY40uhoeu0OGfYpCPGCsj+lE8wM=";
-+    hash = "sha256-Sm/FIFYO5qLLngW9/NRdTgfZ+5HPSD3706Wrh+/muGA=";
-   };
- 
-   build-system = [ setuptools ];
+NixOS 25.11 (nixos-25.11 channel)
+Architecture: aarch64 (Raspberry Pi 4, 8GB)
+Package: k3s-1.34.4+k3s1
+
+Description:
+When configuring services.k3s with role = "agent" on aarch64, the service fails to start with:
+level=fatal msg="Error: exec: \"k3s-agent\": executable file not found in $PATH"
+The k3s binary (k3s-1.34.4+k3s1) on aarch64 internally tries to spawn k3s-agent as a separate subprocess via exec(), but this binary does not exist in the nix store package:
+/nix/store/5yq8ikjy05vmd65vvx11vgdqkrlq4zd0-k3s-1.34.4+k3s1/bin/
+├── crictl
+├── ctr
+├── k3s          ← exists
+├── k3s-killall.sh
+└── kubectl
+# k3s-agent is MISSING
+Compare with the -bin variant (amd64) which includes all expected binaries:
+/nix/store/6w48z2v8zwl79hlzw4cm046w392hh1xs-k3s-bin-1.34.4+k3s1/bin/
+├── containerd
+├── crictl
+├── ctr
+├── k3s
+├── k3s-agent    ← present
+├── k3s-certificate
+├── k3s-completion
+├── k3s-etcd-snapshot
+├── k3s-secrets-encrypt
+├── k3s-server
+├── k3s-token
+└── kubectl
+This happens regardless of how the service is invoked:
+
+Via services.k3s module with role = "agent"
+Via manual systemd unit calling k3s agent directly
+Via configPath pointing to a YAML config file
+Even calling /path/to/k3s agent manually from the shell
+
+The binary itself internally calls k3s-agent as a subprocess, making it impossible to work around at the NixOS module level.
+Workarounds attempted (all failed):
+
+Creating a symlink /usr/local/bin/k3s-agent → k3s — k3s-agent has different CLI syntax and does not accept --server flag
+Creating a wrapper script — same issue, binary expects subprocess with different interface
+Adding /usr/local/bin to systemd PATH via lib.mkForce — binary still can't find the subprocess
+Using the official Rancher install script — downloads correct binary but can't create systemd service on NixOS (read-only filesystem)
+
+Expected behavior:
+Either the aarch64 package should include k3s-agent symlink/binary like the amd64 -bin variant, or the binary should use k3s agent internally instead of spawning a separate k3s-agent process.
+Configuration used:
+nixservices.k3s = {
+  enable = true;
+  role = "agent";
+  serverAddr = "https://<server-ip>:6443";
+  tokenFile = "/etc/k3s-token";
+  extraFlags = toString [
+    "--data-dir /mnt/disk/k3s"
+  ];
+};
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495013
