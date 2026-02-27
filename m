@@ -1,27 +1,48 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/mime: auto-set defaults for URL scheme handlers
-Date: Fri, 27 Feb 2026 18:23:15 +0000
-Message-ID: <494847.rc2865612513@nixpkgs.nixlore.dev>
-In-Reply-To: <494847.patch.b2a0f6df5775@nixpkgs.nixlore.dev>
-References: <494847@nixpkgs.nixlore.dev> <494847.patch.b2a0f6df5775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koffan: init at 2.1.1
+Date: Fri, 27 Feb 2026 18:23:27 +0000
+Message-ID: <494898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494847#discussion_r2865612513
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494898
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
-> @@ -138,6 +138,33 @@ in
-> [...]
-> +          # and user-level configuration (~/.config/mimeapps.list).
-> +          if [ -f $out/share/applications/mimeinfo.cache ]; then
-> +              scheme_handler_defaults=""
-> +              while IFS='=' read -r mime apps; do
-> +                  handler_count=$(printf '%s' "$apps" | tr ';' '\n' | grep -c . || true)
-> +                  if [ "$handler_count" -eq 1 ]; then
-> +                      handler=$(printf '%s' "$apps" | sed 's/;*$//')
-> +                      scheme_handler_defaults="''${scheme_handler_defaults}$mime=$handler
+## Things done
 
-What's happening here with the end quote on the next line, at column 0?
+Added [Koffan](https://github.com/PanSalut/Koffan), a free selfhosted groceries list for families and shared households.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494898
+base-commit: ce1584c6c4a85dca48f484a80cce3c05162c00e4
