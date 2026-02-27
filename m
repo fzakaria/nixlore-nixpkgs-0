@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rancher CLI skips TLS verification on Rancher CLI login command
-Date: Fri, 27 Feb 2026 11:41:33 +0000
-Message-ID: <494746@nixpkgs.nixlore.dev>
+Subject: n8n has a Sandbox Escape in its JavaScript Task Runner
+Date: Fri, 27 Feb 2026 11:41:35 +0000
+Message-ID: <494747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494747
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-67601](https://nvd.nist.gov/vuln/detail/CVE-2025-67601)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0404)
-- affected package maintainers: cc @bryanasdev000
+- [CVE-2026-27495](https://nvd.nist.gov/vuln/detail/CVE-2026-27495)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0405)
+- affected package maintainers: cc @gepbird
 
 ## Description
 
-A vulnerability has been identified within Rancher Manager, where using self-signed CA certificates and passing the -skip-verify flag to the Rancher CLI login command without also passing the –cacert flag results in the CLI attempting to fetch CA certificates stored in Rancher’s setting cacerts.
-
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+n8n is an open source workflow automation platform. Prior to versions 2.10.1, 2.9.3, and 1.123.22, an authenticated user with permission to create or modify workflows could exploit a vulnerability in the JavaScript Task Runner sandbox to execute arbitrary code outside the sandbox boundary. On instances using internal Task Runners (default runner mode), this could result in full compromise of the n8n host. On instances using external Task Runners, the attacker might gain access to or impact other task executed on the Task Runner. Task Runners must be enabled using `N8N_RUNNERS_ENABLED=true`. The issue has been fixed in n8n versions 2.10.1, 2.9.3, and 1.123.22. Users should upgrade to one of these versions or later to remediate the vulnerability. If upgrading is not immediately possible, administrators should consider the following temporary mitigations. Limit workflow creation and editing permissions to fully trusted users only, and/or use external runner mode (`N8N_RUNNERS_MODE=external`) to limit the blast radius. These workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.
 
 Affected packages
-- `rancher` (2.12.3@nixos-25.11, 2.13.2@nixos-unstable)
+- `n8n` (1.123.17@nixos-25.11, 2.6.4@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/rancher/rancher/security/advisories/GHSA-mc24-7m59-4q5p
+Upstream advisory: https://github.com/n8n-io/n8n/security/advisories/GHSA-jjpj-p2wh-qf23
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494746
+GitHub: https://github.com/NixOS/nixpkgs/issues/494747
