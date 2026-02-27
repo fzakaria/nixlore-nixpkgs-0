@@ -1,21 +1,21 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ImageMagick has NULL pointer dereference in ReadSFWImage after DestroyImageInfo (sfw.c)
-Date: Fri, 27 Feb 2026 20:12:45 +0000
-Message-ID: <494951@nixpkgs.nixlore.dev>
+Subject: ImageMagick: Possible memory leak in ASHLAR encoder
+Date: Fri, 27 Feb 2026 20:12:53 +0000
+Message-ID: <494952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494952
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25795](https://nvd.nist.gov/vuln/detail/CVE-2026-25795)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0469)
+- [CVE-2026-25637](https://nvd.nist.gov/vuln/detail/CVE-2026-25637)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0470)
 
 ## Description
 
-ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-15 and 6.9.13-40, in `ReadSFWImage()` (`coders/sfw.c`), when temporary file creation fails, `read_info` is destroyed before its `filename` member is accessed, causing a NULL pointer dereference and crash. Versions 7.1.2-15 and 6.9.13-40 contain a patch.
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to version 7.1.2-15, a memory leak in the ASHLAR image writer allows an attacker to exhaust process memory by providing a crafted image that results in small objects that are allocated but never freed. Version 7.1.2-15 contains a patch.
 
 CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
 - CVSS version: 3.1
@@ -37,4 +37,4 @@ Affected packages
 - `imagemagick6_light` (6.9.13-38@nixos-25.11, 6.9.13-38@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494951
+GitHub: https://github.com/NixOS/nixpkgs/issues/494952
