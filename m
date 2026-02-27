@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ImageMagick has a heap Buffer Over-read in its DJVU image format handler
-Date: Fri, 27 Feb 2026 20:20:13 +0000
-Message-ID: <494960.closed.1772223613@nixpkgs.nixlore.dev>
-In-Reply-To: <494960@nixpkgs.nixlore.dev>
-References: <494960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cloudflare-warp: reuse darwin src to fix updateScript
+Date: Fri, 27 Feb 2026 20:20:18 +0000
+Message-ID: <494917.c3974913056@nixpkgs.nixlore.dev>
+In-Reply-To: <494917@nixpkgs.nixlore.dev>
+References: <494917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494960
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494917#issuecomment-3974913056
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
