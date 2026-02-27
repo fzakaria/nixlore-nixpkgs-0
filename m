@@ -1,27 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
-Date: Fri, 27 Feb 2026 11:14:15 +0000
-Message-ID: <494180.rc2863819230@nixpkgs.nixlore.dev>
-In-Reply-To: <494180.rc2863403338@nixpkgs.nixlore.dev>
-References: <494180@nixpkgs.nixlore.dev> <494180.rc2863403338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mmctl: 10.11.11 -> 10.11.12
+Date: Fri, 27 Feb 2026 11:23:38 +0000
+Message-ID: <494499.r3866419257@nixpkgs.nixlore.dev>
+In-Reply-To: <494499@nixpkgs.nixlore.dev>
+References: <494499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#discussion_r2863819230
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494499#pullrequestreview-3866419257
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mathutils/default.nix b/pkgs/development/python-modules/mathutils/default.nix
-> @@ -1,28 +1,31 @@
-> [...]
->  
-> -  src = fetchFromGitLab {
-> -    owner = "ideasman42";
-> -    repo = "blender-mathutils";
-> -    rev = "d63d623a9e580a567eb6acb7dbed7cad0e4f8c28";
-> -    hash = "sha256-c28kt2ADw4wHNLN0CBPcJU/kqm6g679QRaICk4WwaBc=";
-> +  # No tags on GitLab
-> +  src = fetchPypi {
+Approved.
 
-https://gitlab.com/ideasman42/blender-mathutils/-/issues/38
+Looks good
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494499 --additional-package mattermost.tests`
+Commit: `2fd5c9cc7a6ce74fb5f6cb5ed3caee7a5472f538`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- mattermost
+- mattermost.tests.mattermost
+- mattermost.tests.mattermostWithTests
+- mmctl
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
