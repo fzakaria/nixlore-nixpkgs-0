@@ -1,23 +1,15 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argagg: fix build error
-Date: Fri, 27 Feb 2026 08:01:39 +0000
-Message-ID: <492998.rc2863061948@nixpkgs.nixlore.dev>
-In-Reply-To: <492998.rc2862509736@nixpkgs.nixlore.dev>
-References: <492998@nixpkgs.nixlore.dev> <492998.rc2862509736@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: Failed to install bootloader
+Date: Fri, 27 Feb 2026 09:11:01 +0000
+Message-ID: <493017.c3971707968@nixpkgs.nixlore.dev>
+In-Reply-To: <493017@nixpkgs.nixlore.dev>
+References: <493017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492998#discussion_r2863061948
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493017#issuecomment-3971707968
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argagg/package.nix b/pkgs/by-name/ar/argagg/package.nix
-> @@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace-fail "cmake_minimum_required( VERSION 2.8 )" "cmake_minimum_required(VERSION 3.10)"
->    '';
->  
-> +  # fixes: error: 'sprintf' is deprecated: This function is provided for compatibility reasons only.
-> +  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-Wno-error=deprecated-declarations";
-
-Thank you
+Hi @compguy284 looks like in your case the script failed to detect an existing entry.  Please open a new issue instead.
