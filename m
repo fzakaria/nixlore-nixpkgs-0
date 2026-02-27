@@ -1,41 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vikunja has Reflected HTML Injection via filter Parameter in Projects Module
-Date: Fri, 27 Feb 2026 11:40:27 +0000
-Message-ID: <494728@nixpkgs.nixlore.dev>
+Subject: Udisks: missing authorization check allows unprivileged users to restore luks headers via udisks d-bus api
+Date: Fri, 27 Feb 2026 11:40:29 +0000
+Message-ID: <494729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494729
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27116](https://nvd.nist.gov/vuln/detail/CVE-2026-27116)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0386)
-- affected package maintainers: cc @leona-ya
+- [CVE-2026-26103](https://nvd.nist.gov/vuln/detail/CVE-2026-26103)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0387)
+- affected package maintainers: cc @JohnAZoidberg, @jtojnar
 
 ## Description
 
-Vikunja is an open-source self-hosted task management platform. Prior to version 2.0.0, a reflected HTML injection vulnerability exists in the Projects module where the `filter` URL parameter is rendered into the DOM without output encoding when the user clicks "Filter." While `<script>` and `<iframe>` are blocked, `<svg>`, `<a>`, and formatting tags (`<h1>`, `**`, `<u>`) render without restriction — enabling SVG-based phishing buttons, external redirect links, and content spoofing within the trusted application origin. Version 2.0.0 fixes this issue.
+A flaw was found in the udisks storage management daemon that exposes a privileged D-Bus API for restoring LUKS encryption headers without proper authorization checks. The issue allows a local unprivileged user to instruct the root-owned udisks daemon to overwrite encryption metadata on block devices. This can permanently invalidate encryption keys and render encrypted volumes inaccessible. Successful exploitation results in a denial-of-service condition through irreversible data loss.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `vikunja` (0.24.6@nixos-25.11, 1.1.0@nixos-unstable)
+- `udisks` (2.10.2@nixos-25.11, 2.11.0@nixos-unstable)
+- `udisks2` (2.10.2@nixos-25.11, 2.11.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/go-vikunja/vikunja/security/advisories/GHSA-4qgr-4h56-8895
+Upstream advisory: https://github.com/storaged-project/udisks/security/advisories/GHSA-c75h-phf8-ccjm
+Upstream patch: https://github.com/storaged-project/udisks/commit/dca17c25c12d99a5d4f257b96f9df59c9c02952a
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494728
+GitHub: https://github.com/NixOS/nixpkgs/issues/494729
