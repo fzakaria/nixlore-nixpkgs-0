@@ -1,13 +1,13 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
-Date: Fri, 27 Feb 2026 11:46:13 +0000
-Message-ID: <469294.rc2863945761@nixpkgs.nixlore.dev>
-In-Reply-To: <469294.patch.839e2de5d856@nixpkgs.nixlore.dev>
-References: <469294@nixpkgs.nixlore.dev> <469294.patch.839e2de5d856@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 11:50:18 +0000
+Message-ID: <469294.rc2863960951@nixpkgs.nixlore.dev>
+In-Reply-To: <469294.rc2863945761@nixpkgs.nixlore.dev>
+References: <469294@nixpkgs.nixlore.dev> <469294.rc2863945761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2863945761
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2863960951
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Apparently this commit got GC'd https://github.com/NixOS/nixpkgs/issues/494264
-
-@Gskartwii what branch was this from?
+Oh whoops, I suppose a permalink is not so permanent after all with GitLab.
+I'm pretty sure this came from `wip-bootstrap-x86_64`, which still does have this file at the same location.
+Maybe it would be best to mirror the file here, it's very small after all.
