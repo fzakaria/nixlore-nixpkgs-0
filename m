@@ -1,55 +1,47 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] n8n: 1.123.17 -> 1.123.22, fix 6 CVEs
-Date: Fri, 27 Feb 2026 15:59:17 +0000
-Message-ID: <494849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: 1.123.17 -> 1.123.22
+Date: Fri, 27 Feb 2026 15:59:18 +0000
+Message-ID: <494849.patch.ddfa3cc149df@nixpkgs.nixlore.dev>
+In-Reply-To: <494849@nixpkgs.nixlore.dev>
+References: <494849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494849/commits/ddfa3cc149df2c651ca698cec0ac1609a35c154a
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.22
-
-Fixes https://github.com/NixOS/nixpkgs/issues/494747
-Fixes https://github.com/NixOS/nixpkgs/issues/494737
-Fixes https://github.com/NixOS/nixpkgs/issues/494734
-Fixes https://github.com/NixOS/nixpkgs/issues/494732
-Fixes https://github.com/NixOS/nixpkgs/issues/494736
-Fixes https://github.com/NixOS/nixpkgs/issues/494735
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: fixed on unstable by a new major version
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494849
-base-commit: 30407721246dae20e3feff0ef4dc101e4074cb10
+ pkgs/by-name/n8/n8n/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 5757949ca270..edb78d685e46 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -18,20 +18,20 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "1.123.17";
++  version = "1.123.22";
+ 
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     tag = "n8n@${finalAttrs.version}";
+-    hash = "sha256-VNVW15TQ6QSSDYgINpCoWDlqMAN0ia/ozs9fUorAZLs=";
++    hash = "sha256-BOmKZGH6rHRoGSvJXQiMf953aBS21g/uCz+cnK6gm+4=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-ukkNabsi6Fmnxh+/2/qLjkdV8Y21JQ+lxWnnTssAIA0=";
++    hash = "sha256-6FpfOtClQN+/V5oQfIT385zX9zw3P9Pg/s848SmdA/4=";
+   };
+ 
+   nativeBuildInputs = [
