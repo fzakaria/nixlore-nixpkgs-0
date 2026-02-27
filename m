@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: 0.14.10 -> 0.14.11
-Date: Fri, 27 Feb 2026 21:16:53 +0000
-Message-ID: <494590.merged.1772227013@nixpkgs.nixlore.dev>
-In-Reply-To: <494590@nixpkgs.nixlore.dev>
-References: <494590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydo: 0.26.0 -> 0.27.0
+Date: Fri, 27 Feb 2026 21:17:09 +0000
+Message-ID: <494594.merged.1772227029@nixpkgs.nixlore.dev>
+In-Reply-To: <494594@nixpkgs.nixlore.dev>
+References: <494594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494594
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c06e48fe24a70f0ed0e550c3ba72f6cb1c62011.
+Merged into master as 74a4601df200dbda481b0cd1e7d82d34c3513521.
