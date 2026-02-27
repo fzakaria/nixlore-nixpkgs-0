@@ -1,31 +1,48 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raze: move icon to spec-compliant location
-Date: Fri, 27 Feb 2026 23:41:29 +0000
-Message-ID: <495027.patch.2dee7745c095@nixpkgs.nixlore.dev>
-In-Reply-To: <495027@nixpkgs.nixlore.dev>
-References: <495027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remnote: move icon to spec-compliant location
+Date: Fri, 27 Feb 2026 23:43:45 +0000
+Message-ID: <495028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495027/commits/2dee7745c095e7084a3b5f3b0ad70e47c60b8827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495028
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raze/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Part of #428824
 
-diff --git a/pkgs/by-name/ra/raze/package.nix b/pkgs/by-name/ra/raze/package.nix
-index 37d5249f89e5..cdb4f7735c97 100644
---- a/pkgs/by-name/ra/raze/package.nix
-+++ b/pkgs/by-name/ra/raze/package.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mv $out/bin/raze $out/share/raze
-     makeWrapper $out/share/raze/raze $out/bin/raze \
-       --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ vulkan-loader ]}
--    install -Dm644 ../source/platform/posix/org.zdoom.Raze.256.png $out/share/pixmaps/org.zdoom.Raze.png
-+    install -Dm644 ../source/platform/posix/org.zdoom.Raze.256.png $out/share/icons/hicolor/256x256/apps/org.zdoom.Raze.png
-     install -Dm644 ../source/platform/posix/org.zdoom.Raze.desktop $out/share/applications/org.zdoom.Raze.desktop
-     install -Dm644 ../soundfont/raze.sf2 $out/share/raze/soundfonts/raze.sf2
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495028
+base-commit: 7622386d4aa5b3c86708e1917e1d0598ae212646
