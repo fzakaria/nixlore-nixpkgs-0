@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcad: install darwin bundle
-Date: Fri, 27 Feb 2026 10:07:58 +0000
-Message-ID: <490644.c3971976324@nixpkgs.nixlore.dev>
-In-Reply-To: <490644@nixpkgs.nixlore.dev>
-References: <490644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pimsync: 0.5.5 -> 0.5.6
+Date: Fri, 27 Feb 2026 10:10:26 +0000
+Message-ID: <490652.c3971988209@nixpkgs.nixlore.dev>
+In-Reply-To: <490652@nixpkgs.nixlore.dev>
+References: <490652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490644#issuecomment-3971976324
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490652#issuecomment-3971988209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@qxrein wants to merge this PR.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6475
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: qxrein is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qxrein is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
