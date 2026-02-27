@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] vikunja: 0.24.6 -> 2.1.0
-Date: Fri, 27 Feb 2026 17:08:27 +0000
-Message-ID: <494871.c3974056743@nixpkgs.nixlore.dev>
-In-Reply-To: <494871@nixpkgs.nixlore.dev>
-References: <494871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.24.1 -> 0.26.2
+Date: Fri, 27 Feb 2026 17:09:06 +0000
+Message-ID: <494874.r3868062213@nixpkgs.nixlore.dev>
+In-Reply-To: <494874@nixpkgs.nixlore.dev>
+References: <494874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494871#issuecomment-3974056743
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494874#pullrequestreview-3868062213
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs the module change...
+Approved.
+
+Reviewed-by: wlcx <wlcx@users.noreply.github.com>
