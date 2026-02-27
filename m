@@ -1,121 +1,50 @@
-From: "Litchi Pi" <litchi.pi@proton.me>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tableaunoir: init
-Date: Fri, 27 Feb 2026 17:23:38 +0000
-Message-ID: <494879.patch.fdf0a238c03c@nixpkgs.nixlore.dev>
-In-Reply-To: <494879@nixpkgs.nixlore.dev>
-References: <494879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbox: Move `updateScript` to `gitUpdater`
+Date: Fri, 27 Feb 2026 17:29:02 +0000
+Message-ID: <494880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494879/commits/fdf0a238c03c7ccadb477b7ceb90ab0f4fec1a2e
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494880
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Litchi Pi <litchi.pi@proton.me>
----
- .../modules/services/web-apps/tableaunoir.nix | 95 +++++++++++++++++++
- 1 file changed, 95 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/tableaunoir.nix
+This should hopefully be more effective for regular updates upon Buildbox releases.
 
-diff --git a/nixos/modules/services/web-apps/tableaunoir.nix b/nixos/modules/services/web-apps/tableaunoir.nix
-new file mode 100644
-index 000000000000..6f00a2dc51e2
---- /dev/null
-+++ b/nixos/modules/services/web-apps/tableaunoir.nix
-@@ -0,0 +1,95 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.tableaunoir;
-+  package = pkgs.tableaunoir.override {
-+    inherit (cfg) settings;
-+    buildElectronApp = false;
-+    buildWebsocketServer = cfg.wsServer.enable;
-+    socketAddr =
-+      if !(builtins.isNull cfg.wsServer.port) then
-+        { inherit (cfg.wsServer) port; }
-+      else
-+        "/run/tableaunoir/ws.sock";
-+  };
-+in
-+{
-+  options.services.tableaunoir = {
-+    enable = lib.mkEnableOption "Serve tableaunoir application";
-+    wsServer = {
-+      enable = lib.mkEnableOption "Server the websocket server";
-+      port = lib.mkOption {
-+        type = lib.types.nullOr lib.types.port;
-+        default = null;
-+        description = "Port for the websocket server, uses unix socket if null";
-+      };
-+      nginxVhost = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        description = ''
-+          If set to non-null, will configure this nginx virtualhost for
-+          proxying the websocket traffic to the tableaunoir ws server
-+        '';
-+        default = null;
-+      };
-+    };
-+    settings = lib.mkOption {
-+      type = lib.types.attrs;
-+      description = "Settings to add to the config.json file before building the app";
-+      default = { };
-+    };
-+    frontendNginxVhost = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      description = ''
-+        If set to non-null, will configure this nginx virtualhost for
-+        serving the frontend of tableaunoir
-+      '';
-+      default = null;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.tableaunoir-ws = lib.mkIf cfg.wsServer.enable {
-+      description = "Tableaunoir websocket server";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      wants = [ "network.target" ];
-+      serviceConfig = {
-+        DynamicUser = true;
-+        RuntimeDirectory = "tableaunoir";
-+      };
-+      script = ''
-+        ${package}/ws-server/tableaunoir-ws
-+      '';
-+    };
-+
-+    services.nginx.virtualHosts = lib.mkMerge [
-+      (lib.mkIf (!builtins.isNull cfg.frontendNginxVhost) {
-+        ${cfg.frontendNginxVhost} = {
-+          root = toString package;
-+          locations."/" = {
-+            tryFiles = "$uri $uri/ =404";
-+          };
-+          locations."/ws-server" = {
-+            return = "404";
-+          };
-+        };
-+      })
-+      (lib.mkIf (!builtins.isNull cfg.wsServer.nginxVhost) {
-+        ${cfg.wsServer.nginxVhost} = {
-+          locations."/" = {
-+            proxyPass =
-+              if builtins.isNull cfg.wsServer.port then
-+                "http://unix:/run/tableaunoir/ws.sock:/"
-+              else
-+                "http://127.0.0.1:${toString cfg.wsServer.port}";
-+            proxyWebsockets = true;
-+          };
-+        };
-+      })
-+    ];
-+  };
-+}
+This change seems to be necessary, as the @r-ryantm bot doesn't seem to pick up new Buildbox releases on the `nix-update-script` method.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494880
+base-commit: 5ff885f4cdb1cfcb9daed69286b87f12f7e44a40
