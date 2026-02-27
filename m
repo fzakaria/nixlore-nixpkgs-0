@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
-Date: Fri, 27 Feb 2026 09:32:06 +0000
-Message-ID: <494180.rc2863403338@nixpkgs.nixlore.dev>
-In-Reply-To: <494180.patch.950fb1481288@nixpkgs.nixlore.dev>
-References: <494180@nixpkgs.nixlore.dev> <494180.patch.950fb1481288@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 09:34:24 +0000
+Message-ID: <494180.rc2863413014@nixpkgs.nixlore.dev>
+In-Reply-To: <494180.rc2863403338@nixpkgs.nixlore.dev>
+References: <494180@nixpkgs.nixlore.dev> <494180.rc2863403338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#discussion_r2863403338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#discussion_r2863413014
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # No tags on GitLab
 > +  src = fetchPypi {
 
-why change to pypi ?
+ah i see comment above
