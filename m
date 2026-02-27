@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.mypy-boto3-batch: 1.42.57 -> 1.42.59
-Date: Fri, 27 Feb 2026 22:49:06 +0000
-Message-ID: <495012.patch.6b1558b667b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.mypy-boto3-cognito-idp: 1.42.37 -> 1.42.59
+Date: Fri, 27 Feb 2026 22:49:07 +0000
+Message-ID: <495012.patch.5485b903557e@nixpkgs.nixlore.dev>
 In-Reply-To: <495012@nixpkgs.nixlore.dev>
 References: <495012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495012/commits/6b1558b667b146dc1d591ca294b7a04b47b86707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495012/commits/5485b903557e2ba3cf5e5b1ddb57d1802050b50a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2f4f16b23d94..86646375fff3 100644
+index 86646375fff3..b7b628efb82e 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -163,8 +163,8 @@ in
-       "sha256-G3kwLm2IEgXNFrs8V2uCj0su2S3P72FzmWSOEYjlV4c=";
+@@ -311,8 +311,8 @@ in
+       "sha256-N9PEmvqI7Yc7AAuDdOj1iePSq7hJTgOmS+4z7GzYd98=";
  
-   mypy-boto3-batch =
--    buildMypyBoto3Package "batch" "1.42.57"
--      "sha256-aP8CxnYZiQs/5mWsCfWSz4RSsRkqSDNXVGuesSw0xdg=";
-+    buildMypyBoto3Package "batch" "1.42.59"
-+      "sha256-RYL6s/uF5iFEIEFewaq2gXX7YeKgC1EWomCRyerJZS4=";
+   mypy-boto3-cognito-idp =
+-    buildMypyBoto3Package "cognito-idp" "1.42.37"
+-      "sha256-Njxu5vNc9GPHqBTIvUMQGYxjVSYJrqQMbgd0B2e98pQ=";
++    buildMypyBoto3Package "cognito-idp" "1.42.59"
++      "sha256-TE+BT1wJvhWsNq1nnyiX6QbT0oHVCvMa/YzChpI3gls=";
  
-   mypy-boto3-billingconductor =
-     buildMypyBoto3Package "billingconductor" "1.42.7"
+   mypy-boto3-cognito-sync =
+     buildMypyBoto3Package "cognito-sync" "1.42.3"
