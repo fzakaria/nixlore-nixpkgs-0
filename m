@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LilaHummel" <LilaHummel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.10 -> 2.42.11
-Date: Fri, 27 Feb 2026 23:47:04 +0000
-Message-ID: <495008.c3975747216@nixpkgs.nixlore.dev>
-In-Reply-To: <495008@nixpkgs.nixlore.dev>
-References: <495008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac2mp3: init at 1.0.1
+Date: Fri, 27 Feb 2026 23:52:10 +0000
+Message-ID: <494902.rc2866668513@nixpkgs.nixlore.dev>
+In-Reply-To: <494902.rc2865846091@nixpkgs.nixlore.dev>
+References: <494902@nixpkgs.nixlore.dev> <494902.rc2865846091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495008#issuecomment-3975747216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902#discussion_r2866668513
+X-GitHub-Login: LilaHummel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gerg-L wants to merge this PR.
+> diff --git a/pkgs/by-name/fl/flac2mp3/package.nix b/pkgs/by-name/fl/flac2mp3/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    tag = version;
+> +    hash = "sha256-mzZAlCMQYcKEkeJ0464zE1+F5KwA9IjvAbx6aZVCaxI=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      # Fix https://github.com/robinbowes/flac2mp3/issues/58
+> +      url = "https://github.com/lfence/flac2mp3/commit/cf89d4abe09595299fcced61a42ed423a0186c20.patch";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gerg-L is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Huh. When I did this I was under the impression that the PR 59 commit makes the desired behavior opt-in. I was wrong though, it does the right thing by default, so let's use that patch which is nicer anyway.
