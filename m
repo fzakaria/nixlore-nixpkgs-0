@@ -1,53 +1,37 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next-25.11] python314Packages.msrest: disable failing tests
-Date: Fri, 27 Feb 2026 00:15:20 +0000
-Message-ID: <494524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.msrest: disable failing tests
+Date: Fri, 27 Feb 2026 00:15:21 +0000
+Message-ID: <494524.patch.0eb9bf4ff43b@nixpkgs.nixlore.dev>
+In-Reply-To: <494524@nixpkgs.nixlore.dev>
+References: <494524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494524/commits/0eb9bf4ff43b928476f5eaa0d8fdd938386f3eaf
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of f3e179d71020a7386d77464ed0fd212c5173a310 from https://github.com/NixOS/nixpkgs/pull/491007.
-
-(Despite the commit message, `python313Packages.msrest` is actually also affected.)
-
-Hydra: https://hydra.nixos.org/build/322937899/nixlog/1
-Upstream issue: https://github.com/Azure/msrest-for-python/issues/267
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `python3{12,13}Packages.msrest`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit f3e179d71020a7386d77464ed0fd212c5173a310)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494524
-base-commit: 882c63c61971ea749150a44f0a774d44c7393689
+ pkgs/development/python-modules/msrest/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
+index 0e3062e4de94..435b5811657e 100644
+--- a/pkgs/development/python-modules/msrest/default.nix
++++ b/pkgs/development/python-modules/msrest/default.nix
+@@ -70,6 +70,13 @@ buildPythonPackage {
+     "test_eventgrid_domain_auth"
+   ];
+ 
++  disabledTestPaths = [
++    # 2 AssertionErrors... See:
++    # https://github.com/Azure/msrest-for-python/issues/267
++    "tests/asynctests/test_async_client.py::TestServiceClient::test_client_send"
++    "tests/test_client.py::TestServiceClient::test_client_send"
++  ];
++
+   pythonImportsCheck = [ "msrest" ];
+ 
+   meta = {
