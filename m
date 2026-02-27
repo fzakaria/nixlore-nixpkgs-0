@@ -1,30 +1,60 @@
-From: "faukah" <fau@faukah.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nh: add faukah to maintainers
-Date: Fri, 27 Feb 2026 18:15:14 +0000
-Message-ID: <494893.patch.d3ac52a8761b@nixpkgs.nixlore.dev>
-In-Reply-To: <494893@nixpkgs.nixlore.dev>
-References: <494893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kaidan_0.14.0_=E2=86=92_0.15.0?=
+Date: Fri, 27 Feb 2026 18:15:33 +0000
+Message-ID: <494894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494893/commits/d3ac52a8761bc0efa5dcef50697678bb634abbf2
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494894
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/nh.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Nixpkgs version
 
-diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-index d40c445b2f6b..6ed9f1e919d2 100644
---- a/nixos/modules/programs/nh.nix
-+++ b/nixos/modules/programs/nh.nix
-@@ -12,6 +12,7 @@ in
-     NotAShelf
-     mdaniels5757
-     viperML
-+    faukah
-   ];
- 
-   options.programs.nh = {
+- Unstable (26.05)
+
+### Package name
+
+kaidan
+
+### Upstream version
+
+0.15.0
+
+### Nixpkgs version
+
+0.14.0
+
+### Changelog
+
+https://invent.kde.org/network/kaidan/-/blob/v0.15.0/NEWS.md?ref_type=tags
+
+### Additional context
+
+Requires qxmpp 1.14 and thus https://github.com/NixOS/nixpkgs/pull/485042.
+
+### Notify maintainers
+
+@astro @eljamm @ethancedwards8 @OPNA2608 @phanirithvij @Prince213 @wegank
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/494894
