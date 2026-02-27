@@ -1,27 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/murmur: Rework TLS settings and simplify use of ACME certificates
-Date: Fri, 27 Feb 2026 06:09:23 +0000
-Message-ID: <445715.c3971000893@nixpkgs.nixlore.dev>
-In-Reply-To: <445715@nixpkgs.nixlore.dev>
-References: <445715@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 20:32:25 +0000
+Message-ID: <445715.rc2866091287@nixpkgs.nixlore.dev>
+In-Reply-To: <445715.patch.309bf1db8096@nixpkgs.nixlore.dev>
+References: <445715@nixpkgs.nixlore.dev> <445715.patch.309bf1db8096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445715#issuecomment-3971000893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445715#discussion_r2866091287
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+> @@ -237,22 +245,41 @@ in
+> [...]
+> -      };
+> -
+> -      sslCa = lib.mkOption {
+> -        type = lib.types.nullOr lib.types.path;
+> -        default = null;
+> -        description = "Path to your SSL CA certificate.";
+> +      tls = {
+> +        certPath = lib.mkOption {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Nit: redundant/superflous. It doesn't make sense to pass anything but a path here and the type makes it clear too.
 
-:x: Pull Request could not be merged (#305350)
+```suggestion
+        cert = lib.mkOption {
+```
