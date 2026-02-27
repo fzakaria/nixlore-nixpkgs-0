@@ -1,48 +1,123 @@
-From: "fkeglevich" <fkeglevich@users.noreply.github.com>
+From: =?utf-8?q?Fl=C3=A1vio_Keglevich?= <fkeglevich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neuralnote init
-Date: Fri, 27 Feb 2026 18:07:53 +0000
-Message-ID: <494890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neuralnote init
+Date: Fri, 27 Feb 2026 18:07:54 +0000
+Message-ID: <494890.patch.cc1bc5970dbb@nixpkgs.nixlore.dev>
+In-Reply-To: <494890@nixpkgs.nixlore.dev>
+References: <494890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494890/commits/cc1bc5970dbb8401909b72e86eb68a28bbd6ce01
 X-GitHub-Login: fkeglevich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[NeuralNote](https://github.com/DamRsn/NeuralNote) is a state-of-the-art Audio to MIDI conversion that works both as a standalone application and as a VST3 plugin for DAWs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494890
-base-commit: ce1584c6c4a85dca48f484a80cce3c05162c00e4
+ pkgs/by-name/ne/neuralnote/package.nix | 98 ++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/ne/neuralnote/package.nix
+
+diff --git a/pkgs/by-name/ne/neuralnote/package.nix b/pkgs/by-name/ne/neuralnote/package.nix
+new file mode 100644
+index 000000000000..d6ddc67dabf6
+--- /dev/null
++++ b/pkgs/by-name/ne/neuralnote/package.nix
+@@ -0,0 +1,98 @@
++{
++  stdenv,
++  fetchzip,
++  lib,
++  autoPatchelfHook,
++  makeWrapper,
++  libatomic_ops,
++  alsa-lib,
++  freetype,
++  libjack2,
++  libGL,
++  curl,
++  xorg,
++  fontconfig,
++}:
++stdenv.mkDerivation rec {
++  pname = "neuralnote";
++  version = "1.1.0";
++
++  srcs = [
++    (fetchzip {
++      name = "app";
++      url = "https://github.com/DamRsn/NeuralNote/releases/download/v${version}/NeuralNote_Standalone_Linux.zip";
++      sha256 = "sha256-Yi7Fj6kqTRAdwACUPvQwc5mqUMtkejkzGQCSLeWV8uU=";
++    })
++    (fetchzip {
++      name = "vst";
++      url = "https://github.com/DamRsn/NeuralNote/releases/download/v${version}/NeuralNote_VST3_Linux.zip";
++      sha256 = "sha256-nP7C0t21sQo9aR/7RR03uo60APvZHoGq7yT13jnohEI=";
++    })
++  ];
++
++  sourceRoot = ".";
++
++  buildInputs = [
++    libatomic_ops
++    alsa-lib
++    freetype
++    fontconfig
++    libjack2
++    libGL
++    curl
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXext
++    xorg.libXinerama
++    xorg.libXrender
++    xorg.libXrandr
++    xorg.libXdmcp
++    xorg.libXtst
++    stdenv.cc.cc.lib
++  ];
++
++  nativeBuildInputs = [makeWrapper autoPatchelfHook];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/vst3/NeuralNote.vst3
++    cp -r vst/Contents $out/lib/vst3/NeuralNote.vst3
++    
++    mkdir -p $out/bin/
++    mv ./app/NeuralNote ./app/$pname
++    install -m 755 -D ./app/$pname $out/bin/$pname
++
++    runHook postInstall
++  '';
++
++  postFixup = let
++    libPath = lib.makeLibraryPath [
++      libatomic_ops
++      alsa-lib
++      freetype
++      fontconfig
++      libjack2
++      libGL
++      curl
++      xorg.libX11
++      xorg.libXcursor
++      xorg.libXext
++      xorg.libXinerama
++      xorg.libXrender
++      xorg.libXrandr
++      xorg.libXdmcp
++      xorg.libXtst
++    ];
++  in ''
++    wrapProgram $out/bin/$pname \
++      --set LD_LIBRARY_PATH ${libPath}
++  '';
++
++  meta = with lib; {
++    description = "neuralnote";
++    homepage = "https://github.com/DamRsn/NeuralNote";
++    mainProgram = pname;
++    platforms = platforms.x86_64;
++  };
++}
