@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] netexec: apply patch for CVE-2026-27884
-Date: Fri, 27 Feb 2026 22:19:44 +0000
-Message-ID: <494999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netexec: apply patch for CVE-2026-27884
+Date: Fri, 27 Feb 2026 22:19:45 +0000
+Message-ID: <494999.patch.b52f03966227@nixpkgs.nixlore.dev>
+In-Reply-To: <494999@nixpkgs.nixlore.dev>
+References: <494999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494999/commits/b52f03966227f901e2399b68a6313a899e0a1f00
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Fixes #494755
 
-Not-cherry-picked-because: unstable is using a different version and a different set of dependencies.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: unstable is using a different version and a
+different set of dependencies.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494999
-base-commit: 22ed20d08ba568ecc66aa34e0967f77367b8975a
+ pkgs/by-name/ne/netexec/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
+index 858d52bf0e49..350aa2e5623e 100644
+--- a/pkgs/by-name/ne/netexec/package.nix
++++ b/pkgs/by-name/ne/netexec/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   python312,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -45,6 +46,14 @@ python.pkgs.buildPythonApplication rec {
+     "neo4j"
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-27884.patch";
++      url = "https://github.com/Pennyw0rth/NetExec/commit/7d027f2774d0520b322d60f9c99b9ab3edb4035e.patch";
++      hash = "sha256-2iVQypHbjPSH4Tg+TTLHuGFdN1MGVXIvt1Lfgc1QqJw=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail " @ git+https://github.com/fortra/impacket.git" "" \
