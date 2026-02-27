@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hongdown: 0.3.2 -> 0.3.4
-Date: Fri, 27 Feb 2026 21:50:26 +0000
-Message-ID: <494618.r3869237973@nixpkgs.nixlore.dev>
-In-Reply-To: <494618@nixpkgs.nixlore.dev>
-References: <494618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery_2: 2.53.5 -> 2.53.6
+Date: Fri, 27 Feb 2026 21:51:05 +0000
+Message-ID: <494644.r3869241305@nixpkgs.nixlore.dev>
+In-Reply-To: <494644@nixpkgs.nixlore.dev>
+References: <494644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494618#pullrequestreview-3869237973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494644#pullrequestreview-3869241305
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
