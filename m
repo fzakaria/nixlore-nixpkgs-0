@@ -1,21 +1,24 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: force /bin/sh to remote hosts calls in process.run_wrapper
-Date: Fri, 27 Feb 2026 11:56:55 +0000
-Message-ID: <494720.r3866555703@nixpkgs.nixlore.dev>
-In-Reply-To: <494720@nixpkgs.nixlore.dev>
-References: <494720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.7.2esr -> 140.8.0esr
+Date: Fri, 27 Feb 2026 12:04:26 +0000
+Message-ID: <494790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494720#pullrequestreview-3866555703
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #494045.
 
-Built and successfully tested!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I tested `nixos-rebuild switch --flake .#remote-server --target-host root@remote-server && ssh root@remote-server sudo reboot now` and everything worked.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: magneticflux- <magneticflux-@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494790
+base-commit: a41810f5214ed743cbcf21c7ffdfb6e543d408eb
