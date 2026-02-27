@@ -1,79 +1,75 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/57] nixos-rebuild-ng: use Enum instead of class for PRESERVE_ENV
-Date: Fri, 27 Feb 2026 00:19:51 +0000
-Message-ID: <494525.patch.20a16e726574@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/57] nixos-rebuild-ng: move _get_hostname to Flake
+Date: Fri, 27 Feb 2026 00:19:52 +0000
+Message-ID: <494525.patch.4a20ecbfd755@nixpkgs.nixlore.dev>
 In-Reply-To: <494525@nixpkgs.nixlore.dev>
 References: <494525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494525/commits/20a16e7265747561c94b3642393614f08afad2e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494525/commits/4a20ecbfd75518fd5e96f588b67517a0ab469d5c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/nixos_rebuild/process.py              | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ .../src/nixos_rebuild/models.py               | 32 +++++++++----------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-index 2449c69cbeae..75b4e2b96823 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-@@ -7,8 +7,9 @@ import shlex
- import subprocess
- from collections.abc import Mapping, Sequence
- from dataclasses import dataclass
-+from enum import Enum
- from ipaddress import AddressValueError, IPv6Address
--from typing import Final, Self, TextIO, TypedDict, Unpack, override
-+from typing import Final, Literal, Self, TextIO, TypedDict, Unpack, override
- 
- from . import tmpdir
- 
-@@ -24,15 +25,20 @@ SSH_DEFAULT_OPTS: Final = [
- ]
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+index f8c20878f5e1..7fb37e8f97a9 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+@@ -63,20 +63,6 @@ class BuildAttr:
+         return cls(Path(file or "default.nix"), attr)
  
  
--class _PreserveEnv:
--    __slots__ = ()
-+class _Env(Enum):
-+    PRESERVE_ENV = "PRESERVE"
- 
-     @override
-     def __repr__(self) -> str:
--        return "PRESERVE"
-+        return self.value
-+
-+
-+PRESERVE_ENV: Final = _Env.PRESERVE_ENV
- 
- 
--PRESERVE_ENV: Final = _PreserveEnv()
-+type Arg = str | bytes | os.PathLike[str] | os.PathLike[bytes]
-+type Args = Sequence[Arg]
-+type EnvValue = str | Literal[_Env.PRESERVE_ENV]
- 
- 
- @dataclass(frozen=True)
-@@ -44,11 +50,6 @@ class _RawShellArg:
-         return self.value
- 
- 
--type Arg = str | bytes | os.PathLike[str] | os.PathLike[bytes]
--type Args = Sequence[Arg]
--type EnvValue = str | _PreserveEnv
+-def _get_hostname(target_host: Remote | None) -> str | None:
+-    if target_host:
+-        try:
+-            return run_wrapper(
+-                ["uname", "-n"],
+-                capture_output=True,
+-                remote=target_host,
+-            ).stdout.strip()
+-        except (AttributeError, subprocess.CalledProcessError):
+-            return None
+-    else:
+-        return platform.node()
 -
 -
  @dataclass(frozen=True)
- class Remote:
-     host: str
-@@ -253,7 +254,7 @@ def _resolve_env_local(env: dict[str, EnvValue]) -> dict[str, str]:
-     result: dict[str, str] = {}
+ class Flake:
+     path: str
+@@ -95,9 +81,7 @@ class Flake:
+         m = cls._re.match(flake_str)
+         assert m is not None, f"got no matches for {flake_str}"
+         attr = m.group("attr")
+-        nixos_attr = (
+-            f'nixosConfigurations."{attr or _get_hostname(target_host) or "default"}"'
+-        )
++        nixos_attr = f'nixosConfigurations."{attr or cls._get_hostname(target_host) or "default"}"'
+         path = m.group("path")
+         return cls(path, nixos_attr)
  
-     for k, v in env.items():
--        if isinstance(v, _PreserveEnv):
-+        if v == PRESERVE_ENV:
-             cur = os.environ.get(k)
-             if cur is not None:
-                 result[k] = cur
+@@ -126,6 +110,20 @@ class Flake:
+         except FileNotFoundError:
+             return self.path
+ 
++    @staticmethod
++    def _get_hostname(target_host: Remote | None) -> str | None:
++        if target_host:
++            try:
++                return run_wrapper(
++                    ["uname", "-n"],
++                    capture_output=True,
++                    remote=target_host,
++                ).stdout.strip()
++            except (AttributeError, subprocess.CalledProcessError):
++                return None
++        else:
++            return platform.node()
++
+ 
+ @dataclass(frozen=True)
+ class Generation:
