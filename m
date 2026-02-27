@@ -1,10 +1,12 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] repath-studio: add nixos test
-Date: Fri, 27 Feb 2026 06:22:40 +0000
-Message-ID: <494608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] repath-studio: add nixos test
+Date: Fri, 27 Feb 2026 06:22:41 +0000
+Message-ID: <494608.patch.093d78df58f5@nixpkgs.nixlore.dev>
+In-Reply-To: <494608@nixpkgs.nixlore.dev>
+References: <494608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608/commits/093d78df58f5cae2df05c07df17d3acfd3a48e05
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,217 @@ Content-Transfer-Encoding: 8bit
 
 migrated from ngi-nix/ngipkgs
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494608
-base-commit: c0f3d81a7ddbc2b1332be0d8481a672b4f6004d6
+ nixos/tests/all-tests.nix                 |  1 +
+ nixos/tests/repath-studio.nix             | 64 +++++++++++++++
+ pkgs/by-name/re/repath-studio/package.nix | 99 ++++++++++++-----------
+ 3 files changed, 116 insertions(+), 48 deletions(-)
+ create mode 100644 nixos/tests/repath-studio.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7892274095aa..41f3651e0554 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1398,6 +1398,7 @@ in
+   refind = runTest ./refind.nix;
+   remark42 = runTest ./remark42.nix;
+   renovate = runTest ./renovate.nix;
++  repath-studio = runTest ./repath-studio.nix;
+   replace-dependencies = handleTest ./replace-dependencies { };
+   reposilite = runTest ./reposilite.nix;
+   restartByActivationScript = runTest ./restart-by-activation-script.nix;
+diff --git a/nixos/tests/repath-studio.nix b/nixos/tests/repath-studio.nix
+new file mode 100644
+index 000000000000..15242fdedc88
+--- /dev/null
++++ b/nixos/tests/repath-studio.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  pkgs,
++  ...
++}:
++
++{
++  name = "Repath Studio";
++
++  nodes = {
++    machine =
++      { pkgs, ... }:
++      {
++        imports = [
++          # enable graphical session + users (alice, bob)
++          ./common/x11.nix
++          ./common/user-account.nix
++        ];
++
++        services.xserver.enable = true;
++        test-support.displayManager.auto.user = "alice";
++
++        environment.systemPackages = with pkgs; [
++          xdotool
++          repath-studio
++        ];
++
++        # electron application, give more memory
++        virtualisation.memorySize = 4096;
++      };
++  };
++
++  enableOCR = true;
++
++  # Debug interactively with:
++  # - nix run .#nixosTests.repath-studio.driverInteractive -L
++  # - start_all()/run_tests()
++  # ssh -o User=root vsock%3 (can also do vsock/3, but % works with scp etc.)
++  interactive.sshBackdoor.enable = true;
++
++  testScript = /* python */ ''
++    start_all()
++
++    machine.wait_for_x()
++    machine.succeed("env DISPLAY=:0 sudo -u alice repath-studio &> /tmp/repath.log &")
++    machine.wait_for_text(r"(Welcome|Repath|Studio)") # initial telemetry prompt
++
++    machine.screenshot("Repath-Studio-GUI-Welcome")
++    machine.send_key("kp_enter") # OK
++
++    # sleep is required it needs time to dismiss the dialog
++    machine.sleep(2)
++    machine.send_key("ctrl-shift-s")
++    machine.sleep(2)
++    machine.send_chars("/tmp/saved.rps\n")
++    machine.sleep(2)
++    print(machine.succeed("cat /tmp/saved.rps"))
++    assert "${pkgs.repath-studio.version}" in machine.succeed("cat /tmp/saved.rps")
++
++    machine.screenshot("Repath-Studio-GUI")
++  '';
++
++  meta.maintainers = lib.teams.ngi.members;
++}
+diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
+index ebf0e5855aa3..2fe1a2dcfdd3 100644
+--- a/pkgs/by-name/re/repath-studio/package.nix
++++ b/pkgs/by-name/re/repath-studio/package.nix
+@@ -17,6 +17,8 @@
+   replaceVars,
+ 
+   vulkan-loader,
++
++  nixosTests,
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "repath-studio";
+@@ -67,53 +69,6 @@ buildNpmPackage (finalAttrs: {
+       --replace-fail ":shadow-git-inject/version" '"v${finalAttrs.version}"'
+   '';
+ 
+-  passthru = {
+-    # this was taken and adapted from "logseq" package's nixpkgs derivation
+-    mavenRepo = stdenv.mkDerivation {
+-      name = "repath-studio-${finalAttrs.version}-maven-deps";
+-      inherit (finalAttrs) src patches;
+-
+-      nativeBuildInputs = [ clojure ];
+-
+-      buildPhase = ''
+-        runHook preBuild
+-
+-        export HOME="$(mktemp -d)"
+-        mkdir -p "$out"
+-
+-        # -P       -> resolve all normal deps
+-        # -M:alias -> resolve extra-deps of the listed aliases
+-        clj -Sdeps "{:mvn/local-repo \"$out\"}" -P -M:dev:cljs
+-
+-        runHook postBuild
+-      '';
+-
+-      # copied from buildMavenPackage
+-      # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
+-      installPhase = ''
+-        runHook preInstall
+-
+-        find $out -type f \( \
+-          -name \*.lastUpdated \
+-          -o -name resolver-status.properties \
+-          -o -name _remote.repositories \) \
+-          -delete
+-
+-        runHook postInstall
+-      '';
+-
+-      dontFixup = true;
+-
+-      outputHash = "sha256-ytS7JiQUC7U0vxuQddxQfDnm0Pt4stkRBfiIlbOpeTk=";
+-      outputHashMode = "recursive";
+-      outputHashAlgo = "sha256";
+-    };
+-
+-    clojureWithCache = writeShellScriptBin "clojure" ''
+-      exec ${lib.getExe' clojure "clojure"} -Sdeps '{:mvn/local-repo "${finalAttrs.passthru.mavenRepo}"}' "$@"
+-    '';
+-  };
+-
+   buildPhase = ''
+     runHook preBuild
+ 
+@@ -189,7 +144,55 @@ buildNpmPackage (finalAttrs: {
+     })
+   ];
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    # this was taken and adapted from "logseq" package's nixpkgs derivation
++    mavenRepo = stdenv.mkDerivation {
++      name = "repath-studio-${finalAttrs.version}-maven-deps";
++      inherit (finalAttrs) src patches;
++
++      nativeBuildInputs = [ clojure ];
++
++      buildPhase = ''
++        runHook preBuild
++
++        export HOME="$(mktemp -d)"
++        mkdir -p "$out"
++
++        # -P       -> resolve all normal deps
++        # -M:alias -> resolve extra-deps of the listed aliases
++        clj -Sdeps "{:mvn/local-repo \"$out\"}" -P -M:dev:cljs
++
++        runHook postBuild
++      '';
++
++      # copied from buildMavenPackage
++      # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
++      installPhase = ''
++        runHook preInstall
++
++        find $out -type f \( \
++          -name \*.lastUpdated \
++          -o -name resolver-status.properties \
++          -o -name _remote.repositories \) \
++          -delete
++
++        runHook postInstall
++      '';
++
++      dontFixup = true;
++
++      outputHash = "sha256-ytS7JiQUC7U0vxuQddxQfDnm0Pt4stkRBfiIlbOpeTk=";
++      outputHashMode = "recursive";
++      outputHashAlgo = "sha256";
++    };
++
++    clojureWithCache = writeShellScriptBin "clojure" ''
++      exec ${lib.getExe' clojure "clojure"} -Sdeps '{:mvn/local-repo "${finalAttrs.passthru.mavenRepo}"}' "$@"
++    '';
++
++    updateScript = ./update.sh;
++    tests = { inherit (nixosTests) repath-studio; };
++  };
+ 
+   meta = {
+     changelog = "https://github.com/repath-studio/repath-studio/blob/v${finalAttrs.src.rev}/CHANGELOG.md";
