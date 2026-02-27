@@ -1,49 +1,29 @@
-From: "Vinicius Deolindo" <git@vini.cat>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mos: 3.5.0 -> 4.0.2
-Date: Fri, 27 Feb 2026 19:27:54 +0000
-Message-ID: <494915.patch.69224977f681@nixpkgs.nixlore.dev>
-In-Reply-To: <494915@nixpkgs.nixlore.dev>
-References: <494915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac2mp3: init at 1.0.1
+Date: Fri, 27 Feb 2026 19:27:56 +0000
+Message-ID: <494902.rc2865860184@nixpkgs.nixlore.dev>
+In-Reply-To: <494902.patch.81e08d58b388@nixpkgs.nixlore.dev>
+References: <494902@nixpkgs.nixlore.dev> <494902.patch.81e08d58b388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494915/commits/69224977f681587ef86dc37de3cb974533c61eda
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902#discussion_r2865860184
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mos/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/fl/flac2mp3/package.nix b/pkgs/by-name/fl/flac2mp3/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "flac2mp3";
+> +  version = "1.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "robinbowes";
+> +    repo = "flac2mp3";
+> +    tag = version;
 
-diff --git a/pkgs/by-name/mo/mos/package.nix b/pkgs/by-name/mo/mos/package.nix
-index d53f14f4ce75..4ac9ee5d042f 100644
---- a/pkgs/by-name/mo/mos/package.nix
-+++ b/pkgs/by-name/mo/mos/package.nix
-@@ -2,21 +2,21 @@
-   lib,
-   stdenvNoCC,
-   fetchurl,
--  undmg,
-+  unzip,
-   nix-update-script,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mos";
--  version = "3.5.0";
-+  version = "4.0.2";
- 
-   src = fetchurl {
--    url = "https://github.com/Caldis/Mos/releases/download/${finalAttrs.version}/Mos.Versions.${finalAttrs.version}.dmg";
--    hash = "sha256-o2H4cfMudjoQHfKeV4ORiO9/szoomFP0IP6D6ecMAI4=";
-+    url = "https://github.com/Caldis/Mos/releases/download/${finalAttrs.version}/Mos.Versions.${finalAttrs.version}-20260308.2.zip";
-+    hash = "sha256-1DBFRIRjR9Fcl5DtHeuwn3qZgQ+jWRujYFzjPqa3/dY=";
-   };
-   sourceRoot = ".";
- 
-   nativeBuildInputs = [
--    undmg
-+    unzip
-   ];
- 
-   installPhase = ''
+```suggestion
+    tag = finalPackage.version;
+```
