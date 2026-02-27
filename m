@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.21 -> 1.3.22
-Date: Fri, 27 Feb 2026 06:08:54 +0000
-Message-ID: <494515.merged.1772172534@nixpkgs.nixlore.dev>
-In-Reply-To: <494515@nixpkgs.nixlore.dev>
-References: <494515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-headers: 1.618.2 -> 1.619.0
+Date: Fri, 27 Feb 2026 06:27:20 +0000
+Message-ID: <494517.merged.1772173640@nixpkgs.nixlore.dev>
+In-Reply-To: <494517@nixpkgs.nixlore.dev>
+References: <494517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494515
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494517
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bde6ce623f9c1617e0a3e73f1975bcfa39ab62f2.
+Merged into master as 2643850a303e93b0b8a98ee79ce960e49f5ddc01.
