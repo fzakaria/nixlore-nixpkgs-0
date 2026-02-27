@@ -1,84 +1,50 @@
-From: "bgl gwyng" <bgl@gwyng.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/rancher: reformat code
-Date: Fri, 27 Feb 2026 12:23:46 +0000
-Message-ID: <494799.patch.8be158d69571@nixpkgs.nixlore.dev>
-In-Reply-To: <494799@nixpkgs.nixlore.dev>
-References: <494799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add Zaczero to python team
+Date: Fri, 27 Feb 2026 12:24:00 +0000
+Message-ID: <494800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494799/commits/8be158d69571829f08ee1622a241a242094f1c7c
-X-GitHub-Login: bglgwyng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494800
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/cluster/rancher/default.nix | 12 +++++-------
- nixos/modules/services/cluster/rancher/k3s.nix     | 10 +++++-----
- nixos/modules/services/cluster/rancher/rke2.nix    |  8 ++++----
- 3 files changed, 14 insertions(+), 16 deletions(-)
+I want to help with Python interpreter for nixpkgs.
 
-diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-index bf18d49cee09..1e0aaf96c1f7 100644
---- a/nixos/modules/services/cluster/rancher/default.nix
-+++ b/nixos/modules/services/cluster/rancher/default.nix
-@@ -904,13 +904,11 @@ let
-           })
-           // (lib.optionalAttrs (cfg.extraContainerdSettings != null) {
-             ${containerdConfigTemplateFile} = {
--              "L+".argument = "${
--                pkgs.runCommand "config.toml.tmpl" { } ''
--                  echo '{{ template "base" . }}' > $out
--                  echo >> $out
--                  cat ${containerdSettingsFormat.generate "extra-containerd-settings.toml" cfg.extraContainerdSettings} >> $out
--                ''
--              }";
-+              "L+".argument = "${pkgs.runCommand "config.toml.tmpl" { } ''
-+                echo '{{ template "base" . }}' > $out
-+                echo >> $out
-+                cat ${containerdSettingsFormat.generate "extra-containerd-settings.toml" cfg.extraContainerdSettings} >> $out
-+              ''}";
-             };
-           })
-           // (lib.mapAttrs' mkChartRule helmCharts);
-diff --git a/nixos/modules/services/cluster/rancher/k3s.nix b/nixos/modules/services/cluster/rancher/k3s.nix
-index e05805e62d46..c2c86c62b3f5 100644
---- a/nixos/modules/services/cluster/rancher/k3s.nix
-+++ b/nixos/modules/services/cluster/rancher/k3s.nix
-@@ -116,11 +116,11 @@ in
- 
-   config = lib.mkIf cfg.enable (
-     lib.recursiveUpdate baseModule.config {
--      warnings = baseModule.config.warnings ++ (
--        lib.optional (
--          cfg.disableAgent && cfg.images != [ ]
--        ) "k3s: Images are only imported on nodes with an enabled agent, they will be ignored by this node."
--      );
-+      warnings =
-+        baseModule.config.warnings
-+        ++ (lib.optional (cfg.disableAgent && cfg.images != [ ])
-+          "k3s: Images are only imported on nodes with an enabled agent, they will be ignored by this node."
-+        );
- 
-       assertions = baseModule.config.assertions ++ [
-         {
-diff --git a/nixos/modules/services/cluster/rancher/rke2.nix b/nixos/modules/services/cluster/rancher/rke2.nix
-index db5c8b1f2a1d..23c4dbfea753 100644
---- a/nixos/modules/services/cluster/rancher/rke2.nix
-+++ b/nixos/modules/services/cluster/rancher/rke2.nix
-@@ -122,11 +122,11 @@ in
- 
-   config = lib.mkIf cfg.enable (
-     lib.recursiveUpdate baseModule.config {
--      warnings = baseModule.config.warnings ++ (
--        lib.optional (
-+      warnings =
-+        baseModule.config.warnings
-+        ++ (lib.optional (
-           cfg.role == "agent" && cfg.cni != null
--        ) "rke2: cni should not be set if role is 'agent'"
--      );
-+        ) "rke2: cni should not be set if role is 'agent'");
- 
-       assertions = baseModule.config.assertions;
- 
+Based on https://github.com/NixOS/nixpkgs/pull/446749 I believe the extra hands may be needed.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494800
+base-commit: a7b70888cc57891f3678046a256872f68d319d2d
