@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ldap3: add optional support for GSSAPI
-Date: Fri, 27 Feb 2026 03:32:52 +0000
-Message-ID: <489070.rc2862324486@nixpkgs.nixlore.dev>
-In-Reply-To: <489070.patch.a0cf82c61761@nixpkgs.nixlore.dev>
-References: <489070@nixpkgs.nixlore.dev> <489070.patch.a0cf82c61761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
+Date: Fri, 27 Feb 2026 09:50:52 +0000
+Message-ID: <489526.rc2863480466@nixpkgs.nixlore.dev>
+In-Reply-To: <489526.rc2861348574@nixpkgs.nixlore.dev>
+References: <489526@nixpkgs.nixlore.dev> <489526.rc2861348574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489070#discussion_r2862324486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#discussion_r2863480466
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
-> @@ -41,6 +43,8 @@ buildPythonPackage rec {
->  
->    build-system = [ setuptools ];
->  
-> +  propagatedBuildInputs = [ ] ++ lib.optional withGssapi gssapi;
+> diff --git a/pkgs/by-name/de/deno/librusty_v8.nix b/pkgs/by-name/de/deno/librusty_v8.nix
+> @@ -1,12 +1,145 @@
+> [...]
+> +    "--skip=ui"
+> +    "--skip=scope"
+> +  ];
 > +
->    dependencies = [ pyasn1 ];
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    cp target/*/release/gn_out/obj/librusty_v8.a $out
 
-```suggestion
-  dependencies = [ pyasn1 ] ++ lib.optional withGssapi gssapi;
-```
+You should still use `stdenv.hostPlatform.extensions.staticLibrary` (same above in postBuild
