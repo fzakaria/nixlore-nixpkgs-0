@@ -1,32 +1,58 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/vikunja: swap service.frontendurl with service.publicurl
-Date: Fri, 27 Feb 2026 16:51:11 +0000
-Message-ID: <494871.patch.ba125630bf91@nixpkgs.nixlore.dev>
-In-Reply-To: <494871@nixpkgs.nixlore.dev>
-References: <494871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] {opn2,opl3}bankeditor: migrate to by-name
+Date: Fri, 27 Feb 2026 16:52:47 +0000
+Message-ID: <494872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494871/commits/ba125630bf919aae2a18652b6cf097e8ebf4c006
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494872
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6cf63d68d3a363207fcd7afbd82d12862c8335b)
----
- nixos/modules/services/web-apps/vikunja.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request refactors the packaging of the `opl3bankeditor` and `opn2bankeditor` tools. Instead of using a shared `common.nix` implementation, each tool now has its own dedicated package definition under `pkgs/by-name/op/`. This change simplifies the package structure and aligns with the naming conventions used elsewhere in the repository. The old shared code and references in `all-packages.nix` have been removed.
 
-diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
-index c273cccff1e5..73d50c777bba 100644
---- a/nixos/modules/services/web-apps/vikunja.nix
-+++ b/nixos/modules/services/web-apps/vikunja.nix
-@@ -106,7 +106,7 @@ in
-       };
-       service = {
-         interface = ":${toString cfg.port}";
--        frontendurl = "${cfg.frontendScheme}://${cfg.frontendHostname}/";
-+        publicurl = "${cfg.frontendScheme}://${cfg.frontendHostname}/";
-       };
-       files = {
-         basepath = "/var/lib/vikunja/files";
+**Packaging refactor:**
+
+* Added new standalone package definitions for `opl3bankeditor` (`pkgs/by-name/op/opl3bankeditor/package.nix`) and `opn2bankeditor` (`pkgs/by-name/op/opn2bankeditor/package.nix`). These packages directly specify their build instructions and dependencies.
+
+* Removed the shared `common.nix` implementation and the old `default.nix` and `opn2bankeditor.nix` wrappers for these tools, eliminating indirection and simplifying maintenance.
+
+**Repository structure updates:**
+
+* Removed references to the old package locations from `all-packages.nix`, reflecting the migration to the new package definitions.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494872
+base-commit: f3822af2710c8b73226f78728d0ac8d4473bc4c7
