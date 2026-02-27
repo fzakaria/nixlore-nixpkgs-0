@@ -1,31 +1,70 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] guile-zlib: disable tests
-Date: Fri, 27 Feb 2026 03:31:48 +0000
-Message-ID: <494567.patch.bb7bace4f1d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] guile-zlib: cleanup
+Date: Fri, 27 Feb 2026 03:31:49 +0000
+Message-ID: <494567.patch.e781d6b2b63a@nixpkgs.nixlore.dev>
 In-Reply-To: <494567@nixpkgs.nixlore.dev>
 References: <494567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494567/commits/bb7bace4f1d2804f1a5aedd4f3786886de0bf8c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494567/commits/e781d6b2b63adf8eb33dfb696382b8fd1322b5ad
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-zlib/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gu/guile-zlib/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/gu/guile-zlib/package.nix b/pkgs/by-name/gu/guile-zlib/package.nix
-index 3815bb8b5224..afc64a959ee6 100644
+index afc64a959ee6..7e198a40bb13 100644
 --- a/pkgs/by-name/gu/guile-zlib/package.nix
 +++ b/pkgs/by-name/gu/guile-zlib/package.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   propagatedBuildInputs = [ zlib ];
-   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+@@ -1,10 +1,10 @@
+ {
+-  stdenv,
+-  lib,
+-  fetchFromGitea,
+   autoreconfHook,
+-  pkg-config,
++  fetchFromGitea,
+   guile,
++  lib,
++  pkg-config,
++  stdenv,
+   texinfo,
+   zlib,
+ }:
+@@ -17,20 +17,20 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "notabug.org";
+     owner = "guile-zlib";
+     repo = "guile-zlib";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-aaZhwHimQq408DNtHy442kh/EYdRdxP0Z1tQGDKmkmc=";
+   };
  
--  doCheck = true;
-+  doCheck = false; # Tests failing, disable for right now
+   strictDeps = true;
++  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
++  propagatedBuildInputs = [ zlib ];
++  buildInputs = [ guile ];
+   nativeBuildInputs = [
+     autoreconfHook
+     guile
+     pkg-config
+     texinfo
+   ];
+-  buildInputs = [ guile ];
+-  propagatedBuildInputs = [ zlib ];
+-  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
  
-   meta = {
-     description = "GNU Guile library providing bindings to zlib";
+   doCheck = false; # Tests failing, disable for right now
+ 
+@@ -39,6 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://notabug.org/guile-zlib/guile-zlib";
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
+-    platforms = guile.meta.platforms;
++    inherit (guile.meta) platforms;
+   };
+ })
