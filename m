@@ -1,34 +1,19 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vikunja: add adamcstephens to maintainers
-Date: Fri, 27 Feb 2026 14:55:22 +0000
-Message-ID: <494837.patch.6a43370a4b79@nixpkgs.nixlore.dev>
-In-Reply-To: <494837@nixpkgs.nixlore.dev>
-References: <494837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: 0.29.1 -> 0.31.1
+Date: Fri, 27 Feb 2026 15:00:21 +0000
+Message-ID: <494791.c3973404605@nixpkgs.nixlore.dev>
+In-Reply-To: <494791@nixpkgs.nixlore.dev>
+References: <494791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494837/commits/6a43370a4b794f8b6de35ab5b4c52c0c9ac35f65
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494791#issuecomment-3973404605
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vikunja/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+I was able to use GitHub Actions runners to double check the builds:
 
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index db7ee498f15b..07e9c5424849 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -146,7 +146,10 @@ buildGoModule {
-     description = "Todo-app to organize your life";
-     homepage = "https://vikunja.io/";
-     license = lib.licenses.agpl3Plus;
--    maintainers = with lib.maintainers; [ leona ];
-+    maintainers = with lib.maintainers; [
-+      leona
-+      adamcstephens
-+    ];
-     mainProgram = "vikunja";
-     platforms = lib.platforms.linux;
-   };
+- `ubuntu-latest` aka `x86_64-linux`: `f6kbr99jmp3zksn7hyaijr51z1395846-pkl-0.31.0`
+- `ubuntu-24.04-arm` aka `aarch64-linux`: failed exactly like it did on my machine
+- `macos-latest` aka `aarch64-darwin`: `k3yvgm6j7isbw0n04jvd6ln0kqg45585-pkl-0.31.0`
