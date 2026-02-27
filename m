@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] luaPackages.tree-sitter-cli: init -> 0.26.5-1-d8e1eb4ae406b75db0f50fae8be5dff636dbb4da
-Date: Fri, 27 Feb 2026 05:24:07 +0000
-Message-ID: <494596.patch.274274bf0c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] luaPackages.tree-sitter-teal: init -> 0.0.35-1
+Date: Fri, 27 Feb 2026 05:24:08 +0000
+Message-ID: <494596.patch.7968a7d4bea4@nixpkgs.nixlore.dev>
 In-Reply-To: <494596@nixpkgs.nixlore.dev>
 References: <494596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596/commits/274274bf0c44b0166f9068d33c1562b4421dab59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596/commits/7968a7d4bea466d0b39b6680e35e4d2655e05117
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,83 +16,79 @@ Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
  maintainers/scripts/luarocks-packages.csv     |  1 +
  .../lua-modules/generated-packages.nix        | 32 +++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix    | 11 +++++++
- 3 files changed, 44 insertions(+)
+ pkgs/development/lua-modules/overrides.nix    |  7 ++++
+ 3 files changed, 40 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 781786be5ffb..623b4f1c7a04 100644
+index 623b4f1c7a04..bdd54c7baa9f 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -164,6 +164,7 @@ telescope.nvim,,,,,5.1,
- tiktoken_core,,,,,,natsukium
- tl,,,,,,mephistophiles
- toml-edit,,,,,5.1,mrcjkb
-+tree-sitter-cli,,,,,,
- tree-sitter-http,,,,0.0.33-1,,
+@@ -169,6 +169,7 @@ tree-sitter-http,,,,0.0.33-1,,
  tree-sitter-norg,,,,,5.1,mrcjkb
  tree-sitter-orgmode,,,,,5.1,
+ utf8,,,,,,
++tree-sitter-teal,,,,,,
+ vstruct,,,,,,
+ vusted,,,,,,
+ xml2lua,,,,,,teto
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 0e3fe7114a89..ebb5dd7f615d 100644
+index ebb5dd7f615d..fbd4443bc0ec 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -5972,6 +5972,38 @@ final: prev: {
+@@ -6097,6 +6097,38 @@ final: prev: {
      }
    ) { };
  
-+  tree-sitter-cli = callPackage (
++  tree-sitter-teal = callPackage (
 +    {
 +      buildLuarocksPackage,
-+      fetchFromGitHub,
 +      fetchurl,
-+      luarocks-build-tree-sitter-cli,
++      fetchzip,
++      luaOlder,
++      luarocks-build-treesitter-parser,
 +    }:
 +    buildLuarocksPackage {
-+      pname = "tree-sitter-cli";
-+      version = "0.26.5-1";
++      pname = "tree-sitter-teal";
++      version = "0.0.35-1";
 +      knownRockspec =
 +        (fetchurl {
-+          url = "mirror://luarocks/tree-sitter-cli-0.26.5-1.rockspec";
-+          sha256 = "1bd9lz72gvi7djzcy0z6yja045ycm4byiyjpwa3m6zgh1h4mp30r";
++          url = "mirror://luarocks/tree-sitter-teal-0.0.35-1.rockspec";
++          sha256 = "06g2i3y3gmyz17v9gxwswa9db544nyhd5mx4zq3lihrshbbf6r10";
 +        }).outPath;
-+      src = fetchFromGitHub {
-+        owner = "FourierTransformer";
-+        repo = "tree-sitter-cli";
-+        rev = "d8e1eb4ae406b75db0f50fae8be5dff636dbb4da";
-+        hash = "sha256-J73buMI+DzrQ4Qx7G6rW2xFxiOYJBy4rGVDsnfNEgzQ=";
++      src = fetchzip {
++        url = "https://github.com/euclidianAce/tree-sitter-teal/archive/05d276e737055e6f77a21335b7573c9d3c091e2f.zip";
++        sha256 = "1g1zk47a8jcwac0j60mlfv56mhlhbf6f77vjkx4vsfbrryprcfi4";
 +      };
 +
-+      nativeBuildInputs = [ luarocks-build-tree-sitter-cli ];
++      disabled = luaOlder "5.1";
++      nativeBuildInputs = [ luarocks-build-treesitter-parser ];
 +
 +      meta = {
-+        homepage = "https://github.com/FourierTransformer/tree-sitter-cli";
-+        description = "Install tree-sitter CLI binaries";
-+        license.fullName = "MIT";
++        homepage = "https://github.com/euclidianAce/tree-sitter-teal";
++        description = "tree-sitter parser for teal";
++        license.fullName = "UNKNOWN";
 +      };
 +    }
 +  ) { };
 +
-   tree-sitter-http = callPackage (
+   utf8 = callPackage (
      {
        buildLuarocksPackage,
 diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 2a12a01b0045..3871d9915e52 100644
+index 3871d9915e52..3e4485047252 100644
 --- a/pkgs/development/lua-modules/overrides.nix
 +++ b/pkgs/development/lua-modules/overrides.nix
-@@ -1158,6 +1158,17 @@ in
-     ];
+@@ -1190,6 +1190,13 @@ in
+     meta.broken = lua.luaversion != "5.1";
    });
  
-+  tree-sitter-cli = prev.tree-sitter-cli.overrideAttrs (_: {
-+    # Keep this package hermetic: provide the already-packaged tree-sitter
-+    # binary instead of using the LuaRocks backend that downloads from GitHub.
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/bin
-+      ln -s ${lib.getExe tree-sitter} $out/bin/tree-sitter
-+      runHook postInstall
-+    '';
++  tree-sitter-teal = prev.tree-sitter-teal.overrideAttrs (old: {
++    nativeBuildInputs = old.nativeBuildInputs ++ [
++      tree-sitter
++      writableTmpDirAsHomeHook
++    ];
 +  });
 +
-   tree-sitter-http = prev.tree-sitter-http.overrideAttrs (old: {
-     nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [
-       tree-sitter
+   utf8 = prev.utf8.overrideAttrs {
+     postPatch = ''
+       sed -i '/#include <assert.h>/a\
