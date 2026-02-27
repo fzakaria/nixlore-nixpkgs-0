@@ -1,37 +1,31 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 145.0.3800.70 -> 145.0.3800.82
-Date: Fri, 27 Feb 2026 11:34:01 +0000
-Message-ID: <494707.patch.35a0213b75a1@nixpkgs.nixlore.dev>
-In-Reply-To: <494707@nixpkgs.nixlore.dev>
-References: <494707@nixpkgs.nixlore.dev>
+Subject: FreeRDP has heap-use-after-free in rail_window_free
+Date: Fri, 27 Feb 2026 11:34:02 +0000
+Message-ID: <494708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494707/commits/35a0213b75a172e8928501e162679cb84c47cdd1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494708
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e304f7249324985e2897cba7413e27d255c13eb3)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-26986](https://nvd.nist.gov/vuln/detail/CVE-2026-26986)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0369)
+- affected package maintainers: cc @peterhoeg
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index af340401c872..5d687f5a80c9 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -167,11 +167,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "145.0.3800.70";
-+  version = "145.0.3800.82";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-gUyh9AD1ntnZb2iLRwKLxy0PxY0Dist73oT9AC2pFQI=";
-+    hash = "sha256-KejSggcs88eY5STNG9F7TueZgvBnmxesoNbtUNjSrfk=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+## Description
+
+FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to version 3.23.0, `rail_window_free` dereferences a freed `xfAppWindow` pointer during `HashTable_Free` cleanup because `xf_rail_window_common` calls `free(appWindow)` on title allocation failure without first removing the entry from the `railWindows` hash table, leaving a dangling pointer that is freed again on disconnect. Version 3.23.0 fixes the vulnerability.
+
+Affected packages
+- `freerdp` (3.22.0@nixos-25.11, 3.22.0@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-crqx-g6x5-rx47
+Upstream patch: https://github.com/FreeRDP/FreeRDP/commit/b4f0f0a18fe53aa8d47d062f91471f4e9c5e0d51
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/494708
