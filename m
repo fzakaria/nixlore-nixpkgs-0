@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 61.1 -> 62.0
-Date: Thu, 26 Feb 2026 22:36:31 +0000
-Message-ID: <491902.merged.1772145391@nixpkgs.nixlore.dev>
-In-Reply-To: <491902@nixpkgs.nixlore.dev>
-References: <491902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
+Date: Fri, 27 Feb 2026 01:36:48 +0000
+Message-ID: <492023.rc2862081279@nixpkgs.nixlore.dev>
+In-Reply-To: <492023.rc2860337688@nixpkgs.nixlore.dev>
+References: <492023@nixpkgs.nixlore.dev> <492023.rc2860337688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491902
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2862081279
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 602a8d32513fcc7f36ce734558f1983009cf0f94.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -699,6 +699,15 @@ in
+>        environment = {
+>          CONFIG_FILE = "/run/frigate/frigate.yml";
+>          HOME = "/var/lib/frigate";
+> +        # Extract libavformat version in the same way Docker scripts in frigate directory do. This
+> +        # environment variable changes the flags given to `ffmpeg` improving compatibility.
+> +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
+> +          builtins.readFile (
+
+https://github.com/NixOS/nixpkgs/pull/494548
