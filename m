@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mprisence: 1.4.0 -> 1.4.1
-Date: Fri, 27 Feb 2026 21:55:29 +0000
-Message-ID: <494975.c3975294421@nixpkgs.nixlore.dev>
-In-Reply-To: <494975@nixpkgs.nixlore.dev>
-References: <494975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gotosocial: 0.20.3 -> 0.21.0
+Date: Fri, 27 Feb 2026 21:55:30 +0000
+Message-ID: <494979.c3975294514@nixpkgs.nixlore.dev>
+In-Reply-To: <494979@nixpkgs.nixlore.dev>
+References: <494979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494975#issuecomment-3975294421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494979#issuecomment-3975294514
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+@CherryKitten wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+- :white_check_mark: CherryKitten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CherryKitten is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
