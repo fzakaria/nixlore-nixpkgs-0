@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.36.4 -> 0.36.5
-Date: Fri, 27 Feb 2026 22:52:20 +0000
-Message-ID: <494924.merged.1772232740@nixpkgs.nixlore.dev>
-In-Reply-To: <494924@nixpkgs.nixlore.dev>
-References: <494924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkov: 3.2.504 -> 3.2.506; fix build; modernize
+Date: Fri, 27 Feb 2026 22:53:18 +0000
+Message-ID: <494858.c3975609392@nixpkgs.nixlore.dev>
+In-Reply-To: <494858@nixpkgs.nixlore.dev>
+References: <494858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494924
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494858#issuecomment-3975609392
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ab371a17192da610e6e072e79f0a0c5e1586b2c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494858`
+Commit: `d87cf21108c07329786653798b75e9fd1c69f491`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist
