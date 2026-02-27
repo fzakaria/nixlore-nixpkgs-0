@@ -1,89 +1,15 @@
-From: "ryoppippi" <1560508+ryoppippi@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtk: init at 0.22.2
-Date: Fri, 27 Feb 2026 06:24:11 +0000
-Message-ID: <494610.patch.9d3d4ab30122@nixpkgs.nixlore.dev>
-In-Reply-To: <494610@nixpkgs.nixlore.dev>
-References: <494610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
+Date: Fri, 27 Feb 2026 06:24:52 +0000
+Message-ID: <494583.c3971058784@nixpkgs.nixlore.dev>
+In-Reply-To: <494583@nixpkgs.nixlore.dev>
+References: <494583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494610/commits/9d3d4ab301220881b5a6385234de581044d8390b
-X-GitHub-Login: ryoppippi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-3971058784
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rtk is a high-performance CLI proxy that reduces LLM token consumption
-by 60-90% on common developer commands. It works by filtering and
-compressing command outputs before they reach the LLM context window.
-
-https://github.com/rtk-ai/rtk
-
-The upstream rusqlite dependency uses the `bundled` feature to compile
-SQLite from source. This is replaced with the system sqlite library
-following the same approach used by matrix-conduit.
----
- pkgs/by-name/rt/rtk/package.nix | 55 +++++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/rt/rtk/package.nix
-
-diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-new file mode 100644
-index 000000000000..2084d973239a
---- /dev/null
-+++ b/pkgs/by-name/rt/rtk/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rtk";
-+  version = "0.22.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "rtk-ai";
-+    repo = "rtk";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dNODYk5PNiKU6+9AgB9c5f06PCcjStwFPEpuIb+BT0g=";
-+  };
-+
-+  cargoHash = "sha256-lgmgorgT/KDSyzEcE33qkPF4f/3LJbAzEH0s9thTohE=";
-+
-+  preBuild = ''
-+    substituteInPlace Cargo.toml --replace-fail 'features = ["bundled"]' 'features = []'
-+    cargo update --offline -p rusqlite
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands";
-+    homepage = "https://github.com/rtk-ai/rtk";
-+    changelog = "https://github.com/rtk-ai/rtk/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ryoppippi ];
-+    mainProgram = "rtk";
-+  };
-+})
+Just to be clear; the code prior to the upcoming force-push (227d874) does work in most regards except for the *mgr*, since the *mgr* requires the patches for *s3select* which in that version were only passed to the C++ build, not the Python build. The force push (which should show right below this) is still in the process of being built on my local machine, and given the weird code changes I've made I'm not sure it will build, however if it does, it should fix a whole host of issues by allowing patches and src override to propagate, but I also think there should be a cleaner variant of that by building multiple packages (one of which being the source package) in a fixpoint which isn't the package itself.
