@@ -1,45 +1,46 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: skvadrik re2c ast.cc check_and_merge_special_rules null pointer dereference
-Date: Fri, 27 Feb 2026 11:41:25 +0000
-Message-ID: <494744@nixpkgs.nixlore.dev>
+Subject: pgvector buffer overflow in parallel HNSW index build
+Date: Fri, 27 Feb 2026 11:41:29 +0000
+Message-ID: <494745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494745
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2903](https://nvd.nist.gov/vuln/detail/CVE-2026-2903)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0402)
-- affected package maintainers: cc @thoughtpolice
+- [CVE-2026-3172](https://nvd.nist.gov/vuln/detail/CVE-2026-3172)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0403)
 
 ## Description
 
-A flaw has been found in skvadrik re2c up to 4.4. Impacted is the function check_and_merge_special_rules of the file src/parse/ast.cc. This manipulation causes null pointer dereference. The attack can only be executed locally. The exploit has been published and may be used. Patch name: febeb977936f9519a25d9fbd10ff8256358cdb97. It is suggested to install a patch to address this issue.
+Buffer overflow in parallel HNSW index build in pgvector 0.6.0 through 0.8.1 allows a database user to leak sensitive data from other relations or crash the database server.
 
-CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
-- Availability (A): Low (L)
-- Exploit Code Maturity (E): Proof-of-Concept (P)
-- Remediation Level (RL): Official Fix (O)
-- Report Confidence (RC): Confirmed (C)
+- Availability (A): High (H)
 
 Affected packages
-- `re2c` (4.3.1@nixos-25.11, 4.4@nixos-unstable)
+- `postgresqlPackages.pgvector` (0.8.1@nixos-25.11, 0.8.1@nixos-unstable)
+- `postgresql13Packages.pgvector`
+- `postgresql14Packages.pgvector` (0.8.1@nixos-25.11, 0.8.1@nixos-unstable)
+- `postgresql15Packages.pgvector` (0.8.1@nixos-25.11, 0.8.1@nixos-unstable)
+- `postgresql16Packages.pgvector` (0.8.1@nixos-25.11, 0.8.1@nixos-unstable)
+- `postgresql17Packages.pgvector` (0.8.1@nixos-25.11, 0.8.1@nixos-unstable)
+- `postgresql18Packages.pgvector` (0.8.1@nixos-25.11, 0.8.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream issue: https://github.com/skvadrik/re2c/issues/571
-Upstream patch: https://github.com/skvadrik/re2c/commit/febeb977936f9519a25d9fbd10ff8256358cdb97
+Upstream advisory/issue: https://github.com/pgvector/pgvector/issues/959
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494744
+GitHub: https://github.com/NixOS/nixpkgs/issues/494745
