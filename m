@@ -1,48 +1,107 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] luaPackages.teal-language-server: 0.0.5-1-main -> 0.1.1-1
-Date: Fri, 27 Feb 2026 05:24:04 +0000
-Message-ID: <494596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] luaPackages.ltreesitter-ts: init -> 0.0.1-1
+Date: Fri, 27 Feb 2026 05:24:05 +0000
+Message-ID: <494596.patch.5269e78943b0@nixpkgs.nixlore.dev>
+In-Reply-To: <494596@nixpkgs.nixlore.dev>
+References: <494596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596/commits/5269e78943b0f2d5ae3b548d00c8d402ab3b8ebf
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-@mrcjkb i think you said you were testing this previously, maybe you can see if this works with the update?
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494596
-base-commit: a1b8933f91bf18cf4b61c477f776bb6c8fb0dd35
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 29 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    | 16 ++++++++++
+ 3 files changed, 46 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 76a7469e3ee9..bca0f90eced1 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -52,6 +52,7 @@ lrexlib-pcre,,,,,,
+ lrexlib-posix,,,,,,
+ lsp-progress.nvim,,,,,5.1,gepbird
+ lsqlite3,,,,,,
++ltreesitter-ts,,,,,,
+ lua-cjson,,,,,,
+ lua-cmsgpack,,,,,,
+ lua-curl,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 1b6848105bc3..d0482d671f83 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1912,6 +1912,35 @@ final: prev: {
+     }
+   ) { };
+ 
++  ltreesitter-ts = callPackage (
++    {
++      buildLuarocksPackage,
++      fetchFromGitHub,
++      fetchurl,
++    }:
++    buildLuarocksPackage {
++      pname = "ltreesitter-ts";
++      version = "0.0.1-1";
++      knownRockspec =
++        (fetchurl {
++          url = "mirror://luarocks/ltreesitter-ts-0.0.1-1.rockspec";
++          sha256 = "064nn3h6wi8z5ply35ig78jjkpy527nc5qxisbkvv8s3s345h82r";
++        }).outPath;
++      src = fetchFromGitHub {
++        owner = "FourierTransformer";
++        repo = "ltreesitter-ts";
++        tag = "0.0.1";
++        hash = "sha256-HFBOYFadw+lwQYk39vrFtAn/HGjfXzCxjN1RLBp4yKA=";
++      };
++
++      meta = {
++        homepage = "https://github.com/FourierTransformer/ltreesitter-ts";
++        description = "Treesitter parsing library bindings for Lua";
++        license.fullName = "MIT";
++      };
++    }
++  ) { };
++
+   lua-cjson = callPackage (
+     {
+       buildLuarocksPackage,
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index af4acdffa2e0..2a12a01b0045 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -23,6 +23,7 @@
+   gnulib,
+   gnum4,
+   gobject-introspection,
++  icu,
+   imagemagick,
+   installShellFiles,
+   lib,
+@@ -434,6 +435,21 @@ in
+     buildInputs = old.buildInputs ++ [ sqlite.dev ];
+   });
+ 
++  ltreesitter-ts = prev.ltreesitter-ts.overrideAttrs (old: {
++    # Upstream package relies on git submodules (ltreesitter + tree-sitter),
++    # but the default source fetch misses those files.
++    src = fetchFromGitHub {
++      owner = "FourierTransformer";
++      repo = "ltreesitter-ts";
++      rev = "0.0.1";
++      fetchSubmodules = true;
++      hash = "sha256-hKM5HQU7A08mA004ZMV7hIVq/2WR3KocMatnTplM8uU=";
++    };
++    nativeBuildInputs = old.nativeBuildInputs ++ [ icu ];
++    NIX_CFLAGS_COMPILE = "-I${lib.getDev icu}/include";
++    NIX_LDFLAGS = "-L${lib.getLib icu}/lib -licuuc -licui18n -licudata";
++  });
++
+   lua-cmsgpack = prev.lua-cmsgpack.overrideAttrs {
+     strictDeps = false;
+     meta.broken = isLuaJIT;
