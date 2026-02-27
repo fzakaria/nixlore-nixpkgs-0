@@ -1,17 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/mime: auto-set defaults for URL scheme handlers
-Date: Fri, 27 Feb 2026 15:53:51 +0000
-Message-ID: <494847.r3867696944@nixpkgs.nixlore.dev>
-In-Reply-To: <494847@nixpkgs.nixlore.dev>
-References: <494847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: remove `noto-sans` font workaround
+Date: Fri, 27 Feb 2026 15:54:24 +0000
+Message-ID: <494721.rc2865010042@nixpkgs.nixlore.dev>
+In-Reply-To: <494721.patch.b097075bf24c@nixpkgs.nixlore.dev>
+References: <494721@nixpkgs.nixlore.dev> <494721.patch.b097075bf24c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494847#pullrequestreview-3867696944
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494721#discussion_r2865010042
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -209,7 +200,12 @@ let
+> [...]
+>        noto-fonts-lgc-plus
+> -      (if variant == "fresh" then noto-fonts else (notoSubset [ "Arabic" ]))
+> +      (
+> +        if variant == "fresh" then
+> +          noto-fonts
+> +        else
+> +          (noto-fonts.override { variants = [ "Noto Sans Arabic" ]; })
+> +      )
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+This seems to be a workaround for some old bug in tests. I've checked that `-still` variant builds fine without the override.
+```suggestion
+      noto-fonts
+```
