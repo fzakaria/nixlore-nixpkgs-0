@@ -1,13 +1,13 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
-Date: Fri, 27 Feb 2026 11:50:18 +0000
-Message-ID: <469294.rc2863960951@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 11:52:10 +0000
+Message-ID: <469294.rc2863968142@nixpkgs.nixlore.dev>
 In-Reply-To: <469294.rc2863945761@nixpkgs.nixlore.dev>
 References: <469294@nixpkgs.nixlore.dev> <469294.rc2863945761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2863960951
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2863968142
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Oh whoops, I suppose a permalink is not so permanent after all with GitLab.
-I'm pretty sure this came from `wip-bootstrap-x86_64`, which still does have this file at the same location.
-Maybe it would be best to mirror the file here, it's very small after all.
+That branch got force-pushed ~3 days ago seems like.
