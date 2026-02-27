@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.psycopg: disable slow tests
-Date: Fri, 27 Feb 2026 08:22:00 +0000
-Message-ID: <494547.c3971498499@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 08:22:03 +0000
+Message-ID: <494547.c3971498690@nixpkgs.nixlore.dev>
 In-Reply-To: <494547@nixpkgs.nixlore.dev>
 References: <494547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494547#issuecomment-3971498499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494547#issuecomment-3971498690
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 494547`
 Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :fast_forward: 4 packages marked as broken and skipped:
 
@@ -29,14 +29,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - picosnitch
 - picosnitch.dist
 
-  :x: 354 packages failed to build:
+  :x: 287 packages failed to build:
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
 - alpaca
 - azure-cli-extensions.rdbms-connect
 - azure-cli-extensions.rdbms-connect.dist
@@ -52,13 +46,9 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - libretranslate.dist (python313Packages.libretranslate.dist)
 - marimo (python313Packages.marimo)
 - marimo.dist (python313Packages.marimo.dist)
-- mlflow-server
-- mlflow-server.dist
 - newelle
 - nominatim
 - nominatim.dist
-- open-webui
-- open-webui.dist
 - paperless-ngx
 - paperless-ngx.dist
 - prowler
@@ -75,12 +65,16 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.bambi.dist
 - python313Packages.cltk
 - python313Packages.cltk.dist
+- python313Packages.clu
+- python313Packages.clu.dist
 - python313Packages.corner
 - python313Packages.corner.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
 - python313Packages.energyflow
 - python313Packages.energyflow.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python313Packages.experiment-utilities
 - python313Packages.experiment-utilities.dist
 - python313Packages.fastai
@@ -93,34 +87,14 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.hvplot.dist
 - python313Packages.intake
 - python313Packages.intake.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
 - python313Packages.kmapper
 - python313Packages.kmapper.dist
 - python313Packages.kokoro
 - python313Packages.kokoro.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
 - python313Packages.langgraph-checkpoint-mongodb
 - python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
 - python313Packages.lerobot
 - python313Packages.lerobot.dist
 - python313Packages.linearmodels
@@ -189,20 +163,12 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.llama-index.dist
 - python313Packages.llama-parse
 - python313Packages.llama-parse.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
 - python313Packages.momepy
 - python313Packages.momepy.dist
 - python313Packages.msticpy
 - python313Packages.msticpy.dist
 - python313Packages.nbsmoke
 - python313Packages.nbsmoke.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
 - python313Packages.niworkflows
 - python313Packages.niworkflows.dist
 - python313Packages.nutpie
@@ -225,8 +191,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.reflex-chakra
 - python313Packages.reflex-chakra.dist
 - python313Packages.reflex.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
 - python313Packages.skops
 - python313Packages.skops.dist
 - python313Packages.skrl
@@ -251,14 +217,10 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.spacy.dist
 - python313Packages.swh-export
 - python313Packages.swh-export.dist
-- python313Packages.swh-journal
-- python313Packages.swh-journal.dist
-- python313Packages.swh-scheduler
-- python313Packages.swh-scheduler.dist
-- python313Packages.swh-storage
-- python313Packages.swh-storage.dist
 - python313Packages.templateflow
 - python313Packages.templateflow.dist
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-datasets.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
 - python313Packages.textnets
@@ -269,14 +231,14 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.translatehtml.dist
 - python313Packages.txtai
 - python313Packages.txtai.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
 - python313Packages.wandb
 - python313Packages.wandb.dist
 - whisperx (python313Packages.whisperx)
 - whisperx.dist (python313Packages.whisperx.dist)
 - python314Packages.arviz-plots
 - python314Packages.arviz-plots.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
 - python314Packages.experiment-utilities
 - python314Packages.experiment-utilities.dist
 - python314Packages.gradio
@@ -289,44 +251,18 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.hvplot.dist
 - python314Packages.intake
 - python314Packages.intake.dist
+- python314Packages.k-diffusion
+- python314Packages.k-diffusion.dist
 - python314Packages.kmapper
 - python314Packages.kmapper.dist
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-anthropic.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langchain.dist
 - python314Packages.langgraph-checkpoint-mongodb
 - python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.layoutparser
-- python314Packages.layoutparser.dist
 - python314Packages.linearmodels
 - python314Packages.linearmodels.dist
 - python314Packages.marimo
 - python314Packages.marimo.dist
-- python314Packages.meshtastic
-- python314Packages.meshtastic.dist
 - python314Packages.mlcroissant
 - python314Packages.mlcroissant.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
 - python314Packages.momepy
 - python314Packages.momepy.dist
 - python314Packages.msticpy
@@ -339,22 +275,16 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.odc-loader.dist
 - python314Packages.odc-stac
 - python314Packages.odc-stac.dist
-- python314Packages.pandantic
-- python314Packages.pandantic.dist
-- python314Packages.pandas-stubs
-- python314Packages.pandas-stubs.dist
 - python314Packages.pandera
 - python314Packages.pandera.dist
 - python314Packages.panel
 - python314Packages.panel.dist
-- python314Packages.pdfplumber
-- python314Packages.pdfplumber.dist
 - python314Packages.reflex
 - python314Packages.reflex-chakra
 - python314Packages.reflex-chakra.dist
 - python314Packages.reflex.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+- python314Packages.scikit-tda
+- python314Packages.scikit-tda.dist
 - python314Packages.skops
 - python314Packages.skops.dist
 - python314Packages.skytemple-dtef
@@ -371,6 +301,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.templateflow.dist
 - python314Packages.txtai
 - python314Packages.txtai.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
 - python314Packages.wandb
 - python314Packages.wandb.dist
 - rembg
@@ -378,16 +310,23 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - skytemple
 - skytemple.dist
 - swh
-- umap
-- umap.dist
+- tts
+- tts.dist
+- unstructured-api
 - weblate
 - weblate.dist
 - weblate.static
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
 
-  :white_check_mark: 453 packages built:
+  :white_check_mark: 546 packages built:
 
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
 - apkleaks
 - apkleaks.dist
 - authentik
@@ -414,11 +353,18 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - lasuite-docs.dist
 - lasuite-meet
 - lasuite-meet.dist
+- lutris
+- lutris-free
+- lutris-unwrapped
 - meshtastic
 - meshtastic.dist
+- mlflow-server
+- mlflow-server.dist
 - multiqc
 - multiqc.dist
 - netbox (netbox_4_4)
+- open-webui
+- open-webui.dist
 - oterm
 - oterm.dist
 - pgadmin4
@@ -460,6 +406,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.dash-bootstrap-templates
 - python313Packages.dash-bootstrap-templates.dist
 - python313Packages.dash.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
 - python313Packages.django-pgactivity
 - python313Packages.django-pgactivity.dist
 - python313Packages.django-pglock
@@ -502,6 +450,26 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.iplotx.dist
 - python313Packages.itables
 - python313Packages.itables.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
 - python313Packages.langgraph
 - python313Packages.langgraph-checkpoint-postgres
 - python313Packages.langgraph-checkpoint-postgres.dist
@@ -509,6 +477,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.langgraph-prebuilt.dist
 - python313Packages.langgraph-runtime-inmem
 - python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
 - python313Packages.langgraph.dist
 - python313Packages.layoutparser
 - python313Packages.layoutparser.dist
@@ -532,6 +502,12 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.misaki.dist
 - python313Packages.mlcroissant
 - python313Packages.mlcroissant.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
 - python313Packages.moddb
 - python313Packages.moddb.dist
 - python313Packages.narwhals
@@ -542,6 +518,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.netbox-bgp.dist
 - python313Packages.netbox-contract
 - python313Packages.netbox-contract.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
 - python313Packages.netbox-floorplan-plugin
 - python313Packages.netbox-floorplan-plugin.dist
 - python313Packages.netbox-interface-synchronization
@@ -607,6 +585,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.pytest-postgresql.dist
 - python313Packages.python-roborock
 - python313Packages.python-roborock.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
 - python313Packages.sasmodels
 - python313Packages.sasmodels.dist
 - python313Packages.segments
@@ -639,10 +619,16 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python313Packages.swh-auth.dist
 - python313Packages.swh-core
 - python313Packages.swh-core.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
 - python313Packages.swh-objstorage
 - python313Packages.swh-objstorage.dist
 - python313Packages.swh-scanner
 - python313Packages.swh-scanner.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
 - python313Packages.swh-web-client
 - python313Packages.swh-web-client.dist
 - python313Packages.synergy
@@ -680,6 +666,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.dash-bootstrap-templates
 - python314Packages.dash-bootstrap-templates.dist
 - python314Packages.dash.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
 - python314Packages.django-pgactivity
 - python314Packages.django-pgactivity.dist
 - python314Packages.django-pglock
@@ -718,6 +706,26 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.iplotx.dist
 - python314Packages.itables
 - python314Packages.itables.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
 - python314Packages.langgraph
 - python314Packages.langgraph-checkpoint-postgres
 - python314Packages.langgraph-checkpoint-postgres.dist
@@ -727,7 +735,11 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.langgraph-prebuilt.dist
 - python314Packages.langgraph-runtime-inmem
 - python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
 - python314Packages.langgraph.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
 - python314Packages.leidenalg
 - python314Packages.leidenalg.dist
 - python314Packages.libpysal
@@ -742,6 +754,10 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.mapclassify.dist
 - python314Packages.mayim
 - python314Packages.mayim.dist
+- python314Packages.meshtastic
+- python314Packages.meshtastic.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
 - python314Packages.moddb
 - python314Packages.moddb.dist
 - python314Packages.narwhals
@@ -772,6 +788,12 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.odc-geo.dist
 - python314Packages.osmnx
 - python314Packages.osmnx.dist
+- python314Packages.pandantic
+- python314Packages.pandantic.dist
+- python314Packages.pandas-stubs
+- python314Packages.pandas-stubs.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
 - python314Packages.pgcli
 - python314Packages.pgcli.dist
 - python314Packages.pgspecial
@@ -799,6 +821,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - python314Packages.pytest-postgresql.dist
 - python314Packages.python-roborock
 - python314Packages.python-roborock.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
 - python314Packages.sasmodels
 - python314Packages.sasmodels.dist
 - python314Packages.shiny
@@ -841,6 +865,8 @@ Commit: `b9c75a3094f06c8050a4532a419c3f00e907f810`
 - theharvester.dist
 - tocpdf
 - tocpdf.dist
+- umap
+- umap.dist
 
 ---
 WARNING: Some logs were not included in this report: there were too many.
