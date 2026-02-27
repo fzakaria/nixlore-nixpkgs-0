@@ -1,29 +1,19 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Fri, 27 Feb 2026 12:42:14 +0000
-Message-ID: <489526.c3972762720@nixpkgs.nixlore.dev>
-In-Reply-To: <489526@nixpkgs.nixlore.dev>
-References: <489526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrsistent: 0.20.0 -> 0.21.0
+Date: Fri, 27 Feb 2026 13:11:05 +0000
+Message-ID: <489128.rc2864277429@nixpkgs.nixlore.dev>
+In-Reply-To: <489128.patch.fb853a30fcd9@nixpkgs.nixlore.dev>
+References: <489128@nixpkgs.nixlore.dev> <489128.patch.fb853a30fcd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-3972762720
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489128#discussion_r2864277429
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing I'd note is I expect the builds take a significant amount of time & with the proliferation of librusty_v8 copies now I really don't want there to be more than like 3 versions at a time.
-We may still want a fetcher for prebuilt statics.
+> diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
 
-My plan was to eventually expand this build setup to provide multiple versions of librusty_v8 in a central place, with versions needed by dependents. This also depends on whether other users of librusty_v8 want to migrate to this approach. I chose deno as first package, as I use it and is probably the most impactful user.
-
-I had a cursory look in nixpkgs and there seem to be six packages using librusty_v8:
-- spacetimedb (v145.0.0)
-- deno (v145.0.0)
-- brioche (v140.2.0)
-- windmill (v130.0.7)
-- vl-convert-python (v0.105.1)
-- router (v0.74.3)
-
-I think we are well suited to build versions of librusty_v8 for deno and spacetimedb, and maybe brioche and windmill. The last two have too old librusty_v8 versions for my taste.
-@akotro what is your take on this as maintainer of spacetimedb?
+```suggestion
+  dependencies = [
+```
