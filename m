@@ -1,32 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.expert: 0.1.0-rc.4 -> 0.1.0-rc.5
-Date: Fri, 27 Feb 2026 14:06:03 +0000
-Message-ID: <494826.c3973138865@nixpkgs.nixlore.dev>
-In-Reply-To: <494826@nixpkgs.nixlore.dev>
-References: <494826@nixpkgs.nixlore.dev>
+Subject: Re: bottles: does not detect discrete gpu
+Date: Fri, 27 Feb 2026 14:10:02 +0000
+Message-ID: <494812.c3973158016@nixpkgs.nixlore.dev>
+In-Reply-To: <494812@nixpkgs.nixlore.dev>
+References: <494812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494826#issuecomment-3973138865
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494812#issuecomment-3973158016
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It would be really funny if that issue that I had for more than a year which I procastinated filling it as an issue was recently solved in 62.0. Maybe all it needs now is a package update request to 62.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+From the release notes:
+> fix: Detect GPUs categorized as Display controller by @forgotthepen in https://github.com/bottlesdevs/Bottles/pull/4329
+>> Description
+>> This is a small change/fix which allows (older) GPUs categorized as Display controller to be detected and used.
+>> I had an old laptop with a hybrid Intel/AMD GPUs, but the AMD one was not detected.
 
-Command: `nixpkgs-review pr 494826`
-Commit: `d075fb4ebe792e8dd8d8411b908f64260da1b2fa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- beam26Packages.expert
-- beam27Packages.expert
-- beam28Packages.expert
-- beamMinimal26Packages.expert
-- beamMinimal27Packages.expert
-- beamMinimal28Packages.expert
+Oh I didn't noticed this tagged the contributor:// That was accidental (and if you see this, thanks for the fix!)
