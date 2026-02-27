@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] reaction: 2.2.1 -> 2.3.0; reaction-plugins: init
-Date: Fri, 27 Feb 2026 12:42:08 +0000
-Message-ID: <490062.merged.1772196128@nixpkgs.nixlore.dev>
-In-Reply-To: <490062@nixpkgs.nixlore.dev>
-References: <490062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torch-mlir: init at unstable-2026-02-12
+Date: Fri, 27 Feb 2026 12:46:30 +0000
+Message-ID: <490242.c3972784314@nixpkgs.nixlore.dev>
+In-Reply-To: <490242@nixpkgs.nixlore.dev>
+References: <490242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490062
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490242#issuecomment-3972784314
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46b87a8f034bec6f8ba29dcac247992ec4f0d11d.
+I am not happy with the for loop in the `installPhase`, but that works. Could you review again please? @qweered
