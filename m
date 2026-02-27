@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix rust cross-compilation
-Date: Fri, 27 Feb 2026 19:57:24 +0000
-Message-ID: <494424.merged.1772222244@nixpkgs.nixlore.dev>
-In-Reply-To: <494424@nixpkgs.nixlore.dev>
-References: <494424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
+Date: Fri, 27 Feb 2026 20:07:12 +0000
+Message-ID: <494180.rc2865995779@nixpkgs.nixlore.dev>
+In-Reply-To: <494180.rc2863402119@nixpkgs.nixlore.dev>
+References: <494180@nixpkgs.nixlore.dev> <494180.rc2863402119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494424
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#discussion_r2865995779
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27071b0a6a35053d003776ad2d1b09a4efc6d470.
+> diff --git a/pkgs/development/python-modules/mathutils/default.nix b/pkgs/development/python-modules/mathutils/default.nix
+> @@ -1,28 +1,31 @@
+> [...]
+> +  # buildInputs
+> +  eigen,
+>  }:
+>  
+> -buildPythonPackage {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "mathutils";
+>    version = "3.3.0";
+
+cc @GaetanLepage
