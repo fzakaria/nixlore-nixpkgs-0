@@ -1,31 +1,74 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertuxkart-server: init at 1.5
-Date: Fri, 27 Feb 2026 23:11:29 +0000
-Message-ID: <494159.r3869504048@nixpkgs.nixlore.dev>
-In-Reply-To: <494159@nixpkgs.nixlore.dev>
-References: <494159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
+Date: Fri, 27 Feb 2026 23:41:06 +0000
+Message-ID: <494180.c3975733123@nixpkgs.nixlore.dev>
+In-Reply-To: <494180@nixpkgs.nixlore.dev>
+References: <494180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494159#pullrequestreview-3869504048
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#issuecomment-3975733123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The logic itself looks good to me.
-I haven't tested it though and I don't know wether this is the preferred way in nixpkgs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-While looking at it I noticed that this line could be simplified, it wasn't created or altered by you though.
-```patch
-- ++ lib.optionals stdenv.hostPlatform.isDarwin [
--   libsamplerate
-- ]
-+ ++ lib.optional stdenv.hostPlatform.isDarwin libsamplerate
-```
+Command: `nixpkgs-review pr 494180`
+Commit: `87b827686795807de06cc31236a4acc9da1ce06e`
 
-I'd like to get another review on this but generally it looks good to me.
-I'll approve this that another commiter can look at this.
+---
+### `x86_64-linux`
 
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+  :white_check_mark: 11 packages built:
+
+- freecad
+- py3dtiles (python313Packages.py3dtiles)
+- py3dtiles.dist (python313Packages.py3dtiles.dist)
+- python313Packages.ifcopenshell
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.ifcopenshell
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
+- python314Packages.py3dtiles
+- python314Packages.py3dtiles.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- freecad
+- py3dtiles (python313Packages.py3dtiles)
+- py3dtiles.dist (python313Packages.py3dtiles.dist)
+- python313Packages.ifcopenshell
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.ifcopenshell
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
+- python314Packages.py3dtiles
+- python314Packages.py3dtiles.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
