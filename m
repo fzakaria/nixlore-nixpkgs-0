@@ -1,19 +1,17 @@
-From: "dweee" <dweee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: Fix Krokiet GUI startup on Wayland
-Date: Fri, 27 Feb 2026 11:14:19 +0000
-Message-ID: <487201.c3972324622@nixpkgs.nixlore.dev>
-In-Reply-To: <487201@nixpkgs.nixlore.dev>
-References: <487201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gpu-screen-recorder: install package to system
+Date: Fri, 27 Feb 2026 13:14:13 +0000
+Message-ID: <487386.c3972903643@nixpkgs.nixlore.dev>
+In-Reply-To: <487386@nixpkgs.nixlore.dev>
+References: <487386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487201#issuecomment-3972324622
-X-GitHub-Login: dweee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487386#issuecomment-3972903643
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we do these changes on Linux only?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You've predicted an issue it appears! As this PR pulls in Wayland as a dependency and doesn't exclude/scope it down to not include Darwin, this will cause failed builds. I'll open an issue about this in a second and if someone doesn't beat me to it, I'll get a PR in this weekend to resolve this.
-
-edit note: sorry had just woken up and now realised my comment wasn't that understandable.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6477
