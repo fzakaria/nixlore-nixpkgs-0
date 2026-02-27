@@ -1,21 +1,34 @@
 From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pana: init at 0.23.10
-Date: Fri, 27 Feb 2026 12:24:28 +0000
-Message-ID: <491086.c3972687620@nixpkgs.nixlore.dev>
-In-Reply-To: <491086@nixpkgs.nixlore.dev>
-References: <491086@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 12:31:53 +0000
+Message-ID: <491086.rc2864123515@nixpkgs.nixlore.dev>
+In-Reply-To: <491086.rc2864068816@nixpkgs.nixlore.dev>
+References: <491086@nixpkgs.nixlore.dev> <491086.rc2864068816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491086#issuecomment-3972687620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491086#discussion_r2864123515
 X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Whether a PR has a reviewer's approval doesn't affect anything; the actual review and merging is the responsibility of the committer. Who are you referring to as "anybody"? You can't directly demand that someone else approve your PR.
+> diff --git a/pkgs/by-name/pa/pana/update.nix b/pkgs/by-name/pa/pana/update.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +      fi
+> +
+> +      # Convert to JSON
+> +      yq -o=json . pubspec.lock > "$package_dir/pubspec.lock.json"
+> +    }
+> +
+> +    main() {
+> +      old_version="''${UPDATE_NIX_OLD_VERSION:-$(get_version)}"
 
-Anybody that replied. I don't remember at the top of my head but somebody said that nix-update was not a strict requirement.
+Well, @qzylinra wanted me to do this:
+https://github.com/NixOS/nixpkgs/pull/491086#issuecomment-3937793698
 
-I'm never asked anyone to approve my PR. I'm asking you to do it now if you claim that there is nothing else to do or that things you've mentioned are not required.
+What do you think about this?
+`nix-instantiate --raw --eval --strict -A pana.version`
+`--raw` will would give me `n.n.n` as opposed to `"n.n.n"` 
 
-Idk what else to do. This is too much...
+I'm asking both of you now. I need pros and cons.
