@@ -1,17 +1,17 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: Failed to install bootloader
-Date: Fri, 27 Feb 2026 13:06:04 +0000
-Message-ID: <493017.c3972868552@nixpkgs.nixlore.dev>
-In-Reply-To: <493017@nixpkgs.nixlore.dev>
-References: <493017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: enable bitwuzla support
+Date: Fri, 27 Feb 2026 13:25:28 +0000
+Message-ID: <493005.c3972954269@nixpkgs.nixlore.dev>
+In-Reply-To: <493005@nixpkgs.nixlore.dev>
+References: <493005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493017#issuecomment-3972868552
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493005#issuecomment-3972954269
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unable to reproduce the issue on my machine ("it works on my machine" - every programmer ever).
+its mostly because of upstream explicitly marked it as "optional dependency" so we shouldnt just bundle everything and throw it at users and say "you must have cvc5 in the closure if you are using smtml"
 
-@Prince213 i noticed we can replace the efi entry in 1 command instead of 2 by adding `-B` to the creation command and removing the deletion command.
+and its a fairly common practice in nixpkgs: https://github.com/search?q=lang%3ANix+repo%3Anixos%2Fnixpkgs+path%3A%2F%5Epkgs%5C%2F%2F+enable+%3F++false&type=code
