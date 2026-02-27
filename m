@@ -1,17 +1,15 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbill: move icon to spec-compliant location
-Date: Fri, 27 Feb 2026 14:03:24 +0000
-Message-ID: <494655.r3867110385@nixpkgs.nixlore.dev>
-In-Reply-To: <494655@nixpkgs.nixlore.dev>
-References: <494655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.4 -> 2.32.6
+Date: Fri, 27 Feb 2026 14:05:56 +0000
+Message-ID: <494829.c3973138318@nixpkgs.nixlore.dev>
+In-Reply-To: <494829@nixpkgs.nixlore.dev>
+References: <494829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494655#pullrequestreview-3867110385
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494829#issuecomment-3973138318
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The output path is wrong in the conversion step
+Manual backport to skip over 2.32.5.
