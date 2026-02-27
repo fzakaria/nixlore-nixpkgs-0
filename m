@@ -1,17 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: fix ifd in libavformat soname version detection
-Date: Fri, 27 Feb 2026 06:51:09 +0000
-Message-ID: <494548.r3865273447@nixpkgs.nixlore.dev>
-In-Reply-To: <494548@nixpkgs.nixlore.dev>
-References: <494548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
+Date: Fri, 27 Feb 2026 06:57:29 +0000
+Message-ID: <494341.rc2862855830@nixpkgs.nixlore.dev>
+In-Reply-To: <494341.patch.f3d8ba63e371@nixpkgs.nixlore.dev>
+References: <494341@nixpkgs.nixlore.dev> <494341.patch.f3d8ba63e371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494548#pullrequestreview-3865273447
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#discussion_r2862855830
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/seanime/package.nix b/pkgs/by-name/se/seanime/package.nix
+> @@ -134,11 +134,10 @@ buildGo126Module (finalAttrs: {
+>        runHook preInstall
+>  
+>        mkdir -p $out/share/seanime-denshi
+> -      cp -r dist/linux-unpacked/{locales,resources{,.pak}} $out/share/seanime-denshi
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+My bad, forgot to change this.
