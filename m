@@ -1,31 +1,48 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "mbrobbel" <mbrobbel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] manifold: use lib.escapeShellArg
-Date: Fri, 27 Feb 2026 16:05:55 +0000
-Message-ID: <494851.patch.8167de0cd7ec@nixpkgs.nixlore.dev>
-In-Reply-To: <494851@nixpkgs.nixlore.dev>
-References: <494851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixi: 0.63.2 -> 0.65.0
+Date: Fri, 27 Feb 2026 16:07:15 +0000
+Message-ID: <494853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494851/commits/8167de0cd7ec5fdf9a91fed95c9c244e76d09610
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494853
+X-GitHub-Login: mbrobbel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/manifold/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/prefix-dev/pixi/blob/main/CHANGELOG.md#0650---2026-02-26
 
-diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
-index 91a10d31c4a2..1d6cc8a60677 100644
---- a/pkgs/by-name/ma/manifold/package.nix
-+++ b/pkgs/by-name/ma/manifold/package.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   doCheck = true;
-   checkPhase = ''
--    test/manifold_test --gtest_filter=-${builtins.concatStringsSep ":" finalAttrs.excludedTestPatterns}
-+    test/manifold_test --gtest_filter=-${lib.escapeShellArg (builtins.concatStringsSep ":" finalAttrs.excludedTestPatterns)}
-   '';
- 
-   passthru = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494853
+base-commit: b7d9cc400c31ff94f2adde5e8065de34990da99c
