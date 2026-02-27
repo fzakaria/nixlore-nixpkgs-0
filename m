@@ -1,15 +1,15 @@
-From: "DeimElias" <DeimElias@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.22.0 -> 3.23.0
-Date: Fri, 27 Feb 2026 15:46:26 +0000
-Message-ID: <494802.c3973656965@nixpkgs.nixlore.dev>
-In-Reply-To: <494802@nixpkgs.nixlore.dev>
-References: <494802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.3.0 -> 0.3.3
+Date: Fri, 27 Feb 2026 15:48:33 +0000
+Message-ID: <494693.c3973666885@nixpkgs.nixlore.dev>
+In-Reply-To: <494693@nixpkgs.nixlore.dev>
+References: <494693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494802#issuecomment-3973656965
-X-GitHub-Login: DeimElias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494693#issuecomment-3973666885
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@GaetanLepage are you aware of https://github.com/NixOS/nixpkgs/pull/494497?
