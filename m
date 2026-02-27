@@ -1,19 +1,28 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: add nixos test
-Date: Fri, 27 Feb 2026 10:08:35 +0000
-Message-ID: <494608.r3866084831@nixpkgs.nixlore.dev>
-In-Reply-To: <494608@nixpkgs.nixlore.dev>
-References: <494608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokstat: 0.6.0 -> 0.7.0
+Date: Fri, 27 Feb 2026 10:10:31 +0000
+Message-ID: <494668.c3971988594@nixpkgs.nixlore.dev>
+In-Reply-To: <494668@nixpkgs.nixlore.dev>
+References: <494668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608#pullrequestreview-3866084831
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494668#issuecomment-3971988594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@pbek wants to merge this PR.
 
-Diff LGTM.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages.
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
