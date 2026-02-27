@@ -1,45 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prek: 0.3.0 -> 0.3.3
-Date: Fri, 27 Feb 2026 11:21:04 +0000
-Message-ID: <494693.patch.8b8b6bb6aa03@nixpkgs.nixlore.dev>
-In-Reply-To: <494693@nixpkgs.nixlore.dev>
-References: <494693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: use dart-source in linux
+Date: Fri, 27 Feb 2026 11:23:30 +0000
+Message-ID: <494687.c3972373630@nixpkgs.nixlore.dev>
+In-Reply-To: <494687@nixpkgs.nixlore.dev>
+References: <494687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494693/commits/8b8b6bb6aa03ef8464f8cf3b2e875850b30024c3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494687#issuecomment-3972373630
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/j178/prek/compare/v0.3.0...v0.3.3
 
-Changelog: https://github.com/j178/prek/blob/v0.3.3/CHANGELOG.md
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494687`
+Commit: `f667281ab6b194e50b6c5532295bb689e7713202`
+
 ---
- pkgs/by-name/pr/prek/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
-index ccdcc12f943c..10b13c86f874 100644
---- a/pkgs/by-name/pr/prek/package.nix
-+++ b/pkgs/by-name/pr/prek/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prek";
--  version = "0.3.0";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "j178";
-     repo = "prek";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J4onCCHZ6DT2CtZ8q0nrdOI74UGDJhVFG2nWj+p7moE=";
-+    hash = "sha256-qeJtdPwWOV43RN0sLHU7TP15ajI1o53SoyNP8/sQA04=";
-   };
- 
--  cargoHash = "sha256-pR5NibzX5m8DcMxer0W1wowTJCesYaF852wpGiVboVg=";
-+  cargoHash = "sha256-Wb+Ld1tgqc2jcbBHh8hNGZ4amAY8rSRik3VNJEmGc/w=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  :white_check_mark: 5 packages built:
+
+- convertall
+- convertall.debug
+- convertall.pubcache
+- flutter (flutter341, flutterPackages-bin.stable, flutterPackages-bin.v3_41, flutterPackages.stable, flutterPackages.v3_41)
+- hover
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- convertall
+- convertall.debug
+- convertall.pubcache
+- flutter (flutter341, flutterPackages-bin.stable, flutterPackages-bin.v3_41, flutterPackages.stable, flutterPackages.v3_41)
+- hover
