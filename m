@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylint-odoo: 10.0.0 -> 10.0.1
-Date: Fri, 27 Feb 2026 17:41:30 +0000
-Message-ID: <494885.patch.92367c26b1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <494885@nixpkgs.nixlore.dev>
-References: <494885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-gc: deprecate nix.gc.options string type with attribute set
+Date: Fri, 27 Feb 2026 17:42:06 +0000
+Message-ID: <494884.r3868216092@nixpkgs.nixlore.dev>
+In-Reply-To: <494884@nixpkgs.nixlore.dev>
+References: <494884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494885/commits/92367c26b1f128cbbf591136c6dc7aa2a550c081
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494884#pullrequestreview-3868216092
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint-odoo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/development/python-modules/pylint-odoo/default.nix b/pkgs/development/python-modules/pylint-odoo/default.nix
-index 9a9bd18d5902..a43cb6fa4825 100644
---- a/pkgs/development/python-modules/pylint-odoo/default.nix
-+++ b/pkgs/development/python-modules/pylint-odoo/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "pylint-odoo";
--  version = "10.0.0";
-+  version = "10.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OCA";
-     repo = "pylint-odoo";
-     tag = "v${version}";
--    hash = "sha256-6frC74nTM+J9O05oFGXFfyu5ol2jTzcBdH4zHgMT2u0=";
-+    hash = "sha256-GMKgWPiX2e3WE2rW0XikRRsLhmz6u8EythB1wRakQnc=";
-   };
- 
-   pythonRelaxDeps = [
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
