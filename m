@@ -1,27 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 2.4.0 -> 2.4.1
-Date: Fri, 27 Feb 2026 11:47:27 +0000
-Message-ID: <494652.c3972505668@nixpkgs.nixlore.dev>
-In-Reply-To: <494652@nixpkgs.nixlore.dev>
-References: <494652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gitlab: 18.8.4 -> 18.8.5
+Date: Fri, 27 Feb 2026 11:47:48 +0000
+Message-ID: <494786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494652#issuecomment-3972505668
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<blockquote>
+Bot-based backport to `release-25.11`, triggered by a label in #493951.
 
-  :x: 3 packages failed to build:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-- treefmt.tests.buildConfigEmpty
-- treefmt.tests.buildConfigExample
-- treefmt.tests.buildConfigModules
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-</blockquote>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-These also fail on master: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/22483347654
-
-Not sure why it's only on darwin, though.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494786
+base-commit: e3ff9a5bf13fca1084375752071463eb14d87a1e
