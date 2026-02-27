@@ -1,19 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2025.3.2 -> 2025.3.3
-Date: Fri, 27 Feb 2026 11:13:09 +0000
-Message-ID: <494578.r3866370384@nixpkgs.nixlore.dev>
-In-Reply-To: <494578@nixpkgs.nixlore.dev>
-References: <494578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: add nixos test
+Date: Fri, 27 Feb 2026 11:13:13 +0000
+Message-ID: <494608.c3972319422@nixpkgs.nixlore.dev>
+In-Reply-To: <494608@nixpkgs.nixlore.dev>
+References: <494608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494578#pullrequestreview-3866370384
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608#issuecomment-3972319422
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+It seems I forgot to backport repath-studio to 25.11 at all. I will open one soon.
