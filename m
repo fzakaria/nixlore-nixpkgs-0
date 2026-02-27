@@ -1,17 +1,15 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sphinx-prompt: fails to build on python3.13 (breaks dependent packages like incus)
-Date: Fri, 27 Feb 2026 06:32:04 +0000
-Message-ID: <494605.c3971089722@nixpkgs.nixlore.dev>
-In-Reply-To: <494605@nixpkgs.nixlore.dev>
-References: <494605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.1.1_=E2=86=92_1.1.2_(cherry-pick_fr?= =?utf-8?q?om_staging)?=
+Date: Fri, 27 Feb 2026 06:32:38 +0000
+Message-ID: <494557.merged.1772173958@nixpkgs.nixlore.dev>
+In-Reply-To: <494557@nixpkgs.nixlore.dev>
+References: <494557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494605#issuecomment-3971089722
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494557
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this solved by the MR mentioned in #493470? I had a the same problem a few days ago and a fix was merged and has made its way to unstable at least. 
-
-Might be a duplicate if that applies.
+Merged into master as c0f3d81a7ddbc2b1332be0d8481a672b4f6004d6.
