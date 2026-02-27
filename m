@@ -1,46 +1,60 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luaexpat: 1.4.1-1 -> 1.5.2-1
-Date: Fri, 27 Feb 2026 04:43:34 +0000
-Message-ID: <494582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luaexpat: 1.4.1-1 -> 1.5.2-1
+Date: Fri, 27 Feb 2026 04:43:35 +0000
+Message-ID: <494582.patch.0493754db84c@nixpkgs.nixlore.dev>
+In-Reply-To: <494582@nixpkgs.nixlore.dev>
+References: <494582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494582/commits/0493754db84cfdc7304b3749d0ffe3e10a91583f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494582
-base-commit: f3dee7cbad9de5de32b1f538e451aa4bee044607
+ maintainers/scripts/luarocks-packages.csv           |  2 +-
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 6b5e9dd045b9..98ec3ae17cdd 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -78,7 +78,7 @@ luadbi-postgresql,,,,,,
+ luadbi-sqlite3,,,,,,
+ luaepnf,,,,,,
+ luaevent,,,,,,
+-luaexpat,,,,1.4.1-1,,arobyn flosse
++luaexpat,,,,,,arobyn flosse
+ luaffi,,,https://luarocks.org/dev,,,
+ luafilesystem,,,,,,flosse
+ lualdap,,,,,,aanderse
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index dfcc51cb6e30..5a03d98ebeea 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2593,17 +2593,17 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "luaexpat";
+-      version = "1.4.1-1";
++      version = "1.5.2-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/luaexpat-1.4.1-1.rockspec";
+-          sha256 = "1abwd385x7wnza7qqz5s4aj6m2l1c23pjmbgnpq73q0s17pn1h0c";
++          url = "mirror://luarocks/luaexpat-1.5.2-1.rockspec";
++          sha256 = "0wdbph2c92zmvvyp3q669rbjy1xjm7jy1i13lin8b636vswykw6p";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "lunarmodules";
+         repo = "luaexpat";
+-        tag = "1.4.1";
+-        hash = "sha256-SnI+a7555R/EFFdnrvJohP6uzwQiMNQPqgp0jxAI178=";
++        tag = "1.5.2";
++        hash = "sha256-PudxKlN4WKUUK/h6ekVNSa/C453CnLh3TxCncXIOiw8=";
+       };
+ 
+       disabled = luaOlder "5.1";
