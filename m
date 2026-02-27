@@ -1,26 +1,20 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yt-dlp: exclude secretstorage dependency on Darwin
-Date: Fri, 27 Feb 2026 08:59:30 +0000
-Message-ID: <493943.rc2863274831@nixpkgs.nixlore.dev>
-In-Reply-To: <493943.rc2859457918@nixpkgs.nixlore.dev>
-References: <493943@nixpkgs.nixlore.dev> <493943.rc2859457918@nixpkgs.nixlore.dev>
+Subject: Re: zapzap: crashes when autostarted
+Date: Fri, 27 Feb 2026 09:10:34 +0000
+Message-ID: <493772.c3971705862@nixpkgs.nixlore.dev>
+In-Reply-To: <493772@nixpkgs.nixlore.dev>
+References: <493772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493943#discussion_r2863274831
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493772#issuecomment-3971705862
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -65,10 +67,13 @@ python3Packages.buildPythonApplication rec {
->        yt-dlp-ejs # keep pinned version in sync!
->      ];
->      curl-cffi = [ python3Packages.curl-cffi ];
-> -    secretstorage = with python3Packages; [
-> -      cffi
-> -      secretstorage
-> -    ];
-> +    secretstorage = lib.optionals dbusSupport (
+I have a pretty strange behavior.
+I created a brand new VM on NixOS 25.11 with Plasma, and the only modifications I have made are adding KeePassXC and zapzap.
+When I enable autostart, don't close ZapZap; reboot. This is OK.
+If I close ZapZap before rebooting, ZapZap never pops, and I want to see the systemd service.
 
-Is the updated version OK? I wasn't sure if explicitly listing the dependencies was preferred or not.
+Do you see any difference between closing ZapZap and not closing it?
