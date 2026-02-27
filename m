@@ -1,24 +1,27 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "wolcen" <wolcen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python!=3.13: new "missing dependencies" error on mulitple packages
-Date: Fri, 27 Feb 2026 09:09:04 +0000
-Message-ID: <494500.c3971698971@nixpkgs.nixlore.dev>
-In-Reply-To: <494500@nixpkgs.nixlore.dev>
-References: <494500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: make docker-buildx available
+Date: Fri, 27 Feb 2026 09:10:17 +0000
+Message-ID: <494539.rc2863316226@nixpkgs.nixlore.dev>
+In-Reply-To: <494539.patch.e81731a8b52d@nixpkgs.nixlore.dev>
+References: <494539@nixpkgs.nixlore.dev> <494539.patch.e81731a8b52d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494500#issuecomment-3971698971
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494539#discussion_r2863316226
+X-GitHub-Login: wolcen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the response. I'm am also con-f-use'd, in more than just name.
- 
-1. I'm aware they claim that, However it doesn't build in nixpkgs, with anything but 3.13. Earlier versions don't build because some of the transitive dependencies in nixpkgs have incompatible versions, e.g. `error: sphinx-9.1.0 not supported for interpreter python3.11` which is unrelated to this PR.
-2. Yes, the problem is not that the dependency is actually missing, the problem is that something in the build or import system, be it on nix or python side, causes it to not find the dependency despite it being in the inputs. Except for 3.13 where it just works.
-3. That is just an alias for `python313Packages`, no? Also, wdym "isn't needed in the derivation?". It's a build system dependency according to `pyproject.toml`
-4. That doesn't explain, why it works fine with 3.13. Anyway, what makes you think it's not finding devpi-server? For me `wheel` and `setuptools_changelog_shortener` was mostly the problem
+> diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
+> @@ -2,24 +2,39 @@
+> [...]
+> +  makeBinaryWrapper,
+>    versionCheckHook,
+>    writableTmpDirAsHomeHook,
+>  }:
+>  
+> +let
+> +  dockerCliPlugins = [
+> +    docker-buildx
 
-> devpi-ldap builds on Python 3.12, 3.13, and 3.14. It's failing the dependencies check which you should be able to fix using point 4 above. (Or I can submit a PR for you if you would prefer, just let me know.)
-
-Please do submit a PR.
+I'm curious if depending on docker, and using whatever plugins it resolves to including would be better to reference here? e.g. `docker info` lists compose as well on my system - would compose be found properly (or is it just assumed to exist). I guess it ultimately doesn't matter if we're just trying to fix one issue that's cropped up, but...just feels like an omission overall. (Please forgive my ignorance if I'm off-base here - still entirely unaccustomed to nix packaging.)
