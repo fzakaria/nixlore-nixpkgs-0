@@ -1,48 +1,57 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "Silvio Ankermann" <silvio@booq.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koffan: init at 2.1.1
-Date: Fri, 27 Feb 2026 18:23:27 +0000
-Message-ID: <494898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koffan: init at 2.1.1
+Date: Fri, 27 Feb 2026 18:23:28 +0000
+Message-ID: <494898.patch.6c8472556e33@nixpkgs.nixlore.dev>
+In-Reply-To: <494898@nixpkgs.nixlore.dev>
+References: <494898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494898/commits/6c8472556e33b67454cb514aa678dee70f776d1c
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added [Koffan](https://github.com/PanSalut/Koffan), a free selfhosted groceries list for families and shared households.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494898
-base-commit: ce1584c6c4a85dca48f484a80cce3c05162c00e4
+ pkgs/by-name/ko/koffan/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ko/koffan/package.nix
+
+diff --git a/pkgs/by-name/ko/koffan/package.nix b/pkgs/by-name/ko/koffan/package.nix
+new file mode 100644
+index 000000000000..29f935c1ccec
+--- /dev/null
++++ b/pkgs/by-name/ko/koffan/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "koffan";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "PanSalut";
++    repo = "Koffan";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZFA/++iKJm7zrijDhNgvEK7rOUGfA2decG/BaK2Z8rk=";
++  };
++
++  vendorHash = "sha256-9QNqW1Cif5sNuI5rvM5JoBTdEwWWXROcmMOVP2eOc2M=";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Free selfhosted groceries list for families and shared households";
++    mainProgram = "shopping-list";
++    homepage = "https://github.com/PanSalut/Koffan";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ lykos153 ];
++  };
++})
