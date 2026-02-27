@@ -1,50 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] python3Packages.psd-tools: 1.10.13 -> 1.12.2
-Date: Fri, 27 Feb 2026 21:46:18 +0000
-Message-ID: <494984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.psd-tools: 1.10.13 -> 1.11.0
+Date: Fri, 27 Feb 2026 21:46:19 +0000
+Message-ID: <494984.patch.32295066f45e@nixpkgs.nixlore.dev>
+In-Reply-To: <494984@nixpkgs.nixlore.dev>
+References: <494984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494984/commits/32295066f45e844909cd37de8be941e69114867e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psd-tools/psd-tools/blob/v1.12.2/docs/changelog.rst
-
-Fixes CVE-2026-27809 / https://github.com/NixOS/nixpkgs/issues/494748
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 0de024e72b97f50a8bfa9b2f6a8ff5a864ba3adb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494984
-base-commit: fbf0c7cf66fdd6fe3078189c88aefaa017377d44
+ pkgs/development/python-modules/psd-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
+index 62edb09424ee..d55b72a66ac8 100644
+--- a/pkgs/development/python-modules/psd-tools/default.nix
++++ b/pkgs/development/python-modules/psd-tools/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "psd-tools";
+-  version = "1.10.13";
++  version = "1.11.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "psd-tools";
+     repo = "psd-tools";
+     tag = "v${version}";
+-    hash = "sha256-hGalK3iGIp0LaH97E3UTuog8zyJ83zgoqn5NC0krdP8=";
++    hash = "sha256-L38WgBYH5TI/BcSS0i6dMC7729AKOFMj39NAgcVaZlw=";
+   };
+ 
+   build-system = [
