@@ -1,34 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus: 6.21.0 -> 6.22.0
-Date: Fri, 27 Feb 2026 16:20:54 +0000
-Message-ID: <494863.patch.5e8b8b3121cf@nixpkgs.nixlore.dev>
-In-Reply-To: <494863@nixpkgs.nixlore.dev>
-References: <494863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vikunja, vikunja-desktop: 2.0.0 -> 2.1.0
+Date: Fri, 27 Feb 2026 16:22:49 +0000
+Message-ID: <494837.c3973831806@nixpkgs.nixlore.dev>
+In-Reply-To: <494837@nixpkgs.nixlore.dev>
+References: <494837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494863/commits/5e8b8b3121cfe5c016849d267ff13d8b48832a77
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494837#issuecomment-3973831806
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lxc/incus/releases/tag/v6.22.0
----
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 7cb7224d8356..8d2039dbf683 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-zn4U44aGBQGjCyvziIPKqhR6RbQJTR0yF8GkyxGeSMc=";
--  version = "6.21.0";
--  vendorHash = "sha256-ECk3gB94B5vv9N2S7beU6B3jSsq1x8vXtcpXg/KBHYI=";
-+  hash = "sha256-KanD657VNxcf7xjFkEoQZJz3hB12KOuAAEInNZoQmcY=";
-+  version = "6.22.0";
-+  vendorHash = "sha256-9ksX6/atzRkPCXrMZj0q+sEV0RY9UJ1QgGmc4YWs2Uw=";
-   patches = [ ];
-   nixUpdateExtraArgs = [
-     "--override-filename=pkgs/by-name/in/incus/package.nix"
+The error message mentions pnpm-deps hash mismatch on darwin, but considering this update have security fixes I'd say darwin can be fixed in a separate PR.
