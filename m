@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmail-desktop: 1.0.9 -> 1.1.0
-Date: Fri, 27 Feb 2026 11:42:59 +0000
-Message-ID: <494325.r3866503139@nixpkgs.nixlore.dev>
-In-Reply-To: <494325@nixpkgs.nixlore.dev>
-References: <494325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
+Date: Fri, 27 Feb 2026 12:15:17 +0000
+Message-ID: <494341.c3972643966@nixpkgs.nixlore.dev>
+In-Reply-To: <494341@nixpkgs.nixlore.dev>
+References: <494341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494325#pullrequestreview-3866503139
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-3972643966
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+As for the darwin build failures, I think it's due to something to do with app signing? I honestly have no clue, if anyone knows how to get this to work it'd be great but until then I think we just mark it as linux only.
