@@ -1,197 +1,146 @@
 From: "ZHANG Yuntian" <yt@radxa.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/unittcms: init
-Date: Fri, 27 Feb 2026 08:36:57 +0000
-Message-ID: <494637.patch.c3bd9b69cb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.unittcms: init
+Date: Fri, 27 Feb 2026 08:36:58 +0000
+Message-ID: <494637.patch.9430bc2c3326@nixpkgs.nixlore.dev>
 In-Reply-To: <494637@nixpkgs.nixlore.dev>
 References: <494637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494637/commits/c3bd9b69cb36d961c67c86df937404bb5e66c595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494637/commits/9430bc2c33260a620c85e5646e74ca685e568d7e
 X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2605.section.md         |   2 +
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/web-apps/unittcms.nix | 145 +++++++++++++++++++
- 3 files changed, 148 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/unittcms.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/web-apps/unittcms.nix             | 56 +++++++++++++++++++
+ pkgs/by-name/un/unittcms/backend/default.nix  |  7 +++
+ pkgs/by-name/un/unittcms/frontend/default.nix |  7 +++
+ 4 files changed, 71 insertions(+)
+ create mode 100644 nixos/tests/web-apps/unittcms.nix
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index d84a0645a234..7f318c4499d9 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -195,6 +195,8 @@
- 
- - Added `dell-bios-fan-control` package and service.
- 
-+- Added `unittcms` package and service, which is an open source test case management system designed for self-hosted use.
-+
- - `openrgb` was updated to 1.0rc2, which now uses Plugin API version 4.
-   Some existing OpenRGB plugins may be incompatible or require updates.
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5903916b62a7..56b0a1f317f9 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1765,6 +1765,7 @@
-   ./services/web-apps/tt-rss.nix
-   ./services/web-apps/tuliprox.nix
-   ./services/web-apps/umami.nix
-+  ./services/web-apps/unittcms.nix
-   ./services/web-apps/vikunja.nix
-   ./services/web-apps/wakapi.nix
-   ./services/web-apps/weblate.nix
-diff --git a/nixos/modules/services/web-apps/unittcms.nix b/nixos/modules/services/web-apps/unittcms.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7892274095aa..0def19a346ff 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1677,6 +1677,7 @@ in
+   unifi = runTest ./unifi.nix;
+   unit-perl = runTest ./web-servers/unit-perl.nix;
+   unit-php = runTest ./web-servers/unit-php.nix;
++  unittcms = runTest ./web-apps/unittcms.nix;
+   upnp.iptables = handleTest ./upnp.nix { useNftables = false; };
+   upnp.nftables = handleTest ./upnp.nix { useNftables = true; };
+   uptermd = runTest ./uptermd.nix;
+diff --git a/nixos/tests/web-apps/unittcms.nix b/nixos/tests/web-apps/unittcms.nix
 new file mode 100644
-index 000000000000..b0f4dc4b027e
+index 000000000000..5739eee3d948
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/unittcms.nix
-@@ -0,0 +1,145 @@
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
++++ b/nixos/tests/web-apps/unittcms.nix
+@@ -0,0 +1,56 @@
++{ lib, pkgs, ... }:
++
 +let
-+  cfg = config.services.unittcms;
-+  # we have to override the setting here, because it gets baked into the web app.
-+  unittcms = cfg.package.override { defaultBackendOrigin = cfg.apiEndpoint; };
++  secretKeyFile = pkgs.writeText "secretKeyFile" ''
++    V7f1CwQqAcwo80UEIJEjc5gVQUSSx5ohQ9GSrr12
++  '';
 +in
 +{
-+  options = {
-+    services.unittcms = {
-+      enable = lib.mkEnableOption ''
-+        Open source test case management system designed for self-hosted use.
-+
-+        Due to modern browser security policies (CORS), a reverse proxy is
-+        required for this service to work correctly.
-+
-+        Example nginx reverse proxy configuration:
-+        ```
-+        {
-+          services.nginx = {
-+            enable = true;
-+            virtualHosts."''${config.services.unittcms.hostname}".locations = {
-+              # The frontend will bind to hostname, which may not resolve to 127.0.0.1
-+              "/".proxyPass = "http://''${config.services.unittcms.hostname}:''${toString config.services.unittcms.frontendPort}/";
-+              # Backend address must have the trailing slash to rewrite correctly
-+              "/api/".proxyPass = "http://127.0.0.1:''${toString config.services.unittcms.backendPort}/";
-+            };
-+          };
-+        }
-+        ```
-+      '';
-+
-+      package = lib.mkPackageOption pkgs "unittcms" { };
-+
-+      backendPort = lib.mkOption {
-+        type = lib.types.port;
-+        default = 8001;
-+        example = 8001;
-+        description = ''
-+          The port under which the backend service should be accessible.
-+
-+          You should reverse proxy this port from localhost to the `apiEndpoint`.
-+        '';
-+      };
-+
-+      frontendPort = lib.mkOption {
-+        type = lib.types.port;
-+        default = 8000;
-+        example = 8000;
-+        description = ''
-+          The port under which the frontend service should be accessible.
-+
-+          You should reverse proxy this port from localhost to the `hostname`.
-+        '';
-+      };
-+
-+      hostname = lib.mkOption {
-+        type = lib.types.str;
-+        default = "127.0.0.1";
-+        example = "test.example.org";
-+        description = ''
-+          The hostname under which the service should be accessible.
-+
-+          Frontend will use this name for redirection, so it must match your
-+          reverse proxy's domain name.
-+        '';
-+      };
-+
-+      apiEndpoint = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/api";
-+        example = "/api";
-+        description = ''
-+          The path under which the backend API is accessible from the browser.
-+          This can be a relative path, which must be routeable under the `hostname`,
-+          or a full URL, which must have CORS policies configured to be accessible.
-+        '';
-+      };
-+
-+      secretKeyFile = lib.mkOption {
-+        type = lib.types.path;
-+        default = "/var/lib/unittcms/secret_key";
-+        example = "/var/lib/unittcms/secret_key";
-+        description = ''
-+          A file containing the secret key for token generation.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services = {
-+      unittcms-backend = {
-+        wantedBy = [ "multi-user.target" ];
-+        description = "Open source test case management system: Backend";
-+        after = [ "network.target" ];
-+        path = with pkgs; [
-+          bash # used by sequelize
-+        ];
-+        environment = {
-+          PORT = toString cfg.backendPort;
-+          FRONTEND_ORIGIN = cfg.hostname;
-+        };
-+        preStart = ''
-+          ${lib.getExe' unittcms "unittcms-sequelize"} db:migrate
-+        '';
-+        serviceConfig = {
-+          LoadCredential = [
-+            "secretKey:${cfg.secretKeyFile}"
-+          ];
-+          DynamicUser = true;
-+          StateDirectory = "unittcms";
-+          WorkingDirectory = "/var/lib/unittcms";
-+        };
-+        script = ''
-+          set -eou pipefail
-+
-+          export SECRET_KEY
-+          SECRET_KEY="$(<"$CREDENTIALS_DIRECTORY/secretKey")"
-+          ${lib.getExe' unittcms "unittcms-backend"}
-+        '';
-+      };
-+
-+      unittcms-frontend = {
-+        wantedBy = [ "multi-user.target" ];
-+        description = "Open source test case management system: Frontend";
-+        after = [ "network.target" ];
-+        environment = {
-+          HOSTNAME = cfg.hostname;
-+          PORT = toString cfg.frontendPort;
-+        };
-+        serviceConfig = {
-+          ExecStart = "${lib.getExe' unittcms "unittcms-frontend"}";
-+          DynamicUser = true;
-+          CacheDirectory = "unittcms";
-+        };
-+      };
-+    };
-+  };
++  name = "unittcms";
 +  meta.maintainers = with lib.maintainers; [ RadxaYuntian ];
++
++  nodes.machine =
++    { config, ... }:
++    {
++      services = {
++        unittcms = {
++          enable = true;
++          secretKeyFile = secretKeyFile;
++        };
++
++        nginx = {
++          enable = true;
++          virtualHosts."${config.services.unittcms.hostname}".locations = {
++            "/".proxyPass =
++              "http://${config.services.unittcms.hostname}:${toString config.services.unittcms.frontendPort}";
++            "/api/".proxyPass = "http://127.0.0.1:${toString config.services.unittcms.backendPort}/";
++          };
++        };
++      };
++
++      systemd.services = {
++        unittcms-backend.enableStrictShellChecks = true;
++        unittcms-frontend.enableStrictShellChecks = true;
++      };
++    };
++
++  testScript = ''
++    # Ensure the service is started and reachable
++    machine.wait_for_unit("unittcms-backend.service")
++    machine.wait_for_open_port(8001)
++    machine.succeed("curl --fail http://127.0.0.1:8001")
++    machine.succeed("curl --fail http://127.0.0.1:8001/health")
++
++    machine.wait_for_unit("unittcms-frontend.service")
++    machine.wait_for_open_port(8000)
++    machine.succeed("curl --fail http://127.0.0.1:8000")
++
++    # Ensure the reverse proxy is configured correctly
++    machine.wait_for_unit("nginx.service")
++    machine.wait_for_open_port(80)
++    machine.succeed("curl --fail http://127.0.0.1")
++    machine.succeed("curl --fail http://127.0.0.1/api")
++    machine.succeed("curl --fail http://127.0.0.1/api/")
++    machine.succeed("curl --fail http://127.0.0.1/api/health")
++  '';
 +}
+diff --git a/pkgs/by-name/un/unittcms/backend/default.nix b/pkgs/by-name/un/unittcms/backend/default.nix
+index eba41d5ce33d..327e1027b260 100644
+--- a/pkgs/by-name/un/unittcms/backend/default.nix
++++ b/pkgs/by-name/un/unittcms/backend/default.nix
+@@ -3,6 +3,7 @@
+   buildNpmPackage,
+   makeBinaryWrapper,
+   nodejs_22,
++  nixosTests,
+   pname,
+   version,
+   src,
+@@ -50,6 +51,12 @@ buildNpmPackage {
+     chmod +x "$out/bin/unittcms-sequelize"
+   '';
+ 
++  passthru = {
++    tests = {
++      inherit (nixosTests) unittcms;
++    };
++  };
++
+   meta = {
+     description = "Backend of UnitTCMS, an open source test case management system designed for self-hosted use";
+     homepage = "https://www.unittcms.org/";
+diff --git a/pkgs/by-name/un/unittcms/frontend/default.nix b/pkgs/by-name/un/unittcms/frontend/default.nix
+index 5497dd891a5f..6e78906622c2 100644
+--- a/pkgs/by-name/un/unittcms/frontend/default.nix
++++ b/pkgs/by-name/un/unittcms/frontend/default.nix
+@@ -5,6 +5,7 @@
+   nodejs_22,
+   inter,
+   fira-code,
++  nixosTests,
+   pname,
+   version,
+   src,
+@@ -80,6 +81,12 @@ buildNpmPackage {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    tests = {
++      inherit (nixosTests) unittcms;
++    };
++  };
++
+   meta = {
+     description = "Frontend of UnitTCMS, an open source test case management system designed for self-hosted use";
+     homepage = "https://www.unittcms.org/";
