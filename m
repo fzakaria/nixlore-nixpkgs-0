@@ -1,19 +1,58 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland: 0.53.3 -> 0.54.0
-Date: Fri, 27 Feb 2026 22:22:40 +0000
-Message-ID: <494919.r3869372405@nixpkgs.nixlore.dev>
-In-Reply-To: <494919@nixpkgs.nixlore.dev>
-References: <494919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nh-unwrapped: 4.2.0 -> 4.3.0
+Date: Fri, 27 Feb 2026 22:23:53 +0000
+Message-ID: <494893.c3975465279@nixpkgs.nixlore.dev>
+In-Reply-To: <494893@nixpkgs.nixlore.dev>
+References: <494893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494919#pullrequestreview-3869372405
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494893#issuecomment-3975465279
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Plugins aren't ready yet upstream, but this is good to go.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Command: `nixpkgs-review pr 494893`
+Commit: `d3ac52a8761bc0efa5dcef50697678bb634abbf2`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
