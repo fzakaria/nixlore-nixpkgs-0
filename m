@@ -1,48 +1,46 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] re2c: apply patch for CVE-2026-2903
-Date: Fri, 27 Feb 2026 22:54:25 +0000
-Message-ID: <495014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] re2c: apply patch for CVE-2026-2903
+Date: Fri, 27 Feb 2026 22:54:26 +0000
+Message-ID: <495014.patch.61288782add4@nixpkgs.nixlore.dev>
+In-Reply-To: <495014@nixpkgs.nixlore.dev>
+References: <495014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495014/commits/61288782add47302823e827e4f31891cb0ea5760
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/494744 / CVE-2026-2903
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495014
-base-commit: a25c00daef4fd2dded0d678ec5a695e5b5733ea4
+ pkgs/by-name/re/re2c/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/re/re2c/package.nix b/pkgs/by-name/re/re2c/package.nix
+index f29c7db1f6ab..e28d028c830e 100644
+--- a/pkgs/by-name/re/re2c/package.nix
++++ b/pkgs/by-name/re/re2c/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   autoreconfHook,
+   nix-update-script,
+   python3,
+@@ -23,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-/uQOcbK63le1FsGM7RF8NDRGMk4fs2g+u3hBGX2rBv4=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-2903.patch";
++      url = "https://github.com/skvadrik/re2c/commit/febeb977936f9519a25d9fbd10ff8256358cdb97.patch";
++      hash = "sha256-JqnGfK48wpbWHb3aD9Fj3DOyoqHpbjvowppY/Vg5YWA=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     python3
