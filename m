@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediamtx: 1.16.0 -> 1.16.1
-Date: Thu, 26 Feb 2026 19:39:08 +0000
-Message-ID: <463617.closed.1772134748@nixpkgs.nixlore.dev>
-In-Reply-To: <463617@nixpkgs.nixlore.dev>
-References: <463617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsCross.wasi32.buildPackages.rustc: fix build
+Date: Fri, 27 Feb 2026 14:05:32 +0000
+Message-ID: <463720.c3973136344@nixpkgs.nixlore.dev>
+In-Reply-To: <463720@nixpkgs.nixlore.dev>
+References: <463720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463617
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#issuecomment-3973136344
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not sure why that should be a blocker for this PR?  It's not doing anything to make that worse, right?
