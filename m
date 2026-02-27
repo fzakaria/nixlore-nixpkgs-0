@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfox: 1.17.0 -> 2.0.0
-Date: Fri, 27 Feb 2026 19:56:22 +0000
-Message-ID: <494925.patch.89807b5c9a31@nixpkgs.nixlore.dev>
-In-Reply-To: <494925@nixpkgs.nixlore.dev>
-References: <494925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrs: 0.7.0 -> 0.7.2
+Date: Fri, 27 Feb 2026 19:57:30 +0000
+Message-ID: <494913.c3974813812@nixpkgs.nixlore.dev>
+In-Reply-To: <494913@nixpkgs.nixlore.dev>
+References: <494913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494925/commits/89807b5c9a31075e6cdd0c31f596b85d773d8287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494913#issuecomment-3974813812
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudfox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@DanNixon wants to merge this PR.
 
-diff --git a/pkgs/by-name/cl/cloudfox/package.nix b/pkgs/by-name/cl/cloudfox/package.nix
-index f174767223e6..de1e0420b627 100644
---- a/pkgs/by-name/cl/cloudfox/package.nix
-+++ b/pkgs/by-name/cl/cloudfox/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cloudfox";
--  version = "1.17.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "BishopFox";
-     repo = "cloudfox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AdfG0Vb4wUV8iShdaXSTwrKb8pa39ovwmvGTyfz1YDw=";
-+    hash = "sha256-IyuR8NA4y1psBRseLPFiXtXZ7zkKhOxxI+QjeitDaIE=";
-   };
- 
--  vendorHash = "sha256-mAYuquSkfYSUcTBPFJp+zwv5xCT5eqBmR7DDZjXx9YY=";
-+  vendorHash = "sha256-oohACm7oQhRYF6XzYLku20yIKH9DamAL+S8gXrvF/RY=";
- 
-   ldflags = [
-     "-w"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DanNixon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
