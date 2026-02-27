@@ -1,15 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] qemu: add fuse support (#494804)
-Date: Fri, 27 Feb 2026 13:09:43 +0000
-Message-ID: <494816.patch.efe6f211e90f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] Revert "kernel updates for 2026-02-26"
+Date: Fri, 27 Feb 2026 13:09:44 +0000
+Message-ID: <494816.patch.2d04a4c4063c@nixpkgs.nixlore.dev>
 In-Reply-To: <494816@nixpkgs.nixlore.dev>
 References: <494816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494816/commits/efe6f211e90f46c041769988d88dc4f1f1f1b51b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494816/commits/2d04a4c4063cb2400588297fe6c6bd84f18abdd1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit efe6f211e90f46c041769988d88dc4f1f1f1b51b is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index fad7f3538163..0dd8cc79f635 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -30,13 +30,13 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.14",
+-        "hash": "sha256:1f3wv9vdg43cy1lnqd60zqgki6px67mdhfkfnpk1npqq5akk86cd",
+-        "lts": true
++        "version": "6.18.13",
++        "hash": "sha256:0zv8qml075jpk2i58cxp61hm3yb74mpkbkjg15n87riqzmakqb7d",
++        "lts": false
+     },
+     "6.19": {
+-        "version": "6.19.4",
+-        "hash": "sha256:1b68i7z91fbs1zayzzzf71g9ilfk0wi2fr8nralha60xq723p6r7",
++        "version": "6.19.3",
++        "hash": "sha256:1glf369wfr66lmv9wmijin6idlfgijfsh0gx2qly7gpwmml4jiqf",
+         "lts": false
+     }
+ }
