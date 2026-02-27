@@ -1,36 +1,62 @@
-From: "adeci" <alex.decious@gmail.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] maintainers: add adeci
-Date: Fri, 27 Feb 2026 19:29:20 +0000
-Message-ID: <494916.patch.74c4d6e5eb0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] claude-code: 2.1.25 -> 2.1.34
+Date: Fri, 27 Feb 2026 19:29:21 +0000
+Message-ID: <494916.patch.7f95e0f9e6b1@nixpkgs.nixlore.dev>
 In-Reply-To: <494916@nixpkgs.nixlore.dev>
 References: <494916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494916/commits/74c4d6e5eb0b1391ae8fb6c5218c8169aab453dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494916/commits/7f95e0f9e6b1be0cec4a45be7b18f96f458f84f7
 X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c48befd65c039eceebe3116f6481ddd5102ead9f)
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+(cherry picked from commit e0eaf9d78f39b1ea7f4cca30e6e47ac4fc13a24f)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
+ pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b381269f166e..6194406fddb4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -622,6 +622,12 @@
-     githubId = 49227;
-     name = "Nick Bathum";
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index 8dc96f10c11f..9e3e664187b7 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@anthropic-ai/claude-code",
+-  "version": "2.1.25",
++  "version": "2.1.34",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@anthropic-ai/claude-code",
+-      "version": "2.1.25",
++      "version": "2.1.34",
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
+         "claude": "cli.js"
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index fb12d6c86727..1ce3e6363147 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -7,14 +7,14 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+-  version = "2.1.25";
++  version = "2.1.34";
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
+-    hash = "sha256-61tEjrW4WFAbichsQJwAUjEecMiDmYGvgeqAhuqs3IA=";
++    hash = "sha256-J3kltFY5nR3PsRWbW310VqD/6hhfMbVSvynv0eaIi3M=";
    };
-+  adeci = {
-+    email = "alex.decious@gmail.com";
-+    github = "adeci";
-+    githubId = 80290157;
-+    name = "Alex Decious";
-+  };
-   adelbertc = {
-     email = "adelbertc@gmail.com";
-     github = "adelbertc";
+ 
+-  npmDepsHash = "sha256-KjkwJxukIHvsChuxL8GKdnfDsd70CPEG2MxXHiWJxqw=";
++  npmDepsHash = "sha256-n762einDxLUUXWMsfdPVhA/kn0ywlJgFQ2ZGoEk3E68=";
+ 
+   strictDeps = true;
+ 
