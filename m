@@ -1,15 +1,21 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-25.11] deno: 2.5.6 -> 2.6.10
-Date: Fri, 27 Feb 2026 20:14:45 +0000
-Message-ID: <494427.merged.1772223285@nixpkgs.nixlore.dev>
-In-Reply-To: <494427@nixpkgs.nixlore.dev>
-References: <494427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 0-unstable-2025-12-01 -> 0-unstable-2026-01-07
+Date: Fri, 27 Feb 2026 20:14:57 +0000
+Message-ID: <494479.r3868880612@nixpkgs.nixlore.dev>
+In-Reply-To: <494479@nixpkgs.nixlore.dev>
+References: <494479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494427
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494479#pullrequestreview-3868880612
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f3d8c361d98d442e25b1b329b84c0d16a553df34.
+Approved.
+
+`signal-desktop` builds successfully.
+
+Upstream changes: https://gn.googlesource.com/gn/+log/6e0b557db44b3c164094e57687d20ba036a80667..5550ba0f4053c3cbb0bff3d60ded9d867b6fa371?pretty=fuller
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
