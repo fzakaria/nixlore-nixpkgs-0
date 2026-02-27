@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] music-assistant: 2.7.8 -> 2.7.9
-Date: Fri, 27 Feb 2026 22:30:27 +0000
-Message-ID: <494989.r3869400901@nixpkgs.nixlore.dev>
-In-Reply-To: <494989@nixpkgs.nixlore.dev>
-References: <494989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.36.4 -> 0.36.5
+Date: Fri, 27 Feb 2026 22:30:41 +0000
+Message-ID: <494924.r3869401771@nixpkgs.nixlore.dev>
+In-Reply-To: <494924@nixpkgs.nixlore.dev>
+References: <494924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494989#pullrequestreview-3869400901
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494924#pullrequestreview-3869401771
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
