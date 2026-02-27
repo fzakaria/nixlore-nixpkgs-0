@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.9.1 -> 0.10.1
-Date: Fri, 27 Feb 2026 14:54:47 +0000
-Message-ID: <489209.c3973376094@nixpkgs.nixlore.dev>
-In-Reply-To: <489209@nixpkgs.nixlore.dev>
-References: <489209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgx-psw: 2.25 -> 2.27; sgx-azure-dcap-client: 1.12.3 -> 1.13.0-pre0; nixos/aesmd: unbreak; sgx-sdk: drop
+Date: Fri, 27 Feb 2026 15:07:55 +0000
+Message-ID: <489368.c3973442478@nixpkgs.nixlore.dev>
+In-Reply-To: <489368@nixpkgs.nixlore.dev>
+References: <489368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489209#issuecomment-3973376094
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489368#issuecomment-3973442478
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+#### Updated the `aesmd` service to fix an issue and cleaned up some old OOT+DCAP compat stuff.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-489209-to-release-25.11 origin/release-25.11
-cd .worktree/backport-489209-to-release-25.11
-git switch --create backport-489209-to-release-25.11
-git cherry-pick -x 3828505ee37d3920a6c7cf7ab7e5661cbd7f304f
-```
+On our prod machines, `aesmd` would always fail the first time after boot, with logs like:
+`XXX-copy-aesmd-data-files.sh[770]: chown: invalid user: 'aesmd:aesmd'`.
+Everything would be fine after the next restart, but blocking boot for 15 seconds is definitely annoying.
+
+It appears the issue was that we were trying to name the DynamicUser User and Group (aesmd/aesmd) during `ExecStartPre`, but systemd only creates these right before `ExecStart`. After playing around with the `ExecStartPre` script, I finally got it to work correctly. As a bonus, we can also re-add the RootDirectory/chroot hardening.
+
+I've also cleaned out the config for the old out-of-tree isgx driver and the old DCAP driver. The kernel has had in-kernel SGX support since 5.11 (~2021/02).
