@@ -1,24 +1,27 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-ocl: fails to build due to src download being unavailable
-Date: Fri, 27 Feb 2026 21:38:51 +0000
-Message-ID: <473244.c3975213755@nixpkgs.nixlore.dev>
-In-Reply-To: <473244@nixpkgs.nixlore.dev>
-References: <473244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
+Date: Fri, 27 Feb 2026 23:13:32 +0000
+Message-ID: <473079.rc2866590548@nixpkgs.nixlore.dev>
+In-Reply-To: <473079.rc2857772921@nixpkgs.nixlore.dev>
+References: <473079@nixpkgs.nixlore.dev> <473079.rc2857772921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473244#issuecomment-3975213755
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2866590548
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, incorrect. The URL provides a zip which doesn't match the sha-256 so it doesn't work.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+> @@ -0,0 +1,243 @@
+> [...]
+> +    Arguments:
+> +    name -- The name of fileset.
+> +    '''
+> +    logger.debug('BEGIN')
+> +
+> +    for nix_attr in emacs_overlay.elisp_packages_set[name]['nix_attrs']:
+> +
+> +        cmdline = ['nix-instaniate', '--show-trace', here_directory.git_root(),
 
-> Temporary fix (not sure why it isn't already being used by derivation)
-> 
-> ```
-> curl -O https://web.archive.org/web/20190526190814/http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip
-> nix store add --mode flat --hash sha256 ./SRB5.0_linux64.zip
-> ```
-> 
-> Build will continue once the file is in the nix store. Pulled the URL from the derivation itself.
+D'oh!
