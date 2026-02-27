@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: enable multibitdepth on aarch64-linux
-Date: Fri, 27 Feb 2026 09:49:14 +0000
-Message-ID: <493867.merged.1772185754@nixpkgs.nixlore.dev>
-In-Reply-To: <493867@nixpkgs.nixlore.dev>
-References: <493867@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/komodo-core
+Date: Fri, 27 Feb 2026 10:16:02 +0000
+Message-ID: <493764.c3972015569@nixpkgs.nixlore.dev>
+In-Reply-To: <493764@nixpkgs.nixlore.dev>
+References: <493764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493867
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493764#issuecomment-3972015569
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 896c777c358ddfee1faeabecfa7dae94df7c72e6.
+I understand, but you can write the hole config in a sops-file. So you only need one file.
