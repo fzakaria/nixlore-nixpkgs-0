@@ -1,340 +1,60 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prek: 0.3.0 -> 0.3.3
-Date: Fri, 27 Feb 2026 16:15:16 +0000
-Message-ID: <494497.c3973794767@nixpkgs.nixlore.dev>
-In-Reply-To: <494497@nixpkgs.nixlore.dev>
-References: <494497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.wandb: 0.24.0 -> 0.25.0
+Date: Fri, 27 Feb 2026 16:19:47 +0000
+Message-ID: <494290.c3973817092@nixpkgs.nixlore.dev>
+In-Reply-To: <494290@nixpkgs.nixlore.dev>
+References: <494290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494497#issuecomment-3973794767
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494290#issuecomment-3973817092
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is failing on darwin:
+## `nixpkgs-review` result
 
-```
-  stderr ---
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-    thread 'julia::remote_hook' (616219) panicked at /nix/var/nix/builds/nix-build-prek-0.3.3.drv-11356-2474408134/prek-0.3.3-vendor/insta-1.46.3/src/runtime.rs:719:13:
-    snapshot assertion for 'remote_hook' failed in line 195
-    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Command: `nixpkgs-review pr 494290 --package python3Packages.wandb --package python314Packages.wandb`
+Commit: `ad13c4f44d85a4a2d5d7ae6b2c4d9727508f5365`
 
-        PASS [   0.320s] prek::run run_directory
-        PASS [   0.084s] prek::run run_multiple_files
-        PASS [   0.117s] prek::run run_no_files
-        PASS [   0.219s] prek::run run_quiet
-        PASS [   2.819s] prek::meta_hooks meta_hooks_workspace
-        PASS [   2.877s] prek::meta_hooks meta_hooks
-        PASS [   0.785s] prek::run run_glob_patterns_with_multiple_hooks
-        PASS [   2.288s] prek::run priorities_respected
-        PASS [   0.007s] prek::run system_language_version
-        PASS [   0.162s] prek::run selectors_completion
-        PASS [   0.198s] prek::run run_with_tree_object_as_ref
-        PASS [   0.043s] prek::sample_config respect_format
-        PASS [   0.257s] prek::run run_quiet_env
-        PASS [   0.046s] prek::sample_config respect_format_if_filename_missing
-        PASS [   0.062s] prek::sample_config sample_config
-        PASS [   0.225s] prek::run types_directory
-        PASS [   0.055s] prek::sample_config sample_config_format
-        PASS [   0.043s] prek::sample_config sample_config_toml
-        PASS [   2.186s] prek::run priority_group_modified_files_is_group_failure_and_output_is_indented
-        PASS [   0.317s] prek::run stage
-        PASS [   0.121s] prek::skipped_hooks all_hooks_skipped_multiple_priority_groups
-        PASS [   0.160s] prek::skipped_hooks all_hooks_skipped_no_matching_files
-        PASS [   0.053s] prek::validate invalid_config_error
-        PASS [   0.162s] prek::skipped_hooks mixed_skipped_and_executed_hooks
-        PASS [   0.059s] prek::validate unexpected_keys_warning
-        PASS [   0.062s] prek::validate validate_config
-        PASS [   0.054s] prek::validate validate_manifest
-        PASS [   0.084s] prek::workspace reference_files_across_projects
-        PASS [   0.179s] prek::workspace config_not_staged
-        PASS [   0.077s] prek::workspace workspace_no_projects
-        PASS [   0.036s] prek::yaml_to_toml yaml_to_toml_discovers_pre_commit_config_yaml
-        PASS [   0.034s] prek::yaml_to_toml yaml_to_toml_discovers_pre_commit_config_yml
-        PASS [   0.032s] prek::yaml_to_toml yaml_to_toml_error_when_no_config_found
-        PASS [   0.039s] prek::yaml_to_toml yaml_to_toml_force_overwrite
-        PASS [   0.033s] prek::yaml_to_toml yaml_to_toml_prefers_yaml_over_yml
-        PASS [   0.033s] prek::yaml_to_toml yaml_to_toml_rejects_invalid_config
-        PASS [   0.033s] prek::yaml_to_toml yaml_to_toml_same_output
-        PASS [   0.033s] prek::yaml_to_toml yaml_to_toml_writes_default_output
-        PASS [   0.012s] prek::bin/prek cli::_gen::generate_cli_reference
-        PASS [   0.114s] prek::bin/prek cli::auto_update::tests::test_get_tag_timestamps
-        PASS [   0.091s] prek::bin/prek cli::auto_update::tests::test_get_tag_timestamps_deterministic_order_for_equal_timestamp_non_semver
-        PASS [   0.098s] prek::bin/prek cli::auto_update::tests::test_get_tag_timestamps_stable_order_for_equal_timestamps
-        PASS [   0.113s] prek::bin/prek cli::auto_update::tests::test_resolve_bleeding_edge_falls_back_to_rev_parse
-        PASS [   0.113s] prek::bin/prek cli::auto_update::tests::test_resolve_bleeding_edge_prefers_exact_tag
-        PASS [   0.098s] prek::bin/prek cli::auto_update::tests::test_resolve_revision_picks_closest_version_string
-        PASS [   0.142s] prek::bin/prek cli::auto_update::tests::test_resolve_revision_picks_oldest_eligible_bucket
-        PASS [   0.094s] prek::bin/prek cli::auto_update::tests::test_resolve_revision_prefers_version_like_tags
-        PASS [   0.105s] prek::bin/prek cli::auto_update::tests::test_resolve_revision_returns_none_when_all_tags_too_new
-        PASS [   0.119s] prek::bin/prek cli::auto_update::tests::test_resolve_revision_uses_cooldown_bucket
-        PASS [   0.008s] prek::bin/prek cli::cache_clean::tests::rm_rf_counts_and_removes_tree
-        PASS [   0.007s] prek::bin/prek cli::cache_clean::tests::rm_rf_counts_symlink_entries
-        PASS [   0.007s] prek::bin/prek cli::cache_clean::tests::rm_rf_empty_directory
-        PASS [   0.007s] prek::bin/prek cli::cache_clean::tests::rm_rf_non_exist_directory
-        PASS [   0.007s] prek::bin/prek cli::cache_clean::tests::rm_rf_rejects_non_directory
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::format_dependency_list_includes_more_suffix
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::format_dependency_list_truncates_rendered_string
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::split_repo_dependency_prefers_url_like_repo_at_rev
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::split_repo_dependency_returns_none_when_no_repo_like_dep
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::truncate_end_counts_chars_not_bytes
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::truncate_end_returns_input_when_short_enough
-        PASS [   0.007s] prek::bin/prek cli::cache_gc::tests::truncate_end_truncates_and_appends_ellipsis
-        PASS [   0.007s] prek::bin/prek cli::cache_size::tests::dir_stats_empty_directory
-        PASS [   0.007s] prek::bin/prek cli::cache_size::tests::dir_stats_missing_directory
-        PASS [   0.007s] prek::bin/prek cli::cache_size::tests::dir_stats_nested_files
-        PASS [   0.007s] prek::bin/prek cli::cache_size::tests::human_readable_bytes_handles_zero
-        PASS [   0.007s] prek::bin/prek cli::run::filter::tests::filename_filter_supports_glob_include_and_exclude
-        PASS [   0.006s] prek::bin/prek cli::run::run::tests::status_printer_write_dots_saturates_instead_of_underflow
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_normalize_path
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_parse_single_selector_hook_id
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_parse_single_selector_invalid
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_parse_single_selector_project_hook
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_parse_single_selector_project_prefix
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_selector_as_flag
-        PASS [   0.007s] prek::bin/prek cli::run::selector::tests::test_selector_display
-        PASS [   0.007s] prek::bin/prek config::tests::empty_glob_list_matches_nothing
-        PASS [   0.007s] prek::bin/prek config::tests::file_patterns_expose_sources_and_display
-        PASS [   0.007s] prek::bin/prek config::tests::invalid_glob_pattern_errors
-        PASS [   0.028s] prek::bin/prek config::tests::language_version
-        PASS [   0.032s] prek::bin/prek config::tests::meta_hooks
-        PASS [   0.009s] prek::bin/prek config::tests::parse_file_patterns_regex_and_glob
-        PASS [   0.030s] prek::bin/prek config::tests::parse_hooks
-        PASS [   0.031s] prek::bin/prek config::tests::parse_repos
-        PASS [   0.030s] prek::bin/prek config::tests::read_config_with_merge_keys
-        PASS [   0.030s] prek::bin/prek config::tests::read_config_with_nested_merge_keys
-        PASS [   0.008s] prek::bin/prek config::tests::test_list_with_unindented_square
-        PASS [   0.030s] prek::bin/prek config::tests::test_minimum_prek_version
-        PASS [   0.029s] prek::bin/prek config::tests::test_numeric_rev_is_parsed_as_string
-        PASS [   0.028s] prek::bin/prek config::tests::test_read_invalid_toml_config
-        PASS [   0.029s] prek::bin/prek config::tests::test_read_manifest
-        PASS [   0.029s] prek::bin/prek config::tests::test_read_toml_config
-        PASS [   0.036s] prek::bin/prek config::tests::test_read_yaml_config
-        PASS [   0.034s] prek::bin/prek config::tests::test_validate_type_tags
-        PASS [   2.527s] prek::try_repo try_repo_basic
-        PASS [   2.228s] prek::workspace relative_repo_path_resolution
-        PASS [   2.481s] prek::try_repo try_repo_uncommitted_changes
-        PASS [   2.525s] prek::try_repo try_repo_failing_hook
-        PASS [   0.008s] prek::bin/prek hook::tests::hook_builder_python_defaults_to_any_without_version_sources
-        PASS [   0.008s] prek::bin/prek hook::tests::hook_builder_python_pep723_overrides_pyproject_without_user_version
-        PASS [   0.008s] prek::bin/prek hook::tests::hook_builder_python_pep723_overrides_user_and_pyproject
-        PASS [   0.008s] prek::bin/prek hook::tests::hook_builder_python_pyproject_provides_version_when_no_other_source
-        PASS [   0.008s] prek::bin/prek hooks::builtin_hooks::check_json5::tests::test_duplicate_keys
-        PASS [   0.008s] prek::bin/prek hook::tests::hook_builder_python_user_language_version_overrides_pyproject
-        PASS [   0.030s] prek::bin/prek hook::tests::hook_builder_build_fills_and_merges_attributes
-        PASS [   0.008s] prek::bin/prek hooks::builtin_hooks::check_json5::tests::test_valid_json5
-        PASS [   0.008s] prek::bin/prek hooks::builtin_hooks::check_json5::tests::test_invalid_json5
-        PASS [   0.007s] prek::bin/prek hooks::meta_hooks::tests::meta_hook_patterns_cover_config_files
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_case_conflict::tests::test_insert_path_and_parents
-        PASS [   0.008s] prek::bin/prek hooks::meta_hooks::tests::test_excludes_any
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_case_conflict::tests::test_insert_path_and_parents_nested
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_case_conflict::tests::test_insert_path_and_parents_no_slash
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_case_conflict::tests::test_lower_key
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_empty_file
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_file_with_non_shebang_start
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_file_with_partial_shebang
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_file_with_shebang
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_file_with_shebang_and_spaces
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_file_without_shebang
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_os_check_shebangs_with_shebang
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_executables_have_shebangs::tests::test_os_check_shebangs_without_shebang
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_duplicate_keys
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_duplicate_keys_in_nested_object
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_empty_json
-        PASS [   0.007s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_invalid_json
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_valid_json_array
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_valid_json
-        PASS [   0.013s] prek::bin/prek hooks::pre_commit_hooks::check_json::tests::test_recursion_limit
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_conflict_marker_end
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_binary_file_with_conflict
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_conflict_marker_crlf
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_conflict_marker_middle
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_conflict_marker_lf
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_conflict_marker_not_at_start
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_empty_file
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_full_conflict_block
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_conflict_marker_start
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_symlinks::tests::test_broken_symlink_macos
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_multiple_conflicts
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_merge_conflict::tests::test_no_conflict_markers
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_symlinks::tests::test_broken_symlink_unix
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_symlinks::tests::test_regular_file
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_symlinks::tests::test_valid_symlink_macos
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_toml::tests::test_empty_toml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_symlinks::tests::test_valid_symlink_unix
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_toml::tests::test_duplicate_keys
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_toml::tests::test_invalid_utf8
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_toml::tests::test_invalid_toml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_toml::tests::test_multiple_errors_reported
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_empty_xml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_invalid_xml_mismatched_tags
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_toml::tests::test_valid_toml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_invalid_xml_no_root
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_invalid_xml_syntax_error
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_invalid_xml_unclosed_tag
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_valid_xml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_valid_xml_with_attributes
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_valid_xml_with_cdata
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_xml_with_doctype
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_xml::tests::test_valid_xml_with_comments
-        PASS [   0.009s] prek::bin/prek hooks::pre_commit_hooks::check_yaml::tests::test_duplicate_keys
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_yaml::tests::test_empty_yaml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_yaml::tests::test_invalid_yaml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_yaml::tests::test_multiple_documents
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::detect_private_key::tests::test_binary_file_with_key
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::check_yaml::tests::test_yaml_with_binary_scalar
-        PASS [   0.009s] prek::bin/prek hooks::pre_commit_hooks::check_yaml::tests::test_valid_yaml
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::detect_private_key::tests::test_empty_file
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::detect_private_key::tests::test_key_in_middle_of_file
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::detect_private_key::tests::test_false_positive_similar_text
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::detect_private_key::tests::test_no_private_key
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::detect_private_key::tests::test_rsa_private_key
-        PASS [   0.008s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_all_newlines_make_empty
-        PASS [   0.009s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_already_has_correct_unix_ending
-        PASS [   0.009s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_empty_file
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_already_has_correct_windows_ending
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_excess_crlf_removal
-        PASS [   0.012s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_excess_newlines_removal
-        PASS [   0.014s] prek::bin/prek hooks::pre_commit_hooks::fix_end_of_file::tests::test_no_line_ending_1
-        PASS [   0.012s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_chars_empty_uses_trim_ascii_end
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_empty_file_no_change
-        PASS [   0.013s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_crlf_lines_handling
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_eol_trim
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_extension_case_insensitive_matching
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_force_markdown_obeys_markdown_rules
-        PASS [   0.009s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_invalid_utf8_file_is_handled
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_markdown_trim
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_markdown_preserve_two_spaces_and_reduce_extra
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_markdown_wildcard_ext_and_eof_whitespace_removed
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_markdown_with_custom_charset
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_mixed_lines_modified_flag_true_if_any_changed
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_no_change_no_newline_at_eof
-        PASS [   0.009s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_no_changes_returns_zero_and_no_write
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_no_newline_at_eof
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_only_whitespace_lines_are_handled_not_markdown_end
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_trim_non_markdown_trims_spaces
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::fix_trailing_whitespace::tests::test_unicode_trim_char
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::mixed_line_ending::tests::test_auto_fix_crlf_wins
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::mixed_line_ending::tests::test_auto_fix_tie_prefers_lf
-        PASS [   0.014s] prek::bin/prek hooks::pre_commit_hooks::mixed_line_ending::tests::test_auto_fix_lf_wins
-        PASS [   0.010s] prek::bin/prek hooks::pre_commit_hooks::mixed_line_ending::tests::test_fix_no
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::mixed_line_ending::tests::test_fix_with_cr_endings
-        PASS [   0.011s] prek::bin/prek hooks::pre_commit_hooks::mixed_line_ending::tests::test_no_line_endings
-        PASS [   0.008s] prek::bin/prek identify::tests::parse_shebang_nix_shell_interpreter
-        PASS [   0.008s] prek::bin/prek identify::tests::parse_shebang_nix_shell_without_interpreter
-        PASS [   0.009s] prek::bin/prek identify::tests::tags_from_filename
-        PASS [   0.009s] prek::bin/prek identify::tests::tags_from_interpreter
-        PASS [   0.011s] prek::bin/prek identify::tests::tags_from_path
-        PASS [   0.009s] prek::bin/prek install_source::tests::detects_homebrew_cellar_arm
-        PASS [   0.010s] prek::bin/prek install_source::tests::detects_homebrew_cellar_intel
-        PASS [   2.660s] prek::workspace nested_project_exclude_is_relative
-        PASS [   0.009s] prek::bin/prek install_source::tests::detects_mise_installs
-        PASS [   5.515s] prek::run prek_toml
-        PASS [   0.008s] prek::bin/prek install_source::tests::detects_pipx_macos
-        PASS [   0.008s] prek::bin/prek install_source::tests::detects_uv_tool_custom_xdg
-        PASS [   0.009s] prek::bin/prek install_source::tests::detects_uv_tool_macos
-        PASS [   0.025s] prek::bin/prek install_source::tests::detects_pipx_linux
-        PASS [   0.042s] prek::bin/prek install_source::tests::detects_asdf
-        PASS [   0.024s] prek::bin/prek install_source::tests::detects_uv_tool_linux
-        PASS [   0.008s] prek::bin/prek install_source::tests::does_not_match_other_cellar_formula
-        PASS [   0.022s] prek::bin/prek install_source::tests::does_not_match_other_asdf_plugin
-        PASS [   0.009s] prek::bin/prek install_source::tests::returns_none_for_unknown_unix_path
-        PASS [   0.012s] prek::bin/prek install_source::tests::does_not_match_other_mise_tool
-        PASS [   0.008s] prek::bin/prek languages::bun::version::tests::test_bun_request_from_str
-        PASS [   0.008s] prek::bin/prek languages::bun::version::tests::test_bun_request_matches
-        PASS [   0.010s] prek::bin/prek languages::bun::version::tests::test_bun_request_invalid
-        PASS [   0.019s] prek::bin/prek install_source::tests::does_not_match_other_uv_tool
-        PASS [   0.021s] prek::bin/prek install_source::tests::does_not_match_other_pipx_package
-        PASS [   0.010s] prek::bin/prek languages::bun::version::tests::test_bun_request_range
-        PASS [   0.009s] prek::bin/prek languages::docker::tests::invalid_container_id_from_cgroup_v1
-        PASS [   0.010s] prek::bin/prek languages::docker::tests::test_container_id_from_cgroup_v1
-        PASS [   0.009s] prek::bin/prek languages::docker::tests::test_container_id_from_cgroup_v2
-        PASS [   0.011s] prek::bin/prek languages::bun::version::tests::test_bun_version_from_str
-        PASS [   0.008s] prek::bin/prek languages::docker::tests::test_current_container_id_errors_when_no_match
-        PASS [   0.008s] prek::bin/prek languages::docker::tests::test_current_container_id_falls_back_to_cgroup_v2
-        PASS [   0.008s] prek::bin/prek languages::docker::tests::test_current_container_id_prefers_cgroup_v1
-        PASS [   0.010s] prek::bin/prek languages::docker::tests::test_detect_container_runtime
-        PASS [   0.010s] prek::bin/prek languages::python::pyproject::tests::invalid_version_specifier_is_ignored
-        PASS [   0.010s] prek::bin/prek languages::python::pyproject::tests::missing_file_returns_none
-        PASS [   0.009s] prek::bin/prek languages::python::pyproject::tests::missing_project_table_returns_none
-        PASS [   0.010s] prek::bin/prek languages::python::pyproject::tests::missing_requires_python_returns_none
-        PASS [   0.010s] prek::bin/prek languages::python::pyproject::tests::unparsable_toml_returns_none
-        PASS [   0.010s] prek::bin/prek languages::python::pyproject::tests::valid_requires_python
-        PASS [   0.009s] prek::bin/prek languages::python::uv::ensure_cur_uv_version_in_range
-        PASS [   0.010s] prek::bin/prek languages::python::uv::replace_uv_binary_overwrites_existing_file
-        PASS [   0.010s] prek::bin/prek languages::python::uv::replace_uv_binary_recreates_missing_parent_dir
-        PASS [   0.008s] prek::bin/prek languages::python::uv::wheel_platform_tag_aarch64_linux_musl
-        PASS [   0.010s] prek::bin/prek languages::python::uv::wheel_platform_tag_aarch64_linux_gnu
-        PASS [   0.009s] prek::bin/prek languages::python::uv::wheel_platform_tag_armv7_linux_gnu
-        PASS [   0.008s] prek::bin/prek languages::python::uv::wheel_platform_tag_armv7_linux_musl
-        PASS [   0.009s] prek::bin/prek languages::python::uv::wheel_platform_tag_i686_linux_gnu
-        PASS [   0.008s] prek::bin/prek languages::python::uv::wheel_platform_tag_x86_64_linux_gnu
-        PASS [   0.010s] prek::bin/prek languages::python::uv::wheel_platform_tag_i686_linux_musl
-        PASS [   0.009s] prek::bin/prek languages::python::uv::wheel_platform_tag_x86_64_linux_musl
-        PASS [   0.008s] prek::bin/prek languages::python::version::tests::test_parse_python_request
-        PASS [   0.009s] prek::bin/prek languages::python::version::tests::test_satisfied_by
-        PASS [   0.009s] prek::bin/prek languages::ruby::installer::tests::test_find_gem_for_ruby_missing
-        PASS [   0.010s] prek::bin/prek languages::ruby::installer::tests::test_find_gem_for_ruby_found
-        PASS [   0.010s] prek::bin/prek languages::ruby::installer::tests::test_format_request
-        PASS [   0.009s] prek::bin/prek languages::ruby::installer::tests::test_format_request_for_install
-        PASS [   0.021s] prek::bin/prek languages::ruby::installer::tests::test_detect_version_managers_empty
-        PASS [   0.009s] prek::bin/prek languages::ruby::installer::tests::test_search_ruby_installations_empty_dir
-        PASS [   0.008s] prek::bin/prek languages::ruby::installer::tests::test_search_ruby_installations_no_ruby
-        PASS [   0.021s] prek::bin/prek languages::ruby::installer::tests::test_ruby_not_found_error_format
-        PASS [   6.466s] prek::languages python::health_check_with_symlinked_toolchain
-        PASS [   0.023s] prek::bin/prek languages::ruby::installer::tests::test_ruby_not_found_error_any
-        PASS [   0.022s] prek::bin/prek languages::ruby::installer::tests::test_ruby_not_found_error_includes_suggestions
-        PASS [   0.009s] prek::bin/prek languages::ruby::version::tests::test_parse_ruby_request
-        PASS [   0.011s] prek::bin/prek languages::ruby::installer::tests::test_search_ruby_installations_with_file
-        PASS [   0.010s] prek::bin/prek languages::ruby::version::tests::test_version_matching
-        PASS [   0.029s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_no_cargo_toml
-        PASS [   0.034s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_by_bin_name
-        PASS [   0.033s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_by_src_bin_file
-        PASS [   0.032s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_single_package_underscore_normalization
-        PASS [   0.033s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_single_package
-        PASS [   0.010s] prek::bin/prek languages::rust::rust::tests::test_format_cargo_cli_dependency
-        PASS [   0.008s] prek::bin/prek languages::rust::rust::tests::test_format_cargo_dependency
-        PASS [   0.034s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_workspace_binary_not_found
-        PASS [   0.034s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_virtual_workspace_nested_member
-        PASS [   0.033s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_workspace_member
-        PASS [   0.012s] prek::bin/prek languages::rust::version::tests::test_invalid_requests
-        PASS [   0.061s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_virtual_workspace_glob_members
-        PASS [   0.036s] prek::bin/prek languages::rust::rust::tests::test_find_package_dir_workspace_with_root_package
-        PASS [   0.009s] prek::bin/prek languages::rust::version::tests::test_request_from_str
-        PASS [   0.010s] prek::bin/prek languages::rust::version::tests::test_request_satisfied_by_install_info
-        PASS [   0.009s] prek::bin/prek languages::rust::version::tests::test_satisfied_by_any_with_stable_channel
-        PASS [   0.011s] prek::bin/prek languages::rust::version::tests::test_request_matches
-        PASS [   0.008s] prek::bin/prek languages::rust::version::tests::test_satisfied_by_any_without_channel
-        PASS [   0.008s] prek::bin/prek languages::rust::version::tests::test_satisfied_by_channel
-        PASS [   0.009s] prek::bin/prek languages::swift::tests::test_parse_dev_version
-        PASS [   0.009s] prek::bin/prek languages::swift::tests::test_parse_invalid_output
-        PASS [   0.008s] prek::bin/prek languages::swift::tests::test_parse_linux_multiline
-        PASS [   0.009s] prek::bin/prek languages::swift::tests::test_parse_linux_format
-        PASS [   0.009s] prek::bin/prek languages::swift::tests::test_parse_macos_format
-        PASS [   0.009s] prek::bin/prek languages::swift::tests::test_parse_multiline_output
-        PASS [   0.008s] prek::bin/prek run::tests::test_partitions_empty_filenames
-        PASS [   0.009s] prek::bin/prek run::tests::test_partitions_long_filename_in_middle_panics
-        PASS [   0.009s] prek::bin/prek run::tests::test_partitions_respects_cli_length_limit
-        PASS [   0.011s] prek::bin/prek languages::swift::tests::test_parse_version_without_patch
-        PASS [   0.009s] prek::bin/prek run::tests::test_partitions_normal_filenames
-        PASS [   0.008s] prek::bin/prek run::tests::test_partitions_respects_max_per_batch
-        PASS [   0.006s] prek-consts env_vars::tests::test_parse_boolish
-        PASS [   0.007s] prek::bin/prek yaml::tests::serialize_yaml_scalar_quotes_and_escapes
-        PASS [   0.008s] prek::bin/prek yaml::tests::serialize_yaml_scalar_plain
-        PASS [   1.115s] prek::bin/prek fs::tests::lock_warning_emitted_when_forced_cross_process
-        PASS [   1.115s] prek::bin/prek fs::tests::lock_warning_suppressed_for_in_process_contention
-------------
-     Summary [  12.698s] 402 tests run: 395 passed, 7 failed, 157 skipped
-        FAIL [   0.112s] prek::languages haskell::local_hook
-        FAIL [   0.115s] prek::languages haskell::additional_dependencies
-        FAIL [   0.124s] prek::languages julia::additional_dependencies
-        FAIL [   0.116s] prek::languages julia::local_hook
-        FAIL [   0.111s] prek::languages julia::project_toml
-        FAIL [   2.544s] prek::languages haskell::remote_hook
-        FAIL [   2.462s] prek::languages julia::remote_hook
-error: test run failed
-```
+---
+### `x86_64-linux`
 
-Seems these tests need to be disabled. Could you please do that?
+  :white_check_mark: 4 packages built:
+
+- python314Packages.wandb
+- python314Packages.wandb.dist (python314Packages.wandb.dist.dist)
+- python3Packages.wandb
+- python3Packages.wandb.dist (python3Packages.wandb.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.wandb
+- python314Packages.wandb.dist (python314Packages.wandb.dist.dist)
+- python3Packages.wandb
+- python3Packages.wandb.dist (python3Packages.wandb.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.wandb
+- python314Packages.wandb.dist (python314Packages.wandb.dist.dist)
+- python3Packages.wandb
+- python3Packages.wandb.dist (python3Packages.wandb.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.wandb
+- python314Packages.wandb.dist (python314Packages.wandb.dist.dist)
+- python3Packages.wandb
+- python3Packages.wandb.dist (python3Packages.wandb.dist.dist)
