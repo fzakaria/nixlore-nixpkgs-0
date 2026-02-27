@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/6]_nixos-rebuild-ng:_force_/bin/sh_to_remote_hosts_cal?= =?utf-8?q?ls_in_process.run=5F=E2=80=A6?=
-Date: Fri, 27 Feb 2026 22:59:17 +0000
-Message-ID: <495018.patch.5e0836864e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Merge master into staging-nixos
+Date: Fri, 27 Feb 2026 22:59:18 +0000
+Message-ID: <495018.patch.07e5422ad45b@nixpkgs.nixlore.dev>
 In-Reply-To: <495018@nixpkgs.nixlore.dev>
 References: <495018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495018/commits/5e0836864e412663cb03c7a7462586eb02e75880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495018/commits/07e5422ad45b50fb2c1f13caf61a327d3a8103ef
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5e0836864e412663cb03c7a7462586eb02e75880 is a merge and has no patch of its own.]
+[nixlore: commit 07e5422ad45b50fb2c1f13caf61a327d3a8103ef is a merge and has no patch of its own.]
