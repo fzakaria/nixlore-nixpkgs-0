@@ -1,53 +1,24 @@
-From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgbackup: add randomizedDelaySec option
-Date: Fri, 27 Feb 2026 17:06:58 +0000
-Message-ID: <494875.patch.fae86632b5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <494875@nixpkgs.nixlore.dev>
-References: <494875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
+Date: Fri, 27 Feb 2026 17:07:07 +0000
+Message-ID: <494583.c3974049964@nixpkgs.nixlore.dev>
+In-Reply-To: <494583@nixpkgs.nixlore.dev>
+References: <494583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494875/commits/fae86632b5d903436cc705527907f8dcc64f13f4
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-3974049964
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a services.borgbackup.jobs.<name>.randomizedDelaySec option to
-mitigate the thundering herd problem when abstracting several
-repositories and distributing workloads by generating static
-services.borgbackup.jobs.<name>.startAt values is undesired.
----
- nixos/modules/services/backup/borgbackup.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+The latest push includes the *jmespath* and *xmltodict* libs, and also fixes the python path meaning the libs actually load again.
+(of course `diskprediction_local` is not working, but since Numpy/SciPy aren't happy about PyO3)
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 59581daeb721..f0b1072f8c0b 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -194,6 +194,7 @@ let
-       timerConfig = {
-         Persistent = cfg.persistentTimer;
-         OnCalendar = cfg.startAt;
-+        RandomizedDelaySec = cfg.randomizedDelaySec;
-       };
-       # if remote-backup wait for network
-       after = lib.optional (cfg.persistentTimer && !isLocalPath cfg.repo) "network-online.target";
-@@ -502,6 +503,18 @@ in
-               '';
-             };
- 
-+            randomizedDelaySec = lib.mkOption {
-+              default = "0";
-+              type = lib.types.str;
-+              example = "45min";
-+              description = ''
-+                Add a randomized delay before each backup.
-+                The delay will be chosen between zero and this value.
-+                This value must be a time span in the format specified by
-+                {manpage}`systemd.time(7)`
-+              '';
-+            };
-+
-             inhibitsSleep = lib.mkOption {
-               default = false;
-               type = lib.types.bool;
+Other than that the tests are running smooth as butter, and personally I think the (Nix) code changes significantly improve the code quality in terms of being able to maintain the package (given how many overrides and removed packages Ceph usually needs in nixpkgs).
+
+On that note, feel free to nitpick all of the code to your heart's content, the structure as it is now is sort of what I was eluding to earlier, now it's just about untangling the smaller messes in there that could be streamlined or which aren't according to our best practices.
+Overriding individual libraries should be relatively easy now, patches should apply properly to C++ and Python code, etc..
+The dependencies, especially the python libraries, should be double checked to make sure none are missing, and of course deploying this thing to something with actual data (not production data please) would help.
+
+I'll mark the PR as ready for review, but please note that it is **not ready for merging** just yet.
