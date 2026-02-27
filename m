@@ -1,48 +1,37 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefly-desktop: move icon to spec-compliant location, cleanup
-Date: Fri, 27 Feb 2026 08:34:50 +0000
-Message-ID: <494636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefly-desktop: move icon to spec-compliant location
+Date: Fri, 27 Feb 2026 08:34:51 +0000
+Message-ID: <494636.patch.1707bbd6f331@nixpkgs.nixlore.dev>
+In-Reply-To: <494636@nixpkgs.nixlore.dev>
+References: <494636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494636/commits/1707bbd6f3312d9c6271eb5ec0aad104c48c80dc
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494636
-base-commit: 73259bfa6e6483f64662c7deadfd6a13dcfcb461
+ pkgs/by-name/fi/firefly-desktop/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefly-desktop/package.nix b/pkgs/by-name/fi/firefly-desktop/package.nix
+index 1e0c4175d153..ac807486d695 100644
+--- a/pkgs/by-name/fi/firefly-desktop/package.nix
++++ b/pkgs/by-name/fi/firefly-desktop/package.nix
+@@ -20,12 +20,11 @@ appimageTools.wrapType2 {
+   extraPkgs = pkgs: [ pkgs.libsecret ];
+ 
+   extraInstallCommands = ''
+-    mkdir -p $out/share/applications $out/share/pixmaps
+-    cp ${appimageContents}/desktop.desktop $out/share/applications/firefly-desktop.desktop
++    install -D ${appimageContents}/desktop.desktop $out/share/applications/firefly-desktop.desktop
+     substituteInPlace $out/share/applications/firefly-desktop.desktop \
+       --replace 'Exec=AppRun' 'Exec=firefly-desktop' \
+       --replace 'Icon=desktop' 'Icon=firefly-desktop'
+-    cp ${appimageContents}/desktop.png $out/share/pixmaps/firefly-desktop.png
++    install -D ${appimageContents}/desktop.png $out/share/icons/firefly-desktop.png
+   '';
+ 
+   meta = {
