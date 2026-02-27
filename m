@@ -1,31 +1,24 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FreeRDP has heap-use-after-free in xf_AppUpdateWindowFromSurface (freed appWindow)
+Subject: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 145.0.3800.70 -> 145.0.3800.82
 Date: Fri, 27 Feb 2026 11:34:00 +0000
-Message-ID: <494706@nixpkgs.nixlore.dev>
+Message-ID: <494707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494706
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494707
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25953](https://nvd.nist.gov/vuln/detail/CVE-2026-25953)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0368)
-- affected package maintainers: cc @peterhoeg
+Bot-based backport to `release-25.11`, triggered by a label in #494528.
 
-## Description
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to version 3.23.0, `xf_AppUpdateWindowFromSurface` reads from a freed `xfAppWindow` because the RDPGFX DVC thread obtains a bare pointer via `xf_rail_get_window` without any lifetime protection, while the main thread can concurrently delete the window through a fastpath window-delete order. Version 3.23.0 fixes the issue.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Affected packages
-- `freerdp` (3.22.0@nixos-25.11, 3.22.0@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-p6rq-rxpc-rh3p
-Upstream patch: https://github.com/FreeRDP/FreeRDP/commit/1994e9844212a6dfe0ff12309fef520e888986b5
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494706
+GitHub: https://github.com/NixOS/nixpkgs/pull/494707
+base-commit: e3ff9a5bf13fca1084375752071463eb14d87a1e
