@@ -1,37 +1,51 @@
-From: "Lin Jian" <me@linj.tech>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] emacsPackages.futur: 1.0 -> 1.1
-Date: Fri, 27 Feb 2026 03:04:07 +0000
-Message-ID: <494565.patch.aeae3dc4b8c2@nixpkgs.nixlore.dev>
-In-Reply-To: <494565@nixpkgs.nixlore.dev>
-References: <494565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite: 1.3.16.1 -> 1.3.17
+Date: Fri, 27 Feb 2026 03:06:16 +0000
+Message-ID: <494560.c3970460975@nixpkgs.nixlore.dev>
+In-Reply-To: <494560@nixpkgs.nixlore.dev>
+References: <494560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494565/commits/aeae3dc4b8c22a51a6149df506a4239e4a406259
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494560#issuecomment-3970460975
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.0 fails to build due to elisp error on Emacs 30.2.
----
- .../editors/emacs/elisp-packages/elpa-generated.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#494560](https://github.com/NixOS/nixpkgs/pull/494560)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-index be5225225f79..839a0823bd23 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-@@ -3788,10 +3788,10 @@
-     elpaBuild {
-       pname = "futur";
-       ename = "futur";
--      version = "1.0";
-+      version = "1.1";
-       src = fetchurl {
--        url = "https://elpa.gnu.org/packages/futur-1.0.tar";
--        sha256 = "1pi7r87lddhf6fnvj78had1s9rpzfddcsw0ws8gc6czwly3n8vxg";
-+        url = "https://elpa.gnu.org/packages/futur-1.1.tar";
-+        sha256 = "1q72dd6hnq3d5si9jr15nhqf5j6zk2k3c6dd3xv3k80cbfvwj9rx";
-       };
-       packageRequires = [ ];
-       meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494560`
+Commit: [`9a2cdc9817ab27757f2021627950deb7f023e55b`](https://github.com/NixOS/nixpkgs/commit/9a2cdc9817ab27757f2021627950deb7f023e55b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a2cdc9817ab27757f2021627950deb7f023e55b..pull/494560/head))
+Merge: [`5854ceda9bebcc04fec251d1427537768ee719b8`](https://github.com/NixOS/nixpkgs/commit/5854ceda9bebcc04fec251d1427537768ee719b8)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/22470286010
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aseprite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aseprite
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- aseprite
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- aseprite
