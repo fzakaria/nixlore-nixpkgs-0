@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydo: 0.26.0 -> 0.27.0
-Date: Fri, 27 Feb 2026 05:15:05 +0000
-Message-ID: <494594.patch.8682168bd1d2@nixpkgs.nixlore.dev>
-In-Reply-To: <494594@nixpkgs.nixlore.dev>
-References: <494594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.17.0 -> 0.17.4
+Date: Fri, 27 Feb 2026 05:15:43 +0000
+Message-ID: <494592.r3864933723@nixpkgs.nixlore.dev>
+In-Reply-To: <494592@nixpkgs.nixlore.dev>
+References: <494592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494594/commits/8682168bd1d2430c3abb5f3a706e429e6c488a60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494592#pullrequestreview-3864933723
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/development/python-modules/pydo/default.nix b/pkgs/development/python-modules/pydo/default.nix
-index 08a23d999df0..24e51eb5e74d 100644
---- a/pkgs/development/python-modules/pydo/default.nix
-+++ b/pkgs/development/python-modules/pydo/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydo";
--  version = "0.26.0";
-+  version = "0.27.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "digitalocean";
-     repo = "pydo";
-     tag = "v${version}";
--    hash = "sha256-BybqCYGZ6x8JhZM5UO3s+hLbAR8qKut+eOJSTbFyEUg=";
-+    hash = "sha256-2vJ/yOOJuil1oFWIYU2yV29RG/j92kpz0ubmJpyzS4U=";
-   };
- 
-   build-system = [ poetry-core ];
+This PR updates the ollama package from version 0.15.6 to 0.17.4, a minor version bump that includes updated dependency hashes and a build configuration improvement.
+
+**Changes:**
+- Updated ollama version from 0.15.6 to 0.17.4
+- Updated source and vendor hashes to match the new version
+- Added `subPackages = [ "." ]` to explicitly build only the root package, following nixpkgs Go package conventions
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
