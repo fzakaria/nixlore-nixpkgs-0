@@ -1,50 +1,30 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add Zaczero to python team
-Date: Fri, 27 Feb 2026 12:24:00 +0000
-Message-ID: <494800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add Zaczero to python team
+Date: Fri, 27 Feb 2026 12:24:01 +0000
+Message-ID: <494800.patch.2162b1965908@nixpkgs.nixlore.dev>
+In-Reply-To: <494800@nixpkgs.nixlore.dev>
+References: <494800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494800/commits/2162b19659086038503940f14d310dd511968f61
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to help with Python interpreter for nixpkgs.
-
-Based on https://github.com/NixOS/nixpkgs/pull/446749 I believe the extra hands may be needed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494800
-base-commit: a7b70888cc57891f3678046a256872f68d319d2d
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index bb000aa7676d..dba6e9013cc4 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -671,6 +671,7 @@ with lib.maintainers;
+     members = [
+       hexa
+       natsukium
++      Zaczero
+     ];
+     scope = "Maintain the Python interpreter and related packages.";
+     shortName = "Python";
