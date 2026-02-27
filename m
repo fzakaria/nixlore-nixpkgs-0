@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel updates for 2026-02-27
-Date: Fri, 27 Feb 2026 22:58:08 +0000
-Message-ID: <494987.merged.1772233088@nixpkgs.nixlore.dev>
-In-Reply-To: <494987@nixpkgs.nixlore.dev>
-References: <494987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] kernel updates for 2026-02-27
+Date: Fri, 27 Feb 2026 22:58:39 +0000
+Message-ID: <495017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494987
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 7f4cccbd51b45d0da94c7b03bb53de37b9997c49.
+Bot-based backport to `release-25.11`, triggered by a label in #494987.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495017
+base-commit: 33df6ade037f09e4b373452fa42c31c3ee150f5a
