@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.mes: vendor ldexpl.c
-Date: Fri, 27 Feb 2026 12:40:42 +0000
-Message-ID: <494801.c3972756541@nixpkgs.nixlore.dev>
-In-Reply-To: <494801@nixpkgs.nixlore.dev>
-References: <494801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add fuse support
+Date: Fri, 27 Feb 2026 12:41:55 +0000
+Message-ID: <494804.r3866752079@nixpkgs.nixlore.dev>
+In-Reply-To: <494804@nixpkgs.nixlore.dev>
+References: <494804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494801#issuecomment-3972756541
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494804#pullrequestreview-3866752079
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've archived the source code with the Wayback Machine.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
