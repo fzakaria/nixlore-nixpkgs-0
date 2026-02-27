@@ -1,41 +1,22 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[Backport release-25.11] kernel updates for 2026-02-26"
-Date: Fri, 27 Feb 2026 13:09:58 +0000
-Message-ID: <494817.patch.14ce9fae23ff@nixpkgs.nixlore.dev>
-In-Reply-To: <494817@nixpkgs.nixlore.dev>
-References: <494817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Revert kernel updates for 2026-02-26
+Date: Fri, 27 Feb 2026 13:10:00 +0000
+Message-ID: <494816.r3866873009@nixpkgs.nixlore.dev>
+In-Reply-To: <494816@nixpkgs.nixlore.dev>
+References: <494816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494817/commits/14ce9fae23ff996c714ae8f90dab5cd26caf42c9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494816#pullrequestreview-3866873009
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index fad7f3538163..0dd8cc79f635 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,13 +30,13 @@
-         "lts": true
-     },
-     "6.18": {
--        "version": "6.18.14",
--        "hash": "sha256:1f3wv9vdg43cy1lnqd60zqgki6px67mdhfkfnpk1npqq5akk86cd",
--        "lts": true
-+        "version": "6.18.13",
-+        "hash": "sha256:0zv8qml075jpk2i58cxp61hm3yb74mpkbkjg15n87riqzmakqb7d",
-+        "lts": false
-     },
-     "6.19": {
--        "version": "6.19.4",
--        "hash": "sha256:1b68i7z91fbs1zayzzzf71g9ilfk0wi2fr8nralha60xq723p6r7",
-+        "version": "6.19.3",
-+        "hash": "sha256:1glf369wfr66lmv9wmijin6idlfgijfsh0gx2qly7gpwmml4jiqf",
-         "lts": false
-     }
- }
+The PR's base branch is set to `master`, but 5 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto 636f6c715ffe5728e8927c8f4343033108d7f3ff efe6f211e90f46c041769988d88dc4f1f1f1b51b
+  git push --force-with-lease
+  ```
