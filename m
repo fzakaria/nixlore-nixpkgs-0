@@ -1,51 +1,42 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: add nixos test
-Date: Fri, 27 Feb 2026 07:50:57 +0000
-Message-ID: <494608.c3971376423@nixpkgs.nixlore.dev>
-In-Reply-To: <494608@nixpkgs.nixlore.dev>
-References: <494608@nixpkgs.nixlore.dev>
+Subject: Audiobookshelf has Stored XSS in Tooltip.vue via Audiobook Metadata
+Date: Fri, 27 Feb 2026 07:53:26 +0000
+Message-ID: <494624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608#issuecomment-3971376423
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494624
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-27963](https://nvd.nist.gov/vuln/detail/CVE-2026-27963)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0344)
+- affected package maintainers: cc @adamcstephens, @jvanbruegge
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Description
 
-Command: `nixpkgs-review pr 494608 -p nixosTests.repath-studio`
-Commit: [`093d78df58f5cae2df05c07df17d3acfd3a48e05`](https://github.com/NixOS/nixpkgs/commit/093d78df58f5cae2df05c07df17d3acfd3a48e05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/093d78df58f5cae2df05c07df17d3acfd3a48e05..pull/494608/head))
-Merge: [`86e81a1f3d52cd5d8f37fc1df7b7d581aaacb03e`](https://github.com/NixOS/nixpkgs/commit/86e81a1f3d52cd5d8f37fc1df7b7d581aaacb03e)
+Audiobookshelf is a self-hosted audiobook and podcast server. A stored cross-site scripting (XSS) vulnerability exists in versions prior to 2.32.0 of the Audiobookshelf web application that allows arbitrary JavaScript execution through malicious library metadata. Attackers with library modification privileges can execute code in victim users' browsers, potentially leading to session hijacking and data exfiltration. Version 2.32.0 contains a patch for the issue.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22476479195
+CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
----
-### `x86_64-linux`
+Affected packages
+- `audiobookshelf` (2.31.0@nixos-25.11, 2.32.1@nixos-unstable)
 
-  :white_check_mark: 1 test built:
-
-- nixosTests.repath-studio
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.repath-studio
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- nixosTests.repath-studio
+## Additional comment
+```
+Upstream advisory: https://github.com/advplyr/audiobookshelf/security/advisories/GHSA-69cp-m725-wf78
+Upstream patch: https://github.com/advplyr/audiobookshelf/commit/503f4611b221a5bde19024e657021670df204478
+```
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- nixosTests.repath-studio
+GitHub: https://github.com/NixOS/nixpkgs/issues/494624
