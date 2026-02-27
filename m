@@ -1,70 +1,15 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junie: init at 888.26
-Date: Fri, 27 Feb 2026 16:03:10 +0000
-Message-ID: <494818.c3973736742@nixpkgs.nixlore.dev>
-In-Reply-To: <494818@nixpkgs.nixlore.dev>
-References: <494818@nixpkgs.nixlore.dev>
+Subject: Re: erofs-utils: invalid argument error when mounting erofs image
+Date: Fri, 27 Feb 2026 16:03:18 +0000
+Message-ID: <494653.c3973737413@nixpkgs.nixlore.dev>
+In-Reply-To: <494653@nixpkgs.nixlore.dev>
+References: <494653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494818#issuecomment-3973736742
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494653#issuecomment-3973737413
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 494818`
-Commit: [`d3bb5dc30abc29b6b1f986223a70cdf861ac8bef`](https://github.com/NixOS/nixpkgs/commit/d3bb5dc30abc29b6b1f986223a70cdf861ac8bef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3bb5dc30abc29b6b1f986223a70cdf861ac8bef..pull/494818/head))
-Merge: [`6536332694e75ac287e6a970976d83f73e087815`](https://github.com/NixOS/nixpkgs/commit/6536332694e75ac287e6a970976d83f73e087815)
-
-Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/22493412507
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- junie
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- junie
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- junie
-
----
-
-Error logs: `aarch64-darwin`
-
-junie
-<pre>Running phase: fixupPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
-checking for references to /nix/build/nix-4548-1309484639/ in /nix/store/l0bgyg71rjazzs1g2rdh6z3b1h6rb6dr-junie-888.26...
-patching script interpreter paths in /nix/store/l0bgyg71rjazzs1g2rdh6z3b1h6rb6dr-junie-888.26
-stripping (with command strip and flags -S) in  /nix/store/l0bgyg71rjazzs1g2rdh6z3b1h6rb6dr-junie-888.26/bin /nix/store/l0bgyg71rjazzs1g2rdh6z3b1h6rb6dr-junie-888.26/Applications
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-Executing versionCheckPhase
-Did not find version 888.26 in the output of the command /nix/store/l0bgyg71rjazzs1g2rdh6z3b1h6rb6dr-junie-888.26/bin/junie --version
-Exception in thread &quot;main&quot; java.nio.file.FileSystemException: /var/empty/.junie: Operation not permitted
-	at java.base/sun.nio.fs.UnixException.translateToIOException(Unknown Source)
-	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(Unknown Source)
-	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(Unknown Source)
-	at java.base/sun.nio.fs.UnixFileSystemProvider.createDirectory(Unknown Source)
-	at java.base/java.nio.file.Files.createDirectory(Unknown Source)
-	at java.base/java.nio.file.Files.createAndCheckIsDirectory(Unknown Source)
-	at java.base/java.nio.file.Files.createDirectories(Unknown Source)
-	at com.intellij.ml.llm.matterhorn.ej.app.cli.standalone.MainKt.initLogbackAndJunieHome(Main.kt:111)
-	at com.intellij.ml.llm.matterhorn.ej.app.cli.standalone.MainKt.main(Main.kt:40)
-Failed to launch JVM</pre>
+Yeah it would be great to know what kernel you're running (maybe dropping the output of `zgrep EROFS /proc/config.gz`), I'm not able to reproduce on nixos-unstable with the nixos stock 6.18 kernel.
