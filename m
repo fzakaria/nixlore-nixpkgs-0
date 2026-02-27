@@ -1,43 +1,27 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache Airflow: SSTI to Code Execution in Airflow through Shared DB Information
-Date: Fri, 27 Feb 2026 12:49:10 +0000
-Message-ID: <494810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
+Date: Fri, 27 Feb 2026 12:51:41 +0000
+Message-ID: <494785.rc2864202450@nixpkgs.nixlore.dev>
+In-Reply-To: <494785.patch.e636ec423b22@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev> <494785.patch.e636ec423b22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494810
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2864202450
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2024-56373](https://nvd.nist.gov/vuln/detail/CVE-2024-56373)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0446)
-- affected package maintainers: cc @bhipple, @gbpdt, @ingenieroariel
+> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+> @@ -2,43 +2,45 @@
+> [...]
+> +    fetcherVersion = 3;
+> +    hash = "sha256-zfmpfyBP8YJHsHDavejD8+7HPj/lRgvoctmW17TVz6g=";
+>    };
+>  
+>    nativeBuildInputs = [
+>      makeBinaryWrapper
+>      nodejs
+> +    patchelf
 
-## Description
-
-DAG Author (who already has quite a lot of permissions) could manipulate database of Airflow 2 in the way to execute arbitrary code in the web-server context, which they should normally not be able to do, leading to potentially remote code execution in the context of web-server (server-side) as a result of a user viewing historical task information.
-
-The functionality responsible for that (log template history) has been disabled by default in 2.11.1 and users should upgrade to Airflow 3 if they want to continue to use log template history. They can also manually modify historical log file names if they want to see historical logs that were generated before the last log template change.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-
-Affected packages
-- `apache-airflow` (2.7.3@nixos-25.11, 3.1.6@nixos-unstable)
-
-## Additional comment
-```
-Upstream announcement: https://lists.apache.org/thread/2vrmrhcht6g7cp5yjxpnrk2wtrncm6cy
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/494810
+Do we need to explicitly include `patchelf` here?
