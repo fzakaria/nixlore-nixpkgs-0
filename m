@@ -1,46 +1,76 @@
-From: "pmyjavec" <pmyjavec@users.noreply.github.com>
+From: "Paul Myjavec" <pauly@myjavec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asyncapi: init at 6.0.0
-Date: Fri, 27 Feb 2026 22:57:49 +0000
-Message-ID: <495016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asyncapi: init at 6.0.0
+Date: Fri, 27 Feb 2026 22:57:50 +0000
+Message-ID: <495016.patch.03928e46f428@nixpkgs.nixlore.dev>
+In-Reply-To: <495016@nixpkgs.nixlore.dev>
+References: <495016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495016/commits/03928e46f428e1a71a6d1814c1277878342a599a
 X-GitHub-Login: pmyjavec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495016
-base-commit: 5f99f468c2a3cf7747f58745d5aced6037266b4d
+ pkgs/by-name/as/asyncapi/package.nix | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/as/asyncapi/package.nix
+
+diff --git a/pkgs/by-name/as/asyncapi/package.nix b/pkgs/by-name/as/asyncapi/package.nix
+new file mode 100644
+index 000000000000..17ccdbac817e
+--- /dev/null
++++ b/pkgs/by-name/as/asyncapi/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "asyncapi";
++  version = "6.0.0";
++
++  src = fetchFromGitHub {
++    owner = "asyncapi";
++    repo = "cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AvEzwUMXZZRexlcYbD4iW2GYmndN0usFxYJclXst57g=";
++  };
++
++  npmDepsHash = "sha256-f+1KRqPIufMoSv6pa7CAd8fvG8uigNjr6QE6leVCtUI=";
++
++  env.PUPPETEER_SKIP_DOWNLOAD = "true";
++
++  postPatch = ''
++    # The build script fetches AsyncAPI examples from the internet.
++    # Replace with a no-op since the CLI works without bundled examples.
++    mkdir -p assets/examples
++    echo '[]' > assets/examples/examples.json
++    substituteInPlace package.json \
++      --replace-fail "node scripts/fetch-asyncapi-example.js && " ""
++
++    # The logger tries to create a logs directory relative to __dirname,
++    # which ends up inside the read-only Nix store. Use a writable path instead.
++    substituteInPlace src/utils/logger.ts \
++      --replace-fail "path.join(__dirname, config.has('log.dir') ? config.get('log.dir') : 'logs')" \
++        "path.join(process.env.XDG_STATE_HOME || path.join(require('os').homedir(), '.local', 'state'), 'asyncapi', 'logs')" \
++      --replace-fail "fs.mkdirSync(logDir)" \
++        "fs.mkdirSync(logDir, { recursive: true })"
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "CLI to work with your AsyncAPI files. You can validate them and in the future use a generator and even bootstrap a new file";
++    homepage = "https://www.asyncapi.com/tools/cli";
++    changelog = "https://github.com/asyncapi/cli/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ pmyjavec ];
++    mainProgram = "asyncapi";
++  };
++})
