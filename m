@@ -1,32 +1,17 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/fwupd: drop FWUPD_VERBOSE again
-Date: Fri, 27 Feb 2026 22:00:49 +0000
-Message-ID: <494991.patch.d7fc07c54fcc@nixpkgs.nixlore.dev>
-In-Reply-To: <494991@nixpkgs.nixlore.dev>
-References: <494991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylint-odoo: 10.0.0 -> 10.0.1
+Date: Fri, 27 Feb 2026 22:01:05 +0000
+Message-ID: <494885.r3869287218@nixpkgs.nixlore.dev>
+In-Reply-To: <494885@nixpkgs.nixlore.dev>
+References: <494885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494991/commits/d7fc07c54fcc433209a43aaeed2841e5e7b6bfc8
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494885#pullrequestreview-3869287218
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installed-tests/fwupd.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/installed-tests/fwupd.nix b/nixos/tests/installed-tests/fwupd.nix
-index a40ca0df084c..91853bdd2f05 100644
---- a/nixos/tests/installed-tests/fwupd.nix
-+++ b/nixos/tests/installed-tests/fwupd.nix
-@@ -7,9 +7,6 @@ makeInstalledTest {
-   testRunnerFlags = [ "--timeout=1200" ];
- 
-   testConfig = {
--    # for easier debugging
--    systemd.globalEnvironment.FWUPD_VERBOSE = "1";
--
-     services.fwupd = {
-       enable = true;
-       daemonSettings.TestDevices = true;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
