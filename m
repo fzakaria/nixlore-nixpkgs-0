@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] luaPackages.ltreesitter-ts: init -> 0.0.1-1
-Date: Fri, 27 Feb 2026 05:24:05 +0000
-Message-ID: <494596.patch.5269e78943b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] luaPackages.luarocks-build-tree-sitter-cli: init -> 0.0.3-1
+Date: Fri, 27 Feb 2026 05:24:06 +0000
+Message-ID: <494596.patch.18212a0b13f3@nixpkgs.nixlore.dev>
 In-Reply-To: <494596@nixpkgs.nixlore.dev>
 References: <494596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596/commits/5269e78943b0f2d5ae3b548d00c8d402ab3b8ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596/commits/18212a0b13f33901d896254f6f4ef481cb94f7df
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,93 +15,61 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
  maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 29 +++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix    | 16 ++++++++++
- 3 files changed, 46 insertions(+)
+ .../lua-modules/generated-packages.nix        | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 76a7469e3ee9..bca0f90eced1 100644
+index bca0f90eced1..781786be5ffb 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -52,6 +52,7 @@ lrexlib-pcre,,,,,,
- lrexlib-posix,,,,,,
- lsp-progress.nvim,,,,,5.1,gepbird
- lsqlite3,,,,,,
-+ltreesitter-ts,,,,,,
- lua-cjson,,,,,,
- lua-cmsgpack,,,,,,
- lua-curl,,,,,,
+@@ -96,6 +96,7 @@ luaprompt,,,,,,Freed-Wu
+ luarepl,,,,,,
+ luarocks,,,,,,mrcjkb teto
+ luarocks-build-rust-mlua,,,,,,mrcjkb
++luarocks-build-tree-sitter-cli,,,,,,
+ luarocks-build-treesitter-parser,,,,,,mrcjkb
+ luarocks-build-treesitter-parser-cpp,,,,,,mrcjkb
+ luasec,,,,,,flosse
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 1b6848105bc3..d0482d671f83 100644
+index d0482d671f83..0e3fe7114a89 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1912,6 +1912,35 @@ final: prev: {
+@@ -3537,6 +3537,38 @@ final: prev: {
      }
    ) { };
  
-+  ltreesitter-ts = callPackage (
++  luarocks-build-tree-sitter-cli = callPackage (
 +    {
 +      buildLuarocksPackage,
 +      fetchFromGitHub,
 +      fetchurl,
++      luaOlder,
 +    }:
 +    buildLuarocksPackage {
-+      pname = "ltreesitter-ts";
-+      version = "0.0.1-1";
++      pname = "luarocks-build-tree-sitter-cli";
++      version = "0.0.3-1";
 +      knownRockspec =
 +        (fetchurl {
-+          url = "mirror://luarocks/ltreesitter-ts-0.0.1-1.rockspec";
-+          sha256 = "064nn3h6wi8z5ply35ig78jjkpy527nc5qxisbkvv8s3s345h82r";
++          url = "mirror://luarocks/luarocks-build-tree-sitter-cli-0.0.3-1.rockspec";
++          sha256 = "0yy04svrll85zn334mhhnzzdqymsbiqymnr6iaj23h436v3gcq38";
 +        }).outPath;
 +      src = fetchFromGitHub {
 +        owner = "FourierTransformer";
-+        repo = "ltreesitter-ts";
-+        tag = "0.0.1";
-+        hash = "sha256-HFBOYFadw+lwQYk39vrFtAn/HGjfXzCxjN1RLBp4yKA=";
++        repo = "luarocks-build-tree-sitter-cli";
++        tag = "0.0.3";
++        hash = "sha256-Chc0eKvKyL9JM6MNX5GcRes1YA2+W842NDrX1nNMQ+E=";
 +      };
 +
++      disabled = luaOlder "5.1";
++
 +      meta = {
-+        homepage = "https://github.com/FourierTransformer/ltreesitter-ts";
-+        description = "Treesitter parsing library bindings for Lua";
++        homepage = "https://github.com/FourierTransformer/luarocks-build-tree-sitter-cli";
++        description = "A LuaRocks build backend to install the tree-sitter CLI";
 +        license.fullName = "MIT";
 +      };
 +    }
 +  ) { };
 +
-   lua-cjson = callPackage (
+   luarocks-build-treesitter-parser = callPackage (
      {
        buildLuarocksPackage,
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index af4acdffa2e0..2a12a01b0045 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -23,6 +23,7 @@
-   gnulib,
-   gnum4,
-   gobject-introspection,
-+  icu,
-   imagemagick,
-   installShellFiles,
-   lib,
-@@ -434,6 +435,21 @@ in
-     buildInputs = old.buildInputs ++ [ sqlite.dev ];
-   });
- 
-+  ltreesitter-ts = prev.ltreesitter-ts.overrideAttrs (old: {
-+    # Upstream package relies on git submodules (ltreesitter + tree-sitter),
-+    # but the default source fetch misses those files.
-+    src = fetchFromGitHub {
-+      owner = "FourierTransformer";
-+      repo = "ltreesitter-ts";
-+      rev = "0.0.1";
-+      fetchSubmodules = true;
-+      hash = "sha256-hKM5HQU7A08mA004ZMV7hIVq/2WR3KocMatnTplM8uU=";
-+    };
-+    nativeBuildInputs = old.nativeBuildInputs ++ [ icu ];
-+    NIX_CFLAGS_COMPILE = "-I${lib.getDev icu}/include";
-+    NIX_LDFLAGS = "-L${lib.getLib icu}/lib -licuuc -licui18n -licudata";
-+  });
-+
-   lua-cmsgpack = prev.lua-cmsgpack.overrideAttrs {
-     strictDeps = false;
-     meta.broken = isLuaJIT;
