@@ -1,60 +1,52 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 1.8.0 -> 1.9.0
-Date: Fri, 27 Feb 2026 22:00:28 +0000
-Message-ID: <494990.patch.92d554c88bb1@nixpkgs.nixlore.dev>
-In-Reply-To: <494990@nixpkgs.nixlore.dev>
-References: <494990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fwupd: 2.0.19 -> 2.1.1
+Date: Fri, 27 Feb 2026 22:00:46 +0000
+Message-ID: <494991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494990/commits/92d554c88bb1e209ff8e896840c7aa7e9f83031c
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494991
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v1.9.0
-Diff: https://github.com/Automattic/harper/compare/v1.8.0...v1.9.0
----
- .../vscode/extensions/elijah-potter.harper/default.nix      | 2 +-
- pkgs/by-name/ha/harper/package.nix                          | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Also remove unused input.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-index 1c161baa2f0f..89d018488b56 100644
---- a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-@@ -13,7 +13,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     name = "harper";
-     publisher = "elijah-potter";
-     version = harper.version;
--    hash = "sha256-3pIxfUZzUQ73AKlmcThjcuPA4kG8HBBRU0HOjn1x62g=";
-+    hash = "sha256-nK97C9ZYSI6dh4w1ntDP0mbmv6ez3pyAfv/4D30I2sA=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index 6e76f20a03a7..8820d4353765 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "harper";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6QjYRWYFpsqxkpIMY7kcJ2z4jiiKXpG4sXT8Xwuzk78=";
-+    hash = "sha256-cmuusPSIRUPbpakSpLHjvDoBvp8ERkGimxsGpZnhC5o=";
-   };
- 
-   buildAndTestSubdir = "harper-ls";
- 
--  cargoHash = "sha256-bUsD09JoTAz6LcfjWZh0ekdDfyZ0uDOKuOOHkxZ80jU=";
-+  cargoHash = "sha256-stp/FYJBBG7wFUwAS/I8KWk4E9VqWAYnnp7IR0YavPM=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Diff: https://github.com/fwupd/fwupd/compare/2.0.19...2.0.20
+
+Changelog: https://github.com/fwupd/fwupd/releases/tag/2.0.20
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494991
+base-commit: 8ddfac75daac19edc2db178f20cc5201c1a1f1fd
