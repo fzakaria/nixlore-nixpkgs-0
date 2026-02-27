@@ -1,42 +1,28 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Audiobookshelf has Stored XSS in Tooltip.vue via Audiobook Metadata
-Date: Fri, 27 Feb 2026 07:53:26 +0000
-Message-ID: <494624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.564 -> 4.2.587
+Date: Fri, 27 Feb 2026 07:54:48 +0000
+Message-ID: <494603.c3971389463@nixpkgs.nixlore.dev>
+In-Reply-To: <494603@nixpkgs.nixlore.dev>
+References: <494603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494624
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494603#issuecomment-3971389463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27963](https://nvd.nist.gov/vuln/detail/CVE-2026-27963)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0344)
-- affected package maintainers: cc @adamcstephens, @jvanbruegge
+@jshcmpbll wants to merge this PR.
 
-## Description
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jshcmpbll is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jshcmpbll is a maintainer of all touched packages.
 
-Audiobookshelf is a self-hosted audiobook and podcast server. A stored cross-site scripting (XSS) vulnerability exists in versions prior to 2.32.0 of the Audiobookshelf web application that allows arbitrary JavaScript execution through malicious library metadata. Attackers with library modification privileges can execute code in victim users' browsers, potentially leading to session hijacking and data exfiltration. Version 2.32.0 contains a patch for the issue.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-
-Affected packages
-- `audiobookshelf` (2.31.0@nixos-25.11, 2.32.1@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/advplyr/audiobookshelf/security/advisories/GHSA-69cp-m725-wf78
-Upstream patch: https://github.com/advplyr/audiobookshelf/commit/503f4611b221a5bde19024e657021670df204478
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/494624
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
