@@ -1,15 +1,48 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.instructor: 1.14.4 -> 1.14.5
-Date: Fri, 27 Feb 2026 23:50:53 +0000
-Message-ID: <494122.merged.1772236253@nixpkgs.nixlore.dev>
-In-Reply-To: <494122@nixpkgs.nixlore.dev>
-References: <494122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] various: migrate fetchPnpmDeps from fetcherVersion = 1 to fetcherVersion = 3 (part 1)
+Date: Fri, 27 Feb 2026 23:55:02 +0000
+Message-ID: <494404.c3975766550@nixpkgs.nixlore.dev>
+In-Reply-To: <494404@nixpkgs.nixlore.dev>
+References: <494404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494122
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494404#issuecomment-3975766550
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac0058757d9e1c86687b8d8ad89c6dd25e50392c.
+No new failures.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494404`
+Commit: `4a8caef882d9a23bb5a6dddc0f15d9004b1ce657`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- apache-airflow
+- apache-airflow.dist
+
+  :white_check_mark: 15 packages built:
+
+- aonsoku
+- apache-answer
+- artalk
+- authelia
+- autoprefixer
+- backrest
+- clash-verge-rev
+- daed
+- dorion
+- emmet-language-server
+- equicord
+- etherpad-lite
+- fedistar
+- lemmy-ui
+- signal-desktop
