@@ -1,15 +1,16 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.7.2esr -> 140.8.0esr
-Date: Fri, 27 Feb 2026 12:03:40 +0000
-Message-ID: <494045.merged.1772193820@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 12:04:27 +0000
+Message-ID: <494045.c3972576620@nixpkgs.nixlore.dev>
 In-Reply-To: <494045@nixpkgs.nixlore.dev>
 References: <494045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494045
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494045#issuecomment-3972576620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 636f6c715ffe5728e8927c8f4343033108d7f3ff.
+Successfully created backport PR for `release-25.11`:
+- #494790
