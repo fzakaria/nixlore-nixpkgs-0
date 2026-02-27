@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] actual-server: 25.11.0 -> 26.2.1
-Date: Fri, 27 Feb 2026 14:53:19 +0000
-Message-ID: <493729.merged.1772203999@nixpkgs.nixlore.dev>
-In-Reply-To: <493729@nixpkgs.nixlore.dev>
-References: <493729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.10.2 -> 4.11.0
+Date: Fri, 27 Feb 2026 18:31:32 +0000
+Message-ID: <493750.r3868420634@nixpkgs.nixlore.dev>
+In-Reply-To: <493750@nixpkgs.nixlore.dev>
+References: <493750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493729
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493750#pullrequestreview-3868420634
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 06662a65415340d2517cd41e8a28626da7572569.
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>
