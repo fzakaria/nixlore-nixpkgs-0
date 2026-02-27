@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix build with llvm 22 for several packages
-Date: Fri, 27 Feb 2026 08:34:53 +0000
-Message-ID: <494634.r3865683765@nixpkgs.nixlore.dev>
-In-Reply-To: <494634@nixpkgs.nixlore.dev>
-References: <494634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerstation: 0.8.0 -> 0.8.1
+Date: Fri, 27 Feb 2026 08:35:50 +0000
+Message-ID: <494631.merged.1772181350@nixpkgs.nixlore.dev>
+In-Reply-To: <494631@nixpkgs.nixlore.dev>
+References: <494631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494634#pullrequestreview-3865683765
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494631
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 63430 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 3ecf2db65db20a79f6e903e5f814b6211d31a7fe.
