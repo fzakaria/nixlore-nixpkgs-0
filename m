@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix some pkgsCross.ghcjs packages
-Date: Fri, 27 Feb 2026 09:50:43 +0000
-Message-ID: <491593.c3971896925@nixpkgs.nixlore.dev>
-In-Reply-To: <491593@nixpkgs.nixlore.dev>
-References: <491593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.13.1-envoy -> 1.13.2-envoy-2
+Date: Fri, 27 Feb 2026 09:53:17 +0000
+Message-ID: <491761.merged.1772185997@nixpkgs.nixlore.dev>
+In-Reply-To: <491761@nixpkgs.nixlore.dev>
+References: <491761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491593#issuecomment-3971896925
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile stackage has been bumped and the hydra builds are running already, so we should probably wait for the next set rebuild.
+Merged into master as de31c300302444695bb7dc16f448a1beff5fbdc7.
