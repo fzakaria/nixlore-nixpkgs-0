@@ -1,40 +1,30 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.28.3 -> 1.29.2
-Date: Fri, 27 Feb 2026 20:48:38 +0000
-Message-ID: <494973.patch.213a4667937e@nixpkgs.nixlore.dev>
-In-Reply-To: <494973@nixpkgs.nixlore.dev>
-References: <494973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{torchao,torchtune}: disable failing tests
+Date: Fri, 27 Feb 2026 20:48:40 +0000
+Message-ID: <494966.c3975024943@nixpkgs.nixlore.dev>
+In-Reply-To: <494966@nixpkgs.nixlore.dev>
+References: <494966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494973/commits/213a4667937e81592c9fae174e9f53c3e6485e4b
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494966#issuecomment-3975024943
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/494723 / CVE-2026-27808
+## `nixpkgs-review` result
 
-Changes:
-https://github.com/axllent/mailpit/releases/tag/v1.29.2
-https://github.com/axllent/mailpit/releases/tag/v1.29.1
-https://github.com/axllent/mailpit/releases/tag/v1.29.0
-https://github.com/axllent/mailpit/releases/tag/v1.28.4
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494966`
+Commit: `16fc772d52543b4f955d96d3c102c45cf0f18c0c`
+
 ---
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index a564becc52c2..61fbe3252bf2 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.28.3";
--  hash = "sha256-5QfGfEevV/8Epmh7cSHwB11J6wmpXzXHsPCrDms1bAo=";
--  npmDepsHash = "sha256-zyEk7OcaN8ikJFvSzIIVvTKICi8GtekT4FB2YDHzo3o=";
--  vendorHash = "sha256-yx7L7evEt0p/U8H+gNGl1sx/JZ5qg+0fInFjZK8xdp4=";
-+  version = "1.29.2";
-+  hash = "sha256-6kmxf57GOtXNPYNyvTTsklfwbjmIDmKapcOXJc6eLRk=";
-+  npmDepsHash = "sha256-DVNQe1o2yOUkZ7789nW2cV/YCpUT6ibhWK7hZlWp6tw=";
-+  vendorHash = "sha256-oHAB4V/6i+Pez7Qe9fzRKvIXqEMIsOfeFpnBRQwYv0U=";
- }
+  :white_check_mark: 4 packages built:
+
+- python313Packages.torchao
+- python313Packages.torchao.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
