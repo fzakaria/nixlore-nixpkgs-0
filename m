@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam26Packages.hex: 2.3.1 -> 2.3.2
+Subject: ImageMagick vulnerable to Code injection via PostScript header in ps coders
 Date: Fri, 27 Feb 2026 20:13:01 +0000
-Message-ID: <494955.patch.f053344aa215@nixpkgs.nixlore.dev>
-In-Reply-To: <494955@nixpkgs.nixlore.dev>
-References: <494955@nixpkgs.nixlore.dev>
+Message-ID: <494956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494955/commits/f053344aa215b18c0eea6aecb2e5368e3fa22717
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494956
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/hex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-25797](https://nvd.nist.gov/vuln/detail/CVE-2026-25797)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0473)
 
-diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
-index 75d44154d76e..3c7b65477ad2 100644
---- a/pkgs/development/beam-modules/hex/default.nix
-+++ b/pkgs/development/beam-modules/hex/default.nix
-@@ -18,13 +18,13 @@ let
-     self:
-     stdenv.mkDerivation rec {
-       pname = "hex";
--      version = "2.3.1";
-+      version = "2.3.2";
- 
-       src = fetchFromGitHub {
-         owner = "hexpm";
-         repo = "hex";
-         rev = "v${version}";
--        sha256 = "sha256-1LFWyxXR33qsvbzkBfUVgcT1/w1FuQDy3PBsRscyTpk=";
-+        sha256 = "sha256-HdoH9tODOR0WDpQK1pkdV8+c7qp2f1c8UWQem86gS18=";
-       };
- 
-       setupHook = writeText "setupHook.sh" ''
+## Description
+
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-15 and 6.9.13-40, the ps coders, responsible for writing PostScript files, fails to sanitize the input before writing it into the PostScript header.  An attacker can provide a malicous file and inject arbitrary PostScript code. When the resulting file is processed by a printer or a viewer (like Ghostscript), the injected code is interpreted and executed. The html encoder does not properly escape strings that are written to in the html document. An attacker can provide a malicious file and injection arbitrary html code. Versions 7.1.2-15 and 6.9.13-40 contain a patch.
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:N/I:L/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+
+Affected packages
+- `imagemagick` (7.1.2-13@nixos-25.11, 7.1.2-12@nixos-unstable)
+- `imagemagick6` (6.9.13-38@nixos-25.11, 6.9.13-38@nixos-unstable)
+- `imagemagickBig` (7.1.2-13@nixos-25.11, 7.1.2-12@nixos-unstable)
+- `imagemagick6Big` (6.9.13-38@nixos-25.11, 6.9.13-38@nixos-unstable)
+- `imagemagick_light` (7.1.2-13@nixos-25.11, 7.1.2-12@nixos-unstable)
+- `imagemagick6_light` (6.9.13-38@nixos-25.11, 6.9.13-38@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/494956
