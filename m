@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-login: 0-unstable-2026-02-17 -> 0-unstable-2026-02-24
+Subject: Re: [PATCH 0/1] uutils-hostname: 0-unstable-2026-02-17 -> 0-unstable-2026-02-24
 Date: Fri, 27 Feb 2026 21:32:19 +0000
-Message-ID: <494507.merged.1772227939@nixpkgs.nixlore.dev>
-In-Reply-To: <494507@nixpkgs.nixlore.dev>
-References: <494507@nixpkgs.nixlore.dev>
+Message-ID: <494508.merged.1772227939@nixpkgs.nixlore.dev>
+In-Reply-To: <494508@nixpkgs.nixlore.dev>
+References: <494508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494508
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90ce4018bad614b642a632248e8e3d453b869d7d.
+Merged into master as a35e06c7fd8143ecb1cba459264d00d7b5474b4a.
