@@ -1,15 +1,22 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.90.0 -> 8.0.0
-Date: Fri, 27 Feb 2026 18:26:16 +0000
-Message-ID: <494461.merged.1772216776@nixpkgs.nixlore.dev>
-In-Reply-To: <494461@nixpkgs.nixlore.dev>
-References: <494461@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix without AWS support
+Date: Fri, 27 Feb 2026 18:28:31 +0000
+Message-ID: <494268.c3974405142@nixpkgs.nixlore.dev>
+In-Reply-To: <494268@nixpkgs.nixlore.dev>
+References: <494268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494461
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494268#issuecomment-3974405142
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6c9932fb947145fe3eb08e09ba58c121ea2b516d.
+@xokdvium thanks! Working:
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      nix = super.nix.overrideScope (finalScope: prevScope: { nix-store = prevScope.nix-store.override { withAWS = false; }; });
+    })
+  ];
+```
