@@ -1,51 +1,23 @@
-From: "trzpiot" <trzpiot@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/opencloud: config error prevents start on new install
-Date: Fri, 27 Feb 2026 10:09:30 +0000
-Message-ID: <485275.c3971983717@nixpkgs.nixlore.dev>
-In-Reply-To: <485275@nixpkgs.nixlore.dev>
-References: <485275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joycond: unstable-2021-07-30 -> 0-unstable-2026-03-02
+Date: Fri, 27 Feb 2026 17:01:03 +0000
+Message-ID: <485170.rc2865302327@nixpkgs.nixlore.dev>
+In-Reply-To: <485170.patch.1667f185f1d5@nixpkgs.nixlore.dev>
+References: <485170@nixpkgs.nixlore.dev> <485170.patch.1667f185f1d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485275#issuecomment-3971983717
-X-GitHub-Login: trzpiot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485170#discussion_r2865302327
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I don't have time for a deep dive, but using the variable `IDM_ADMIN_PASSWORD` instead of `INITIAL_ADMIN_PASSWORD` allows me to log in with the user `admin`[^1].
+> diff --git a/pkgs/by-name/jo/joycond/package.nix b/pkgs/by-name/jo/joycond/package.nix
+> @@ -54,7 +54,7 @@ stdenv.mkDerivation {
+>      description = "Userspace daemon to combine joy-cons from the hid-nintendo kernel driver";
+>      mainProgram = "joycond";
+>      license = lib.licenses.gpl3Only;
+> -    maintainers = [ ];
+> +    maintainers = with lib.maintainers; [ claymorwan ];
 
-My configuration (I use a central Caddy as a reverse proxy):
-
-```nix
-{
-  networking = {
-    firewall.allowedTCPPorts = [
-      80
-      443
-      9200
-    ];
-
-    hosts = {
-      "XXX.XXX.XXX.XXX" = [
-        "XXX.home.arpa"
-      ];
-    };
-  };
-
-  services.opencloud = {
-    enable = true;
-    url = "https://XXX.home.arpa";
-    address = "0.0.0.0";
-    port = 9200;
-
-    environment = {
-      PROXY_TLS = "false";
-      IDM_ADMIN_PASSWORD = "XXX";
-    };
-  };
-}
-```
-
-I hope this helps you.
-
-[^1]: https://github.com/truenas/apps/issues/3188
+Could you split adoption and update into separate commits?
