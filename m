@@ -1,56 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.22.0 -> 3.23.0
-Date: Fri, 27 Feb 2026 12:30:14 +0000
-Message-ID: <494802.patch.5b217270d64f@nixpkgs.nixlore.dev>
-In-Reply-To: <494802@nixpkgs.nixlore.dev>
-References: <494802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.mes: vendor ldexpl.c
+Date: Fri, 27 Feb 2026 12:31:12 +0000
+Message-ID: <494801.r3866708088@nixpkgs.nixlore.dev>
+In-Reply-To: <494801@nixpkgs.nixlore.dev>
+References: <494801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494802/commits/5b217270d64f53be6a79eae2479d38751ee52d0f
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494801#pullrequestreview-3866708088
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.freerdp.com/2026/02/25/3_23_0-release
+Approved.
 
-Fixes:
-* CVE-2026-26271 / https://github.com/NixOS/nixpkgs/issues/494703
-* CVE-2026-26965 / https://github.com/NixOS/nixpkgs/issues/494702
-* CVE-2026-26955 / https://github.com/NixOS/nixpkgs/issues/494699
-* CVE-2026-27951 / https://github.com/NixOS/nixpkgs/issues/494712
-* CVE-2026-25952 / https://github.com/NixOS/nixpkgs/issues/494700
-* CVE-2026-26986 / https://github.com/NixOS/nixpkgs/issues/494708
-* CVE-2026-25997 / https://github.com/NixOS/nixpkgs/issues/494710
-* CVE-2026-25953 / https://github.com/NixOS/nixpkgs/issues/494706
-* CVE-2026-25955 / https://github.com/NixOS/nixpkgs/issues/494705
-* CVE-2026-25959 / https://github.com/NixOS/nixpkgs/issues/494701
-* CVE-2026-25942 / https://github.com/NixOS/nixpkgs/issues/494697
-* CVE-2026-27015 / https://github.com/NixOS/nixpkgs/issues/494709
-* CVE-2026-25954 / https://github.com/NixOS/nixpkgs/issues/494704
-* CVE-2026-25941 / https://github.com/NixOS/nixpkgs/issues/494698
-* CVE-2026-27950 / https://github.com/NixOS/nixpkgs/issues/494696
----
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you!
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 67a1f72cbfff..983691553f72 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -70,13 +70,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.22.0";
-+  version = "3.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     rev = finalAttrs.version;
--    hash = "sha256-cJFY0v2zvbaKVINOKVZGvLozwgD7kf2ffVU9EGYBMGQ=";
-+    hash = "sha256-WGuRnNwcvxwIudSzPoJB4BmaTLHKU7bsZkgWmzJPLSQ=";
-   };
- 
-   postPatch = ''
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
