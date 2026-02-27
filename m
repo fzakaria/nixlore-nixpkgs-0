@@ -1,74 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
-Date: Fri, 27 Feb 2026 19:27:43 +0000
-Message-ID: <494180.c3974686669@nixpkgs.nixlore.dev>
-In-Reply-To: <494180@nixpkgs.nixlore.dev>
-References: <494180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix rust cross-compilation
+Date: Fri, 27 Feb 2026 19:57:24 +0000
+Message-ID: <494424.merged.1772222244@nixpkgs.nixlore.dev>
+In-Reply-To: <494424@nixpkgs.nixlore.dev>
+References: <494424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#issuecomment-3974686669
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494424
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494180`
-Commit: `9cdde33470fc4bf3cb9524a8c0a30e4fc208a629`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- freecad
-- py3dtiles (python313Packages.py3dtiles)
-- py3dtiles.dist (python313Packages.py3dtiles.dist)
-- python313Packages.ifcopenshell
-- python313Packages.mathutils
-- python313Packages.mathutils.dist
-- python314Packages.ifcopenshell
-- python314Packages.mathutils
-- python314Packages.mathutils.dist
-- python314Packages.py3dtiles
-- python314Packages.py3dtiles.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- freecad
-- py3dtiles (python313Packages.py3dtiles)
-- py3dtiles.dist (python313Packages.py3dtiles.dist)
-- python313Packages.ifcopenshell
-- python313Packages.mathutils
-- python313Packages.mathutils.dist
-- python314Packages.ifcopenshell
-- python314Packages.mathutils
-- python314Packages.mathutils.dist
-- python314Packages.py3dtiles
-- python314Packages.py3dtiles.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mathutils
-- python313Packages.mathutils.dist
-- python314Packages.mathutils
-- python314Packages.mathutils.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mathutils
-- python313Packages.mathutils.dist
-- python314Packages.mathutils
-- python314Packages.mathutils.dist
+Merged into master as 27071b0a6a35053d003776ad2d1b09a4efc6d470.
