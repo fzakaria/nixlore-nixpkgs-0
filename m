@@ -1,18 +1,203 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Fri, 27 Feb 2026 09:59:52 +0000
-Message-ID: <489526.c3971938174@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 10:08:31 +0000
+Message-ID: <489526.c3971979259@nixpkgs.nixlore.dev>
 In-Reply-To: <489526@nixpkgs.nixlore.dev>
 References: <489526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-3971938174
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-3971979259
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the submission. I'll give this a trial at some point later today.
+## `nixpkgs-review` result
 
-One thing I'd note is I expect the builds take a significant amount of time & with the proliferation of librusty_v8 copies now I really don't want there to be more than like 3 versions at a time.
-We may still want a fetcher for prebuilt statics.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489526`
+Commit: `768f4d08c859cf7bd651e744df8bc0650f02dbd4`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- mkchromecast
+- mkchromecast.dist
+- qtgreet
+
+  :white_check_mark: 171 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- auto-editor
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+- botamusique
+- castero
+- castero.dist
+- catt
+- catt.dist
+- celluloid
+- cine
+- clapper
+- clapper-enhancers
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- delfin
+- deno
+- dmlive
+- dra-cla
+- era
+- feishin
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gleam
+- gonic
+- gophertube
+- gpodder
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- invidtui
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jellyfin-tui
+- jellytui
+- jftui
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kikoplay
+- klipperscreen
+- kodiPackages.sendtokodi
+- linux-wallpaperengine
+- liquidsoap
+- lollypop
+- memento
+- minitube
+- monophony
+- monophony.dist
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mopidy-youtube.dist (mopidyPackages.mopidy-youtube.dist)
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-handler
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- nixpkgs-manual
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pinchflat
+- pipe-viewer
+- pipe-viewer.devdoc
+- pipeline
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider.dist
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist
+- python313Packages.yark
+- python313Packages.yark.dist
+- yt-dlp (python313Packages.yt-dlp)
+- yt-dlp.dist (python313Packages.yt-dlp.dist)
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider.dist
+- python314Packages.mpv
+- python314Packages.mpv.dist
+- python314Packages.tubeup
+- python314Packages.tubeup.dist
+- python314Packages.yark
+- python314Packages.yark.dist
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp.dist
+- qimgv
+- quarto
+- quartoMinimal
+- radiance-vj
+- radio-cli
+- radioboat
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sharedown
+- shira
+- shira.dist
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- somafm-cli
+- spotdl
+- spotdl.dist
+- subtitleedit
+- svp
+- switchfin
+- szurubooru.server
+- szurubooru.server.dist
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tests.home-assistant-component-tests.media_extractor
+- tomato-c
+- tuba
+- varia
+- vidcutter
+- vidcutter.dist
+- video-downloader
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-fuzzy
+- vimPlugins.ddc-source-around
+- vimPlugins.ddc-source-file
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.peek-nvim
+- vimPlugins.vim-pluto
+- windmill
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdl-sub
+- ytdl-sub.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist
+- ytui-music
