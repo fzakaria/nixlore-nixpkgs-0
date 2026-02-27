@@ -1,42 +1,28 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Karakeep's Reddit plugin content bypasses DOMPurify sanitization, enabling stored XSS
-Date: Fri, 27 Feb 2026 11:34:39 +0000
-Message-ID: <494718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtop: 0.6.12 -> 0.6.13
+Date: Fri, 27 Feb 2026 11:34:43 +0000
+Message-ID: <494688.c3972454496@nixpkgs.nixlore.dev>
+In-Reply-To: <494688@nixpkgs.nixlore.dev>
+References: <494688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494718
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494688#issuecomment-3972454496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27627](https://nvd.nist.gov/vuln/detail/CVE-2026-27627)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0379)
-- affected package maintainers: cc @three
+@kpbaks wants to merge this PR.
 
-## Description
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kpbaks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kpbaks is a maintainer of all touched packages.
 
-Karakeep is a elf-hostable bookmark-everything app. In version 0.30.0, when the Reddit metascraper plugin returns `readableContentHtml`, the HTML parsing subprocess uses it directly without running it through DOMPurify. Every other content source in the crawler goes through Readability + DOMPurify, but the Reddit path skips both. Since this content ends up in `dangerouslySetInnerHTML` in the reader view, any malicious HTML in the Reddit response gets executed in the user's browser. Version 0.31.0 contains a patch for this issue.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-
-Affected packages
-- `karakeep` (0.29.3@nixos-25.11, 0.30.0@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/karakeep-app/karakeep/security/advisories/GHSA-mg93-f9mw-wpgj
-Upstream patch: https://github.com/karakeep-app/karakeep/commit/ba3db953c0d8675e2e3ecc29113a332b570b2cb9
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/494718
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
