@@ -1,19 +1,48 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Fri, 27 Feb 2026 06:20:32 +0000
-Message-ID: <494583.c3971041237@nixpkgs.nixlore.dev>
-In-Reply-To: <494583@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] repath-studio: add nixos test
+Date: Fri, 27 Feb 2026 06:22:40 +0000
+Message-ID: <494608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-3971041237
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found #455889.… in which I already commented.… because I remembered mentioning something about inheriting the *src* proper for the Python package subbuild, which is exactly the thing this suffers from right now, and apparently I've just coded out the absolute mess that I had in mind back then.
+migrated from ngi-nix/ngipkgs
 
-So this PR solves the minor issue of needing the patches for both the Python and C++ codebase, however it's become a bit convoluted and unreadable and probably doesn't adhere to the best-practices which hopefully exist for this exact use-case.
+## Things done
 
-Since I'm also apparently duplicating an entire PR because I forgot that the other PR already exists, I'm not sure what to do with this tbh ^^"
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494608
+base-commit: c0f3d81a7ddbc2b1332be0d8481a672b4f6004d6
