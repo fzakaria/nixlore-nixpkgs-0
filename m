@@ -1,37 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.caldav: 2.2.3 -> 2.2.6
-Date: Fri, 27 Feb 2026 04:05:11 +0000
-Message-ID: <493794.c3970624362@nixpkgs.nixlore.dev>
-In-Reply-To: <493794@nixpkgs.nixlore.dev>
-References: <493794@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Fri, 27 Feb 2026 04:48:32 +0000
+Message-ID: <493884.c3970753312@nixpkgs.nixlore.dev>
+In-Reply-To: <493884@nixpkgs.nixlore.dev>
+References: <493884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493794#issuecomment-3970624362
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493884#issuecomment-3970753312
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493794`
-Commit: `18d644413bb955909fcea3a2e34ece8623cab845`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- calendar-cli
-- calendar-cli.dist
-- errands
-- gtg
-- open-web-calendar
-- open-web-calendar.dist
-- python313Packages.caldav
-- python313Packages.caldav.dist
-- python314Packages.caldav
-- python314Packages.caldav.dist
-- tests.home-assistant-component-tests.caldav
+I've opened #494583 as a draft PR for a chunk of code which manages to build and pass basic tests, but definitely needs a few more eyes to gloss over the changes, and also ideally see a (test) cluster migrate from 19.2.3 to 20.2.0 for the server-side stuff.
+In terms of client code the tests should largely be enough given that *krbd* and *cephfs* live in the kernel, so the only untested parts here would be the mount helper and the fuse code.
+Feel free to test and comment.
