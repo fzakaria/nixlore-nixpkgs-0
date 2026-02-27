@@ -1,12 +1,12 @@
 From: "neunenak" <neunenak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diskonaut-ng: init at 0.13.2
-Date: Fri, 27 Feb 2026 11:13:53 +0000
-Message-ID: <465532.rc2863817881@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 11:15:05 +0000
+Message-ID: <465532.rc2863822060@nixpkgs.nixlore.dev>
 In-Reply-To: <465532.rc2654771432@nixpkgs.nixlore.dev>
 References: <465532@nixpkgs.nixlore.dev> <465532.rc2654771432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465532#discussion_r2863817881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465532#discussion_r2863822060
 X-GitHub-Login: neunenak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +rustPlatform.buildRustPackage rec {
 > +  pname = "diskonaut";
 
-Adding myself as a maintainer in https://github.com/NixOS/nixpkgs/pull/494691
+It looks like this PR won't build until the above is merged.
