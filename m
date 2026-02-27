@@ -1,17 +1,15 @@
-From: "CherryKitten" <CherryKitten@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gotosocial: 0.20.3 -> 0.21.0
-Date: Fri, 27 Feb 2026 21:41:51 +0000
-Message-ID: <494979.r3869211294@nixpkgs.nixlore.dev>
-In-Reply-To: <494979@nixpkgs.nixlore.dev>
-References: <494979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mount-zip: 1.10 -> 1.12
+Date: Fri, 27 Feb 2026 21:42:05 +0000
+Message-ID: <494686.c3975225145@nixpkgs.nixlore.dev>
+In-Reply-To: <494686@nixpkgs.nixlore.dev>
+References: <494686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494979#pullrequestreview-3869211294
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494686#issuecomment-3975225145
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: CherryKitten <CherryKitten@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
