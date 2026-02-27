@@ -1,27 +1,17 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: 0.29.1 -> 0.31.1
-Date: Fri, 27 Feb 2026 15:51:01 +0000
-Message-ID: <494791.c3973678766@nixpkgs.nixlore.dev>
-In-Reply-To: <494791@nixpkgs.nixlore.dev>
-References: <494791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/mime: auto-set defaults for URL scheme handlers
+Date: Fri, 27 Feb 2026 15:53:51 +0000
+Message-ID: <494847.r3867696944@nixpkgs.nixlore.dev>
+In-Reply-To: <494847@nixpkgs.nixlore.dev>
+References: <494847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494791#issuecomment-3973678766
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494847#pullrequestreview-3867696944
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494791`
-Commit: `5942a3bcbc6d16635e4ad73ff9e14f5bb396d122`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkl
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
