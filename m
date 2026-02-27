@@ -1,15 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosendspin: 3.0.1 -> 4.2.0
-Date: Fri, 27 Feb 2026 23:50:57 +0000
-Message-ID: <478342.c3975757647@nixpkgs.nixlore.dev>
-In-Reply-To: <478342@nixpkgs.nixlore.dev>
-References: <478342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
+Date: Fri, 27 Feb 2026 23:53:55 +0000
+Message-ID: <478074.c3975764107@nixpkgs.nixlore.dev>
+In-Reply-To: <478074@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478342#issuecomment-3975757647
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#issuecomment-3975764107
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should be able to close this once "`# nixpkgs-update: no auto update`" from  5669fa7f120a2051dd77d3aa03d5491813f75a7d (#494989) lands.
+I found `nixpkgs-review` and through it noticed that:
+* I had forgotten to expose `fints_4` into `python3Packages`
+* `saldo` was also affected, so I also pinned that
+* `pkgs/servers/home-assistant/` has a "component" that depends on `fints`, but to pin that, too, I'll need more time -- it was not immediately obvious to me where a good place for a pin would be.
