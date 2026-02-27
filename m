@@ -1,15 +1,15 @@
-From: "felixzieger" <felixzieger@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Haven
-Date: Fri, 27 Feb 2026 10:40:24 +0000
-Message-ID: <494493.c3972137296@nixpkgs.nixlore.dev>
-In-Reply-To: <494493@nixpkgs.nixlore.dev>
-References: <494493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next-25.11] python314Packages.msrest: disable failing tests
+Date: Fri, 27 Feb 2026 10:42:38 +0000
+Message-ID: <494524.merged.1772188958@nixpkgs.nixlore.dev>
+In-Reply-To: <494524@nixpkgs.nixlore.dev>
+References: <494524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494493#issuecomment-3972137296
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494524
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting. I opened a PR for upstream: https://github.com/barrydeen/haven/pull/122
+Merged into staging-next-25.11 as 69fa2b561b354a39c7f64220d8572f7b4c30d6ed.
