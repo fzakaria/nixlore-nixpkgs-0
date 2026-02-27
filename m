@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm-chili-theme: module "QtQuick.Controls" failed to load
-Date: Fri, 20 Feb 2026 02:29:18 +0000
-Message-ID: <443812.c3931244161@nixpkgs.nixlore.dev>
-In-Reply-To: <443812@nixpkgs.nixlore.dev>
-References: <443812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: 9 -> 10
+Date: Fri, 27 Feb 2026 05:03:23 +0000
+Message-ID: <443655.c3970811038@nixpkgs.nixlore.dev>
+In-Reply-To: <443655@nixpkgs.nixlore.dev>
+References: <443655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443812#issuecomment-3931244161
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443655#issuecomment-3970811038
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try your theme with this pr applied https://github.com/NixOS/nixpkgs/pull/492336
+yeah thats probably a good idea, i need to find some time to do this
