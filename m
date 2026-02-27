@@ -1,21 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Modular services tracking
-Date: Fri, 27 Feb 2026 14:51:47 +0000
-Message-ID: <428084.c3973361258@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 16:36:17 +0000
+Message-ID: <428084.c3973901878@nixpkgs.nixlore.dev>
 In-Reply-To: <428084@nixpkgs.nixlore.dev>
 References: <428084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-3973361258
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-3973901878
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've adjusted [the GSoC idea](https://github.com/NixOS/GSoC/blob/main/ideas/2026.md#migrate-some-nixos-modules-to-modular-services) to be more realistic.
+@aanderse Realistically the questions that need to be answered can only be answered experimentally by converting a bunch of services. If that should happen on a branch before getting merged, sure.
 
-> but then I think we can start mass converting services.
-
-I've heard someone worried about this. We're definitely not at a stage where we could consider that yet.
-I'd like to write a new RFC first. Although this does stem from RFC 163 among other ideas, that one was rather un-NixOS-like. It needs an overhaul, and it needs more attention drawn to it.
-We've had some participation on PRs and issues, but it'd be good to centralize some of that and have a place for discussing the big picture again.
+Everyone knows that importing all modules and using `enable = ...` is dogshit non-modular software engineering that would not be accepted except but for the fact that it is grandfathered in. Now we finally have a solution to that, *and* potentially also to rampant NixOS vs Home Manager vs Nix Darwin copypasta. This is really good! Let's try to find process that doesn't involve in waiting decades more before these problems are finally fixed.
