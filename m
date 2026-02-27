@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbill: move icon to spec-compliant location
-Date: Fri, 27 Feb 2026 20:14:37 +0000
-Message-ID: <494655.c3974890026@nixpkgs.nixlore.dev>
-In-Reply-To: <494655@nixpkgs.nixlore.dev>
-References: <494655@nixpkgs.nixlore.dev>
+Subject: Re: ImageMagick has memory leak in msl encoder
+Date: Fri, 27 Feb 2026 20:14:59 +0000
+Message-ID: <494963.c3974891638@nixpkgs.nixlore.dev>
+In-Reply-To: <494963@nixpkgs.nixlore.dev>
+References: <494963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494655#issuecomment-3974890026
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494963#issuecomment-3974891638
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed, thanks again!
+Handled in #493581 (unstable) and #494115 (25.11)
