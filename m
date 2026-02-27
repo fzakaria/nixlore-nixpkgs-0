@@ -1,52 +1,45 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "LilaHummel" <LilaHummel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: fix linker error and boost compatibility
-Date: Fri, 27 Feb 2026 18:30:45 +0000
-Message-ID: <494794.c3974420216@nixpkgs.nixlore.dev>
-In-Reply-To: <494794@nixpkgs.nixlore.dev>
-References: <494794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flac2mp3: init at 1.0.1
+Date: Fri, 27 Feb 2026 18:34:04 +0000
+Message-ID: <494902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494794#issuecomment-3974420216
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902
+X-GitHub-Login: LilaHummel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 494794`
-Commit: [`d3426f0fc83a1347b9ddd0522695e7eab0136dab`](https://github.com/NixOS/nixpkgs/commit/d3426f0fc83a1347b9ddd0522695e7eab0136dab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3426f0fc83a1347b9ddd0522695e7eab0136dab..pull/494794/head))
-Merge: [`74164fc2457271040f8c3b9a88b82ea3a8d008d3`](https://github.com/NixOS/nixpkgs/commit/74164fc2457271040f8c3b9a88b82ea3a8d008d3)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/22496457905
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- openroad
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- openroad
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openroad
+GitHub: https://github.com/NixOS/nixpkgs/pull/494902
+base-commit: 2d23c38dec302341c41b347316fee5e9478b7a30
