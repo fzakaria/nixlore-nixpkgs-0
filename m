@@ -1,261 +1,62 @@
-From: "Lukas Wurzinger" <lukas@wrz.one>
+From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/cli: fix ambiguity in toCommandLineGNU
-Date: Fri, 27 Feb 2026 17:36:56 +0000
-Message-ID: <494884.patch.6e47540d4005@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nix-gc: deprecate nix.gc.options string type with attribute set
+Date: Fri, 27 Feb 2026 17:36:57 +0000
+Message-ID: <494884.patch.d8db6cc4c418@nixpkgs.nixlore.dev>
 In-Reply-To: <494884@nixpkgs.nixlore.dev>
 References: <494884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494884/commits/6e47540d400521bcd959fb713cf1b69df3be3867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494884/commits/d8db6cc4c4189e159b37dfdaac6d45df54d37974
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Deprecate the nix.gc.options string type with an attribute set of
+strings as a more general application of the NixOS RFC 42.
 ---
- lib/cli.nix        | 139 ++++++++++++++++++++++++++++++++++++++++++---
- lib/tests/misc.nix |  48 ++++++++++++++++
- 2 files changed, 180 insertions(+), 7 deletions(-)
+ nixos/modules/services/misc/nix-gc.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/lib/cli.nix b/lib/cli.nix
-index fe2a03a7beef..0e584026f897 100644
---- a/lib/cli.nix
-+++ b/lib/cli.nix
-@@ -208,26 +208,44 @@ rec {
- 
-     : A function that turns the option argument into a string.
- 
-+    `detachArg`
-+
-+    : A function that determines whether the option should be separated from its
-+      argument.
-+
-     # Examples
- 
-     :::{.example}
--    ## `lib.cli.toCommandLineGNU` usage example
-+    ## `lib.cli.toCommandLineGNU` basic usage example
- 
-     ```nix
--    lib.cli.toCommandLineGNU {} {
-+    lib.cli.toCommandLineGNU { } {
-       v = true;
--      verbose = [true true false null];
-+      verbose = [
-+        true
-+        true
-+        false
-+        null
-+      ];
-       i = ".bak";
--      testsuite = ["unit" "integration"];
--      e = ["s/a/b/" "s/b/c/"];
-+      testsuite = [
-+        "unit"
-+        "integration"
-+      ];
-+      e = [
-+        "s/a/b/"
-+        "s/b/c/"
-+      ];
-       n = false;
--      data = builtins.toJSON {id = 0;};
-+      data = builtins.toJSON { id = 0; };
-+      s = "";
-     }
-     => [
-       "--data={\"id\":0}"
-       "-es/a/b/"
-       "-es/b/c/"
-       "-i.bak"
-+      "-s"
-       "--testsuite=unit"
-       "--testsuite=integration"
-       "-v"
-@@ -235,7 +253,107 @@ rec {
-       "--verbose"
-     ]
-     ```
-+    :::
- 
-+    :::{.example}
-+    ## `lib.cli.toCommandLineGNU` usage with `detachArg`
-+
-+    ```nix
-+    lib.cli.toCommandLineGNU
-+      {
-+        detachArg =
-+          optionName:
-+          builtins.elem optionName [
-+            "n"
-+            "s"
-+          ];
-+      }
-+      {
-+        v = true;
-+        verbose = [
-+          true
-+          true
-+          false
-+          null
-+        ];
-+        i = ".bak";
-+        testsuite = [
-+          "unit"
-+          "integration"
-+        ];
-+        e = [
-+          "s/a/b/"
-+          "s/b/c/"
-+        ];
-+        n = false;
-+        data = builtins.toJSON { id = 0; };
-+        s = "";
-+      }
-+    => [
-+      "--data={\"id\":0}"
-+      "-es/a/b/"
-+      "-es/b/c/"
-+      "-i.bak"
-+      "-s"
-+      ""
-+      "--testsuite=unit"
-+      "--testsuite=integration"
-+      "-v"
-+      "--verbose"
-+      "--verbose"
-+    ]
-+    ```
-+    :::
-+
-+    :::{.example}
-+    ## `lib.cli.toCommandLineGNU` usage with `detachArg` for all options
-+
-+    ```nix
-+    lib.cli.toCommandLineGNU
-+      {
-+        detachArg = _: true;
-+      }
-+      {
-+        v = true;
-+        verbose = [
-+          true
-+          true
-+          false
-+          null
-+        ];
-+        i = ".bak";
-+        testsuite = [
-+          "unit"
-+          "integration"
-+        ];
-+        e = [
-+          "s/a/b/"
-+          "s/b/c/"
-+        ];
-+        n = false;
-+        data = builtins.toJSON { id = 0; };
-+        s = "";
-+      }
-+    => [
-+      "--data"
-+      "{\"id\":0}"
-+      "-e"
-+      "s/a/b/"
-+      "-e"
-+      "s/b/c/"
-+      "-i"
-+      ".bak"
-+      "-s"
-+      ""
-+      "--testsuite"
-+      "unit"
-+      "--testsuite"
-+      "integration"
-+      "-v"
-+      "--verbose"
-+      "--verbose"
-+    ]
-+    ```
-     :::
-   */
-   toCommandLineGNU =
-@@ -243,11 +361,18 @@ rec {
-       isLong ? optionName: stringLength optionName > 1,
-       explicitBool ? false,
-       formatArg ? mkValueString,
-+      detachArg ? _: false,
-     }:
-     let
-       optionFormat = optionName: {
-         option = if isLong optionName then "--${optionName}" else "-${optionName}";
--        sep = if isLong optionName then "=" else "";
-+        sep =
-+          if detachArg optionName then
-+            null
-+          else if isLong optionName then
-+            "="
-+          else
-+            "";
-         inherit explicitBool formatArg;
+diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
+index a2aad33b310d..eb076924a841 100644
+--- a/nixos/modules/services/misc/nix-gc.nix
++++ b/nixos/modules/services/misc/nix-gc.nix
+@@ -61,9 +61,16 @@ in
        };
-     in
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 4223f517b839..0901bd55cdd0 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -3297,6 +3297,54 @@ runTests {
-     ];
-   };
  
-+  testToCommandLineGNUWithDetachArg = {
-+    expr =
-+      cli.toCommandLineGNU
-+        {
-+          detachArg =
-+            optionName:
-+            builtins.elem optionName [
-+              "n"
-+              "s"
-+            ];
-+        }
-+        {
-+          v = true;
-+          verbose = [
-+            true
-+            true
-+            false
-+            null
-+          ];
-+          i = ".bak";
-+          testsuite = [
-+            "unit"
-+            "integration"
-+          ];
-+          e = [
-+            "s/a/b/"
-+            "s/b/c/"
-+          ];
-+          n = false;
-+          data = builtins.toJSON { id = 0; };
-+          s = "";
+       options = lib.mkOption {
+-        default = "";
+-        example = "--max-freed $((64 * 1024**3))";
+-        type = lib.types.singleLineStr;
++        default = { };
++        example = {
++          max-freed = "$((64 * 1024**3))";
 +        };
-+
-+    expected = [
-+      "--data={\"id\":0}"
-+      "-es/a/b/"
-+      "-es/b/c/"
-+      "-i.bak"
-+      "-s"
-+      ""
-+      "--testsuite=unit"
-+      "--testsuite=integration"
-+      "-v"
-+      "--verbose"
-+      "--verbose"
-+    ];
-+  };
-+
-   testSanitizeDerivationNameLeadingDots = testSanitizeDerivationName {
-     name = "..foo";
-     expected = "foo";
++        type = with lib.types; either (attrsOf str) str;
++        apply =
++          value:
++          lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2611 && builtins.isString value)
++            "migrate the `nix.gc.options` string to the `lib.cli.toCommandLineGNU { detachArg = _: true; }` attribute set"
++            value;
+         description = ''
+           Options given to [`nix-collect-garbage`](https://nixos.org/manual/nix/stable/command-ref/nix-collect-garbage) when the garbage collector is run automatically.
+         '';
+@@ -85,7 +92,16 @@ in
+ 
+     systemd.services.nix-gc = lib.mkIf config.nix.enable {
+       description = "Nix Garbage Collector";
+-      script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
++      script = ''
++        exec \
++          ${config.nix.package.out}/bin/nix-collect-garbage \
++          ${
++            if builtins.isString cfg.options then
++              cfg.options
++            else
++              toString (lib.cli.toCommandLineGNU { detachArg = _: true; } cfg.options)
++          }
++      '';
+       serviceConfig.Type = "oneshot";
+       startAt = lib.optionals cfg.automatic cfg.dates;
+       # do not start and delay when switching
