@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mingw-w64-headers: fix update script
-Date: Fri, 27 Feb 2026 04:59:28 +0000
-Message-ID: <493364.merged.1772168368@nixpkgs.nixlore.dev>
-In-Reply-To: <493364@nixpkgs.nixlore.dev>
-References: <493364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: add darwin support
+Date: Fri, 27 Feb 2026 05:01:28 +0000
+Message-ID: <493450.c3970804637@nixpkgs.nixlore.dev>
+In-Reply-To: <493450@nixpkgs.nixlore.dev>
+References: <493450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493364
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493450#issuecomment-3970804637
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8a058344ac90f37570a7ab28afe4308b9bd23c4.
+looks good i think, just briefly glanced
+
+main thing is if you can help test and matinain for darwin that would be great, i think it's good
