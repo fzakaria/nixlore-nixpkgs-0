@@ -1,19 +1,15 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
-Date: Fri, 27 Feb 2026 17:58:51 +0000
-Message-ID: <485407.c3974279950@nixpkgs.nixlore.dev>
-In-Reply-To: <485407@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
+Date: Fri, 27 Feb 2026 21:24:58 +0000
+Message-ID: <485395.c3975159458@nixpkgs.nixlore.dev>
+In-Reply-To: <485395@nixpkgs.nixlore.dev>
+References: <485395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#issuecomment-3974279950
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#issuecomment-3975159458
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version. 
-
-- Adds rolldown to nixpkgs to fix build failure introduced upstream. 
-- Enabled update-script for easier updating.
-- Uncommented vuln warning that was committed on accident during testing new versions
+7.0.1 will bring back support for macOS 15: https://github.com/Ranchero-Software/NetNewsWire/releases/tag/mac-7.0.1b4
