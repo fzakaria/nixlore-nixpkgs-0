@@ -1,15 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] manifold: 3.3.2 -> 3.4.0
-Date: Fri, 27 Feb 2026 16:09:14 +0000
-Message-ID: <494851.c3973765653@nixpkgs.nixlore.dev>
-In-Reply-To: <494851@nixpkgs.nixlore.dev>
-References: <494851@nixpkgs.nixlore.dev>
+Subject: Re: n8n: Expression Sandbox Escape Leads to RCE
+Date: Fri, 27 Feb 2026 16:09:33 +0000
+Message-ID: <494737.c3973767028@nixpkgs.nixlore.dev>
+In-Reply-To: <494737@nixpkgs.nixlore.dev>
+References: <494737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494851#issuecomment-3973765653
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494737#issuecomment-3973767028
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glm` can be removed from the dependencies, and the excluded test can be removed as the bug is fixed.
+Can be fixed by version updates:
+- unstable: https://github.com/NixOS/nixpkgs/pull/494112
+- stable: https://github.com/NixOS/nixpkgs/pull/494849
