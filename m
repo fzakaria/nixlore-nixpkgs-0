@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mount-zip: 1.10 -> 1.12
+Subject: [PATCH 2/2] linux_6_18: 6.18.13 -> 6.18.15
 Date: Fri, 27 Feb 2026 21:55:28 +0000
-Message-ID: <494686.c3975294340@nixpkgs.nixlore.dev>
-In-Reply-To: <494686@nixpkgs.nixlore.dev>
-References: <494686@nixpkgs.nixlore.dev>
+Message-ID: <494987.patch.828b53a26cef@nixpkgs.nixlore.dev>
+In-Reply-To: <494987@nixpkgs.nixlore.dev>
+References: <494987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494686#issuecomment-3975294340
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494987/commits/828b53a26cef3e183299364d6fce095e34ebdd43
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 70af74bcbef0..4a577d78ffed 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -30,9 +30,9 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.13",
+-        "hash": "sha256:0zv8qml075jpk2i58cxp61hm3yb74mpkbkjg15n87riqzmakqb7d",
+-        "lts": false
++        "version": "6.18.15",
++        "hash": "sha256:0w7iy9mx1b42q4qz6y9rvny7nmvpwq0mf6b9vv84w4y4qcb64wbw",
++        "lts": true
+     },
+     "6.19": {
+         "version": "6.19.5",
