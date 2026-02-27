@@ -1,30 +1,15 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Fri, 27 Feb 2026 12:53:20 +0000
-Message-ID: <494785.rc2864208428@nixpkgs.nixlore.dev>
-In-Reply-To: <494785.rc2864202450@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev> <494785.rc2864202450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.mes: vendor ldexpl.c
+Date: Fri, 27 Feb 2026 12:55:14 +0000
+Message-ID: <494801.c3972821330@nixpkgs.nixlore.dev>
+In-Reply-To: <494801@nixpkgs.nixlore.dev>
+References: <494801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2864208428
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494801#issuecomment-3972821330
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-> @@ -2,43 +2,45 @@
-> [...]
-> +    fetcherVersion = 3;
-> +    hash = "sha256-zfmpfyBP8YJHsHDavejD8+7HPj/lRgvoctmW17TVz6g=";
->    };
->  
->    nativeBuildInputs = [
->      makeBinaryWrapper
->      nodejs
-> +    patchelf
-
-noticed multiple errors with nixpkgs-review:
-```
-rsshub> _: line 2: patchelf: command not found
-```
+IANAL, but I think the licence wording is such that the patches are licensed as derivative work of the original projects: https://github.com/NixOS/nixpkgs/blob/a7b70888cc57891f3678046a256872f68d319d2d/README.md?plain=1#L81-L84
