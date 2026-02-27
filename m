@@ -1,106 +1,53 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages: remove unneeded build inputs hack
-Date: Fri, 27 Feb 2026 18:52:04 +0000
-Message-ID: <494598.c3974524465@nixpkgs.nixlore.dev>
-In-Reply-To: <494598@nixpkgs.nixlore.dev>
-References: <494598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] xrt: init at 2.21.75; fastflowlm: init at 0.9.34
+Date: Fri, 27 Feb 2026 19:00:14 +0000
+Message-ID: <494907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494598#issuecomment-3974524465
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494907
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+TODO:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [ ] XRT has test suite?
+- [x] XRT kernel module (turns out we don't use it)
+- [ ] nixos module for XRT?
+- [ ] nixos module for FLM?
 
-Command: `nixpkgs-review pr 494598`
-Commit: `f585163fb98f2f37becb8b0fb80d9e7443245990`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 80 packages built:
-
-- lua51Packages.lusc_luv
-- lua51Packages.luv
-- lua51Packages.nfd
-- lua51Packages.orgmode
-- lua51Packages.papis-nvim
-- lua51Packages.rapidjson
-- lua51Packages.rest-nvim
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.sqlite
-- lua51Packages.teal-language-server
-- lua51Packages.tiktoken_core
-- lua51Packages.toml-edit
-- lua51Packages.tree-sitter-http
-- lua51Packages.tree-sitter-norg
-- lua51Packages.tree-sitter-orgmode
-- luaPackages.lusc_luv (lua52Packages.lusc_luv)
-- luaPackages.luv (lua52Packages.luv)
-- luaPackages.papis-nvim (lua52Packages.papis-nvim)
-- luaPackages.rapidjson (lua52Packages.rapidjson)
-- luaPackages.rest-nvim (lua52Packages.rest-nvim)
-- luaPackages.sqlite (lua52Packages.sqlite)
-- luaPackages.teal-language-server (lua52Packages.teal-language-server)
-- luaPackages.tiktoken_core (lua52Packages.tiktoken_core)
-- luaPackages.toml-edit (lua52Packages.toml-edit)
-- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
-- lua53Packages.lusc_luv
-- lua53Packages.luv
-- lua53Packages.papis-nvim
-- lua53Packages.rapidjson
-- lua53Packages.rest-nvim
-- lua53Packages.sqlite
-- lua53Packages.teal-language-server
-- lua53Packages.tiktoken_core
-- lua53Packages.toml-edit
-- lua53Packages.tree-sitter-http
-- lua54Packages.lusc_luv
-- lua54Packages.luv
-- lua54Packages.papis-nvim
-- lua54Packages.rapidjson
-- lua54Packages.rest-nvim
-- lua54Packages.sqlite
-- lua54Packages.teal-language-server
-- lua54Packages.tiktoken_core
-- lua54Packages.toml-edit
-- lua54Packages.tree-sitter-http
-- lua55Packages.lusc_luv
-- lua55Packages.luv
-- lua55Packages.papis-nvim
-- lua55Packages.rapidjson
-- lua55Packages.sqlite
-- lua55Packages.toml-edit
-- lua55Packages.tree-sitter-http
-- luajitPackages.lusc_luv
-- luajitPackages.luv
-- luajitPackages.nfd
-- luajitPackages.orgmode
-- luajitPackages.papis-nvim
-- luajitPackages.rapidjson
-- luajitPackages.rest-nvim
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.sqlite
-- luajitPackages.teal-language-server
-- luajitPackages.tiktoken_core
-- luajitPackages.toml-edit
-- luajitPackages.tree-sitter-http
-- luajitPackages.tree-sitter-norg
-- luajitPackages.tree-sitter-orgmode
-- vimPlugins.orgmode
-- vimPlugins.papis-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-dev-nvim
-- vimPlugins.rocks-git-nvim
-- vimPlugins.rocks-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/494907
+base-commit: fb31fba007a8d39a2b728a0db0f62ab3debb70f4
