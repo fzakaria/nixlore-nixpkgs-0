@@ -1,15 +1,19 @@
-From: "felixzieger" <felixzieger@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Haven
-Date: Fri, 27 Feb 2026 11:34:53 +0000
-Message-ID: <494493.c3972455278@nixpkgs.nixlore.dev>
-In-Reply-To: <494493@nixpkgs.nixlore.dev>
-References: <494493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmail-desktop: 1.0.9 -> 1.1.0
+Date: Fri, 27 Feb 2026 11:42:59 +0000
+Message-ID: <494325.r3866503139@nixpkgs.nixlore.dev>
+In-Reply-To: <494325@nixpkgs.nixlore.dev>
+References: <494325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494493#issuecomment-3972455278
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494325#pullrequestreview-3866503139
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR was merged. Will be fixed once https://github.com/NixOS/nixpkgs/pull/494695 is merged.
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
