@@ -1,321 +1,197 @@
 From: "ZHANG Yuntian" <yt@radxa.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] unittcms: init at 1.0.0-beta.27
-Date: Fri, 27 Feb 2026 08:36:56 +0000
-Message-ID: <494637.patch.51d6794b1116@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/unittcms: init
+Date: Fri, 27 Feb 2026 08:36:57 +0000
+Message-ID: <494637.patch.c3bd9b69cb36@nixpkgs.nixlore.dev>
 In-Reply-To: <494637@nixpkgs.nixlore.dev>
 References: <494637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494637/commits/51d6794b11167264d2a4e159195ed8a149be8710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494637/commits/c3bd9b69cb36d961c67c86df937404bb5e66c595
 X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unittcms/backend/default.nix  | 60 +++++++++++++
- .../un/unittcms/backend/unittcms-sequelize.sh | 10 +++
- pkgs/by-name/un/unittcms/frontend/default.nix | 90 +++++++++++++++++++
- .../un/unittcms/frontend/localfont.patch      | 21 +++++
- pkgs/by-name/un/unittcms/package.nix          | 83 +++++++++++++++++
- 5 files changed, 264 insertions(+)
- create mode 100644 pkgs/by-name/un/unittcms/backend/default.nix
- create mode 100644 pkgs/by-name/un/unittcms/backend/unittcms-sequelize.sh
- create mode 100644 pkgs/by-name/un/unittcms/frontend/default.nix
- create mode 100644 pkgs/by-name/un/unittcms/frontend/localfont.patch
- create mode 100644 pkgs/by-name/un/unittcms/package.nix
+ doc/release-notes/rl-2605.section.md         |   2 +
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/web-apps/unittcms.nix | 145 +++++++++++++++++++
+ 3 files changed, 148 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/unittcms.nix
 
-diff --git a/pkgs/by-name/un/unittcms/backend/default.nix b/pkgs/by-name/un/unittcms/backend/default.nix
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index d84a0645a234..7f318c4499d9 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -195,6 +195,8 @@
+ 
+ - Added `dell-bios-fan-control` package and service.
+ 
++- Added `unittcms` package and service, which is an open source test case management system designed for self-hosted use.
++
+ - `openrgb` was updated to 1.0rc2, which now uses Plugin API version 4.
+   Some existing OpenRGB plugins may be incompatible or require updates.
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5903916b62a7..56b0a1f317f9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1765,6 +1765,7 @@
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/tuliprox.nix
+   ./services/web-apps/umami.nix
++  ./services/web-apps/unittcms.nix
+   ./services/web-apps/vikunja.nix
+   ./services/web-apps/wakapi.nix
+   ./services/web-apps/weblate.nix
+diff --git a/nixos/modules/services/web-apps/unittcms.nix b/nixos/modules/services/web-apps/unittcms.nix
 new file mode 100644
-index 000000000000..eba41d5ce33d
+index 000000000000..b0f4dc4b027e
 --- /dev/null
-+++ b/pkgs/by-name/un/unittcms/backend/default.nix
-@@ -0,0 +1,60 @@
++++ b/nixos/modules/services/web-apps/unittcms.nix
+@@ -0,0 +1,145 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  buildNpmPackage,
-+  makeBinaryWrapper,
-+  nodejs_22,
-+  pname,
-+  version,
-+  src,
-+  defaultNodeEnv ? "production",
-+  defaultBackendPort ? 8001,
-+  defaultFrontendOrigin ? "http://localhost:8000",
-+  defaultSecretKey ? "",
++  ...
 +}:
 +let
-+  nodejs = nodejs_22;
++  cfg = config.services.unittcms;
++  # we have to override the setting here, because it gets baked into the web app.
++  unittcms = cfg.package.override { defaultBackendOrigin = cfg.apiEndpoint; };
 +in
-+buildNpmPackage {
-+  pname = "${pname}-backend";
-+  inherit version nodejs;
-+
-+  src = "${src}/backend";
-+
-+  npmDepsHash = "sha256-0ckmbzEw0UrlEisrn5Y5cygk3DM+S7r8K19bAzrZbrU=";
-+
-+  postPatch = ''
-+    # Patch state directory to be $PWD
-+    for f in $(find . -name "*.js" -type f -not -path "./node_modules/*"); do
-+      substituteInPlace "$f" \
-+        --replace-quiet 'path.join(__dirname,' 'path.resolve(__dirname,' \
-+        --replace-quiet "path.resolve(__dirname, '../../" "path.resolve('" \
-+        --replace-quiet "path.resolve(__dirname, '../" "path.resolve('" \
-+        --replace-quiet "path.resolve(__dirname, '" "path.resolve('"
-+    done
-+  '';
-+
-+  dontNpmBuild = true;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  postInstall = ''
-+    makeWrapper ${lib.getExe nodejs} $out/bin/unittcms-backend \
-+      --add-flags $out/lib/node_modules/unittcms-backend/index.js \
-+      --set-default NODE_ENV "${defaultNodeEnv}" \
-+      --set-default PORT ${toString defaultBackendPort} \
-+      --set-default FRONTEND_ORIGIN "${defaultFrontendOrigin}" \
-+      --set-default SECRET_KEY "${defaultSecretKey}"
-+
-+    export defaultNodeEnv="${defaultNodeEnv}"
-+    substituteAll "${./unittcms-sequelize.sh}" "$out/bin/unittcms-sequelize"
-+    chmod +x "$out/bin/unittcms-sequelize"
-+  '';
-+
-+  meta = {
-+    description = "Backend of UnitTCMS, an open source test case management system designed for self-hosted use";
-+    homepage = "https://www.unittcms.org/";
-+    mainProgram = "unittcms-backend";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ RadxaYuntian ];
-+  };
-+}
-diff --git a/pkgs/by-name/un/unittcms/backend/unittcms-sequelize.sh b/pkgs/by-name/un/unittcms/backend/unittcms-sequelize.sh
-new file mode 100644
-index 000000000000..d63d80a62a44
---- /dev/null
-+++ b/pkgs/by-name/un/unittcms/backend/unittcms-sequelize.sh
-@@ -0,0 +1,10 @@
-+#! @shell@ -e
-+
-+export STATE_DIR="${STATE_DIR-/var/lib/unittcms}"
-+export NODE_ENV="${NODE_ENV-@defaultNodeEnv@}"
-+
-+ln -sf @out@/lib/node_modules/unittcms-backend/{config,migrations,node_modules,models} "$STATE_DIR"
-+
-+pushd "$STATE_DIR" > /dev/null
-+@nodejs@/bin/npx sequelize-cli "$@"
-+popd > /dev/null
-diff --git a/pkgs/by-name/un/unittcms/frontend/default.nix b/pkgs/by-name/un/unittcms/frontend/default.nix
-new file mode 100644
-index 000000000000..5497dd891a5f
---- /dev/null
-+++ b/pkgs/by-name/un/unittcms/frontend/default.nix
-@@ -0,0 +1,90 @@
 +{
-+  lib,
-+  buildNpmPackage,
-+  makeBinaryWrapper,
-+  nodejs_22,
-+  inter,
-+  fira-code,
-+  pname,
-+  version,
-+  src,
-+  # This is a app can only be used in a browser and starts a web server only accessible at
-+  # localhost/127.0.0.1 from the local computer at the given port.
-+  defaultHostname ? "localhost",
-+  defaultFrontendPort ? 8000,
-+  defaultBackendOrigin ? "/api",
-+  defaultIsDemo ? "false",
-+}:
-+let
-+  nodejs = nodejs_22;
-+in
-+buildNpmPackage {
-+  pname = "${pname}-frontend";
-+  inherit version nodejs;
++  options = {
++    services.unittcms = {
++      enable = lib.mkEnableOption ''
++        Open source test case management system designed for self-hosted use.
 +
-+  src = "${src}/frontend";
++        Due to modern browser security policies (CORS), a reverse proxy is
++        required for this service to work correctly.
 +
-+  npmDepsHash = "sha256-7XlTUKVrjzZ4+lcePyBGxncU2R6Fgy817flHJKJmqfU=";
++        Example nginx reverse proxy configuration:
++        ```
++        {
++          services.nginx = {
++            enable = true;
++            virtualHosts."''${config.services.unittcms.hostname}".locations = {
++              # The frontend will bind to hostname, which may not resolve to 127.0.0.1
++              "/".proxyPass = "http://''${config.services.unittcms.hostname}:''${toString config.services.unittcms.frontendPort}/";
++              # Backend address must have the trailing slash to rewrite correctly
++              "/api/".proxyPass = "http://127.0.0.1:''${toString config.services.unittcms.backendPort}/";
++            };
++          };
++        }
++        ```
++      '';
 +
-+  # The following nextjs packaging is largely based on nextjs-ollama-llm-ui
++      package = lib.mkPackageOption pkgs "unittcms" { };
 +
-+  patches = [
-+    # nextjs tries to download google fonts from the internet during buildPhase and fails in Nix sandbox.
-+    # We patch the code to expect local fonts that we load from Nixpkgs in preBuild phase.
-+    ./localfont.patch
-+  ];
++      backendPort = lib.mkOption {
++        type = lib.types.port;
++        default = 8001;
++        example = 8001;
++        description = ''
++          The port under which the backend service should be accessible.
 +
-+  nativeBuildInputs = [ makeBinaryWrapper ];
++          You should reverse proxy this port from localhost to the `apiEndpoint`.
++        '';
++      };
 +
-+  preBuild = ''
-+    # We have to pass and bake in the variables into the package
-+    echo "NEXT_PUBLIC_BACKEND_ORIGIN=${defaultBackendOrigin}" > .env
-+    echo "NEXT_PUBLIC_IS_DEMO=${defaultIsDemo}" >> .env
++      frontendPort = lib.mkOption {
++        type = lib.types.port;
++        default = 8000;
++        example = 8000;
++        description = ''
++          The port under which the frontend service should be accessible.
 +
-+    # Replace the googleapis.com fonts with local copies from nixpkgs
-+    cp "${inter}/share/fonts/truetype/InterVariable.ttf" \
-+       "${fira-code}/share/fonts/truetype/FiraCode-VF.ttf" \
-+       config/
-+  '';
++          You should reverse proxy this port from localhost to the `hostname`.
++        '';
++      };
 +
-+  postBuild = ''
-+    # Add a shebang to the server js file, then patch the shebang to use a nixpkgs nodejs binary.
-+    sed -i '1s|^|#!/usr/bin/env node\n|' .next/standalone/server.js
-+    patchShebangs .next/standalone/server.js
-+  '';
++      hostname = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        example = "test.example.org";
++        description = ''
++          The hostname under which the service should be accessible.
 +
-+  installPhase = ''
-+    runHook preInstall
++          Frontend will use this name for redirection, so it must match your
++          reverse proxy's domain name.
++        '';
++      };
 +
-+    mkdir -p $out/{share,bin}
++      apiEndpoint = lib.mkOption {
++        type = lib.types.str;
++        default = "/api";
++        example = "/api";
++        description = ''
++          The path under which the backend API is accessible from the browser.
++          This can be a relative path, which must be routeable under the `hostname`,
++          or a full URL, which must have CORS policies configured to be accessible.
++        '';
++      };
 +
-+    cp -r .next/standalone $out/share/homepage/
-+    cp -r public $out/share/homepage/public
-+
-+    mkdir -p $out/share/homepage/.next
-+    cp -r .next/static $out/share/homepage/.next/static
-+
-+    # https://github.com/vercel/next.js/discussions/58864
-+    ln -s /var/cache/unittcms $out/share/homepage/.next/cache
-+    # also provide a environment variable to override the cache directory
-+    substituteInPlace $out/share/homepage/node_modules/next/dist/server/image-optimizer.js \
-+        --replace '_path.join)(distDir,' '_path.join)(process.env["NEXT_CACHE_DIR"] || distDir,'
-+
-+    chmod +x $out/share/homepage/server.js
-+
-+    # we set a default port to support "nix run ..."
-+    makeWrapper $out/share/homepage/server.js $out/bin/unittcms-frontend \
-+      --set-default PORT "${toString defaultFrontendPort}" \
-+      --set-default HOSTNAME "${defaultHostname}"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Frontend of UnitTCMS, an open source test case management system designed for self-hosted use";
-+    homepage = "https://www.unittcms.org/";
-+    mainProgram = "unittcms-frontend";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ RadxaYuntian ];
-+  };
-+}
-diff --git a/pkgs/by-name/un/unittcms/frontend/localfont.patch b/pkgs/by-name/un/unittcms/frontend/localfont.patch
-new file mode 100644
-index 000000000000..9f0d4a0e1b8a
---- /dev/null
-+++ b/pkgs/by-name/un/unittcms/frontend/localfont.patch
-@@ -0,0 +1,21 @@
-+diff --git a/config/fonts.ts b/config/fonts.ts
-+index ebf5336..e13fcf3 100644
-+--- a/config/fonts.ts
-++++ b/config/fonts.ts
-+@@ -1,11 +1,11 @@
-+-import { Fira_Code as FontMono, Inter as FontSans } from 'next/font/google';
-++import localFont from "next/font/local";
-+ 
-+-export const fontSans = FontSans({
-+-  subsets: ['latin'],
-++export const fontSans = localFont({
-++  src: 'InterVariable.ttf',
-+   variable: '--font-sans',
-+ });
-+ 
-+-export const fontMono = FontMono({
-+-  subsets: ['latin'],
-++export const fontMono = localFont({
-++  src: 'FiraCode-VF.ttf',
-+   variable: '--font-mono',
-+ });
-diff --git a/pkgs/by-name/un/unittcms/package.nix b/pkgs/by-name/un/unittcms/package.nix
-new file mode 100644
-index 000000000000..c1326926d1eb
---- /dev/null
-+++ b/pkgs/by-name/un/unittcms/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  callPackage,
-+  fetchFromGitHub,
-+  nixosTests,
-+  nix-update-script,
-+  # default backend settings
-+  defaultNodeEnv ? "production",
-+  defaultBackendPort ? 8001,
-+  defaultFrontendOrigin ? "http://${defaultHostname}:${toString defaultFrontendPort}",
-+  defaultSecretKey ? "",
-+  # default frontend settings
-+  defaultHostname ? "localhost",
-+  defaultFrontendPort ? 8000,
-+  defaultBackendOrigin ? "/api",
-+  defaultIsDemo ? "false",
-+}:
-+
-+let
-+  pname = "unittcms";
-+  version = "1.0.0-beta.27";
-+
-+  src = fetchFromGitHub {
-+    owner = "kimatata";
-+    repo = "unittcms";
-+    tag = "v${version}";
-+    hash = "sha256-h+bAxFB25Hk20WvHus7NPUFwKw+s+JynUSJyf0UtlP8=";
-+  };
-+
-+  backend = callPackage ./backend {
-+    inherit
-+      pname
-+      version
-+      src
-+      defaultNodeEnv
-+      defaultBackendPort
-+      defaultFrontendOrigin
-+      defaultSecretKey
-+      ;
-+  };
-+  frontend = callPackage ./frontend {
-+    inherit
-+      pname
-+      version
-+      src
-+      defaultHostname
-+      defaultFrontendPort
-+      defaultBackendOrigin
-+      defaultIsDemo
-+      ;
-+  };
-+in
-+stdenvNoCC.mkDerivation {
-+  inherit pname version;
-+
-+  dontUnpack = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    ln -s ${backend}/bin/* ${frontend}/bin/* $out/bin/
-+    ln -s ${backend}/lib ${frontend}/share $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      inherit (nixosTests) unittcms;
++      secretKeyFile = lib.mkOption {
++        type = lib.types.path;
++        default = "/var/lib/unittcms/secret_key";
++        example = "/var/lib/unittcms/secret_key";
++        description = ''
++          A file containing the secret key for token generation.
++        '';
++      };
 +    };
 +  };
 +
-+  meta = {
-+    description = "Open source test case management system designed for self-hosted use";
-+    homepage = "https://www.unittcms.org/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ RadxaYuntian ];
++  config = lib.mkIf cfg.enable {
++    systemd.services = {
++      unittcms-backend = {
++        wantedBy = [ "multi-user.target" ];
++        description = "Open source test case management system: Backend";
++        after = [ "network.target" ];
++        path = with pkgs; [
++          bash # used by sequelize
++        ];
++        environment = {
++          PORT = toString cfg.backendPort;
++          FRONTEND_ORIGIN = cfg.hostname;
++        };
++        preStart = ''
++          ${lib.getExe' unittcms "unittcms-sequelize"} db:migrate
++        '';
++        serviceConfig = {
++          LoadCredential = [
++            "secretKey:${cfg.secretKeyFile}"
++          ];
++          DynamicUser = true;
++          StateDirectory = "unittcms";
++          WorkingDirectory = "/var/lib/unittcms";
++        };
++        script = ''
++          set -eou pipefail
++
++          export SECRET_KEY
++          SECRET_KEY="$(<"$CREDENTIALS_DIRECTORY/secretKey")"
++          ${lib.getExe' unittcms "unittcms-backend"}
++        '';
++      };
++
++      unittcms-frontend = {
++        wantedBy = [ "multi-user.target" ];
++        description = "Open source test case management system: Frontend";
++        after = [ "network.target" ];
++        environment = {
++          HOSTNAME = cfg.hostname;
++          PORT = toString cfg.frontendPort;
++        };
++        serviceConfig = {
++          ExecStart = "${lib.getExe' unittcms "unittcms-frontend"}";
++          DynamicUser = true;
++          CacheDirectory = "unittcms";
++        };
++      };
++    };
 +  };
++  meta.maintainers = with lib.maintainers; [ RadxaYuntian ];
 +}
