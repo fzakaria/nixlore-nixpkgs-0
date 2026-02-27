@@ -1,15 +1,19 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prosody: add ldap authentication option
-Date: Fri, 27 Feb 2026 10:02:56 +0000
-Message-ID: <494314.c3971952129@nixpkgs.nixlore.dev>
-In-Reply-To: <494314@nixpkgs.nixlore.dev>
-References: <494314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] geopard: 1.6.0 -> 1.7.0
+Date: Fri, 27 Feb 2026 10:03:22 +0000
+Message-ID: <494345.r3866061713@nixpkgs.nixlore.dev>
+In-Reply-To: <494345@nixpkgs.nixlore.dev>
+References: <494345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494314#issuecomment-3971952129
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494345#pullrequestreview-3866061713
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping to the maintainers of the package as there is no module maintainer : @toastal @mirror230469 @SuperSandro2000
+Approved.
+
+Tested on x86_64-linux
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
