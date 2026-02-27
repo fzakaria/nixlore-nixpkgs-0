@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.20.8 -> 1.20.10
-Date: Fri, 27 Feb 2026 11:02:58 +0000
-Message-ID: <493955.c3972253617@nixpkgs.nixlore.dev>
-In-Reply-To: <493955@nixpkgs.nixlore.dev>
-References: <493955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.5 -> 2.32.6
+Date: Fri, 27 Feb 2026 11:15:07 +0000
+Message-ID: <493995.merged.1772190907@nixpkgs.nixlore.dev>
+In-Reply-To: <493995@nixpkgs.nixlore.dev>
+References: <493995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493955#issuecomment-3972253617
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493995
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ba3dd369bf6a8489fff2125d0ccfe2e156251b13.
