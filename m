@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.langgraph-{checkpoint,-checkpoint-mongodb}: update and fix from python update script
-Date: Fri, 27 Feb 2026 20:05:23 +0000
-Message-ID: <493459.c3974850161@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 20:05:53 +0000
+Message-ID: <493459.c3974852412@nixpkgs.nixlore.dev>
 In-Reply-To: <493459@nixpkgs.nixlore.dev>
 References: <493459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493459#issuecomment-3974850161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493459#issuecomment-3974852412
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,19 +20,23 @@ Command: `nixpkgs-review pr 493459`
 Commit: `4d7e5d825b33c04c5abe399df834d41e12cb8342`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 4 packages failed to build:
 
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python313Packages.torchtune
 - python313Packages.torchtune.dist
 
-  :white_check_mark: 94 packages built:
+  :white_check_mark: 96 packages built:
 
 - langgraph-cli (python313Packages.langgraph-cli)
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
 - mlflow-server
 - mlflow-server.dist
+- open-webui
+- open-webui.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
 - python313Packages.langchain
