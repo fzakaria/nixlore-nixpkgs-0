@@ -1,29 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.systems: rust: Make rustcTargetSpec the primary entrypoint
-Date: Fri, 27 Feb 2026 05:38:04 +0000
-Message-ID: <446668.rc2862621107@nixpkgs.nixlore.dev>
-In-Reply-To: <446668.rc2858717634@nixpkgs.nixlore.dev>
-References: <446668@nixpkgs.nixlore.dev> <446668.rc2858717634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
+Date: Fri, 27 Feb 2026 20:14:18 +0000
+Message-ID: <447043.c3974888678@nixpkgs.nixlore.dev>
+In-Reply-To: <447043@nixpkgs.nixlore.dev>
+References: <447043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446668#discussion_r2862621107
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3974888678
+X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -502,28 +508,28 @@ let
-> [...]
-> +                builtins.toFile (rust.rustcTarget or inferred + ".json") (toJSON rust.platform)
->                else
-> -                final.rust.rustcTarget
-> +                args.rust.rustcTarget or inferred
->              );
->  
-> +          # Do not use rustcTarget. Use rustcTargetSpec or cargoShortTarget.
-> +          # FIXME: Remove all in-tree usages
+Hey @andre4ik3, thanks for your work on this.
 
-and deprecate.
-
-I was gonna make a list of things to deprecate but `grep TODO lib/systems/default.nix` is good enough. And the next step is slapping warnings on everything and fix everything in-tree.
+Can I ask how to use `cockpit-machines`? I added it to `services.cockpit.plugins` and it doesn't appear in the UI. `cockpit-podman` and `cockpit-files` work correctly. I also played with adding `libvirtd`, `virt-manager`, `libvirtd-dbus` to `environment.systemPacakges` but it doesn't seem to help. What am I missing?
