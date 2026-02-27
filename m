@@ -1,19 +1,17 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mindustry:_154.3_=E2=86=92_155.4?=
-Date: Fri, 27 Feb 2026 08:22:38 +0000
-Message-ID: <492374.r3865636567@nixpkgs.nixlore.dev>
-In-Reply-To: <492374@nixpkgs.nixlore.dev>
-References: <492374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: 2025_09_19.623dbf6 -> 2026_01_20.386b5f5
+Date: Fri, 27 Feb 2026 09:45:10 +0000
+Message-ID: <492083.c3971872033@nixpkgs.nixlore.dev>
+In-Reply-To: <492083@nixpkgs.nixlore.dev>
+References: <492083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492374#pullrequestreview-3865636567
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492083#issuecomment-3971872033
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This merge blocks the `nixos-unstable` channel through causing `nixosTests.podman` to hang and time out.  Log e.g. https://hydra.nixos.org/build/322995147/nixlog/96/tail
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: 7karni <7karni@users.noreply.github.com>
+I reproduce the issue locally, bisected and retested the merge commit and its parent.  /cc @NixOS/podman
