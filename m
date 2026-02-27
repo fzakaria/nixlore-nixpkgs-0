@@ -1,52 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.2.1 -> 2.3.0
-Date: Fri, 27 Feb 2026 18:39:53 +0000
-Message-ID: <494888.c3974466041@nixpkgs.nixlore.dev>
-In-Reply-To: <494888@nixpkgs.nixlore.dev>
-References: <494888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.nfd: update to latest, enable strictDeps
+Date: Fri, 27 Feb 2026 18:41:29 +0000
+Message-ID: <494892.merged.1772217689@nixpkgs.nixlore.dev>
+In-Reply-To: <494892@nixpkgs.nixlore.dev>
+References: <494892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494888#issuecomment-3974466041
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494892
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494888`
-Commit: `4485170735e7bb7f46f4272cdad408c525cefcdb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
+Merged into master as 7c10ce1098ed2955f12eba6ad671ed0fd5899ff2.
