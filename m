@@ -1,47 +1,15 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] qemu: add fuse support
-Date: Fri, 27 Feb 2026 13:09:42 +0000
-Message-ID: <494816.patch.006fbf16a6eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] qemu: add fuse support (#494804)
+Date: Fri, 27 Feb 2026 13:09:43 +0000
+Message-ID: <494816.patch.efe6f211e90f@nixpkgs.nixlore.dev>
 In-Reply-To: <494816@nixpkgs.nixlore.dev>
 References: <494816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494816/commits/006fbf16a6eb6e58c28778587b3ce6614af36bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494816/commits/efe6f211e90f46c041769988d88dc4f1f1f1b51b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index eab01e012993..45af6fe007a7 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -88,6 +88,8 @@
-   tpmSupport ? !minimal,
-   uringSupport ? stdenv.hostPlatform.isLinux && !userOnly,
-   liburing,
-+  fuseSupport ? stdenv.hostPlatform.isLinux && !minimal,
-+  fuse3,
-   canokeySupport ? false,
-   canokey-qemu,
-   capstoneSupport ? !minimal,
-@@ -241,6 +243,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals libiscsiSupport [ libiscsi ]
-   ++ lib.optionals smbdSupport [ samba ]
-   ++ lib.optionals uringSupport [ liburing ]
-+  ++ lib.optionals fuseSupport [ fuse3 ]
-   ++ lib.optionals canokeySupport [ canokey-qemu ]
-   ++ lib.optionals capstoneSupport [ capstone ]
-   ++ lib.optionals valgrindSupport [ valgrind-light ];
-@@ -324,6 +327,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional libiscsiSupport "--enable-libiscsi"
-   ++ lib.optional smbdSupport "--smbd=${samba}/bin/smbd"
-   ++ lib.optional uringSupport "--enable-linux-io-uring"
-+  ++ lib.optional fuseSupport "--enable-fuse"
-   ++ lib.optional canokeySupport "--enable-canokey"
-   ++ lib.optional capstoneSupport "--enable-capstone"
-   ++ lib.optional (!pluginsSupport) "--disable-plugins"
+[nixlore: commit efe6f211e90f46c041769988d88dc4f1f1f1b51b is a merge and has no patch of its own.]
