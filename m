@@ -1,19 +1,18 @@
-From: "kim366" <kim366@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.3.1 -> 2.3.2
-Date: Fri, 27 Feb 2026 07:32:45 +0000
-Message-ID: <480799.rc2862968023@nixpkgs.nixlore.dev>
-In-Reply-To: <480799.rc2838135911@nixpkgs.nixlore.dev>
-References: <480799@nixpkgs.nixlore.dev> <480799.rc2838135911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godap: init at 2.12.2
+Date: Fri, 27 Feb 2026 10:12:05 +0000
+Message-ID: <480662.c3971996375@nixpkgs.nixlore.dev>
+In-Reply-To: <480662@nixpkgs.nixlore.dev>
+References: <480662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480799#discussion_r2862968023
-X-GitHub-Login: kim366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480662#issuecomment-3971996375
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+Nice works ! 
+You can add me too as maintainer "mrdev023". I almost made a duplicate pull request.
 
-This patch was hand-written by me because otherwise it didn't build.
-
-I built this on unstable nixpkgs and it seems Orca Slicer's dependency version assumptions didn't match up with my versions
+@kpbaks
