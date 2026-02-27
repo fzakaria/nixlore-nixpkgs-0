@@ -1,30 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: remove `noto-sans` font workaround
-Date: Fri, 27 Feb 2026 15:54:24 +0000
-Message-ID: <494721.rc2865010042@nixpkgs.nixlore.dev>
-In-Reply-To: <494721.patch.b097075bf24c@nixpkgs.nixlore.dev>
-References: <494721@nixpkgs.nixlore.dev> <494721.patch.b097075bf24c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: 18.8.4 -> 18.8.5
+Date: Fri, 27 Feb 2026 15:54:35 +0000
+Message-ID: <494786.r3867700903@nixpkgs.nixlore.dev>
+In-Reply-To: <494786@nixpkgs.nixlore.dev>
+References: <494786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494721#discussion_r2865010042
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494786#pullrequestreview-3867700903
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-> @@ -209,7 +200,12 @@ let
-> [...]
->        noto-fonts-lgc-plus
-> -      (if variant == "fresh" then noto-fonts else (notoSubset [ "Arabic" ]))
-> +      (
-> +        if variant == "fresh" then
-> +          noto-fonts
-> +        else
-> +          (noto-fonts.override { variants = [ "Noto Sans Arabic" ]; })
-> +      )
+Approved.
 
-This seems to be a workaround for some old bug in tests. I've checked that `-still` variant builds fine without the override.
-```suggestion
-      noto-fonts
-```
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
