@@ -1,15 +1,20 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: samba
-Date: Fri, 27 Feb 2026 03:38:49 +0000
-Message-ID: <494532.c3970547072@nixpkgs.nixlore.dev>
-In-Reply-To: <494532@nixpkgs.nixlore.dev>
-References: <494532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: fix VA-API feature flags renamed in Chromium 131+
+Date: Fri, 27 Feb 2026 03:46:59 +0000
+Message-ID: <494386.r3864702517@nixpkgs.nixlore.dev>
+In-Reply-To: <494386@nixpkgs.nixlore.dev>
+References: <494386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494532#issuecomment-3970547072
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494386#pullrequestreview-3864702517
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this.  Does it build on master for you?
+Approved.
+
+This patch looks correct to me. On my system, Brave reports no hardware-accelerated video encoding normally, but does report supporting it with this patch applied.
+Video decoding appears to be supported in all cases on my system.
+
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
