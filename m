@@ -1,18 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_34: init at 34.0
-Date: Fri, 27 Feb 2026 00:15:15 +0000
-Message-ID: <494192.c3969989208@nixpkgs.nixlore.dev>
-In-Reply-To: <494192@nixpkgs.nixlore.dev>
-References: <494192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.3.7 -> 4.4.0
+Date: Fri, 27 Feb 2026 00:15:20 +0000
+Message-ID: <494523.c3969989492@nixpkgs.nixlore.dev>
+In-Reply-To: <494523@nixpkgs.nixlore.dev>
+References: <494523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494192#issuecomment-3969989208
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494523#issuecomment-3969989492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the changelog:
-> CMake: Stop building tests by default
+## `nixpkgs-review` result
 
-May need double checking.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494523 --package singularity.tests`
+Commit: `5f4451d647499797ae0cb3846ffeadfa2954ece7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- singularity.tests.image-hello-cowsay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- singularity.tests.image-hello-cowsay
