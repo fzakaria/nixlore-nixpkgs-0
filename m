@@ -1,21 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "neunenak" <neunenak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/audit-testsuite: init
-Date: Thu, 26 Feb 2026 10:47:39 +0000
-Message-ID: <465550.r3860075574@nixpkgs.nixlore.dev>
-In-Reply-To: <465550@nixpkgs.nixlore.dev>
-References: <465550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diskonaut-ng: init at 0.13.2
+Date: Fri, 27 Feb 2026 11:13:53 +0000
+Message-ID: <465532.rc2863817881@nixpkgs.nixlore.dev>
+In-Reply-To: <465532.rc2654771432@nixpkgs.nixlore.dev>
+References: <465532@nixpkgs.nixlore.dev> <465532.rc2654771432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465550#pullrequestreview-3860075574
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465532#discussion_r2863817881
+X-GitHub-Login: neunenak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/di/diskonaut/package.nix b/pkgs/by-name/di/diskonaut/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "diskonaut";
 
-@LordGrimmauld Sorry for the delay, this looks great, thanks! Because I noticed that it would fail to run after merging I took the liberty to rebase it on master and add a fix for the problem.
-
-If that sounds good to you feel free to merge it yourself, otherwise I can also do that :)
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Adding myself as a maintainer in https://github.com/NixOS/nixpkgs/pull/494691
