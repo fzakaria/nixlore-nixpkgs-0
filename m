@@ -1,19 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.8.4 -> 18.9.1
-Date: Fri, 27 Feb 2026 11:24:47 +0000
-Message-ID: <494006.r3866424896@nixpkgs.nixlore.dev>
-In-Reply-To: <494006@nixpkgs.nixlore.dev>
-References: <494006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.8.4 -> 18.8.5
+Date: Fri, 27 Feb 2026 11:41:46 +0000
+Message-ID: <493951.c3972483036@nixpkgs.nixlore.dev>
+In-Reply-To: <493951@nixpkgs.nixlore.dev>
+References: <493951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494006#pullrequestreview-3866424896
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493951#issuecomment-3972483036
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`gitlab-ee` builds, `nixosTests.gitlab.gitlab` passes. Thank you!
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+self-merging, security.
