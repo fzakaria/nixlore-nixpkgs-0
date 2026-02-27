@@ -1,13 +1,13 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
-Date: Fri, 27 Feb 2026 11:52:10 +0000
-Message-ID: <469294.rc2863968142@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 12:21:15 +0000
+Message-ID: <469294.rc2864083089@nixpkgs.nixlore.dev>
 In-Reply-To: <469294.rc2863945761@nixpkgs.nixlore.dev>
 References: <469294@nixpkgs.nixlore.dev> <469294.rc2863945761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2863968142
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2864083089
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-That branch got force-pushed ~3 days ago seems like.
+Looks like the version from both de47eff276a13c888a02895cc62962fde7507163 and c92de2f264c3a5bb3b56723e636c0a5ac74e6ae8 is fine as they give the same hash.  I'll open a PR and update this.
