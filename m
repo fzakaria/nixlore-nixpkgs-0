@@ -1,15 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmctl: 2.4.0 -> 2.4.1
-Date: Fri, 27 Feb 2026 19:19:02 +0000
-Message-ID: <494433.merged.1772219942@nixpkgs.nixlore.dev>
-In-Reply-To: <494433@nixpkgs.nixlore.dev>
-References: <494433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
+Date: Fri, 27 Feb 2026 19:27:43 +0000
+Message-ID: <494180.c3974686669@nixpkgs.nixlore.dev>
+In-Reply-To: <494180@nixpkgs.nixlore.dev>
+References: <494180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494433
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#issuecomment-3974686669
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de3237fd1ea24ee7a7558d27d9e1e968349e9277.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494180`
+Commit: `9cdde33470fc4bf3cb9524a8c0a30e4fc208a629`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- freecad
+- py3dtiles (python313Packages.py3dtiles)
+- py3dtiles.dist (python313Packages.py3dtiles.dist)
+- python313Packages.ifcopenshell
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.ifcopenshell
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
+- python314Packages.py3dtiles
+- python314Packages.py3dtiles.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- freecad
+- py3dtiles (python313Packages.py3dtiles)
+- py3dtiles.dist (python313Packages.py3dtiles.dist)
+- python313Packages.ifcopenshell
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.ifcopenshell
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
+- python314Packages.py3dtiles
+- python314Packages.py3dtiles.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+- python314Packages.mathutils
+- python314Packages.mathutils.dist
