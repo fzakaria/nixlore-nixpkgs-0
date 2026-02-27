@@ -1,42 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaput-cli: 2.5.0 -> 2.6.0
-Date: Fri, 27 Feb 2026 09:50:58 +0000
-Message-ID: <494662.patch.39a5ef7a7c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <494662@nixpkgs.nixlore.dev>
-References: <494662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: add nixos test
+Date: Fri, 27 Feb 2026 09:51:18 +0000
+Message-ID: <494608.c3971899588@nixpkgs.nixlore.dev>
+In-Reply-To: <494608@nixpkgs.nixlore.dev>
+References: <494608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494662/commits/39a5ef7a7c7e151368ad43cb3fe2540bd686319d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494608#issuecomment-3971899588
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaput-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kaput-cli/package.nix b/pkgs/by-name/ka/kaput-cli/package.nix
-index 1fc0631f9f87..c16fc227e243 100644
---- a/pkgs/by-name/ka/kaput-cli/package.nix
-+++ b/pkgs/by-name/ka/kaput-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kaput-cli";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "davidchalifoux";
-     repo = "kaput-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sy8k9L9rmiRFzvhLc+hYl9OqmmP8INLxMNRjAx7/V8g=";
-+    hash = "sha256-N+vdK9DpooPEtXVUNZtmbdjVSpN5ddYggb4FsrvyCwU=";
-   };
- 
--  cargoHash = "sha256-yb56rrPlTuc7O4fF9NPNB2djCfq3fLu2hD4gUjRHvqM=";
-+  cargoHash = "sha256-bz7K3eWv9i50k5nXBb9k8IZ+xPIz4PSomp6K2LDSH78=";
- 
-   env = {
-     OPENSSL_NO_VENDOR = 1;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494608 --package repath-studio --package repath-studio.passthru.tests`
+Commit: [`093d78df58f5cae2df05c07df17d3acfd3a48e05`](https://github.com/NixOS/nixpkgs/commit/093d78df58f5cae2df05c07df17d3acfd3a48e05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/093d78df58f5cae2df05c07df17d3acfd3a48e05..pull/494608/head))
+Merge: [`86e81a1f3d52cd5d8f37fc1df7b7d581aaacb03e`](https://github.com/NixOS/nixpkgs/commit/86e81a1f3d52cd5d8f37fc1df7b7d581aaacb03e)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/22480931238
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- repath-studio
+- repath-studio.passthru.tests.repath-studio
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- repath-studio.passthru.tests.repath-studio
+
+  :white_check_mark: 1 package built:
+
+- repath-studio
+
+---
+
+Error logs: `aarch64-linux`
+
+repath-studio.passthru.tests.repath-studio
+<pre>machine: (finished: must succeed: sleep 2, in 3.01 seconds)
+machine: sending keys &#x27;/tmp/saved.rps\n&#x27;
+machine: (finished: sending keys &#x27;/tmp/saved.rps\n&#x27;, in 0.15 seconds)
+machine: must succeed: sleep 2
+machine: (finished: must succeed: sleep 2, in 3.13 seconds)
+machine: must succeed: cat /tmp/saved.rps
+machine # cat: /tmp/saved.rps: No such file or directory
+machine: output:
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 16, in &lt;module&gt;
+!!!     print(machine.succeed(&quot;cat /tmp/saved.rps&quot;))
+!!!
+!!! RequestedAssertionFailed: command `cat /tmp/saved.rps` failed (exit code 1)
+cleanup
+kill machine (pid 9)
+qemu-system-aarch64: terminating on signal 15 from pid 6 (/nix/store/jbxc3f1gbnnx5wwhby9z56w95k44n0sw-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill vlan (pid 7)
+(finished: cleanup, in 0.00 seconds)
+vde_switch: Caught signal 15, cleaning up and exiting</pre>
