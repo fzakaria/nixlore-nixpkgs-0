@@ -1,15 +1,16 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torch-mlir: init at unstable-2026-02-12
-Date: Fri, 27 Feb 2026 12:46:30 +0000
-Message-ID: <490242.c3972784314@nixpkgs.nixlore.dev>
-In-Reply-To: <490242@nixpkgs.nixlore.dev>
-References: <490242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.15.1 -> 0.16.0
+Date: Fri, 27 Feb 2026 17:31:51 +0000
+Message-ID: <490175.c3974166393@nixpkgs.nixlore.dev>
+In-Reply-To: <490175@nixpkgs.nixlore.dev>
+References: <490175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490242#issuecomment-3972784314
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490175#issuecomment-3974166393
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not happy with the for loop in the `installPhase`, but that works. Could you review again please? @qweered
+Turns out, upstream force-pushed the `v0.16.0` tag to (maybe among other things) reverting their `torch==2.10.0`dependency constraint and rolling back to `0.9.1`:
+https://github.com/vllm-project/vllm/commit/c86cdcbcd2d49c4d4cd38339315bacb1d8b2a1c0
