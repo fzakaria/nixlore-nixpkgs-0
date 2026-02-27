@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] GNOME updates 2026-01-24
-Date: Fri, 27 Feb 2026 11:32:59 +0000
-Message-ID: <488388.c3972445970@nixpkgs.nixlore.dev>
-In-Reply-To: <488388@nixpkgs.nixlore.dev>
-References: <488388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flet: mark broken
+Date: Fri, 27 Feb 2026 21:38:04 +0000
+Message-ID: <488170.merged.1772228284@nixpkgs.nixlore.dev>
+In-Reply-To: <488170@nixpkgs.nixlore.dev>
+References: <488170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488388#issuecomment-3972445970
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488170
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6476
+Merged into master as 2c8db484a90c7e90d4423928d6518e11ca34510a.
