@@ -1,21 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages: remove unneeded build inputs hack
-Date: Fri, 27 Feb 2026 14:25:05 +0000
-Message-ID: <494598.r3867215210@nixpkgs.nixlore.dev>
-In-Reply-To: <494598@nixpkgs.nixlore.dev>
-References: <494598@nixpkgs.nixlore.dev>
+Subject: Re: Udisks: missing authorization check allows unprivileged users to restore luks headers via udisks d-bus api
+Date: Fri, 27 Feb 2026 14:25:09 +0000
+Message-ID: <494729.c3973232638@nixpkgs.nixlore.dev>
+In-Reply-To: <494729@nixpkgs.nixlore.dev>
+References: <494729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494598#pullrequestreview-3867215210
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494729#issuecomment-3973232638
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks like a small but quite nice improvement. 
-
-I approved but the failed builds need commenting on (e.g preexisting failures or ?).
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Patched on master by #494134 with udisks version 2.11.1
