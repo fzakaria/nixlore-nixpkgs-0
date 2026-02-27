@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] asdf-vm: 0.15.0 -> 0.18.0
-Date: Sun, 25 Jan 2026 14:12:22 +0000
-Message-ID: <425919.closed.1769350342@nixpkgs.nixlore.dev>
-In-Reply-To: <425919@nixpkgs.nixlore.dev>
-References: <425919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldap-bootstrap: init 0.6.2, lldap: add ensure options
+Date: Fri, 27 Feb 2026 22:33:26 +0000
+Message-ID: <425923.c3975543954@nixpkgs.nixlore.dev>
+In-Reply-To: <425923@nixpkgs.nixlore.dev>
+References: <425923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425919
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923#issuecomment-3975543954
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm going to close this for now. We can always re-open it later.
