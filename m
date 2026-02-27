@@ -1,45 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: fix linker error and boost compatibility
-Date: Fri, 27 Feb 2026 20:10:33 +0000
-Message-ID: <494794.c3974874851@nixpkgs.nixlore.dev>
-In-Reply-To: <494794@nixpkgs.nixlore.dev>
-References: <494794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix build with llvm 22 for several packages
+Date: Fri, 27 Feb 2026 20:10:42 +0000
+Message-ID: <494634.r3868864965@nixpkgs.nixlore.dev>
+In-Reply-To: <494634@nixpkgs.nixlore.dev>
+References: <494634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494794#issuecomment-3974874851
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494634#pullrequestreview-3868864965
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494794`
-Commit: `b245660c21d25db404de847f10f2d9e198e34149`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- openroad
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- openroad
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- openroad
+The PR's base branch is set to `master`, but 442 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 636f6c715ffe5728e8927c8f4343033108d7f3ff 27261e6783c93d7832a6c683645550254a1dabe7
+  git push --force-with-lease
+  ```
