@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: 4.8.0 -> 4.9.0
-Date: Thu, 26 Feb 2026 23:54:34 +0000
-Message-ID: <493576.c3969920908@nixpkgs.nixlore.dev>
-In-Reply-To: <493576@nixpkgs.nixlore.dev>
-References: <493576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-newsfeed: make it work with sphinx 9.1
+Date: Fri, 27 Feb 2026 00:02:03 +0000
+Message-ID: <493590.r3864196745@nixpkgs.nixlore.dev>
+In-Reply-To: <493590@nixpkgs.nixlore.dev>
+References: <493590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493576#issuecomment-3969920908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493590#pullrequestreview-3864196745
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/494520
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
