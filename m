@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "chmouel" <chmouel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frigate: set LIBAVFORMAT_VERSION_MAJOR
-Date: Fri, 27 Feb 2026 01:36:48 +0000
-Message-ID: <492023.rc2862081279@nixpkgs.nixlore.dev>
-In-Reply-To: <492023.rc2860337688@nixpkgs.nixlore.dev>
-References: <492023@nixpkgs.nixlore.dev> <492023.rc2860337688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyworktree: 1.28.0 -> 1.38.1
+Date: Fri, 27 Feb 2026 07:49:44 +0000
+Message-ID: <491646.c3971372280@nixpkgs.nixlore.dev>
+In-Reply-To: <491646@nixpkgs.nixlore.dev>
+References: <491646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492023#discussion_r2862081279
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491646#issuecomment-3971372280
+X-GitHub-Login: chmouel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -699,6 +699,15 @@ in
->        environment = {
->          CONFIG_FILE = "/run/frigate/frigate.yml";
->          HOME = "/var/lib/frigate";
-> +        # Extract libavformat version in the same way Docker scripts in frigate directory do. This
-> +        # environment variable changes the flags given to `ffmpeg` improving compatibility.
-> +        LIBAVFORMAT_VERSION_MAJOR = lib.strings.trim (
-> +          builtins.readFile (
-
-https://github.com/NixOS/nixpkgs/pull/494548
+1.39.1 is better 🙃
