@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate 0.17.0-beta2
-Date: Thu, 26 Feb 2026 15:36:34 +0000
-Message-ID: <483174.c3967404706@nixpkgs.nixlore.dev>
-In-Reply-To: <483174@nixpkgs.nixlore.dev>
-References: <483174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: fix unneccessary reloads
+Date: Fri, 27 Feb 2026 04:54:48 +0000
+Message-ID: <483139.r3864871156@nixpkgs.nixlore.dev>
+In-Reply-To: <483139@nixpkgs.nixlore.dev>
+References: <483139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483174#issuecomment-3967404706
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483139#pullrequestreview-3864871156
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/494409
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
