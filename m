@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 145.0.3800.70 -> 145.0.3800.82
-Date: Fri, 27 Feb 2026 11:34:02 +0000
-Message-ID: <494528.c3972451414@nixpkgs.nixlore.dev>
-In-Reply-To: <494528@nixpkgs.nixlore.dev>
-References: <494528@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Haven
+Date: Fri, 27 Feb 2026 11:34:53 +0000
+Message-ID: <494493.c3972455278@nixpkgs.nixlore.dev>
+In-Reply-To: <494493@nixpkgs.nixlore.dev>
+References: <494493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494528#issuecomment-3972451414
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494493#issuecomment-3972455278
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #494707
+Upstream PR was merged. Will be fixed once https://github.com/NixOS/nixpkgs/pull/494695 is merged.
