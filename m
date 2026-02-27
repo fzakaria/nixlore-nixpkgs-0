@@ -1,17 +1,27 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.earlybird:_1.3.4_=E2=86=92_1.3.5?=
-Date: Fri, 27 Feb 2026 12:40:49 +0000
-Message-ID: <494492.r3866747612@nixpkgs.nixlore.dev>
-In-Reply-To: <494492@nixpkgs.nixlore.dev>
-References: <494492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: 0.50.2 -> 0.51.0
+Date: Fri, 27 Feb 2026 12:45:53 +0000
+Message-ID: <494530.c3972781027@nixpkgs.nixlore.dev>
+In-Reply-To: <494530@nixpkgs.nixlore.dev>
+References: <494530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494492#pullrequestreview-3866747612
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494530#issuecomment-3972781027
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: redianthus <redianthus@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494530`
+Commit: `7fb16ae3de395ccffa09a532dc4f40a80bd523fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-public-api
