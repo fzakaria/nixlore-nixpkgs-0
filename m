@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "albertilagan" <albertilagan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/57] Merge master into staging-nixos
-Date: Fri, 27 Feb 2026 00:19:27 +0000
-Message-ID: <494525.patch.34d23326178e@nixpkgs.nixlore.dev>
-In-Reply-To: <494525@nixpkgs.nixlore.dev>
-References: <494525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.7 -> 0.17.9
+Date: Fri, 27 Feb 2026 00:19:28 +0000
+Message-ID: <494509.r3864236423@nixpkgs.nixlore.dev>
+In-Reply-To: <494509@nixpkgs.nixlore.dev>
+References: <494509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494525/commits/34d23326178ead38a973a8a28ef3dad9379f0194
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494509#pullrequestreview-3864236423
+X-GitHub-Login: albertilagan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 34d23326178ead38a973a8a28ef3dad9379f0194 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: albertilagan <albertilagan@users.noreply.github.com>
