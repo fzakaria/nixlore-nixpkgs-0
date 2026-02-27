@@ -1,15 +1,28 @@
-From: "James-1701" <James-1701@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Fri, 27 Feb 2026 15:59:06 +0000
-Message-ID: <494583.c3973717068@nixpkgs.nixlore.dev>
-In-Reply-To: <494583@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.22.0 -> 3.23.0
+Date: Fri, 27 Feb 2026 15:59:08 +0000
+Message-ID: <494802.c3973717235@nixpkgs.nixlore.dev>
+In-Reply-To: <494802@nixpkgs.nixlore.dev>
+References: <494802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-3973717068
-X-GitHub-Login: James-1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494802#issuecomment-3973717235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking at my branch and explaining the issues! While I've been using Nix and NixOS for a while, I'm just now getting started with contributing, so feedback like this is very helpful and appreciated. When I started working on this your PR wasn't up yet, so I figured I'd get something passing tests out there to help move things forward, so when I finished my branch and saw yours I figured I'd just leave a comment hoping it might help a bit. Good luck with the refactor, hope it gets merged soon!
+@DeimElias wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: DeimElias is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DeimElias is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
