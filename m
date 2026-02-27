@@ -1,21 +1,21 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ImageMagick: Converting multi-layer nested MVG to SVG can cause DoS
-Date: Fri, 27 Feb 2026 20:12:14 +0000
-Message-ID: <494939@nixpkgs.nixlore.dev>
+Subject: ImageMagick: Invalid MSL <map> can result in a use after free
+Date: Fri, 27 Feb 2026 20:12:15 +0000
+Message-ID: <494940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494940
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-24484](https://nvd.nist.gov/vuln/detail/CVE-2026-24484)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0457)
+- [CVE-2026-26983](https://nvd.nist.gov/vuln/detail/CVE-2026-26983)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0458)
 
 ## Description
 
-ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-15 and 6.9.13-40, Magick fails to check for multi-layer nested mvg conversions to svg, leading to DoS. Versions 7.1.2-15 and 6.9.13-40 contain a patch.
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-15 and 6.9.13-40, the MSL interpreter crashes when processing a invalid `<map>` element that causes it to use an image after it has been freed. Versions 7.1.2-15 and 6.9.13-40 contain a patch.
 
 CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
 - CVSS version: 3.1
@@ -37,4 +37,4 @@ Affected packages
 - `imagemagick6_light` (6.9.13-38@nixos-25.11, 6.9.13-38@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494939
+GitHub: https://github.com/NixOS/nixpkgs/issues/494940
