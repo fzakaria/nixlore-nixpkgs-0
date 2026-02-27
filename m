@@ -1,42 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetExec vulnerable to arbitrary file write via path traversal in spider_plus module
-Date: Fri, 27 Feb 2026 11:42:00 +0000
-Message-ID: <494755@nixpkgs.nixlore.dev>
+Subject: Vitess users with backup storage access can gain unauthorized access to production deployment environments
+Date: Fri, 27 Feb 2026 11:42:01 +0000
+Message-ID: <494756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494756
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27884](https://nvd.nist.gov/vuln/detail/CVE-2026-27884)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0413)
-- affected package maintainers: cc @vncsb
+- [CVE-2026-27965](https://nvd.nist.gov/vuln/detail/CVE-2026-27965)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0414)
+- affected package maintainers: cc @urandom2
 
 ## Description
 
-NetExec is a network execution tool. Prior to version 1.5.1, the module spider_plus improperly creates the output file and folder path when saving files from SMB shares. It does not take into account that it is possible for Linux SMB shares to have path traversal characters such as `../` in them. An attacker can craft a filename in an SMB share that includes these characters, which when spider_plus crawls and downloads, can write or overwrite arbitrary files. The issue is patched in v1.5.1. As a workaround, do not run spider_plus with DOWNLOAD=true against targets.
-
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+Vitess is a database clustering system for horizontal scaling of MySQL. Prior to versions 23.0.3 and 22.0.4, anyone with read/write access to the backup storage location (e.g. an S3 bucket) can manipulate backup manifest files so that arbitrary code is later executed when that backup is restored. This can be used to provide that attacker with unintended/unauthorized access to the production deployment environment — allowing them to access information available in that environment as well as run any additional arbitrary commands there. Versions 23.0.3 and 22.0.4 contain a patch. Some workarounds are available. Those who intended to use an external decompressor then can always specify that decompressor command in the `--external-decompressor` flag value for `vttablet` and `vtbackup`. That then overrides any value specified in the manifest file. Those who did not intend to use an external decompressor, nor an internal one, can specify a value such as `cat` or `tee` in the `--external-decompressor` flag value for `vttablet` and `vtbackup` to ensure that a harmless command is always used.
 
 Affected packages
-- `netexec` (1.4.0@nixos-25.11, 1.5.0@nixos-unstable)
+- `vitess` (22.0.1@nixos-25.11, 23.0.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/Pennyw0rth/NetExec/security/advisories/GHSA-fccr-6qm2-7h27
-Upstream patch: https://github.com/Pennyw0rth/NetExec/commit/7d027f2774d0520b322d60f9c99b9ab3edb4035e
+Upstream advisory: https://github.com/vitessio/vitess/security/advisories/GHSA-8g8j-r87h-p36x
+Upstream patch: https://github.com/vitessio/vitess/commit/4c0173293907af9cb942a6683c465c3f1e9fdb5c
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494755
+GitHub: https://github.com/NixOS/nixpkgs/issues/494756
