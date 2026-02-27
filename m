@@ -1,27 +1,19 @@
-From: "LilaHummel" <LilaHummel@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flac2mp3: init at 1.0.1
-Date: Fri, 27 Feb 2026 23:53:47 +0000
-Message-ID: <494902.rc2866671884@nixpkgs.nixlore.dev>
-In-Reply-To: <494902.rc2865859762@nixpkgs.nixlore.dev>
-References: <494902@nixpkgs.nixlore.dev> <494902.rc2865859762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premake5: Apply patch to fix filtering with alias values
+Date: Fri, 27 Feb 2026 23:55:13 +0000
+Message-ID: <494797.r3869601361@nixpkgs.nixlore.dev>
+In-Reply-To: <494797@nixpkgs.nixlore.dev>
+References: <494797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902#discussion_r2866671884
-X-GitHub-Login: LilaHummel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494797#pullrequestreview-3869601361
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flac2mp3/package.nix b/pkgs/by-name/fl/flac2mp3/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  makeWrapper,
-> +  perl,
-> +  perlPackages,
-> +  flac,
-> +  lame,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Approved.
 
-I think you meant finalAttrs? I did that now.
+Tested that `edopro` builds on `aarch64-linux` with this patch
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
