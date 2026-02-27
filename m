@@ -1,17 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.4
-Date: Thu, 26 Feb 2026 16:36:54 +0000
-Message-ID: <490694.c3967769080@nixpkgs.nixlore.dev>
-In-Reply-To: <490694@nixpkgs.nixlore.dev>
-References: <490694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: build KosmicKrisp on Darwin
+Date: Fri, 27 Feb 2026 04:47:20 +0000
+Message-ID: <490558.r3864851354@nixpkgs.nixlore.dev>
+In-Reply-To: <490558@nixpkgs.nixlore.dev>
+References: <490558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490694#issuecomment-3967769080
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490558#pullrequestreview-3864851354
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like they patched the security issues in 2025.10.4 too https://docs.goauthentik.io/releases/2025.10#fixed-in-2025104
+Approved.
 
-We can probably bump 25.11 to that
+Reviewed-by: theoparis <theoparis@users.noreply.github.com>
