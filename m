@@ -1,72 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.29.2 -> 0.30.0
-Date: Fri, 27 Feb 2026 17:13:36 +0000
-Message-ID: <494194.c3974080149@nixpkgs.nixlore.dev>
-In-Reply-To: <494194@nixpkgs.nixlore.dev>
-References: <494194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.instructor: 1.14.4 -> 1.14.5
+Date: Fri, 27 Feb 2026 17:30:37 +0000
+Message-ID: <494122.rc2865418501@nixpkgs.nixlore.dev>
+In-Reply-To: <494122.rc2856373364@nixpkgs.nixlore.dev>
+References: <494122@nixpkgs.nixlore.dev> <494122.rc2856373364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494194#issuecomment-3974080149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494122#discussion_r2865418501
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
+> @@ -35,28 +35,47 @@
+> [...]
+> -    tag = version;
+> -    hash = "sha256-MQx1FOh2bwbkDbvR6aP5z071xwbGT8bxK9OjhskdVyI=";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-bhpmR8sGDTjHw9JBa5oz4vHEF3gJT/fvvoCvPfYkJEQ=";
+>    };
+>  
+> -  sourceRoot = "${src.name}/lib/crewai";
+> +  postPatch = ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494194`
-Commit: `f196c8113fea6673d0a09035a9c3d00031e85b31`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
+Unfortunately a patch would not work as the file is in a parent directory of `sourceRoot`.
