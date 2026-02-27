@@ -1,19 +1,27 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: move env variable into env, use finalAttrs
-Date: Fri, 27 Feb 2026 10:48:01 +0000
-Message-ID: <491917.r3866257646@nixpkgs.nixlore.dev>
-In-Reply-To: <491917@nixpkgs.nixlore.dev>
-References: <491917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: fix for Darwin
+Date: Fri, 27 Feb 2026 12:37:07 +0000
+Message-ID: <491927.rc2864143823@nixpkgs.nixlore.dev>
+In-Reply-To: <491927.rc2860889673@nixpkgs.nixlore.dev>
+References: <491927@nixpkgs.nixlore.dev> <491927.rc2860889673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491917#pullrequestreview-3866257646
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491927#discussion_r2864143823
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -24,6 +24,19 @@ stdenv.mkDerivation {
+> [...]
+> +    # string literal with '/' so that any absolute path (e.g. /nix/store/...)
+> +    # passes the startsWith check. This works across obfuscated versions because
+> +    # the literal string '/Applications' is stable even when variable names change.
+> +    local indexJs="$out/Applications/LM Studio.app/Contents/Resources/app/.webpack/main/index.js"
+> +    substituteInPlace "$indexJs" --replace-quiet "'/Applications'" "'/'"
+> +
+> +    # Re-sign the app bundle after patching, otherwise macOS reports it as damaged
+> +    /usr/bin/codesign --force --deep --sign - "$out/Applications/LM Studio.app"
 
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Change applied, thanks for the tip.
