@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.lldbPlugins.llef: 2.2.2 -> 2.2.3
-Date: Fri, 27 Feb 2026 15:43:10 +0000
-Message-ID: <494846.patch.c4500bedb9cf@nixpkgs.nixlore.dev>
-In-Reply-To: <494846@nixpkgs.nixlore.dev>
-References: <494846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junie: init at 888.26
+Date: Fri, 27 Feb 2026 15:45:06 +0000
+Message-ID: <494818.c3973649032@nixpkgs.nixlore.dev>
+In-Reply-To: <494818@nixpkgs.nixlore.dev>
+References: <494818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494846/commits/c4500bedb9cfbffb904bc439d806bef9118999c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494818#issuecomment-3973649032
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-index b6a77af56b4e..c94d4151d231 100644
---- a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llef";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "foundryzero";
-     repo = "llef";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-w1Chaq/rGv1amvpJqiyKFxK0dQdsyplgFmBKj/Xmtqg=";
-+    hash = "sha256-dTNp6rmiKTg7STpgFkeB2Jcz5V16SA7cIcql9TUiS5w=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 494818`
+Commit: [`094786da60a319673771564169d9292ceb7271e8`](https://github.com/NixOS/nixpkgs/commit/094786da60a319673771564169d9292ceb7271e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/094786da60a319673771564169d9292ceb7271e8..pull/494818/head))
+Merge: [`459f317fce7f737b5c35283ae9bd7b3e8941ebfd`](https://github.com/NixOS/nixpkgs/commit/459f317fce7f737b5c35283ae9bd7b3e8941ebfd)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/22492769485
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- junie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- junie
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- junie
+
+---
+
+Error logs: `aarch64-darwin`
+
+junie
+<pre>Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+checking for references to /nix/build/nix-6683-2970470848/ in /nix/store/bzj4s4670jf9z85aafa3vqrr7wmvjjvm-junie-888.26...
+patching script interpreter paths in /nix/store/bzj4s4670jf9z85aafa3vqrr7wmvjjvm-junie-888.26
+stripping (with command strip and flags -S) in  /nix/store/bzj4s4670jf9z85aafa3vqrr7wmvjjvm-junie-888.26/bin /nix/store/bzj4s4670jf9z85aafa3vqrr7wmvjjvm-junie-888.26/Applications
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Did not find version 888.26 in the output of the command /nix/store/bzj4s4670jf9z85aafa3vqrr7wmvjjvm-junie-888.26/bin/junie --version
+Exception in thread &quot;main&quot; java.nio.file.FileSystemException: /var/empty/.junie: Operation not permitted
+	at java.base/sun.nio.fs.UnixException.translateToIOException(Unknown Source)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(Unknown Source)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(Unknown Source)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.createDirectory(Unknown Source)
+	at java.base/java.nio.file.Files.createDirectory(Unknown Source)
+	at java.base/java.nio.file.Files.createAndCheckIsDirectory(Unknown Source)
+	at java.base/java.nio.file.Files.createDirectories(Unknown Source)
+	at com.intellij.ml.llm.matterhorn.ej.app.cli.standalone.MainKt.initLogbackAndJunieHome(Main.kt:111)
+	at com.intellij.ml.llm.matterhorn.ej.app.cli.standalone.MainKt.main(Main.kt:40)
+Failed to launch JVM</pre>
