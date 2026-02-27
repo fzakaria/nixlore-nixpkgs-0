@@ -1,41 +1,134 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fwupd: only enable HSI on x86
-Date: Fri, 27 Feb 2026 22:00:48 +0000
-Message-ID: <494991.patch.8a8dd3e060fb@nixpkgs.nixlore.dev>
-In-Reply-To: <494991@nixpkgs.nixlore.dev>
-References: <494991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] erlang_28: 28.3.2 -> 28.3.3
+Date: Fri, 27 Feb 2026 22:00:49 +0000
+Message-ID: <494931.c3975321845@nixpkgs.nixlore.dev>
+In-Reply-To: <494931@nixpkgs.nixlore.dev>
+References: <494931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494991/commits/8a8dd3e060fb5104bc3934a27f5d31074a6479ce
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494931#issuecomment-3975321845
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream auto-disables the `hsi` meson feature on non-x86 hosts, but
-nixpkgs' meson setup hook passes `-Dauto_features=enabled` which
-overrides that and force-enables it everywhere. With HSI compiled in,
-`fwupdtool security` succeeds on aarch64 while the installed test
-script expects it to fail on non-x86, so `fwupdtool.test` has been
-broken on Hydra/aarch64-linux since fwupd 2.0.17.
+## `nixpkgs-review` result
 
-Explicitly mirror upstream's auto behaviour so the installed tests
-match their expectations again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494931 --additional-package mobilizon.tests --additional-package couchdb.tests --additional-package pleroma.tests --additional-package ejabberd.tests --additional-package rabbitmq-server.tests --skip-package mercury --skip-package notmuch-bower`
+Commit: `ff404e8d4e110a9ad265b803e656e6299cb7f2e4`
+
 ---
- pkgs/by-name/fw/fwupd/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index bce7dd41db25..5c08854d67ab 100644
---- a/pkgs/by-name/fw/fwupd/package.nix
-+++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -263,6 +263,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonOption "sysconfdir_install" "${placeholder "out"}/etc")
-     (lib.mesonOption "efi_os_dir" "nixos")
-     (lib.mesonEnable "plugin_modem_manager" true)
-+    # HSI is auto-disabled on non-x86 upstream; auto_features=enabled overrides
-+    # that, breaking the fwupdtool installed test which expects rc=1 on non-x86.
-+    (lib.mesonEnable "hsi" isx86)
-     (lib.mesonBool "vendor_metadata" true)
-     (lib.mesonBool "plugin_uefi_capsule_splash" false)
-     # TODO: what should this be?
+  :fast_forward: 1 package marked as broken and skipped:
+
+- couchdb.tests
+
+  :white_check_mark: 47 packages built:
+
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- cl
+- couchdb3
+- ejabberd
+- ejabberd.tests.ejabberd
+- gleam
+- lexical
+- mix2nix
+- mobilizon.tests.mobilizon
+- next-ls
+- pinchflat
+- pleroma.tests.pleroma
+- protoc-gen-elixir
+- rabbitmq-server.tests.vm-test
+- sonic-pi
+- tsung
+- wings
+- yaws
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- couchdb.tests
+
+  :white_check_mark: 47 packages built:
+
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- cl
+- couchdb3
+- ejabberd
+- ejabberd.tests.ejabberd
+- gleam
+- lexical
+- mix2nix
+- mobilizon.tests.mobilizon
+- next-ls
+- pinchflat
+- pleroma.tests.pleroma
+- protoc-gen-elixir
+- rabbitmq-server.tests.vm-test
+- sonic-pi
+- tsung
+- wings
+- yaws
