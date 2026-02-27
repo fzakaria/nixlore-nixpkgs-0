@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] forgejo-runner: 12.7.0 -> 12.7.1
-Date: Fri, 27 Feb 2026 20:01:56 +0000
-Message-ID: <494856.merged.1772222516@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 20:02:32 +0000
+Message-ID: <494856.c3974837710@nixpkgs.nixlore.dev>
 In-Reply-To: <494856@nixpkgs.nixlore.dev>
 References: <494856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494856
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494856#issuecomment-3974837710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdc696ade75d9ab9517af3d72cf4d8ee2ddfac32.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-494856-to-release-25.11 origin/release-25.11
+cd .worktree/backport-494856-to-release-25.11
+git switch --create backport-494856-to-release-25.11
+git cherry-pick -x a7abbfe9548c99af69e664565eb759b7e7978440
+```
