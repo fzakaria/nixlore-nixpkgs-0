@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-containerregistry: 0.20.7 -> 0.21.1
-Date: Fri, 27 Feb 2026 12:48:05 +0000
-Message-ID: <494809.patch.f4e8ad8717e7@nixpkgs.nixlore.dev>
-In-Reply-To: <494809@nixpkgs.nixlore.dev>
-References: <494809@nixpkgs.nixlore.dev>
+Subject: Apache Airflow: SSTI to Code Execution in Airflow through Shared DB Information
+Date: Fri, 27 Feb 2026 12:49:10 +0000
+Message-ID: <494810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494809/commits/f4e8ad8717e7e072f58f22d5eb85ec1cf61457b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494810
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-containerregistry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2024-56373](https://nvd.nist.gov/vuln/detail/CVE-2024-56373)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0446)
+- affected package maintainers: cc @bhipple, @gbpdt, @ingenieroariel
 
-diff --git a/pkgs/by-name/go/go-containerregistry/package.nix b/pkgs/by-name/go/go-containerregistry/package.nix
-index 9c014efc7155..b77a9ffe5996 100644
---- a/pkgs/by-name/go/go-containerregistry/package.nix
-+++ b/pkgs/by-name/go/go-containerregistry/package.nix
-@@ -15,13 +15,13 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "go-containerregistry";
--  version = "0.20.7";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "go-containerregistry";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-UDLKdeQ2Nxf5MCruN4IYNGL0xOp8Em2d+wmXX+R9ow4=";
-+    sha256 = "sha256-VJtSiTt9nJOzhkwUsKoXPL7q+pCjSw+3VgVAhj/2ftg=";
-   };
-   vendorHash = null;
- 
+## Description
+
+DAG Author (who already has quite a lot of permissions) could manipulate database of Airflow 2 in the way to execute arbitrary code in the web-server context, which they should normally not be able to do, leading to potentially remote code execution in the context of web-server (server-side) as a result of a user viewing historical task information.
+
+The functionality responsible for that (log template history) has been disabled by default in 2.11.1 and users should upgrade to Airflow 3 if they want to continue to use log template history. They can also manually modify historical log file names if they want to see historical logs that were generated before the last log template change.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `apache-airflow` (2.7.3@nixos-25.11, 3.1.6@nixos-unstable)
+
+## Additional comment
+```
+Upstream announcement: https://lists.apache.org/thread/2vrmrhcht6g7cp5yjxpnrk2wtrncm6cy
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/494810
