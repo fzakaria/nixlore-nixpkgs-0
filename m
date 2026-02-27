@@ -1,15 +1,15 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
-Date: Thu, 26 Feb 2026 23:42:47 +0000
-Message-ID: <476518.closed.1772149367@nixpkgs.nixlore.dev>
-In-Reply-To: <476518@nixpkgs.nixlore.dev>
-References: <476518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] various: move qt6 applications to by-name (easy cases)
+Date: Fri, 27 Feb 2026 18:04:04 +0000
+Message-ID: <476463.c3974301429@nixpkgs.nixlore.dev>
+In-Reply-To: <476463@nixpkgs.nixlore.dev>
+References: <476463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463#issuecomment-3974301429
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Beware that jumping straight to warnAlias blocks trivial backporting to the stable branch. Please use non-warning aliases first, then add the warning later/in a separate PR. Related: https://github.com/nixos/nixpkgs/issues/493853
