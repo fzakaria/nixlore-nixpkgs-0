@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 2.4.0 -> 2.4.1
-Date: Fri, 27 Feb 2026 11:47:53 +0000
-Message-ID: <494652.r3866521812@nixpkgs.nixlore.dev>
-In-Reply-To: <494652@nixpkgs.nixlore.dev>
-References: <494652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitsnpicas: 2.1.1 -> 2.2
+Date: Fri, 27 Feb 2026 11:48:01 +0000
+Message-ID: <494675.c3972507934@nixpkgs.nixlore.dev>
+In-Reply-To: <494675@nixpkgs.nixlore.dev>
+References: <494675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494652#pullrequestreview-3866521812
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494675#issuecomment-3972507934
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
