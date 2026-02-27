@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic: 0.10.3 -> 0.11.0
-Date: Fri, 27 Feb 2026 01:34:56 +0000
-Message-ID: <492665.merged.1772156096@nixpkgs.nixlore.dev>
-In-Reply-To: <492665@nixpkgs.nixlore.dev>
-References: <492665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossmacro{,-daemon}, nixos/crossmacro: sync 0.9.7 packaging and canonical polkit IDs
+Date: Fri, 27 Feb 2026 02:10:56 +0000
+Message-ID: <492958.c3970310861@nixpkgs.nixlore.dev>
+In-Reply-To: <492958@nixpkgs.nixlore.dev>
+References: <492958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492958#issuecomment-3970310861
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b068ca9a1868effd0587b3a593a6abfc50e9cb95.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6473
