@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipa: Add support for subUIDs and subGIDs
-Date: Fri, 27 Feb 2026 17:20:50 +0000
-Message-ID: <492892.c3974114266@nixpkgs.nixlore.dev>
-In-Reply-To: <492892@nixpkgs.nixlore.dev>
-References: <492892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen=5Fserver:_6.0.0_=E2=86=92?= =?utf-8?q?_7.0.0?=
+Date: Fri, 27 Feb 2026 17:37:00 +0000
+Message-ID: <492572.merged.1772213820@nixpkgs.nixlore.dev>
+In-Reply-To: <492572@nixpkgs.nixlore.dev>
+References: <492572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492892#issuecomment-3974114266
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492572
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the only incomplete checks are ones for x86_64-darwin and aarch64-darwin, which can't possibly be relevant to this PR ... should we bypass those and merge anyway?
+Merged into master as ce1584c6c4a85dca48f484a80cce3c05162c00e4.
