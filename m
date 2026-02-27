@@ -1,79 +1,24 @@
-From: "dweee" <dweee@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: czkawka: build fails on aarch64-darwin
-Date: Fri, 27 Feb 2026 14:23:02 +0000
-Message-ID: <494830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages: remove unneeded build inputs hack
+Date: Fri, 27 Feb 2026 14:23:14 +0000
+Message-ID: <494598.rc2864577604@nixpkgs.nixlore.dev>
+In-Reply-To: <494598.patch.6a761363067b@nixpkgs.nixlore.dev>
+References: <494598@nixpkgs.nixlore.dev> <494598.patch.6a761363067b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494830
-X-GitHub-Login: dweee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494598#discussion_r2864577604
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+> @@ -27,6 +27,10 @@
+>    # These are added to nativeBuildInputs when doCheck = true.
+>    nativeCheckInputs ? [ ],
+>  
+> +  # Native dependencies required to build the rock (e.g. rockspec
 
-- Unstable (26.05)
-
-### Describe the bug
-
-This package is failing to build on Darwin/macOS due to newly added dependency in [PR #487201](https://github.com/NixOS/nixpkgs/pull/487201)
-
-### Steps to reproduce
-
-1. Try to build package/include it in a system configuration.
-
-### Expected behaviour
-
-Package to build properly.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-will add again later, the standard package is marked as broken raise.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.3.0, macOS 26.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/dx2qikyb4dyb6hbdfywbmsyla0z5a1h3-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@yanganto @0x4A6F
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/494830
+first sentence seems doesnt add much (and "rocks" are already built so it should be rockspec instead).
+I would keep the 2nd part aka : 
+``` rockspec's `build_dependencies` converted by `luarocks nix` ```
