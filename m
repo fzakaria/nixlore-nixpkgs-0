@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.10 -> 2.42.11
-Date: Fri, 27 Feb 2026 23:40:06 +0000
-Message-ID: <495008.c3975730862@nixpkgs.nixlore.dev>
-In-Reply-To: <495008@nixpkgs.nixlore.dev>
-References: <495008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-02-18 -> 0-unstable-2026-02-26
+Date: Fri, 27 Feb 2026 23:40:20 +0000
+Message-ID: <494920.merged.1772235620@nixpkgs.nixlore.dev>
+In-Reply-To: <494920@nixpkgs.nixlore.dev>
+References: <494920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495008#issuecomment-3975730862
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7622386d4aa5b3c86708e1917e1d0598ae212646.
