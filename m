@@ -1,32 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flac2mp3: init at 1.0.1
-Date: Fri, 27 Feb 2026 19:26:58 +0000
-Message-ID: <494902.rc2865857061@nixpkgs.nixlore.dev>
-In-Reply-To: <494902.patch.81e08d58b388@nixpkgs.nixlore.dev>
-References: <494902@nixpkgs.nixlore.dev> <494902.patch.81e08d58b388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logstalgia: fix build with boost 1.89
+Date: Fri, 27 Feb 2026 19:27:30 +0000
+Message-ID: <494897.c3974685810@nixpkgs.nixlore.dev>
+In-Reply-To: <494897@nixpkgs.nixlore.dev>
+References: <494897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902#discussion_r2865857061
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494897#issuecomment-3974685810
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flac2mp3/package.nix b/pkgs/by-name/fl/flac2mp3/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  postFixup = ''
-> +    wrapProgram $out/bin/flac2mp3 \
-> +      --prefix PERL5LIB : "$out/lib" \
-> +      --prefix PATH : "${
-> +        lib.makeBinPath [
-> +          flac
-> +          lame
-> +        ]
+## `nixpkgs-review` result
 
-... and use it here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 494897`
+Commit: `9c0e130241a66d49effc4ed50e77a2674ebbbc68`
 
-```suggestion
-        lib.makeBinPath finalPackage.runtimeDeps
-```
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- logstalgia
