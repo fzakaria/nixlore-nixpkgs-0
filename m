@@ -1,17 +1,72 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.29.2
-Date: Fri, 27 Feb 2026 16:59:19 +0000
-Message-ID: <494320.r3868016681@nixpkgs.nixlore.dev>
-In-Reply-To: <494320@nixpkgs.nixlore.dev>
-References: <494320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.29.2 -> 0.30.0
+Date: Fri, 27 Feb 2026 17:13:36 +0000
+Message-ID: <494194.c3974080149@nixpkgs.nixlore.dev>
+In-Reply-To: <494194@nixpkgs.nixlore.dev>
+References: <494194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494320#pullrequestreview-3868016681
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494194#issuecomment-3974080149
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494194`
+Commit: `f196c8113fea6673d0a09035a9c3d00031e85b31`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
