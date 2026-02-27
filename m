@@ -1,38 +1,60 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/57] nixos/tests/systemd: pkgs.systemd -> nodes.machine.systemd.package
-Date: Fri, 27 Feb 2026 00:19:28 +0000
-Message-ID: <494525.patch.e0e1338ba48c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/57] nixos/systemd: point various systemd daemons to /etc/static
+Date: Fri, 27 Feb 2026 00:19:29 +0000
+Message-ID: <494525.patch.ba8e1547428a@nixpkgs.nixlore.dev>
 In-Reply-To: <494525@nixpkgs.nixlore.dev>
 References: <494525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494525/commits/e0e1338ba48c7d2f64a61eb59daa06a0b78915f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494525/commits/ba8e1547428a49d64453905d12a7d812ea53f3c7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it easier to tests changes from staging without having to
-rebuild the whole world and instead just supplying a new systemd package
-via the module system.
----
- nixos/tests/systemd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is done to prepare the removal of
+0006-hostnamed-localed-timedated-disable-methods-that-cha.patch from
+systemd.
 
-diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-index f0bbdef76c61..98cc88a0326f 100644
---- a/nixos/tests/systemd.nix
-+++ b/nixos/tests/systemd.nix
-@@ -109,10 +109,10 @@
-       machine.wait_for_unit("first-boot-complete.target")
+Pointing the daemon to /etc/static will make imperative changes to these
+files (e.g. via hostnamectl) fail because systemd cannot edit them.
+---
+ nixos/modules/system/boot/systemd.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 4b7bb1271392..8bfd2a784f47 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -807,6 +807,31 @@ in
+     # Don't bother with certain units in containers.
+     systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
  
-       machine.succeed(
--        "journalctl --system -o cat --grep 'systemd ${lib.escapeRegex pkgs.systemd.version} running'"
-+        "journalctl --system -o cat --grep 'systemd ${lib.escapeRegex nodes.machine.systemd.package.version} running'"
-       )
- 
--      assert "systemd ${lib.versions.major pkgs.systemd.version} (${pkgs.systemd.version})" in machine.succeed(
-+      assert "systemd ${lib.versions.major nodes.machine.systemd.package.version} (${nodes.machine.systemd.package.version})" in machine.succeed(
-         "systemctl --version"
-       )
- 
++    # When using the classic /etc mechanism, we set certain paths in /etc to
++    # /etc/static so that systemd cannot change them (as they are symlinks to
++    # the read-only Nix Store). This is only done so that these services cannot
++    # change the values. All other parts of systemd should read them from their
++    # canonical locations.
++    #
++    # If you use the overlay mechanism to manage /etc, this is unnecessary
++    # because either the overlay is mutable (and users can legitimately change
++    # values without them being overridden) or it is immutable and systemd will
++    # suggest to only make runtime changes.
++    systemd.services."systemd-localed".environment = lib.mkIf (!config.system.etc.overlay.enable) {
++      SYSTEMD_ETC_LOCALE_CONF = "/etc/static/locale.conf";
++      SYSTEMD_ETC_VCONSOLE_CONF = "/etc/static/vconsole.conf";
++    };
++    systemd.services."systemd-timedated".environment =
++      lib.mkIf (!config.system.etc.overlay.enable && config.time.timeZone != null)
++        {
++          SYSTEMD_ETC_LOCALTIME = "/etc/static/localtime";
++          SYSTEMD_ETC_ADJTIME = "/etc/static/adjtime";
++        };
++    systemd.services."systemd-hostnamed".environment = lib.mkIf (!config.system.etc.overlay.enable) {
++      SYSTEMD_ETC_HOSTNAME = "/etc/static/hostname";
++      SYSTEMD_ETC_MACHINE_INFO = "/etc/static/machine-info";
++    };
++
+     # Increase numeric PID range (set directly instead of copying a one-line file from systemd)
+     # https://github.com/systemd/systemd/pull/12226
+     boot.kernel.sysctl."kernel.pid_max" = mkIf pkgs.stdenv.hostPlatform.is64bit (lib.mkDefault 4194304);
