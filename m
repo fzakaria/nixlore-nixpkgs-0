@@ -1,293 +1,381 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] nixos/kopia: switch policy management to declarative kopia policy import
-Date: Fri, 27 Feb 2026 16:46:25 +0000
-Message-ID: <494870.patch.df9b37ff3654@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] nixos/kopia: replace paths with per-`snapshots.<name>` submodule
+Date: Fri, 27 Feb 2026 16:46:26 +0000
+Message-ID: <494870.patch.d57caca38335@nixpkgs.nixlore.dev>
 In-Reply-To: <494870@nixpkgs.nixlore.dev>
 References: <494870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870/commits/df9b37ff3654227fa8add5a9f6e2ed9289f33cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870/commits/d57caca383358542e3d338ab47c4dbece8314561
 X-GitHub-Login: efficacy38
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactors the policy services to the structure discussed in PR comments
+Part 2 of the refactor.
+Service names become `kopia-snapshot-<backup>-<snapshot>.service`.
+Snapshots wait for the policy unit so timer-triggered runs see fresh policies.
 ---
- .../modules/services/backup/kopia/helpers.nix |  28 --
- .../services/backup/kopia/policy-service.nix  | 263 +++++-------------
- .../backup/kopia/repository-service.nix       |   2 -
- .../backup/kopia/snapshot-service.nix         |   1 -
- .../services/backup/kopia/web-service.nix     |   1 -
- nixos/tests/kopia.nix                         |  22 +-
- 6 files changed, 83 insertions(+), 234 deletions(-)
- delete mode 100644 nixos/modules/services/backup/kopia/helpers.nix
+ .../modules/services/backup/kopia/default.nix |  16 +-
+ .../backup/kopia/snapshot-service.nix         | 367 +++++++++++-------
+ nixos/tests/kopia.nix                         | 116 ++++--
+ 3 files changed, 307 insertions(+), 192 deletions(-)
 
-diff --git a/nixos/modules/services/backup/kopia/helpers.nix b/nixos/modules/services/backup/kopia/helpers.nix
-deleted file mode 100644
-index e3c92d89c91f..000000000000
---- a/nixos/modules/services/backup/kopia/helpers.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib }:
--{
--  hasPolicySet =
--    backup:
--    let
--      ret = backup.policy.retention;
--      files = backup.policy.files;
--      errors = backup.policy.errorHandling;
--    in
--    lib.any (v: v != null) [
--      ret.keep-latest
--      ret.keep-hourly
--      ret.keep-daily
--      ret.keep-weekly
--      ret.keep-monthly
--      ret.keep-annual
--      files.ignore-cache-dirs
--      files.max-file-size
--      files.one-file-system
--      errors.ignore-file-errors
--      errors.ignore-dir-errors
--      errors.ignore-unknown-types
--      backup.policy.compression
--      backup.policy.splitter
--    ]
--    || files.ignore != [ ]
--    || files.add-dot-ignore != [ ];
--}
-diff --git a/nixos/modules/services/backup/kopia/policy-service.nix b/nixos/modules/services/backup/kopia/policy-service.nix
-index 82c8f3b16a62..8d38a402766f 100644
---- a/nixos/modules/services/backup/kopia/policy-service.nix
-+++ b/nixos/modules/services/backup/kopia/policy-service.nix
-@@ -6,212 +6,91 @@
- }:
- let
-   cfg = config.services.kopia;
--  helpers = import ./helpers.nix { inherit lib; };
- in
- {
+diff --git a/nixos/modules/services/backup/kopia/default.nix b/nixos/modules/services/backup/kopia/default.nix
+index deafd7341781..f5839aa7b254 100644
+--- a/nixos/modules/services/backup/kopia/default.nix
++++ b/nixos/modules/services/backup/kopia/default.nix
+@@ -62,16 +62,16 @@
+               enable = true;
+               serverPasswordFile = "/run/secrets/kopia-server-password";
+             };
+-            paths = [ "/persistent" ];
+-            policy = {
++            snapshots.persistent.path = "/persistent";
++            policies.entries."(global)" = {
+               retention = {
+-                keep-latest = 5;
+-                keep-daily = 30;
+-                keep-weekly = 4;
+-                keep-monthly = 3;
+-                keep-annual = 0;
++                keepLatest = 5;
++                keepDaily = 30;
++                keepWeekly = 4;
++                keepMonthly = 3;
++                keepAnnual = 0;
+               };
+-              compression = "pgzip";
++              compression.compressorName = "pgzip";
+             };
+           };
+         }
+diff --git a/nixos/modules/services/backup/kopia/snapshot-service.nix b/nixos/modules/services/backup/kopia/snapshot-service.nix
+index 6a11f395f294..6d6a2aa84e22 100644
+--- a/nixos/modules/services/backup/kopia/snapshot-service.nix
++++ b/nixos/modules/services/backup/kopia/snapshot-service.nix
+@@ -13,167 +13,244 @@ in
    options.services.kopia.backups = lib.mkOption {
      type = lib.types.attrsOf (
        lib.types.submodule {
--        options.policy = {
--          retention = {
--            keep-latest = lib.mkOption {
--              type = with lib.types; nullOr ints.unsigned;
--              default = null;
--              description = "Number of latest snapshots to keep.";
--            };
--            keep-hourly = lib.mkOption {
--              type = with lib.types; nullOr ints.unsigned;
--              default = null;
--              description = "Number of hourly snapshots to keep.";
--            };
--            keep-daily = lib.mkOption {
--              type = with lib.types; nullOr ints.unsigned;
--              default = null;
--              description = "Number of daily snapshots to keep.";
--            };
--            keep-weekly = lib.mkOption {
--              type = with lib.types; nullOr ints.unsigned;
--              default = null;
--              description = "Number of weekly snapshots to keep.";
--            };
--            keep-monthly = lib.mkOption {
--              type = with lib.types; nullOr ints.unsigned;
--              default = null;
--              description = "Number of monthly snapshots to keep.";
--            };
--            keep-annual = lib.mkOption {
--              type = with lib.types; nullOr ints.unsigned;
--              default = null;
--              description = "Number of annual snapshots to keep.";
--            };
--          };
--
--          compression = lib.mkOption {
--            type =
--              with lib.types;
--              nullOr (enum [
--                "none"
--                "deflate-best-compression"
--                "deflate-best-speed"
--                "deflate-default"
--                "gzip"
--                "gzip-best-compression"
--                "gzip-best-speed"
--                "pgzip"
--                "pgzip-best-compression"
--                "pgzip-best-speed"
--                "s2-better"
--                "s2-default"
--                "s2-parallel-4"
--                "s2-parallel-8"
--                "zstd"
--                "zstd-better-compression"
--                "zstd-fastest"
--              ]);
--            default = null;
-+        options.policies = {
-+          entries = lib.mkOption {
-+            type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
-+            default = { };
-             description = ''
--              Compression algorithm for snapshots.
--              Run `kopia policy set --help` for the list of supported algorithms.
+-        options = {
+-          paths = lib.mkOption {
+-            type = lib.types.listOf lib.types.str;
+-            default = [ ];
+-            description = ''
+-              Paths to back up with Kopia snapshots.
 -            '';
--            example = "zstd";
+-            example = [
+-              "/home"
+-              "/var/lib/postgresql"
+-            ];
 -          };
-+              Policy entries for this backup, keyed by kopia target specifier.
- 
--          files = {
--            ignore = lib.mkOption {
--              type = lib.types.listOf lib.types.str;
--              default = [ ];
--              description = "List of glob patterns to ignore.";
--              example = [
--                "*.tmp"
--                "*.log"
--              ];
--            };
--            add-dot-ignore = lib.mkOption {
--              type = lib.types.listOf lib.types.str;
--              default = [ ];
--              description = "List of dot-ignore files to source ignore patterns from.";
--              example = [
--                ".gitignore"
--                ".kopiaignore"
--              ];
--            };
--            ignore-cache-dirs = lib.mkOption {
--              type = with lib.types; nullOr bool;
--              default = null;
--              description = "Whether to ignore cache directories.";
--            };
--            max-file-size = lib.mkOption {
--              type = with lib.types; nullOr ints.positive;
--              default = null;
--              description = "Maximum file size (in bytes) to include in backup.";
--            };
--            one-file-system = lib.mkOption {
--              type = with lib.types; nullOr bool;
--              default = null;
--              description = "Whether to stay within one filesystem when finding files.";
--            };
--          };
-+              Targets use kopia's string format:
-+              - `"(global)"`: the repository-wide global policy
-+              - `"user@host:/path"`: policy for a specific snapshot path
-+              - `"*@host"`, `"user@*"`: wildcard host or user patterns
- 
--          errorHandling = {
--            ignore-file-errors = lib.mkOption {
--              type = with lib.types; nullOr bool;
--              default = null;
--              description = "Whether to ignore errors reading files.";
--            };
--            ignore-dir-errors = lib.mkOption {
--              type = with lib.types; nullOr bool;
--              default = null;
--              description = "Whether to ignore errors reading directories.";
--            };
--            ignore-unknown-types = lib.mkOption {
--              type = with lib.types; nullOr bool;
--              default = null;
--              description = "Whether to ignore unknown file types.";
--            };
-+              Values are kopia policy objects in JSON format (camelCase field
-+              names), passed verbatim to `kopia policy import`. Use
-+              `kopia policy export` to inspect the format.
-+
-+              The resulting JSON file is written to the world-readable Nix
-+              store; do not put secrets in policy `actions`.
-+            '';
-+            example = lib.literalExpression ''
-+              {
-+                "(global)" = {
-+                  retention.keepDaily = 30;
-+                  compression.compressorName = "zstd";
++        options.snapshots = lib.mkOption {
++          type = lib.types.attrsOf (
++            lib.types.submodule {
++              options = {
++                path = lib.mkOption {
++                  type = lib.types.str;
++                  description = "Path to back up with `kopia snapshot create`.";
++                  example = "/home";
 +                };
-+              }
-+            '';
-           };
  
--          splitter = lib.mkOption {
+-          extraSnapshotArgs = lib.mkOption {
+-            type = lib.types.listOf lib.types.str;
+-            default = [ ];
+-            description = ''
+-              Extra arguments passed to `kopia snapshot create`.
+-            '';
+-          };
++                user = lib.mkOption {
++                  type = with lib.types; nullOr str;
++                  default = null;
++                  description = ''
++                    OS user the systemd snapshot service runs as. Defaults to
++                    the enclosing backup's {option}`user`. The user component
++                    of the kopia source identifier (`user@host:/path`) is
++                    derived from this by default; override independently with
++                    {option}`source.user`.
++                  '';
++                };
+ 
+-          backupPrepareCommand = lib.mkOption {
 -            type = with lib.types; nullOr str;
 -            default = null;
--            description = "Splitter algorithm to use.";
-+          declarative = lib.mkOption {
-+            type = lib.types.bool;
-+            default = false;
-+            description = ''
-+              Whether to delete all policies not defined by this module.
-+              Passes `--delete-other-policies` to `kopia policy import`.
-+            '';
-           };
+-            description = ''
+-              A script that must run before starting the backup process.
+-            '';
+-          };
++                source = {
++                  user = lib.mkOption {
++                    type = with lib.types; nullOr str;
++                    default = null;
++                    description = ''
++                      User component of the kopia source identifier
++                      (`user@host:/path`). Defaults to the effective
++                      {option}`user`. Set this when you want the OS user the
++                      snapshot runs as to differ from the logical user the
++                      snapshot is registered under in the repository.
++                    '';
++                  };
+ 
+-          backupCleanupCommand = lib.mkOption {
+-            type = with lib.types; nullOr str;
+-            default = null;
+-            description = ''
+-              A script that must run after finishing the backup process.
+-              This runs in ExecStopPost, so it executes even if the backup fails.
+-            '';
+-          };
++                  host = lib.mkOption {
++                    type = with lib.types; nullOr str;
++                    default = null;
++                    description = ''
++                      Host component of the kopia source identifier
++                      (`user@host:/path`). Defaults to
++                      {option}`networking.hostName`. Set this to consolidate
++                      snapshots from multiple machines under one logical
++                      hostname.
++                    '';
++                  };
+ 
+-          nice = lib.mkOption {
+-            type = lib.types.ints.between (-20) 19;
+-            default = 19;
+-            description = ''
+-              Niceness value for the backup service process.
+-              See {manpage}`nice(1)`.
+-            '';
+-          };
++                  path = lib.mkOption {
++                    type = with lib.types; nullOr str;
++                    default = null;
++                    description = ''
++                      Path component of the kopia source identifier
++                      (`user@host:/path`). Defaults to {option}`path` (the
++                      filesystem location being walked). Set this when the
++                      logical identity of the snapshot should differ from the
++                      physical path, e.g. to make snapshots portable across
++                      machines that mount the same source under different
++                      paths.
++                    '';
++                  };
++                };
+ 
+-          ioSchedulingClass = lib.mkOption {
+-            type = lib.types.enum [
+-              "idle"
+-              "best-effort"
+-              "realtime"
+-              "none"
+-            ];
+-            default = "idle";
+-            description = ''
+-              I/O scheduling class for the backup service (see {manpage}`ionice(1)`).
+-              Note that this only takes effect with the CFQ I/O scheduler.
+-              NVMe drives typically use mq-deadline or none, which do not
+-              honor this setting. Use {option}`ioWeight` instead on such
+-              systems.
+-              Set to `"none"` to leave unset.
+-            '';
+-          };
++                extraSnapshotArgs = lib.mkOption {
++                  type = lib.types.listOf lib.types.str;
++                  default = [ ];
++                  description = "Extra arguments passed to `kopia snapshot create`.";
++                };
+ 
+-          ioWeight = lib.mkOption {
+-            type = with lib.types; nullOr (ints.between 1 10000);
+-            default = 10;
+-            description = ''
+-              cgroup v2 I/O weight for the backup service (1–10000, default 100).
+-              Lower values mean lower I/O priority. This works with modern I/O
+-              schedulers (mq-deadline, bfq, none) where {option}`ioSchedulingClass`
+-              has no effect.
+-              Set to `null` to leave unset.
+-            '';
+-          };
++                backupPrepareCommand = lib.mkOption {
++                  type = with lib.types; nullOr str;
++                  default = null;
++                  description = "Script that runs before starting the snapshot.";
++                };
+ 
+-          timerConfig = lib.mkOption {
+-            type = lib.types.nullOr (lib.types.attrsOf unitOption);
+-            default = {
+-              OnCalendar = "daily";
+-              Persistent = true;
+-            };
+-            description = ''
+-              When to run the backup. See {manpage}`systemd.timer(5)` for details.
+-              If null no timer is created and the backup will only run when
+-              explicitly started.
+-            '';
+-            example = {
+-              OnCalendar = "00:05";
+-              RandomizedDelaySec = "5h";
+-              Persistent = true;
+-            };
+-          };
++                backupCleanupCommand = lib.mkOption {
++                  type = with lib.types; nullOr str;
++                  default = null;
++                  description = ''
++                    Script that runs after the snapshot finishes (ExecStopPost,
++                    so it executes even if the snapshot fails).
++                  '';
++                };
++
++                nice = lib.mkOption {
++                  type = lib.types.ints.between (-20) 19;
++                  default = 19;
++                  description = "Niceness value for the snapshot service. See {manpage}`nice(1)`.";
++                };
++
++                ioSchedulingClass = lib.mkOption {
++                  type = lib.types.enum [
++                    "idle"
++                    "best-effort"
++                    "realtime"
++                    "none"
++                  ];
++                  default = "idle";
++                  description = ''
++                    I/O scheduling class for the snapshot service (see
++                    {manpage}`ionice(1)`). Only effective with the CFQ I/O
++                    scheduler; use {option}`ioWeight` instead on systems with
++                    mq-deadline / bfq / none. Set to `"none"` to leave unset.
++                  '';
++                };
++
++                ioWeight = lib.mkOption {
++                  type = with lib.types; nullOr (ints.between 1 10000);
++                  default = 10;
++                  description = ''
++                    cgroup v2 I/O weight for the snapshot service (1-10000).
++                    Set to `null` to leave unset.
++                  '';
++                };
++
++                timer = {
++                  enable = lib.mkOption {
++                    type = lib.types.bool;
++                    default = false;
++                    description = ''
++                      Whether to create a systemd timer for this snapshot.
++                      Off by default. Flip this on to schedule
++                      recurring snapshots via {option}`timer.options`.
++
++                      Keep in mind that kopia has its own in-built
++                      scheduler. It's advised to turn it off for
++                      snapshots you intend to manage via systemd
++                      to avoid redundant snapshots.
++                    '';
++                  };
++                  options = lib.mkOption {
++                    type = lib.types.attrsOf unitOption;
++                    default = {
++                      OnCalendar = "daily";
++                      Persistent = true;
++                    };
++                    description = "When to run the snapshot. See {manpage}`systemd.timer(5)`.";
++                    example = {
++                      OnCalendar = "00:05";
++                      RandomizedDelaySec = "5h";
++                      Persistent = true;
++                    };
++                  };
++                };
++              };
++            }
++          );
++          default = { };
++          description = ''
++            Snapshots to take against this backup's repository. Each entry
++            produces a `kopia-snapshot-<backupName>-<snapshotName>.service` unit
++            (and optional matching `.timer`).
++          '';
++          example = lib.literalExpression ''
++            {
++              home = {
++                path = "/home";
++                timer.options.OnCalendar = "hourly";
++              };
++              db = {
++                path = "/var/lib/postgresql";
++                user = "postgres";
++              };
++            }
++          '';
          };
        }
--
      );
    };
  
--  config =
--    let
--      mkPolicyArgs =
--        backup:
--        let
--          p = backup.policy;
+   config = lib.mkIf (cfg.backups != { }) {
+-    systemd.timers = lib.mapAttrs' (
+-      name: backup:
+-      lib.nameValuePair "kopia-snapshot-${name}" {
+-        wantedBy = [ "timers.target" ];
+-        inherit (backup) timerConfig;
+-      }
+-    ) (lib.filterAttrs (_: b: b.timerConfig != null && b.paths != [ ]) cfg.backups);
 -
--          mkArg =
--            flag: value:
--            lib.optional (value != null)
--              "--${flag}=${if lib.isBool value then lib.boolToString value else toString value}";
--
--          mkListArgs = flag: values: map (v: "--${flag}=${lib.escapeShellArg v}") values;
--        in
--        lib.concatLists [
--          (mkArg "keep-latest" p.retention.keep-latest)
--          (mkArg "keep-hourly" p.retention.keep-hourly)
--          (mkArg "keep-daily" p.retention.keep-daily)
--          (mkArg "keep-weekly" p.retention.keep-weekly)
--          (mkArg "keep-monthly" p.retention.keep-monthly)
--          (mkArg "keep-annual" p.retention.keep-annual)
--          (mkArg "compression" p.compression)
--          (mkArg "ignore-cache-dirs" p.files.ignore-cache-dirs)
--          (mkArg "max-file-size" p.files.max-file-size)
--          (mkArg "one-file-system" p.files.one-file-system)
--          (mkArg "ignore-file-errors" p.errorHandling.ignore-file-errors)
--          (mkArg "ignore-dir-errors" p.errorHandling.ignore-dir-errors)
--          (mkArg "ignore-unknown-types" p.errorHandling.ignore-unknown-types)
--          (mkArg "splitter" p.splitter)
--          (mkListArgs "add-ignore" p.files.ignore)
--          (mkListArgs "add-dot-ignore" p.files.add-dot-ignore)
--        ];
--    in
--    lib.mkIf (cfg.backups != { }) {
--      systemd.services = lib.mapAttrs' (
--        name: backup:
--        let
--          policyArgs = lib.concatStringsSep " " (mkPolicyArgs backup);
--          policyScript = ''
--            set -euo pipefail
--            export KOPIA_PASSWORD="$(cat ${lib.escapeShellArg backup.passwordFile})"
--
--            ${lib.concatMapStringsSep "\n" (path: ''
--              ${lib.getExe cfg.package} policy set ${lib.escapeShellArg path} ${policyArgs}
--            '') backup.paths}
--          '';
--        in
--        lib.nameValuePair "kopia-policy-${name}" {
--          description = "Kopia policy for ${name}";
+-    systemd.services = lib.mapAttrs' (
+-      name: backup:
+-      let
+-        kopiaExe = lib.getExe cfg.package;
+-        extraArgs = lib.concatStringsSep " " (map lib.escapeShellArg backup.extraSnapshotArgs);
+-        snapshotScript = ''
+-          set -euo pipefail
+-          export KOPIA_PASSWORD="$(cat ${lib.escapeShellArg backup.passwordFile})"
++    systemd.timers = lib.concatMapAttrs (
++      backupName: backup:
++      lib.concatMapAttrs (
++        snapName: snapshot:
++        lib.optionalAttrs snapshot.timer.enable {
++          "kopia-snapshot-${backupName}-${snapName}" = {
++            wantedBy = [ "timers.target" ];
++            timerConfig = snapshot.timer.options;
++          };
++        }
++      ) backup.snapshots
++    ) cfg.backups;
+ 
+-          ${lib.concatMapStringsSep "\n" (path: ''
+-            ${kopiaExe} snapshot create ${lib.escapeShellArg path} ${extraArgs}
+-          '') backup.paths}
+-        '';
+-      in
+-      lib.nameValuePair "kopia-snapshot-${name}" (
++    systemd.services = lib.concatMapAttrs (
++      backupName: backup:
++      lib.concatMapAttrs (
++        snapName: snapshot:
++        let
++          kopiaExe = lib.getExe cfg.package;
++          user = if snapshot.user != null then snapshot.user else backup.user;
++          sourceUser = if snapshot.source.user != null then snapshot.source.user else user;
++          sourceHost =
++            if snapshot.source.host != null then snapshot.source.host else config.networking.hostName;
++          sourcePath = if snapshot.source.path != null then snapshot.source.path else snapshot.path;
++          source = "${sourceUser}@${sourceHost}:${sourcePath}";
++          extraArgs = lib.concatStringsSep " " (
++            [ "--override-source=${lib.escapeShellArg source}" ]
++            ++ map lib.escapeShellArg snapshot.extraSnapshotArgs
++          );
++        in
+         {
+-          description = "Kopia snapshot for ${name}";
 -          requires = [ "kopia-repository-${name}.service" ];
 -          after = [ "kopia-repository-${name}.service" ];
--          before = lib.mkIf (backup.paths != [ ]) [ "kopia-snapshot-${name}.service" ];
--          wantedBy = lib.mkIf (backup.paths != [ ]) [ "kopia-snapshot-${name}.service" ];
 -          environment = {
 -            KOPIA_CONFIG_PATH = "/var/lib/kopia/${name}/repository.config";
 -          };
 -          restartIfChanged = false;
+-          script = snapshotScript;
 -          serviceConfig = {
 -            Type = "oneshot";
 -            User = backup.user;
@@ -299,135 +387,321 @@ index 82c8f3b16a62..8d38a402766f 100644
 -              "/var/lib/kopia/${name}"
 -            ]
 -            ++ lib.optional (backup.repository ? filesystem) backup.repository.filesystem.path;
--          };
--          script = policyScript;
+-          }
+-          // {
+-            Nice = backup.nice;
+-          }
+-          // lib.optionalAttrs (backup.ioSchedulingClass != "none") {
+-            IOSchedulingClass = backup.ioSchedulingClass;
+-          }
+-          // lib.optionalAttrs (backup.ioWeight != null) {
+-            IOWeight = backup.ioWeight;
++          "kopia-snapshot-${backupName}-${snapName}" = {
++            description = "Kopia snapshot ${snapName} for ${backupName}";
++            requires = [ "kopia-repository-${backupName}.service" ];
++            wants = [ "kopia-policy-${backupName}.service" ];
++            after = [
++              "kopia-repository-${backupName}.service"
++              "kopia-policy-${backupName}.service"
++            ];
++            environment = {
++              KOPIA_CONFIG_PATH = "/var/lib/kopia/${backupName}/repository.config";
++            };
++            restartIfChanged = false;
++            preStart = lib.mkIf (snapshot.backupPrepareCommand != null) snapshot.backupPrepareCommand;
++            postStop = lib.mkIf (snapshot.backupCleanupCommand != null) snapshot.backupCleanupCommand;
++            script = ''
++              set -euo pipefail
++              export KOPIA_PASSWORD="$(cat ${lib.escapeShellArg backup.passwordFile})"
++              ${kopiaExe} snapshot create ${lib.escapeShellArg snapshot.path} ${extraArgs}
++            '';
++            serviceConfig = {
++              Type = "oneshot";
++              User = user;
++              StateDirectory = "kopia/${backupName}";
++              PrivateTmp = true;
++              NoNewPrivileges = true;
++              ProtectSystem = "strict";
++              ReadWritePaths = [
++                "/var/lib/kopia/${backupName}"
++              ]
++              ++ lib.optional (backup.repository ? filesystem) backup.repository.filesystem.path;
++              Nice = snapshot.nice;
++              IOSchedulingClass = lib.mkIf (snapshot.ioSchedulingClass != "none") snapshot.ioSchedulingClass;
++              IOWeight = lib.mkIf (snapshot.ioWeight != null) snapshot.ioWeight;
++            };
+           };
+         }
+-        // lib.optionalAttrs (backup.backupPrepareCommand != null) {
+-          preStart = backup.backupPrepareCommand;
 -        }
--      ) (lib.filterAttrs (_: b: helpers.hasPolicySet b) cfg.backups);
--    };
-+  config = lib.mkIf (cfg.backups != { }) {
-+    systemd.services = lib.mapAttrs' (
-+      name: backup:
-+      let
-+        kopiaExe = lib.getExe cfg.package;
-+        policyFile = pkgs.writeText "kopia-policy-${name}.json" (
-+          builtins.toJSON backup.policies.entries
-+        );
-+      in
-+      lib.nameValuePair "kopia-policy-${name}" {
-+        description = "Kopia policy import for ${name}";
-+        requires = [ "kopia-repository-${name}.service" ];
-+        after = [ "kopia-repository-${name}.service" ];
-+        wantedBy = [ "multi-user.target" ];
-+        environment = {
-+          KOPIA_CONFIG_PATH = "/var/lib/kopia/${name}/repository.config";
-+        };
-+        serviceConfig = {
-+          Type = "oneshot";
-+          RemainAfterExit = true;
-+          User = backup.user;
-+          StateDirectory = "kopia/${name}";
-+          PrivateTmp = true;
-+          NoNewPrivileges = true;
-+          ProtectSystem = "strict";
-+          ReadWritePaths = [
-+            "/var/lib/kopia/${name}"
-+          ]
-+          ++ lib.optional (backup.repository ? filesystem) backup.repository.filesystem.path;
-+        };
-+        script = ''
-+          set -euo pipefail
-+          export KOPIA_PASSWORD="$(cat ${lib.escapeShellArg backup.passwordFile})"
-+          ${kopiaExe} policy import \
-+            ${lib.optionalString backup.policies.declarative "--delete-other-policies"} \
-+            --from-file=${policyFile}
-+        '';
-+      }
-+    ) (lib.filterAttrs (_: backup: backup.policies.entries != { }) cfg.backups);
-+  };
+-        // lib.optionalAttrs (backup.backupCleanupCommand != null) {
+-          postStop = backup.backupCleanupCommand;
+-        }
+-      )
+-    ) (lib.filterAttrs (_: b: b.paths != [ ]) cfg.backups);
++      ) backup.snapshots
++    ) cfg.backups;
+   };
  }
-diff --git a/nixos/modules/services/backup/kopia/repository-service.nix b/nixos/modules/services/backup/kopia/repository-service.nix
-index 92fc230c99cd..a60f9d8c1ca6 100644
---- a/nixos/modules/services/backup/kopia/repository-service.nix
-+++ b/nixos/modules/services/backup/kopia/repository-service.nix
-@@ -6,8 +6,6 @@
- }:
- let
-   cfg = config.services.kopia;
--  helpers = import ./helpers.nix { inherit lib; };
--
-   filesystemSubmodule = lib.types.submodule {
-     options = {
-       path = lib.mkOption {
-diff --git a/nixos/modules/services/backup/kopia/snapshot-service.nix b/nixos/modules/services/backup/kopia/snapshot-service.nix
-index 5c5d2cb70c00..6a11f395f294 100644
---- a/nixos/modules/services/backup/kopia/snapshot-service.nix
-+++ b/nixos/modules/services/backup/kopia/snapshot-service.nix
-@@ -8,7 +8,6 @@
- let
-   inherit (utils.systemdUtils.unitOptions) unitOption;
-   cfg = config.services.kopia;
--  helpers = import ./helpers.nix { inherit lib; };
- in
- {
-   options.services.kopia.backups = lib.mkOption {
-diff --git a/nixos/modules/services/backup/kopia/web-service.nix b/nixos/modules/services/backup/kopia/web-service.nix
-index 6828097bf0f3..982218507a14 100644
---- a/nixos/modules/services/backup/kopia/web-service.nix
-+++ b/nixos/modules/services/backup/kopia/web-service.nix
-@@ -6,7 +6,6 @@
- }:
- let
-   cfg = config.services.kopia;
--  helpers = import ./helpers.nix { inherit lib; };
- in
- {
-   options.services.kopia.backups = lib.mkOption {
 diff --git a/nixos/tests/kopia.nix b/nixos/tests/kopia.nix
-index 361a76e77d0b..cee3e87374d7 100644
+index cee3e87374d7..5f174430273a 100644
 --- a/nixos/tests/kopia.nix
 +++ b/nixos/tests/kopia.nix
-@@ -113,8 +113,10 @@ in
+@@ -103,16 +103,18 @@ in
+         filesystem-basic = {
+           repository.filesystem.path = "/var/lib/kopia-repo";
            inherit passwordFile;
-           paths = [ "/opt" ];
-           timerConfig = null;
--          policy.retention.keep-daily = 3;
--          policy.compression = "zstd";
-+          policies.entries."(global)" = {
-+            retention.keepDaily = 3;
-+            compression.compressorName = "zstd";
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
 +          };
          };
  
-         # Test: web UI
-@@ -202,23 +204,23 @@ in
+         # Test: filesystem with policy
+         with-policy = {
+           repository.filesystem.path = "/var/lib/kopia-repo-policy";
            inherit passwordFile;
-           paths = [ "/opt" ];
-           timerConfig = null;
--          policy = {
-+          policies.entries."(global)" = {
-             retention = {
--              keep-daily = 7;
--              keep-weekly = 4;
--              keep-monthly = 6;
-+              keepDaily = 7;
-+              keepWeekly = 4;
-+              keepMonthly = 6;
-             };
--            compression = "zstd";
-+            compression.compressorName = "zstd";
-             files = {
-               ignore = [
-                 "*.tmp"
-                 "*.log"
-               ];
--              ignore-cache-dirs = true;
-+              ignoreCacheDirs = true;
-             };
-             errorHandling = {
--              ignore-file-errors = true;
--              ignore-dir-errors = true;
-+              ignoreFileErrors = true;
-+              ignoreDirectoryErrors = true;
-             };
-           };
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+           policies.entries."(global)" = {
+             retention.keepDaily = 3;
+             compression.compressorName = "zstd";
+@@ -123,8 +125,9 @@ in
+         with-web = {
+           repository.filesystem.path = "/var/lib/kopia-repo-web";
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+           web.enable = true;
+           web.serverPasswordFile = webPasswordFile;
          };
+@@ -133,10 +136,11 @@ in
+         with-hooks = {
+           repository.filesystem.path = "/var/lib/kopia-repo-hooks";
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
+-          backupPrepareCommand = "#!/bin/sh\ntouch /var/lib/kopia/with-hooks/prepare-ran";
+-          backupCleanupCommand = "#!/bin/sh\ntouch /var/lib/kopia/with-hooks/cleanup-ran";
++          snapshots.default = {
++            path = "/opt";
++            backupPrepareCommand = "#!/bin/sh\ntouch /var/lib/kopia/with-hooks/prepare-ran";
++            backupCleanupCommand = "#!/bin/sh\ntouch /var/lib/kopia/with-hooks/cleanup-ran";
++          };
+         };
+ 
+         # Test: SFTP backend
+@@ -149,8 +153,9 @@ in
+             knownHostsFile = "/root/.ssh/known_hosts";
+           };
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+         };
+ 
+         # Test: WebDAV backend
+@@ -161,8 +166,9 @@ in
+             passwordFile = webdavPasswordFile;
+           };
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+         };
+ 
+         # Test: S3 backend (via MinIO)
+@@ -175,35 +181,52 @@ in
+             disableTLS = true;
+           };
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+         };
+ 
+-        # Test: timer (uses default timerConfig)
++        # Test: timer enabled (verifies snapshots.<name>.timer.enable + default schedule)
+         with-timer = {
+           repository.filesystem.path = "/var/lib/kopia-repo-timer";
+           inherit passwordFile;
+-          paths = [ "/opt" ];
++          snapshots.default = {
++            path = "/opt";
++            timer.enable = true;
++          };
+         };
+ 
+         # Test: extra snapshot args
+         with-extra-args = {
+           repository.filesystem.path = "/var/lib/kopia-repo-extra-args";
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
+-          extraSnapshotArgs = [
+-            "--parallel=1"
+-            "--description=test-snapshot"
+-          ];
++          snapshots.default = {
++            path = "/opt";
++            extraSnapshotArgs = [
++              "--parallel=1"
++              "--description=test-snapshot"
++            ];
++          };
++        };
++
++        # Test: kopia source identifier overrides (source.user / source.host)
++        with-source-override = {
++          repository.filesystem.path = "/var/lib/kopia-repo-source-override";
++          inherit passwordFile;
++          snapshots.default = {
++            path = "/opt";
++            source.user = "logical-user";
++            source.host = "logical-host";
++          };
+         };
+ 
+         # Test: expanded policy options
+         with-expanded-policy = {
+           repository.filesystem.path = "/var/lib/kopia-repo-expanded-policy";
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+           policies.entries."(global)" = {
+             retention = {
+               keepDaily = 7;
+@@ -229,8 +252,9 @@ in
+         with-web-custom-port = {
+           repository.filesystem.path = "/var/lib/kopia-repo-web-custom";
+           inherit passwordFile;
+-          paths = [ "/opt" ];
+-          timerConfig = null;
++          snapshots.default = {
++            path = "/opt";
++          };
+           web = {
+             enable = true;
+             address = "127.0.0.1:9999";
+@@ -257,24 +281,24 @@ in
+ 
+     with subtest("service-properties: verify hardening on snapshot service"):
+         machine.succeed(
+-            "systemctl show -p Nice --value kopia-snapshot-filesystem-basic.service"
++            "systemctl show -p Nice --value kopia-snapshot-filesystem-basic-default.service"
+             " | grep -q '^19$'"
+         )
+         machine.succeed(
+-            "systemctl show -p ProtectSystem --value kopia-snapshot-filesystem-basic.service"
++            "systemctl show -p ProtectSystem --value kopia-snapshot-filesystem-basic-default.service"
+             " | grep -q 'strict'"
+         )
+         machine.succeed(
+-            "systemctl show -p NoNewPrivileges --value kopia-snapshot-filesystem-basic.service"
++            "systemctl show -p NoNewPrivileges --value kopia-snapshot-filesystem-basic-default.service"
+             " | grep -q 'yes'"
+         )
+ 
+     with subtest("with-timer: timer unit is active"):
+-        machine.require_unit_state("kopia-snapshot-with-timer.timer", "active")
++        machine.require_unit_state("kopia-snapshot-with-timer-default.timer", "active")
+ 
+     with subtest("filesystem-basic: repository connect and snapshot"):
+         machine.succeed("systemctl start kopia-repository-filesystem-basic.service")
+-        machine.succeed("systemctl start kopia-snapshot-filesystem-basic.service")
++        machine.succeed("systemctl start kopia-snapshot-filesystem-basic-default.service")
+         machine.succeed(
+             "${kopiaEnv "filesystem-basic"}"
+             " kopia snapshot list /opt --json | jq -e 'length == 1'"
+@@ -289,7 +313,7 @@ in
+         # Create repo directory on server
+         server.succeed("mkdir -p /home/kopia/repo && chown kopia:users /home/kopia/repo")
+         machine.succeed("systemctl start kopia-repository-sftp.service")
+-        machine.succeed("systemctl start kopia-snapshot-sftp.service")
++        machine.succeed("systemctl start kopia-snapshot-sftp-default.service")
+         machine.succeed(
+             "${kopiaEnv "sftp"}"
+             " kopia snapshot list /opt --json | jq -e 'length == 1'"
+@@ -299,7 +323,7 @@ in
+         server.wait_for_unit("nginx.service")
+         server.wait_for_open_port(8080)
+         machine.succeed("systemctl start kopia-repository-webdav.service")
+-        machine.succeed("systemctl start kopia-snapshot-webdav.service")
++        machine.succeed("systemctl start kopia-snapshot-webdav-default.service")
+         machine.succeed(
+             "${kopiaEnv "webdav"}"
+             " kopia snapshot list /opt --json | jq -e 'length == 1'"
+@@ -314,7 +338,7 @@ in
+         )
+         server.succeed("${pkgs.minio-client}/bin/mc mb local/kopia-test")
+         machine.succeed("systemctl start kopia-repository-s3.service")
+-        machine.succeed("systemctl start kopia-snapshot-s3.service")
++        machine.succeed("systemctl start kopia-snapshot-s3-default.service")
+         machine.succeed(
+             "${kopiaEnv "s3"}"
+             " kopia snapshot list /opt --json | jq -e 'length == 1'"
+@@ -322,7 +346,7 @@ in
+ 
+     with subtest("with-hooks: prepare and cleanup commands execute"):
+         machine.succeed("systemctl start kopia-repository-with-hooks.service")
+-        machine.succeed("systemctl start kopia-snapshot-with-hooks.service")
++        machine.succeed("systemctl start kopia-snapshot-with-hooks-default.service")
+         machine.succeed("test -e /var/lib/kopia/with-hooks/prepare-ran")
+         machine.succeed("test -e /var/lib/kopia/with-hooks/cleanup-ran")
+         machine.succeed(
+@@ -332,7 +356,7 @@ in
+ 
+     with subtest("with-extra-args: extra snapshot args applied"):
+         machine.succeed("systemctl start kopia-repository-with-extra-args.service")
+-        machine.succeed("systemctl start kopia-snapshot-with-extra-args.service")
++        machine.succeed("systemctl start kopia-snapshot-with-extra-args-default.service")
+         machine.succeed(
+             "${kopiaEnv "with-extra-args"}"
+             " kopia snapshot list /opt --json | jq -e 'length == 1'"
+@@ -343,6 +367,20 @@ in
+             " | jq -e '.[0].description == \"test-snapshot\"'"
+         )
+ 
++    with subtest("with-source-override: snapshot registers under overridden source identifier"):
++        machine.succeed("systemctl start kopia-snapshot-with-source-override-default.service")
++        machine.succeed(
++            "${kopiaEnv "with-source-override"}"
++            " kopia snapshot list logical-user@logical-host:/opt --json"
++            " | jq -e 'length >= 1'"
++        )
++        # And NOT under the OS-derived identifier
++        machine.succeed(
++            "${kopiaEnv "with-source-override"}"
++            " kopia snapshot list root@machine:/opt --json"
++            " | jq -e 'length == 0'"
++        )
++
+     with subtest("with-policy: retention and compression"):
+         machine.succeed("systemctl start kopia-repository-with-policy.service")
+         machine.succeed("systemctl start kopia-policy-with-policy.service")
+@@ -356,7 +394,7 @@ in
+             " kopia policy show /opt --json"
+             " | jq -e '.compression.compressorName == \"zstd\"'"
+         )
+-        machine.succeed("systemctl start kopia-snapshot-with-policy.service")
++        machine.succeed("systemctl start kopia-snapshot-with-policy-default.service")
+         machine.succeed(
+             "${kopiaEnv "with-policy"}"
+             " kopia snapshot list /opt --json | jq -e 'length == 1'"
