@@ -1,17 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.59 -> 2.1.62
-Date: Fri, 27 Feb 2026 11:04:04 +0000
-Message-ID: <494672.r3866326663@nixpkgs.nixlore.dev>
-In-Reply-To: <494672@nixpkgs.nixlore.dev>
-References: <494672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.5.7 -> 1.5.8
+Date: Fri, 27 Feb 2026 11:05:15 +0000
+Message-ID: <494638.c3972267746@nixpkgs.nixlore.dev>
+In-Reply-To: <494638@nixpkgs.nixlore.dev>
+References: <494638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494672#pullrequestreview-3866326663
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494638#issuecomment-3972267746
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
