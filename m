@@ -1,15 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/eval: only evaluate the NixOS test on Linux
-Date: Fri, 27 Feb 2026 10:57:09 +0000
-Message-ID: <494685.merged.1772189829@nixpkgs.nixlore.dev>
-In-Reply-To: <494685@nixpkgs.nixlore.dev>
-References: <494685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpptrace: fix Darwin tests
+Date: Fri, 27 Feb 2026 10:57:33 +0000
+Message-ID: <494663.r3866296219@nixpkgs.nixlore.dev>
+In-Reply-To: <494663@nixpkgs.nixlore.dev>
+References: <494663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494685
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494663#pullrequestreview-3866296219
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dd63b325d4d83e8694d229f6ab5d2c82dd1d77da.
+Approved.
+
+Otherwise LGTM
+
+Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
