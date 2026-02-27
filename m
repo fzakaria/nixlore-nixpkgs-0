@@ -1,27 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cudd: init at 0.1.3
-Date: Fri, 27 Feb 2026 14:28:32 +0000
-Message-ID: <494805.rc2864601763@nixpkgs.nixlore.dev>
-In-Reply-To: <494805.rc2864524445@nixpkgs.nixlore.dev>
-References: <494805@nixpkgs.nixlore.dev> <494805.rc2864524445@nixpkgs.nixlore.dev>
+Subject: Re: n8n has a Sandbox Escape in its JavaScript Task Runner
+Date: Fri, 27 Feb 2026 14:29:52 +0000
+Message-ID: <494747.c3973254967@nixpkgs.nixlore.dev>
+In-Reply-To: <494747@nixpkgs.nixlore.dev>
+References: <494747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494805#discussion_r2864601763
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494747#issuecomment-3973254967
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cudd/default.nix b/pkgs/development/ocaml-modules/cudd/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  fetchurl,
-> +}:
-> +
-> +buildDunePackage (finalAttrs: {
-> +  pname = "cudd";
-> +  version = "0.1.3";
-> +
-> +  src = fetchgit {
-
-I forgot about it, fixed.
+cc @sweenu
