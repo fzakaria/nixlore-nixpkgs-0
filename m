@@ -1,29 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "eiis1000" <eiis1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
-Date: Thu, 26 Feb 2026 20:19:58 +0000
-Message-ID: <486997.rc2861110600@nixpkgs.nixlore.dev>
-In-Reply-To: <486997.rc2855565384@nixpkgs.nixlore.dev>
-References: <486997@nixpkgs.nixlore.dev> <486997.rc2855565384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.19.4 -> 0.20.4
+Date: Fri, 27 Feb 2026 01:19:40 +0000
+Message-ID: <487040.c3970170534@nixpkgs.nixlore.dev>
+In-Reply-To: <487040@nixpkgs.nixlore.dev>
+References: <487040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#discussion_r2861110600
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487040#issuecomment-3970170534
+X-GitHub-Login: eiis1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12476,18 +12476,15 @@ with pkgs;
->  
->    wibo = pkgsi686Linux.callPackage ../applications/emulators/wibo { };
->  
-> -  winePackagesFor = wineBuild: callPackage ./wine-packages.nix { inherit wineBuild; };
-> +  winePackages = callPackage ./wine-packages.nix { };
-> +  winePackages_stable = winePackages.stable;
-
-> (See also `llvmPackages_*` putting different versions together at the top level.)
-
-On the other hand, there are no `llvmPackages.*` attrs equivalent to the `llvmPackages_*` attrs, while `winePackages_stable` is equivalent to `winePackages.stable`.
-
-For consistency, I'd probably go for either adding no aliases at all or for adding `winePackages_*` aliases for all `winePackages.*` attrs (maybe excluding the `*Full` ones?). But yeah, matter of taste :)
-(...and a nitpick, of course)
+Master has now been merged, and now marimo doesn't work at all due to uv-build being at 0.10.0 on nixpkgs. Also, marimo 0.20.2 is now out, so it'd be nice to change the target.
