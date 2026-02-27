@@ -1,19 +1,50 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.pycharm-oss: 2025.3.2.1 -> 2025.3.3
-Date: Fri, 27 Feb 2026 11:38:14 +0000
-Message-ID: <494580.r3866485402@nixpkgs.nixlore.dev>
-In-Reply-To: <494580@nixpkgs.nixlore.dev>
-References: <494580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: force /bin/sh to remote hosts calls in process.run_wrapper
+Date: Fri, 27 Feb 2026 11:38:46 +0000
+Message-ID: <494720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494580#pullrequestreview-3866485402
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494720
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Because `ssh` sends the remote command as a single shell-interpreted command line (even when passing it as multiple parameters), the environment setup for remote hosts cannot be passed as a shell-free argv vector.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+A wrapper is necessary to establish a clean remote environment and preserve variables like PATH using POSIX expansion, but that logic must not depend on the user’s login shell. Running the wrapper under `/bin/sh -c` makes that behavior predictable even when the remote account uses non-POSIX shells like `fish`.
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494720
+base-commit: eda2d11e7a1f8c8ac0ebe38e1e8b434bf613532b
