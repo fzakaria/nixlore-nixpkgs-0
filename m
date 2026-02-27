@@ -1,48 +1,48 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flclash: move icon to spec-compliant location
-Date: Fri, 27 Feb 2026 08:52:05 +0000
-Message-ID: <494642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flclash: move icon to spec-compliant location
+Date: Fri, 27 Feb 2026 08:52:06 +0000
+Message-ID: <494642.patch.26965d89f662@nixpkgs.nixlore.dev>
+In-Reply-To: <494642@nixpkgs.nixlore.dev>
+References: <494642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494642/commits/26965d89f662d9d892da4ee3ad00c6e0d44d336a
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-550x550 icon -> 512x512
-Part of #428824
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494642
-base-commit: 391073435d5092a763cc16da907fae7025a88967
+ pkgs/by-name/fl/flclash/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
+index 08063580d0d5..e69e8f2fbcf3 100644
+--- a/pkgs/by-name/fl/flclash/package.nix
++++ b/pkgs/by-name/fl/flclash/package.nix
+@@ -8,6 +8,7 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   autoPatchelfHook,
++  imagemagick,
+ }:
+ 
+ let
+@@ -64,6 +65,7 @@ flutter335.buildFlutterApplication {
+   nativeBuildInputs = [
+     copyDesktopItems
+     autoPatchelfHook
++    imagemagick
+   ];
+ 
+   buildInputs = [
+@@ -96,7 +98,8 @@ flutter335.buildFlutterApplication {
+   '';
+ 
+   postInstall = ''
+-    install -D --mode=0644 assets/images/icon.png $out/share/pixmaps/flclash.png
++    mkdir -p $out/share/icons/hicolor/512x512/apps
++    magick assets/images/icon.png -resize 512x512 $out/share/icons/hicolor/512x512/apps/flclash.png
+   '';
+ 
+   passthru = {
