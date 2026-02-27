@@ -1,47 +1,42 @@
-From: "XYenon" <i@xyenon.bid>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] odamex: remove cpptrace override
-Date: Fri, 27 Feb 2026 09:57:15 +0000
-Message-ID: <494663.patch.3ddc091936aa@nixpkgs.nixlore.dev>
-In-Reply-To: <494663@nixpkgs.nixlore.dev>
-References: <494663@nixpkgs.nixlore.dev>
+Subject: OpenEXR has heap-buffer-overflow via signed integer underflow in ImfContextInit.cpp
+Date: Fri, 27 Feb 2026 09:58:52 +0000
+Message-ID: <494664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494663/commits/3ddc091936aa603ee62d49bbea0fb52967632818
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494664
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odamex/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+- [CVE-2026-26981](https://nvd.nist.gov/vuln/detail/CVE-2026-26981)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0348)
+- affected package maintainers: cc @paperdigits
 
-diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
-index 8811c7ce19ac..23415fd3ff41 100644
---- a/pkgs/by-name/od/odamex/package.nix
-+++ b/pkgs/by-name/od/odamex/package.nix
-@@ -41,15 +41,6 @@
-   withWayland ? stdenv.hostPlatform.isLinux,
- }:
- 
--let
--  # TODO: remove when this is resolved, likely at the next cpptrace bump
--  cpptrace' = cpptrace.overrideAttrs {
--    # tests are failing on darwin
--    # https://hydra.nixos.org/build/310535948
--    doCheck = !stdenv.hostPlatform.isDarwin;
--  };
--in
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odamex";
-   version = "12.1.0";
-@@ -77,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SDL2
-     SDL2_mixer
-     SDL2_net
--    cpptrace'
-+    cpptrace
-     curl
-     expat
-     fltk
+## Description
+
+OpenEXR provides the specification and reference implementation of the EXR file format, an image storage format for the motion picture industry. In versions 3.3.0 through 3.3.6 and 3.4.0 through 3.4.4, a heap-buffer-overflow (OOB read) occurs in the `istream_nonparallel_read` function in `ImfContextInit.cpp` when parsing a malformed EXR file through a memory-mapped `IStream`. A signed integer subtraction produces a negative value that is implicitly converted to `size_t`, resulting in a massive length being passed to `memcpy`. Versions 3.3.7 and 3.4.5 contain a patch.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+
+Affected packages
+- `openexr` (3.3.5@nixos-25.11, 3.3.5@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-q6vj-wxvf-5m8c
+Upstream patch: https://github.com/AcademySoftwareFoundation/openexr/commit/6bb2ddf1068573d073edf81270a015b38cc05cef
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/494664
