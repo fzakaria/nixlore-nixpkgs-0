@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/n8n: null handling in environment options
-Date: Fri, 27 Feb 2026 14:45:17 +0000
-Message-ID: <493937.closed.1772203517@nixpkgs.nixlore.dev>
-In-Reply-To: <493937@nixpkgs.nixlore.dev>
-References: <493937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.8.4 -> 18.9.1
+Date: Fri, 27 Feb 2026 14:53:02 +0000
+Message-ID: <494006.c3973367338@nixpkgs.nixlore.dev>
+In-Reply-To: <494006@nixpkgs.nixlore.dev>
+References: <494006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493937
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494006#issuecomment-3973367338
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(fixed conflict)
