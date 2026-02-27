@@ -1,17 +1,21 @@
-From: "ChanningHe" <ChanningHe@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/komodo-core
-Date: Fri, 27 Feb 2026 00:44:44 +0000
-Message-ID: <493764.c3970078150@nixpkgs.nixlore.dev>
-In-Reply-To: <493764@nixpkgs.nixlore.dev>
-References: <493764@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Connection to the local host terminated.
+Date: Fri, 27 Feb 2026 00:45:39 +0000
+Message-ID: <493934.c3970080947@nixpkgs.nixlore.dev>
+In-Reply-To: <493934@nixpkgs.nixlore.dev>
+References: <493934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493764#issuecomment-3970078150
-X-GitHub-Login: ChanningHe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3970080947
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main issue when creating modules for `komodo-core` is handling secrets. If the goal is only to use sops to load secrets such as `JWT_SECRET`, `PRIVATE_KEY`, or `INIT_ADMIN_PASSWORD` from configuration files, the upstream already supports `XXX_FILE` environment variables. In that case, the module only needs to map the SOPS-managed files directly to those variables.
+Okay maybe `util-linux`  autotools config is just broken? It indeed doesn't link against libpam; it only pulls in the headers? What in the actual...
 
-However, the `[secrets]` section in the configuration file is problematic. It does not support loading via `XXXXX_FILE` and instead requires keys and values to be written in plaintext in the config file. Although multiple config files are supported (e.g., placing secrets in a dedicated file), the integration with sops is still awkward: each sops file (per path) effectively represents a single variable, which means the module has to extract secrets from sops and then assemble them into a TOML file containing the `[secrets]` section. This step weakens the security model for secrets, and if there are many secrets, the Nix configuration becomes excessively bloated.
+https://github.com/util-linux/util-linux/blob/a155a7079b62e774e47d131dbbe09fac3a92c6cc/configure.ac#L1340
+
+Contrast that to the same rule in the meson build, which does link against `libpam`
+
+https://github.com/util-linux/util-linux/blob/a155a7079b62e774e47d131dbbe09fac3a92c6cc/pam_lastlog2/meson.build#L33
