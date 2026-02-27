@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] minizip: install missing `ints.h` header
-Date: Fri, 27 Feb 2026 10:32:58 +0000
-Message-ID: <494673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minizip: install missing `ints.h` header
+Date: Fri, 27 Feb 2026 10:32:59 +0000
+Message-ID: <494673.patch.fe32b458febe@nixpkgs.nixlore.dev>
+In-Reply-To: <494673@nixpkgs.nixlore.dev>
+References: <494673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494673/commits/fe32b458febedc0daed371de0c7baaa936a6b6ab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #492959.
+Without the change the `gtwebengine` fails to buil as:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+    /nix/store/...-minizip-1.3.2/include/minizip/ioapi.h:74:10: fatal error: ints.h: No such file or directory
+       74 | #include "ints.h"
+          |          ^~~~~~~~
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 373ddfd70dcd2933ba3385c3a173f228381ee5f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494673
-base-commit: bbd4572ba0c257c3156fd701ad5628719cee8e7d
+ pkgs/by-name/mi/minizip/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/mi/minizip/package.nix b/pkgs/by-name/mi/minizip/package.nix
+index 3a0984591619..e2e1757f03d4 100644
+--- a/pkgs/by-name/mi/minizip/package.nix
++++ b/pkgs/by-name/mi/minizip/package.nix
+@@ -3,12 +3,23 @@
+   stdenv,
+   zlib,
+   autoreconfHook,
++  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "minizip";
+   inherit (zlib) src version;
+ 
++  patches = [
++    # install missing header for qtwebengine:
++    #   https://github.com/madler/zlib/pull/1178
++    (fetchpatch {
++      name = "add-int.h.patch";
++      url = "https://github.com/madler/zlib/commit/cb14dc9ade3759352417a300e6c2ed73268f1d97.patch";
++      hash = "sha256-eX06nYLRPqpkbBAOso1ynGDYs9dcRAI14cG89qXuUzo=";
++    })
++  ];
++
+   patchFlags = [ "-p3" ];
+ 
+   nativeBuildInputs = [ autoreconfHook ];
