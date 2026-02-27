@@ -1,47 +1,57 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nbted: init at 1.5.2-unstable-2026-02-27
-Date: Fri, 27 Feb 2026 15:41:54 +0000
-Message-ID: <494845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nbted: init at 1.5.2-unstable-2026-02-27
+Date: Fri, 27 Feb 2026 15:41:55 +0000
+Message-ID: <494845.patch.b44428ffce59@nixpkgs.nixlore.dev>
+In-Reply-To: <494845@nixpkgs.nixlore.dev>
+References: <494845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494845/commits/b44428ffce59130710f10121798a454f47275b67
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Creates a package for [nbted](https://github.com/C4K3/nbted) (a CLI editor for [NBT](https://minecraft.fandom.com/wiki/NBT_format) files)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494845
-base-commit: e88fa162fbf188d0a89220e297a365389fffacb7
+ pkgs/by-name/nb/nbted/package.nix | 32 +++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/nb/nbted/package.nix
+
+diff --git a/pkgs/by-name/nb/nbted/package.nix b/pkgs/by-name/nb/nbted/package.nix
+new file mode 100644
+index 000000000000..93caf4fa8d13
+--- /dev/null
++++ b/pkgs/by-name/nb/nbted/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nbted";
++  version = "1.5.2-unstable-2026-02-27";
++
++  src = fetchFromGitHub {
++    owner = "C4K3";
++    repo = "nbted";
++    rev = "ce89021a2d84e80331ef7fdc84fa9c53fa80a671";
++    hash = "sha256-TCllGon6x4gWlZYIxzcH0GXs/+M57VepyyGz8RyG1o8=";
++  };
++
++  cargoHash = "sha256-IMF5vc9p/+M/gMrUxOE3eojdATfera5dD62kcJEpzd8=";
++
++  env.VERGEN_GIT_SHA = finalAttrs.src.rev;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command-line NBT editor";
++    homepage = "https://github.com/C4K3/nbted";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ jaredmontoya ];
++    mainProgram = "nbted";
++  };
++})
