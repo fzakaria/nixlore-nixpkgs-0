@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] incus: 6.21.0 -> 6.22.0
-Date: Fri, 27 Feb 2026 22:05:39 +0000
-Message-ID: <494992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus: 6.21.0 -> 6.22.0
+Date: Fri, 27 Feb 2026 22:05:40 +0000
+Message-ID: <494992.patch.2d3f3e431375@nixpkgs.nixlore.dev>
+In-Reply-To: <494992@nixpkgs.nixlore.dev>
+References: <494992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494992/commits/2d3f3e431375361db0594a084e10bd47926a0f61
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #494863.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/lxc/incus/releases/tag/v6.22.0
+(cherry picked from commit 5e8b8b3121cfe5c016849d267ff13d8b48832a77)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494992
-base-commit: b4bfd726803abd3702acf842839846ab936953eb
+ pkgs/by-name/in/incus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index 7cb7224d8356..8d2039dbf683 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,7 +1,7 @@
+ import ./generic.nix {
+-  hash = "sha256-zn4U44aGBQGjCyvziIPKqhR6RbQJTR0yF8GkyxGeSMc=";
+-  version = "6.21.0";
+-  vendorHash = "sha256-ECk3gB94B5vv9N2S7beU6B3jSsq1x8vXtcpXg/KBHYI=";
++  hash = "sha256-KanD657VNxcf7xjFkEoQZJz3hB12KOuAAEInNZoQmcY=";
++  version = "6.22.0";
++  vendorHash = "sha256-9ksX6/atzRkPCXrMZj0q+sEV0RY9UJ1QgGmc4YWs2Uw=";
+   patches = [ ];
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
