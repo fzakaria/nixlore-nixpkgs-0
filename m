@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "b4nst" <b4nst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compactor: migrate to by-name, modernize derivation
-Date: Fri, 27 Feb 2026 00:11:27 +0000
-Message-ID: <492876.merged.1772151087@nixpkgs.nixlore.dev>
-In-Reply-To: <492876@nixpkgs.nixlore.dev>
-References: <492876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.3.2 -> 2.4.5
+Date: Fri, 27 Feb 2026 00:34:33 +0000
+Message-ID: <492984.r3864271252@nixpkgs.nixlore.dev>
+In-Reply-To: <492984@nixpkgs.nixlore.dev>
+References: <492984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492876
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492984#pullrequestreview-3864271252
+X-GitHub-Login: b4nst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f451b24cfd8071897d25708c63c6f9a7e05d952.
+Approved.
+
+Reviewed-by: b4nst <b4nst@users.noreply.github.com>
