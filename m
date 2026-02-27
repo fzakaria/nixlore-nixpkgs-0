@@ -1,41 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hoppscotch Vulnerable to Unauthenticated Onboarding Config Takeover
-Date: Fri, 27 Feb 2026 11:42:47 +0000
-Message-ID: <494767@nixpkgs.nixlore.dev>
+Subject: Discourse doesn't validate destination topic when moving posts
+Date: Fri, 27 Feb 2026 11:42:52 +0000
+Message-ID: <494768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494768
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28215](https://nvd.nist.gov/vuln/detail/CVE-2026-28215)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0425)
-- affected package maintainers: cc @DataHearth
+- [CVE-2026-27151](https://nvd.nist.gov/vuln/detail/CVE-2026-27151)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0426)
+- affected package maintainers: cc @talyz
 
 ## Description
 
-hoppscotch is an open source API development ecosystem. Prior to version 2026.2.0, an unauthenticated attacker can overwrite the entire infrastructure configuration of a self-hosted Hoppscotch instance including OAuth provider credentials and SMTP settings  by sending a single HTTP POST request with no authentication. The endpoint POST /v1/onboarding/config has no authentication guard and performs no check on whether onboarding was already completed. A successful exploit allows the attacker to replace the instance's Google/GitHub/Microsoft OAuth application credentials with their own, causing all subsequent user logins via SSO to authenticate against the attacker's OAuth app. The attacker captures OAuth tokens and email addresses of every user who logs in after the exploit. Additionally, the endpoint returns a recovery token that can be used to read all stored secrets in plaintext, including SMTP passwords and any other configured credentials. Version 2026.2.0 fixes the issue.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+Discourse is an open source discussion platform. Prior to versions 2025.12.2, 2026.1.1, and 2026.2.0, the `move_posts` action only checked `can_move_posts?` on the source topic but never validated write permissions on the destination topic. This allowed TL4 users and category group moderators to move posts into topics in categories where they lack posting privileges (e.g., read-only categories or categories with group-restricted write access). Versions 2025.12.2, 2026.1.1, and 2026.2.0 patch the issue. No known workarounds are available.
 
 Affected packages
-- `hoppscotch` (25.9.1-0@nixos-25.11, 26.1.1-0@nixos-unstable)
+- `discourse` (2025.12.1@nixos-25.11, 2025.12.1@nixos-unstable)
+- `discourseAllPlugins` (2025.12.1@nixos-25.11, 2025.12.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/hoppscotch/hoppscotch/security/advisories/GHSA-jwv8-867r-q9fg
+Upstream advisory: https://github.com/discourse/discourse/security/advisories/GHSA-m69h-9m2g-cfgw
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/494767
+GitHub: https://github.com/NixOS/nixpkgs/issues/494768
