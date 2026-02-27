@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] percona-server_8_0: 8.0.44-35 -> 8.0.45-36
-Date: Fri, 27 Feb 2026 11:51:51 +0000
-Message-ID: <494787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] percona-server_8_0: 8.0.44-35 -> 8.0.45-36
+Date: Fri, 27 Feb 2026 11:51:52 +0000
+Message-ID: <494787.patch.0c5619850a1a@nixpkgs.nixlore.dev>
+In-Reply-To: <494787@nixpkgs.nixlore.dev>
+References: <494787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494787/commits/0c5619850a1abe4de32359c1ca067d4a382b4b68
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #493212.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a09eb0664598b4fc2758163f67571885235798a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/494787
-base-commit: e3ff9a5bf13fca1084375752071463eb14d87a1e
+ pkgs/servers/sql/percona-server/8_0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
+index 125cc007e43b..2b6ca883e75a 100644
+--- a/pkgs/servers/sql/percona-server/8_0.nix
++++ b/pkgs/servers/sql/percona-server/8_0.nix
+@@ -43,11 +43,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "percona-server";
+-  version = "8.0.44-35";
++  version = "8.0.45-36";
+ 
+   src = fetchurl {
+     url = "https://downloads.percona.com/downloads/Percona-Server-8.0/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-4eiNKzXzc5TAhsdIKQvyhQknsOiVSSkbZXDFY+qInYE=";
++    hash = "sha256-E3zbJKH1uK+9H+84RXuY6tjXPjzHPCKjxvrMlKs4cd4=";
+   };
+ 
+   nativeBuildInputs = [
