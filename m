@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedoom: init at 0.13.0
-Date: Fri, 27 Feb 2026 06:49:55 +0000
-Message-ID: <494611.c3971150334@nixpkgs.nixlore.dev>
-In-Reply-To: <494611@nixpkgs.nixlore.dev>
-References: <494611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: drop texinfo dependency
+Date: Fri, 27 Feb 2026 06:52:12 +0000
+Message-ID: <494612.c3971159174@nixpkgs.nixlore.dev>
+In-Reply-To: <494612@nixpkgs.nixlore.dev>
+References: <494612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494611#issuecomment-3971150334
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494612#issuecomment-3971159174
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,78 +16,92 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 494611`
-Commit: [`5018aa69ab216150c7a839a4e6cd2f5087c1b0fa`](https://github.com/NixOS/nixpkgs/commit/5018aa69ab216150c7a839a4e6cd2f5087c1b0fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5018aa69ab216150c7a839a4e6cd2f5087c1b0fa..pull/494611/head))
-Merge: [`34979ae78427bffff7dee4af424814192113e24d`](https://github.com/NixOS/nixpkgs/commit/34979ae78427bffff7dee4af424814192113e24d)
+Command: `nixpkgs-review pr 494612`
+Commit: [`c27564da35ff3e09fa15cb36d52f3f5ce6ae67f2`](https://github.com/NixOS/nixpkgs/commit/c27564da35ff3e09fa15cb36d52f3f5ce6ae67f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c27564da35ff3e09fa15cb36d52f3f5ce6ae67f2..pull/494612/head))
+Merge: [`25f5a12d5eae112f4f7c45d00d3eee0eaba01540`](https://github.com/NixOS/nixpkgs/commit/25f5a12d5eae112f4f7c45d00d3eee0eaba01540)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/22475844605
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/22475921380
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-494611-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/l2w0nzrgkf5zzqh4xvx6fjwsdb3nw2qj-freedoom-0.13.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-494611-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/p5dkbms6f97l9adf2q8cdr58v3lldyfc-freedoom-0.13.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-494611-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ljdpa9iq902c2fhz2kj7mail32wij94a-freedoom-0.13.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-494611-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2nijxva205ryh6sy56zpwbgizxi997g5-freedoom-0.13.0
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- freedoom
+- chrony
+- chrony.man
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- freedoom
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- freedoom
+- chrony
+- chrony.man
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- freedoom
+- chrony
+- chrony.man
+
+---
+
+Error logs: `x86_64-darwin`
+
+chrony
+<pre>Testing ntp_auth                       PASS
+Testing ntp_core                       PASS
+Testing ntp_ext                        PASS
+Testing ntp_sources                    PASS
+Testing nts_ke_client                  PASS
+Testing nts_ke_server                  PASS
+Testing nts_ntp_auth                   PASS
+Testing nts_ntp_client                 PASS
+Testing nts_ntp_server                 PASS
+Testing quantiles                      PASS
+Testing regress                        PASS
+Testing samplefilt                     PASS
+Testing siv                            PASS
+Testing smooth                         PASS
+Testing socket                         FAIL (on line 82)
+Testing sources                        PASS
+Testing util                           PASS
+make[1]: *** [Makefile:29: check] Error 1
+make[1]: Leaving directory &#x27;/nix/build/nix-6248-3192317237/chrony-4.8/test/unit&#x27;
+make: *** [Makefile:122: check] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- chrony
+- chrony.man
+
+---
+
+Error logs: `aarch64-darwin`
+
+chrony
+<pre>Testing ntp_auth                       PASS
+Testing ntp_core                       PASS
+Testing ntp_ext                        PASS
+Testing ntp_sources                    PASS
+Testing nts_ke_client                  PASS
+Testing nts_ke_server                  PASS
+Testing nts_ntp_auth                   PASS
+Testing nts_ntp_client                 PASS
+Testing nts_ntp_server                 PASS
+Testing quantiles                      PASS
+Testing regress                        PASS
+Testing samplefilt                     PASS
+Testing siv                            PASS
+Testing smooth                         PASS
+Testing socket                         FAIL (on line 82)
+Testing sources                        PASS
+Testing util                           PASS
+make[1]: *** [Makefile:29: check] Error 1
+make[1]: Leaving directory &#x27;/nix/build/nix-4493-3082573645/chrony-4.8/test/unit&#x27;
+make: *** [Makefile:122: check] Error 2</pre>
