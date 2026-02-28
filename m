@@ -1,48 +1,71 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: restore using ExecCondition
-Date: Sat, 28 Feb 2026 18:16:17 +0000
-Message-ID: <495272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: restore using ExecCondition
+Date: Sat, 28 Feb 2026 18:16:18 +0000
+Message-ID: <495272.patch.8bb083f55b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <495272@nixpkgs.nixlore.dev>
+References: <495272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495272/commits/8bb083f55b5e77ff9d8fd821ada7eb74338e3414
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since systemd 259 it's possible to access service credentials from `ExecCondition`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since systemd 259 it's possible to access service credentials from
+`ExecCondition`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495272
-base-commit: 80c8eb1779ca2aa3a84a9c553dd1ef1e3430867b
+ nixos/modules/services/web-apps/nextcloud.nix | 22 +++----------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index cc54ef70bbcb..cff0f6ff1872 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1472,21 +1472,12 @@ in
+             # NOTE: In contrast to the occ wrapper script running phpCli directly will not
+             #       set NEXTCLOUD_CONFIG_DIR by itself currently.
+             environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
+-            script = ''
+-              # NOTE: This early returns the script when nextcloud is in maintenance mode
+-              #       or needs `occ upgrade`. Using ExecCondition= is not possible here
+-              #       because it doesn't work with systemd credentials.
+-              if [[ $(${lib.getExe occ} status --output=json | ${lib.getExe pkgs.jq} '. | if .maintenance or .needsDbUpgrade then "skip" else "" end' --raw-output) == "skip" ]]; then
+-                echo "Nextcloud is in maintenance mode or needs DB upgrade, exiting."
+-                exit 0
+-              fi
+-
+-              ${phpCli} -f ${webroot}/cron.php
+-            '';
+             serviceConfig = {
+               Type = "exec";
+               User = "nextcloud";
+               KillMode = "process";
++              ExecCondition = "${phpCli} -f ${webroot}/occ status --exit-code";
++              ExecStart = "${phpCli} -f ${webroot}/cron.php";
+               LoadCredential = runtimeSystemdCredentials;
+             };
+           };
+@@ -1503,14 +1494,6 @@ in
+           nextcloud-update-db = {
+             after = [ "nextcloud-setup.service" ];
+             script = ''
+-              # NOTE: This early returns the script when nextcloud is in maintenance mode
+-              #       or needs `occ upgrade`. Using ExecCondition= is not possible here
+-              #       because it doesn't work with systemd credentials.
+-              if [[ $(${lib.getExe occ} status --output=json | ${lib.getExe pkgs.jq} '. | if .maintenance or .needsDbUpgrade then "skip" else "" end' --raw-output) == "skip" ]]; then
+-                echo "Nextcloud is in maintenance mode or needs DB upgrade, exiting."
+-                exit 0
+-              fi
+-
+               ${lib.getExe occ} db:add-missing-columns
+               ${lib.getExe occ} db:add-missing-indices
+               ${lib.getExe occ} db:add-missing-primary-keys
+@@ -1519,6 +1502,7 @@ in
+               Type = "exec";
+               User = "nextcloud";
+               LoadCredential = runtimeSystemdCredentials;
++              ExecCondition = "${phpCli} -f ${webroot}/occ status --exit-code";
+             };
+           };
+ 
