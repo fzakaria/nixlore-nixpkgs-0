@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-140-unwrapped: 140.7.1esr -> 140.7.2esr
-Date: Sat, 28 Feb 2026 09:06:52 +0000
-Message-ID: <493350.merged.1772269612@nixpkgs.nixlore.dev>
-In-Reply-To: <493350@nixpkgs.nixlore.dev>
-References: <493350@nixpkgs.nixlore.dev>
+Subject: Re: linux: Fibocom 350-GL modem issues
+Date: Sat, 28 Feb 2026 09:35:29 +0000
+Message-ID: <493446.c3976744625@nixpkgs.nixlore.dev>
+In-Reply-To: <493446@nixpkgs.nixlore.dev>
+References: <493446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493350
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3976744625
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4602ef7e17b62fd085567b5c6a1f89d955a9652f.
+i. After disabling the fingerprint reader, and rebooting, Suspend/resume worked perfectly. The I connected with 5G and disconnected. Now wake-ups still occurring, sometimes rather frequently.
+
+ii. Still to test.
