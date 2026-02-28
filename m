@@ -1,46 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fluxoz" <fluxoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.logboth: migrate to finalAttrs
-Date: Sat, 28 Feb 2026 07:07:45 +0000
-Message-ID: <495115.patch.8c17fc4f2c43@nixpkgs.nixlore.dev>
-In-Reply-To: <495115@nixpkgs.nixlore.dev>
-References: <495115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add disk enumeration by label for linode images
+Date: Sat, 28 Feb 2026 07:08:17 +0000
+Message-ID: <495116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495115/commits/8c17fc4f2c43712edde5e03eac01e17ac697da4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495116
+X-GitHub-Login: fluxoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/logboth/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/logboth/default.nix b/pkgs/development/python-modules/logboth/default.nix
-index 7fc57bd08eb2..3bb9a7552a16 100644
---- a/pkgs/development/python-modules/logboth/default.nix
-+++ b/pkgs/development/python-modules/logboth/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "logboth";
-   version = "0.2.0";
-   pyproject = true;
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   src = fetchFromGitLab {
-     owner = "zehkira";
-     repo = "logboth";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-R4FrZK8yxCZ5BFBFp/Fj/WyWa6+rIM6GHl3HZGgp5TI=";
-   };
- 
-@@ -35,4 +35,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd0;
-     maintainers = with lib.maintainers; [ aleksana ];
-   };
--}
-+})
+Humbly submitted for consideration, maybe I'm doing something else wrong here, but this seemed like a good fix.
+
+Right now, when building an image for use in linode, there is an intermittent issue where on reboot the fsck targets the wrong disk, creating an issue like this:
+
+https://github.com/user-attachments/assets/548bf3e3-4429-423f-90f6-9a587198c9bb
+
+It seems a better way would be to enumerate the disks by label, `nixos` being available.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495116
+base-commit: 9b1183f06914aaea0a0cf0427a0d2476e96d8555
