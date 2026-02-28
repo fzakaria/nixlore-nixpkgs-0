@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuralnote init
-Date: Sat, 28 Feb 2026 20:31:47 +0000
-Message-ID: <494890.c3977746767@nixpkgs.nixlore.dev>
-In-Reply-To: <494890@nixpkgs.nixlore.dev>
-References: <494890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 258.3 -> 258.5
+Date: Sat, 28 Feb 2026 20:46:36 +0000
+Message-ID: <494795.r3870786992@nixpkgs.nixlore.dev>
+In-Reply-To: <494795@nixpkgs.nixlore.dev>
+References: <494795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494890#issuecomment-3977746767
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494795#pullrequestreview-3870786992
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pr title and commit message shoudle be `neuralnote: init at 1.1.0`
+Approved.
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
