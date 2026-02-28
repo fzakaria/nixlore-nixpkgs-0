@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.akamai_akamai: 9.3.0 -> 10.0.0
-Date: Sat, 28 Feb 2026 21:58:00 +0000
-Message-ID: <495320.patch.d5d096a37910@nixpkgs.nixlore.dev>
-In-Reply-To: <495320@nixpkgs.nixlore.dev>
-References: <495320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghidra-extensions.ghidramcp: init at 1.4
+Date: Sat, 28 Feb 2026 21:58:31 +0000
+Message-ID: <495321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495320/commits/d5d096a3791038574eb12c479297e5b92ab582d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495321
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
+- Add `ghidra-extensions.ghidramcp` at upstream version `1.4`.
+- Install the extension payload from the upstream release archive into Ghidra's extension directory.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bbc6aa9f3398..22c851fea5b5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -36,13 +36,13 @@
-     "vendorHash": "sha256-c4eCY/iQ8v/gBX55j22TRxWIeoevi5EJs4TtN9xXfKA="
-   },
-   "akamai_akamai": {
--    "hash": "sha256-WXIx2/1EiamjolyPy+d3Gwp4hOguJrmxKwgLZqzQqDg=",
-+    "hash": "sha256-vC7hVV/p28y7cv9PONEfRVj5uKgumtbq4HpbOYq9vBQ=",
-     "homepage": "https://registry.terraform.io/providers/akamai/akamai",
-     "owner": "akamai",
-     "repo": "terraform-provider-akamai",
--    "rev": "v9.3.0",
-+    "rev": "v10.0.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-6sVapd0vqL4xGLqTQS4zQIlnMA8HRmjufDi1lOgldlU="
-+    "vendorHash": "sha256-btxzZZtvgeih+OUhc5QnF8ac22TxpGibffGNkljjq6c="
-   },
-   "aliyun_alicloud": {
-     "hash": "sha256-XSXK7PH5MezbtQfrDh+z7nRUFsgiXwCtNbI4clbtozU=",
+Upstream release notes:
+- https://github.com/LaurieWired/GhidraMCP/releases/tag/1.4
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test`.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+## Testing
+- `nix-shell --run treefmt`
+- `nix-build -A ghidra-extensions.ghidramcp`
+- `nix-build -E 'with import ./. {}; ghidra.withExtensions (p: [ p.ghidramcp ])'`
+
+## Notes
+- This package installs a Ghidra extension payload and does not expose standalone binaries in `result/bin`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495321
+base-commit: 0c3eea980910249d04642d529bf6d0db6e32cbbf
