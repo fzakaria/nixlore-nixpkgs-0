@@ -1,27 +1,15 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.415 -> 0.0.420; disable auto update
-Date: Sat, 28 Feb 2026 04:09:13 +0000
-Message-ID: <495050.c3976301902@nixpkgs.nixlore.dev>
-In-Reply-To: <495050@nixpkgs.nixlore.dev>
-References: <495050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfstools: drop
+Date: Sat, 28 Feb 2026 04:11:45 +0000
+Message-ID: <494601.merged.1772251905@nixpkgs.nixlore.dev>
+In-Reply-To: <494601@nixpkgs.nixlore.dev>
+References: <494601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495050#issuecomment-3976301902
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494601
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495050`
-Commit: `545ebb248f360da4c7afbfee2afaab0ee95368cb`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- github-copilot-cli
+Merged into master as c851b72a7930f934f8ab09d1eeb32778f0f33175.
