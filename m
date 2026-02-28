@@ -1,26 +1,17 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdlib: fails to build
-Date: Sat, 28 Feb 2026 13:55:07 +0000
-Message-ID: <494322.c3977199505@nixpkgs.nixlore.dev>
-In-Reply-To: <494322@nixpkgs.nixlore.dev>
-References: <494322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutdown: stop manually saving hwclock
+Date: Sat, 28 Feb 2026 14:23:29 +0000
+Message-ID: <494162.r3870475123@nixpkgs.nixlore.dev>
+In-Reply-To: <494162@nixpkgs.nixlore.dev>
+References: <494162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494322#issuecomment-3977199505
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494162#pullrequestreview-3870475123
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-I built it successfully on linux at master
-(6dad0a079090340ccdf0cd133980c23561e0c24e).
-Your error is from:
-
-    template <class T, typename = std::enable_if_t<std::is_convertible<T, int64>::value>>
-    UserId(T user_id) = delete;
-
-where int64 is std::int64_t, which is long long on macos that doesn't
-match int64 overload.
-
-Well, pr is wellcome.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
