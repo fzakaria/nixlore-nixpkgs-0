@@ -1,15 +1,28 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 258.3 -> 258.5
-Date: Sat, 28 Feb 2026 20:55:11 +0000
-Message-ID: <494795.merged.1772312111@nixpkgs.nixlore.dev>
-In-Reply-To: <494795@nixpkgs.nixlore.dev>
-References: <494795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eumdac: init at 3.1.1
+Date: Sat, 28 Feb 2026 20:55:28 +0000
+Message-ID: <494792.rc2867880426@nixpkgs.nixlore.dev>
+In-Reply-To: <494792.patch.350041ca744e@nixpkgs.nixlore.dev>
+References: <494792@nixpkgs.nixlore.dev> <494792.patch.350041ca744e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494795
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494792#discussion_r2867880426
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as fb4f24a363206ed8169b4243a0efde1e9dc075a0.
+> diff --git a/pkgs/development/python-modules/eumdac/default.nix b/pkgs/development/python-modules/eumdac/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    responses
+> +  ];
+> +
+> +  preCheck = ''
+> +    export HOME="$TMPDIR"
+
+```suggestion
+```
