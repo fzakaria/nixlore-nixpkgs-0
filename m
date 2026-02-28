@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bryan Tan" <bryantan@technius.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/libretranslate: fix stdout logging
-Date: Sat, 28 Feb 2026 21:00:42 +0000
-Message-ID: <495306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libretranslate: fix stdout logging
+Date: Sat, 28 Feb 2026 21:00:43 +0000
+Message-ID: <495306.patch.9b2d5d8cdbd7@nixpkgs.nixlore.dev>
+In-Reply-To: <495306@nixpkgs.nixlore.dev>
+References: <495306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495306/commits/9b2d5d8cdbd7c221d05cc44d7e99a2932cf2898b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485838.
+Currently, the libretranslate service does not appear to output any
+logs to the systemd journal, even though it prints log lines to stdout
+when run outside of a systemd service. This commit fixes the problem by
+setting PYTHONUNBUFFERED to disable Python's stdout buffering.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 98a1f4602c40c3b8af79ae7c1c198db3c15ffc0a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495306
-base-commit: 88d063820de0470f746da401b63d0a27f3537156
+ nixos/modules/services/web-apps/libretranslate.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-apps/libretranslate.nix b/nixos/modules/services/web-apps/libretranslate.nix
+index 5ac68ad3c919..b243f42e8100 100644
+--- a/nixos/modules/services/web-apps/libretranslate.nix
++++ b/nixos/modules/services/web-apps/libretranslate.nix
+@@ -140,6 +140,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+       environment = {
+         HOME = cfg.dataDir;
++        PYTHONUNBUFFERED = "1"; # ensure stdout is logged to journal
+       };
+       serviceConfig = lib.mkMerge [
+         {
