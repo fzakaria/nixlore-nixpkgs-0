@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.furo: 2025.07.19 -> 2025.12.19, allow use of nodejs to be overridden
-Date: Sat, 28 Feb 2026 14:12:16 +0000
-Message-ID: <484157.c3977220353@nixpkgs.nixlore.dev>
-In-Reply-To: <484157@nixpkgs.nixlore.dev>
-References: <484157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installFonts: init hook (also migrate fonts as proof of concept)
+Date: Sat, 28 Feb 2026 16:28:36 +0000
+Message-ID: <484477.c3977383096@nixpkgs.nixlore.dev>
+In-Reply-To: <484477@nixpkgs.nixlore.dev>
+References: <484477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484157#issuecomment-3977220353
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484477#issuecomment-3977383096
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6482
+RE: docs
+Will do! I'll take a look at how some similar documentation is formatted today and put a draft together.
