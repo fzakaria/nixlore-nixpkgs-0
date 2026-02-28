@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.holistic-trace-analysis: drop
-Date: Sat, 28 Feb 2026 16:25:40 +0000
-Message-ID: <495250.rc2867618625@nixpkgs.nixlore.dev>
-In-Reply-To: <495250.patch.e87ac6e8bb05@nixpkgs.nixlore.dev>
-References: <495250@nixpkgs.nixlore.dev> <495250.patch.e87ac6e8bb05@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 16:31:14 +0000
+Message-ID: <495250.rc2867623390@nixpkgs.nixlore.dev>
+In-Reply-To: <495250.rc2867618625@nixpkgs.nixlore.dev>
+References: <495250@nixpkgs.nixlore.dev> <495250.rc2867618625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495250#discussion_r2867618625
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495250#discussion_r2867623390
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    hijri-converter = hijridate; # added 2025-08-07
 > +  holistic-trace-analysis = throw "'holistic-trace-analysis' was removed because there is no such package on PyPI"; # added 2026-02-28
 
-Is it a problem? We building this package from github
+Yes, this package should have a different name. But I'm not gonna fix someone else's obvious mistake.
