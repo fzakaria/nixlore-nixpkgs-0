@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add sauricat
-Date: Sat, 28 Feb 2026 09:51:33 +0000
-Message-ID: <495141.merged.1772272293@nixpkgs.nixlore.dev>
-In-Reply-To: <495141@nixpkgs.nixlore.dev>
-References: <495141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] mailpit: fix build on aarch64-linux
+Date: Sat, 28 Feb 2026 09:53:28 +0000
+Message-ID: <495123.c3976765114@nixpkgs.nixlore.dev>
+In-Reply-To: <495123@nixpkgs.nixlore.dev>
+References: <495123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495141
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495123#issuecomment-3976765114
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 322a20979af3dc169e059418e3ca2d2bc5b5a3ce.
+I ran the nixpkgs review command like so `nixpkgs-review pr 495123 --package mailpit --package mailpit.passthru.tests` which made darwin machines also build the nixos tests. nixos test here is the qemu linux vm test, not just tests in general.
+
+I don't see how I could disable the qemu test for darwin we can just not run it. please tell me if I am missing something here.
