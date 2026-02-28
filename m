@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 4.14.0 -> 4.17.1
-Date: Sat, 28 Feb 2026 08:29:39 +0000
-Message-ID: <495067.merged.1772267379@nixpkgs.nixlore.dev>
-In-Reply-To: <495067@nixpkgs.nixlore.dev>
-References: <495067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2026.02.16.00 -> 2026.02.23.00
+Date: Sat, 28 Feb 2026 08:33:19 +0000
+Message-ID: <495132.r3870254473@nixpkgs.nixlore.dev>
+In-Reply-To: <495132@nixpkgs.nixlore.dev>
+References: <495132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495067
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495132#pullrequestreview-3870254473
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8edb2aa2e23ea30e188e3156257d86db4f41179.
+Approved.
+
+Reviewed-by: amaanq <amaanq@users.noreply.github.com>
