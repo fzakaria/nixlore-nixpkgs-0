@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calibre: 8.16.2 -> 9.4.0; python3.13 -> python3.14; fix build
-Date: Sat, 28 Feb 2026 15:57:37 +0000
-Message-ID: <494483.c3977345734@nixpkgs.nixlore.dev>
-In-Reply-To: <494483@nixpkgs.nixlore.dev>
-References: <494483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
+Date: Sat, 28 Feb 2026 16:20:49 +0000
+Message-ID: <494341.c3977374072@nixpkgs.nixlore.dev>
+In-Reply-To: <494341@nixpkgs.nixlore.dev>
+References: <494341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494483#issuecomment-3977345734
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-3977374072
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The security issues are piling up so I'm just going to work around the build failure as suggested by @wrvsrv in #493843 and mark this PR ready for review.
+I believe the issue might be related to a sign error on Darwin. However, I also noticed the entries "identity: -" and "notarize: false" in the `seanime-denshi/package.json`, which suggests that the signing process in electron-builder should be disabled. I'm not very familiar with Electron building on Darwin, but I agree with marking it as `platforms = electron.meta.platforms` and `broken = !stdenv.hostPlatform.isX86_64 || !stdenv.hostPlatform.isLinux`.
