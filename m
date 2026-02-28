@@ -1,48 +1,813 @@
-From: "Haennetz" <Haennetz@users.noreply.github.com>
+From: "haennetz" <me@haennetz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add xota pkgs and module
-Date: Sat, 28 Feb 2026 16:04:04 +0000
-Message-ID: <495246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xota: init at 0.0.1
+Date: Sat, 28 Feb 2026 16:04:05 +0000
+Message-ID: <495246.patch.260c6c71fcd8@nixpkgs.nixlore.dev>
+In-Reply-To: <495246@nixpkgs.nixlore.dev>
+References: <495246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495246/commits/260c6c71fcd81af5fbb11376f3f3d017bd865e7d
 X-GitHub-Login: Haennetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged [xota](https://github.com/nischu/xOTA), a platform to host temporary amateur radio activies, and added a module to set it up in nixos.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/nischu/xOTA/tree/main
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495246
-base-commit: f490651abaa28d4d25812dc4475ec88b99748016
+ pkgs/by-name/xo/xota/default.patch            |  55 ++
+ pkgs/by-name/xo/xota/nix/default.nix          |  40 ++
+ pkgs/by-name/xo/xota/nix/workspace-state.json | 586 ++++++++++++++++++
+ pkgs/by-name/xo/xota/package.nix              |  82 +++
+ 4 files changed, 763 insertions(+)
+ create mode 100644 pkgs/by-name/xo/xota/default.patch
+ create mode 100644 pkgs/by-name/xo/xota/nix/default.nix
+ create mode 100644 pkgs/by-name/xo/xota/nix/workspace-state.json
+ create mode 100644 pkgs/by-name/xo/xota/package.nix
+
+diff --git a/pkgs/by-name/xo/xota/default.patch b/pkgs/by-name/xo/xota/default.patch
+new file mode 100644
+index 000000000000..a885d8008aff
+--- /dev/null
++++ b/pkgs/by-name/xo/xota/default.patch
+@@ -0,0 +1,55 @@
++diff --git a/Resources/Views/include_navbar.leaf b/Resources/Views/include_navbar.leaf
++index 8cf84d8..9f55edc 100644
++--- a/Resources/Views/include_navbar.leaf
+++++ b/Resources/Views/include_navbar.leaf
++@@ -9,7 +9,6 @@
++         </button>
++         <div id="navbarSupportedContent" class="collapse navbar-collapse">
++           <ul class="navbar-nav">
++-            <li class="nav-item"><a class="nav-link" href="https://38c3.c3nav.de/l/tota" target="_blank">Map</a></li>
++             <li class="nav-item"><a class="nav-link" href="/#(common.namingTheme.referenceSlug)/">#(common.namingTheme.referencePlural)</a></li>
++             <li class="nav-item"><a class="nav-link" href="/user/">Users</a></li>
++             <li class="nav-item"><a class="nav-link" href="/spot/">Spots</a></li>
++diff --git a/Sources/App/configure.swift b/Sources/App/configure.swift
++index 8b87e30..31da2b2 100644
++--- a/Sources/App/configure.swift
+++++ b/Sources/App/configure.swift
++@@ -9,7 +9,7 @@ import Vapor
++ public func configure(_ app: Application) async throws {
++ 	// uncomment to serve files from /Public folder
++ 	app.middleware.use(FileMiddleware(publicDirectory: app.directory.publicDirectory))
++-	
+++
++ 	// TODO: read from config
++ 	app.namingTheme = NamingTheme(
++ 		activityName: "TOTA at 38C3",
++@@ -50,8 +50,6 @@ public func configure(_ app: Application) async throws {
++ 
++ #if DEBUG
++ 	app.migrations.add(SeedSampleData())
++-#else
++-	app.migrations.add(Seed38C3Data())
++ #endif
++ 
++ 	// Session handling
++@@ -132,20 +130,6 @@ func configureAwards(_ app: Application) async throws {
++ 	app.awardCheckers.append(AwardCheckerTrainee())
++ 
++ 	// 38C3 specific:
++-	app.awardCheckers.append(AwardCheckerBasementConnection())
++-	app.awardCheckers.append(AwardCheckerInHouseDX())
++-	app.awardCheckers.append(AwardCheckerActivatedLevel(level: 9))
++-	app.awardCheckers.append(AwardCheckerActivatedLevel(level: 0))
++-	app.awardCheckers.append(AwardCheckerActivatedLevel(level: 1))
++-	app.awardCheckers.append(AwardCheckerActivatedLevel(level: 2))
++-	app.awardCheckers.append(AwardCheckerActivatedLevel(level: 3))
++-	app.awardCheckers.append(AwardCheckerActivatedLevel(level: 4))
++-	app.awardCheckers.append(AwardCheckerHuntedLevel(level: 9))
++-	app.awardCheckers.append(AwardCheckerHuntedLevel(level: 0))
++-	app.awardCheckers.append(AwardCheckerHuntedLevel(level: 1))
++-	app.awardCheckers.append(AwardCheckerHuntedLevel(level: 2))
++-	app.awardCheckers.append(AwardCheckerHuntedLevel(level: 3))
++-	app.awardCheckers.append(AwardCheckerHuntedLevel(level: 4))
++ 
++ }
++ 
+diff --git a/pkgs/by-name/xo/xota/nix/default.nix b/pkgs/by-name/xo/xota/nix/default.nix
+new file mode 100644
+index 000000000000..f989c5607c69
+--- /dev/null
++++ b/pkgs/by-name/xo/xota/nix/default.nix
+@@ -0,0 +1,40 @@
++# This file was generated by swiftpm2nix.
++{
++  workspaceStateFile = ./workspace-state.json;
++  hashes = {
++    "async-http-client" = "sha256-0OnYm8xuTj0VxfZAhlWrJ9HLf+NEelZ0BtyuzL8IdG4=";
++    "async-kit" = "sha256-LkdewLzElqT5FKmEqQiUhutSLII1hznVzGA8Mkrn1Sk=";
++    "console-kit" = "sha256-dTixBzMcvWgienEf8UmDp70IsREtV76GQZfi8ANq/ic=";
++    "fluent" = "sha256-RK6NrZNEKubqoIMXmfvTD9hTgIyPnkAOJVaHWJZZ0tQ=";
++    "fluent-kit" = "sha256-nVBB6IwBBGAg3Qjq4y8QFwpmLexyRmJi40mXenNURzM=";
++    "fluent-sqlite-driver" = "sha256-B1xzpHmQS0sG9bUH6IWS9kPdG9JpY7VSpmNmAqLLCCI=";
++    "Imperial" = "sha256-AR35U+kSqs4MNukutZCyURTcw3AXR/8CuymjAmTcMtg=";
++    "jwt-kit" = "sha256-daijhZg2ZM5oqGJeXhw3kDYxQ0ZNgkcMMti985EEwlg=";
++    "leaf" = "sha256-Dhi5aWSbJk4jYMPz5gLIXsb95TrOUn8g+LrK8pujzp8=";
++    "leaf-kit" = "sha256-1iEKCndWfHtbocz21gR34crUTa4d4IDIVFXoNG+hCQQ=";
++    "multipart-kit" = "sha256-Xim6TmgoRfbmDssizHZzOGoXkrREsC2yP2XIJoLEIkM=";
++    "queues" = "sha256-P/jfFR491NKkQWxKbNKO/Ewz96QAEZja5RsbYlofZAE=";
++    "routing-kit" = "sha256-RGYRKGjMNzyEQTxoN6/p1bG+Po8EU8z93RYqaB+zgm4=";
++    "sql-kit" = "sha256-A8JSLaVxv3mDf92of6ytJHHN7l+2/c2WeDx/sC7e2GY=";
++    "sqlite-kit" = "sha256-V5kHqDFI3XQJTRTpjNixFDivOsg1xqmowxTpV+CK8+w=";
++    "sqlite-nio" = "sha256-Dpi9snTZG1lBmLt8d8vKZkDrAZY7bTxag6CzUUwTTRo=";
++    "swift-algorithms" = "sha256-pACmYtWt7D6/0hVsFqEy3hIUSfmhRl3aYxk7h2VqVZE=";
++    "swift-asn1" = "sha256-9WrDipPXevLnevsu3VEF2/W1l38vZIrXDCorpKZ6edo=";
++    "swift-atomics" = "sha256-Ho3/BDUwAVGG26u8Jz2j1mwqFRcLc+DTlqTyGelM+Gc=";
++    "swift-collections" = "sha256-igD3I9BHDGQAU6pAwfb2nAJ+p3BWH8iaPg7A7gq/Ej0=";
++    "swift-crypto" = "sha256-PfaOjxs4uLnpCYeDRBF9/KnoIhU98P8WZpnOnfizkmI=";
++    "swift-http-types" = "sha256-fkLDTEyh0p1TqYlAuiJAhm2Z6B/kRD0OumvUKMRs5rg=";
++    "swift-log" = "sha256-yac5LstybSO5Sk3WxBG6kcYfQZdWU7rNIflCcjBbluA=";
++    "swift-metrics" = "sha256-288MIyJxxTq62rWxGXEXL0CQGTPaTWKLICfheI3JJcQ=";
++    "swift-nio" = "sha256-mEHDEWi2SDNBaMuF5k4F2sUyU+KDkbuM1zjQ8yW1Q0k=";
++    "swift-nio-extras" = "sha256-YzAs+vxfViRj4uWBU1vtpsTpdSUCCq7kPhwOR6KfpoA=";
++    "swift-nio-http2" = "sha256-SLd70K866CGOHxtj8ayQjM8srDUQu0dUVoICTxXaYmg=";
++    "swift-nio-ssl" = "sha256-dcCoIn4n9EWcNTILUEz0unFqXYzeDC9i32zEgm2BiIs=";
++    "swift-nio-transport-services" = "sha256-Y6bAXI1bZb5EqSPkS27hA/ftUoJbL+rdKz6auTDP/RQ=";
++    "swift-numerics" = "sha256-D4cOMa26NYhVzRz3le5CPydn9qEFbFLAqgonPRB0cVo=";
++    "swift-system" = "sha256-JYdYLOGkM2vbyab2XG6V818UmBLHAQB7VghfPbLduME=";
++    "vapor" = "sha256-3hY8lYN4D5JhmVYbsl0b83rMiyZwnaXOvm/wcfa1s6I=";
++    "vapor-queues-fluent-driver" = "sha256-ZUf0xS7FZTeALxX5gDesjTWR/O7DKQQykBNtoFW9uuE=";
++    "websocket-kit" = "sha256-7iGAokO5jHBoEvLoVsg4qHnEcWE9C0QLZb5L/kk7xzA=";
++  };
++}
+diff --git a/pkgs/by-name/xo/xota/nix/workspace-state.json b/pkgs/by-name/xo/xota/nix/workspace-state.json
+new file mode 100644
+index 000000000000..97d6002160e1
+--- /dev/null
++++ b/pkgs/by-name/xo/xota/nix/workspace-state.json
+@@ -0,0 +1,586 @@
++{
++  "object": {
++    "artifacts": [],
++    "dependencies": [
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "async-http-client",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/swift-server/async-http-client.git",
++          "name": "async-http-client"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "2119f0d9cc1b334e25447fe43d3693c0e60e6234",
++            "version": "1.24.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "async-http-client"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "async-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/async-kit.git",
++          "name": "async-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "e048c8ee94967e8d8a1c2ec0e1156d6f7fa34d31",
++            "version": "1.20.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "async-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "console-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/console-kit.git",
++          "name": "console-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "966d89ae64cd71c652a1e981bc971de59d64f13d",
++            "version": "4.15.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "console-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "fluent",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/fluent.git",
++          "name": "fluent"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "223b27d04ab2b51c25503c9922eecbcdf6c12f89",
++            "version": "4.12.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "fluent"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "fluent-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/fluent-kit.git",
++          "name": "fluent-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "614d3ec27cdef50cfb9fc3cfd382b6a4d9578cff",
++            "version": "1.49.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "fluent-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "fluent-sqlite-driver",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/fluent-sqlite-driver.git",
++          "name": "fluent-sqlite-driver"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "6e3a5ff7f2cb733771a6bd71dd3a491cce79f24d",
++            "version": "4.8.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "fluent-sqlite-driver"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "imperial",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor-community/Imperial.git",
++          "name": "Imperial"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "aaa23b9c4e0fe0b399c2b6cf17447e686daadf1d",
++            "version": "1.2.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "Imperial"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "jwt-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/jwt-kit.git",
++          "name": "jwt-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "13e7513b3ba0afa13967daf77af2fb4ad087306c",
++            "version": "4.13.5"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "jwt-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "leaf",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/leaf.git",
++          "name": "leaf"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "bf48d2423c00292b5937c60166c7db99705cae47",
++            "version": "4.4.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "leaf"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "leaf-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/leaf-kit.git",
++          "name": "leaf-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "d0ca4417166ef7868d28ad21bc77d36b8735a0fc",
++            "version": "1.11.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "leaf-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "multipart-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/multipart-kit.git",
++          "name": "multipart-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "a31236f24bfd2ea2f520a74575881f6731d7ae68",
++            "version": "4.7.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "multipart-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "queues",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/queues.git",
++          "name": "queues"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "7511f2d573f032c4d5e6929d2bc36f5191d1c424",
++            "version": "1.17.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "queues"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "routing-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/routing-kit.git",
++          "name": "routing-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "8c9a227476555c55837e569be71944e02a056b72",
++            "version": "4.9.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "routing-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "sql-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/sql-kit.git",
++          "name": "sql-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "e0b35ff07601465dd9f3af19a1c23083acaae3bd",
++            "version": "3.32.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "sql-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "sqlite-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/sqlite-kit.git",
++          "name": "sqlite-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "f35a863ecc2da5d563b836a9a696b148b0f4169f",
++            "version": "4.5.2"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "sqlite-kit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "sqlite-nio",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/sqlite-nio.git",
++          "name": "sqlite-nio"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "40bf9b9fa938290176ec933540e08f39fc887f06",
++            "version": "1.10.4"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "sqlite-nio"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-algorithms",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-algorithms.git",
++          "name": "swift-algorithms"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "f6919dfc309e7f1b56224378b11e28bab5bccc42",
++            "version": "1.2.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-algorithms"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-asn1",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-asn1.git",
++          "name": "swift-asn1"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "7faebca1ea4f9aaf0cda1cef7c43aecd2311ddf6",
++            "version": "1.3.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-asn1"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-atomics",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-atomics.git",
++          "name": "swift-atomics"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "cd142fd2f64be2100422d658e7411e39489da985",
++            "version": "1.2.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-atomics"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-collections",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-collections.git",
++          "name": "swift-collections"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "671108c96644956dddcd89dd59c203dcdb36cec7",
++            "version": "1.1.4"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-collections"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-crypto",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-crypto.git",
++          "name": "swift-crypto"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "ff0f781cf7c6a22d52957e50b104f5768b50c779",
++            "version": "3.10.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-crypto"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-http-types",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-http-types",
++          "name": "swift-http-types"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "ef18d829e8b92d731ad27bb81583edd2094d1ce3",
++            "version": "1.3.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-http-types"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-log",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-log.git",
++          "name": "swift-log"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
++            "version": "1.6.2"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-log"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-metrics",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-metrics.git",
++          "name": "swift-metrics"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "e0165b53d49b413dd987526b641e05e246782685",
++            "version": "2.5.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-metrics"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-nio",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-nio.git",
++          "name": "swift-nio"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "dca6594f65308c761a9c409e09fbf35f48d50d34",
++            "version": "2.77.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-nio"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-nio-extras",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-nio-extras.git",
++          "name": "swift-nio-extras"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "2e9746cfc57554f70b650b021b6ae4738abef3e6",
++            "version": "1.24.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-nio-extras"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-nio-http2",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-nio-http2.git",
++          "name": "swift-nio-http2"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "eaa71bb6ae082eee5a07407b1ad0cbd8f48f9dca",
++            "version": "1.34.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-nio-http2"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-nio-ssl",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-nio-ssl.git",
++          "name": "swift-nio-ssl"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "c7e95421334b1068490b5d41314a50e70bab23d1",
++            "version": "2.29.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-nio-ssl"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-nio-transport-services",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-nio-transport-services.git",
++          "name": "swift-nio-transport-services"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "bbd5e63cf949b7db0c9edaf7a21e141c52afe214",
++            "version": "1.23.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-nio-transport-services"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-numerics",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-numerics.git",
++          "name": "swift-numerics"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "0a5bc04095a675662cf24757cc0640aa2204253b",
++            "version": "1.0.2"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-numerics"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-system",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-system.git",
++          "name": "swift-system"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
++            "version": "1.4.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-system"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "vapor",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/vapor.git",
++          "name": "vapor"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "3aeeb6fab5112fb10ce699b5a80207e5cf571c32",
++            "version": "4.106.7"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "vapor"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "vapor-queues-fluent-driver",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/m-barthelemy/vapor-queues-fluent-driver.git",
++          "name": "QueuesFluentDriver"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "e2ce6775850bdbe277cb2e5792d05eff42434f52",
++            "version": "3.0.0-beta1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "vapor-queues-fluent-driver"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "websocket-kit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/vapor/websocket-kit.git",
++          "name": "websocket-kit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "4232d34efa49f633ba61afde365d3896fc7f8740",
++            "version": "2.15.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "websocket-kit"
++      }
++    ]
++  },
++  "version": 6
++}
+diff --git a/pkgs/by-name/xo/xota/package.nix b/pkgs/by-name/xo/xota/package.nix
+new file mode 100644
+index 000000000000..8f724f8ada11
+--- /dev/null
++++ b/pkgs/by-name/xo/xota/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  pkgs,
++  swift,
++  swiftpm,
++  swiftpm2nix,
++  swift-corelibs-libdispatch,
++  eventName ? "38C3",
++  additionalAwords ? "",
++  additionalPatches ? [ ],
++  fetchFromGitHub,
++}:
++let
++  generated = swiftpm2nix.helpers ./nix;
++  stdenv = pkgs.clangStdenv;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xota";
++  version = "0.0.1";
++  env.LD_LIBRARY_PATH = lib.optionalString (
++    !stdenv.hostPlatform.isDarwin
++  ) "${pkgs.swiftPackages.Dispatch}/lib";
++
++  src = fetchFromGitHub {
++    owner = "nischu";
++    repo = "xOTA";
++    rev = "main";
++    hash = "sha256-XmSvflrvDOYBC68hL/pmc7TKgqcQTFwmCyr4mujYSAM=";
++  };
++
++  nativeBuildInputs = [
++    swift
++    swiftpm
++    swift-corelibs-libdispatch
++    pkgs.libz
++  ];
++
++  patches = [
++    ./default.patch
++  ]
++  ++ additionalPatches;
++
++  postPatch = ''
++    substituteInPlace Sources/App/configure.swift --replace-fail "// 38C3 specific:" "${additionalAwords}"
++    substituteInPlace Sources/App/configure.swift --replace-fail 38C3 ${eventName}
++    substituteInPlace Sources/App/configure.swift --replace-fail 38c3.totawatch.de ${lib.strings.toLower eventName}.totawatch.de
++    substituteInPlace Resources/Views/rules.leaf --replace 38C3 ${eventName}
++  '';
++  configurePhase = ''
++    runHook preConfigure
++
++    ${generated.configure}
++
++    runHook postConfigure
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # This is a special function that invokes swiftpm to find the location
++    # of the binaries it produced.
++    binPath="$(swiftpmBinPath)"
++    # Now perform any installation steps.
++    mkdir -p $out/bin
++    cp $binPath/xOTA_App $out/bin/
++    find -L $binPath -regex '.*\.resources$' -exec cp -Ra {} $out/ \;
++    [ -d ./Public ] && { mv ./Public $out/Public; } || true
++    [ -d ./Resources ] && { mv ./Resources $out/Resources; } || true
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = ''
++      xOTA is a platform to host temporary amateur radio activies that have similar mechanics as Islands on the Air (IOTA) or Parks on the Air (POTA). It has been used the first time at 37C3 in Hamburg in December 2023 as Toilets on the Air (TOTA).
++    '';
++    license = lib.licenses.mit;
++    homepage = "https://github.com/nischu/xOTA";
++    platforms = swift.meta.platforms;
++    maintainers = with lib.maintainers; [ haennetz ];
++  };
++})
