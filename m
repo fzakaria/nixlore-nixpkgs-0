@@ -1,28 +1,19 @@
-From: "DarkJaguar91" <DarkJaguar91@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] polymath: init at 1.4.0.7
-Date: Sat, 28 Feb 2026 20:40:05 +0000
-Message-ID: <495100.rc2867867431@nixpkgs.nixlore.dev>
-In-Reply-To: <495100.rc2867816068@nixpkgs.nixlore.dev>
-References: <495100@nixpkgs.nixlore.dev> <495100.rc2867816068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorfuldarkglobal6-kde: Porting plasma theme
+Date: Sat, 28 Feb 2026 20:40:50 +0000
+Message-ID: <495221.c3977772377@nixpkgs.nixlore.dev>
+In-Reply-To: <495221@nixpkgs.nixlore.dev>
+References: <495221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495100#discussion_r2867867431
-X-GitHub-Login: DarkJaguar91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221#issuecomment-3977772377
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polymath/package.nix b/pkgs/by-name/po/polymath/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +            coreutils
-> +            gnugrep
-> +          ]
-> +        }
-> +
-> +    # Fix Paths in Desktop file
-> +    sed -i -e "s|Exec=.*|Exec=$out/bin/polymath|g" $out/share/applications/polymath.desktop
-> +    sed -i -e "s|Icon=.*|Icon=$out/share/pixmaps/polymath.png|g" $out/share/applications/polymath.desktop
+`$out/share/icons/Colorful-Dark` appears to be empty, and you seem to have placed the package in two places. 
 
-Thanks for the info, tested and it is indeed working once I removed the file type as well
-https://github.com/user-attachments/assets/cb0e3d40-1458-4c08-a476-4d09f5d2b204
+Additionally, you still need to rebase to combine your two package init commits, and reorder them to put the maintainer commit first. I don't use Plasma myself, so I can't give further review on the output structure.
+
+EDIT: your maintainer list commit seems to have been deleted, fyi that needs to come before the package init
