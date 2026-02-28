@@ -1,48 +1,121 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "Marcos Benevides" <marcos.schonfinkel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcp: init at 0.22.8
-Date: Sat, 28 Feb 2026 17:46:09 +0000
-Message-ID: <495264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcp: init at 0.22.8
+Date: Sat, 28 Feb 2026 17:46:10 +0000
+Message-ID: <495264.patch.546ba5562496@nixpkgs.nixlore.dev>
+In-Reply-To: <495264@nixpkgs.nixlore.dev>
+References: <495264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495264/commits/546ba55624967ae2dfbdde60e5eb749a0d5f55e0
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages [dcp](https://github.com/microsoft/dcp), a project that is a dependency of larger projects (like [.NET aspire](https://github.com/dotnet/aspire)).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495264
-base-commit: 80c8eb1779ca2aa3a84a9c553dd1ef1e3430867b
+ pkgs/by-name/dc/dcp/package.nix | 95 +++++++++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 pkgs/by-name/dc/dcp/package.nix
+
+diff --git a/pkgs/by-name/dc/dcp/package.nix b/pkgs/by-name/dc/dcp/package.nix
+new file mode 100644
+index 000000000000..726770fe7844
+--- /dev/null
++++ b/pkgs/by-name/dc/dcp/package.nix
+@@ -0,0 +1,95 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  bash,
++  protobuf,
++  protoc-gen-go,
++  protoc-gen-go-grpc,
++  kubernetes-controller-tools,
++  installShellFiles,
++  nix-update-script,
++  writableTmpDirAsHomeHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "dcp";
++  version = "0.22.8";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "dcp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fhRTJYtkvPaPw73VZYvm8/GMhUqvnlBoazQziWXrH2U=";
++  };
++
++  vendorHash = "sha256-MRsd0+ySmZ8FlX6RBfW1LSYc1RcTMYu0Ji+0uFEWH3M=";
++
++  # This is required so we:
++  # - Delete an inconsistent vendor directory from upstream
++  # - Avoid running a preBuild before the codegen step
++  overrideModAttrs = _: {
++    preBuild = null;
++    postUnpack = ''
++      rm -rf $sourceRoot/vendor
++    '';
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++    protoc-gen-go
++    protoc-gen-go-grpc
++    writableTmpDirAsHomeHook
++  ];
++
++  # Run code generation using the upstream Makefile.
++  # Override SHELL for Nix sandbox compatibility.
++  # Use full paths for PROTOC and CONTROLLER_GEN to avoid Makefile target conflicts.
++  preBuild = ''
++    make generate \
++      SHELL="${bash}/bin/bash -o pipefail" \
++      PROTOC="${protobuf}/bin/protoc" \
++      CONTROLLER_GEN="${kubernetes-controller-tools}/bin/controller-gen"
++  '';
++
++  subPackages = [
++    "cmd/dcp"
++    "cmd/dcptun"
++  ];
++
++  ldflags =
++    let
++      pkg = "github.com/microsoft/dcp/internal/version";
++    in
++    [
++      "-s"
++      "-w"
++      "-X ${pkg}.ProductVersion=${finalAttrs.version}"
++      "-X ${pkg}.CommitHash=v${finalAttrs.version}"
++    ];
++
++  # The dcptun binary should be named dcptun_c for compatibility
++  # https://github.com/microsoft/dcp/blob/3146b1dd5b2ea283947f846a55bf2e01c294e2ba/Makefile#L103
++  postInstall = ''
++    mv $out/bin/dcptun $out/bin/dcptun_c
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd dcp \
++      --bash <($out/bin/dcp completion bash) \
++      --fish <($out/bin/dcp completion fish) \
++      --zsh <($out/bin/dcp completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Developer Control Plane - API server and CLI for managing developer workloads";
++    homepage = "https://github.com/microsoft/dcp";
++    changelog = "https://github.com/microsoft/dcp/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mtrsk ];
++    mainProgram = "dcp";
++    platforms = lib.platforms.unix;
++  };
++})
