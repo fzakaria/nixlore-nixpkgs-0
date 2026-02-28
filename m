@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.osc: 1.23.0 -> 1.24.0
-Date: Sat, 28 Feb 2026 01:34:12 +0000
-Message-ID: <495052.patch.1ca29090a14c@nixpkgs.nixlore.dev>
-In-Reply-To: <495052@nixpkgs.nixlore.dev>
-References: <495052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.langgraph-store-mongodb: 0.1.1 -> 0.2.0
+Date: Sat, 28 Feb 2026 01:35:24 +0000
+Message-ID: <495051.c3975989961@nixpkgs.nixlore.dev>
+In-Reply-To: <495051@nixpkgs.nixlore.dev>
+References: <495051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495052/commits/1ca29090a14cf264cd6ad8e595d8e2e3d55c72cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495051#issuecomment-3975989961
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/osc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/osc/default.nix b/pkgs/development/python-modules/osc/default.nix
-index 20a28afd26a2..66107e0999f3 100644
---- a/pkgs/development/python-modules/osc/default.nix
-+++ b/pkgs/development/python-modules/osc/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "osc";
--  version = "1.23.0";
-+  version = "1.24.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "openSUSE";
-     repo = "osc";
-     rev = version;
--    hash = "sha256-FcoFWNiuSdU5qGNGJACxD9RpDDw1D9yRzVGVaXy39GY=";
-+    hash = "sha256-EPt+HTvDhBEs1sf1yrG+aawRcP1yd/+kY4OTeVHHFt4=";
-   };
- 
-   buildInputs = [ bashInteractive ]; # needed for bash-completion helper
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495051`
+Commit: `5c6fdb315ba2365392d12b98ee3ff495e3186442`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
