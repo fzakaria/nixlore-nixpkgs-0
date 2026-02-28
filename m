@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nextcloud32Apps: add files_linkeditor
-Date: Sat, 28 Feb 2026 20:05:16 +0000
-Message-ID: <495295.patch.69bfbe4b3f46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextcloud{32,33}Apps: add guests
+Date: Sat, 28 Feb 2026 20:05:17 +0000
+Message-ID: <495295.patch.9442a9911d72@nixpkgs.nixlore.dev>
 In-Reply-To: <495295@nixpkgs.nixlore.dev>
 References: <495295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495295/commits/69bfbe4b3f464778e9563caf1152105a453758d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495295/commits/9442a9911d720bd73cbbad7df7351d1031f212ea
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/servers/nextcloud/packages/32.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/33.json             | 10 ++++++++++
  pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
- 2 files changed, 11 insertions(+)
+ 3 files changed, 21 insertions(+)
 
 diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
-index 68a594d55985..2f9255735805 100644
+index 2f9255735805..4466e3133e90 100644
 --- a/pkgs/servers/nextcloud/packages/32.json
 +++ b/pkgs/servers/nextcloud/packages/32.json
-@@ -109,6 +109,16 @@
+@@ -159,6 +159,16 @@
        "agpl"
      ]
    },
-+  "files_linkeditor": {
-+    "hash": "sha256-KCrCtciMc2CfTK2AbjWGgwK35/8H0MZmV8ay7BtOHYI=",
-+    "url": "https://github.com/te-online/nextcloud-app-releases/raw/main/files_linkeditor/v1.1.23/files_linkeditor.tar.gz",
-+    "version": "1.1.23",
-+    "description": "### External web links in Nextcloud!\n* ✍️ **create and edit** .URL and .webloc links in the file view\n* 🌍 **open links** by clicking them and confirming you want to go to the external site\n* 📤 **works in public shares** so you can share links easily with others\n* 🔄 **sync your links** as .URL and .webloc are web links as created on most operating systems.\n\n_[View changelog](https://github.com/te-online/files_linkeditor/blob/main/CHANGELOG.md)_",
-+    "homepage": "https://github.com/te-online/files_linkeditor",
++  "guests": {
++    "hash": "sha256-P0RToE38jA/dB/B3N3q9RFlZlH1earzDMc7q0qp8tjM=",
++    "url": "https://github.com/nextcloud-releases/guests/releases/download/v4.6.0/guests-v4.6.0.tar.gz",
++    "version": "4.6.0",
++    "description": "👥 Allows for better collaboration with external users by allowing users to create guests account.\n\nGuests accounts can be created from the share menu by entering either the recipients email or name and choosing \"create guest account\", once the share is created the guest user will receive an email notification about the mail with a link to set their password.\n\nGuests users can only access files shared to them and cannot create any files outside of shares, additionally, the apps accessible to guest accounts are whitelisted.",
++    "homepage": "https://github.com/nextcloud/guests/",
 +    "licenses": [
 +      "agpl"
 +    ]
 +  },
-   "files_retention": {
-     "hash": "sha256-48fC7VDNZs2+qienMP5hBAWgRkm/i+Q2WXnrd8fz16Q=",
-     "url": "https://github.com/nextcloud-releases/files_retention/releases/download/v3.0.0/files_retention-v3.0.0.tar.gz",
+   "impersonate": {
+     "hash": "sha256-mOlaUYaGRoYITwjIpwhUnKLh9HOVef77dCpFP4bC5RQ=",
+     "url": "https://github.com/nextcloud-releases/impersonate/releases/download/v3.0.1/impersonate-v3.0.1.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
+index d85b380ccc50..dd4b35a79acb 100644
+--- a/pkgs/servers/nextcloud/packages/33.json
++++ b/pkgs/servers/nextcloud/packages/33.json
+@@ -149,6 +149,16 @@
+       "agpl"
+     ]
+   },
++  "guests": {
++    "hash": "sha256-P0RToE38jA/dB/B3N3q9RFlZlH1earzDMc7q0qp8tjM=",
++    "url": "https://github.com/nextcloud-releases/guests/releases/download/v4.6.0/guests-v4.6.0.tar.gz",
++    "version": "4.6.0",
++    "description": "👥 Allows for better collaboration with external users by allowing users to create guests account.\n\nGuests accounts can be created from the share menu by entering either the recipients email or name and choosing \"create guest account\", once the share is created the guest user will receive an email notification about the mail with a link to set their password.\n\nGuests users can only access files shared to them and cannot create any files outside of shares, additionally, the apps accessible to guest accounts are whitelisted.",
++    "homepage": "https://github.com/nextcloud/guests/",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "impersonate": {
+     "hash": "sha256-gAitAuNsRP1EbtO7VayGbL+2IlEoFQsomrPegUEDbqg=",
+     "url": "https://github.com/nextcloud-releases/impersonate/releases/download/v4.0.0/impersonate-v4.0.0.tar.gz",
 diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index b47def840713..14a277ef51b4 100644
+index 14a277ef51b4..1b6514a61083 100644
 --- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
 +++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -11,6 +11,7 @@
- , "deck": "agpl3Plus"
- , "end_to_end_encryption": "agpl3Plus"
- , "files_automatedtagging" : "agpl3Plus"
-+, "files_linkeditor": "agpl3Plus"
- , "files_markdown": "agpl3Plus"
- , "files_mindmap": "agpl3Plus"
- , "files_retention": "agpl3Plus"
+@@ -19,6 +19,7 @@
+ , "forms": "agpl3Plus"
+ , "gpoddersync": "agpl3Only"
+ , "groupfolders": "agpl3Plus"
++, "guests": "agpl3Plus"
+ , "impersonate": "agpl3Plus"
+ , "integration_deepl": "agpl3Plus"
+ , "integration_openai": "agpl3Only"
