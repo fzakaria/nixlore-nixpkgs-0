@@ -1,19 +1,17 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
-Date: Sat, 28 Feb 2026 13:41:47 +0000
-Message-ID: <494912.rc2867482252@nixpkgs.nixlore.dev>
-In-Reply-To: <494912.patch.42977ec89201@nixpkgs.nixlore.dev>
-References: <494912@nixpkgs.nixlore.dev> <494912.patch.42977ec89201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] manifold: 3.3.2 -> 3.4.0
+Date: Sat, 28 Feb 2026 13:44:35 +0000
+Message-ID: <494851.r3870453937@nixpkgs.nixlore.dev>
+In-Reply-To: <494851@nixpkgs.nixlore.dev>
+References: <494851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#discussion_r2867482252
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494851#pullrequestreview-3870453937
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-server/default.nix b/pkgs/development/python-modules/devpi-server/default.nix
-> @@ -31,7 +32,7 @@
->    nixosTests,
+Approved.
 
-For consistency, you might want to do your re-ordering and grouping (dependencies, build-inputs, nix scaffolding, ...) plus corresponding comments here, too, and maybe remove `setuptools-changelog-shortener`, as well. But LGTM anyway.
+Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
