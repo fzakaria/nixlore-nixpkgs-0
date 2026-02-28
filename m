@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ppdeep: 20260218 -> 20260221
-Date: Sat, 28 Feb 2026 08:59:24 +0000
-Message-ID: <494467.r3870267930@nixpkgs.nixlore.dev>
-In-Reply-To: <494467@nixpkgs.nixlore.dev>
-References: <494467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-unwrapped: 147.0.2 -> 148.0
+Date: Sat, 28 Feb 2026 09:03:52 +0000
+Message-ID: <494149.r3870270334@nixpkgs.nixlore.dev>
+In-Reply-To: <494149@nixpkgs.nixlore.dev>
+References: <494149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494467#pullrequestreview-3870267930
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494149#pullrequestreview-3870270334
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+I've been using this exact build for a couple days, no issues.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
