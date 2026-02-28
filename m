@@ -1,37 +1,19 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-novaclient: 18.11.0 -> 18.12.0
-Date: Sat, 28 Feb 2026 12:12:25 +0000
-Message-ID: <495178.c3977082872@nixpkgs.nixlore.dev>
-In-Reply-To: <495178@nixpkgs.nixlore.dev>
-References: <495178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] colorfuldarkglobal6-kde: Porting plasma theme
+Date: Sat, 28 Feb 2026 12:15:43 +0000
+Message-ID: <495166.r3870402950@nixpkgs.nixlore.dev>
+In-Reply-To: <495166@nixpkgs.nixlore.dev>
+References: <495166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495178#issuecomment-3977082872
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495166#pullrequestreview-3870402950
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `x86_64-linux`
+Changes requested.
 
-  :white_check_mark: 5 packages built:
+Welcome to nixpkgs!
 
-- nixpkgs-manual
-- python313Packages.python-novaclient
-- python313Packages.python-novaclient.dist
-- python314Packages.python-novaclient
-- python314Packages.python-novaclient.dist
-
-## Tests:
-```
-> nova --version
-nova CLI is deprecated and will be removed in a future release
-18.12.0
-
-> nova list
-+--------------------------------------+------------------+-------------------+------------+-------------+----------------------------------------------+
-| ID                                   | Name             | Status            | Task State | Power State | Networks                                     |
-+--------------------------------------+------------------+-------------------+------------+-------------+----------------------------------------------+
-| 25cd347a-7c11-4479-88fa-d2796de903be | vinetos-l3-tools | SHELVED_OFFLOADED | -          | Shutdown    | ext-net1=37.156.47.144, 2001:1600:16:10::54c |
-+--------------------------------------+------------------+-------------------+------------+-------------+----------------------------------------------+
-```
+Please make sure to follow our commit conventions, and format your code with nixfmt. I'll take another look after that, I didn't want to slam you with a giant review all at once
