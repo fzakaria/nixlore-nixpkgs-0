@@ -1,15 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lxc: 6.0.5 -> 6.0.6
-Date: Sat, 28 Feb 2026 01:05:48 +0000
-Message-ID: <495038.merged.1772240748@nixpkgs.nixlore.dev>
-In-Reply-To: <495038@nixpkgs.nixlore.dev>
-References: <495038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
+Date: Sat, 28 Feb 2026 01:10:07 +0000
+Message-ID: <494912.rc2866817294@nixpkgs.nixlore.dev>
+In-Reply-To: <494912.patch.c6a270fcbcb8@nixpkgs.nixlore.dev>
+References: <494912@nixpkgs.nixlore.dev> <494912.patch.c6a270fcbcb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495038
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#discussion_r2866817294
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d0b088884007bf6748dfaa5cde8cff451d59c149.
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -20,37 +22,40 @@ buildPythonPackage (finalAttrs: {
+>    version = "2.1.1-unstable-2026-01-22";
+>    pyproject = true;
+> 
+> -  # build-system broken for 3.14, package incompatible <3.13
+> -  disabled = pythonOlder "3.13" || pythonAtLeast "3.14";
+
+Did you test this with 3.11 and 3.12? Asking because your nixpkgs-review reports don't show them.
