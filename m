@@ -1,63 +1,132 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python3Packages.scanpy: fix build
-Date: Sat, 28 Feb 2026 10:30:49 +0000
-Message-ID: <495151.patch.04f9a5f5c41c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python3Packages.skrl: cleanup, fix
+Date: Sat, 28 Feb 2026 10:30:50 +0000
+Message-ID: <495151.patch.c2f1b88ee8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <495151@nixpkgs.nixlore.dev>
 References: <495151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/04f9a5f5c41ce41670095ac36c024ee171b4f8b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/c2f1b88ee8e930f88d9e2e38d86130f754a93402
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scanpy/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../python-modules/skrl/default.nix           | 70 +++++++++++--------
+ 1 file changed, 41 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
-index 88b1f4c7f624..6d4880c5f0b4 100644
---- a/pkgs/development/python-modules/scanpy/default.nix
-+++ b/pkgs/development/python-modules/scanpy/default.nix
-@@ -45,6 +45,7 @@
-   scikit-misc,
+diff --git a/pkgs/development/python-modules/skrl/default.nix b/pkgs/development/python-modules/skrl/default.nix
+index 991899643be9..0b37d4d0261b 100644
+--- a/pkgs/development/python-modules/skrl/default.nix
++++ b/pkgs/development/python-modules/skrl/default.nix
+@@ -2,18 +2,30 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   setuptools,
++
++  # dependencies
+   gym,
+   gymnasium,
+-  torch,
++  packaging,
+   tensorboard,
++  torch,
+   tqdm,
+   wandb,
+-  packaging,
++
++  # tests
++  flax,
++  jax,
++  optax,
++  pettingzoo,
++  pygame,
++  pymunk,
+   pytestCheckHook,
+ }:
  
-   # tests
-+  dependency-groups,
-   jinja2,
-   pytest-cov-stub,
-   pytest-mock,
-@@ -156,6 +157,7 @@ buildPythonPackage (finalAttrs: {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "skrl";
+   version = "1.4.3";
+   pyproject = true;
+@@ -21,49 +33,49 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "Toni-SM";
+     repo = "skrl";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-5lkoYAmMIWqK3+E3WxXMWS9zal2DhZkfl30EkrHKpdI=";
    };
  
-   nativeCheckInputs = [
-+    dependency-groups
-     jinja2
-     pytest-cov-stub
-     pytest-mock
-@@ -172,6 +174,12 @@ buildPythonPackage (finalAttrs: {
-     export NUMBA_CACHE_DIR=$(mktemp -d);
-   '';
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-+  pytestFlagsArray = [
-+    # UserWarning: 'where' used without 'out', expect unitialized memory in output.
-+    # If this is intentional, use out=None.
-+    "-Wignore::UserWarning"
-+  ];
-+
-   disabledTestPaths = [
-     # try to download data:
-     "tests/test_aggregated.py"
-@@ -221,6 +229,11 @@ buildPythonPackage (finalAttrs: {
-     # 'write/test.h5ad', errno = 2, error message = 'No such file or directory', flags = 13, o_flags
-     # = 242)
-     "test_write"
-+
-+    # Snapshot tests failing because of warnings in output
-+    "scanpy.datasets._datasets.krumsiek11"
-+    "scanpy.datasets._datasets.toggleswitch"
-+    "scanpy.preprocessing._simple.filter_cells"
+-  propagatedBuildInputs = [
++  dependencies = [
+     gym
+     gymnasium
+-    torch
++    packaging
+     tensorboard
++    torch
+     tqdm
+     wandb
+-    packaging
    ];
  
-   pythonImportsCheck = [ "scanpy" ];
+-  nativeCheckInputs = [ pytestCheckHook ];
+-  doCheck = torch.cudaSupport;
++  pythonImportsCheck = [ "skrl" ];
++
++  nativeCheckInputs = [
++    flax
++    jax
++    optax
++    pettingzoo
++    pygame
++    pymunk
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # TypeError: The array passed to from_dlpack must have __dlpack__ and __dlpack_device__ methods
++    "test_env"
++    "test_multi_agent_env"
+ 
+-  pythonImportsCheck = [
+-    "skrl"
+-    "skrl.agents"
+-    "skrl.agents.torch"
+-    "skrl.envs"
+-    "skrl.envs.torch"
+-    "skrl.models"
+-    "skrl.models.torch"
+-    "skrl.resources"
+-    "skrl.resources.noises"
+-    "skrl.resources.noises.torch"
+-    "skrl.resources.schedulers"
+-    "skrl.resources.schedulers.torch"
+-    "skrl.trainers"
+-    "skrl.trainers.torch"
+-    "skrl.utils"
+-    "skrl.utils.model_instantiators"
++    # OverflowError
++    "test_key"
+   ];
+ 
+   meta = {
+     description = "Reinforcement learning library using PyTorch focusing on readability and simplicity";
+-    changelog = "https://github.com/Toni-SM/skrl/releases/tag/${version}";
+     homepage = "https://skrl.readthedocs.io";
++    downloadPage = "https://github.com/Toni-SM/skrl";
++    changelog = "https://github.com/Toni-SM/skrl/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+-}
++})
