@@ -1,17 +1,15 @@
-From: "SemtexError" <SemtexError@users.noreply.github.com>
+From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfx: 2.78.4 -> 2.78.5
-Date: Sat, 28 Feb 2026 16:11:17 +0000
-Message-ID: <494656.r3870549109@nixpkgs.nixlore.dev>
-In-Reply-To: <494656@nixpkgs.nixlore.dev>
-References: <494656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypyllant: 0.9.9 -> 0.9.10
+Date: Sat, 28 Feb 2026 16:13:25 +0000
+Message-ID: <494788.closed.1772295205@nixpkgs.nixlore.dev>
+In-Reply-To: <494788@nixpkgs.nixlore.dev>
+References: <494788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494656#pullrequestreview-3870549109
-X-GitHub-Login: SemtexError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494788
+X-GitHub-Login: github-merge-queue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SemtexError <SemtexError@users.noreply.github.com>
+Closed without merging.
