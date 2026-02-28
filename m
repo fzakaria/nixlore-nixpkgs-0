@@ -1,28 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprviz: 0.8.0 -> 0.8.1
-Date: Sat, 28 Feb 2026 14:14:37 +0000
-Message-ID: <495193.c3977223170@nixpkgs.nixlore.dev>
-In-Reply-To: <495193@nixpkgs.nixlore.dev>
-References: <495193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] colorfuldarkglobal6-kde: Porting plasma theme
+Date: Sat, 28 Feb 2026 14:15:08 +0000
+Message-ID: <495166.c3977223748@nixpkgs.nixlore.dev>
+In-Reply-To: <495166@nixpkgs.nixlore.dev>
+References: <495166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495193#issuecomment-3977223170
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495166#issuecomment-3977223748
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timasoft wants to merge this PR.
+This is why it's very helpful to make PRs on branches other than master :) There's two ways to solve it, if it had been only a few commits in between, you could fix it with git rebase pretty easily, but if you aren't terribly comfortable with git it is going to be really tricky. This is what I would recommend, just for the sake of making this straightforward:
+- Copy the package file to somewhere else on your computer, outside of the git repo, you don't want to lose it
+- back in the repo, run `git remote add upstream https://github.com/NixOS/nixpkgs.git` (this adds a reference to the unmodified nixpkgs to the things your git can reference)
+- `git reset --hard upstream/master` (git reset --hard is typically not ideal, but it's good enough here: basically you are reverting your master to be the same as the upstream nixpkgs one) **this is why we need to move your changes out of the repo, without doing that you will just lose them**
+- `git push origin master --force` (push the clean version)
+- `git switch -c colorfuldarkglobal6-kde` (always work on a separate branch!!)
+- move your changes back into the repo, and commit them again 
+ 
+you'll have to recreate this PR, I'll come help you again and finish the review, feel free to ask for help here again after the git reset auto-closes it if you're having issues remaking the PR on a new branch
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: timasoft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: timasoft is a maintainer of all touched packages.
+your commits should be:
+- maintainers: add liamthexpl0rer
+- colorfuldarkglobal6-kde: init at 0-unstable-2026-01-29 (when there isn't a specific number, you use the commit date)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+after that, if you do need to rebase, it will be much easier because you won't have to untangle existing commits from your own.
+
+Sorry for the wall of text!
