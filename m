@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "GGenken" <GGenken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The restic backup module should better scope the `forget` command
-Date: Fri, 20 Feb 2026 13:17:40 +0000
-Message-ID: <465973.c3934484585@nixpkgs.nixlore.dev>
-In-Reply-To: <465973@nixpkgs.nixlore.dev>
-References: <465973@nixpkgs.nixlore.dev>
+Subject: Re: jitsi-meet: Whiteboard synchronization issues
+Date: Sat, 28 Feb 2026 17:55:29 +0000
+Message-ID: <465784.c3977500013@nixpkgs.nixlore.dev>
+In-Reply-To: <465784@nixpkgs.nixlore.dev>
+References: <465784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465973#issuecomment-3934484585
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465784#issuecomment-3977500013
+X-GitHub-Login: GGenken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I've been working on solving this and a bunch of related issues: https://github.com/NixOS/nixpkgs/pull/492460
+Got fixed in some release of nixpkgs (using `3aadb7ca9eac2891d52a9dec199d9580a6e2bf44`, maybe even earlier).
