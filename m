@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gvm-tools: 25.4.6 -> 25.4.7
-Date: Sat, 28 Feb 2026 01:19:12 +0000
-Message-ID: <495049.patch.ec7ed3c1026d@nixpkgs.nixlore.dev>
-In-Reply-To: <495049@nixpkgs.nixlore.dev>
-References: <495049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
+Date: Sat, 28 Feb 2026 01:20:30 +0000
+Message-ID: <494912.rc2866829483@nixpkgs.nixlore.dev>
+In-Reply-To: <494912.rc2866817294@nixpkgs.nixlore.dev>
+References: <494912@nixpkgs.nixlore.dev> <494912.rc2866817294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495049/commits/ec7ed3c1026d58830f10c9782cfdd3fb121bb971
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#discussion_r2866829483
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gvm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -20,37 +22,40 @@ buildPythonPackage (finalAttrs: {
+>    version = "2.1.1-unstable-2026-01-22";
+>    pyproject = true;
+> 
+> -  # build-system broken for 3.14, package incompatible <3.13
+> -  disabled = pythonOlder "3.13" || pythonAtLeast "3.14";
 
-diff --git a/pkgs/development/python-modules/gvm-tools/default.nix b/pkgs/development/python-modules/gvm-tools/default.nix
-index 9fc6cdff22d8..948958291798 100644
---- a/pkgs/development/python-modules/gvm-tools/default.nix
-+++ b/pkgs/development/python-modules/gvm-tools/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gvm-tools";
--  version = "25.4.6";
-+  version = "25.4.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "gvm-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cx2eGE+oEZXLi9Zw769jzQAUwEUOavh4lSfYNn7aBsM=";
-+    hash = "sha256-4RcpnQpWTwOXzaUYLToR2S3KVJ9q7Pdecge3s6L8sd8=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+In that case shouldn't it be `disabled = pythonOlder "3.12;"` rather than removing the entire line?
