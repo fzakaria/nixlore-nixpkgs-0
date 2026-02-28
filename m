@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typesetter: 0.10.1 -> 0.11.1
-Date: Sat, 28 Feb 2026 08:20:22 +0000
-Message-ID: <495072.r3870240612@nixpkgs.nixlore.dev>
-In-Reply-To: <495072@nixpkgs.nixlore.dev>
-References: <495072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.6.0 -> 1.7.1
+Date: Sat, 28 Feb 2026 08:21:21 +0000
+Message-ID: <495109.r3870242085@nixpkgs.nixlore.dev>
+In-Reply-To: <495109@nixpkgs.nixlore.dev>
+References: <495109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495072#pullrequestreview-3870240612
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495109#pullrequestreview-3870242085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
