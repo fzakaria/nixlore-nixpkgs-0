@@ -1,27 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "of-the-stars" <of-the-stars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hoptodesk: init at 1.46.90
-Date: Sat, 28 Feb 2026 19:41:17 +0000
-Message-ID: <495142.c3977643348@nixpkgs.nixlore.dev>
-In-Reply-To: <495142@nixpkgs.nixlore.dev>
-References: <495142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] obsidian-headless: init at 0.0.3
+Date: Sat, 28 Feb 2026 19:41:45 +0000
+Message-ID: <495287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#issuecomment-3977643348
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495287
+X-GitHub-Login: of-the-stars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add linux-pam to buildInputs
-```
-       >     libgobject-2.0.so.0 -> found: /nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib
-       >     libglib-2.0.so.0 -> found: /nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib
-       >     libuuid.so.1 -> found: /nix/store/q8d0h2kvc0h3w6d5wrvipfp2kji7ph3c-util-linux-minimal-2.41.3-lib/lib
-       > setting RPATH to: /nix/store/97rn2wpm09db8278qzjvbss9ybxhfsxf-gcc-15.2.0-libgcc/lib:/nix/store/q43d6pbb9qxyhj6hq4id5mdg6gfrz6gv-gtk+3-3.24.51/lib:/nix/store/v42v9jm1a5v7i9b0wzgmm83jwpp1r4mn-pango-1.57.0/lib:/nix/store/zjarzxjwirqym8wasmzgvqjvvp3bbwr9-cairo-1.18.4/lib:/nix/store/f8f11x06gi8ycykwb2yyhv5jgjj5b8fv-gdk-pixbuf-2.44.5/lib:/nix/store/1qm74vf93ik1xjrr9kl6qvjrklljlcqh-glib-2.86.3/lib:/nix/store/q8d0h2kvc0h3w6d5wrvipfp2kji7ph3c-util-linux-minimal-2.41.3-lib/lib
-       > auto-patchelf: 1 dependencies could not be satisfied
-       > error: auto-patchelf could not satisfy dependency libpam.so.0 wanted by /nix/store/hn2zjcwhfl2qk9r16nibzz14wba19gg6-hoptodesk-1.45.9/bin/hoptodesk
-       > auto-patchelf failed to find all the required dependencies.
-       > Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
-       For full logs, run:
-         nix log /nix/store/bsfl99f1v5qw0g3ggia990cyajb3db1y-hoptodesk-1.45.9.drv
-```
+Packages [obsidian-headless](https://github.com/obsidianmd/obsidian-headless), a package to use Obsidian's [Sync](https://obsidian.md/sync) feature without opening the application.
+
+https://help.obsidian.md/sync/headless
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495287
+base-commit: 3c0f3ec873c7319196185a10ce061f9f9cd36c19
