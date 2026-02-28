@@ -1,27 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Sat, 28 Feb 2026 15:34:38 +0000
-Message-ID: <478109.rc2867573017@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.patch.7f6ea2a15f67@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.patch.7f6ea2a15f67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
+Date: Sat, 28 Feb 2026 15:51:11 +0000
+Message-ID: <478074.c3977337785@nixpkgs.nixlore.dev>
+In-Reply-To: <478074@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2867573017
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#issuecomment-3977337785
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/containers.nix b/nixos/tests/nixos-test-driver/containers.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +  containers = {
-> +    c1 = {
-> +      networking.firewall.enable = false;
-> +      virtualisation.vlans = [ 1 ];
-> +    };
-> +    c2 = {
-> +      networking.firewall.enable = false;
+> I thought the same that applies to `pretix-banktool` also applies here: Just knowing that it builds does not mean it'll actually work, and since I don't have a setup to actually confirm that it works, I'll pin it. (Which is also why I thought I'd have to pin `saldo` as well.)
 
-Also, not sure I follow why the turned-off firewall is needed here?
+I wouldn't worry about saldo as much because it doesn't pin a certain version of fints.
