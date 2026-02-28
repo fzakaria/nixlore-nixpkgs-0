@@ -1,23 +1,17 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
-Date: Sat, 28 Feb 2026 01:20:30 +0000
-Message-ID: <494912.rc2866829483@nixpkgs.nixlore.dev>
-In-Reply-To: <494912.rc2866817294@nixpkgs.nixlore.dev>
-References: <494912@nixpkgs.nixlore.dev> <494912.rc2866817294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mount-zip: 1.10 -> 1.12
+Date: Sat, 28 Feb 2026 01:22:39 +0000
+Message-ID: <494994.r3869821325@nixpkgs.nixlore.dev>
+In-Reply-To: <494994@nixpkgs.nixlore.dev>
+References: <494994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#discussion_r2866829483
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494994#pullrequestreview-3869821325
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-> @@ -20,37 +22,40 @@ buildPythonPackage (finalAttrs: {
->    version = "2.1.1-unstable-2026-01-22";
->    pyproject = true;
-> 
-> -  # build-system broken for 3.14, package incompatible <3.13
-> -  disabled = pythonOlder "3.13" || pythonAtLeast "3.14";
+Approved.
 
-In that case shouldn't it be `disabled = pythonOlder "3.12;"` rather than removing the entire line?
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
