@@ -1,108 +1,41 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python3Packages.apache-tvm-ffi: init at 0.1.9
+Subject: VMware Workstation out-of-bound read vulnerability
 Date: Sat, 28 Feb 2026 10:30:41 +0000
-Message-ID: <495151.patch.3f023e4cebd3@nixpkgs.nixlore.dev>
-In-Reply-To: <495151@nixpkgs.nixlore.dev>
-References: <495151@nixpkgs.nixlore.dev>
+Message-ID: <495152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/3f023e4cebd32eb21f1703de4160a74f492a02af
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495152
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apache-tvm-ffi/default.nix | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/apache-tvm-ffi/default.nix
+- [CVE-2026-22717](https://nvd.nist.gov/vuln/detail/CVE-2026-22717)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0488)
+- affected package maintainers: cc @vifino, @cawilliamson, @deinferno
 
-diff --git a/pkgs/development/python-modules/apache-tvm-ffi/default.nix b/pkgs/development/python-modules/apache-tvm-ffi/default.nix
-new file mode 100644
-index 000000000000..b4cd7aa67562
---- /dev/null
-+++ b/pkgs/development/python-modules/apache-tvm-ffi/default.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  cmake,
-+  cython,
-+  ninja,
-+  scikit-build-core,
-+  setuptools-scm,
-+
-+  # dependencies
-+  typing-extensions,
-+
-+  # tests
-+  numpy,
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "apache-tvm-ffi";
-+  version = "0.1.9";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "tvm-ffi";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-XnlM//WW2TbjbmzYBq6itJQ7R3J646UMVQUVhV5Afwc=";
-+  };
-+
-+  build-system = [
-+    cmake
-+    cython
-+    ninja
-+    scikit-build-core
-+    setuptools-scm
-+  ];
-+  dontUseCmakeConfigure = true;
-+
-+  dependencies = [
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    cpp = [
-+      ninja
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "tvm_ffi" ];
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  meta = {
-+    description = "Open ABI and FFI for Machine Learning Systems";
-+    changelog = "https://github.com/apache/tvm-ffi/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://github.com/apache/tvm-ffi";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6bb7a027f12..1d89c5e30dd5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -834,6 +834,8 @@ self: super: with self; {
- 
-   apache-beam = callPackage ../development/python-modules/apache-beam { };
- 
-+  apache-tvm-ffi = callPackage ../development/python-modules/apache-tvm-ffi { };
-+
-   apcaccess = callPackage ../development/python-modules/apcaccess { };
- 
-   apeye = callPackage ../development/python-modules/apeye { };
+## Description
+
+Out-of-bound read vulnerability in VMware Workstation 25H1 and below on any platform allows an actor with non-administrative privileges on a guest VM to obtain limited information disclosure from the machine where VMware Workstation is installed.
+
+CVSS CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+
+Affected packages
+- `vmware-workstation` (17.6.4@nixos-25.11, 17.6.4@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/36986
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495152
