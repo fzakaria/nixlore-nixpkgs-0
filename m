@@ -1,42 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_14/46]_gnome-desktop:_44.4_=E2=86=92_44.5?=
-Date: Sat, 28 Feb 2026 22:04:29 +0000
-Message-ID: <495324.patch.f33d536d311f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/46] gnome-shell: fix crash with hands-free profile
+Date: Sat, 28 Feb 2026 22:04:30 +0000
+Message-ID: <495324.patch.96039667f40b@nixpkgs.nixlore.dev>
 In-Reply-To: <495324@nixpkgs.nixlore.dev>
 References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/f33d536d311f225f77b64e33f73bdfc11c5876a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/96039667f40b4f16b8ee1d71b1cb9b283d6abdaf
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/44.4...44.5
-(cherry picked from commit 3075e60eb42d2b9cab834ed5a946c3bdf28ae37f)
+(cherry picked from commit f6375b5135bc913580bb50c2c0736fd808aea24a)
 ---
- pkgs/by-name/gn/gnome-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-shell/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/gn/gnome-desktop/package.nix b/pkgs/by-name/gn/gnome-desktop/package.nix
-index c8467b86fc34..998995947ca3 100644
---- a/pkgs/by-name/gn/gnome-desktop/package.nix
-+++ b/pkgs/by-name/gn/gnome-desktop/package.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
+index 3619fece42a2..3ffad3a901a7 100644
+--- a/pkgs/by-name/gn/gnome-shell/package.nix
++++ b/pkgs/by-name/gn/gnome-shell/package.nix
+@@ -111,6 +111,15 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/dcd112d9708954187e7490564c2229d82ba5326f/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
+       hash = "sha256-mgXty5HhiwUO1UV3/eDgWtauQKM0cRFQ0U7uocST25s=";
+     })
++
++    # Fix crash when switching to hands-free mode on a bluetooth headset
++    (fetchpatch {
++      name = "fix-bluetooth-handsfree-crash.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31.patch";
++      hash = "sha256-jFbItlXT05nnp825R/HvsWDFxAMzL4z36CsxhQ2sEIY=";
++      stripLen = 1;
++      extraPrefix = "subprojects/gvc/";
++    })
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-desktop";
--  version = "44.4";
-+  version = "44.5";
- 
-   outputs = [
-     "out"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major finalAttrs.version}/gnome-desktop-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-HYy5xqMo62ibDBJpz1ODTMhNhR1+cZcM2ruoJwa0SYQ=";
-+    sha256 = "sha256-IOCZWm46A+jBAmxaJ7w/Reaf/MOSrXQ9yrYQelQdIy8=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isLinux [
+   nativeBuildInputs = [
