@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.23.3 -> 0.23.6
-Date: Sat, 28 Feb 2026 17:35:20 +0000
-Message-ID: <495249.merged.1772300120@nixpkgs.nixlore.dev>
-In-Reply-To: <495249@nixpkgs.nixlore.dev>
-References: <495249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-02-28
+Date: Sat, 28 Feb 2026 17:35:31 +0000
+Message-ID: <495258.c3977474832@nixpkgs.nixlore.dev>
+In-Reply-To: <495258@nixpkgs.nixlore.dev>
+References: <495258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495258#issuecomment-3977474832
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7ff82388125b3173be50c186c08044f3b415995.
+oops missed that in my test. saw the jdupes build failure and missed the gitui one. i'll fix
