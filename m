@@ -1,27 +1,27 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "LilaHummel" <LilaHummel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Sat, 28 Feb 2026 16:35:30 +0000
-Message-ID: <494785.rc2867626833@nixpkgs.nixlore.dev>
-In-Reply-To: <494785.rc2867620795@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev> <494785.rc2867620795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac2mp3: init at 1.0.1
+Date: Sat, 28 Feb 2026 16:47:36 +0000
+Message-ID: <494902.rc2867638215@nixpkgs.nixlore.dev>
+In-Reply-To: <494902.rc2867336234@nixpkgs.nixlore.dev>
+References: <494902@nixpkgs.nixlore.dev> <494902.rc2867336234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2867626833
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902#discussion_r2867638215
+X-GitHub-Login: LilaHummel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-> @@ -57,13 +75,13 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/fl/flac2mp3/package.nix b/pkgs/by-name/fl/flac2mp3/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
->        --set "NODE_ENV" "production" \
->        --set "NO_LOGFILES" "true" \
-> -      --set "TSX_TSCONFIG_PATH" "$out/lib/rsshub/tsconfig.json" \
-> -      --append-flags "$out/lib/rsshub/dist/index.mjs"
-> +      --add-flags "$out/lib/rsshub/dist/index.mjs"
->    '';
->  
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
+> +    repo = "flac2mp3";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-mzZAlCMQYcKEkeJ0464zE1+F5KwA9IjvAbx6aZVCaxI=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/robinbowes/flac2mp3/pull/59.patch";
 
-I verified with `nix-update`, it supports update the version automatically with `nix-update-script`, while `unstableGitUpdater` requires naming version manually
+Fair.
