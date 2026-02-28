@@ -1,48 +1,48 @@
-From: "sauricat" <sauricat@users.noreply.github.com>
+From: "sauricat" <saurica@kazv.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add sauricat
-Date: Sat, 28 Feb 2026 09:23:39 +0000
-Message-ID: <495141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add sauricat
+Date: Sat, 28 Feb 2026 09:23:40 +0000
+Message-ID: <495141.patch.e48c9b5318dc@nixpkgs.nixlore.dev>
+In-Reply-To: <495141@nixpkgs.nixlore.dev>
+References: <495141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495141/commits/e48c9b5318dc4b7400ae0fa05b162906cb5e98d0
 X-GitHub-Login: sauricat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding my previous contribution #492434, I would like to add myself as a maintainer.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495141
-base-commit: 6d6092fe8a1556a44453fef335239860bc1cb738
+ maintainers/maintainer-list.nix           | 6 ++++++
+ pkgs/by-name/gn/gnu-smalltalk/package.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30d0d618f687..c304ebff9c23 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23797,6 +23797,12 @@
+     github = "saulecabrera";
+     githubId = 1423601;
+   };
++  sauricat = {
++    email = "linshu1729@protonmail.com";
++    github = "sauricat";
++    githubId = 3533655;
++    name = "Shu";
++  };
+   sauyon = {
+     email = "s@uyon.co";
+     github = "sauyon";
+diff --git a/pkgs/by-name/gn/gnu-smalltalk/package.nix b/pkgs/by-name/gn/gnu-smalltalk/package.nix
+index 069c0a4b1682..87811a8543a0 100644
+--- a/pkgs/by-name/gn/gnu-smalltalk/package.nix
++++ b/pkgs/by-name/gn/gnu-smalltalk/package.nix
+@@ -94,6 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
+       lgpl2
+     ];
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ sauricat ];
+   };
+ })
