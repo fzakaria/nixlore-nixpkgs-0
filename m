@@ -1,25 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gnome-extension-manager: 0.6.3 -> 0.6.5
-Date: Sat, 28 Feb 2026 17:38:14 +0000
-Message-ID: <491147.r3870628799@nixpkgs.nixlore.dev>
-In-Reply-To: <491147@nixpkgs.nixlore.dev>
-References: <491147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
+Date: Sat, 28 Feb 2026 17:49:23 +0000
+Message-ID: <491148.rc2867703154@nixpkgs.nixlore.dev>
+In-Reply-To: <491148.rc2866702352@nixpkgs.nixlore.dev>
+References: <491148@nixpkgs.nixlore.dev> <491148.rc2866702352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491147#pullrequestreview-3870628799
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#discussion_r2867703154
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/ll/llr/package.nix b/pkgs/by-name/ll/llr/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  buildInputs = [
+> +    gmp
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace lprime.h \
+> +      --replace-fail "#define _chdir		chdir" "#define _chdir(x) (0)"
+> +  '';
 
-Backports the upstream nixpkgs update for `gnome-extension-manager` to the 25.11 branch, limiting the backport to the version bump and corresponding source hash.
-
-**Changes:**
-- Bump `gnome-extension-manager` from `0.6.3` to `0.6.5`.
-- Update the `fetchFromGitHub` source hash to match `v0.6.5`.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+It fixes a segmentation fault at runtime. `_chdir` was being called with NULL or invalid pointers.
