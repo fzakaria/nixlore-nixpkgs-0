@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.415 -> 0.0.420; disable auto update
-Date: Sat, 28 Feb 2026 06:48:21 +0000
-Message-ID: <495050.rc2867148377@nixpkgs.nixlore.dev>
-In-Reply-To: <495050.patch.8deb04521ab3@nixpkgs.nixlore.dev>
-References: <495050@nixpkgs.nixlore.dev> <495050.patch.8deb04521ab3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: 0.53.3 -> 0.54.0
+Date: Sat, 28 Feb 2026 06:51:01 +0000
+Message-ID: <494919.c3976546293@nixpkgs.nixlore.dev>
+In-Reply-To: <494919@nixpkgs.nixlore.dev>
+References: <494919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495050#discussion_r2867148377
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494919#issuecomment-3976546293
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
-> @@ -21,7 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
->      inherit (srcConfig) hash;
->    };
->  
-> -  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-> +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ] ++ [
-> +    makeBinaryWrapper
-> +  ];
-
-```suggestion
-  nativeBuildInputs = [ makeBinaryWrapper ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-```
+Can you incorporate changes from this commit? https://github.com/NixOS/nixpkgs/pull/495106/changes/d24c1c625a047d36fa43cd394de5dc50c53e6557
