@@ -1,90 +1,28 @@
-From: "Marco Bulgarini" <marco.bulgarini@hivemq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubernetes-helmPlugins.helm-schema-dadav: init at 0.21.2
-Date: Sat, 28 Feb 2026 16:35:10 +0000
-Message-ID: <495252.patch.cacfedc9422f@nixpkgs.nixlore.dev>
-In-Reply-To: <495252@nixpkgs.nixlore.dev>
-References: <495252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jreleaser-cli: 1.22.0 -> 1.23.0
+Date: Sat, 28 Feb 2026 16:45:55 +0000
+Message-ID: <495209.c3977405381@nixpkgs.nixlore.dev>
+In-Reply-To: <495209@nixpkgs.nixlore.dev>
+References: <495209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495252/commits/cacfedc9422f402d044cb8ed6c049d6432b85d46
-X-GitHub-Login: blacksd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495209#issuecomment-3977405381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marco Bulgarini <marco.bulgarini@hivemq.com>
----
- .../cluster/helm/plugins/default.nix          |  2 +
- .../helm/plugins/helm-schema-dadav.nix        | 50 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/helm/plugins/helm-schema-dadav.nix
+@I-Al-Istannen wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/default.nix b/pkgs/applications/networking/cluster/helm/plugins/default.nix
-index 1b99112f116b..da16f4b7b99f 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/default.nix
-@@ -18,6 +18,8 @@ in
- 
-   helm-secrets = callPackage ./helm-secrets.nix { };
- 
-+  helm-schema-dadav = callPackage ./helm-schema-dadav.nix { };
-+
-   inherit helm-schema-losisin;
- 
-   # Alias for backwards compatibility, points to the original package
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema-dadav.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema-dadav.nix
-new file mode 100644
-index 000000000000..7e3a0ba09387
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-schema-dadav.nix
-@@ -0,0 +1,50 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "helm-schema-dadav";
-+  version = "0.21.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "dadav";
-+    repo = "helm-schema";
-+    tag = finalAttrs.version;
-+    hash = "sha256-nN+i0HrgybS/fyhyEaAb/VH24noyV7dE4svrEhH8cs8=";
-+  };
-+
-+  vendorHash = "sha256-JV9/za2NeRmWTLrP9Urr5Ak/Am85uFTq+hFgTurtPUU=";
-+
-+  subPackages = [ "cmd/helm-schema" ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  postPatch = ''
-+    # Remove the install and upgrade hooks
-+    sed -i '/^hooks:/,+2 d' plugin.yaml
-+  '';
-+
-+  postInstall = ''
-+    install -dm755 $out/${finalAttrs.pname}
-+    mv $out/bin $out/${finalAttrs.pname}/
-+    install -m644 -Dt $out/${finalAttrs.pname} plugin.yaml
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/${finalAttrs.pname}/bin/helm-schema";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    mainProgram = "helm-schema";
-+    description = "Helm plugin for generating JSON schemas from Helm charts values files";
-+    homepage = "https://github.com/dadav/helm-schema";
-+    changelog = "https://github.com/dadav/helm-schema/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: I-Al-Istannen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: I-Al-Istannen is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
