@@ -1,17 +1,17 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Sat, 28 Feb 2026 17:56:49 +0000
-Message-ID: <494785.r3870645235@nixpkgs.nixlore.dev>
-In-Reply-To: <494785@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xrt: init at 2.21.75; fastflowlm: init at 0.9.34
+Date: Sat, 28 Feb 2026 17:58:47 +0000
+Message-ID: <494907.c3977504255@nixpkgs.nixlore.dev>
+In-Reply-To: <494907@nixpkgs.nixlore.dev>
+References: <494907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#pullrequestreview-3870645235
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494907#issuecomment-3977504255
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Heads up: amdxdna kernel module is not compatible with the firmware (major 7, minor 2 and onward) in latest kernel. This breaks loading the module so `/dev/accel/accel0` will not be visible.
 
-Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
+Tracking issue: https://gitlab.freedesktop.org/drm/amd/-/issues/5009
