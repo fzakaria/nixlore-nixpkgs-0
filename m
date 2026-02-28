@@ -1,23 +1,25 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyprland: 2.6.2 -> 3.1.0
-Date: Sat, 28 Feb 2026 15:02:39 +0000
-Message-ID: <495228.rc2867547425@nixpkgs.nixlore.dev>
-In-Reply-To: <495228.patch.fb657cf1ce7d@nixpkgs.nixlore.dev>
-References: <495228@nixpkgs.nixlore.dev> <495228.patch.fb657cf1ce7d@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 15:03:52 +0000
+Message-ID: <495228.c3977281500@nixpkgs.nixlore.dev>
+In-Reply-To: <495228@nixpkgs.nixlore.dev>
+References: <495228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495228#discussion_r2867547425
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495228#issuecomment-3977281500
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-> @@ -7,14 +7,14 @@
->  
->  python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "pyprland";
-> -  version = "2.6.2";
-> +  version = "3.1.0";
-
-PR description doesn’t include a changelog link or summary of upstream changes. Since this is a major bump (2.x → 3.x), please link the upstream release notes/changelog and call out any breaking changes so reviewers can assess packaging adjustments (deps, entrypoints, removed modules).
+This currently does not build. CC @illdefined
+```
+      > Executing pythonImportsCheckPhase
+       > Check whether the following modules can be imported: pyprland pyprland.adapters pyprland.adapters.menus pyprland.command pyprland.common pyprland.ipc pyprland.plugins pyprland.plugins.experimental pyprland.plugins.expose pyprland.plugins.fetch_client_menu pyprland.plugins.interface pyprland.plugins.layout_center pyprland.plugins.lost_windows pyprland.plugins.magnify pyprland.plugins.monitors pyprland.plugins.monitors_v0 pyprland.plugins.pyprland pyprland.plugins.scratchpads pyprland.plugins.shift_monitors pyprland.plugins.shortcuts_menu pyprland.plugins.system_notifier pyprland.plugins.toggle_dpms pyprland.plugins.toggle_special pyprland.plugins.workspaces_follow_focus
+       > Traceback (most recent call last):
+       >   File "<string>", line 1, in <module>
+       >     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+       >                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       >   File "<string>", line 1, in <lambda>
+       >     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+```
