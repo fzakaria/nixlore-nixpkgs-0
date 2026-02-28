@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ppdeep: 20260218 -> 20260221
-Date: Sat, 28 Feb 2026 09:05:07 +0000
-Message-ID: <494467.merged.1772269507@nixpkgs.nixlore.dev>
-In-Reply-To: <494467@nixpkgs.nixlore.dev>
-References: <494467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-unwrapped: 147.0.2 -> 148.0
+Date: Sat, 28 Feb 2026 09:09:27 +0000
+Message-ID: <494149.merged.1772269767@nixpkgs.nixlore.dev>
+In-Reply-To: <494149@nixpkgs.nixlore.dev>
+References: <494149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494467
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494149
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a2da3d6b5cd55a12b6c8131ac68ae2003b874f.
+Merged into release-25.11 as d81c789b21da4e4f8cfc6ddb1ba1be76a200d657.
