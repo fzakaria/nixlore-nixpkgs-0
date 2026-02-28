@@ -1,30 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-diagrams: init at 0.9.0
-Date: Sat, 28 Feb 2026 19:31:59 +0000
-Message-ID: <495231.rc2867802395@nixpkgs.nixlore.dev>
-In-Reply-To: <495231.patch.13061f1371c6@nixpkgs.nixlore.dev>
-References: <495231@nixpkgs.nixlore.dev> <495231.patch.13061f1371c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoptodesk: init at 1.46.90
+Date: Sat, 28 Feb 2026 19:34:52 +0000
+Message-ID: <495142.rc2867804729@nixpkgs.nixlore.dev>
+In-Reply-To: <495142.patch.7cb4c2a2efb9@nixpkgs.nixlore.dev>
+References: <495142@nixpkgs.nixlore.dev> <495142.patch.7cb4c2a2efb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495231#discussion_r2867802395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#discussion_r2867804729
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kube-diagrams/package.nix b/pkgs/by-name/ku/kube-diagrams/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/ho/hoptodesk/package.nix b/pkgs/by-name/ho/hoptodesk/package.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +      --replace-fail '/usr/bin/env python3' '${pythonEnv}/bin/python'
-> +  '';
+> +    libxfixes
+> +    stdenv.cc.cc.lib
+> +    systemd
+> +    xdotool
+> +    libxrandr
+> +  ];
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r bin/* $out/bin/
-> +    chmod +x $out/bin/*-diagrams
-> +  '';
+> +  unpackCmd = "dpkg-deb -x $curSrc source";
 
 ```suggestion
-runHook postInstall
-  '';
 ```
