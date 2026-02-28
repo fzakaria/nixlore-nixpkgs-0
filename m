@@ -1,136 +1,41 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.cupy: 13.6.0 -> 14.0.1
+Subject: PMD Designer has Stored XSS in VBHTMLRenderer and YAHTMLRenderer via unescaped violation messages
 Date: Sat, 28 Feb 2026 10:30:45 +0000
-Message-ID: <495151.patch.f54a1182d6c7@nixpkgs.nixlore.dev>
-In-Reply-To: <495151@nixpkgs.nixlore.dev>
-References: <495151@nixpkgs.nixlore.dev>
+Message-ID: <495153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/f54a1182d6c76df387a1e80c2aeaea757f2dd88b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495153
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cupy/cupy/compare/v13.6.0...v14.0.1
+- [CVE-2026-28338](https://nvd.nist.gov/vuln/detail/CVE-2026-28338)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0489)
 
-Changelog: https://github.com/cupy/cupy/releases/tag/v14.0.1
+## Description
+
+PMD is an extensible multilanguage static code analyzer. Prior to version 7.22.0, PMD's `vbhtml` and `yahtml` report formats insert rule violation messages into HTML output without escaping. When PMD analyzes untrusted source code containing crafted string literals, the generated HTML report contains executable JavaScript that runs when opened in a browser. Practical impact is limited because `vbhtml` and `yahtml` are legacy formats rarely used in practice. The default `html` format is properly escaped and not affected. Version 7.22.0 contains a fix for the issue.
+
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+
+Affected packages
+- `pmd` (6.55.0@nixos-25.11, 6.55.0@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/pmd/pmd/security/advisories/GHSA-8rr6-2qw5-pc7r
+Upstream patch: https://github.com/pmd/pmd/commit/c140c0e1de5853a08efb84c9f91dfeb015882442
+```
+
 ---
- .../python-modules/cupy/default.nix           | 46 ++++++++++++-------
- 1 file changed, 29 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index c4ba16d92cdd..024c99843ba0 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -1,17 +1,24 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   cython,
--  fastrlock,
--  numpy,
--  pytestCheckHook,
--  mock,
-   setuptools,
-+
-+  # nativeBuildInputs
-   cudaPackages,
--  addDriverRunpath,
-   symlinkJoin,
-+  addDriverRunpath,
-+
-+  # dependencies
-+  numpy,
-+  cuda-pathfinder,
-+
-+  # tests
-+  pytest-mock,
-+  pytestCheckHook,
- }:
- 
- let
-@@ -39,8 +46,7 @@ let
-       libcurand
-       libcusolver
-       libcusparse
--      # NOTE: libcusparse_lt is too new for CuPy, so we must do without.
--      # libcusparse_lt
-+      libcusparse_lt # cusparseLt.h
-     ]
-   );
-   cudatoolkit-joined = symlinkJoin {
-@@ -49,19 +55,26 @@ let
-       outpaths ++ lib.concatMap (outpath: lib.map (output: outpath.${output}) outpath.outputs) outpaths;
-   };
- in
--buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } rec {
-+buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
-   pname = "cupy";
--  version = "13.6.0";
-+  version = "14.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cupy";
-     repo = "cupy";
--    tag = "v${version}";
--    hash = "sha256-nU3VL0MSCN+mI5m7C5sKAjBSL6ybM6YAk5lJiIDY0ck=";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-+    hash = "sha256-TaEJ0BveUCXCRrNq9L49Tfbu0334+cANcVm5qnSOE1Q=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        "Cython>=3.1,<3.2" \
-+        "Cython"
-+  '';
-+
-   env = {
-     LDFLAGS = toString [
-       # Fake libcuda.so (the real one is deployed impurely)
-@@ -83,7 +96,6 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } rec {
- 
-   build-system = [
-     cython
--    fastrlock
-     setuptools
-   ];
- 
-@@ -100,13 +112,13 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } rec {
-   ];
- 
-   dependencies = [
--    fastrlock
-+    cuda-pathfinder
-     numpy
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-mock
-     pytestCheckHook
--    mock
-   ];
- 
-   # Won't work with the GPU, whose drivers won't be accessible from the build
-@@ -124,7 +136,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } rec {
-   meta = {
-     description = "NumPy-compatible matrix library accelerated by CUDA";
-     homepage = "https://cupy.chainer.org/";
--    changelog = "https://github.com/cupy/cupy/releases/tag/${src.tag}";
-+    changelog = "https://github.com/cupy/cupy/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = [
-       "aarch64-linux"
-@@ -132,4 +144,4 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } rec {
-     ];
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/495153
