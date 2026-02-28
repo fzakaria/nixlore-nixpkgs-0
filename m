@@ -1,30 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcp: init at 0.22.8
-Date: Sat, 28 Feb 2026 19:26:33 +0000
-Message-ID: <495264.rc2867797965@nixpkgs.nixlore.dev>
-In-Reply-To: <495264.patch.546ba5562496@nixpkgs.nixlore.dev>
-References: <495264@nixpkgs.nixlore.dev> <495264.patch.546ba5562496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-02-28
+Date: Sat, 28 Feb 2026 19:30:11 +0000
+Message-ID: <495284.r3870729126@nixpkgs.nixlore.dev>
+In-Reply-To: <495284@nixpkgs.nixlore.dev>
+References: <495284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495264#discussion_r2867797965
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495284#pullrequestreview-3870729126
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dc/dcp/package.nix b/pkgs/by-name/dc/dcp/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    ];
-> +
-> +  # The dcptun binary should be named dcptun_c for compatibility
-> +  # https://github.com/microsoft/dcp/blob/3146b1dd5b2ea283947f846a55bf2e01c294e2ba/Makefile#L103
-> +  postInstall = ''
-> +    mv $out/bin/dcptun $out/bin/dcptun_c
-> +
-> +    installShellCompletion --cmd dcp \
-
-```suggestion
-  '' +lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd dcp \
-```
+The PR's base branch is set to `master`, and this PR causes 728 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
