@@ -1,17 +1,19 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
-Date: Sat, 28 Feb 2026 09:39:15 +0000
-Message-ID: <494912.r3870291549@nixpkgs.nixlore.dev>
-In-Reply-To: <494912@nixpkgs.nixlore.dev>
-References: <494912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: add Darwin libtool dependency
+Date: Sat, 28 Feb 2026 09:45:11 +0000
+Message-ID: <494993.r3870294654@nixpkgs.nixlore.dev>
+In-Reply-To: <494993@nixpkgs.nixlore.dev>
+References: <494993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#pullrequestreview-3870291549
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494993#pullrequestreview-3870294654
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: con-f-use <con-f-use@users.noreply.github.com>
+looks good to me
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
