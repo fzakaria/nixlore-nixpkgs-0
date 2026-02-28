@@ -1,53 +1,41 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-novaclient: 18.11.0 -> 18.12.0
-Date: Sat, 28 Feb 2026 21:51:42 +0000
-Message-ID: <495178.c3978015308@nixpkgs.nixlore.dev>
-In-Reply-To: <495178@nixpkgs.nixlore.dev>
-References: <495178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.7 -> 2.7.9
+Date: Sat, 28 Feb 2026 21:52:10 +0000
+Message-ID: <495315.c3978017289@nixpkgs.nixlore.dev>
+In-Reply-To: <495315@nixpkgs.nixlore.dev>
+References: <495315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495178#issuecomment-3978015308
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495315#issuecomment-3978017289
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 495178`
-Commit: [`017cd20dac44f97a6abbcc0ac0f6f1d3810690c3`](https://github.com/NixOS/nixpkgs/commit/017cd20dac44f97a6abbcc0ac0f6f1d3810690c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/017cd20dac44f97a6abbcc0ac0f6f1d3810690c3..pull/495178/head))
-Merge: [`997aad1993cda6b1971aa295c6750ee24290bc50`](https://github.com/NixOS/nixpkgs/commit/997aad1993cda6b1971aa295c6750ee24290bc50)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22529599007
+Command: `nixpkgs-review pr 495315`
+Commit: `3771fe1fdf8ab6db2294e64de0e9291bf9d67254`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.python-novaclient
-- python313Packages.python-novaclient.dist
-- python314Packages.python-novaclient
-- python314Packages.python-novaclient.dist
+- teams-for-linux
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.python-novaclient
-- python313Packages.python-novaclient.dist
-- python314Packages.python-novaclient
-- python314Packages.python-novaclient.dist
+- teams-for-linux
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.python-novaclient
-- python313Packages.python-novaclient.dist
-- python314Packages.python-novaclient
-- python314Packages.python-novaclient.dist
+- teams-for-linux
