@@ -1,19 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shadow: use su from sudo-rs when enabled
-Date: Sat, 28 Feb 2026 15:48:10 +0000
-Message-ID: <495216.c3977334075@nixpkgs.nixlore.dev>
-In-Reply-To: <495216@nixpkgs.nixlore.dev>
-References: <495216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyportainer: 1.0.27 -> 1.0.29
+Date: Sat, 28 Feb 2026 15:49:59 +0000
+Message-ID: <495200.merged.1772293799@nixpkgs.nixlore.dev>
+In-Reply-To: <495200@nixpkgs.nixlore.dev>
+References: <495200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495216#issuecomment-3977334075
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495200
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that makes sense to me, cool!
-
-I would however do it slightly differently, and have an option to set the `su` package in the `shadow` module, and then set that option from the `sudo-rs` module. That way things are overridable, and we have a clearer interface between the two modules.
-
-What do you think?
+Merged into master as 3585f59b0d5bae01a01186211b4c1d0913d6c2c8.
