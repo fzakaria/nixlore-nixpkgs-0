@@ -1,19 +1,28 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] travis: drop
-Date: Sat, 28 Feb 2026 16:51:25 +0000
-Message-ID: <490551.r3870578183@nixpkgs.nixlore.dev>
-In-Reply-To: <490551@nixpkgs.nixlore.dev>
-References: <490551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
+Date: Sat, 28 Feb 2026 18:06:06 +0000
+Message-ID: <490382.rc2867723004@nixpkgs.nixlore.dev>
+In-Reply-To: <490382.patch.8451acab4f07@nixpkgs.nixlore.dev>
+References: <490382@nixpkgs.nixlore.dev> <490382.patch.8451acab4f07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490551#pullrequestreview-3870578183
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#discussion_r2867723004
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tu/tuxbox/package.nix b/pkgs/by-name/tu/tuxbox/package.nix
+> @@ -0,0 +1,41 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  python313Packages,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +}:
+> +python313Packages.buildPythonApplication (finalAttrs: {
 
-LGTM, thanks!
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+```suggestion
+python3Packages.buildPythonApplication (finalAttrs: {
+```
