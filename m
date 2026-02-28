@@ -1,23 +1,26 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdr10plus_tool: 1.7.1 -> 1.7.2
-Date: Sat, 28 Feb 2026 15:01:32 +0000
-Message-ID: <495227.rc2867546610@nixpkgs.nixlore.dev>
-In-Reply-To: <495227.patch.9a50ac9b9db3@nixpkgs.nixlore.dev>
-References: <495227@nixpkgs.nixlore.dev> <495227.patch.9a50ac9b9db3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorfuldarkglobal6-kde: Porting plasma theme
+Date: Sat, 28 Feb 2026 15:02:08 +0000
+Message-ID: <495221.r3870485801@nixpkgs.nixlore.dev>
+In-Reply-To: <495221@nixpkgs.nixlore.dev>
+References: <495221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495227#discussion_r2867546610
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221#pullrequestreview-3870485801
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hdr10plus_tool/package.nix b/pkgs/by-name/hd/hdr10plus_tool/package.nix
-> @@ -14,16 +14,16 @@
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "hdr10plus_tool";
-> -  version = "1.7.1";
-> +  version = "1.7.2";
+Changes requested.
 
-The PR description still contains the default template text and doesn’t link to the upstream changelog / release notes for the 1.7.1 → 1.7.2 update. Please add a brief summary and a link (e.g., the GitHub release/tag URL) so reviewers can quickly assess potential breaking changes.
+I made a few more suggestions. When you make changes now, you can use
+```sh
+git add <files>
+git commit --amend 
+git push --force-with-lease
+```
+to have your changes added to the most recent commit (so, the package init one). that should make it easier to edit for you.
+It looks like you made another commit in the meantime, I'll try to show you rebase after these changes.
+
+It will be significantly easier than rebasing would've been last time, since there's no other commits in between yours now
