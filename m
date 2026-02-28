@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] mailpit: 1.28.3 -> 1.29.2
-Date: Sat, 28 Feb 2026 07:22:54 +0000
-Message-ID: <495117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailpit: 1.28.3 -> 1.29.2
+Date: Sat, 28 Feb 2026 07:22:55 +0000
+Message-ID: <495117.patch.b6b67fa84e55@nixpkgs.nixlore.dev>
+In-Reply-To: <495117@nixpkgs.nixlore.dev>
+References: <495117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495117/commits/b6b67fa84e55716f2cc280765ac296a450f7b4d4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #494973.
+Fixes https://github.com/NixOS/nixpkgs/issues/494723 / CVE-2026-27808
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes:
+https://github.com/axllent/mailpit/releases/tag/v1.29.2
+https://github.com/axllent/mailpit/releases/tag/v1.29.1
+https://github.com/axllent/mailpit/releases/tag/v1.29.0
+https://github.com/axllent/mailpit/releases/tag/v1.28.4
+(cherry picked from commit 213a4667937e81592c9fae174e9f53c3e6485e4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495117
-base-commit: f765a2560e34e8d679839b8467f5280f383c81fb
+ pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
+index a564becc52c2..61fbe3252bf2 100644
+--- a/pkgs/by-name/ma/mailpit/source.nix
++++ b/pkgs/by-name/ma/mailpit/source.nix
+@@ -1,6 +1,6 @@
+ {
+-  version = "1.28.3";
+-  hash = "sha256-5QfGfEevV/8Epmh7cSHwB11J6wmpXzXHsPCrDms1bAo=";
+-  npmDepsHash = "sha256-zyEk7OcaN8ikJFvSzIIVvTKICi8GtekT4FB2YDHzo3o=";
+-  vendorHash = "sha256-yx7L7evEt0p/U8H+gNGl1sx/JZ5qg+0fInFjZK8xdp4=";
++  version = "1.29.2";
++  hash = "sha256-6kmxf57GOtXNPYNyvTTsklfwbjmIDmKapcOXJc6eLRk=";
++  npmDepsHash = "sha256-DVNQe1o2yOUkZ7789nW2cV/YCpUT6ibhWK7hZlWp6tw=";
++  vendorHash = "sha256-oHAB4V/6i+Pez7Qe9fzRKvIXqEMIsOfeFpnBRQwYv0U=";
+ }
