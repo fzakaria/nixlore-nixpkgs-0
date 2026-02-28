@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cspell: 9.6.4 -> 9.7.0
-Date: Sat, 28 Feb 2026 00:27:46 +0000
-Message-ID: <495039.patch.24b1ff7eaa28@nixpkgs.nixlore.dev>
-In-Reply-To: <495039@nixpkgs.nixlore.dev>
-References: <495039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] {ci/eval,release}: migrate supported systems to `top-level`
+Date: Sat, 28 Feb 2026 00:28:01 +0000
+Message-ID: <495040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495039/commits/24b1ff7eaa280ac0de2eeee42616cd38844bcb53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/cspell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #492103.
 
-diff --git a/pkgs/by-name/cs/cspell/package.nix b/pkgs/by-name/cs/cspell/package.nix
-index eef3622ff733..a3d3372787f6 100644
---- a/pkgs/by-name/cs/cspell/package.nix
-+++ b/pkgs/by-name/cs/cspell/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cspell";
--  version = "9.6.4";
-+  version = "9.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "streetsidesoftware";
-     repo = "cspell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OeS3wBOnvhxQtAAra40wb1FMYIb2mpKrqf72AFuU944=";
-+    hash = "sha256-WT2MlBtFazi7vC7+2Dx1Y0Z5B3j0tFT6jUajyqhxlDw=";
-   };
- 
-   pnpmWorkspaces = [ "cspell..." ];
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 2;
--    hash = "sha256-ufHALS8FL2VjNnYHUBZh99IpivZDtaYaVjTmEoY6Sqc=";
-+    hash = "sha256-EKnczZ/7O2ZMaSlIFfLk9WXyf/ubynhmecs+IyIoTHw=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495040
+base-commit: 0c872ea338f896ee9b6ca34b7b105b825aa109c5
