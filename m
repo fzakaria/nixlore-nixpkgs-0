@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] semgrep: 1.145.0 -> 1.152.0
-Date: Sat, 28 Feb 2026 15:21:28 +0000
-Message-ID: <492489.r3870515961@nixpkgs.nixlore.dev>
-In-Reply-To: <492489@nixpkgs.nixlore.dev>
-References: <492489@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 16:21:21 +0000
+Message-ID: <492489.rc2867614956@nixpkgs.nixlore.dev>
+In-Reply-To: <492489.rc2867560022@nixpkgs.nixlore.dev>
+References: <492489@nixpkgs.nixlore.dev> <492489.rc2867560022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492489#pullrequestreview-3870515961
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492489#discussion_r2867614956
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few nits.
+> diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
+
+Done!
