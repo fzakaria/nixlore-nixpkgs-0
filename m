@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dealii: init at 9.7.1
-Date: Fri, 27 Feb 2026 20:06:52 +0000
-Message-ID: <490423.c3974857032@nixpkgs.nixlore.dev>
-In-Reply-To: <490423@nixpkgs.nixlore.dev>
-References: <490423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] travis: drop
+Date: Sat, 28 Feb 2026 00:56:25 +0000
+Message-ID: <490551.c3975921049@nixpkgs.nixlore.dev>
+In-Reply-To: <490551@nixpkgs.nixlore.dev>
+References: <490551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490423#issuecomment-3974857032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490551#issuecomment-3975921049
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6480
+@nicknovitski @zimbatm friendly poke :)
