@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.430.0 -> 1.434.0
-Date: Sat, 28 Feb 2026 13:29:39 +0000
-Message-ID: <494889.c3977169683@nixpkgs.nixlore.dev>
-In-Reply-To: <494889@nixpkgs.nixlore.dev>
-References: <494889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] manifold: 3.3.2 -> 3.4.0
+Date: Sat, 28 Feb 2026 13:29:44 +0000
+Message-ID: <494851.c3977169766@nixpkgs.nixlore.dev>
+In-Reply-To: <494851@nixpkgs.nixlore.dev>
+References: <494851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494889#issuecomment-3977169683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494851#issuecomment-3977169766
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+builds for me on x86_64-linux and aarch64-darwin
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Does this look good?
