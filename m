@@ -1,51 +1,55 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests: verify su wrapper source in shadow and sudo-rs tests
-Date: Sat, 28 Feb 2026 14:17:09 +0000
-Message-ID: <495216.patch.4fd1cb40f692@nixpkgs.nixlore.dev>
-In-Reply-To: <495216@nixpkgs.nixlore.dev>
-References: <495216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 4.0.3 -> 4.0.4
+Date: Sat, 28 Feb 2026 14:17:44 +0000
+Message-ID: <495190.c3977226812@nixpkgs.nixlore.dev>
+In-Reply-To: <495190@nixpkgs.nixlore.dev>
+References: <495190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495216/commits/4fd1cb40f692d6db8fd033c6b916fe7426de4be0
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495190#issuecomment-3977226812
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add subtests to confirm that the su setuid wrapper points to the
-correct package: shadow by default, and sudo-rs when enabled.
----
- nixos/tests/shadow.nix  | 5 +++++
- nixos/tests/sudo-rs.nix | 5 +++++
- 2 files changed, 10 insertions(+)
+## srcbot: Full Evaluation Results for PR #495190
 
-diff --git a/nixos/tests/shadow.nix b/nixos/tests/shadow.nix
-index 04ee0a2bf95d..17ab1a3710ae 100644
---- a/nixos/tests/shadow.nix
-+++ b/nixos/tests/shadow.nix
-@@ -171,5 +171,10 @@ in
-         shadow.wait_for_file("/tmp/leo")
-         assert "leo" in shadow.succeed("cat /tmp/leo")
-         shadow.send_chars("logout\n")
-+
-+    with subtest("su wrapper should point to shadow by default"):
-+        output = shadow.succeed("grep -aoP '/nix/store/[a-z0-9]{32}-[^\\x00]+' /run/wrappers/bin/su | head -1").strip()
-+        assert "shadow" in output, \
-+            f"su should come from shadow, but points to: {output}"
-   '';
- }
-diff --git a/nixos/tests/sudo-rs.nix b/nixos/tests/sudo-rs.nix
-index 7e691ef7e51b..62891ed01d53 100644
---- a/nixos/tests/sudo-rs.nix
-+++ b/nixos/tests/sudo-rs.nix
-@@ -162,5 +162,10 @@ in
- 
-       with subtest("non-wheel users should be unable to run sudo thanks to execWheelOnly"):
-           strict.fail('faketty -- su - noadmin -c "sudo --help"')
-+
-+      with subtest("su should come from sudo-rs"):
-+          output = machine.succeed("grep -aoP '/nix/store/[a-z0-9]{32}-[^\\x00]+' /run/wrappers/bin/su | head -1").strip()
-+          assert "sudo-rs" in output, \
-+              f"su should come from sudo-rs, but points to: {output}"
-     '';
- }
+compared base commit `7fe86dc9` against head of PR commit `e9841096`
+
+Command
+```bash
+target/release/srcbot verify \
+  --full-eval \
+  --prs 495190 \
+  --aggressively-check-fods true \
+  --nixpkgs /home/jrestivo/dev/nixpkgs \
+  --remote-builder jrestivo@100.104.74.94 \
+  --remote-system aarch64-linux \
+  --remote-build-jobs 2 \
+  --build-jobs 2 \
+  --eval-workers 1 \
+  --false-positive \
+  --verify-full-drvs \
+  --save-location /srv/srcbot \
+  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
+  --remote-gc-threshold 180G \
+  --remote-gc-keep-days 1
+```
+**Status**: 4/4 packages passed, 0 failed across 2 architectures
+**Tests**: 2/2 passed
+
+### x86_64-linux
+
+2 packages passed (1 with tests)
+| Package | Steps Built | Tests |
+|---------|-------------|-------|
+| bear | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/x86_64-linux.bear.src.log), [cargoDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/x86_64-linux.bear.cargoDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/x86_64-linux.bear.package.log) | - |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/x86_64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/x86_64-linux.nixpkgs-manual.test.manpage-urls.log) |
+
+### aarch64-linux
+
+2 packages passed (1 with tests)
+| Package | Steps Built | Tests |
+|---------|-------------|-------|
+| bear | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/aarch64-linux.bear.src.log), [cargoDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/aarch64-linux.bear.cargoDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/aarch64-linux.bear.package.log) | - |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/aarch64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/495190/aarch64-linux.nixpkgs-manual.test.manpage-urls.log) |
