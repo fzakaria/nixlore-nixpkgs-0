@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycontrol4: 2.0.1 -> 2.0.2
-Date: Sat, 28 Feb 2026 16:12:50 +0000
-Message-ID: <495242.merged.1772295170@nixpkgs.nixlore.dev>
-In-Reply-To: <495242@nixpkgs.nixlore.dev>
-References: <495242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.11 -> 0.9.12
+Date: Sat, 28 Feb 2026 16:13:21 +0000
+Message-ID: <495118.merged.1772295201@nixpkgs.nixlore.dev>
+In-Reply-To: <495118@nixpkgs.nixlore.dev>
+References: <495118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495118
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6cd8eb1babddfa5c3d62c7c0d33278e03470b66.
+Merged into master as 592f59d1be795b4c7dc3ed4937428ba6a51b6f15.
