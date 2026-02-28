@@ -1,41 +1,63 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: PMD Designer has Stored XSS in VBHTMLRenderer and YAHTMLRenderer via unescaped violation messages
-Date: Sat, 28 Feb 2026 10:30:45 +0000
-Message-ID: <495153@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.rembg: fix cuda build
+Date: Sat, 28 Feb 2026 10:30:46 +0000
+Message-ID: <495151.patch.b44e970d8ff6@nixpkgs.nixlore.dev>
+In-Reply-To: <495151@nixpkgs.nixlore.dev>
+References: <495151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495153
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/b44e970d8ff6077e199fdb378ec8207aea73b8b9
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28338](https://nvd.nist.gov/vuln/detail/CVE-2026-28338)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0489)
-
-## Description
-
-PMD is an extensible multilanguage static code analyzer. Prior to version 7.22.0, PMD's `vbhtml` and `yahtml` report formats insert rule violation messages into HTML output without escaping. When PMD analyzes untrusted source code containing crafted string literals, the generated HTML report contains executable JavaScript that runs when opened in a browser. Practical impact is limited because `vbhtml` and `yahtml` are legacy formats rarely used in practice. The default `html` format is properly escaped and not affected. Version 7.22.0 contains a fix for the issue.
-
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-
-Affected packages
-- `pmd` (6.55.0@nixos-25.11, 6.55.0@nixos-unstable)
-
-## Additional comment
-```
-Upstream advisory: https://github.com/pmd/pmd/security/advisories/GHSA-8rr6-2qw5-pc7r
-Upstream patch: https://github.com/pmd/pmd/commit/c140c0e1de5853a08efb84c9f91dfeb015882442
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/495153
+ .../python-modules/rembg/default.nix          | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rembg/default.nix b/pkgs/development/python-modules/rembg/default.nix
+index 209a1df7c07f..4100177c2646 100644
+--- a/pkgs/development/python-modules/rembg/default.nix
++++ b/pkgs/development/python-modules/rembg/default.nix
+@@ -33,8 +33,12 @@
+ 
+   # tests
+   versionCheckHook,
++  pocl,
+ 
+   withCli ? false,
++  config,
++  cudaSupport ? config.cudaSupport,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+@@ -100,9 +104,24 @@ buildPythonPackage (finalAttrs: {
+   postInstall = lib.optionalString (!withCli) "rm -r $out/bin";
+ 
+   # not running python tests, as they require network access
+-  nativeCheckInputs = lib.optionals withCli [
+-    versionCheckHook
+-  ];
++  nativeCheckInputs =
++    lib.optionals
++      (
++        withCli
++        # Crashes in the sandbox as no drivers are available
++        # opencl._cl.RuntimeError: no CL platforms available to ICD loader
++        && (!cudaSupport)
++      )
++      [
++        versionCheckHook
++      ]
++    ++ lib.optionals cudaSupport [
++      # Provides a CPU-based OpenCL ICD so that pyopencl's module-level
++      # cl.create_some_context() succeeds without GPU hardware.
++      pocl
++      # pocl needs a writable $HOME for its kernel cache directory.
++      writableTmpDirAsHomeHook
++    ];
+   versionCheckKeepEnvironment = [
+     # Otherwise, fail with:
+     # RuntimeError: cannot cache function '_make_tree': no locator available for file
