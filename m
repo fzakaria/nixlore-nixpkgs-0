@@ -1,40 +1,32 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
-Date: Sat, 28 Feb 2026 02:38:09 +0000
-Message-ID: <494912.c3976167570@nixpkgs.nixlore.dev>
-In-Reply-To: <494912@nixpkgs.nixlore.dev>
-References: <494912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dawarich: 0.37.3 -> 1.3.1
+Date: Sat, 28 Feb 2026 02:39:43 +0000
+Message-ID: <495054.r3869963477@nixpkgs.nixlore.dev>
+In-Reply-To: <495054@nixpkgs.nixlore.dev>
+References: <495054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#issuecomment-3976167570
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495054#pullrequestreview-3869963477
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 494912`
-Commit: `2a726165cdb46ea89b20969db56ef17e5c98f2c8`
+Command: `nixpkgs-review pr 495054 --additional-package dawarich.tests`
+Commit: `d37ee8e2e792bce40becc5d94bbe53c9d2e08583`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 2 packages built:
 
-- devpi-client
-- devpi-client.dist
-- devpi-server (python313Packages.devpi-server)
-- devpi-server.dist (python313Packages.devpi-server.dist)
-- python313Packages.devpi-common
-- python313Packages.devpi-common.dist
-- python313Packages.devpi-ldap
-- python313Packages.devpi-ldap.dist
-- python314Packages.devpi-common
-- python314Packages.devpi-common.dist
-- python314Packages.devpi-ldap
-- python314Packages.devpi-ldap.dist
-- python314Packages.devpi-server
-- python314Packages.devpi-server.dist
+- dawarich
+- dawarich.tests.dawarich
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
