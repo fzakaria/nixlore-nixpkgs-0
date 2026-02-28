@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add sauricat
-Date: Sat, 28 Feb 2026 09:47:21 +0000
-Message-ID: <495141.c3976757357@nixpkgs.nixlore.dev>
-In-Reply-To: <495141@nixpkgs.nixlore.dev>
-References: <495141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: 1.13.0 -> 1.14.0
+Date: Sat, 28 Feb 2026 09:50:01 +0000
+Message-ID: <495128.merged.1772272201@nixpkgs.nixlore.dev>
+In-Reply-To: <495128@nixpkgs.nixlore.dev>
+References: <495128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495141#issuecomment-3976757357
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495128
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sauricat Thanks you and welcome to Nixpkgs!
-
-One this is merged, you will be invited to the nixpkgs-maintainers team in the NixOS org. This will allow you to be pinged for review and give you triage access to Nixpkgs.
-
-Please make sure to accept the invitation you will receive.
+Merged into master as 9f0b538b01e87e453ed61bd12cfa818a7d33e98c.
