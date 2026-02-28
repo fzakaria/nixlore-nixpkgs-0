@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pizauth: 1.0.9 -> 1.0.10
-Date: Sat, 28 Feb 2026 11:48:12 +0000
-Message-ID: <495176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pizauth: 1.0.9 -> 1.0.10
+Date: Sat, 28 Feb 2026 11:48:13 +0000
+Message-ID: <495176.patch.c5446ed5f0ff@nixpkgs.nixlore.dev>
+In-Reply-To: <495176@nixpkgs.nixlore.dev>
+References: <495176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495176/commits/c5446ed5f0ff8145f0d2e4a1003870b7ca8da130
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #494677.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 37a5ddfde1aff12096eb3bd3567cd019c48025ba)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495176
-base-commit: d81c789b21da4e4f8cfc6ddb1ba1be76a200d657
+ pkgs/by-name/pi/pizauth/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
+index 5c6172c8c302..ca462bb26a71 100644
+--- a/pkgs/by-name/pi/pizauth/package.nix
++++ b/pkgs/by-name/pi/pizauth/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pizauth";
+-  version = "1.0.9";
++  version = "1.0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "ltratt";
+     repo = "pizauth";
+     tag = "pizauth-${finalAttrs.version}";
+-    hash = "sha256-RrmRdJOYvQ9/DaNXH8fQ3BCNdYba/6HcsT3EAV1qoNA=";
++    hash = "sha256-wdR/7gV/2U+MsncbQ6Gy2na5YuBp4F2H8ohij+Dfvcs=";
+   };
+ 
+-  cargoHash = "sha256-ZY1BcunsR4i8QomRrh9yKdH7CP84Wl7UGUZQ8LUCd68=";
++  cargoHash = "sha256-AvUaeevnV5fIeEKXQAY1IGHcV3l3lTwFmFKsaEPbr+4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
