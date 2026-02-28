@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ch0udry" <ch0udry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Connection to the local host terminated.
-Date: Sat, 28 Feb 2026 21:57:23 +0000
-Message-ID: <493934.c3978043510@nixpkgs.nixlore.dev>
-In-Reply-To: <493934@nixpkgs.nixlore.dev>
-References: <493934@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Incus
+Date: Sat, 28 Feb 2026 22:12:07 +0000
+Message-ID: <493849.c3978111824@nixpkgs.nixlore.dev>
+In-Reply-To: <493849@nixpkgs.nixlore.dev>
+References: <493849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3978043510
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493849#issuecomment-3978111824
+X-GitHub-Login: ch0udry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this, I'll muck around a bit with it and see if I can come up with a fix... 
+> The fix hasn't landed on `nixos-unstable` yet. You can track its progress here: https://nixpk.gs/pr-tracker.html?pr=493406. I just tested it on `nixpkgs-unstable`, where the commit is already merged, and incus builds and runs correctly there.
 
-Agreed on the autotools options being annoying and very error-prone. Meson would be great but yeah, it would have to basically be an entirely separate package due to its position in the bootstrap chain.
+can you tell how much time it will take to be on nixpkgs-unstable branch
