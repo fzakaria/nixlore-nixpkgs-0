@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fspath: init at 20230629; python3Packages.linuxdoc: init at 20240924
-Date: Sat, 28 Feb 2026 21:17:24 +0000
-Message-ID: <486778.merged.1772313444@nixpkgs.nixlore.dev>
-In-Reply-To: <486778@nixpkgs.nixlore.dev>
-References: <486778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bogofilter: split into bogofilter-db and bogofilter-sqlite; fix bogoupgrade
+Date: Sat, 28 Feb 2026 21:38:30 +0000
+Message-ID: <486691.rc2867926276@nixpkgs.nixlore.dev>
+In-Reply-To: <486691.rc2867872477@nixpkgs.nixlore.dev>
+References: <486691@nixpkgs.nixlore.dev> <486691.rc2867872477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486691#discussion_r2867926276
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b2a8dfe4aed3234a3a81857c4cfba4a13e4e2d.
+> diff --git a/pkgs/by-name/bo/bogofilter/package.nix b/pkgs/by-name/bo/bogofilter/package.nix
+> @@ -21,14 +26,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      wrapProgram "$out/bin/bf_tar" --prefix PATH : "${lib.makeBinPath [ pax ]}"
+> -  '';
+> +  ''
+> +  # Only supports upgrading through various db versions, not useful for
+> +  # other database types.
+> +  + (lib.optionalString (dbName != "db") ''
+> +    rm "$out/bin/bogoupgrade"
+> +  '');
+
+I removed the extra parentheses but left the single `+` (strings, not lists).
