@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] credhub-cli: 2.9.53 -> 2.9.54
-Date: Sat, 28 Feb 2026 06:42:52 +0000
-Message-ID: <495107.patch.8bdf34810990@nixpkgs.nixlore.dev>
-In-Reply-To: <495107@nixpkgs.nixlore.dev>
-References: <495107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edbrowse: init at 3.8.15
+Date: Sat, 28 Feb 2026 06:44:03 +0000
+Message-ID: <495108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495107/commits/8bdf34810990d777784200ce32aa6008c2839c60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495108
+X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/credhub-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Restores [edbrowse](https://edbrowse.org/), a command line editor, browser, and mail client, which was dropped in #408351.
 
-diff --git a/pkgs/by-name/cr/credhub-cli/package.nix b/pkgs/by-name/cr/credhub-cli/package.nix
-index 78ea152c53d6..5850b41757ce 100644
---- a/pkgs/by-name/cr/credhub-cli/package.nix
-+++ b/pkgs/by-name/cr/credhub-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "credhub-cli";
--  version = "2.9.53";
-+  version = "2.9.54";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry-incubator";
-     repo = "credhub-cli";
-     rev = finalAttrs.version;
--    sha256 = "sha256-MbRk0O1WGzr7YLHSub9hLYDvJJacUcCXyg29AOqssxE=";
-+    sha256 = "sha256-qp7Oj207uu2P/Jt9O5tZM0ra9fMx+DfuHPaKr5z+ef0=";
-   };
- 
-   # these tests require network access that we're not going to give them
+The removal stated "Unmaintained browser in Nixpkgs for 3 years," but the upstream project has been actively developed throughout — the old nixpkgs package pointed to `CMB/edbrowse`, while development had silently moved to [edbrowse/edbrowse](https://github.com/edbrowse/edbrowse) under the original author Karl Dahlke. The previous maintainer CMB had been dealing with medical issues, and the transition was not widely noticed.
+
+### Changes from the previously packaged v3.8.0
+
+- **Source repo**: `CMB/edbrowse` → `edbrowse/edbrowse`
+- **JS engine**: duktape + quickjs → quickjs-ng
+- **Regex library**: pcre → pcre2
+- **html-tidy**: no longer needed
+- **Patches**: the old `0001-small-fixes.patch` (for hardcoded `gcc`/`g++` paths) is no longer needed — upstream fixed the makefile
+- **ODBC**: always built (was optional via `withODBC`)
+- **Update script**: added `passthru.updateScript` to prevent the package from going stale again
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- Nixpkgs Release Notes
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- NixOS Release Notes
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Module update) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495108
+base-commit: 80a2a42850c02e7b77bc8889b2f5ea261637c737
