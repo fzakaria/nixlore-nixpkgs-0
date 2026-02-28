@@ -1,22 +1,143 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: Documentation needed for migrating Grafana secret key
-Date: Sat, 28 Feb 2026 18:59:28 +0000
-Message-ID: <495278@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] curl-impersonate: 1.2.0 -> 1.4.2
+Date: Sat, 28 Feb 2026 18:59:29 +0000
+Message-ID: <495277.patch.db72f97cec5f@nixpkgs.nixlore.dev>
+In-Reply-To: <495277@nixpkgs.nixlore.dev>
+References: <495277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495278
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495277/commits/db72f97cec5fc0e46205ae58b9b150faaeb883f5
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since [commit 8129a2d1fa58534c855665faddd4608e19e7a0bb](https://github.com/NixOS/nixpkgs/commit/8129a2d1fa58534c855665faddd4608e19e7a0bb), `services.grafana.settings.security.secret_key` is no longer hard-coded, which is good. As a casual user it would be great to also know how to migrate to this new situation. It's great that the [documentation](https://github.com/NixOS/nixpkgs/blob/3b5d687d25eff307612004481a6b7376ff120c77/nixos/modules/services/monitoring/grafana.nix#L877-L894) mentions next steps, but some more information would be really helpful:
-
-- The original hard-coded secret key, which is now only available in old commits. I assume users will need that to re-encrypt, so rather than have to dig through the Git history it would be good to have it documented.
-- How to use the [Grafana file provider](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#file-provider), as the syntax is kinda gnarly. I assume the option will look like `secret_key = "$__file{/run/secrets/grafana/secret_key}"`?
-- When and how to re-encrypt on NixOS. Should I copy the key to the host manually and re-encrypt _before_ re-deploying, or is it easier to deploy first and then re-encrypt? The upstream documentation doesn't make this clear, and doesn't mention whether it supports re-encrypting while the old key is in place, re-encrypting after the new key is in place, or both.
-
-Ping @neobrain as the author of the commit above, and the Grafana package maintainers: @fpletz @globin @Ma27 @Frostman @ryan4yin.
-
+(cherry picked from commit 6c762fa3e23580dd13dcc25ee3494b2aedfb12c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/495278
+ pkgs/by-name/cu/curl-impersonate/deps.nix    | 26 +++++++++++++++++---
+ pkgs/by-name/cu/curl-impersonate/package.nix | 10 +++++---
+ pkgs/by-name/cu/curl-impersonate/update.sh   | 20 +++++++++++++++
+ 3 files changed, 50 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/cu/curl-impersonate/deps.nix b/pkgs/by-name/cu/curl-impersonate/deps.nix
+index 3cf8d218c719..d5bed7a49b20 100644
+--- a/pkgs/by-name/cu/curl-impersonate/deps.nix
++++ b/pkgs/by-name/cu/curl-impersonate/deps.nix
+@@ -7,9 +7,9 @@
+     hash = "sha256-KTfK3eAHqjpSoXwhrJFT6gVHAPN5JtHZZgK/B+iIyEc=";
+   };
+ 
+-  "brotli-1.1.0.tar.gz" = fetchurl {
+-    url = "https://github.com/google/brotli/archive/refs/tags/v1.1.0.tar.gz";
+-    hash = "sha256-5yCmyilCi4A/StFlNxdx9TmPq6OX7fZ3iDehhZnqE/8=";
++  "brotli-1.2.0.tar.gz" = fetchurl {
++    url = "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz";
++    hash = "sha256-gWyW6Ojxk7QBUdrX6P83sSIdAZ28ucNc0/rb/mR33+w=";
+   };
+ 
+   "boringssl-673e61fc215b178a90c0e67858bbf162c8158993.zip" = fetchurl {
+@@ -31,4 +31,24 @@
+     url = "https://github.com/ngtcp2/nghttp3/releases/download/v1.9.0/nghttp3-1.9.0.tar.bz2";
+     hash = "sha256-TTCmjxfnKhOStghdr6qfxzLaHX0m7sVUuyFnCDMvzxo=";
+   };
++
++  "zlib-1.3.1.tar.gz" = fetchurl {
++    url = "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz";
++    hash = "sha256-mpOyt9/ax3zrpaVYpYDnRmfdb+3kWFuR7vtg8Dty3yM=";
++  };
++
++  "zstd-1.5.6.tar.gz" = fetchurl {
++    url = "https://github.com/facebook/zstd/releases/download/v1.5.6/zstd-1.5.6.tar.gz";
++    hash = "sha256-jCngbPQqrMHq/EB3ri7Gxvy5amJhV+BZPV6Co0/UA8E=";
++  };
++
++  "libunistring-1.1.tar.gz" = fetchurl {
++    url = "https://ftp.gnu.org/gnu/libunistring/libunistring-1.1.tar.gz";
++    hash = "sha256-oiUr7uyDCsREufaNazitiD2xmRnbNbUiIs+CfDhb22o=";
++  };
++
++  "libidn2-2.3.7.tar.gz" = fetchurl {
++    url = "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.7.tar.gz";
++    hash = "sha256-TCGnkbYQuVGbnQ4SuAl78vNZsS+N2SZHYRqSnmv9fWQ=";
++  };
+ }
+diff --git a/pkgs/by-name/cu/curl-impersonate/package.nix b/pkgs/by-name/cu/curl-impersonate/package.nix
+index 7928c7a717a9..f7b6ea5718ed 100644
+--- a/pkgs/by-name/cu/curl-impersonate/package.nix
++++ b/pkgs/by-name/cu/curl-impersonate/package.nix
+@@ -26,7 +26,7 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "curl-impersonate";
+-  version = "1.2.0";
++  version = "1.4.2";
+ 
+   outputs = [
+     "out"
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     owner = "lexiforest";
+     repo = "curl-impersonate";
+     tag = "v${version}";
+-    hash = "sha256-tAQdTRGAOD2rpLZvoLQ2YL0wrohXEcmChMZBvYjsMhE=";
++    hash = "sha256-c24KaYc0cH6b+92kg02mMtTp7ZVu36LeDpW5xjxuzk4=";
+   };
+ 
+   # Disable blanket -Werror to fix build on `gcc-13` related to minor
+@@ -157,6 +157,7 @@ stdenv.mkDerivation rec {
+     let
+       libext = stdenv.hostPlatform.extensions.sharedLibrary;
+     in
++    # sh
+     ''
+       # If libnssckbi.so is needed, link libnssckbi.so without needing nss in closure
+       if grep -F nssckbi $out/lib/libcurl-impersonate${libext} &>/dev/null; then
+@@ -165,6 +166,9 @@ stdenv.mkDerivation rec {
+           patchelf --add-needed libnssckbi${libext} $out/lib/libcurl-impersonate${libext}
+         ''}
+       fi
++
++      # installPhase already installs curl headers in $dev, better to override those
++      rm -rf "$dev/include/curl"
+     '';
+ 
+   disallowedReferences = [ go ];
+@@ -197,7 +201,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     changelog = "https://github.com/lexiforest/curl-impersonate/releases/tag/${src.tag}";
+-    description = "Special build of curl that can impersonate Chrome & Firefox";
++    description = "Special build of curl that can impersonate Chrome, Edge, Safari and Firefox";
+     homepage = "https://github.com/lexiforest/curl-impersonate";
+     license = with lib.licenses; [
+       curl
+diff --git a/pkgs/by-name/cu/curl-impersonate/update.sh b/pkgs/by-name/cu/curl-impersonate/update.sh
+index 0c0b9b2021b1..fa3ecce6a4f3 100755
+--- a/pkgs/by-name/cu/curl-impersonate/update.sh
++++ b/pkgs/by-name/cu/curl-impersonate/update.sh
+@@ -99,6 +99,26 @@ cat >"$(dirname "$pkgpath")"/deps.nix <<EOF
+     url = "$(evalvar NGHTTP3_URL "$vars")";
+     hash = "$(narhash "$(evalvar NGHTTP3_URL "$vars")")";
+   };
++
++  "zlib-$(getvar ZLIB_VERSION "$vars").tar.gz" = fetchurl {
++    url = "$(evalvar ZLIB_URL "$vars")";
++    hash = "$(narhash "$(evalvar ZLIB_URL "$vars")")";
++  };
++
++  "zstd-$(getvar ZSTD_VERSION "$vars").tar.gz" = fetchurl {
++    url = "$(evalvar ZSTD_URL "$vars")";
++    hash = "$(narhash "$(evalvar ZSTD_URL "$vars")")";
++  };
++
++  "libunistring-$(getvar LIBUNISTRING_VERSION "$vars").tar.gz" = fetchurl {
++    url = "$(evalvar LIBUNISTRING_URL "$vars")";
++    hash = "$(narhash "$(evalvar LIBUNISTRING_URL "$vars")")";
++  };
++
++  "libidn2-$(getvar LIBIDN2_VERSION "$vars").tar.gz" = fetchurl {
++    url = "$(evalvar LIBIDN2_URL "$vars")";
++    hash = "$(narhash "$(evalvar LIBIDN2_URL "$vars")")";
++  };
+ }
+ EOF
+ 
