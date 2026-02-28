@@ -1,47 +1,38 @@
-From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/46] gnome-settings-daemon: fix crash with hands-free profile
-Date: Sat, 28 Feb 2026 22:04:34 +0000
-Message-ID: <495324.patch.bf3844b3252e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_20/46]_gnome-control-center:_49.2.2_=E2=86=92_49.3?=
+Date: Sat, 28 Feb 2026 22:04:35 +0000
+Message-ID: <495324.patch.9d8a6ad262b4@nixpkgs.nixlore.dev>
 In-Reply-To: <495324@nixpkgs.nixlore.dev>
 References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/bf3844b3252e55e0e6c585556e41781be6a1d30c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/9d8a6ad262b44475057a18522d96f7b83c73fb3a
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 05849488098632e5f64d096d5efcf69215d017ed)
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/49.2.2...49.3
+(cherry picked from commit b9bc1d2774fdb2266f5212d9711fcaaa0751b0f7)
 ---
- pkgs/by-name/gn/gnome-settings-daemon/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-index 068932312b0c..d7930ca5a4c0 100644
---- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-+++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   replaceVars,
-+  fetchpatch,
-   buildPackages,
-   fetchurl,
-   meson,
-@@ -56,6 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
-     (replaceVars ./fix-paths.patch {
-       inherit tzdata;
-     })
-+
-+    # Fix crash when switching to hands-free mode on a bluetooth headset
-+    (fetchpatch {
-+      name = "fix-bluetooth-handsfree-crash.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31.patch";
-+      hash = "sha256-jFbItlXT05nnp825R/HvsWDFxAMzL4z36CsxhQ2sEIY=";
-+      stripLen = 1;
-+      extraPrefix = "subprojects/gvc/";
-+    })
-   ];
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 4c71dd94d222..14b6b49245a3 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -76,11 +76,11 @@
  
-   depsBuildBuild = [
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-control-center";
+-  version = "49.2.2";
++  version = "49.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-wjriINbBI30oWSXeeAHg42M4ucwai7UcLjfnFea1A60=";
++    hash = "sha256-z5PTcWT6LhC+bwjxXrkXsfHqf53Zusfen/3YEvqNnPw=";
+   };
+ 
+   patches = [
