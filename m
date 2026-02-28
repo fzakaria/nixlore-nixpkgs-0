@@ -1,46 +1,59 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logcheck: modernize
-Date: Sat, 28 Feb 2026 12:21:53 +0000
-Message-ID: <495184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logcheck: modernize
+Date: Sat, 28 Feb 2026 12:21:54 +0000
+Message-ID: <495184.patch.fbf6063339ca@nixpkgs.nixlore.dev>
+In-Reply-To: <495184@nixpkgs.nixlore.dev>
+References: <495184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495184/commits/fbf6063339caa18f0bebbd4dd5e64deb91aa7234
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495184
-base-commit: d836e16e0d3ee8eac5cee3b605a23e38351d06e4
+ pkgs/by-name/lo/logcheck/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/lo/logcheck/package.nix b/pkgs/by-name/lo/logcheck/package.nix
+index 1681923c84a4..8b1e6341216f 100644
+--- a/pkgs/by-name/lo/logcheck/package.nix
++++ b/pkgs/by-name/lo/logcheck/package.nix
+@@ -6,24 +6,23 @@
+   perlPackages,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "logcheck";
+   version = "1.4.7";
+-  _name = "logcheck_${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://debian/pool/main/l/logcheck/${_name}.tar.xz";
+-    sha256 = "sha256-zBYMvKwo85OI6LluRixOYtAFRTtpV/Hw6qjAk/+c898=";
++    url = "mirror://debian/pool/main/l/logcheck/logcheck_${finalAttrs.version}.tar.xz";
++    hash = "sha256-zBYMvKwo85OI6LluRixOYtAFRTtpV/Hw6qjAk/+c898=";
+   };
+ 
+   prePatch = ''
+     # do not set sticky bit in nix store.
+-    substituteInPlace Makefile --replace 2750 0750
++    substituteInPlace Makefile --replace-fail 2750 0750
+   '';
+ 
+   preConfigure = ''
+-    substituteInPlace src/logtail --replace "/usr/bin/perl" "${perlPackages.perl}/bin/perl"
+-    substituteInPlace src/logtail2 --replace "/usr/bin/perl" "${perlPackages.perl}/bin/perl"
++    substituteInPlace src/logtail --replace-fail "/usr/bin/perl" "${perlPackages.perl}/bin/perl"
++    substituteInPlace src/logtail2 --replace-fail "/usr/bin/perl" "${perlPackages.perl}/bin/perl"
+ 
+     sed -i -e 's|! -f /usr/bin/lockfile|! -f ${lockfile-progs}/bin/lockfile|' \
+            -e 's|^\([ \t]*\)lockfile-|\1${lockfile-progs}/bin/lockfile-|' \
+@@ -50,4 +49,4 @@ stdenv.mkDerivation rec {
+     homepage = "https://salsa.debian.org/debian/logcheck";
+     license = lib.licenses.gpl2Plus;
+   };
+-}
++})
