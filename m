@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.4.12 -> 1.5.0
-Date: Sat, 28 Feb 2026 14:57:11 +0000
-Message-ID: <494348.merged.1772290631@nixpkgs.nixlore.dev>
-In-Reply-To: <494348@nixpkgs.nixlore.dev>
-References: <494348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: 8.16.2 -> 9.4.0; python3.13 -> python3.14; fix build
+Date: Sat, 28 Feb 2026 15:57:37 +0000
+Message-ID: <494483.c3977345734@nixpkgs.nixlore.dev>
+In-Reply-To: <494483@nixpkgs.nixlore.dev>
+References: <494483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494348
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494483#issuecomment-3977345734
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff632c10e7e81b91ff0fe37cbc2cee218c2a4cbb.
+The security issues are piling up so I'm just going to work around the build failure as suggested by @wrvsrv in #493843 and mark this PR ready for review.
