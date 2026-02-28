@@ -1,26 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "compguy284" <compguy284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xla: add aarch64-darwin support
-Date: Fri, 27 Feb 2026 23:23:53 +0000
-Message-ID: <492814.c3975692124@nixpkgs.nixlore.dev>
-In-Reply-To: <492814@nixpkgs.nixlore.dev>
-References: <492814@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: Failed to install bootloader
+Date: Sat, 28 Feb 2026 06:25:55 +0000
+Message-ID: <493017.c3976504076@nixpkgs.nixlore.dev>
+In-Reply-To: <493017@nixpkgs.nixlore.dev>
+References: <493017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492814#issuecomment-3975692124
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493017#issuecomment-3976504076
+X-GitHub-Login: compguy284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am finding the following differences:
-  1. go_sdk: Yours has linux_amd64 packages, mine has darwin_arm64
-  2. onednn: Present on Gaetan's, absent on mine
-  3. local_config_cuda: Minor differences (.dylib vs .so stubs)
-
-From the `go_sdk/BUILD.bazel` in your tarball:
-```
-  goarch = "amd64",
-  goos = "linux",
-  host = "linux_amd64",
-```
-which leads me to suspect that this build was not run on aarch64-darwin or somehow the builder is confused about what system it should be running on. Did you run these commands via emulation or similar? What type of physical hardware was used? I am tentatively guessing that some platform dependent stuff is sneaking in through nixpkgs-review.
+I just found out the my bios adds items to the BootOrder without adding a Boot entry.
