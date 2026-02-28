@@ -1,74 +1,63 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python3Packages.hatch-min-requirements: cleanup, fix
-Date: Sat, 28 Feb 2026 10:30:48 +0000
-Message-ID: <495151.patch.bc459417582f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python3Packages.scanpy: fix build
+Date: Sat, 28 Feb 2026 10:30:49 +0000
+Message-ID: <495151.patch.04f9a5f5c41c@nixpkgs.nixlore.dev>
 In-Reply-To: <495151@nixpkgs.nixlore.dev>
 References: <495151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/bc459417582f99c48b8995aaf2f2c9ab358cf958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/04f9a5f5c41ce41670095ac36c024ee171b4f8b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hatch-min-requirements/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/scanpy/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/hatch-min-requirements/default.nix b/pkgs/development/python-modules/hatch-min-requirements/default.nix
-index f04a12949468..dd650dd811f9 100644
---- a/pkgs/development/python-modules/hatch-min-requirements/default.nix
-+++ b/pkgs/development/python-modules/hatch-min-requirements/default.nix
-@@ -1,12 +1,17 @@
- {
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   hatch-vcs,
-   hatchling,
--  lib,
-+
-+  # dependencies
-+  tomlkit,
- }:
+diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
+index 88b1f4c7f624..6d4880c5f0b4 100644
+--- a/pkgs/development/python-modules/scanpy/default.nix
++++ b/pkgs/development/python-modules/scanpy/default.nix
+@@ -45,6 +45,7 @@
+   scikit-misc,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hatch-min-requirements";
-   version = "0.2.0";
-   pyproject = true;
-@@ -14,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "tlambert03";
-     repo = "hatch-min-requirements";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-QKO5fVvjSqwY+48Fc8sAiZazrxZ4eBYxzVElHr2lcEA=";
+   # tests
++  dependency-groups,
+   jinja2,
+   pytest-cov-stub,
+   pytest-mock,
+@@ -156,6 +157,7 @@ buildPythonPackage (finalAttrs: {
    };
  
-@@ -23,6 +28,10 @@ buildPythonPackage rec {
-     hatch-vcs
-   ];
+   nativeCheckInputs = [
++    dependency-groups
+     jinja2
+     pytest-cov-stub
+     pytest-mock
+@@ -172,6 +174,12 @@ buildPythonPackage (finalAttrs: {
+     export NUMBA_CACHE_DIR=$(mktemp -d);
+   '';
  
-+  dependencies = [
-+    tomlkit
++  pytestFlagsArray = [
++    # UserWarning: 'where' used without 'out', expect unitialized memory in output.
++    # If this is intentional, use out=None.
++    "-Wignore::UserWarning"
 +  ];
 +
-   # As of v0.1.0 all tests attempt to use the network
-   doCheck = false;
+   disabledTestPaths = [
+     # try to download data:
+     "tests/test_aggregated.py"
+@@ -221,6 +229,11 @@ buildPythonPackage (finalAttrs: {
+     # 'write/test.h5ad', errno = 2, error message = 'No such file or directory', flags = 13, o_flags
+     # = 242)
+     "test_write"
++
++    # Snapshot tests failing because of warnings in output
++    "scanpy.datasets._datasets.krumsiek11"
++    "scanpy.datasets._datasets.toggleswitch"
++    "scanpy.preprocessing._simple.filter_cells"
+   ];
  
-@@ -31,9 +40,10 @@ buildPythonPackage rec {
-   meta = {
-     description = "Hatchling plugin to create optional-dependencies pinned to minimum versions";
-     homepage = "https://github.com/tlambert03/hatch-min-requirements";
-+    changelog = "https://github.com/tlambert03/hatch-min-requirements/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       samuela
-     ];
-   };
--}
-+})
+   pythonImportsCheck = [ "scanpy" ];
