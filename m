@@ -1,27 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flac2mp3: init at 1.0.1
-Date: Sat, 28 Feb 2026 17:28:47 +0000
-Message-ID: <494902.rc2867683150@nixpkgs.nixlore.dev>
-In-Reply-To: <494902.patch.81e08d58b388@nixpkgs.nixlore.dev>
-References: <494902@nixpkgs.nixlore.dev> <494902.patch.81e08d58b388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea: 2025.3.2 -> 2025.3.3
+Date: Sat, 28 Feb 2026 17:29:45 +0000
+Message-ID: <494579.c3977464444@nixpkgs.nixlore.dev>
+In-Reply-To: <494579@nixpkgs.nixlore.dev>
+References: <494579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494902#discussion_r2867683150
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494579#issuecomment-3977464444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flac2mp3/package.nix b/pkgs/by-name/fl/flac2mp3/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      --prefix PATH : ${lib.makeBinPath finalAttrs.passthru.runtimeDeps}
-> +  '';
-> +
-> +  passthru = {
-> +    inherit runtimeDeps;
-> +  };
-> +
-> +  meta = with lib; {
+@jamesward wants to merge this PR.
 
-Just noticed this `with lib` is unused.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
