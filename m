@@ -1,30 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mugiwarix" <mugiwarix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colorfuldarkglobal6-kde: Porting plasma theme
-Date: Sat, 28 Feb 2026 14:45:47 +0000
-Message-ID: <495221.rc2867533076@nixpkgs.nixlore.dev>
-In-Reply-To: <495221.r3870485801@nixpkgs.nixlore.dev>
-References: <495221@nixpkgs.nixlore.dev> <495221.r3870485801@nixpkgs.nixlore.dev>
+Subject: Re: linux_6_18: KVM VMs with virtio-blk/virtiofs show excessive CPU usage and I/O latency regression vs 6.12
+Date: Sat, 28 Feb 2026 14:47:08 +0000
+Message-ID: <495198.c3977261500@nixpkgs.nixlore.dev>
+In-Reply-To: <495198@nixpkgs.nixlore.dev>
+References: <495198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221#discussion_r2867533076
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495198#issuecomment-3977261500
+X-GitHub-Login: mugiwarix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/colorfuldarkglobal6-kde/default.nix b/pkgs/data/themes/colorfuldarkglobal6-kde/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  lib,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "colorfuldarkglobal6-kde";
-> +  version = "20260129";
-
-```suggestion
-  version = "0-unstable-2026-01-29";
-```
-see https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning for guideline on this
+Similar performance issues after having upgraded to latest kernel (6.18) on unstable. I'm pinning to the stable one (6.12) currently.
