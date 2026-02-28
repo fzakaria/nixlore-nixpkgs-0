@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.auto-entities: 1.16.1 -> 2.0.0, switch to fork
-Date: Sat, 28 Feb 2026 23:21:43 +0000
-Message-ID: <492234.merged.1772320903@nixpkgs.nixlore.dev>
-In-Reply-To: <492234@nixpkgs.nixlore.dev>
-References: <492234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Sat, 28 Feb 2026 23:27:14 +0000
+Message-ID: <492341.rc2868014423@nixpkgs.nixlore.dev>
+In-Reply-To: <492341.rc2856580438@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev> <492341.rc2856580438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#discussion_r2868014423
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5a679a7f1586a99b2c0811bcea338b00cf461a3.
+> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+> @@ -191,18 +202,37 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+>    passthru = {
+>      inherit
+>        python
+>        pythonPath
+>        providerPackages
+>        providerNames
+>        ;
+> +    # with features described in https://github.com/music-assistant/server/blob/dev/music_assistant/providers/airplay_receiver/bin/build_binaries.sh#L50-L58
+
+I think we can probably remove that if the airplay-receiver is enabling avahi.
