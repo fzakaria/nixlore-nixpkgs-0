@@ -1,17 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
-Date: Sat, 28 Feb 2026 05:44:45 +0000
-Message-ID: <478074.r3870114288@nixpkgs.nixlore.dev>
-In-Reply-To: <478074@nixpkgs.nixlore.dev>
-References: <478074@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 05:45:22 +0000
+Message-ID: <478074.rc2867098717@nixpkgs.nixlore.dev>
+In-Reply-To: <478074.patch.f05393261e2e@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev> <478074.patch.f05393261e2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#pullrequestreview-3870114288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#discussion_r2867098717
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/fints/4.nix b/pkgs/development/python-modules/fints/4.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  meta = {
+> +    homepage = "https://github.com/raphaelm/python-fints/";
+> +    description = "Pure-python FinTS (formerly known as HBCI) implementation";
+> +    license = lib.licenses.lgpl3Only;
+> +    maintainers = with lib.maintainers; [
+> +      dotlambda
+> +    ];
 
-saldo builds fine with fints v5, so it shouldn't use fints_4
+```suggestion
+    inherit (pretix-banktool.meta) maintainers;
+```
