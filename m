@@ -1,27 +1,17 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qdb: init at 1.2
-Date: Sat, 28 Feb 2026 09:14:35 +0000
-Message-ID: <485117.rc2867273644@nixpkgs.nixlore.dev>
-In-Reply-To: <485117.rc2866268296@nixpkgs.nixlore.dev>
-References: <485117@nixpkgs.nixlore.dev> <485117.rc2866268296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchutils: enable and fix strictDeps
+Date: Sat, 28 Feb 2026 13:40:29 +0000
+Message-ID: <485444.c3977182041@nixpkgs.nixlore.dev>
+In-Reply-To: <485444@nixpkgs.nixlore.dev>
+References: <485444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485117#discussion_r2867273644
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485444#issuecomment-3977182041
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdb/package.nix b/pkgs/by-name/qd/qdb/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Quick and dirty brainfuck interpreter";
-> +    mainProgram = "qdb";
-> +    homepage = "https://brainfuck.com/qdb.c";
-> +
-> +    # Make any use you like of this software. I can't stop you anyway. :)
-> +    license = lib.licenses.publicDomain;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I guess it would then count as a "Unspecified free software license" (which is what Daniel was going for) or "Unfree" (which is what this technically is)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6482
