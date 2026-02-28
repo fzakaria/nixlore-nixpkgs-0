@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repomix: 1.11.1 -> 1.12.0
-Date: Sat, 28 Feb 2026 19:34:01 +0000
-Message-ID: <494552.c3977634794@nixpkgs.nixlore.dev>
-In-Reply-To: <494552@nixpkgs.nixlore.dev>
-References: <494552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipp-usb: 0.9.30 -> 0.9.31
+Date: Sat, 28 Feb 2026 19:34:36 +0000
+Message-ID: <494529.merged.1772307276@nixpkgs.nixlore.dev>
+In-Reply-To: <494529@nixpkgs.nixlore.dev>
+References: <494529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494552#issuecomment-3977634794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494529
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@boralg wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: boralg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: boralg is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 6377fd4f5a8cbf078e376b9f98b02185f44489be.
