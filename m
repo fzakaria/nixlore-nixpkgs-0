@@ -1,45 +1,33 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.30.0 -> 0.31.0
-Date: Sat, 28 Feb 2026 15:58:18 +0000
-Message-ID: <494995.c3977346504@nixpkgs.nixlore.dev>
-In-Reply-To: <494995@nixpkgs.nixlore.dev>
-References: <494995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/cli: add toCommandLineString and toCommandLineStringGNU functions
+Date: Sat, 28 Feb 2026 16:01:26 +0000
+Message-ID: <494876.rc2867598358@nixpkgs.nixlore.dev>
+In-Reply-To: <494876.rc2865934599@nixpkgs.nixlore.dev>
+References: <494876@nixpkgs.nixlore.dev> <494876.rc2865934599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494995#issuecomment-3977346504
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494876#discussion_r2867598358
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/lib/cli.nix b/lib/cli.nix
+> @@ -251,6 +251,67 @@
+> [...]
+> +      formatArg ? lib.generators.mkValueStringDefault { },
+> +      isLong ? optionName: builtins.stringLength optionName > 1,
+> +      sep ? null,
+> +    }:
+> +    lib.cli.toCommandLine (name: {
+> +      inherit explicitBool formatArg sep;
+> +      option = "-${lib.optionalString (isLong name) "-"}${name}";
+> +    });
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> this opinionated variant covers AFAICT the behavior of most CLIs in order to reduce duplicated boilerplate and subtle implementation bugs
 
-Command: `nixpkgs-review pr 494995`
-Commit: [`882eb922ce1944bfcbe4671eee5e7f2f39bc7ff2`](https://github.com/NixOS/nixpkgs/commit/882eb922ce1944bfcbe4671eee5e7f2f39bc7ff2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/882eb922ce1944bfcbe4671eee5e7f2f39bc7ff2..pull/494995/head))
-Merge: [`f32e7031059879b0ac2f93dce864f08f118160ff`](https://github.com/NixOS/nixpkgs/commit/f32e7031059879b0ac2f93dce864f08f118160ff)
+As I mentioned in the original `toCommandLine` PR:
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22523812231
+> users of `toCommandLine` should, if the program they're using doesn't support regular GNU-style option parsing, just explicitly write the option format from scratch, which is usually just about 4 lines of code, because it would encourage them to put some amount of thought into the nuances that a particular argument parser may have, since the behaviors of many homegrown ones are all over the place.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- karakeep
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- karakeep
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+But I can see what you're going for. I've drafted a PR that might do what you're looking for: #495240
