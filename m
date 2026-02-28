@@ -1,15 +1,16 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 25.3.4 -> 25.3.5
-Date: Sat, 28 Feb 2026 18:52:19 +0000
-Message-ID: <494869.merged.1772304739@nixpkgs.nixlore.dev>
-In-Reply-To: <494869@nixpkgs.nixlore.dev>
-References: <494869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: 20260210 -> 20260227
+Date: Sat, 28 Feb 2026 18:52:34 +0000
+Message-ID: <494883.c3977572998@nixpkgs.nixlore.dev>
+In-Reply-To: <494883@nixpkgs.nixlore.dev>
+References: <494883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494869
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494883#issuecomment-3977572998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81d0c8451625362ff88fd65ec57219996bd2212.
+Successfully created backport PR for `release-25.11`:
+- #495275
