@@ -1,15 +1,27 @@
-From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mypyllant: 0.9.9 -> 0.9.10
-Date: Sat, 28 Feb 2026 16:13:25 +0000
-Message-ID: <494788.closed.1772295205@nixpkgs.nixlore.dev>
-In-Reply-To: <494788@nixpkgs.nixlore.dev>
-References: <494788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
+Date: Sat, 28 Feb 2026 16:14:29 +0000
+Message-ID: <494785.c3977366522@nixpkgs.nixlore.dev>
+In-Reply-To: <494785@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494788
-X-GitHub-Login: github-merge-queue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#issuecomment-3977366522
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494785`
+Commit: `3f368185db0736d627456127de640a89fcafa156`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rsshub
