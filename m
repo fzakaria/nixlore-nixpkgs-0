@@ -1,50 +1,95 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vibe-audio-visualizer: init at 3.0.0
-Date: Sat, 28 Feb 2026 08:09:36 +0000
-Message-ID: <495129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vibe-audio-visualizer: init at v3.0.0
+Date: Sat, 28 Feb 2026 08:09:37 +0000
+Message-ID: <495129.patch.d1a622bdf06f@nixpkgs.nixlore.dev>
+In-Reply-To: <495129@nixpkgs.nixlore.dev>
+References: <495129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495129/commits/d1a622bdf06faf8af6642a95f43f82dcb6851cc1
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link to project: https://github.com/TornaxO7/vibe
-
-I decidede to name that package `vibe-audio-visualizer` because there seems to be other apps in the wild (like [this one](https://thewh1teagle.github.io/vibe/)) which have the same name.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495129
-base-commit: 3b8090e214fd4fcd37e1721ea4a87542101bd15c
+ .../vi/vibe-audio-visualizer/package.nix      | 70 +++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/vi/vibe-audio-visualizer/package.nix
+
+diff --git a/pkgs/by-name/vi/vibe-audio-visualizer/package.nix b/pkgs/by-name/vi/vibe-audio-visualizer/package.nix
+new file mode 100644
+index 000000000000..7291a087292c
+--- /dev/null
++++ b/pkgs/by-name/vi/vibe-audio-visualizer/package.nix
+@@ -0,0 +1,70 @@
++{
++  rustPlatform,
++  lib,
++  pkg-config,
++  fetchFromGitHub,
++  alsa-lib,
++  libGL,
++  libxkbcommon,
++  wayland,
++  libgbm,
++  vulkan-loader,
++  vulkan-validation-layers,
++  vulkan-tools,
++  makeWrapper,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vibe-audio-visualizer";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "TornaxO7";
++    repo = "vibe";
++    tag = "vibe-v${finalAttrs.version}";
++    hash = "sha256-zyPcEixrn0C2xpXeonaTWGaG0h72Qm4m1GrPv8YVdWo=";
++  };
++
++  cargoHash = "sha256-6FV1tJAkk8nCeA6q/RMim4AvFsZI4BrgRbUrucaGYkE=";
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = [
++    alsa-lib
++    wayland
++    libGL
++    libxkbcommon
++    vulkan-loader
++    vulkan-validation-layers
++    vulkan-tools
++    libgbm
++  ];
++
++  # tests require a gpu (which requires `hardware.graphics.enable = true`)
++  doCheck = false;
++
++  postInstall = ''
++    wrapProgram $out/bin/vibe \
++      --suffix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          # Without wayland in library path, this warning is raised:
++          # "No windowing system present. Using surfaceless platform"
++          wayland
++          # Without vulkan-loader present, wgpu won't find any adapter
++          vulkan-loader
++          libgbm
++        ]
++      }
++  '';
++
++  meta = {
++    description = "Wayland desktop audio visualizer";
++    homepage = "https://github.com/TornaxO7/vibe";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "vibe";
++    maintainers = with lib.maintainers; [ tornax ];
++    platforms = lib.platforms.linux;
++  };
++})
