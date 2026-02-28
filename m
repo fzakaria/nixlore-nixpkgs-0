@@ -1,17 +1,21 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Wed, 25 Feb 2026 09:44:32 +0000
-Message-ID: <446307.c3958030428@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 19:44:55 +0000
+Message-ID: <446307.c3977647650@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3958030428
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3977647650
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps you could do something like what the Immich module does? See this option's description: https://search.nixos.org/options?channel=25.11&query=services.immich.settings&show=services.immich.settings. I can set the `_secret` attribute to just the name of the systemd credential (without `CREDENTIALS_DIRECTORY`), and it works.
+Just a little info: I'm currently in my exam-session (hence don't have that much free-time and energy left).
+I'll be back at the middle-end of march.
+Until then: Anyone can tackle one of those problems:
+- ~~https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3955091336~~ done
+- ~~https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2867775810~~ done
 
-Honestly, they should just create a `lib.types.secretPath` that handles credentials automatically without me having to bug module authors. 😛
+and create a PR to my branch (Reviewing shouldn't take too much time).
