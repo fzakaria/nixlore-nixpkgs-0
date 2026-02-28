@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.51.1 -> 0.52.0
-Date: Sat, 28 Feb 2026 00:50:04 +0000
-Message-ID: <494926.merged.1772239804@nixpkgs.nixlore.dev>
-In-Reply-To: <494926@nixpkgs.nixlore.dev>
-References: <494926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] copyparty: 1.20.8 -> 1.20.10
+Date: Sat, 28 Feb 2026 00:50:13 +0000
+Message-ID: <494988.r3869772431@nixpkgs.nixlore.dev>
+In-Reply-To: <494988@nixpkgs.nixlore.dev>
+References: <494988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494926
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494988#pullrequestreview-3869772431
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5b24530896e3b8867f25e6fa45f3945dcffb6f9.
+Approved.
+
+None of these issues should stop this PR because they're minor and this is a security fix. Fix if you can do quickly, otherwise just keep in mind for the future:
+
+- Commit message says `1.20.8 -> 1.20.10`, but this is actually upgrading `1.19.23 -> 1.20.10`
+- This should have every update commit from 1.19.23 -> 1.20.8, not just the most recent one (almost the same issue as above)
+
+and thank you for doing the work :)
+
+Reviewed-by: shelvacu <shelvacu@users.noreply.github.com>
