@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leptonica: 1.85.0 -> 1.87.0
-Date: Sat, 14 Feb 2026 05:59:40 +0000
-Message-ID: <445211.merged.1771048780@nixpkgs.nixlore.dev>
-In-Reply-To: <445211@nixpkgs.nixlore.dev>
-References: <445211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps` and `list-locales`
+Date: Sat, 28 Feb 2026 06:16:37 +0000
+Message-ID: <445146.c3976492006@nixpkgs.nixlore.dev>
+In-Reply-To: <445146@nixpkgs.nixlore.dev>
+References: <445146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445211
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-3976492006
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd14215e02dc09960a19856f053e0574792e0ad5.
+The upstream patch has been merged in time for v260, I'm marking the PR a draft until it's released and lands in nixpkgs, since now this PR is simplified where it just sets the environment variables.
