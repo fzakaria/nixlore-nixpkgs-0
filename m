@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langgraph-store-mongodb: 0.1.1 -> 0.2.0
-Date: Sat, 28 Feb 2026 01:35:24 +0000
-Message-ID: <495051.c3975989961@nixpkgs.nixlore.dev>
-In-Reply-To: <495051@nixpkgs.nixlore.dev>
-References: <495051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.415 -> 0.0.420; disable auto update
+Date: Sat, 28 Feb 2026 01:36:52 +0000
+Message-ID: <495050.c3975998316@nixpkgs.nixlore.dev>
+In-Reply-To: <495050@nixpkgs.nixlore.dev>
+References: <495050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495051#issuecomment-3975989961
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495050#issuecomment-3975998316
+X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 495051`
-Commit: `5c6fdb315ba2365392d12b98ee3ff495e3186442`
+Command: `nixpkgs-review pr 495050`
+Commit: `003917f89a57ecd7143a3386370f31187fb74953`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+- github-copilot-cli
