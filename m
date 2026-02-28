@@ -1,48 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: 0.8.1 -> 0.8.2
+Subject: [PATCH 1/1] halloy: 2026.2 -> 2026.4
 Date: Sat, 28 Feb 2026 08:06:18 +0000
-Message-ID: <495125.c3976635464@nixpkgs.nixlore.dev>
-In-Reply-To: <495125@nixpkgs.nixlore.dev>
-References: <495125@nixpkgs.nixlore.dev>
+Message-ID: <495127.patch.9d3fe28fbd07@nixpkgs.nixlore.dev>
+In-Reply-To: <495127@nixpkgs.nixlore.dev>
+References: <495127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495125#issuecomment-3976635464
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495127/commits/9d3fe28fbd07cc4f290a75263359e1c1a04b252f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495125`
-Commit: `43f7c523a1ddac5e1f3bb248c3ee8b6a3aa5b4a2`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ha/halloy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index 8d4932a0e1b7..cbabbe87099a 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -21,16 +21,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "halloy";
+-  version = "2026.2";
++  version = "2026.4";
+ 
+   src = fetchFromGitHub {
+     owner = "squidowl";
+     repo = "halloy";
+     tag = finalAttrs.version;
+-    hash = "sha256-xx4r6vdUeh0yr986+Z67xtViQA7mMpsXmTohu3jIwMs=";
++    hash = "sha256-gWN+KcAoMTRySZObRleDCNfUukprGkNGFELD7xT/x/Q=";
+   };
+ 
+-  cargoHash = "sha256-86v1GjMkzP5Gc+6/evBw2XpMitBfazLAhNB4AQ7yPNs=";
++  cargoHash = "sha256-g9Q2YCjgC5MBX/Tv/dvRuHIxo7qq5J7hjsw3YeTn0jI=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
