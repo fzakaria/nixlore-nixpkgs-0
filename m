@@ -1,64 +1,35 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.415 -> 0.0.420; disable auto update
-Date: Sat, 28 Feb 2026 17:15:29 +0000
-Message-ID: <495050.c3977446223@nixpkgs.nixlore.dev>
-In-Reply-To: <495050@nixpkgs.nixlore.dev>
-References: <495050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/cli: add toCommandLineString and toCommandLineStringGNU functions
+Date: Sat, 28 Feb 2026 17:27:42 +0000
+Message-ID: <494876.rc2867682112@nixpkgs.nixlore.dev>
+In-Reply-To: <494876.rc2865934599@nixpkgs.nixlore.dev>
+References: <494876@nixpkgs.nixlore.dev> <494876.rc2865934599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495050#issuecomment-3977446223
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494876#discussion_r2867682112
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm not able to reproduce that build error on darwin. Tried setting sandbox = relaxed.
+> diff --git a/lib/cli.nix b/lib/cli.nix
+> @@ -251,6 +251,67 @@
+> [...]
+> +      formatArg ? lib.generators.mkValueStringDefault { },
+> +      isLong ? optionName: builtins.stringLength optionName > 1,
+> +      sep ? null,
+> +    }:
+> +    lib.cli.toCommandLine (name: {
+> +      inherit explicitBool formatArg sep;
+> +      option = "-${lib.optionalString (isLong name) "-"}${name}";
+> +    });
 
-Is the output from when `sandbox = false` already in the store? Because then it won't build at all without `--check` (as the output path is the same).
+> I can see what you're going for. I've drafted a PR that might do what you're looking for: #495240
 
-It builds for me when `sandbox = false`, but only because an error happens to contain the version number:
+Parametrizing the `toCommandLineGNU` function instead of adding a new `toCommandLineStandard` function sounds great because it avoids the future tendency to add more `toCommandLineStandard2` functions.
 
-```
-Successfully managed to find version 0.0.420 in the output of the command /nix/store/jf7h8n3w5vxv08nnvkry35ycs3wcc9vy-github-copilot-cli-0.0.420/bin/copilot --version
-Error creating package directory: /var/empty/.copilot/pkg/darwin-arm64/0.0.420
-Failed to extract bundled package: Error: EPERM: operation not permitted, mkdir '/var/empty/.copilot'
-    at async Object.mkdir (node:internal/fs/promises:861:10)
-    at async Eu (sea-loader.js:8:51942)
-    at async yu (sea-loader.js:8:53569) {
-  errno: -1,
-  code: 'EPERM',
-  syscall: 'mkdir',
-  path: '/var/empty/.copilot'
-}
-Finished versionCheckPhase
-```
+Upon reconsideration and based on the desired lack of a truly universal and standardized CLI format, does it even make sense to have `toCommandLineGNU` as a `toCommandLine` instantiation? In that sense, `toCommandLineGNU` could already be considered as `toCommandLineStandard1` and my proposed `toCommandLineStandard` would just be yet another `toCommandLineStandard2`.
 
-Looks like it needs a writable homedir on Darwin? The below works when `sandbox = false`, but not sure if you may prefer to condition the extra stuff on being on Darwin, use testers.testVersion instead, or just disable doInstallCheck on Darwin.
+However, unlike `toCommandLineStandard` or `toCommandLineStandard2`, `toCommandLineGNU` refers to the partially ambiguous GNU standard, which is better than the totally ambiguous and undefined `toCommandLineStandard` "standard". At least, the POSIX and GNU standards imply the potential use of `-`, `--`, `=`, and ` ` constructs.
 
-```
-diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
-index 8d6a4d4131a1..bdb4e2d85119 100644
---- a/pkgs/by-name/gi/github-copilot-cli/package.nix
-+++ b/pkgs/by-name/gi/github-copilot-cli/package.nix
-@@ -5,6 +5,7 @@
-   fetchurl,
-   makeBinaryWrapper,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
-
- let
-@@ -40,7 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --add-flags "--no-auto-update"
-   '';
-
--  nativeInstallCheckInputs = [ versionCheckHook ];
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
-   doInstallCheck = true;
-
-   passthru.updateScript = ./update.sh;
-```
+Consequently, I would be fine with dropping my newly proposed `toCommandLineStandard` function (`[PATCH 2/2] lib/cli: add toCommandLineStandard{,Shell,String}`) in favor of further parametrizing `toCommandLineGNU` in https://github.com/NixOS/nixpkgs/pull/495240. The https://github.com/NixOS/nixpkgs/pull/495240 implementation also LGTM. If we agree on this, I can drop `[PATCH 2/2] lib/cli: add toCommandLineStandard{,Shell,String}` from this PR and formally approve https://github.com/NixOS/nixpkgs/pull/495240.
