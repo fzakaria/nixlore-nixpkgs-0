@@ -1,41 +1,41 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.NetCIDR: 0.21 -> 0.27
-Date: Sat, 28 Feb 2026 20:42:10 +0000
-Message-ID: <495300.patch.38de8caf44c1@nixpkgs.nixlore.dev>
-In-Reply-To: <495300@nixpkgs.nixlore.dev>
-References: <495300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0.0.4 -> 0.0.5
+Date: Sat, 28 Feb 2026 20:42:41 +0000
+Message-ID: <495207.r3870784854@nixpkgs.nixlore.dev>
+In-Reply-To: <495207@nixpkgs.nixlore.dev>
+References: <495207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495300/commits/38de8caf44c1882d9c6c4b1130a161a90b76e4c9
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495207#pullrequestreview-3870784854
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://metacpan.org/dist/Net-CIDR/changes
+Approved.
 
-Fixes https://nvd.nist.gov/vuln/detail/CVE-2021-4456.
+## `nixpkgs-review` result for [#495207](https://github.com/NixOS/nixpkgs/pull/495207)
 
-Closes https://github.com/NixOS/nixpkgs/issues/495281.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495207`
+Commit: [`c4649b067d23509a12aac8056e429a1fe10cf037`](https://github.com/NixOS/nixpkgs/commit/c4649b067d23509a12aac8056e429a1fe10cf037) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4649b067d23509a12aac8056e429a1fe10cf037..pull/495207/head))
+Merge: [`1e453e1e8420b7b826c7ecb19ad7aa8e9c51f30a`](https://github.com/NixOS/nixpkgs/commit/1e453e1e8420b7b826c7ecb19ad7aa8e9c51f30a)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/22527438408
+
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 942dc19f5172..21f1a175455d 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -25270,10 +25270,10 @@ with self;
- 
-   NetCIDR = buildPerlPackage {
-     pname = "Net-CIDR";
--    version = "0.21";
-+    version = "0.27";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MR/MRSAM/Net-CIDR-0.21.tar.gz";
--      hash = "sha256-MPMDwHNZSNozNw3sx+h8+mi8QwqkS4HRj42CO20av78=";
-+      url = "mirror://cpan/authors/id/M/MR/MRSAM/Net-CIDR-0.27.tar.gz";
-+      hash = "sha256-npUP70QiJk3I76sw27084r4SXmGz9cUBEdFVBtO1cOM=";
-     };
-     meta = {
-       description = "Manipulate IPv4/IPv6 netblocks in CIDR notation";
+  :white_check_mark: 1 package built:
+
+- servo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- servo
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
