@@ -1,66 +1,33 @@
-From: "Schahin Rouhanizadeh" <schahin@rouhanizadeh.de>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: 2.3.15 -> 2.4.4
-Date: Sat, 28 Feb 2026 01:15:33 +0000
-Message-ID: <495048.patch.ab959de545cb@nixpkgs.nixlore.dev>
-In-Reply-To: <495048@nixpkgs.nixlore.dev>
-References: <495048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/cli: add toCommandLineString and toCommandLineStringGNU functions
+Date: Sat, 28 Feb 2026 01:18:46 +0000
+Message-ID: <494876.rc2866827555@nixpkgs.nixlore.dev>
+In-Reply-To: <494876.rc2865934599@nixpkgs.nixlore.dev>
+References: <494876@nixpkgs.nixlore.dev> <494876.rc2865934599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495048/commits/ab959de545cb48153a7d4f3da3e18e9329ce1c70
-X-GitHub-Login: SchahinRohani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494876#discussion_r2866827555
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.4.4
----
- pkgs/by-name/bi/biome/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> diff --git a/lib/cli.nix b/lib/cli.nix
+> @@ -251,6 +251,67 @@
+> [...]
+> +      formatArg ? lib.generators.mkValueStringDefault { },
+> +      isLong ? optionName: builtins.stringLength optionName > 1,
+> +      sep ? null,
+> +    }:
+> +    lib.cli.toCommandLine (name: {
+> +      inherit explicitBool formatArg sep;
+> +      option = "-${lib.optionalString (isLong name) "-"}${name}";
+> +    });
 
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index c82848591b6b..aa5d46f05cfd 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -11,16 +11,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "biome";
--  version = "2.3.15";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "@biomejs/biome@${finalAttrs.version}";
--    hash = "sha256-HRiQohI6bnV+U9c+XILOWmjGb1tQDJd3CBFNGzJuJ/4=";
-+    hash = "sha256-d7FSqOOAcJ/llq+REPOCvJAbHFanLzgOuwcOURf+NPg=";
-   };
- 
--  cargoHash = "sha256-l1eew5KmT0tpVSLmWquodoYlMavQYbyxmZxl6IRnC48=";
-+  cargoHash = "sha256-g8ov3SrcpHuvdg7qbbDMbhYMSAGCxJgQyWY+W/Sh/pM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -43,6 +43,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=commands::format::print_json_pretty"
-     "--skip=commands::format::should_format_files_in_folders_ignored_by_linter"
-     "--skip=cases::migrate_v2::should_successfully_migrate_sentry"
-+    "--skip=cases::help::check_help"
-+    "--skip=cases::help::ci_help"
-+    "--skip=cases::help::format_help"
-+    "--skip=cases::help::lint_help"
-+    "--skip=cases::help::lsp_proxy_help"
-+    "--skip=cases::help::migrate_help"
-+    "--skip=cases::help::rage_help"
-+    "--skip=cases::help::start_help"
-   ];
- 
-   env = {
-@@ -75,6 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       isabelroses
-       wrbbz
-       eveeifyeve # Schema
-+      SchahinRohani
-     ];
-     mainProgram = "biome";
-   };
+> There is no "standard" way to parse or serialize command line arguments.
+
+Yes. The term "standard" in `toCommandLineStandard` is the most accurate single-word term I could think of to represent "an opinionated and common `lib.cli.toCommandLine` instantiation". Rather than being a "standard", as in adhering to some specification like the GNU variants, this opinionated variant covers AFAICT the behavior of most CLIs in order to reduce duplicated boilerplate and subtle implementation bugs. Feel free to propose a better term.
+
+> GNU-style argument parsing is the closest thing to a common convention, but even then, there is a lot of inconsistency between argument parsers that took inspiration from GNU `getopt`, and even the regular GNU parsers introduce some annoying ambiguity. I can go into more detail if you'd like, but overall I'm against adding this function.
+
+[I understand and fully agree with the general and unopinionated `toCommandLine` function](https://github.com/NixOS/nixpkgs/pull/404233#pullrequestreview-3362646980) from commit 73e8a483e6ba ("lib/cli: add toCommandLine"). I am simply advocating for a more feature-complete `lib.cli` interface to avoid implementing the same functionality across the ecosystem.
