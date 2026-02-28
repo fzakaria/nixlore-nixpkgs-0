@@ -1,12 +1,12 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.unidata-blocks: fix build
-Date: Sat, 28 Feb 2026 23:12:49 +0000
-Message-ID: <495342.patch.9c49c0080767@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pcffont: fix build
+Date: Sat, 28 Feb 2026 23:12:50 +0000
+Message-ID: <495342.patch.c13daec25eae@nixpkgs.nixlore.dev>
 In-Reply-To: <495342@nixpkgs.nixlore.dev>
 References: <495342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495342/commits/9c49c0080767a82f8d3723e44aec56706e6de1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495342/commits/c13daec25eaef9eeb19ff6bec1a2379120597110
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 fetchPyPi -> fetchFromGitHub, hatchling -> uv-build
 ---
- .../python-modules/unidata-blocks/default.nix     | 15 ++++++++-------
+ .../python-modules/pcffont/default.nix            | 15 ++++++++-------
  1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
-index fe2b5e3a8807..145ce42ed3d6 100644
---- a/pkgs/development/python-modules/unidata-blocks/default.nix
-+++ b/pkgs/development/python-modules/unidata-blocks/default.nix
+diff --git a/pkgs/development/python-modules/pcffont/default.nix b/pkgs/development/python-modules/pcffont/default.nix
+index 96d6fac2addc..df4b98240c5b 100644
+--- a/pkgs/development/python-modules/pcffont/default.nix
++++ b/pkgs/development/python-modules/pcffont/default.nix
 @@ -1,10 +1,10 @@
  {
    lib,
@@ -31,7 +31,7 @@ index fe2b5e3a8807..145ce42ed3d6 100644
    nix-update-script,
 -  hatchling,
 +  uv-build,
-   langcodes,
+   bdffont,
  }:
  
 @@ -13,13 +13,14 @@ buildPythonPackage rec {
@@ -39,18 +39,18 @@ index fe2b5e3a8807..145ce42ed3d6 100644
    pyproject = true;
  
 -  src = fetchPypi {
--    pname = "unidata_blocks";
+-    pname = "pcffont";
 -    inherit version;
--    hash = "sha256-yQJW4u0v9TrYNPOeEqhOnCcuyrgpj4Qy1ayLBeCgp2E=";
+-    hash = "sha256-Sax3bUs6ogQ+LuUAy6k1zEfN4WT81zm1LzP2s/6Pecg=";
 +  src = fetchFromGitHub {
 +    owner = "TakWolf";
-+    repo = "unidata-blocks";
++    repo = "pcffont";
 +    tag = version;
-+    hash = "sha256-WGo7Sn2lubsOWfLglBAEx/2PQ1YCrF/wI7/pDwoHMRk=";
++    hash = "sha256-32u4FE5QLLqYmRVDuYYGC/laLCRH9phNGi1B9JC+cps=";
    };
  
 -  build-system = [ hatchling ];
 +  build-system = [ uv-build ];
  
-   dependencies = [
-     langcodes
+   dependencies = [ bdffont ];
+ 
