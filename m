@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.logboth: 0.1.0 -> 0.2.0
-Date: Sat, 28 Feb 2026 07:07:44 +0000
-Message-ID: <495115.patch.0c092edd2047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.logboth: migrate to finalAttrs
+Date: Sat, 28 Feb 2026 07:07:45 +0000
+Message-ID: <495115.patch.8c17fc4f2c43@nixpkgs.nixlore.dev>
 In-Reply-To: <495115@nixpkgs.nixlore.dev>
 References: <495115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495115/commits/0c092edd2047e8f32a0ddb589a851eaa9923a43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495115/commits/8c17fc4f2c43712edde5e03eac01e17ac697da4c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/logboth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/logboth/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/logboth/default.nix b/pkgs/development/python-modules/logboth/default.nix
-index 6e4ced1405ef..7fc57bd08eb2 100644
+index 7fc57bd08eb2..3bb9a7552a16 100644
 --- a/pkgs/development/python-modules/logboth/default.nix
 +++ b/pkgs/development/python-modules/logboth/default.nix
-@@ -7,14 +7,14 @@
+@@ -5,7 +5,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "logboth";
--  version = "0.1.0";
-+  version = "0.2.0";
+   version = "0.2.0";
    pyproject = true;
- 
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
    src = fetchFromGitLab {
      owner = "zehkira";
      repo = "logboth";
-     tag = "v${version}";
--    hash = "sha256-z62atvFYrRqjcGQbTlWadoG1TPrNl8WwDBclzhqQtPA=";
-+    hash = "sha256-R4FrZK8yxCZ5BFBFp/Fj/WyWa6+rIM6GHl3HZGgp5TI=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-R4FrZK8yxCZ5BFBFp/Fj/WyWa6+rIM6GHl3HZGgp5TI=";
    };
  
-   build-system = [ setuptools ];
+@@ -35,4 +35,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd0;
+     maintainers = with lib.maintainers; [ aleksana ];
+   };
+-}
++})
