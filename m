@@ -1,42 +1,45 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_27/46]_eog:_47.0_=E2=86=92_49.1?=
-Date: Sat, 28 Feb 2026 22:04:42 +0000
-Message-ID: <495324.patch.1af662e7a963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_28/46]_loupe:_49.1_=E2=86=92_49.2?=
+Date: Sat, 28 Feb 2026 22:04:43 +0000
+Message-ID: <495324.patch.69fbeb37cbd0@nixpkgs.nixlore.dev>
 In-Reply-To: <495324@nixpkgs.nixlore.dev>
 References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/1af662e7a963ade8e7ade161975a09d4fb62ccf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/69fbeb37cbd0fa7146d436a4b1f5a6aa9465804a
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/eog/-/compare/47.0...49.1
-(cherry picked from commit 30116f6aaf892b84773b4547ab51f9fd012cf8c2)
+https://gitlab.gnome.org/GNOME/loupe/-/compare/49.1...49.2
+(cherry picked from commit 6f44917436dc964f238b7ad43b97f8c5105c1602)
 ---
- pkgs/by-name/eo/eog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lo/loupe/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/eo/eog/package.nix b/pkgs/by-name/eo/eog/package.nix
-index 6aa92c5c3492..66970fd86564 100644
---- a/pkgs/by-name/eo/eog/package.nix
-+++ b/pkgs/by-name/eo/eog/package.nix
-@@ -34,7 +34,7 @@
+diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
+index 857507f83f9c..8b08bc09e80f 100644
+--- a/pkgs/by-name/lo/loupe/package.nix
++++ b/pkgs/by-name/lo/loupe/package.nix
+@@ -25,17 +25,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "eog";
--  version = "47.0";
-+  version = "49.1";
- 
-   outputs = [
-     "out"
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "loupe";
+-  version = "49.1";
++  version = "49.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/eog/${lib.versions.major version}/eog-${version}.tar.xz";
--    hash = "sha256-217b9SJNdRJqe32O5OknKi8wqVMzHVuvbT88DODL3mY=";
-+    hash = "sha256-+t0S4UupzSvmmJ37zvQAAWRbY0QM7tjgSGewdYewZtw=";
+     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-MAmLyXmhyHouyye0patyWr+QC9cQu5wrzAyULVFcUcU=";
++    hash = "sha256-WFPnXM66f6K+oBvic80vCjBhlB573+OgCLIzFxBnFCw=";
    };
  
-   patches = [
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+     name = "loupe-deps-${finalAttrs.version}";
+-    hash = "sha256-GqPHvUBA5aRUnRSP+PpdOCC9sL8axnEdfqtHFp2KYJc=";
++    hash = "sha256-9jEz6hcdFUv5Daeh/0co1hHt49bE9kFAbFvnyiEaGJg=";
+   };
+ 
+   postPatch = ''
