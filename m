@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] mailpit: fix build on aarch64-linux
-Date: Sat, 28 Feb 2026 07:49:42 +0000
-Message-ID: <495123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mailpit: fix build on aarch64-linux
+Date: Sat, 28 Feb 2026 07:49:43 +0000
+Message-ID: <495123.patch.74b7dc8491ef@nixpkgs.nixlore.dev>
+In-Reply-To: <495123@nixpkgs.nixlore.dev>
+References: <495123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495123/commits/74b7dc8491ef848ce659f3e3a76962fb2c795202
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #486143.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 0bb256b96893dc93ee2ae7750bb4ecd2a7d46fcf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495123
-base-commit: f765a2560e34e8d679839b8467f5280f383c81fb
+ pkgs/by-name/ma/mailpit/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
+index 4b0341c59ee2..fdc3d4831c2e 100644
+--- a/pkgs/by-name/ma/mailpit/package.nix
++++ b/pkgs/by-name/ma/mailpit/package.nix
+@@ -43,6 +43,9 @@ let
+       hash = source.npmDepsHash;
+     };
+ 
++    # error "C++20 or later required." for dependency node_modules/tree-sitter
++    env.NIX_CFLAGS_COMPILE = "-std=c++20";
++
+     nativeBuildInputs = [
+       nodejs
+       python3
