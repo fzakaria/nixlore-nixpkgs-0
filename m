@@ -1,28 +1,19 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmotor: init at 0.6.1
-Date: Fri, 27 Feb 2026 07:35:25 +0000
-Message-ID: <469999.c3971322167@nixpkgs.nixlore.dev>
-In-Reply-To: <469999@nixpkgs.nixlore.dev>
-References: <469999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: backport update mime-types from freenginx
+Date: Sat, 28 Feb 2026 14:00:59 +0000
+Message-ID: <469891.r3870463043@nixpkgs.nixlore.dev>
+In-Reply-To: <469891@nixpkgs.nixlore.dev>
+References: <469891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469999#issuecomment-3971322167
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469891#pullrequestreview-3870463043
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Not a big fan that we're now exchanging patches between forks downstream, this is something that really should happen upstream.
 
-Command: `nixpkgs-review pr 469999`
-Commit: `13ccc4e03208a97e4b72ef6ff068c7f17943874d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openmotor
-- openmotor.dist
+👎 from me, this really seems like the wrong approach.
