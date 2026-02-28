@@ -1,48 +1,28 @@
-From: "sauricat" <saurica@kazv.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add sauricat
-Date: Sat, 28 Feb 2026 09:23:40 +0000
-Message-ID: <495141.patch.e48c9b5318dc@nixpkgs.nixlore.dev>
-In-Reply-To: <495141@nixpkgs.nixlore.dev>
-References: <495141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super: 0.1.0 -> 0.2.0
+Date: Sat, 28 Feb 2026 09:28:05 +0000
+Message-ID: <495084.c3976736578@nixpkgs.nixlore.dev>
+In-Reply-To: <495084@nixpkgs.nixlore.dev>
+References: <495084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495141/commits/e48c9b5318dc4b7400ae0fa05b162906cb5e98d0
-X-GitHub-Login: sauricat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495084#issuecomment-3976736578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix           | 6 ++++++
- pkgs/by-name/gn/gnu-smalltalk/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+@Hythera wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 30d0d618f687..c304ebff9c23 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23797,6 +23797,12 @@
-     github = "saulecabrera";
-     githubId = 1423601;
-   };
-+  sauricat = {
-+    email = "linshu1729@protonmail.com";
-+    github = "sauricat";
-+    githubId = 3533655;
-+    name = "Shu";
-+  };
-   sauyon = {
-     email = "s@uyon.co";
-     github = "sauyon";
-diff --git a/pkgs/by-name/gn/gnu-smalltalk/package.nix b/pkgs/by-name/gn/gnu-smalltalk/package.nix
-index 069c0a4b1682..87811a8543a0 100644
---- a/pkgs/by-name/gn/gnu-smalltalk/package.nix
-+++ b/pkgs/by-name/gn/gnu-smalltalk/package.nix
-@@ -94,6 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl2
-     ];
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ sauricat ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
