@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2026-02-28
-Date: Sat, 28 Feb 2026 21:14:14 +0000
-Message-ID: <495260.merged.1772313254@nixpkgs.nixlore.dev>
-In-Reply-To: <495260@nixpkgs.nixlore.dev>
-References: <495260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-02-15 -> 0-unstable-2026-02-26
+Date: Sat, 28 Feb 2026 21:16:26 +0000
+Message-ID: <495310.c3977872108@nixpkgs.nixlore.dev>
+In-Reply-To: <495310@nixpkgs.nixlore.dev>
+References: <495310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495260
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495310#issuecomment-3977872108
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2846a941ff6bb20507e47211ffb55a102dc3e1c.
+@NixOS/nixpkgs-merge-bot merge
