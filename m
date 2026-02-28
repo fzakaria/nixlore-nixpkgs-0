@@ -1,50 +1,31 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/sing-box: remove warning for long removed options
-Date: Sat, 28 Feb 2026 08:39:18 +0000
-Message-ID: <495133.patch.a46cd45b3e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] doc/rl-2605: add sing-box
+Date: Sat, 28 Feb 2026 08:39:19 +0000
+Message-ID: <495133.patch.fa4d47cba618@nixpkgs.nixlore.dev>
 In-Reply-To: <495133@nixpkgs.nixlore.dev>
 References: <495133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495133/commits/a46cd45b3e3961c8aed11a14f4a6e86d292640ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495133/commits/fa4d47cba618407fa85047dc8e79f60ae0ea9f3b
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/sing-box.nix  | 21 -------------------
- 1 file changed, 21 deletions(-)
+ doc/release-notes/rl-2605.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
-index 866c9f4fe470..db9773d8deab 100644
---- a/nixos/modules/services/networking/sing-box.nix
-+++ b/nixos/modules/services/networking/sing-box.nix
-@@ -41,27 +41,6 @@ in
-   };
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index cf9f53baba96..a3d5bfe41df9 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -62,6 +62,8 @@
+   This update introduces several breaking changes: the Python plugin interface is now v5.0, the `PATH` plugin has been renamed to `Commandline`, and the QStylesheets-based widgets box model frontend has been removed.
+   For more information read the [changelog for 34.0.0](https://albertlauncher.github.io/2026/01/19/albert-v34.0.0-released/).
  
-   config = lib.mkIf cfg.enable {
--    assertions =
--      let
--        rules = cfg.settings.route.rules or [ ];
--      in
--      [
--        {
--          assertion = !lib.any (r: r ? source_geoip || r ? geoip) rules;
--          message = ''
--            Deprecated option `services.sing-box.settings.route.rules.*.{source_geoip,geoip}` is set.
--            See https://sing-box.sagernet.org/migration/#migrate-geoip-to-rule-sets for migration instructions.
--          '';
--        }
--        {
--          assertion = !lib.any (r: r ? geosite) rules;
--          message = ''
--            Deprecated option `services.sing-box.settings.route.rules.*.geosite` is set.
--            See https://sing-box.sagernet.org/migration/#migrate-geosite-to-rule-sets for migration instructions.
--          '';
--        }
--      ];
--
-     # for polkit rules
-     environment.systemPackages = [ cfg.package ];
-     services.dbus.packages = [ cfg.package ];
++- `sing-box` has been updated to 1.13.0, which has removed some deprecated options.  See [upstream documentation](https://sing-box.sagernet.org/configuration/) for details and migration options.
++
+ - `cargo-codspeed` has been updated from `3.0.5` to `4.2.0`. Version `4.0.0` includes breaking changes. For more information read the [changelog for 4.0.0](https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v4.0.0).
+ 
+ - `corepack_latest` has been removed, as Corepack is no longer distributed with Node.js.
