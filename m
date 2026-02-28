@@ -1,50 +1,47 @@
-From: "axodentally" <24368475+Axolord@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/46] libglycin: 2.0.7 -> 2.0.8
-Date: Sat, 28 Feb 2026 22:04:33 +0000
-Message-ID: <495324.patch.23617bfd0c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/46] gnome-settings-daemon: fix crash with hands-free profile
+Date: Sat, 28 Feb 2026 22:04:34 +0000
+Message-ID: <495324.patch.bf3844b3252e@nixpkgs.nixlore.dev>
 In-Reply-To: <495324@nixpkgs.nixlore.dev>
 References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/23617bfd0c9a5b39c138819a2700ae5540f4aff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/bf3844b3252e55e0e6c585556e41781be6a1d30c
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: libglycin changed from gitlab to gnome
-tarball source on master branch
+(cherry picked from commit 05849488098632e5f64d096d5efcf69215d017ed)
 ---
- pkgs/by-name/li/libglycin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnome-settings-daemon/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index 324c6ff988d2..cf4fbe9bf88e 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -27,14 +27,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "2.0.7";
-+  version = "2.0.8";
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+index 068932312b0c..d7930ca5a4c0 100644
+--- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
++++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   replaceVars,
++  fetchpatch,
+   buildPackages,
+   fetchurl,
+   meson,
+@@ -56,6 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./fix-paths.patch {
+       inherit tzdata;
+     })
++
++    # Fix crash when switching to hands-free mode on a bluetooth headset
++    (fetchpatch {
++      name = "fix-bluetooth-handsfree-crash.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31.patch";
++      hash = "sha256-jFbItlXT05nnp825R/HvsWDFxAMzL4z36CsxhQ2sEIY=";
++      stripLen = 1;
++      extraPrefix = "subprojects/gvc/";
++    })
+   ];
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "glycin";
-     tag = finalAttrs.version;
--    hash = "sha256-17ebdiLMuDJuuw8TBYWamyyDM4aZgtWRWEQhWGb/2mw=";
-+    hash = "sha256-t4R195E2m76JsUMMc23J99ntiPhCu9zpfRLZy/S7xQ4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-7x4Ts0wRFoxZ2u3AHVEey8g6+XWDpxM/hFZeomkojKU=";
-+    hash = "sha256-xd4EZ3Iv1BP59oDgZj9jXVLBTWJKZSusHr+P1ctfZks=";
-   };
- 
-   buildInputs = [
+   depsBuildBuild = [
