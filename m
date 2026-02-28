@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] scx.full: 1.0.19 -> 1.0.20
-Date: Sat, 28 Feb 2026 14:57:56 +0000
-Message-ID: <495226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scx.full: 1.0.19 -> 1.0.20
+Date: Sat, 28 Feb 2026 14:57:57 +0000
+Message-ID: <495226.patch.c3c5f109d327@nixpkgs.nixlore.dev>
+In-Reply-To: <495226@nixpkgs.nixlore.dev>
+References: <495226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495226/commits/c3c5f109d327769fcbfa60e34b1ab0c06d7bd4c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #487973.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a35624e0b35616e66ad675cb2af7ba7ff37a4e00)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495226
-base-commit: f2cc4bf11a6d6ddaeec55a93cb09aa4a410ec78d
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index 0aef6baf61ae..565a760563b6 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -11,27 +11,19 @@
+   libseccomp,
+   nix-update-script,
+   nixosTests,
+-  fetchpatch,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "scx_rustscheds";
+-  version = "1.0.19";
++  version = "1.0.20";
+ 
+   src = fetchFromGitHub {
+     owner = "sched-ext";
+     repo = "scx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bOldw2Sob5aANmVzw6VwCgJ4+VzEsohKUxOxntow7VY=";
++    hash = "sha256-MUWbNsxmbCRCOWB2dHpi5dEY2rNRrINxJSyl5SNSO9Y=";
+   };
+ 
+-  cargoHash = "sha256-ik05X+5jIdxtXYhN6fb1URW8TKKzgFuevi5+Wm2j15Y=";
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/sched-ext/scx/pull/3127.patch";
+-      hash = "sha256-HpGJR3eBZKE+VsqGivjJp1n7JIORhZUxG87AsP1WWi0=";
+-    })
+-  ];
++  cargoHash = "sha256-H58wschck+l41fQh9W5SNVb5g9lAnw90SOSd/RtGXyw=";
+ 
+   nativeBuildInputs = [
+     pkg-config
