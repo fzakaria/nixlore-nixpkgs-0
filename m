@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] mgccli: added
-Date: Sat, 28 Feb 2026 22:26:54 +0000
-Message-ID: <474912.rc2867969954@nixpkgs.nixlore.dev>
-In-Reply-To: <474912@nixpkgs.nixlore.dev>
-References: <474912@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 22:31:38 +0000
+Message-ID: <474912.rc2867973234@nixpkgs.nixlore.dev>
+In-Reply-To: <474912.rc2867969954@nixpkgs.nixlore.dev>
+References: <474912@nixpkgs.nixlore.dev> <474912.rc2867969954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474912#discussion_r2867969954
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474912#discussion_r2867973234
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Interact with Magalu Cloud (MGC) services through the command line";
 > +    license = licenses.gpl3;
 
-only or Plus
+Just checked, it is GPLv3 Plus. Should I change it here?
