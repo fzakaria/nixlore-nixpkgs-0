@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-chef: 0.1.73 -> 0.1.75
-Date: Sat, 28 Feb 2026 14:50:33 +0000
-Message-ID: <495223.patch.6625819e2567@nixpkgs.nixlore.dev>
-In-Reply-To: <495223@nixpkgs.nixlore.dev>
-References: <495223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorfuldarkglobal6-kde: Porting plasma theme
+Date: Sat, 28 Feb 2026 14:52:07 +0000
+Message-ID: <495221.rc2867538693@nixpkgs.nixlore.dev>
+In-Reply-To: <495221.r3870485801@nixpkgs.nixlore.dev>
+References: <495221@nixpkgs.nixlore.dev> <495221.r3870485801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495223/commits/6625819e2567b03deb26d0fcc6b6ba0917050e3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221#discussion_r2867538693
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-chef/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/themes/colorfuldarkglobal6-kde/default.nix b/pkgs/data/themes/colorfuldarkglobal6-kde/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    cp -r "Colorful Color Schemes"/* "$out/share/color-schemes/"
+> +    cp -r "Colorful Icons Themes/Colorful-Dark-Icons" "$out/share/icons/"
+> +  '';
+> +
+> +  meta = {
+> +    description = "Port of the Colorful-Dark-Global-6 theme for Plasma";
+> +    homepage = "https://github.com/L4ki/Colorful-Plasma-Themes/";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/by-name/ca/cargo-chef/package.nix b/pkgs/by-name/ca/cargo-chef/package.nix
-index faf19cab50aa..e3b19a86c32d 100644
---- a/pkgs/by-name/ca/cargo-chef/package.nix
-+++ b/pkgs/by-name/ca/cargo-chef/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-chef";
--  version = "0.1.73";
-+  version = "0.1.75";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-zWyPVITx4wN0fd0bNVU5yt/ojsSVhbgIcoV6Z427RCA=";
-+    hash = "sha256-FETYJrx5+yNOzMVIgJQ0yNLi2PB7cA128n8hAXIhx3E=";
-   };
- 
--  cargoHash = "sha256-diox0Vafn8881tW4Z5Udm6U2lNQKe9m/H5bRTRN3aGs=";
-+  cargoHash = "sha256-4dMBGCEoLICnTjrTeTiXBE+AMH2siT9WLqdUfWN4UkU=";
- 
-   meta = {
-     description = "Cargo-subcommand to speed up Rust Docker builds using Docker layer caching";
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
+the plain `gpl3` license is deprecated (it's not obvious, you'd have to look in lib/licenses.nix to see)
+I don't see "gpl3 or later" in the text of the repo's license (only in the gpl's explanation of itself), so let's do this to be safe
