@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
-Date: Sat, 28 Feb 2026 09:55:16 +0000
-Message-ID: <488395.c3976767444@nixpkgs.nixlore.dev>
-In-Reply-To: <488395@nixpkgs.nixlore.dev>
-References: <488395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.11.4 -> 4.8.14.1
+Date: Sat, 28 Feb 2026 13:01:32 +0000
+Message-ID: <488067.c3977138204@nixpkgs.nixlore.dev>
+In-Reply-To: <488067@nixpkgs.nixlore.dev>
+References: <488067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#issuecomment-3976767444
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488067#issuecomment-3977138204
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/slow-build-at-building-man-cache/52365/17
+Issue "Reconnecting..." with OpenVPN Over SS is totally reproducible with official package on fedora, so it is out of scope here.
