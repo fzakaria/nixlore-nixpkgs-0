@@ -1,15 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 1.12.0 -> 2.0.3
-Date: Sat, 28 Feb 2026 18:56:15 +0000
-Message-ID: <494538.c3977578222@nixpkgs.nixlore.dev>
-In-Reply-To: <494538@nixpkgs.nixlore.dev>
-References: <494538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.7 -> 0.17.9
+Date: Sat, 28 Feb 2026 18:59:50 +0000
+Message-ID: <494509.merged.1772305190@nixpkgs.nixlore.dev>
+In-Reply-To: <494509@nixpkgs.nixlore.dev>
+References: <494509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494538#issuecomment-3977578222
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494509
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, version management through the cli is not supported on NixOS, that's not a regression.
+Merged into master as 3e368d883812ba7c255f3f026280c88feb1cab01.
