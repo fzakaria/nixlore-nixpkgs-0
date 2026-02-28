@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
-Date: Sat, 28 Feb 2026 05:45:22 +0000
-Message-ID: <478074.rc2867098717@nixpkgs.nixlore.dev>
-In-Reply-To: <478074.patch.f05393261e2e@nixpkgs.nixlore.dev>
-References: <478074@nixpkgs.nixlore.dev> <478074.patch.f05393261e2e@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 08:04:40 +0000
+Message-ID: <478074.rc2867209243@nixpkgs.nixlore.dev>
+In-Reply-To: <478074.rc2867098717@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev> <478074.rc2867098717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#discussion_r2867098717
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#discussion_r2867209243
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      dotlambda
 > +    ];
 
-```suggestion
-    inherit (pretix-banktool.meta) maintainers;
-```
+https://github.com/NixOS/nixpkgs/compare/4d21579e0ac6e003b60803cd59f3b3e713eb5115..b6759cb075e728884d3c89328ea65b7912696ec0
