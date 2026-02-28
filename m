@@ -1,49 +1,78 @@
-From: "jtliang24" <jtliang24@users.noreply.github.com>
+From: "Jiatao Liang" <jtliang24@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli: 0.30.0 -> 0.31.0
-Date: Sat, 28 Feb 2026 18:00:33 +0000
-Message-ID: <495269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli: 0.30.0 -> 0.31.0
+Date: Sat, 28 Feb 2026 18:00:34 +0000
+Message-ID: <495269.patch.2d3c60c48735@nixpkgs.nixlore.dev>
+In-Reply-To: <495269@nixpkgs.nixlore.dev>
+References: <495269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495269/commits/2d3c60c48735636d39e267c77ceb09704ed18e05
 X-GitHub-Login: jtliang24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest update introduces an internal build dependency that must be resolved first.
-https://github.com/google-gemini/gemini-cli/pull/18936
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Latest update introduces a build dependency that must be resolved first
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495269
-base-commit: 0f025b980283f5716f7ed59ad9854e55f97d55f6
+ pkgs/by-name/ge/gemini-cli/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+index cdb9d1926a2b..0c411551bd18 100644
+--- a/pkgs/by-name/ge/gemini-cli/package.nix
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -14,18 +14,18 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "gemini-cli";
+-  version = "0.30.0";
++  version = "0.31.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google-gemini";
+     repo = "gemini-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+w4w1cftPSj0gJ23Slw8Oexljmu0N/PZWH4IDjw75rs=";
++    hash = "sha256-huPd4W7Jf4/dZshWElicYpcHhktE83wPs/z5jVYwynM=";
+   };
+ 
+   nodejs = nodejs_22;
+ 
+-  npmDepsHash = "sha256-Nkd5Q2ugRqsTqaFbCSniC3Obl++uEjVUmoa8MVT5++8=";
++  npmDepsHash = "sha256-iRlwCSGigRi/ilfXi8rI68vlfkeec3vB5nZWPmTLnK8=";
+ 
+   dontPatchElf = stdenv.isDarwin;
+ 
+@@ -45,6 +45,11 @@ buildNpmPackage (finalAttrs: {
+     echo "export const GIT_COMMIT_INFO = { commitHash: '${finalAttrs.src.rev}' };" > packages/generated/git-commit.ts
+   '';
+ 
++  # Build devtools before workspaces since cli dynamically imports it but doesn't declare the dependency
++  preBuild = ''
++    npm run build --workspace=@google/gemini-cli-devtools
++  '';
++
+   postPatch = ''
+     # Remove node-pty dependency from package.json
+     ${jq}/bin/jq 'del(.optionalDependencies."node-pty")' package.json > package.json.tmp && mv package.json.tmp package.json
+@@ -92,10 +97,12 @@ buildNpmPackage (finalAttrs: {
+     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli-a2a-server
+     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli-sdk
+     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli-test-utils
++    rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli-devtools
+     rm -f $out/share/gemini-cli/node_modules/gemini-cli-vscode-ide-companion
+     cp -r packages/cli $out/share/gemini-cli/node_modules/@google/gemini-cli
+     cp -r packages/core $out/share/gemini-cli/node_modules/@google/gemini-cli-core
+     cp -r packages/a2a-server $out/share/gemini-cli/node_modules/@google/gemini-cli-a2a-server
++    cp -r packages/devtools $out/share/gemini-cli/node_modules/@google/gemini-cli-devtools
+ 
+     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli-core/dist/docs/CONTRIBUTING.md
+ 
+@@ -122,6 +129,7 @@ buildNpmPackage (finalAttrs: {
+       xiaoxiangmoe
+       FlameFlag
+       taranarmo
++      jtliang24
+     ];
+     platforms = lib.platforms.all;
+     mainProgram = "gemini";
