@@ -1,93 +1,59 @@
-From: "asimon" <simon.allegraud@gmail.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-diagrams: init at 0.9.0
-Date: Sat, 28 Feb 2026 15:22:47 +0000
-Message-ID: <495231.patch.13061f1371c6@nixpkgs.nixlore.dev>
-In-Reply-To: <495231@nixpkgs.nixlore.dev>
-References: <495231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_public-inbox_1.9.0_=E2=86=92_2.1.0?=
+Date: Sat, 28 Feb 2026 15:24:21 +0000
+Message-ID: <495232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495231/commits/13061f1371c6249923122260fbdb320ecbdc15a3
-X-GitHub-Login: Allsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495232
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kube-diagrams/package.nix | 68 +++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/ku/kube-diagrams/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ku/kube-diagrams/package.nix b/pkgs/by-name/ku/kube-diagrams/package.nix
-new file mode 100644
-index 000000000000..d409842f9ee7
---- /dev/null
-+++ b/pkgs/by-name/ku/kube-diagrams/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  bashNonInteractive,
-+  fetchFromGitHub,
-+  kubectl,
-+  kubernetes-helm,
-+  makeWrapper,
-+  python3,
-+  stdenv,
-+}:
-+let
-+  pythonEnv = python3.withPackages (ps: [
-+    ps.pyyaml
-+    ps.diagrams
-+    ps.pygraphviz
-+  ]);
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kube-diagrams";
-+  version = "0.9.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "philippemerle";
-+    repo = "KubeDiagrams";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jlJgO10oJ4TFRPIWFVoMMi3jmt/LKVmaSILgZSon/jU=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [
-+    bashNonInteractive
-+    pythonEnv
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/kube-diagrams $out/bin
-+    cp -r bin/* $out/share/kube-diagrams/
-+    for prog in kube-diagrams helm-diagrams kubectl-diagrams; do
-+      chmod +x $out/share/kube-diagrams/$prog
-+      ln -s $out/share/kube-diagrams/$prog $out/bin/$prog
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/share/kube-diagrams/helm-diagrams \
-+      --prefix PATH : $out/bin:${lib.makeBinPath [ kubernetes-helm ]}
-+    wrapProgram $out/share/kube-diagrams/kubectl-diagrams \
-+      --prefix PATH : $out/bin:${lib.makeBinPath [ kubectl ]}
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/philippemerle/KubeDiagrams/releases/tag/v${finalAttrs.version}";
-+    description = "Generate Kubernetes architecture diagrams from Kubernetes manifest files, kustomization files, Helm charts, helmfiles, and actual cluster state";
-+    homepage = "https://kubediagrams.lille.inria.fr";
-+    license = lib.licenses.asl20;
-+    mainProgram = "kube-diagrams";
-+    maintainers = with lib.maintainers; [ allsimon ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+- Unstable (26.05)
+
+### Package name
+
+public-inbox
+
+### Upstream version
+
+2.1.0
+
+### Nixpkgs version
+
+1.9.0
+
+### Changelog
+
+https://public-inbox.org/NEWS.html
+
+### Additional context
+
+The package should also get an updateScript.
+
+### Notify maintainers
+
+@alyssais @ju1m 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495232
