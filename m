@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyfritzhome: 0.6.19 -> 0.6.20
-Date: Sat, 28 Feb 2026 22:18:56 +0000
-Message-ID: <495331.patch.fc95b66934b3@nixpkgs.nixlore.dev>
-In-Reply-To: <495331@nixpkgs.nixlore.dev>
-References: <495331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-octaviaclient: 3.12.0 -> 3.13.0
+Date: Sat, 28 Feb 2026 22:19:38 +0000
+Message-ID: <495211.c3978146100@nixpkgs.nixlore.dev>
+In-Reply-To: <495211@nixpkgs.nixlore.dev>
+References: <495211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495331/commits/fc95b66934b32203673fd8f6525af92c5b7bb829
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495211#issuecomment-3978146100
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfritzhome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyfritzhome/default.nix b/pkgs/development/python-modules/pyfritzhome/default.nix
-index 6b14135b1819..b970fe4ffc7e 100644
---- a/pkgs/development/python-modules/pyfritzhome/default.nix
-+++ b/pkgs/development/python-modules/pyfritzhome/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyfritzhome";
--  version = "0.6.19";
-+  version = "0.6.20";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hthiery";
-     repo = "python-fritzhome";
-     tag = finalAttrs.version;
--    hash = "sha256-UYRqGNEbbxw0jgbVoeE01t/vZCVgnDl1HJvHRUgSVBw=";
-+    hash = "sha256-d79SS4zHsMD5aGuMNFnxwDV1IgU+0bwva/jUcfds9Hw=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495211`
+Commit: [`85629c5c8d8fcd8ac888c472c94421a80658a82e`](https://github.com/NixOS/nixpkgs/commit/85629c5c8d8fcd8ac888c472c94421a80658a82e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85629c5c8d8fcd8ac888c472c94421a80658a82e..pull/495211/head))
+Merge: [`ba0a0d6f044ebaba52917370b0058a7974c9e212`](https://github.com/NixOS/nixpkgs/commit/ba0a0d6f044ebaba52917370b0058a7974c9e212)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/22530056725
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.doc8
+- python313Packages.doc8.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- python314Packages.doc8
+- python314Packages.doc8.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.doc8
+- python313Packages.doc8.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- python314Packages.doc8
+- python314Packages.doc8.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 6 packages failed to build:
+
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.doc8
+- python313Packages.doc8.dist
+- python314Packages.doc8
+- python314Packages.doc8.dist
