@@ -1,19 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xla: add aarch64-darwin support
-Date: Sat, 28 Feb 2026 08:30:11 +0000
-Message-ID: <492814.c3976671547@nixpkgs.nixlore.dev>
-In-Reply-To: <492814@nixpkgs.nixlore.dev>
-References: <492814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.21 -> 1.12.22
+Date: Sat, 28 Feb 2026 08:40:38 +0000
+Message-ID: <492887.c3976683132@nixpkgs.nixlore.dev>
+In-Reply-To: <492887@nixpkgs.nixlore.dev>
+References: <492887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492814#issuecomment-3976671547
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492887#issuecomment-3976683132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait, I realize what happened. The failure is from `nixpkgs-review` which had run the darwin build on a remote darwin builder.
-When I extracted the xla deps as per your command, I naively did it on my linux system. Sorry for the confusion.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Here is the result from an actual mac:
-https://filesender.renater.fr/?s=download&token=977da611-5dee-49a7-8eee-09125d59692b
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-492887-to-release-25.11 origin/release-25.11
+cd .worktree/backport-492887-to-release-25.11
+git switch --create backport-492887-to-release-25.11
+git cherry-pick -x 198982807266be92b77910c68bb0199480df139d
+```
