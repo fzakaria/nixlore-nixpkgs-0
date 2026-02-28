@@ -1,38 +1,35 @@
-From: "hoptodesk" <hoptodesk@users.noreply.github.com>
+From: "hoptodesk" <contact@hoptodesk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hoptodesk: init at 1.46.90
-Date: Sat, 28 Feb 2026 09:38:04 +0000
-Message-ID: <495142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hoptodesk
+Date: Sat, 28 Feb 2026 09:38:05 +0000
+Message-ID: <495142.patch.14dec16ff990@nixpkgs.nixlore.dev>
+In-Reply-To: <495142@nixpkgs.nixlore.dev>
+References: <495142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142/commits/14dec16ff99029f784e7b298b6b27aec3b595a4b
 X-GitHub-Login: hoptodesk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Add HopToDesk, a remote desktop application with peer-to-peer connections.
-
-- **Homepage:** https://www.hoptodesk.com
-- **License:** AGPL-3.0
-- **Platform:** x86_64-linux
-- **Source provenance:** Binary (pre-built .deb)
-
-## Things done
-
-- [x] Built on platform(s)
-  - [x] x86_64-linux
-- [x] Assured that relevant documentation is up to date
-- [x] Added to `maintainers/maintainer-list.nix`
-- [x] New package in `pkgs/by-name`
-
-## Notes for reviewers
-
-- Package is built from pre-compiled .deb using `autoPatchelfHook`
-- Desktop file is generated via `makeDesktopItem` (upstream .desktop had hardcoded FHS paths)
-- Systemd service file is installed with patched binary paths
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495142
-base-commit: bdf1d74604cc3f4127ad4ff2d2f1339494f4fe1a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ca6e42c86957..f86aec244006 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10731,6 +10731,12 @@
+     githubId = 25618740;
+     name = "Vincent Cui";
+   };
++  hoptodesk = {
++    name = "HopToDesk";
++    email = "app@hoptodesk.com";
++    github = "hoptodesk";
++    githubId = 103363758;
++  };
+   hornwall = {
+     email = "hannes@hornwall.me";
+     github = "Hornwall";
