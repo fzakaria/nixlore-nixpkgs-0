@@ -1,30 +1,48 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl: remove cygwin from platforms
-Date: Sat, 28 Feb 2026 23:26:41 +0000
-Message-ID: <495348.patch.779211d803e8@nixpkgs.nixlore.dev>
-In-Reply-To: <495348@nixpkgs.nixlore.dev>
-References: <495348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: disable tcl when unavailable
+Date: Sat, 28 Feb 2026 23:28:41 +0000
+Message-ID: <495349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495348/commits/779211d803e80a8b03d780e018b250e7b005367a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495349
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/tcl/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+This will fix the cygwin build of sqlite with #495348.
 
-diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-index 9f2e781124e5..94e079d14019 100644
---- a/pkgs/development/interpreters/tcl/generic.nix
-+++ b/pkgs/development/interpreters/tcl/generic.nix
-@@ -125,6 +125,7 @@ let
-       homepage = "https://www.tcl.tk/";
-       license = lib.licenses.tcltk;
-       platforms = lib.platforms.all;
-+      badPlatforms = lib.platforms.cygwin;
-       maintainers = with lib.maintainers; [ agbrooks ];
-     };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495349
+base-commit: e5a679a7f1586a99b2c0811bcea338b00cf461a3
