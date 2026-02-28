@@ -1,171 +1,118 @@
-From: "b-rodrigues" <brodriguesco@protonmail.com>
+From: "TroyKomodo" <TroyKomodo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jpmml-statsmodels: init at 1.3.13
-Date: Sat, 28 Feb 2026 10:34:30 +0000
-Message-ID: <495154.patch.0f73a5fd9aa3@nixpkgs.nixlore.dev>
-In-Reply-To: <495154@nixpkgs.nixlore.dev>
-References: <495154@nixpkgs.nixlore.dev>
+Subject: llvmPackages_22: CompilerRT-nolibc requires sys/auxv.h on linux_aarch64
+Date: Sat, 28 Feb 2026 10:34:39 +0000
+Message-ID: <495155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495154/commits/0f73a5fd9aa371dc70a92e5ec0e4a91cb41ce335
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495155
+X-GitHub-Login: TroyKomodo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Sonnet 5 (Anthropic)
----
- .../fix-plugin-versions.patch                 | 48 ++++++++++
- pkgs/by-name/jp/jpmml-statsmodels/package.nix | 89 +++++++++++++++++++
- 2 files changed, 137 insertions(+)
- create mode 100644 pkgs/by-name/jp/jpmml-statsmodels/fix-plugin-versions.patch
- create mode 100644 pkgs/by-name/jp/jpmml-statsmodels/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jp/jpmml-statsmodels/fix-plugin-versions.patch b/pkgs/by-name/jp/jpmml-statsmodels/fix-plugin-versions.patch
-new file mode 100644
-index 000000000000..e6401c8cb094
---- /dev/null
-+++ b/pkgs/by-name/jp/jpmml-statsmodels/fix-plugin-versions.patch
-@@ -0,0 +1,48 @@
-+--- a/pom.xml	2026-09-23 08:39:16.186418100 +0000
-++++ b/pom.xml	2026-09-23 08:39:16.187578276 +0000
-+@@ -84,10 +84,45 @@
-+ 	</dependencyManagement>
-+ 
-+ 	<build>
-++		<pluginManagement>
-++			<plugins>
-++				<plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-compiler-plugin</artifactId>
-++					<version>3.14.1</version>
-++				</plugin>
-++				<plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-jar-plugin</artifactId>
-++					<version>3.5.0</version>
-++				</plugin>
-++				<plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-shade-plugin</artifactId>
-++					<version>3.6.1</version>
-++				</plugin>
-++				<plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-enforcer-plugin</artifactId>
-++					<version>3.6.2</version>
-++				</plugin>
-++				<plugin>
-++					<groupId>org.jacoco</groupId>
-++					<artifactId>jacoco-maven-plugin</artifactId>
-++					<version>0.8.14</version>
-++				</plugin>
-++				<plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-resources-plugin</artifactId>
-++					<version>3.4.0</version>
-++				</plugin>
-++			</plugins>
-++		</pluginManagement>
-+ 		<plugins>
-+ 			<plugin>
-+ 				<groupId>org.apache.maven.plugins</groupId>
-+ 				<artifactId>maven-surefire-plugin</artifactId>
-++				<version>3.5.4</version>
-+ 				<configuration>
-+ 					<systemPropertyVariables>
-+ 						<java.util.logging.config.file>src/test/resources/logging.properties</java.util.logging.config.file>
-diff --git a/pkgs/by-name/jp/jpmml-statsmodels/package.nix b/pkgs/by-name/jp/jpmml-statsmodels/package.nix
-new file mode 100644
-index 000000000000..85aff21e7c09
---- /dev/null
-+++ b/pkgs/by-name/jp/jpmml-statsmodels/package.nix
-@@ -0,0 +1,89 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  maven,
-+  jre_headless,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+}:
-+
-+maven.buildMavenPackage (finalAttrs: {
-+  pname = "jpmml-statsmodels";
-+  version = "1.3.13";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jpmml";
-+    repo = "jpmml-statsmodels";
-+    tag = finalAttrs.version;
-+    hash = "sha256-QVJhJliHLST5MJV9OZVC+jTk8vV+bUu7i2IL6GSqK34=";
-+  };
-+
-+  mvnHash = "sha256-jhn6qWvM4TZdu3tsaNuyOXdTaIX8scfFvRkeSlPQXH0=";
-+
-+  # go-offline-maven-plugin only fetches pinned JARs/POMs, not the
-+  # ever-changing maven-metadata.xml timestamps, avoiding one source of
-+  # hash drift. This does NOT cover unpinned build-plugin versions
-+  # (compiler, jar, shade, etc.), which resolve from whatever defaults
-+  # ship with nixpkgs' current `maven` and drift on every maven bump —
-+  # see fix-plugin-versions.patch, which pins those explicitly.
-+  buildOffline = true;
-+
-+  # go-offline-maven-plugin cannot handle "dynamic" test dependencies
-+  # (those resolved at test runtime rather than declared in the POM).
-+  # List them explicitly so they end up in the offline repo.
-+  manualMvnArtifacts = [
-+    "org.apache.maven.surefire:surefire-junit-platform:3.5.4"
-+    "org.junit.jupiter:junit-jupiter-engine:5.14.3"
-+    "org.junit.platform:junit-platform-launcher:1.14.3"
-+    "org.apache.maven.plugins:maven-resources-plugin:3.4.0"
-+  ];
-+
-+  # Pins otherwise-unversioned build plugins (compiler, jar, shade,
-+  # enforcer, jacoco, resources, surefire) so they don't drift with
-+  # nixpkgs' maven bumps — see comment on buildOffline above.
-+  patches = [ ./fix-plugin-versions.patch ];
-+
-+  mvnParameters = "-B package";
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/share/java" "$out/bin"
-+    install -Dm444 \
-+      pmml-statsmodels-example/target/pmml-statsmodels-example-executable-${finalAttrs.version}.jar \
-+      "$out/share/java/jpmml-statsmodels.jar"
-+
-+    makeBinaryWrapper ${lib.getExe jre_headless} "$out/bin/jpmml-statsmodels" \
-+      --add-flags "-jar $out/share/java/jpmml-statsmodels.jar"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Java library and CLI for converting StatsModels models to PMML";
-+    longDescription = ''
-+      JPMML-StatsModels converts Python StatsModels fitted model results
-+      (serialized as Pickle files) into the Predictive Model Markup Language
-+      (PMML) format, enabling deployment of those models on the JVM via
-+      JPMML-Evaluator.
-+
-+      Supported model families include OLS/WLS/QuantReg linear regression,
-+      GLMs (Binomial, Gaussian, Poisson), Logit, MNLogit, Poisson count
-+      models, OrderedModel, and ARIMA time-series models.
-+    '';
-+    homepage = "https://github.com/jpmml/jpmml-statsmodels";
-+    changelog = "https://github.com/jpmml/jpmml-statsmodels/releases/tag/${finalAttrs.version}";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ b-rodrigues ];
-+    mainProgram = "jpmml-statsmodels";
-+    platforms = platforms.all;
-+    sourceProvenance = with sourceTypes; [ fromSource ];
-+  };
-+})
+- Unstable (26.05)
+
+### Describe the bug
+
+compiler-rt without libs needs a header from glibc.
+
+### Steps to reproduce
+
+use `pkgs.llvmPackages_22`
+
+### Expected behaviour
+
+For this package to work
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+troy@troy-thinkpad ~/g/p/v10-sdk-working (troy/ci-gcsfuse)> nix develop .
+warning: Git tree '/home/troy/github/paravision/v10-sdk-working' is dirty
+error: Cannot build '/nix/store/zb1fn8qrpnhnl13pbwmvq1yx8z8zcz9g-compiler-rt-22.1.0-rc3.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/8xdi6gh6xzsy5z1n3j562ln2ii1jmga5-compiler-rt-22.1.0-rc3-dev
+         /nix/store/p53fqra2nqyxshjrj8gny7ynxm0zj21k-compiler-rt-22.1.0-rc3
+       Last 25 log lines:
+       > [265/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/udivdi3.c.o
+       > [266/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/udivti3.c.o
+       > [267/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/udivsi3.c.o
+       > [268/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/udivmoddi4.c.o
+       > [269/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/umodsi3.c.o
+       > [270/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/umoddi3.c.o
+       > [271/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/cpu_model/aarch64.c.o
+       > FAILED: [code=1] lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/cpu_model/aarch64.c.o
+       > /nix/store/gdv10mjbq4ish5di4lh83c02qqwmr4s1-clang-wrapper-22.1.0-rc3/bin/clang --target=aarch64-unknown-linux-gnu -DDISABLE_AARCH64_FMV -DHAS_ASM_LSE -DVISIBILITY_HIDDEN -D__func__=__FUNCTION__ -I/build/compiler-rt-src-22.1.0-rc3/compiler-rt/lib/builtins/../../../third-party/siphash/include -nodefaultlibs -O3 -DNDEBUG -std=gnu11 -Wno-c2y-extensions -fvisibility=hidden -MD -MT lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/cpu_model/aarch64.c.o -MF lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/cpu_model/aarch64.c.o.d -o lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/cpu_model/aarch64.c.o -c /build/compiler-rt-src-22.1.0-rc3/compiler-rt/lib/builtins/cpu_model/aarch64.c
+       > /build/compiler-rt-src-22.1.0-rc3/compiler-rt/lib/builtins/cpu_model/aarch64.c:51:10: fatal error: 'sys/auxv.h' file not found
+       >    51 | #include <sys/auxv.h>
+       >       |          ^~~~~~~~~~~~
+       > 1 error generated.
+       > [272/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/umodti3.c.o
+       > [273/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/clear_cache.c.o
+       > [274/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/udivmodti4.c.o
+       > [275/402] Building C object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/fp_mode.c.o
+       > [276/402] Building CXX object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/emupac.cpp.o
+       > [277/402] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_1.S.o
+       > [278/402] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_2.S.o
+       > [279/402] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_3.S.o
+       > [280/402] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_4.S.o
+       > [281/402] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_5.S.o
+       > [282/402] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas2_1.S.o
+       > ninja: build stopped: subcommand failed.
+       For full logs, run:
+         nix log /nix/store/zb1fn8qrpnhnl13pbwmvq1yx8z8zcz9g-compiler-rt-22.1.0-rc3.drv
+error: Cannot build '/nix/store/jh4ggkgc5jnsrmjwvm8zqmg6sn0zi5pb-clang-wrapper-22.1.0-rc3.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/3ax174rc2mmip3q7c0jssx56nl4kz5ch-clang-wrapper-22.1.0-rc3
+error: Cannot build '/nix/store/46dszshkvfcd18rivcx4chl7dhbppk0n-stdenv-linux.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/mbav64rx03nrr59v5xci9k6yk4ip4yf4-stdenv-linux
+error: Cannot build '/nix/store/s85ijqjz6xs2vhz6a4klx9265sq51p8c-libunwind-22.1.0-rc3.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/57zn3cpdmr0j6hq7j5r1v0s8bhzragcp-libunwind-22.1.0-rc3
+         /nix/store/i7im74l8f0wma98wyi4ha8b54g60ppsm-libunwind-22.1.0-rc3-dev
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.19.0, NixOS, 25.11 (Xantusia), 25.11.20260220.c217913`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/59c65vmrl55gcgqaam9pxrcvqkrgvd9g-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495155
