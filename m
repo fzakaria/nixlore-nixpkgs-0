@@ -1,28 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-02-15 -> 0-unstable-2026-02-26
-Date: Sat, 28 Feb 2026 21:16:52 +0000
-Message-ID: <495310.c3977873883@nixpkgs.nixlore.dev>
-In-Reply-To: <495310@nixpkgs.nixlore.dev>
-References: <495310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-02-28
+Date: Sat, 28 Feb 2026 21:18:27 +0000
+Message-ID: <495284.c3977880157@nixpkgs.nixlore.dev>
+In-Reply-To: <495284@nixpkgs.nixlore.dev>
+References: <495284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495310#issuecomment-3977873883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495284#issuecomment-3977880157
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review --package linux_xanmod_latest --package linux_xanmod`
+Commit: `034f3eff687f2e87366e3f3440d1def46244fca7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
