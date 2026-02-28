@@ -1,16 +1,17 @@
-From: "wjjunyor" <wjjunyor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoclaw: init at 0.2.0
-Date: Sat, 28 Feb 2026 21:35:58 +0000
-Message-ID: <495181.c3977945618@nixpkgs.nixlore.dev>
-In-Reply-To: <495181@nixpkgs.nixlore.dev>
-References: <495181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-novaclient: 18.11.0 -> 18.12.0
+Date: Sat, 28 Feb 2026 21:36:16 +0000
+Message-ID: <495178.r3870828552@nixpkgs.nixlore.dev>
+In-Reply-To: <495178@nixpkgs.nixlore.dev>
+References: <495178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495181#issuecomment-3977945618
-X-GitHub-Login: wjjunyor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495178#pullrequestreview-3870828552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol - I is already PR pending: picoclaw: init at 2026.2.19
-#492249
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
