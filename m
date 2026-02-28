@@ -1,46 +1,202 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <dev@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-02-16
-Date: Sat, 28 Feb 2026 14:41:32 +0000
-Message-ID: <495222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-02-16
+Date: Sat, 28 Feb 2026 14:41:33 +0000
+Message-ID: <495222.patch.94eab2d0dca2@nixpkgs.nixlore.dev>
+In-Reply-To: <495222@nixpkgs.nixlore.dev>
+References: <495222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495222/commits/94eab2d0dca2804373425370beb7974838611e6f
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495222
-base-commit: 2f8c9d8d667808e937dcb5ca32dd267f9f7b4387
+ .../rs/rsshub/0002-bypass-route-build.patch   | 30 +++++++++++++
+ .../rs/rsshub/0002-fix-network-call.patch     | 45 -------------------
+ pkgs/by-name/rs/rsshub/package.nix            | 36 ++++++++++-----
+ 3 files changed, 56 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/rs/rsshub/0002-bypass-route-build.patch
+ delete mode 100644 pkgs/by-name/rs/rsshub/0002-fix-network-call.patch
+
+diff --git a/pkgs/by-name/rs/rsshub/0002-bypass-route-build.patch b/pkgs/by-name/rs/rsshub/0002-bypass-route-build.patch
+new file mode 100644
+index 000000000000..60b190f19926
+--- /dev/null
++++ b/pkgs/by-name/rs/rsshub/0002-bypass-route-build.patch
+@@ -0,0 +1,30 @@
++From 65a4aca8bb635cde2ffaf8ef1cf071b2a569d310 Mon Sep 17 00:00:00 2001
++From: Vonfry <dev@vonfry.name>
++Date: Sat, 28 Feb 2026 22:27:49 +0800
++Subject: [PATCH] bypass route build
++
++---
++ lib/registry.ts | 7 ++++++-
++ 1 file changed, 6 insertions(+), 1 deletion(-)
++
++diff --git a/lib/registry.ts b/lib/registry.ts
++index 521cd6c20..9be285330 100644
++--- a/lib/registry.ts
+++++ b/lib/registry.ts
++@@ -56,7 +56,12 @@ export type NamespacesType = Record<
++ 
++ let namespaces: NamespacesType = {};
++ 
++-if (config.isPackage) {
+++if (process.env.BUILD_ROUTES_MODE) {
+++    modules = directoryImport({
+++        targetDirectoryPath: path.join(__dirname, "./routes"),
+++        importPattern: /\.tsx?$/,
+++    }) as typeof modules;
+++} else if (config.isPackage) {
++     namespaces = (await import('../assets/build/routes.js')).default;
++ } else {
++     switch (process.env.NODE_ENV || process.env.VERCEL_ENV) {
++-- 
++2.52.0
++
+diff --git a/pkgs/by-name/rs/rsshub/0002-fix-network-call.patch b/pkgs/by-name/rs/rsshub/0002-fix-network-call.patch
+deleted file mode 100644
+index e14f44ef14f7..000000000000
+--- a/pkgs/by-name/rs/rsshub/0002-fix-network-call.patch
++++ /dev/null
+@@ -1,45 +0,0 @@
+-diff --git a/scripts/workflow/build-routes.ts b/scripts/workflow/build-routes.ts
+-index 1bbb64cc5..941d86149 100644
+---- a/scripts/workflow/build-routes.ts
+-+++ b/scripts/workflow/build-routes.ts
+-@@ -1,5 +1,6 @@
+- import fs from 'node:fs';
+- import path from 'node:path';
+-+import { exit } from 'node:process';
+- 
+- import { parse } from 'tldts';
+- import toSource from 'tosource';
+-@@ -11,17 +12,7 @@ import { getCurrentPath } from '../../lib/utils/helpers';
+- 
+- const __dirname = getCurrentPath(import.meta.url);
+- 
+--const foloAnalysis = await (
+--    await fetch('https://raw.githubusercontent.com/RSSNext/rsshub-docs/refs/heads/main/rsshub-analytics.json', {
+--        headers: {
+--            'user-agent': config.trueUA,
+--        },
+--    })
+--).json();
+--const foloAnalysisResult = foloAnalysis.data as Record<string, { subscriptionCount: number; topFeeds: any[] }>;
+--const foloAnalysisTop100 = Object.entries(foloAnalysisResult)
+--    .sort((a, b) => b[1].subscriptionCount - a[1].subscriptionCount)
+--    .slice(0, 150);
+-+const foloAnalysisTop100: any[] = [];
+- 
+- const maintainers: Record<string, string[]> = {};
+- const radar: {
+-@@ -100,7 +91,7 @@ const uniquePaths = [...allRoutePaths].toSorted();
+- const routePathsType = `// This file is auto-generated by scripts/workflow/build-routes.ts
+- // Do not edit manually
+- 
+--export type RoutePath = 
+-+export type RoutePath =
+- ${uniquePaths.map((path) => `  | \`${path}\``).join('\n')};
+- `;
+- 
+-@@ -110,3 +101,5 @@ fs.writeFileSync(path.join(__dirname, '../../assets/build/maintainers.json'), JS
+- fs.writeFileSync(path.join(__dirname, '../../assets/build/routes.json'), JSON.stringify(namespaces, null, 2));
+- fs.writeFileSync(path.join(__dirname, '../../assets/build/routes.js'), `export default ${JSON.stringify(namespaces, null, 2)}`.replaceAll(/"module": "(.*)"\n/g, `"module": $1\n`));
+- fs.writeFileSync(path.join(__dirname, '../../assets/build/route-paths.ts'), routePathsType);
+-+
+-+exit(0);
+diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+index 69130eda875c..f873e150f8b2 100644
+--- a/pkgs/by-name/rs/rsshub/package.nix
++++ b/pkgs/by-name/rs/rsshub/package.nix
+@@ -3,47 +3,56 @@
+   fetchFromGitHub,
+   makeBinaryWrapper,
+   nodejs,
+-  pnpm_9,
++  pnpm,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   replaceVars,
+   stdenv,
++  nix-update-script,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rsshub";
+-  version = "0-unstable-2025-11-28";
++  version = "0-unstable-2026-02-16";
+ 
+   src = fetchFromGitHub {
+     owner = "DIYgod";
+     repo = "RSSHub";
+-    rev = "b6dbafe33e0c3e3a4ba5a1edd2da29b70412389f";
+-    hash = "sha256-FsevO2nb6leuuRmzCLIy093FCafl3Y/CsSp1ydJOnKY=";
++    rev = "1acb8057995a446574827b6e3e756de462e8f6be";
++    hash = "sha256-I89mEL93rktDZdeSCQp6N6JCp7k93jvKS74ALXz6GUs=";
+   };
+ 
+   patches = [
+     (replaceVars ./0001-fix-git-hash.patch {
+       "GIT_HASH" = finalAttrs.src.rev;
+     })
+-    ./0002-fix-network-call.patch
++    ./0002-bypass-route-build.patch
+   ];
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 1;
+-    hash = "sha256-zTsJZnhX7xUOsKST6S3TQUV8M1Tewcs9fZgrDSf5ba8=";
++    inherit pnpm;
++    fetcherVersion = 2;
++    hash = "sha256-F6+ZBCqNxTM59xslvS56EcuoLh3ptw34Y6W+KkZv9Mg=";
+   };
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     nodejs
+     pnpmConfigHook
+-    pnpm_9
++    pnpm
+   ];
+ 
+   buildPhase = ''
+     runHook preBuild
++
++    # build routes at first.
++    export BUILD_ROUTES_MODE=1
++    pnpm run build:routes
++    unset BUILD_ROUTES_MODE
++
++    # build application
+     pnpm build
++
+     runHook postBuild
+   '';
+ 
+@@ -64,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
+       --append-flags "$out/lib/rsshub/dist/index.mjs"
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch=master" ];
++  };
++
+   meta = {
+     description = "RSS feed generator";
+     longDescription = ''
+@@ -76,7 +89,10 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://docs.rsshub.app";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ xinyangli ];
++    maintainers = with lib.maintainers; [
++      xinyangli
++      vonfry
++    ];
+     mainProgram = "rsshub";
+     platforms = lib.platforms.all;
+   };
