@@ -1,89 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dissect-btrfs: 1.9 -> 1.10
-Date: Sat, 28 Feb 2026 06:06:15 +0000
-Message-ID: <495104.patch.c920f32ddf0c@nixpkgs.nixlore.dev>
-In-Reply-To: <495104@nixpkgs.nixlore.dev>
-References: <495104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] polymath: init at 1.4.0.7
+Date: Sat, 28 Feb 2026 06:06:59 +0000
+Message-ID: <495100.r3870125912@nixpkgs.nixlore.dev>
+In-Reply-To: <495100@nixpkgs.nixlore.dev>
+References: <495100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495104/commits/c920f32ddf0c9b2be227e779e30eb86152e76d76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495100#pullrequestreview-3870125912
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.btrfs/compare/1.9...1.10
+Welcome to Nixpkgs! Thanks for packaging this software.
 
-Changelog: https://github.com/fox-it/dissect.btrfs/releases/tag/1.10
----
- .../python-modules/dissect-btrfs/default.nix  | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+I've confirmed this package builds and runs on x86_64-linux. I will run a nixpkgs review for this so that way I can double make sure this works, If it builds I will approve this.
 
-diff --git a/pkgs/development/python-modules/dissect-btrfs/default.nix b/pkgs/development/python-modules/dissect-btrfs/default.nix
-index 0675a90cdb9e..a9b4d84a78ab 100644
---- a/pkgs/development/python-modules/dissect-btrfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-btrfs/default.nix
-@@ -1,17 +1,16 @@
- {
-   lib,
-+  backports-zstd,
-   buildPythonPackage,
-   dissect-cstruct,
-   dissect-util,
-   fetchFromGitHub,
--  google-crc32c,
--  python-lzo,
-+  pythonOlder,
-   setuptools,
-   setuptools-scm,
--  zstandard,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dissect-btrfs";
-   version = "1.10";
-   pyproject = true;
-@@ -19,26 +18,24 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect.btrfs";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Uwv8XYSpPE+8MaACp2KrToZnREnKHeza/SD2Cnsp/iI=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dissect-cstruct
-     dissect-util
-   ];
- 
-   optional-dependencies = {
--    full = [
--      python-lzo
--      zstandard
-+    full = lib.optionals (pythonOlder "3.14") [
-+      backports-zstd
-     ];
--    gcrc32 = [ google-crc32c ];
-   };
- 
-   # Issue with the test file handling
-@@ -49,8 +46,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Dissect module implementing a parser for the BTRFS file system";
-     homepage = "https://github.com/fox-it/dissect.btrfs";
--    changelog = "https://github.com/fox-it/dissect.btrfs/releases/tag/${src.tag}";
-+    changelog = "https://github.com/fox-it/dissect.btrfs/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+This is a non-blocking change, but would be easier for readability of your pr, which would be to change the pr title to relating commit `polymath: init at version 1.4.0.7` so that way the pr can easily be searched across the thousands of pr's in case this breaks after it ships/merges.
