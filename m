@@ -1,94 +1,58 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.templateflow: cleanup, fix
-Date: Sat, 28 Feb 2026 20:29:42 +0000
-Message-ID: <495298.patch.2e4652d29c0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.niworks: cleanup
+Date: Sat, 28 Feb 2026 20:29:43 +0000
+Message-ID: <495298.patch.734bc969011f@nixpkgs.nixlore.dev>
 In-Reply-To: <495298@nixpkgs.nixlore.dev>
 References: <495298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495298/commits/2e4652d29c0e0c6758d812c1d6ff5cffacefe7b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495298/commits/734bc969011fa3f50b2d4e66912a527ab1fa5543
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/templateflow/default.nix   | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ .../development/python-modules/niworkflows/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/templateflow/default.nix b/pkgs/development/python-modules/templateflow/default.nix
-index 46f042389249..66c9b53f47ee 100644
---- a/pkgs/development/python-modules/templateflow/default.nix
-+++ b/pkgs/development/python-modules/templateflow/default.nix
-@@ -2,16 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools-scm,
--  hatchling,
-+
-+  # build-system
-   hatch-vcs,
-+  hatchling,
-+  setuptools-scm,
-+
-+  writableTmpDirAsHomeHook,
-+
-+  # dependenices
-   nipreps-versions,
-+  platformdirs,
-   pybids,
-   requests,
-   tqdm,
+diff --git a/pkgs/development/python-modules/niworkflows/default.nix b/pkgs/development/python-modules/niworkflows/default.nix
+index 08f83f95798b..b53adb8324f8 100644
+--- a/pkgs/development/python-modules/niworkflows/default.nix
++++ b/pkgs/development/python-modules/niworkflows/default.nix
+@@ -38,7 +38,7 @@
+   writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "templateflow";
-   version = "25.1.1";
+   pname = "niworkflows";
+   version = "1.14.4";
    pyproject = true;
-@@ -19,18 +26,23 @@ buildPythonPackage rec {
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "templateflow";
-     repo = "python-client";
+     owner = "nipreps";
+     repo = "niworkflows";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-QkscrnSURUnZp+42dtVK++EHbHklmWRixpDRhNhHM50=";
+     hash = "sha256-AMUOiIL33kcJtlKT+L5QwcUh8mBBkf80uzOQZFKDauo=";
    };
  
-   build-system = [
--    setuptools-scm
--    hatchling
-     hatch-vcs
-+    hatchling
-+    setuptools-scm
-+  ];
-+
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
+@@ -82,7 +82,7 @@ buildPythonPackage rec {
+     transforms3d
    ];
  
-   dependencies = [
-     nipreps-versions
-+    platformdirs
-     pybids
-     requests
-     tqdm
-@@ -38,17 +50,13 @@ buildPythonPackage rec {
+-  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
  
-   doCheck = false; # most tests try to download data
- 
--  postFixup = ''
--    export HOME=$(mktemp -d)
--  '';
--
-   pythonImportsCheck = [ "templateflow" ];
- 
-   meta = {
-     homepage = "https://templateflow.org/python-client";
-     description = "Python API to query TemplateFlow via pyBIDS";
--    changelog = "https://github.com/templateflow/python-client/releases/tag/${src.tag}";
-+    changelog = "https://github.com/templateflow/python-client/releases/tag/${finalAttrs.src.tag}";
+   nativeCheckInputs = [
+     pytest-cov-stub
+@@ -115,8 +115,8 @@ buildPythonPackage rec {
+     description = "Common workflows for MRI (anatomical, functional, diffusion, etc.)";
+     mainProgram = "niworkflows-boldref";
+     homepage = "https://github.com/nipreps/niworkflows";
+-    changelog = "https://github.com/nipreps/niworkflows/blob/${src.tag}/CHANGES.rst";
++    changelog = "https://github.com/nipreps/niworkflows/blob/${finalAttrs.src.tag}/CHANGES.rst";
      license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ bcdarwin ];
    };
