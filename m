@@ -1,17 +1,15 @@
-From: "notohh" <notohh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gale: 1.10.0 -> 1.11.1
-Date: Fri, 27 Feb 2026 11:07:06 +0000
-Message-ID: <459342.c3972279858@nixpkgs.nixlore.dev>
-In-Reply-To: <459342@nixpkgs.nixlore.dev>
-References: <459342@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rubyPackages_3_5.nokogiri
+Date: Sat, 28 Feb 2026 12:30:41 +0000
+Message-ID: <459215.c3977103409@nixpkgs.nixlore.dev>
+In-Reply-To: <459215@nixpkgs.nixlore.dev>
+References: <459215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459342#issuecomment-3972279858
-X-GitHub-Login: notohh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459215#issuecomment-3977103409
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, so i was just getting around to testing a `1.13.0` version bump, and i am also *still* getting a blank white screen.
-
-@TomaSajt any ideas? we should probably raise this to upstream
+Probably best to migrate to Ruby 4: https://hydra.nixos.org/job/nixpkgs/unstable/rubyPackages_4_0.nokogiri.aarch64-darwin
