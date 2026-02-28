@@ -1,42 +1,50 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sing-box: 1.12.23 -> 1.13.0
-Date: Sat, 28 Feb 2026 08:39:17 +0000
-Message-ID: <495133.patch.6d4ab0dbcc5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/sing-box: remove warning for long removed options
+Date: Sat, 28 Feb 2026 08:39:18 +0000
+Message-ID: <495133.patch.a46cd45b3e39@nixpkgs.nixlore.dev>
 In-Reply-To: <495133@nixpkgs.nixlore.dev>
 References: <495133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495133/commits/6d4ab0dbcc5fe3d37918fc494db805e98c906369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495133/commits/a46cd45b3e3961c8aed11a14f4a6e86d292640ed
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../modules/services/networking/sing-box.nix  | 21 -------------------
+ 1 file changed, 21 deletions(-)
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 6e6abaf07cb6..2998b4b4ee3d 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.12.23";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GzZgsRvbSpppTFY7Jm+56nCi5auDzV34i0K7fKOMafk=";
-+    hash = "sha256-lhkz/mXydZz5iJllqSp4skA4+jxs8oUmon/oFs98Zfc=";
+diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
+index 866c9f4fe470..db9773d8deab 100644
+--- a/nixos/modules/services/networking/sing-box.nix
++++ b/nixos/modules/services/networking/sing-box.nix
+@@ -41,27 +41,6 @@ in
    };
  
--  vendorHash = "sha256-CSAXPvXMUwD08fsp66vr1pA4Wxy0rY2cEJU1Pl0mdUA=";
-+  vendorHash = "sha256-vVLaG0PV1OXA+YL67BnrHJiSkNVzJbZ8TeMKbO2rMu0=";
- 
-   tags = [
-     "with_quic"
+   config = lib.mkIf cfg.enable {
+-    assertions =
+-      let
+-        rules = cfg.settings.route.rules or [ ];
+-      in
+-      [
+-        {
+-          assertion = !lib.any (r: r ? source_geoip || r ? geoip) rules;
+-          message = ''
+-            Deprecated option `services.sing-box.settings.route.rules.*.{source_geoip,geoip}` is set.
+-            See https://sing-box.sagernet.org/migration/#migrate-geoip-to-rule-sets for migration instructions.
+-          '';
+-        }
+-        {
+-          assertion = !lib.any (r: r ? geosite) rules;
+-          message = ''
+-            Deprecated option `services.sing-box.settings.route.rules.*.geosite` is set.
+-            See https://sing-box.sagernet.org/migration/#migrate-geosite-to-rule-sets for migration instructions.
+-          '';
+-        }
+-      ];
+-
+     # for polkit rules
+     environment.systemPackages = [ cfg.package ];
+     services.dbus.packages = [ cfg.package ];
