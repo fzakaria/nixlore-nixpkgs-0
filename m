@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.packvers: 22.0 -> 21.5
-Date: Sat, 28 Feb 2026 23:33:48 +0000
-Message-ID: <495354.patch.7c292cad4d34@nixpkgs.nixlore.dev>
-In-Reply-To: <495354@nixpkgs.nixlore.dev>
-References: <495354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprime: 30.19b21 -> 31.04b02, modernize, add doc
+Date: Sat, 28 Feb 2026 23:34:44 +0000
+Message-ID: <495350.c3978606669@nixpkgs.nixlore.dev>
+In-Reply-To: <495350@nixpkgs.nixlore.dev>
+References: <495350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495354/commits/7c292cad4d34ff3c2e3fb7cc4e487e7d56bbe4ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495350#issuecomment-3978606669
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/packvers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/packvers/default.nix b/pkgs/development/python-modules/packvers/default.nix
-index 82890f16474f..15e95e8b3938 100644
---- a/pkgs/development/python-modules/packvers/default.nix
-+++ b/pkgs/development/python-modules/packvers/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "packvers";
--  version = "22.0";
-+  version = "21.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nexB";
-     repo = "packvers";
-     tag = version;
--    hash = "sha256-19jCW3BK6XIcukDsFd1jERc2+g8Hcs/gdm3+dBzQS14=";
-+    hash = "sha256-nCSYL0g7mXi9pGFt24pOXbmmYsaRuB+rRZrygf8DTLE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495350`
+Commit: `176405f325dffd13b12c9e21254146d16b8e9c42`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprime
