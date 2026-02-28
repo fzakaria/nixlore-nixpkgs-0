@@ -1,50 +1,40 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscad-unstable: 2021.01-unstable-2025-02-18 -> 2021.01-unstable-2026-02-25
-Date: Sat, 28 Feb 2026 14:56:51 +0000
-Message-ID: <495225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscad-unstable: 2021.01-unstable-2025-02-18 -> 2021.01-unstable-2026-02-25
+Date: Sat, 28 Feb 2026 14:56:52 +0000
+Message-ID: <495225.patch.ce96d63da3bd@nixpkgs.nixlore.dev>
+In-Reply-To: <495225@nixpkgs.nixlore.dev>
+References: <495225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495225/commits/ce96d63da3bd8fce07beeb51b7b0d5457a9d75ab
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to head.
-
-After manifold is updated, this can be updated now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Henner Zeller <h.zeller@acm.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495225
-base-commit: 8475e127f86bbcff7963abf144c51ce02a15213f
+ pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index d4c8c74c9d20..269851c6005b 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -57,13 +57,13 @@ let
+ in
+ clangStdenv.mkDerivation rec {
+   pname = "openscad-unstable";
+-  unstable_date = "2026-02-18";
++  unstable_date = "2026-02-25";
+   version = "2021.01-unstable-${unstable_date}";
+   src = fetchFromGitHub {
+     owner = "openscad";
+     repo = "openscad";
+-    rev = "231f4f8d5e3a0697825455cccbd2edb2fb9491cd";
+-    hash = "sha256-YAKXU3z4ZBviGnt0LFgrS6yeEMm3REdkhyfJ4bZ4Vo8=";
++    rev = "ae3a780de777bcb96d41631818551650bc79650d";
++    hash = "sha256-jCiCB3tbM0dyIC2gvQarzwjfYI9mnREkMI+0R3EaGPM=";
+     fetchSubmodules = true; # Only really need sanitizers-cmake and MCAD and manifold
+   };
+ 
