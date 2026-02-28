@@ -1,42 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bumble: 0.0.223 -> 0.0.225
-Date: Sat, 28 Feb 2026 16:05:11 +0000
-Message-ID: <495247.patch.63d7acae26a5@nixpkgs.nixlore.dev>
-In-Reply-To: <495247@nixpkgs.nixlore.dev>
-References: <495247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/shadow: use su from sudo-rs when enabled
+Date: Sat, 28 Feb 2026 16:06:05 +0000
+Message-ID: <495216.rc2867602289@nixpkgs.nixlore.dev>
+In-Reply-To: <495216.patch.949f73fcf983@nixpkgs.nixlore.dev>
+References: <495216@nixpkgs.nixlore.dev> <495216.patch.949f73fcf983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495247/commits/63d7acae26a5dc24f67b7d4489ceaa00fb8ea0ef
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495216#discussion_r2867602289
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/bumble/compare/v0.0.223...v0.0.225
+> diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
+> @@ -22,6 +22,18 @@ in
+>        '';
+>      };
+>  
+> +    security.shadow.su.package = lib.mkOption {
 
-Changelog: https://github.com/google/bumble/releases/tag/v0.0.225
----
- pkgs/development/python-modules/bumble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bumble/default.nix b/pkgs/development/python-modules/bumble/default.nix
-index 8235e54a6541..a9672871b7f3 100644
---- a/pkgs/development/python-modules/bumble/default.nix
-+++ b/pkgs/development/python-modules/bumble/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "bumble";
--  version = "0.0.223";
-+  version = "0.0.225";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "bumble";
-     tag = "v${version}";
--    hash = "sha256-Iei2RBk7Tpb8yeTKdtftJfbG3DwuGjvBZuhhs+nMKcU=";
-+    hash = "sha256-LI5Z/lt2s7cBmETOUAWG9lXdEixxJKzbBSj8/rV4CrQ=";
-   };
- 
-   build-system = [
+Have a look at `lib.mkPackageOption`, which makes this a bit less verbose, you can find examples a bit lower in the same file.
