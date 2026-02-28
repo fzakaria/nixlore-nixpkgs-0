@@ -1,23 +1,32 @@
-From: "mnixry" <mnixry@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.mpv-cheatsheet-ng: init at 0.1.0
-Date: Sat, 28 Feb 2026 02:51:17 +0000
-Message-ID: <490264.r3869972016@nixpkgs.nixlore.dev>
-In-Reply-To: <490264@nixpkgs.nixlore.dev>
-References: <490264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.15.1 -> 0.16.0
+Date: Sat, 28 Feb 2026 09:59:11 +0000
+Message-ID: <490175.c3976772405@nixpkgs.nixlore.dev>
+In-Reply-To: <490175@nixpkgs.nixlore.dev>
+References: <490175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490264#pullrequestreview-3869972016
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490175#issuecomment-3976772405
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks for developing `mpv-cheatsheet-ng`!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Tested, it works on my machine.
+Command: `nixpkgs-review pr 490175`
+Commit: `916e2c0a48b2a0332212d5810aaf402a33e4238e`
 
-https://github.com/user-attachments/assets/7a2d29c0-8ffd-4e09-b24a-e33c3333704f
+---
+### `x86_64-linux`
 
-Reviewed-by: mnixry <mnixry@users.noreply.github.com>
+  :white_check_mark: 6 packages built:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
