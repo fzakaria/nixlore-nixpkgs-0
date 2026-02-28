@@ -1,27 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2025.3.2 -> 2025.3.3
-Date: Sat, 28 Feb 2026 17:29:45 +0000
-Message-ID: <494579.c3977464444@nixpkgs.nixlore.dev>
-In-Reply-To: <494579@nixpkgs.nixlore.dev>
-References: <494579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/cli: add toCommandLineString and toCommandLineStringGNU functions
+Date: Sat, 28 Feb 2026 17:33:50 +0000
+Message-ID: <494876.rc2867689688@nixpkgs.nixlore.dev>
+In-Reply-To: <494876.rc2865906803@nixpkgs.nixlore.dev>
+References: <494876@nixpkgs.nixlore.dev> <494876.rc2865906803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494579#issuecomment-3977464444
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494876#discussion_r2867689688
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
+> diff --git a/lib/cli.nix b/lib/cli.nix
+> @@ -251,6 +251,67 @@
+> [...]
+> +
+> +    ```nix
+> +    lib.cli.toCommandLineString { } { seed = ''"$(( RANDOM % 256 ))"''; }
+> +    => "--seed \"$(( RANDOM % 256 ))\""
+> +    ```
+> +    :::
+> +  */
+> +  toCommandLineString = optionFormat: attrs: toString (lib.cli.toCommandLine optionFormat attrs);
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+> I'm not convinced that we should introduce more thin wrappers in `lib.cli`. It makes sense to have a variant of each function where one returns a list, and another that returns a string of shell-escaped arguments, but we should be careful about adding more surface area to `lib.cli`'s API, especially when what we're adding doesn't meaningfully increase abstraction.
 
-:x: Pull Request could not be merged (#305350)
+Agreed. As explained in https://github.com/NixOS/nixpkgs/pull/494876#discussion_r2867682112, I would be fine with dropping `[PATCH 2/2] lib/cli: add toCommandLineStandard{,Shell,String}` from this PR.
+
+> I agree that in some cases it can be useful to not shell-escape arguments when pasting argument lists into shell scripts, but in edge cases like these, it makes sense to expect the caller to know what they're doing and have them serialize the argument list manually. Especially when it's just `toString`.
+
+I see your point. I still think the `toString` wrapper would be beneficial and convenient.
+
+What about marking the `toCommandLineString` function from `[PATCH 1/2] lib/cli: add toCommandLineString function` as unsafe? This could be mentioned in the function documentation or the function could be more explicitly renamed to something like `toCommandLineUnsafeString`.
