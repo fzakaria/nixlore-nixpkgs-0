@@ -1,46 +1,65 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyprland: 2.6.2 -> 3.1.0
-Date: Sat, 28 Feb 2026 15:01:05 +0000
-Message-ID: <495228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyprland: 2.6.2 -> 3.1.0
+Date: Sat, 28 Feb 2026 15:01:06 +0000
+Message-ID: <495228.patch.fb657cf1ce7d@nixpkgs.nixlore.dev>
+In-Reply-To: <495228@nixpkgs.nixlore.dev>
+References: <495228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495228/commits/fb657cf1ce7d08ff5d96dbf7f0224d3c7e15cc1a
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495228
-base-commit: 7d0a743afcb14778bc162b4051a2a350f1636d12
+ pkgs/by-name/py/pyprland/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
+index cf81bc3dbb1f..2d2e87e8d7c0 100644
+--- a/pkgs/by-name/py/pyprland/package.nix
++++ b/pkgs/by-name/py/pyprland/package.nix
+@@ -7,21 +7,23 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "pyprland";
+-  version = "2.6.2";
++  version = "3.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "hyprland-community";
+     repo = "pyprland";
+     tag = finalAttrs.version;
+-    hash = "sha256-jvdXytMnNrINNkSNljYFS9uomPmQ0g2Bnje/8YbsAv8=";
++    hash = "sha256-qayntjpE3WYBl6idfpwtvkEo61oHtc80uNEm0m4XA2o=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [ poetry-core ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     aiofiles
++    aiohttp
+     pillow
++    questionary
+   ];
+   pythonRelaxDeps = [
+     "aiofiles"
+@@ -51,7 +53,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "pyprland.plugins.lost_windows"
+     "pyprland.plugins.magnify"
+     "pyprland.plugins.monitors"
+-    "pyprland.plugins.monitors_v0"
+     "pyprland.plugins.pyprland"
+     "pyprland.plugins.scratchpads"
+     "pyprland.plugins.shift_monitors"
+@@ -66,7 +67,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   meta = {
+     mainProgram = "pypr";
+-    description = "Hyperland plugin system";
++    description = "Hyprland plugin system including scratchpads";
+     homepage = "https://github.com/hyprland-community/pyprland";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
