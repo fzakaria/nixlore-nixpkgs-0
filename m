@@ -1,49 +1,15 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyprland: drop deprecated flags
-Date: Sat, 28 Feb 2026 06:33:22 +0000
-Message-ID: <495106.patch.d24c1c625a04@nixpkgs.nixlore.dev>
-In-Reply-To: <495106@nixpkgs.nixlore.dev>
-References: <495106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kirigami-addons: 1.11.0 -> 1.12.0
+Date: Sat, 28 Feb 2026 06:37:18 +0000
+Message-ID: <495060.merged.1772260638@nixpkgs.nixlore.dev>
+In-Reply-To: <495060@nixpkgs.nixlore.dev>
+References: <495060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495106/commits/d24c1c625a047d36fa43cd394de5dc50c53e6557
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495060
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland/package.nix | 13 -------------
- 1 file changed, 13 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index e88eee280df1..a9f64c29f892 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -48,11 +48,6 @@
-   enableXWayland ? true,
-   withSystemd ? lib.meta.availableOn gcc15Stdenv.hostPlatform systemd,
-   wrapRuntimeDeps ? true,
--  # deprecated flags
--  nvidiaPatches ? false,
--  hidpiXWayland ? false,
--  enableNvidiaPatches ? false,
--  legacyRenderer ? false,
- }:
- let
-   inherit (builtins)
-@@ -85,14 +80,6 @@ let
- 
-   customStdenv = foldl' (acc: adapter: adapter acc) gcc15Stdenv adapters;
- in
--assert assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed.";
--assert assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
--assert assertMsg (!hidpiXWayland)
--  "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
--assert assertMsg (
--  !legacyRenderer
--) "The option `legacyRenderer` has been removed. Legacy renderer is no longer supported.";
--
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
-   version = "0.54.0";
+Merged into master as da608aa1609250fc39281cacb989b4e4b7ce455b.
