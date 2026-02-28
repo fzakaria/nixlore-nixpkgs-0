@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] {ci/eval,release}: migrate supported systems to `top-level`
-Date: Sat, 28 Feb 2026 00:55:08 +0000
-Message-ID: <495040.merged.1772240108@nixpkgs.nixlore.dev>
-In-Reply-To: <495040@nixpkgs.nixlore.dev>
-References: <495040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
+Date: Sat, 28 Feb 2026 00:58:50 +0000
+Message-ID: <494912.c3975925667@nixpkgs.nixlore.dev>
+In-Reply-To: <494912@nixpkgs.nixlore.dev>
+References: <494912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495040
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#issuecomment-3975925667
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 031cb21bbeb6e6cc1f2e7ebb3100cccb15ef5ea1.
+Sorry, I did some [duplicate work](https://github.com/NixOS/nixpkgs/pull/495035/changes/6733ac8b14e753864cdc44b340c9490e29653fcc), because I didn't see your PR in time @sarahec
