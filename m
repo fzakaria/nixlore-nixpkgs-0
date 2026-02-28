@@ -1,15 +1,17 @@
-From: "rusty-tendrils" <rusty-tendrils@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] boost 1.89 update build failures
-Date: Sat, 28 Feb 2026 18:31:54 +0000
-Message-ID: <485826.c3977547205@nixpkgs.nixlore.dev>
-In-Reply-To: <485826@nixpkgs.nixlore.dev>
-References: <485826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libretranslate: fix stdout logging
+Date: Sat, 28 Feb 2026 20:54:43 +0000
+Message-ID: <485838.r3870791651@nixpkgs.nixlore.dev>
+In-Reply-To: <485838@nixpkgs.nixlore.dev>
+References: <485838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-3977547205
-X-GitHub-Login: rusty-tendrils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485838#pullrequestreview-3870791651
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also affects krita
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
