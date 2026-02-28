@@ -1,15 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mount-zip: 1.10 -> 1.12
-Date: Sat, 28 Feb 2026 02:16:58 +0000
-Message-ID: <494994.merged.1772245018@nixpkgs.nixlore.dev>
-In-Reply-To: <494994@nixpkgs.nixlore.dev>
-References: <494994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.buildFlutterApplication: add support for finalAttrs
+Date: Sat, 28 Feb 2026 02:17:20 +0000
+Message-ID: <494789.c3976130006@nixpkgs.nixlore.dev>
+In-Reply-To: <494789@nixpkgs.nixlore.dev>
+References: <494789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494789#issuecomment-3976130006
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8c39dc0e8a1794f2667c97e3a7e76c6e56c71843.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494789`
+Commit: `139edf9d6a070ecad976372c12b7906550de8b5f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
