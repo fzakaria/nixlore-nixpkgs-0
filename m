@@ -1,15 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oo7: 0.5.0 -> 0.6.0; update upstream repo
-Date: Sat, 28 Feb 2026 19:36:42 +0000
-Message-ID: <495273.merged.1772307402@nixpkgs.nixlore.dev>
-In-Reply-To: <495273@nixpkgs.nixlore.dev>
-References: <495273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoptodesk: init at 1.46.90
+Date: Sat, 28 Feb 2026 19:37:08 +0000
+Message-ID: <495142.rc2867806750@nixpkgs.nixlore.dev>
+In-Reply-To: <495142.patch.7cb4c2a2efb9@nixpkgs.nixlore.dev>
+References: <495142@nixpkgs.nixlore.dev> <495142.patch.7cb4c2a2efb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495273
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#discussion_r2867806750
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13eca3fbf48785f069d24aeb478d987b03768f19.
+> diff --git a/pkgs/by-name/ho/hoptodesk/package.nix b/pkgs/by-name/ho/hoptodesk/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    gst_all_1.gst-plugins-base
+> +    gtk3
+> +    libpulseaudio
+> +    libva
+> +    libvdpau
+> +    libxcb
+> +    libxfixes
+> +    stdenv.cc.cc.lib
+
+```suggestion
+    (lib.getLib stdenv.cc.cc)
+```
