@@ -1,51 +1,50 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sing-box: 1.12.23 -> 1.13.0
-Date: Sat, 28 Feb 2026 08:50:24 +0000
-Message-ID: <495133.c3976693941@nixpkgs.nixlore.dev>
-In-Reply-To: <495133@nixpkgs.nixlore.dev>
-References: <495133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bazel_8: 8.5.0 -> 8.6.0
+Date: Sat, 28 Feb 2026 08:51:35 +0000
+Message-ID: <495137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495133#issuecomment-3976693941
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495137
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Based on https://github.com/NixOS/nixpkgs/pull/479486 but also fixes examples FOD hashes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Supersedes https://github.com/NixOS/nixpkgs/pull/480453
 
-Command: `nixpkgs-review pr 495133`
-Commit: [`6d4ab0dbcc5fe3d37918fc494db805e98c906369`](https://github.com/NixOS/nixpkgs/commit/6d4ab0dbcc5fe3d37918fc494db805e98c906369) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d4ab0dbcc5fe3d37918fc494db805e98c906369..pull/495133/head))
-Merge: [`41f19a5343c5253dc0fa96a8ae1c372333fde4d5`](https://github.com/NixOS/nixpkgs/commit/41f19a5343c5253dc0fa96a8ae1c372333fde4d5)
+## Things done
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22517301688
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+GitHub: https://github.com/NixOS/nixpkgs/pull/495137
+base-commit: 0eb596f5de8aa36882b001b3fba228de93ce4961
