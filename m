@@ -1,19 +1,45 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "skiinganchor" <skiinganchor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_9: init at 9.0.1
-Date: Sat, 28 Feb 2026 11:28:57 +0000
-Message-ID: <476183.r3870385968@nixpkgs.nixlore.dev>
-In-Reply-To: <476183@nixpkgs.nixlore.dev>
-References: <476183@nixpkgs.nixlore.dev>
+Subject: Re: postgresql: not possible to upgrade from postgres 16 to 17 (new default on NixOS 25.11)
+Date: Sat, 28 Feb 2026 13:36:31 +0000
+Message-ID: <476263.c3977177503@nixpkgs.nixlore.dev>
+In-Reply-To: <476263@nixpkgs.nixlore.dev>
+References: <476263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#pullrequestreview-3870385968
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476263#issuecomment-3977177503
+X-GitHub-Login: skiinganchor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If someone land in this issue, my steps to solve were:
 
-Now builds for me on macos with sandbox=true too 👍
+1. Backup
+1. Switch to the newer version using `services.postgresql.package`
+1. Run:
 
-Reviewed-by: boltzmannrain <boltzmannrain@users.noreply.github.com>
+   ```sh
+   sudo systemctl stop postgresql
+   sudo -u postgres -i
+   cd /var/lib/postgresql
+   pg_upgrade \
+    -b "$(nix build --no-link --print-out-paths nixpkgs#postgresql_16.out)/bin" \
+    -B /run/current-system/sw/bin \
+    -d /var/lib/postgresql/16 \
+    -D /var/lib/postgresql/17 \
+    -o "-c unix_socket_directories=/run/postgresql" \
+    -O "-c unix_socket_directories=/run/postgresql"
+   exit
+   sudo systemctl start postgresql
+   ```
+
+   You should see upgrade complete.
+
+1. Check all data is there
+1. Run: `sudo -u postgres /run/current-system/sw/bin/vacuumdb --all --analyze-in-stages`
+1. Cleanup old data:
+   ```sh
+   sudo -u postgres -i
+   cd /var/lib/postgresql
+   ./delete_old_cluster.sh
+   ```
