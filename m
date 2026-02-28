@@ -1,46 +1,35 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "Liam" <119797945+liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] colorfuldarkglobal6-kde: Porting plasma theme
-Date: Sat, 28 Feb 2026 14:36:27 +0000
-Message-ID: <495221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add liamthexpl0rer
+Date: Sat, 28 Feb 2026 14:36:28 +0000
+Message-ID: <495221.patch.7430acae630e@nixpkgs.nixlore.dev>
+In-Reply-To: <495221@nixpkgs.nixlore.dev>
+References: <495221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221/commits/7430acae630e51f44aac429394782e8ad5f9e68f
 X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495221
-base-commit: 2d23c38dec302341c41b347316fee5e9478b7a30
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c304ebff9c23..af31a6be7faf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15076,6 +15076,12 @@
+     github = "Liamolucko";
+     githubId = 43807659;
+   };
++  liamthexpl0rer = {
++    name = "Liam";
++    matrix = "@liamthexpl0rer:matrix.org";
++    github = "liamthexpl0rer";
++    githubId = 119797945;
++  };
+   liarokapisv = {
+     email = "liarokapis.v@gmail.com";
+     github = "liarokapisv";
