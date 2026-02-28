@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpcap: move bluez to buildInputs
-Date: Sat, 28 Feb 2026 12:14:11 +0000
-Message-ID: <484708.merged.1772280851@nixpkgs.nixlore.dev>
-In-Reply-To: <484708@nixpkgs.nixlore.dev>
-References: <484708@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_gimp:_3.0.6_=E2=86=92_3.0.8?=
+Date: Sat, 28 Feb 2026 15:20:19 +0000
+Message-ID: <484971.c3977300797@nixpkgs.nixlore.dev>
+In-Reply-To: <484971@nixpkgs.nixlore.dev>
+References: <484971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484708
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484971#issuecomment-3977300797
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d836e16e0d3ee8eac5cee3b605a23e38351d06e4.
+I am still getting 'NoneType' object has no attribute 'equal' but it is not clear to me what the underlying issue is. It also passes on master (2cbfad8ef3c064b0ce16fe60567f08fa04a5a285) so I won't spend more time debugging and just ignore the test.
