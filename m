@@ -1,60 +1,61 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/shadow: use su from sudo-rs when enabled
-Date: Sat, 28 Feb 2026 14:17:07 +0000
-Message-ID: <495216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/shadow: use su from sudo-rs when enabled
+Date: Sat, 28 Feb 2026 14:17:08 +0000
+Message-ID: <495216.patch.949f73fcf983@nixpkgs.nixlore.dev>
+In-Reply-To: <495216@nixpkgs.nixlore.dev>
+References: <495216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495216/commits/949f73fcf983e5e3bd627ce62187d7684192d93a
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `security.sudo-rs.enable` is `true`, the `su` setuid wrapper now uses the memory-safe `su` implementation from `sudo-rs` instead of the one from the `shadow` package.
-
-Users who opt into `sudo-rs` likely want the full benefit of its memory-safe tooling, including `su`.
-
-### Changes
-
-- `nixos/modules/programs/shadow.nix`: Conditionally set the `su` wrapper source to `sudo-rs`'s `su` binary when `security.sudo-rs.enable` is `true`.
-
-### Testing
-
-Verified with `nix-instantiate --eval`:
-- `sudo-rs.enable = true` → `su` source resolves to `.../sudo-rs-0.2.12/bin/su`
-- `sudo-rs.enable = false` → `su` source resolves to `.../shadow-4.19.3-su/bin/su`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When security.sudo-rs.enable is true, use the memory-safe su
+implementation from sudo-rs instead of the one from shadow.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495216
-base-commit: 183feaed4fc5eed537ebf1eb6ca8b5645ec3c4bf
+ nixos/modules/programs/shadow.nix  | 9 ++++++++-
+ nixos/modules/security/sudo-rs.nix | 2 ++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
+index 12c9a84333bf..d6d48af0f877 100644
+--- a/nixos/modules/programs/shadow.nix
++++ b/nixos/modules/programs/shadow.nix
+@@ -22,6 +22,13 @@ in
+       '';
+     };
+ 
++    security.shadow.su.package = lib.mkPackageOption pkgs [ "shadow" "su" ] {
++      extraDescription = ''
++        This can be overridden by other modules (e.g. sudo-rs) to provide
++        an alternative `su` implementation.
++      '';
++    };
++
+     security.loginDefs = {
+       package = lib.mkPackageOption pkgs "shadow" { };
+ 
+@@ -262,7 +269,7 @@ in
+           };
+         in
+         {
+-          su = mkSetuidRoot "${cfg.package.su}/bin/su";
++          su = mkSetuidRoot "${config.security.shadow.su.package}/bin/su";
+           sg = mkSetuidRoot "${cfg.package.out}/bin/sg";
+           newgrp = mkSetuidRoot "${cfg.package.out}/bin/newgrp";
+           newuidmap = mkSetuidRoot "${cfg.package.out}/bin/newuidmap";
+diff --git a/nixos/modules/security/sudo-rs.nix b/nixos/modules/security/sudo-rs.nix
+index 50e50e77b851..7965bbe3c7f3 100644
+--- a/nixos/modules/security/sudo-rs.nix
++++ b/nixos/modules/security/sudo-rs.nix
+@@ -215,6 +215,8 @@ in
+     ];
+     security.sudo.enable = lib.mkDefault false;
+ 
++    security.shadow.su.package = lib.mkDefault cfg.package;
++
+     security.sudo-rs.extraRules =
+       let
+         defaultRule =
