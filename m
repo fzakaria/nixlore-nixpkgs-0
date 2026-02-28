@@ -1,19 +1,33 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pana: init at 0.23.10
-Date: Sat, 28 Feb 2026 09:48:39 +0000
-Message-ID: <491086.c3976758836@nixpkgs.nixlore.dev>
-In-Reply-To: <491086@nixpkgs.nixlore.dev>
-References: <491086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python314Packages.ploomber-core: disable outdated tests; ...ploomber-extension:drop
+Date: Sat, 28 Feb 2026 09:50:59 +0000
+Message-ID: <491152.c3976761911@nixpkgs.nixlore.dev>
+In-Reply-To: <491152@nixpkgs.nixlore.dev>
+References: <491152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491086#issuecomment-3976758836
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491152#issuecomment-3976761911
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, what a mess.
+Bisect says that 8436996df9ebfa60998abaeff7b8b246cad62f23 `python3Packages.pyspark: modernize, add missing optional dependencies` broke the eval of optional depends as:
 
-I personally have no experience with the dart ecosystem so I don't personally feel comfortable merging this. But I would suggest @KristijanZic that you have a look at who has recently merged PRs for other dart packages and ask for their review explicitly, that should hopefully get you more sensible reviews and they will be in a position to merge this PR as well.
+```
+$ nix-instantiate -A pypy310Packages.pyspark.optional-dependencies
+error:
+       … while evaluating the attribute 'pipelines'
+         at pkgs/development/python-modules/pyspark/default.nix:69:5:
+           68|     ];
+           69|     pipelines = finalAttrs.optional-dependencies.connect ++ finalAttrs.optional-dependencies.sql;
+             |     ^
+           70|     sql = [
 
-I'm on mobile right now but I can check to suggest a suitable reviewer later.
+       error: attribute 'optional-dependencies' missing
+       at pkgs/development/python-modules/pyspark/default.nix:69:17:
+           68|     ];
+           69|     pipelines = finalAttrs.optional-dependencies.connect ++ finalAttrs.optional-dependencies.sql;
+             |                 ^
+           70|     sql = [
+```
