@@ -1,98 +1,59 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.pymatting: cleanup
-Date: Sat, 28 Feb 2026 10:30:39 +0000
-Message-ID: <495151.patch.58a43653b37b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.pyamttings: fix cuda build
+Date: Sat, 28 Feb 2026 10:30:40 +0000
+Message-ID: <495151.patch.58aa5edb020e@nixpkgs.nixlore.dev>
 In-Reply-To: <495151@nixpkgs.nixlore.dev>
 References: <495151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/58a43653b37bac955f18450796629b7ee01a6bcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/58aa5edb020e344484d0845eff456ff734143cec
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymatting/default.nix      | 34 ++++++++++++-------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+ .../python-modules/pymatting/default.nix          | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pymatting/default.nix b/pkgs/development/python-modules/pymatting/default.nix
-index 6daa3f4950c3..f53b44996d1e 100644
+index f53b44996d1e..e74dbd1eb9fd 100644
 --- a/pkgs/development/python-modules/pymatting/default.nix
 +++ b/pkgs/development/python-modules/pymatting/default.nix
-@@ -2,19 +2,27 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   numba,
-   numpy,
-   pillow,
--  pytestCheckHook,
-   scipy,
--  setuptools,
--  config,
--  cudaSupport ? config.cudaSupport,
-+  # cuda-only
-   cupy,
+@@ -16,7 +16,9 @@
    pyopencl,
-+
-+  # tests
-+  pytestCheckHook,
-+
-+  config,
-+  cudaSupport ? config.cudaSupport,
- }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pymatting";
-   version = "1.1.15";
-   pyproject = true;
-@@ -22,7 +30,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pymatting";
-     repo = "pymatting";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-rcatlQE+YgppY//ZgGY9jO5KI0ED30fLlqW9N+xRNqk=";
-   };
+   # tests
++  pocl,
+   pytestCheckHook,
++  writableTmpDirAsHomeHook,
  
-@@ -39,10 +47,10 @@ buildPythonPackage rec {
-     pyopencl
-   ];
+   config,
+   cudaSupport ? config.cudaSupport,
+@@ -49,7 +51,16 @@ buildPythonPackage (finalAttrs: {
  
--  nativeCheckInputs = [ pytestCheckHook ];
--
    pythonImportsCheck = [ "pymatting" ];
  
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   disabledTests = [
-     # no access to input data set
-     # see: https://github.com/pymatting/pymatting/blob/master/tests/download_images.py
-@@ -52,14 +60,16 @@ buildPythonPackage rec {
-     "test_lkm"
-   ];
- 
--  # pyopencl._cl.LogicError: clGetPlatformIDs failed: PLATFORM_NOT_FOUND_KHR
--  disabledTestPaths = lib.optional cudaSupport "tests/test_foreground.py";
-+  disabledTestPaths = lib.optionals cudaSupport [
-+    # pyopencl._cl.LogicError: clGetPlatformIDs failed: PLATFORM_NOT_FOUND_KHR
-+    "tests/test_foreground.py"
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.optionals cudaSupport [
++    # Provides a CPU-based OpenCL ICD so that pyopencl's module-level
++    # cl.create_some_context() succeeds without GPU hardware.
++    pocl
++    # pocl needs a writable $HOME for its kernel cache directory.
++    writableTmpDirAsHomeHook
 +  ];
  
-   meta = {
-     description = "Python library for alpha matting";
-     homepage = "https://github.com/pymatting/pymatting";
--    changelog = "https://github.com/pymatting/pymatting/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/pymatting/pymatting/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   disabledTests = [
+     # no access to input data set
+@@ -61,7 +72,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTestPaths = lib.optionals cudaSupport [
+-    # pyopencl._cl.LogicError: clGetPlatformIDs failed: PLATFORM_NOT_FOUND_KHR
++    # Requires a CUDA driver for cupy GPU operations
+     "tests/test_foreground.py"
+   ];
+ 
