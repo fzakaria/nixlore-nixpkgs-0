@@ -1,35 +1,166 @@
 From: "hoptodesk" <contact@hoptodesk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hoptodesk
-Date: Sat, 28 Feb 2026 09:38:05 +0000
-Message-ID: <495142.patch.14dec16ff990@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hoptodesk: init at 1.46.90
+Date: Sat, 28 Feb 2026 09:38:06 +0000
+Message-ID: <495142.patch.7cb4c2a2efb9@nixpkgs.nixlore.dev>
 In-Reply-To: <495142@nixpkgs.nixlore.dev>
 References: <495142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142/commits/14dec16ff99029f784e7b298b6b27aec3b595a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142/commits/7cb4c2a2efb949f7e0c2fd1f0964ed76d0765a47
 X-GitHub-Login: hoptodesk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ho/hoptodesk/package.nix | 140 ++++++++++++++++++++++++++
+ 1 file changed, 140 insertions(+)
+ create mode 100644 pkgs/by-name/ho/hoptodesk/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ca6e42c86957..f86aec244006 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10731,6 +10731,12 @@
-     githubId = 25618740;
-     name = "Vincent Cui";
-   };
-+  hoptodesk = {
-+    name = "HopToDesk";
-+    email = "app@hoptodesk.com";
-+    github = "hoptodesk";
-+    githubId = 103363758;
+diff --git a/pkgs/by-name/ho/hoptodesk/package.nix b/pkgs/by-name/ho/hoptodesk/package.nix
+new file mode 100644
+index 000000000000..918b0a46a57e
+--- /dev/null
++++ b/pkgs/by-name/ho/hoptodesk/package.nix
+@@ -0,0 +1,140 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  dpkg,
++  copyDesktopItems,
++  makeDesktopItem,
++  wrapGAppsHook3,
++  alsa-lib,
++  curl,
++  gst_all_1,
++  gtk3,
++  linux-pam,
++  libayatana-appindicator,
++  libglvnd,
++  libpulseaudio,
++  libva,
++  libvdpau,
++  libxcb,
++  libxfixes,
++  libxkbcommon,
++  libxrandr,
++  libxscrnsaver,
++  pipewire,
++  systemd,
++  xdotool,
++  wayland,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hoptodesk";
++  version = "1.46.90";
++  __structuredAttrs = true;
++  strictDeps = true;
++  src = fetchurl {
++    url = "https://dl.hoptodesk.com/releases/${finalAttrs.version}/hoptodesk.deb";
++    hash = "sha256-mdzjp/PJs+ocEPDcHB4IWpBc2Rn0wXKkPv2pKjjlufs=";
 +  };
-   hornwall = {
-     email = "hannes@hornwall.me";
-     github = "Hornwall";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    dpkg
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    alsa-lib
++    curl
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    gtk3
++    linux-pam
++    libpulseaudio
++    libva
++    libvdpau
++    libxcb
++    libxfixes
++    (lib.getLib stdenv.cc.cc)
++    systemd
++    pipewire
++    xdotool
++    libxrandr
++  ];
++
++  runtimeDependencies = [
++    libayatana-appindicator
++    libglvnd
++    libxkbcommon
++    libxscrnsaver
++    wayland
++    xdotool
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontWrapGApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/lib $out/share
++
++    # Install binary
++    install -Dm755 usr/bin/hoptodesk $out/lib/hoptodesk/hoptodesk
++
++    # Install icons
++    install -Dm644 usr/share/icons/hicolor/128x128/128x128.png \
++      $out/share/icons/hicolor/128x128/apps/hoptodesk.png
++    install -Dm644 usr/share/icons/hicolor/32x32/32x32.png \
++      $out/share/icons/hicolor/32x32/apps/hoptodesk.png
++
++    # Install systemd service
++    install -Dm644 usr/share/hoptodesk/files/systemd/hoptodesk.service \
++      $out/lib/systemd/system/hoptodesk.service
++    substituteInPlace $out/lib/systemd/system/hoptodesk.service \
++      --replace-quiet "/usr/bin/hoptodesk" "$out/bin/hoptodesk"
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper $out/lib/hoptodesk/hoptodesk $out/bin/hoptodesk \
++      "''${gappsWrapperArgs[@]}"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "hoptodesk";
++      desktopName = "HopToDesk";
++      genericName = "Remote Desktop Software";
++      comment = "Remote Desktop Software";
++      exec = "hoptodesk %u";
++      icon = "hoptodesk";
++      terminal = false;
++      type = "Application";
++      startupNotify = true;
++      categories = [
++        "Network"
++        "RemoteAccess"
++        "GTK"
++      ];
++      keywords = [ "internet" ];
++      mimeTypes = [ "x-scheme-handler/hoptodesk" ];
++    })
++  ];
++
++  meta = {
++    description = "Free, end-to-end encrypted remote desktop for all platforms";
++    homepage = "https://www.hoptodesk.com";
++    license = lib.licenses.agpl3Only;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [
++      hoptodesk
++    ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "hoptodesk";
++  };
++})
