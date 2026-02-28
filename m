@@ -1,50 +1,40 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bazel_8: 8.5.0 -> 8.6.0
-Date: Sat, 28 Feb 2026 08:51:35 +0000
-Message-ID: <495137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bazel_8: 8.5.0 -> 8.6.0
+Date: Sat, 28 Feb 2026 08:51:36 +0000
+Message-ID: <495137.patch.5357d7ecce0c@nixpkgs.nixlore.dev>
+In-Reply-To: <495137@nixpkgs.nixlore.dev>
+References: <495137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495137/commits/5357d7ecce0cbcc76621ddec1a887c0347a2b179
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on https://github.com/NixOS/nixpkgs/pull/479486 but also fixes examples FOD hashes
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/480453
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495137
-base-commit: 0eb596f5de8aa36882b001b3fba228de93ce4961
+ pkgs/by-name/ba/bazel_8/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bazel_8/package.nix b/pkgs/by-name/ba/bazel_8/package.nix
+index cbed15eafdf0..56fbd1d8e729 100644
+--- a/pkgs/by-name/ba/bazel_8/package.nix
++++ b/pkgs/by-name/ba/bazel_8/package.nix
+@@ -31,7 +31,7 @@
+   cctools,
+   # Allow to independently override the jdks used to build and run respectively
+   jdk_headless,
+-  version ? "8.5.0",
++  version ? "8.6.0",
+ }:
+ 
+ let
+@@ -45,7 +45,7 @@ let
+ 
+   src = fetchzip {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    hash = "sha256-L8gnWpQAeHMUbydrrEtZ6WGIzhunDBWCNWMA+3dAKT0=";
++    hash = "sha256-W22eB0IzHNZe3xaF8AZOkUTDCic3NXkypdqSDY61Su0=";
+     stripRoot = false;
+   };
+ 
