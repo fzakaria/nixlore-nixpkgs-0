@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
-Date: Sat, 28 Feb 2026 16:38:23 +0000
-Message-ID: <492341.c3977395060@nixpkgs.nixlore.dev>
-In-Reply-To: <492341@nixpkgs.nixlore.dev>
-References: <492341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-node-unstable: init at 1.7.0-rc.1
+Date: Sat, 28 Feb 2026 17:02:15 +0000
+Message-ID: <492290.merged.1772298135@nixpkgs.nixlore.dev>
+In-Reply-To: <492290@nixpkgs.nixlore.dev>
+References: <492290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-3977395060
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492290
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, now getting the same crash on my Arch build as well, even though it was working a couple weeks ago.
+Merged into master as 3143103d90a4715738aa7974377dce268617574d.
