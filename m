@@ -1,27 +1,19 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Sat, 28 Feb 2026 15:51:34 +0000
-Message-ID: <494785.c3977338286@nixpkgs.nixlore.dev>
-In-Reply-To: <494785@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 15:57:40 +0000
+Message-ID: <494785.rc2867595377@nixpkgs.nixlore.dev>
+In-Reply-To: <494785.patch.e636ec423b22@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev> <494785.patch.e636ec423b22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#issuecomment-3977338286
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2867595377
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+> @@ -60,10 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        --chdir "$out/lib/rsshub" \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 494785`
-Commit: `16d86560ffc9fd40f677d55b9434b36a3fad008a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rsshub
+Is chdir really needed? Because logs are stored in current working directory, chdir will break this.
