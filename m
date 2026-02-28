@@ -1,17 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weblate: Missing access control for the AddonViewSet API exposes all addon configurations
-Date: Sat, 28 Feb 2026 11:16:02 +0000
-Message-ID: <494757.c3977020953@nixpkgs.nixlore.dev>
-In-Reply-To: <494757@nixpkgs.nixlore.dev>
-References: <494757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cspell: 9.6.4 -> 9.7.0
+Date: Sat, 28 Feb 2026 11:23:23 +0000
+Message-ID: <495039.merged.1772277803@nixpkgs.nixlore.dev>
+In-Reply-To: <495039@nixpkgs.nixlore.dev>
+References: <495039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494757#issuecomment-3977020953
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495039
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On unstable this is blocked by https://github.com/NixOS/nixpkgs/pull/488827 for now.
-
-Is being worked on in https://github.com/NixOS/nixpkgs/pull/491275
+Merged into master as d2e399658d0086ba0b786905d0f5fc1702a7a13c.
