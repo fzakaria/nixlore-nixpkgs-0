@@ -1,42 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nullterminator-fyi" <nullterminator-fyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.doc8: fix build and tests
-Date: Sat, 28 Feb 2026 14:05:32 +0000
-Message-ID: <495211.patch.85629c5c8d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <495211@nixpkgs.nixlore.dev>
-References: <495211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bintools-wrapper: use `tr` for uppercase
+Date: Sat, 28 Feb 2026 14:05:39 +0000
+Message-ID: <495212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495211/commits/85629c5c8d8fcd8ac888c472c94421a80658a82e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495212
+X-GitHub-Login: nullterminator-fyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/doc8/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This PR aims to solve issues like #203914 and #254625, which are caused by bash's `^^` converting 'i' into 'İ' rather than 'I' with a Turkish locale. Using `tr` and specifying the ASCII letter ranges on the other hand solves this issue while only depending on coreutils.
 
-diff --git a/pkgs/development/python-modules/doc8/default.nix b/pkgs/development/python-modules/doc8/default.nix
-index b0eb3ef93ea4..3ed87d5f5081 100644
---- a/pkgs/development/python-modules/doc8/default.nix
-+++ b/pkgs/development/python-modules/doc8/default.nix
-@@ -23,6 +23,8 @@ buildPythonPackage rec {
-     hash = "sha256-EmetMnWJcfvPmRRCQXo5Nce8nlJVDnNiLg5WulXqHUA=";
-   };
- 
-+  pythonRelaxDeps = [ "docutils" ];
-+
-   build-system = [
-     setuptools-scm
-     wheel
-@@ -40,6 +42,10 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pytestFlags = [
-+    "-Wignore::PendingDeprecationWarning"
-+  ];
-+
-   pythonImportsCheck = [ "doc8" ];
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495212
+base-commit: e2a2e659f1aad4de16be6a36f2b00d46dbb5240f
