@@ -1,15 +1,18 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pascube: 1.5.1 -> 1.7.0
-Date: Fri, 27 Feb 2026 17:16:02 +0000
-Message-ID: <481889.merged.1772212562@nixpkgs.nixlore.dev>
-In-Reply-To: <481889@nixpkgs.nixlore.dev>
-References: <481889@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: navidrome
+Date: Sat, 28 Feb 2026 01:24:55 +0000
+Message-ID: <481611.c3975971555@nixpkgs.nixlore.dev>
+In-Reply-To: <481611@nixpkgs.nixlore.dev>
+References: <481611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481889
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481611#issuecomment-3975971555
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2162e39aa01fc87dcdd1eea62a54d3ef074e505.
+> Guessing (need to find out for sure) that unstable has [the fix](https://github.com/golang/go/commit/28fbdf7acb4146b5bc3d88128e407d1344691839)
+
+No, unstable is now broken too (same error).
+unstable staging merges take a longer time to cascade down, so it's the same issue.
