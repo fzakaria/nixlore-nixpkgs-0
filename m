@@ -1,38 +1,48 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "sauricat" <sauricat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arrow-cpp: fix static and cross
-Date: Sat, 28 Feb 2026 09:19:56 +0000
-Message-ID: <495140.patch.857c9c314993@nixpkgs.nixlore.dev>
-In-Reply-To: <495140@nixpkgs.nixlore.dev>
-References: <495140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add sauricat
+Date: Sat, 28 Feb 2026 09:23:39 +0000
+Message-ID: <495141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495140/commits/857c9c314993ee3b92a0e2d12dcb283fa01dc344
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495141
+X-GitHub-Login: sauricat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change it was running into:
-```
-error: infinite recursion encountered
-at /home/tobim/n/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:82:22:
-    81|       # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
-    82|       args = rattrs (args // { inherit finalPackage overrideAttrs; });
-```
----
- pkgs/by-name/ar/arrow-cpp/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Regarding my previous contribution #492434, I would like to add myself as a maintainer.
 
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 3035c88fc08f..6a105528fe54 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -134,8 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
-       # apache-orc looks for things in caps
-       LZ4_ROOT = lz4;
-       ZSTD_ROOT = zstd.dev;
--    }
--    // lib.optionalAttrs finalAttrs.doInstallCheck {
-       ARROW_TEST_DATA = "${arrow-testing}/data";
-       PARQUET_TEST_DATA = "${parquet-testing}/data";
-       GTEST_FILTER =
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495141
+base-commit: 6d6092fe8a1556a44453fef335239860bc1cb738
