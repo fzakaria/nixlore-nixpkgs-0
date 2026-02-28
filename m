@@ -1,97 +1,51 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.22.2 -> 2.26.1
-Date: Sat, 28 Feb 2026 08:14:57 +0000
-Message-ID: <495124.c3976647662@nixpkgs.nixlore.dev>
-In-Reply-To: <495124@nixpkgs.nixlore.dev>
-References: <495124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.librosa: skip failing tests on python>=3.14
+Date: Sat, 28 Feb 2026 08:17:27 +0000
+Message-ID: <495131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495124#issuecomment-3976647662
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495131
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- **python3Packages.librosa: use finalAttrs**
+- **python3Packages.librosa: skip failing tests on python>=3.14**
 
-Command: `nixpkgs-review pr 495124`
-Commit: [`08823f7bd20809de6210056643f3f6fed45b29d5`](https://github.com/NixOS/nixpkgs/commit/08823f7bd20809de6210056643f3f6fed45b29d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08823f7bd20809de6210056643f3f6fed45b29d5..pull/495124/head))
-Merge: [`4035e022b82c988bc9f1afd5e0230188ab5cc9d2`](https://github.com/NixOS/nixpkgs/commit/4035e022b82c988bc9f1afd5e0230188ab5cc9d2)
+cc @carlthome
 
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/22516571911
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- conan
-- conan.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 495124`
-Commit: [`08823f7bd20809de6210056643f3f6fed45b29d5`](https://github.com/NixOS/nixpkgs/commit/08823f7bd20809de6210056643f3f6fed45b29d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08823f7bd20809de6210056643f3f6fed45b29d5..pull/495124/head))
-Merge: [`4035e022b82c988bc9f1afd5e0230188ab5cc9d2`](https://github.com/NixOS/nixpkgs/commit/4035e022b82c988bc9f1afd5e0230188ab5cc9d2)
-
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/22516571911
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/495131
+base-commit: bdd66282e2bdf4b06e58dcff1f89945fef4b0fde
