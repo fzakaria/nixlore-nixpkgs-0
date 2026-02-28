@@ -1,15 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.289.1 -> 0.290.1
-Date: Sat, 28 Feb 2026 15:26:52 +0000
-Message-ID: <495135.c3977308258@nixpkgs.nixlore.dev>
-In-Reply-To: <495135@nixpkgs.nixlore.dev>
-References: <495135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicale: 3.6.0 -> 3.6.1
+Date: Sat, 28 Feb 2026 15:27:03 +0000
+Message-ID: <495091.merged.1772292423@nixpkgs.nixlore.dev>
+In-Reply-To: <495091@nixpkgs.nixlore.dev>
+References: <495091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495135#issuecomment-3977308258
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495091
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8cc5aeaf1f07a44a3ace4fc24671b04b38bf1c85.
