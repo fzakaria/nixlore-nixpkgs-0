@@ -1,86 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python3Packages.flashinfer: 0.6.1 -> 0.6.4
-Date: Sat, 28 Feb 2026 10:30:42 +0000
-Message-ID: <495151.patch.f5c6e65f0faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python3Packages.cuda-pathfinder: init at 1.4.0
+Date: Sat, 28 Feb 2026 10:30:43 +0000
+Message-ID: <495151.patch.8f8587ec4509@nixpkgs.nixlore.dev>
 In-Reply-To: <495151@nixpkgs.nixlore.dev>
 References: <495151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/f5c6e65f0faabf63d6aae72cefabed424822aa68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495151/commits/8f8587ec4509138a8ad7c95ef25701b536e60db7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flashinfer-ai/flashinfer/compare/v0.6.1...v0.6.4
 ---
- .../python-modules/flashinfer/default.nix     | 25 ++++++++-----------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+ .../cuda-pathfinder/default.nix               | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cuda-pathfinder/default.nix
 
-diff --git a/pkgs/development/python-modules/flashinfer/default.nix b/pkgs/development/python-modules/flashinfer/default.nix
-index 2e1119edc390..b66cce0288ff 100644
---- a/pkgs/development/python-modules/flashinfer/default.nix
-+++ b/pkgs/development/python-modules/flashinfer/default.nix
-@@ -9,9 +9,9 @@
-   config,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
- 
-   # build-system
-+  apache-tvm-ffi,
-   setuptools,
- 
-   # nativeBuildInputs
-@@ -29,30 +29,24 @@
-   tqdm,
- }:
- 
--buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/cuda-pathfinder/default.nix b/pkgs/development/python-modules/cuda-pathfinder/default.nix
+new file mode 100644
+index 000000000000..1ca842a476d4
+--- /dev/null
++++ b/pkgs/development/python-modules/cuda-pathfinder/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # tests
++  pytest-mock,
++  pytestCheckHook,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "flashinfer";
--  version = "0.6.1";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "flashinfer-ai";
-     repo = "flashinfer";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-NRjas11VvvCY6MZiZaYtxG5MXEaFqfbhJxflUT/uraE=";
-+    hash = "sha256-Hq3oTeEJHRvXwThI8vc06E3Ot/FnPP0sZUfze3ISa2o=";
-   };
- 
--  patches = [
--    # TODO: remove patch with update to v0.5.2+
--    # Switch pynvml to nvidia-ml-py
--    (fetchpatch2 {
--      url = "https://github.com/flashinfer-ai/flashinfer/commit/a42f99255d68d1a54b689bd4985339c6b44963a6.patch?full_index=1";
--      hash = "sha256-3XJFcdQeZ/c5fwiQvd95z4p9BzTn8pjle21WzeBxUgk=";
--    })
++  pname = "cuda-pathfinder";
++  version = "1.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "NVIDIA";
++    repo = "cuda-python";
++    tag = "cuda-pathfinder-v${finalAttrs.version}";
++    hash = "sha256-Bsou6vLyMBNbVMPT4vtnWpoi05lXG6pjhuee6Hg/Mm8=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/cuda_pathfinder";
++
 +  build-system = [
-+    apache-tvm-ffi
 +    setuptools
-   ];
- 
--  build-system = [ setuptools ];
--
-   nativeBuildInputs = [
-     cmake
-     ninja
-@@ -91,6 +85,7 @@ buildPythonPackage rec {
- 
-   pythonRemoveDeps = [
-     "nvidia-cudnn-frontend"
-+    "nvidia-cutlass-dsl"
-   ];
-   dependencies = [
-     click
-@@ -119,4 +114,4 @@ buildPythonPackage rec {
-       daniel-fahey
-     ];
-   };
--}
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [
++    "cuda"
++    "cuda.pathfinder"
++  ];
++
++  nativeCheckInputs = [
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "one-stop solution for locating CUDA components";
++    homepage = "https://github.com/NVIDIA/cuda-python/tree/main/cuda_pathfinder";
++    changelog = "https://nvidia.github.io/cuda-python/cuda-pathfinder/${finalAttrs.version}/release/${finalAttrs.version}-notes.html";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    platforms = lib.platforms.linux;
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1d89c5e30dd5..5749d69bc2fd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3386,6 +3386,8 @@ self: super: with self; {
+ 
+   cuda-bindings = callPackage ../development/python-modules/cuda-bindings { };
+ 
++  cuda-pathfinder = callPackage ../development/python-modules/cuda-pathfinder { };
++
+   cupy = callPackage ../development/python-modules/cupy {
+     cudaPackages =
+       # CuDNN 9 is not supported:
