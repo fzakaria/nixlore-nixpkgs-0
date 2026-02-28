@@ -1,48 +1,74 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] keyguard: 2.3.4 -> 3.2.0
-Date: Sat, 28 Feb 2026 21:34:24 +0000
-Message-ID: <495316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] keyguard: use `postGradleUpdate` to fetch deps for all archs
+Date: Sat, 28 Feb 2026 21:34:25 +0000
+Message-ID: <495316.patch.332652f571b1@nixpkgs.nixlore.dev>
+In-Reply-To: <495316@nixpkgs.nixlore.dev>
+References: <495316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495316/commits/332652f571b1ab96044afcc0161a928955c07d2b
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AChep/keyguard-app/releases
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495316
-base-commit: 3c41abd1e820c220e7a9e3015a918a58a57655f4
+ pkgs/by-name/ke/keyguard/package.nix |  6 ++++++
+ pkgs/by-name/ke/keyguard/update.sh   | 13 +++++++------
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
+index 1e80a9299b5d..2e5f306d9425 100644
+--- a/pkgs/by-name/ke/keyguard/package.nix
++++ b/pkgs/by-name/ke/keyguard/package.nix
+@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   gradleUpdateTask = finalAttrs.gradleBuildTask;
+ 
++  # fetch dependencies for all supported Linux architectures
++  postGradleUpdate = ''
++    gradle :desktopApp:nixDownloadDeps -Dos.family=linux -Dos.arch=amd64
++    gradle :desktopApp:nixDownloadDeps -Dos.family=linux -Dos.arch=aarch64
++  '';
++
+   gradleInitScript = writeText "empty-init-script.gradle" "";
+ 
+   mitmCache = gradle_9.fetchDeps {
+diff --git a/pkgs/by-name/ke/keyguard/update.sh b/pkgs/by-name/ke/keyguard/update.sh
+index 872efbf61632..e3119be3c96f 100755
+--- a/pkgs/by-name/ke/keyguard/update.sh
++++ b/pkgs/by-name/ke/keyguard/update.sh
+@@ -1,21 +1,20 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p bash nix curl coreutils jq common-updater-scripts
++#!nix-shell -i bash -p nix curl coreutils jq common-updater-scripts
+ 
+ set -eou pipefail
+ 
+ ROOT="$(dirname "$(readlink -f "$0")")"
+ 
+-latest=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/AChep/keyguard-app/releases/latest)
++latest=$(curl -sL https://api.github.com/repos/AChep/keyguard-app/releases/latest)
+ latestTag=$(echo "$latest" | jq -r ".tag_name")
+ latestName=$(echo "$latest" | jq -r ".name")
+ latestVersion=$(echo "$latestName" | awk -F'v|-' '{print $2}')
+ 
+-currentVersion=$(nix-instantiate --eval -E "with import ./. {}; keyguard.version" | tr -d '"')
+ 
+ echo "latest  version: $latestVersion"
+-echo "current version: $currentVersion"
++echo "current version: $UPDATE_NIX_OLD_VERSION"
+ 
+-if [[ "$latestVersion" == "$currentVersion" ]]; then
++if [[ "$latestVersion" == "$UPDATE_NIX_OLD_VERSION" ]]; then
+     echo "package is up-to-date"
+     exit 0
+ fi
+@@ -25,4 +24,6 @@ update-source-version keyguard $latestVersion $hash
+ 
+ sed -i 's/tag = "r[0-9]\+\(\.[0-9]\+\)\?";/tag = "'"$latestTag"'";/g' "$ROOT/package.nix"
+ 
+-$(nix-build -A keyguard.mitmCache.updateScript)
++# the only thing preventing us simply using `nix-update-script` is the weird
++# tagging practice of upstream
++nix-update --version skip keyguard
