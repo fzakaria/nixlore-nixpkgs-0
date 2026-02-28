@@ -1,13 +1,13 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/searx: fix config file locations, modernize and harden service
-Date: Fri, 27 Feb 2026 21:28:22 +0000
-Message-ID: <450453.rc2866277137@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 23:05:33 +0000
+Message-ID: <450453.rc2867998662@nixpkgs.nixlore.dev>
 In-Reply-To: <450453.rc2838736866@nixpkgs.nixlore.dev>
 References: <450453@nixpkgs.nixlore.dev> <450453.rc2838736866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453#discussion_r2866277137
-X-GitHub-Login: alliumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453#discussion_r2867998662
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${lib.getExe pkgs.envsubst} < ${settingsFile} > settings.yml
 > +      ln -sf ${faviconsSettingsFile} favicons.toml
 
-Would string interpolation be acceptable here?
+I am not sure what you mean, but probably? 😅
