@@ -1,15 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polycule, pulycule-web: init at 0.3.4
-Date: Sat, 28 Feb 2026 08:20:39 +0000
-Message-ID: <492164.c3976655192@nixpkgs.nixlore.dev>
-In-Reply-To: <492164@nixpkgs.nixlore.dev>
-References: <492164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] python3Packages.*: move env variables into env for structuredAttrs
+Date: Sat, 28 Feb 2026 12:39:19 +0000
+Message-ID: <492257.c3977112997@nixpkgs.nixlore.dev>
+In-Reply-To: <492257@nixpkgs.nixlore.dev>
+References: <492257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492164#issuecomment-3976655192
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492257#issuecomment-3977112997
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(TODO: this is a hack, need to separate out vodozemac-wasm into its own package)
+Rebased to resolve merge conflict on `zopfli` by dropping the commit as it had already been modernized.
