@@ -1,17 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.4 -> 25H2u1
-Date: Sat, 28 Feb 2026 10:41:48 +0000
-Message-ID: <495055.r3870360811@nixpkgs.nixlore.dev>
-In-Reply-To: <495055@nixpkgs.nixlore.dev>
-References: <495055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osc: 1.23.0 -> 1.24.0
+Date: Sat, 28 Feb 2026 10:46:09 +0000
+Message-ID: <495052.r3870363401@nixpkgs.nixlore.dev>
+In-Reply-To: <495052@nixpkgs.nixlore.dev>
+References: <495052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495055#pullrequestreview-3870360811
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495052#pullrequestreview-3870363401
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Actually, my bad. According to [this](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/36986), we need 25H2u1.
+Reviewed-by: peti <peti@users.noreply.github.com>
