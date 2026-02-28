@@ -1,38 +1,47 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/46]_gnome-control-center:_49.2.2_=E2=86=92_49.3?=
-Date: Sat, 28 Feb 2026 22:04:35 +0000
-Message-ID: <495324.patch.9d8a6ad262b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/46] gnome-control-center: fix crash with hands-free profile
+Date: Sat, 28 Feb 2026 22:04:36 +0000
+Message-ID: <495324.patch.77adc4a8f7ff@nixpkgs.nixlore.dev>
 In-Reply-To: <495324@nixpkgs.nixlore.dev>
 References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/9d8a6ad262b44475057a18522d96f7b83c73fb3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324/commits/77adc4a8f7ff333941a598e2863a050a5b825f69
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/49.2.2...49.3
-(cherry picked from commit b9bc1d2774fdb2266f5212d9711fcaaa0751b0f7)
+(cherry picked from commit 1ea5d2382dedf58a9c13e9e92aca6e3606b90db1)
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-control-center/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 4c71dd94d222..14b6b49245a3 100644
+index 14b6b49245a3..c2f654a61659 100644
 --- a/pkgs/by-name/gn/gnome-control-center/package.nix
 +++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -76,11 +76,11 @@
+@@ -3,6 +3,7 @@
+   lib,
+   stdenv,
+   replaceVars,
++  fetchpatch,
+   accountsservice,
+   adwaita-icon-theme,
+   blueprint-compiler,
+@@ -89,6 +90,15 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit glibc tzdata shadow;
+       inherit cups networkmanagerapplet;
+     })
++
++    # Fix crash when switching to hands-free mode on a bluetooth headset
++    (fetchpatch {
++      name = "fix-bluetooth-handsfree-crash.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31.patch";
++      hash = "sha256-jFbItlXT05nnp825R/HvsWDFxAMzL4z36CsxhQ2sEIY=";
++      stripLen = 1;
++      extraPrefix = "subprojects/gvc/";
++    })
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "49.2.2";
-+  version = "49.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wjriINbBI30oWSXeeAHg42M4ucwai7UcLjfnFea1A60=";
-+    hash = "sha256-z5PTcWT6LhC+bwjxXrkXsfHqf53Zusfen/3YEvqNnPw=";
-   };
- 
-   patches = [
+   nativeBuildInputs = [
