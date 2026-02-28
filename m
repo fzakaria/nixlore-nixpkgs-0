@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Karakeep's Reddit plugin content bypasses DOMPurify sanitization, enabling stored XSS
-Date: Sat, 28 Feb 2026 15:44:42 +0000
-Message-ID: <494718.closed.1772293482@nixpkgs.nixlore.dev>
-In-Reply-To: <494718@nixpkgs.nixlore.dev>
-References: <494718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
+Date: Sat, 28 Feb 2026 15:51:34 +0000
+Message-ID: <494785.c3977338286@nixpkgs.nixlore.dev>
+In-Reply-To: <494785@nixpkgs.nixlore.dev>
+References: <494785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494718
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#issuecomment-3977338286
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494785`
+Commit: `16d86560ffc9fd40f677d55b9434b36a3fad008a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rsshub
