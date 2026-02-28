@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frigate: 0.16.4 -> 0.17.0
-Date: Sat, 28 Feb 2026 02:29:49 +0000
-Message-ID: <494409.merged.1772245789@nixpkgs.nixlore.dev>
-In-Reply-To: <494409@nixpkgs.nixlore.dev>
-References: <494409@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdePackages.step
+Date: Sat, 28 Feb 2026 04:21:18 +0000
+Message-ID: <494262.c3976321671@nixpkgs.nixlore.dev>
+In-Reply-To: <494262@nixpkgs.nixlore.dev>
+References: <494262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494409
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494262#issuecomment-3976321671
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc7c55e12cfaa7634bf27930d384840f59485422.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-install-all-package-in-a-package-set/52254/13
