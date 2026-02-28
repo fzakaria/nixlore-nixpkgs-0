@@ -1,15 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrime: init at 0.2.2
-Date: Sat, 28 Feb 2026 07:25:05 +0000
-Message-ID: <482592.c3976586630@nixpkgs.nixlore.dev>
-In-Reply-To: <482592@nixpkgs.nixlore.dev>
-References: <482592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar-lyric: 0.14.3 -> 0.15.0
+Date: Sat, 28 Feb 2026 18:00:10 +0000
+Message-ID: <482997.c3977505947@nixpkgs.nixlore.dev>
+In-Reply-To: <482997@nixpkgs.nixlore.dev>
+References: <482997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482592#issuecomment-3976586630
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482997#issuecomment-3977505947
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any problem?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6485
