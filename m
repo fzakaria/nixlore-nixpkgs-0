@@ -1,15 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-user-chroot: init
-Date: Sat, 28 Feb 2026 19:42:03 +0000
-Message-ID: <495286.c3977644259@nixpkgs.nixlore.dev>
-In-Reply-To: <495286@nixpkgs.nixlore.dev>
-References: <495286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] attyx: init at 0.2.47
+Date: Sat, 28 Feb 2026 19:42:31 +0000
+Message-ID: <495068.rc2867811025@nixpkgs.nixlore.dev>
+In-Reply-To: <495068.patch.9feb2a0ed0eb@nixpkgs.nixlore.dev>
+References: <495068@nixpkgs.nixlore.dev> <495068.patch.9feb2a0ed0eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495286#issuecomment-3977644259
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495068#discussion_r2867811025
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do plan to add darwin support using fakedir. Probably best in another pr, or I can do this is this pr, however I will create a seperate pr for fakedir.
+> diff --git a/pkgs/by-name/at/attyx/package.nix b/pkgs/by-name/at/attyx/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  libx11,
+> +  libxcursor,
+> +  libxrandr,
+> +  libxi,
+> +}:
+> +
+> +let
+> +  zig-toml = fetchgit {
+
+Why not fetchFromGitHub?
