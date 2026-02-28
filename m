@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "I-Al-Istannen" <I-Al-Istannen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.holistic-trace-analysis: drop
-Date: Sat, 28 Feb 2026 16:32:26 +0000
-Message-ID: <495250.rc2867624322@nixpkgs.nixlore.dev>
-In-Reply-To: <495250.rc2867618625@nixpkgs.nixlore.dev>
-References: <495250@nixpkgs.nixlore.dev> <495250.rc2867618625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jreleaser-cli: 1.22.0 -> 1.23.0
+Date: Sat, 28 Feb 2026 16:32:37 +0000
+Message-ID: <495209.c3977388207@nixpkgs.nixlore.dev>
+In-Reply-To: <495209@nixpkgs.nixlore.dev>
+References: <495209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495250#discussion_r2867624322
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495209#issuecomment-3977388207
+X-GitHub-Login: I-Al-Istannen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -235,6 +235,7 @@ mapAliases {
->    heif-image-plugin = throw "heif-image-plugin has been removed due to lack of upstream maintenance and breakage. Use `pillow-heif` instead."; # added 2025-09-17
->    hglib = throw "'hglib' has been renamed to/replaced by 'python-hglib'"; # Converted to throw 2025-10-29
->    hijri-converter = hijridate; # added 2025-08-07
-> +  holistic-trace-analysis = throw "'holistic-trace-analysis' was removed because there is no such package on PyPI"; # added 2026-02-28
-
-See https://github.com/NixOS/nixpkgs/pull/421780#pullrequestreview-3870552031.
+@NixOS/nixpkgs-merge-bot merge
