@@ -1,15 +1,15 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.17.0 -> 5.18.0
-Date: Sat, 28 Feb 2026 02:08:29 +0000
-Message-ID: <494690.c3976110526@nixpkgs.nixlore.dev>
-In-Reply-To: <494690@nixpkgs.nixlore.dev>
-References: <494690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.mes: vendor ldexpl.c
+Date: Sat, 28 Feb 2026 02:11:37 +0000
+Message-ID: <494801.closed.1772244697@nixpkgs.nixlore.dev>
+In-Reply-To: <494801@nixpkgs.nixlore.dev>
+References: <494801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494690#issuecomment-3976110526
-X-GitHub-Login: fmoda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
