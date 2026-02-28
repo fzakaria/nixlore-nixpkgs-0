@@ -1,42 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kaniko has tar archive path traversal in build context extraction allows writing files outside destination directory
-Date: Sat, 28 Feb 2026 10:30:32 +0000
-Message-ID: <495149@nixpkgs.nixlore.dev>
+Subject: VMware Workstation out-of-bounds write vulnerability
+Date: Sat, 28 Feb 2026 10:30:35 +0000
+Message-ID: <495150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495150
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28406](https://nvd.nist.gov/vuln/detail/CVE-2026-28406)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0486)
-- affected package maintainers: cc @qjoly, @06kellyjac
+- [CVE-2026-22716](https://nvd.nist.gov/vuln/detail/CVE-2026-22716)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0487)
+- affected package maintainers: cc @vifino, @cawilliamson, @deinferno
 
 ## Description
 
-kaniko is a tool to build container images from a Dockerfile, inside a container or Kubernetes cluster. Starting in version 1.25.4 and prior to version 1.25.10, kaniko unpacks build context archives using `filepath.Join(dest, cleanedName)` without enforcing that the final path stays within `dest`. A tar entry like `../outside.txt` escapes the extraction root and writes files outside the destination directory. In environments with registry authentication, this can be chained with docker credential helpers to achieve code execution within the executor process. Version 1.25.10 uses securejoin for path resolution in tar extraction.
+Out-of-bound write vulnerability in VMware Workstation 25H1 and below on any platform allows an actor with non-administrative privileges on a guest VM to terminate certain Workstation processes.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L
+CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
 - Confidentiality (C): None (N)
-- Integrity (I): High (H)
+- Integrity (I): Low (L)
 - Availability (A): Low (L)
 
 Affected packages
-- `kaniko` (1.25.4@nixos-25.11, 1.25.6@nixos-unstable)
+- `vmware-workstation` (17.6.4@nixos-25.11, 17.6.4@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/chainguard-forks/kaniko/security/advisories/GHSA-6rxq-q92g-4rmf
-Upstream patch: https://github.com/chainguard-forks/kaniko/commit/a370e4b1f66e6e842b685c8f70ed507964c4b221
+Advisory: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/36986
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/495149
+GitHub: https://github.com/NixOS/nixpkgs/issues/495150
