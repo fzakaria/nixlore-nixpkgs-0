@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprviz: 0.8.0 -> 0.8.1
-Date: Sat, 28 Feb 2026 14:19:37 +0000
-Message-ID: <495193.merged.1772288377@nixpkgs.nixlore.dev>
-In-Reply-To: <495193@nixpkgs.nixlore.dev>
-References: <495193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] colorfuldarkglobal6-kde: Porting plasma theme
+Date: Sat, 28 Feb 2026 14:26:43 +0000
+Message-ID: <495166.closed.1772288803@nixpkgs.nixlore.dev>
+In-Reply-To: <495166@nixpkgs.nixlore.dev>
+References: <495166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495166
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad99e1ab0bc7cdddb938c2e5158e128c88460e8e.
+Closed without merging.
