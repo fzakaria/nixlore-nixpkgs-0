@@ -1,51 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: remove `noto-sans` font workaround
-Date: Sat, 28 Feb 2026 02:54:34 +0000
-Message-ID: <494721.c3976191891@nixpkgs.nixlore.dev>
-In-Reply-To: <494721@nixpkgs.nixlore.dev>
-References: <494721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dawarich: 0.37.3 -> 1.3.1
+Date: Sat, 28 Feb 2026 03:03:14 +0000
+Message-ID: <495054.c3976205510@nixpkgs.nixlore.dev>
+In-Reply-To: <495054@nixpkgs.nixlore.dev>
+References: <495054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494721#issuecomment-3976191891
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495054#issuecomment-3976205510
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@diogotcorreia wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: diogotcorreia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: diogotcorreia is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 494721`
-Commit: `b097075bf24c9c9d3d2a0f6978effd7f150d2a89`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- convertx
-
-  :white_check_mark: 21 packages built:
-
-- collabora-online
-- gotenberg
-- gotenberg.hyphen
-- libreoffice (libreoffice-still)
-- libreoffice-collabora
-- libreoffice-qt (libreoffice-qt-still)
-- libreoffice-qt-still-unwrapped
-- libreoffice-still-unwrapped
-- lomiri.lomiri-docviewer-app
-- nixpkgs-manual
-- paperwork
-- paperwork.dist
-- python313Packages.paperwork-backend
-- python313Packages.paperwork-backend.dist
-- python313Packages.paperwork-shell
-- python313Packages.paperwork-shell.dist
-- python314Packages.paperwork-backend
-- python314Packages.paperwork-backend.dist
-- python314Packages.paperwork-shell
-- python314Packages.paperwork-shell.dist
-- unoconv
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
