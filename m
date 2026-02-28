@@ -1,46 +1,46 @@
-From: "BrokenC1oud" <BrokenC1oud@users.noreply.github.com>
+From: "BrokenC1oud" <jgbsxx20130315@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.rust-lang.rust-analyzer: 0.3.2593 -> 0.3.2803
-Date: Sat, 28 Feb 2026 04:36:16 +0000
-Message-ID: <495088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.rust-lang.rust-analyzer: 0.3.2593 -> 0.3.2803
+Date: Sat, 28 Feb 2026 04:36:17 +0000
+Message-ID: <495088.patch.82cdcd9d5a16@nixpkgs.nixlore.dev>
+In-Reply-To: <495088@nixpkgs.nixlore.dev>
+References: <495088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495088/commits/82cdcd9d5a16873ad426291a1c844ed69fff9171
 X-GitHub-Login: BrokenC1oud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495088
-base-commit: 3efa68637e80b05f3e7d07afb7f8f0beaeeebae1
+ .../vscode/extensions/rust-lang.rust-analyzer/default.nix     | 4 ++--
+ .../vscode/extensions/rust-lang.rust-analyzer/version.txt     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+index a8b771567541..a6e782b15c3d 100644
+--- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+@@ -21,13 +21,13 @@ let
+   # Use the plugin version as in vscode marketplace, updated by update script.
+   inherit (vsix) version;
+ 
+-  releaseTag = "2025-08-25";
++  releaseTag = "2026-02-16";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     tag = releaseTag;
+-    hash = "sha256-apbJj2tsJkL2l+7Or9tJm1Mt5QPB6w/zIyDkCx8pfvk=";
++    hash = "sha256-1TZROjtryMzOJHgHhAUQUoAMnnWal231G7gM1pfNlK4=";
+   };
+ 
+   vsix = buildNpmPackage {
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/version.txt b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/version.txt
+index f421491429fe..03a7cc9eea54 100644
+--- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/version.txt
++++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/version.txt
+@@ -1 +1 @@
+-0.3.2593
++0.3.2803
