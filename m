@@ -1,36 +1,19 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype,voxtype-{vulkan,onnx}: init at 0.6.3
-Date: Sat, 28 Feb 2026 12:49:50 +0000
-Message-ID: <491124.rc2867445985@nixpkgs.nixlore.dev>
-In-Reply-To: <491124.rc2867248594@nixpkgs.nixlore.dev>
-References: <491124@nixpkgs.nixlore.dev> <491124.rc2867248594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pana: init at 0.23.10
+Date: Sat, 28 Feb 2026 12:54:55 +0000
+Message-ID: <491086.c3977130695@nixpkgs.nixlore.dev>
+In-Reply-To: <491086@nixpkgs.nixlore.dev>
+References: <491086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491124#discussion_r2867445985
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491086#issuecomment-3977130695
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +      ''}
-> +  ''
-> +  + lib.optionalString installManPages ''
-> +    installManPage target/debug/build/voxtype-*/out/man/*
-> +  ''
-> +  + lib.optionalString installShellCompletions ''
-> +    installShellCompletion packaging/completions/voxtype.{bash,zsh,fish}
-> +  '';
+I don't see anything for the core team to do here and don't know why we were pinged. This PR can be reviewed through the normal process and already has the attention of multiple committers. The only things warranting escalation I see here are matters for @NixOS/moderation.
 
-Thanks, yeah, now it does version check
+@qzylinra @Eveeifyeve You have both been repeatedly disruptive to Nixpkgs work, and you have both been told about this several times by multiple people. If we had more than one overworked moderator right now I expect you would have already received official warnings. Please stop.
 
-```
-Running phase: installCheckPhase
-Executing versionCheckPhase
-Successfully managed to find version 0.6.3 in the output of the command /nix/store/kji44i1b0slpkfijv990pgwgk3kfdbk0-voxtype-0.6.3/bin/voxtype --version
-voxtype 0.6.3
-Finished versionCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-```
+@KristijanZic, I am sorry this has happened on your PR.
