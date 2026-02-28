@@ -1,21 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octavePackages.{buildOctavePackage: allow specifying inputs for package tests, image: fix tests}
-Date: Sat, 28 Feb 2026 00:09:52 +0000
-Message-ID: <494226.c3975805731@nixpkgs.nixlore.dev>
-In-Reply-To: <494226@nixpkgs.nixlore.dev>
-References: <494226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] devpi-web: init at 5.0.1
+Date: Sat, 28 Feb 2026 00:30:26 +0000
+Message-ID: <494489.c3975859979@nixpkgs.nixlore.dev>
+In-Reply-To: <494489@nixpkgs.nixlore.dev>
+References: <494489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494226#issuecomment-3975805731
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494489#issuecomment-3975859979
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could. I thought inputs to `passthru.tests` scripts/derivations (`octave/run-pkg-test.nix`) would not end up in the package's normal input closure. Is that not the case? 
-
-That is the case.
-
-> Or are you concerned that the test derivation's closure will get bigger?
-
-Yes.
+Hmm... github web-UI botched resolving the merge conflict with a commit message that doesn't pass CI linting and now I don't know how to salvage that. Closing in favor of https://github.com/NixOS/nixpkgs/pull/495035
