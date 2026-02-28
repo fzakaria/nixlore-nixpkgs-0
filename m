@@ -1,67 +1,40 @@
 From: "Benjamin Doron" <benjamin.doron@9elements.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgs/vmware-workstation: 17.6.4 -> 25H2u1
-Date: Sat, 28 Feb 2026 01:59:17 +0000
-Message-ID: <495055.patch.da4564f7a256@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pkgs: linuxPackages.vmware: workstation-17.6.3-20250728 -> workstation-25h2-20251015
+Date: Sat, 28 Feb 2026 01:59:18 +0000
+Message-ID: <495055.patch.4fce4d008099@nixpkgs.nixlore.dev>
 In-Reply-To: <495055@nixpkgs.nixlore.dev>
 References: <495055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495055/commits/da4564f7a256ebd65c956dfb085d917ea8a8a32e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495055/commits/4fce4d008099f6f6a2af12cb48269dab2f8bd653
 X-GitHub-Login: benjamindoron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update VMware Workstation to 25H2u1, the latest version available.
-
-It appears as though VMware upgraded their shipped libxml2 without
-recompiling a few of their libraries against it. Using patchelf to
-replace libxml2 in these libraries with the upgraded version works.
-This was testing by starting the app to create and start a VM.
-
 Signed-off-by: Benjamin Doron <benjamin.doron@9elements.com>
 ---
- pkgs/by-name/vm/vmware-workstation/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/vmware/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vm/vmware-workstation/package.nix b/pkgs/by-name/vm/vmware-workstation/package.nix
-index d4dab6885e6b..eeecf66d0a21 100644
---- a/pkgs/by-name/vm/vmware-workstation/package.nix
-+++ b/pkgs/by-name/vm/vmware-workstation/package.nix
-@@ -49,12 +49,12 @@
+diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
+index 95c700e7bafa..12cf51154135 100644
+--- a/pkgs/os-specific/linux/vmware/default.nix
++++ b/pkgs/os-specific/linux/vmware/default.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vmware-workstation";
--  version = "17.6.4";
--  build = "24832109";
-+  version = "25H2u1";
-+  build = "25219725";
+ stdenv.mkDerivation {
+   pname = "vmware-modules";
+-  version = "workstation-17.6.3-20250728-${kernel.version}";
++  version = "workstation-25h2-20251015-${kernel.version}";
  
-   src = fetchurl {
--    url = "https://archive.org/download/vmware-workstation-full-${finalAttrs.version}-${finalAttrs.build}.x86_64/VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle";
--    hash = "sha256-ZPv7rqzEiGVGgRQ2Kiu6rekRDMnoe8O9k4OWun8Zqb0=";
-+    url = "https://archive.org/download/VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64/VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle";
-+    hash = "sha256-chqpPE68qlGsbbde2Xx6TbEKqIEQRGiQ2x5Av6/HVmo=";
+   src = fetchFromGitHub {
+     owner = "philipl";
+     repo = "vmware-host-modules";
+-    rev = "6797e552638a28d1fa1e9ebd7ab5d3c628671ba0";
+-    hash = "sha256-KCLxAF6UtNIdKcDoANviln2RJuz1Ld8jq5QFW9ONghs=";
++    rev = "5c80f597017882f76e9c7ffd48a292a4b7c860fe";
++    hash = "sha256-EFOkzwul1QCaKUBwFqH8uIsIUcvtEmxYVaE/OdoHdZI=";
    };
  
-   vmware-unpack-env = buildFHSEnv {
-@@ -223,7 +223,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r $unpacked/lib/modules $out/lib/vmware/
-     cp -r $unpacked/lib/include $out/lib/vmware/
- 
--    cp -r $unpacked/extra/checkvm $out/bin/
-     cp -r $unpacked/extra/modules.xml $out/lib/vmware/modules/
- 
-     ln -s $out/lib/vmware/bin/appLoader $out/lib/vmware/bin/vmware-vmblock-fuse
-@@ -379,6 +378,11 @@ stdenv.mkDerivation (finalAttrs: {
-       fi
-     done
- 
-+    # VMware upgraded their shipped libxml2 without recompiling these libraries against it?
-+    for lib in $out/lib/vmware/lib/{libcroco-0.6.so.3/libcroco-0.6.so.3,librsvg-2.so.2/librsvg-2.so.2} $out/lib/vmware/libconf/lib/gtk-3.0/3.0.0/loaders/libpixbufloader-svg.so; do
-+      patchelf $lib --replace-needed libxml2.so.2 libxml2.so.16
-+    done
-+
-     runHook postInstall
-   '';
- 
+   hardeningDisable = [ "pic" ];
