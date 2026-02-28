@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.logboth: 0.1.0 -> 0.2.0
-Date: Sat, 28 Feb 2026 09:08:24 +0000
-Message-ID: <495115.r3870272914@nixpkgs.nixlore.dev>
-In-Reply-To: <495115@nixpkgs.nixlore.dev>
-References: <495115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] mailpit: fix build on aarch64-linux
+Date: Sat, 28 Feb 2026 09:09:16 +0000
+Message-ID: <495123.c3976715407@nixpkgs.nixlore.dev>
+In-Reply-To: <495123@nixpkgs.nixlore.dev>
+References: <495123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495115#pullrequestreview-3870272914
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495123#issuecomment-3976715407
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+On Darwin the nixos test fails, not relevant I think
