@@ -1,29 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edbrowse: init at 3.8.15
-Date: Sat, 28 Feb 2026 19:50:37 +0000
-Message-ID: <495108.rc2867817409@nixpkgs.nixlore.dev>
-In-Reply-To: <495108.patch.9327524b9217@nixpkgs.nixlore.dev>
-References: <495108@nixpkgs.nixlore.dev> <495108.patch.9327524b9217@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: coreutils
+Date: Sat, 28 Feb 2026 19:51:02 +0000
+Message-ID: <495290.c3977654917@nixpkgs.nixlore.dev>
+In-Reply-To: <495290@nixpkgs.nixlore.dev>
+References: <495290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495108#discussion_r2867817409
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495290#issuecomment-3977654917
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edbrowse/package.nix b/pkgs/by-name/ed/edbrowse/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +      --replace-fail "/usr/share/doc/edbrowse" "$out/share/doc/edbrowse"
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    homepage = "https://edbrowse.org/";
-> +    description = "command line editor, browser, and mail client";
+Apparently this is documented and fixed in https://bugs.gnu.org/80477 and https://github.com/coreutils/coreutils/commit/8fab3c6d30d812cd681e51221bae27930f62615a
 
-```suggestion
-    description = "Command line editor, browser, and mail client";
-```
+We probably just need to update the package.
+
+Edit: Seems like it's not yet rolled into a core utils release, and I doubt you'll agree to target a random git commit...
