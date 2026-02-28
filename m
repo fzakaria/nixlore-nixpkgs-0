@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempo: 2.10.0 -> 2.10.1
-Date: Sat, 28 Feb 2026 03:47:05 +0000
-Message-ID: <494722.c3976270941@nixpkgs.nixlore.dev>
-In-Reply-To: <494722@nixpkgs.nixlore.dev>
-References: <494722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{torchao,torchtune}: disable failing tests
+Date: Sat, 28 Feb 2026 03:47:08 +0000
+Message-ID: <494966.r3870020842@nixpkgs.nixlore.dev>
+In-Reply-To: <494966@nixpkgs.nixlore.dev>
+References: <494966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494722#issuecomment-3976270941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494966#pullrequestreview-3870020842
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
