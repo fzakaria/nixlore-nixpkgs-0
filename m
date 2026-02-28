@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.11] nextcloud33: init at 33.0.0, nextcloud31: mark as EOL
-Date: Sat, 28 Feb 2026 17:50:14 +0000
-Message-ID: <495203.merged.1772301014@nixpkgs.nixlore.dev>
-In-Reply-To: <495203@nixpkgs.nixlore.dev>
-References: <495203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> master.mint22
+Date: Sat, 28 Feb 2026 17:51:20 +0000
+Message-ID: <495179.c3977494245@nixpkgs.nixlore.dev>
+In-Reply-To: <495179@nixpkgs.nixlore.dev>
+References: <495179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495203
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495179#issuecomment-3977494245
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 043a36e88e3400bd96159ecfa058d93cfd751185.
+https://github.com/NixOS/nixpkgs/pull/487805 should fix this.
