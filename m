@@ -1,39 +1,97 @@
-From: "bgub" <bgub@users.noreply.github.com>
+From: "Ben Gubler" <me@bengubler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-ext-applet-pomodoro: init at 0.1.0
-Date: Sat, 28 Feb 2026 21:06:47 +0000
-Message-ID: <495307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-ext-applet-pomodoro: init at 0.1.0
+Date: Sat, 28 Feb 2026 21:06:48 +0000
+Message-ID: <495307.patch.f74d9285d139@nixpkgs.nixlore.dev>
+In-Reply-To: <495307@nixpkgs.nixlore.dev>
+References: <495307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495307/commits/f74d9285d1396439d2e648e5de11114731f700e7
 X-GitHub-Login: bgub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+A pomodoro timer applet for the COSMIC desktop.
 
-- Add `cosmic-ext-applet-pomodoro`, a pomodoro timer applet for the COSMIC desktop
-- Add maintainer entry for `bgub`
-
-## Description
-
-A panel applet for the [COSMIC desktop environment](https://github.com/pop-os/cosmic-epoch) that provides a configurable pomodoro timer with work/break intervals, session tracking, and auto-start options.
-
-- **Homepage**: https://github.com/bgub/cosmic-ext-applet-pomodoro
-- **License**: MPL-2.0
-- **Build verified**: builds successfully with `nix-build`
-
-## Things done
-
-- [x] Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable
-- [x] Ensured that commit messages are in the [correct format](https://nixos.org/manual/nixpkgs/unstable/#sec-commit-style)
-- [x] Added myself to `maintainers/maintainer-list.nix`
-- [x] New package
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495307
-base-commit: 2fda184255d09ea80e9ac0352d97f12ac1500a33
+ maintainers/maintainer-list.nix               |  6 +++
+ .../co/cosmic-ext-applet-pomodoro/package.nix | 51 +++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-ext-applet-pomodoro/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c304ebff9c23..a06bbabf14b1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3431,6 +3431,12 @@
+     githubId = 1010174;
+     name = "Ben Gamari";
+   };
++  bgub = {
++    email = "nebrelbug@gmail.com";
++    github = "bgub";
++    githubId = 25597854;
++    name = "Ben Gubler";
++  };
+   bhall = {
+     email = "brendan.j.hall@bath.edu";
+     github = "brendan-hall";
+diff --git a/pkgs/by-name/co/cosmic-ext-applet-pomodoro/package.nix b/pkgs/by-name/co/cosmic-ext-applet-pomodoro/package.nix
+new file mode 100644
+index 000000000000..ac789b1c76e9
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-ext-applet-pomodoro/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  libcosmicAppHook,
++  just,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cosmic-ext-applet-pomodoro";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "bgub";
++    repo = "cosmic-ext-applet-pomodoro";
++    tag = finalAttrs.version;
++    hash = "sha256-Ep0osOVon8DvhvQSHjAzYGrFBtEaqrVATOAnG4ujnYc=";
++  };
++
++  cargoHash = "sha256-ocELklj50LkRhXMF4igT6jIxOWPdY3Cr74CceB+0v24=";
++
++  nativeBuildInputs = [
++    libcosmicAppHook
++    just
++  ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "bin-src"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-applet-pomodoro"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A pomodoro timer applet for the COSMIC desktop";
++    homepage = "https://github.com/bgub/cosmic-ext-applet-pomodoro";
++    changelog = "https://github.com/bgub/cosmic-ext-applet-pomodoro/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mpl20;
++    mainProgram = "cosmic-ext-applet-pomodoro";
++    maintainers = with lib.maintainers; [ bgub ];
++    platforms = lib.platforms.linux;
++  };
++})
