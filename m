@@ -1,27 +1,19 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llr: init at 4.0.7b3
-Date: Sat, 28 Feb 2026 17:49:23 +0000
-Message-ID: <491148.rc2867703154@nixpkgs.nixlore.dev>
-In-Reply-To: <491148.rc2866702352@nixpkgs.nixlore.dev>
-References: <491148@nixpkgs.nixlore.dev> <491148.rc2866702352@nixpkgs.nixlore.dev>
+Subject: Re: xcircuit: fails to start TK window properly
+Date: Sat, 28 Feb 2026 20:13:07 +0000
+Message-ID: <491122.c3977696450@nixpkgs.nixlore.dev>
+In-Reply-To: <491122@nixpkgs.nixlore.dev>
+References: <491122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491148#discussion_r2867703154
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491122#issuecomment-3977696450
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llr/package.nix b/pkgs/by-name/ll/llr/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  buildInputs = [
-> +    gmp
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace lprime.h \
-> +      --replace-fail "#define _chdir		chdir" "#define _chdir(x) (0)"
-> +  '';
+Thank you for checking.
 
-It fixes a segmentation fault at runtime. `_chdir` was being called with NULL or invalid pointers.
+I still don't know what the issue is with my configuration, but I've narrowed it to something to do with stylix.  Looking for help [there](https://github.com/nix-community/stylix/issues/2227).  
+
+Thanks for the help!
