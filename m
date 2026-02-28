@@ -1,17 +1,17 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: 1.36.36 -> 1.36.38, fixes CVE-2026-27470
-Date: Sat, 28 Feb 2026 18:16:45 +0000
-Message-ID: <493078.rc2867731873@nixpkgs.nixlore.dev>
-In-Reply-To: <493078.rc2866197674@nixpkgs.nixlore.dev>
-References: <493078@nixpkgs.nixlore.dev> <493078.rc2866197674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmstate: 2.2.57 -> 2.2.60
+Date: Sat, 28 Feb 2026 21:00:57 +0000
+Message-ID: <493123.c3977822847@nixpkgs.nixlore.dev>
+In-Reply-To: <493123@nixpkgs.nixlore.dev>
+References: <493123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493078#discussion_r2867731873
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493123#issuecomment-3977822847
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoneminder/package.nix b/pkgs/by-name/zo/zoneminder/package.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Removed. Please take another look.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6487
