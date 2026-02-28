@@ -1,45 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air-formatter: 0.8.1 -> 0.8.2
-Date: Sat, 28 Feb 2026 07:56:23 +0000
-Message-ID: <495125.patch.43f7c523a1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <495125@nixpkgs.nixlore.dev>
-References: <495125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] mailpit: fix build on aarch64-linux
+Date: Sat, 28 Feb 2026 08:01:58 +0000
+Message-ID: <495123.c3976629662@nixpkgs.nixlore.dev>
+In-Reply-To: <495123@nixpkgs.nixlore.dev>
+References: <495123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495125/commits/43f7c523a1ddac5e1f3bb248c3ee8b6a3aa5b4a2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495123#issuecomment-3976629662
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/posit-dev/air/compare/0.8.1...0.8.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/posit-dev/air/blob/0.8.2/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495123 --package mailpit --package mailpit.passthru.tests`
+Commit: [`5a8c4d785a0f9a8d956a2af8b4657d77af90c68d`](https://github.com/NixOS/nixpkgs/commit/5a8c4d785a0f9a8d956a2af8b4657d77af90c68d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a8c4d785a0f9a8d956a2af8b4657d77af90c68d..pull/495123/head))
+Merge: [`3e57672e3c238664238e9a423cf2f15d736e76b1`](https://github.com/NixOS/nixpkgs/commit/3e57672e3c238664238e9a423cf2f15d736e76b1)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/22516554134
+
 ---
- pkgs/by-name/ai/air-formatter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
-index 6cccc54235af..9394712f43e6 100644
---- a/pkgs/by-name/ai/air-formatter/package.nix
-+++ b/pkgs/by-name/ai/air-formatter/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "air-formatter";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "posit-dev";
-     repo = "air";
-     tag = finalAttrs.version;
--    hash = "sha256-+AsKwigWikAv8NOaIYVvrH3Pub7Q9qV5YOp2jYU2GkE=";
-+    hash = "sha256-wxHq1/8gd0T9Q8mAtkCGbFb3EiyeMBqg1anafuTfchM=";
-   };
- 
--  cargoHash = "sha256-ndd4ps2X/+a62p3dlv8jxhr2bbBG88rytI1XBVntk+g=";
-+  cargoHash = "sha256-7wq5Qal2/6yZ3TFH/Nw4jKbGS1MqGbNMGB6v7qdLPOQ=";
- 
-   useNextest = true;
- 
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mailpit.passthru.tests.mailpit
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mailpit.passthru.tests.mailpit
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
