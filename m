@@ -1,16 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seastar: init at 25.05.0
-Date: Sat, 28 Feb 2026 20:11:26 +0000
-Message-ID: <495007.c3977691775@nixpkgs.nixlore.dev>
-In-Reply-To: <495007@nixpkgs.nixlore.dev>
-References: <495007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuralnote init
+Date: Sat, 28 Feb 2026 20:22:29 +0000
+Message-ID: <494890.rc2867851318@nixpkgs.nixlore.dev>
+In-Reply-To: <494890.patch.cc1bc5970dbb@nixpkgs.nixlore.dev>
+References: <494890@nixpkgs.nixlore.dev> <494890.patch.cc1bc5970dbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495007#issuecomment-3977691775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494890#discussion_r2867851318
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pr title and commit message shoudle be `seastar: init at 25.05.0`
-There should be a reverse dependency on the library to verify that it works.
+> diff --git a/pkgs/by-name/ne/neuralnote/package.nix b/pkgs/by-name/ne/neuralnote/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    ];
+> +  in ''
+> +    wrapProgram $out/bin/$pname \
+> +      --set LD_LIBRARY_PATH ${libPath}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "neuralnote";
+
+too short
