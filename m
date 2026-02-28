@@ -1,46 +1,103 @@
-From: "Cryolitia PukNgae" <cryolitia@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shanggu-fonts: 1.027->1.028
-Date: Sat, 28 Feb 2026 12:58:53 +0000
-Message-ID: <495192.patch.13998739b7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <495192@nixpkgs.nixlore.dev>
-References: <495192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.librosa: skip failing tests on python>=3.14
+Date: Sat, 28 Feb 2026 13:00:29 +0000
+Message-ID: <495131.c3977137056@nixpkgs.nixlore.dev>
+In-Reply-To: <495131@nixpkgs.nixlore.dev>
+References: <495131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495192/commits/13998739b7c1178f28ce0493a810ca4fd965ac52
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495131#issuecomment-3977137056
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shanggu-fonts/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shanggu-fonts/package.nix b/pkgs/by-name/sh/shanggu-fonts/package.nix
-index df159d4452bb..e61a88569404 100644
---- a/pkgs/by-name/sh/shanggu-fonts/package.nix
-+++ b/pkgs/by-name/sh/shanggu-fonts/package.nix
-@@ -5,7 +5,7 @@
-   p7zip,
- }:
- let
--  version = "1.027";
-+  version = "1.028";
- 
-   source =
-     with lib.attrsets;
-@@ -18,10 +18,10 @@ let
-         })
-       )
-       {
--        Mono = "sha256-Q1vFGfnVbZgpuk/dHNGIhQ8eZTMOChGjG2x7H/a/z9c=";
--        Round = "sha256-DtrXQsBPZM+LFZUBwlRni0oCTU30h+dF5pL1Bkb/y6A=";
--        Sans = "sha256-3vDFtygo3lNznhI/WDEvvYi1mz19zGi0yq6DzrTSgFs=";
--        Serif = "sha256-4xVMHgUXBjroehu01G3IP7gSlkjkx9SR7PwDwoVKWoo=";
-+        Mono = "sha256-QQgEUQbWOr3sOIT2yQpkY9cL2sHFO/Z/hrhV5YqA3Zk=";
-+        Round = "sha256-izPntZyAfeL/DuhDvZ+FWKq71Uj4WuHWC4d7Z3qEsvc=";
-+        Sans = "sha256-a05MO8vq+PqDlYtuDstN6hlx/IkNY0JCwcmlYYK3Xcw=";
-+        Serif = "sha256-A1/KygN+OC1e3p8T6OAN8jCAi8HuswkE/xjo65GVweY=";
-       };
- 
-   extraOutputs = builtins.attrNames source;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495131`
+Commit: `7980ce82ac443b893bb82e03991d138f2015423e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python314Packages.librosa
+- python314Packages.librosa.dist
+- python314Packages.mlcroissant
+- python314Packages.mlcroissant.dist
+- python314Packages.piano-transcription-inference
+- python314Packages.piano-transcription-inference.dist
+- python314Packages.tinygrad
+- python314Packages.tinygrad.dist
+- python314Packages.torch-audiomentations
+- python314Packages.torch-audiomentations.dist
+- python314Packages.torchcrepe
+- python314Packages.torchcrepe.dist
+- python314Packages.torchlibrosa
+- python314Packages.torchlibrosa.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python314Packages.librosa
+- python314Packages.librosa.dist
+- python314Packages.mlcroissant
+- python314Packages.mlcroissant.dist
+- python314Packages.piano-transcription-inference
+- python314Packages.piano-transcription-inference.dist
+- python314Packages.tinygrad
+- python314Packages.tinygrad.dist
+- python314Packages.torch-audiomentations
+- python314Packages.torch-audiomentations.dist
+- python314Packages.torchcrepe
+- python314Packages.torchcrepe.dist
+- python314Packages.torchlibrosa
+- python314Packages.torchlibrosa.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.mlcroissant
+- python314Packages.mlcroissant.dist
+
+  :white_check_mark: 12 packages built:
+
+- python314Packages.librosa
+- python314Packages.librosa.dist
+- python314Packages.piano-transcription-inference
+- python314Packages.piano-transcription-inference.dist
+- python314Packages.tinygrad
+- python314Packages.tinygrad.dist
+- python314Packages.torch-audiomentations
+- python314Packages.torch-audiomentations.dist
+- python314Packages.torchcrepe
+- python314Packages.torchcrepe.dist
+- python314Packages.torchlibrosa
+- python314Packages.torchlibrosa.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- python314Packages.librosa
+- python314Packages.librosa.dist
+- python314Packages.mlcroissant
+- python314Packages.mlcroissant.dist
+- python314Packages.piano-transcription-inference
+- python314Packages.piano-transcription-inference.dist
+- python314Packages.tinygrad
+- python314Packages.tinygrad.dist
+- python314Packages.torch-audiomentations
+- python314Packages.torch-audiomentations.dist
+- python314Packages.torchcrepe
+- python314Packages.torchcrepe.dist
+- python314Packages.torchlibrosa
+- python314Packages.torchlibrosa.dist
