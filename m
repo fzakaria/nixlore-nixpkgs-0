@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ci/eval,release}: migrate supported systems to `top-level`
-Date: Sat, 28 Feb 2026 00:28:02 +0000
-Message-ID: <492103.c3975854600@nixpkgs.nixlore.dev>
-In-Reply-To: <492103@nixpkgs.nixlore.dev>
-References: <492103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: move NIX_CFLAGS_LINK vars into env for structuredAttrs
+Date: Sat, 28 Feb 2026 01:09:19 +0000
+Message-ID: <492176.merged.1772240959@nixpkgs.nixlore.dev>
+In-Reply-To: <492176@nixpkgs.nixlore.dev>
+References: <492176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492103#issuecomment-3975854600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492176
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #495040
+Merged into master as b25f654508983818888239eaced4c6d8eb7501e1.
