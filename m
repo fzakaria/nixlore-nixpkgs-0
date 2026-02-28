@@ -1,27 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mathutils: 3.3.0 -> 5.1.0
-Date: Sat, 28 Feb 2026 08:57:25 +0000
-Message-ID: <494180.rc2867262101@nixpkgs.nixlore.dev>
-In-Reply-To: <494180.patch.36a39d466207@nixpkgs.nixlore.dev>
-References: <494180@nixpkgs.nixlore.dev> <494180.patch.36a39d466207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ppdeep: 20260218 -> 20260221
+Date: Sat, 28 Feb 2026 08:59:24 +0000
+Message-ID: <494467.r3870267930@nixpkgs.nixlore.dev>
+In-Reply-To: <494467@nixpkgs.nixlore.dev>
+References: <494467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494180#discussion_r2867262101
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494467#pullrequestreview-3870267930
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -128,12 +128,13 @@ freecad-utils.makeCustomizable (
-> [...]
-> -      "-DBUILD_DRAWING=ON"
-> -      "-DBUILD_FLAT_MESH:BOOL=ON"
-> -      "-DINSTALL_TO_SITEPACKAGES=OFF"
-> -      "-DFREECAD_USE_PYBIND11=ON"
-> -      "-DBUILD_QT5=OFF"
-> -      "-DBUILD_QT6=ON"
-> +      (lib.cmakeBool "BUILD_DRAWING" true)
-> +      (lib.cmakeBool "BUILD_DRAWING" true)
+Approved.
 
-sorry, hopefully last one :-)
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
