@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashpd-demo: refactor meta.homepage
-Date: Sat, 28 Feb 2026 11:13:20 +0000
-Message-ID: <493982.rc2867378479@nixpkgs.nixlore.dev>
-In-Reply-To: <493982.patch.02bcde7aef7e@nixpkgs.nixlore.dev>
-References: <493982@nixpkgs.nixlore.dev> <493982.patch.02bcde7aef7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: 4.6.2 -> 4.7.0
+Date: Sat, 28 Feb 2026 11:38:57 +0000
+Message-ID: <493938.merged.1772278737@nixpkgs.nixlore.dev>
+In-Reply-To: <493938@nixpkgs.nixlore.dev>
+References: <493938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493982#discussion_r2867378479
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493938
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/ashpd-demo/package.nix b/pkgs/by-name/as/ashpd-demo/package.nix
-> @@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
->    meta = {
->      description = "Tool for playing with XDG desktop portals";
->      mainProgram = "ashpd-demo";
-> -    homepage = "https://github.com/bilelmoussaoui/ashpd/tree/master/ashpd-demo";
-
-https://github.com/bilelmoussaoui/ashpd/tree/master/demo/client is probably more useful than rustdoc with broken git link.
+Merged into master as 9f14cf74b836e733cd70ef65d815dd3ecf721af1.
