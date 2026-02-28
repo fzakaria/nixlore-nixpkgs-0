@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.22 -> 1.12.23
-Date: Sat, 28 Feb 2026 08:21:35 +0000
-Message-ID: <494819.c3976656717@nixpkgs.nixlore.dev>
-In-Reply-To: <494819@nixpkgs.nixlore.dev>
-References: <494819@nixpkgs.nixlore.dev>
+Subject: Re: boot/limine: improve module
+Date: Sat, 28 Feb 2026 08:31:53 +0000
+Message-ID: <494822.c3976673517@nixpkgs.nixlore.dev>
+In-Reply-To: <494822@nixpkgs.nixlore.dev>
+References: <494822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494819#issuecomment-3976656717
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494822#issuecomment-3976673517
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-494819-to-release-25.11 origin/release-25.11
-cd .worktree/backport-494819-to-release-25.11
-git switch --create backport-494819-to-release-25.11
-git cherry-pick -x 5829b3cbbd8ba973cebf1da855791e689bf5899a
-```
+Yep, ping me if you need review, but do note that I am not as active as before on GitHub due to my studies, but I will make time.
