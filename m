@@ -1,17 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
-Date: Sat, 28 Feb 2026 03:17:40 +0000
-Message-ID: <494912.c3976226902@nixpkgs.nixlore.dev>
-In-Reply-To: <494912@nixpkgs.nixlore.dev>
-References: <494912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempo: 2.10.0 -> 2.10.1
+Date: Sat, 28 Feb 2026 03:18:31 +0000
+Message-ID: <494722.c3976228083@nixpkgs.nixlore.dev>
+In-Reply-To: <494722@nixpkgs.nixlore.dev>
+References: <494722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#issuecomment-3976226902
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494722#issuecomment-3976228083
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When rryan-tm updates the package, you can merge it with a special comment.
+## `nixpkgs-review` result
 
-@sarahec for what it's worth, that will not be true for `devpi-server`, because the update for that attribute will touch files outside of `‎pkgs/by-name/de/devpi-server/` (specifically, the Python module). (In the future, we will be able to give the Python packages set its own by-name directory, and then allow the merge bot to update Python packages in that directory. But not yet.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494722`
+Commit: `031515821995b3e3fee0b8064ade2d7da26495f6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tempo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tempo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tempo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tempo
