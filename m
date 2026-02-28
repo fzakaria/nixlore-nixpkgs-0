@@ -1,23 +1,58 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: coreutils
-Date: Sat, 28 Feb 2026 20:31:53 +0000
-Message-ID: <495290.c3977746921@nixpkgs.nixlore.dev>
-In-Reply-To: <495290@nixpkgs.nixlore.dev>
-References: <495290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update/python3 packages.radish bdd
+Date: Sat, 28 Feb 2026 20:32:37 +0000
+Message-ID: <495119.c3977748934@nixpkgs.nixlore.dev>
+In-Reply-To: <495119@nixpkgs.nixlore.dev>
+References: <495119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495290#issuecomment-3977746921
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495119#issuecomment-3977748934
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #487081.
+## `nixpkgs-review` result
 
->Seems like it's not yet rolled into a core utils release, and I doubt you'll agree to target a random git commit...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm not opposed to fetching that patch, but the problem is that if I do so, that will need to go through staging, which would take at least a couple weeks. That doesn't really help you, I assume. :)
+Command: `nixpkgs-review pr 495119`
+Commit: `ee4c33a1eb503cea9aa36371b75086f61c1918f3`
 
-Since the issue seems to be flakiness: Have you tried just building again (maybe a couple of times)?  Limiting `--max-jobs` and `--cores` to 1, just for coreutils, could be worth trying too.
+---
+### `x86_64-linux`
 
-Finally, this should be cached in `cache.nixos.org`. Is there something in your config that would prevent that from being used?
+  :x: 3 packages failed to build:
+
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- swh
+
+  :white_check_mark: 26 packages built:
+
+- python313Packages.awswrangler
+- python313Packages.awswrangler.dist
+- python313Packages.cassandra-driver
+- python313Packages.cassandra-driver.dist
+- python313Packages.datasketch
+- python313Packages.datasketch.dist
+- python313Packages.gremlinpython
+- python313Packages.gremlinpython.dist
+- python313Packages.radish-bdd
+- python313Packages.radish-bdd.dist
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+- python314Packages.cassandra-driver
+- python314Packages.cassandra-driver.dist
+- python314Packages.datasketch
+- python314Packages.datasketch.dist
+- python314Packages.gremlinpython
+- python314Packages.gremlinpython.dist
+- python314Packages.radish-bdd
+- python314Packages.radish-bdd.dist
+- terraform-compliance
+- terraform-compliance.dist
