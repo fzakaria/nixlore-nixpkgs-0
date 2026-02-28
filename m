@@ -1,110 +1,162 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ark-pixel-font
-Date: Sat, 28 Feb 2026 17:00:26 +0000
-Message-ID: <495257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyturbojpeg: 2.0.0 -> 2.2.0
+Date: Sat, 28 Feb 2026 17:02:11 +0000
+Message-ID: <495244.c3977428707@nixpkgs.nixlore.dev>
+In-Reply-To: <495244@nixpkgs.nixlore.dev>
+References: <495244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495257
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495244#issuecomment-3977428707
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-```
-$ nix build nixpkgs#ark-pixel-font
-```
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/322995623
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/md89y3vh5jsgwjpkh5dq3dyyhkkdybkg-python3.12-character-encoding-utils-0.0.12.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/122m1141adi1j37yvdy5v51x8j6yijwy-python3.12-character-encoding-utils-0.0.12
-         /nix/store/1ackcd70rlpzkwc2v4r3q8s4mi6y6a2k-python3.12-character-encoding-utils-0.0.12-dist
-       Last 25 log lines:
-       > Using pythonImportsCheckPhase
-       > Sourcing python-namespaces-hook
-       > Sourcing python-catch-conflicts-hook.sh
-       > Sourcing pytest-check-hook
-       > Using pytestCheckPhase
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/zg9wcz1fhh9pknwv2syk260bzf5nlsa3-character_encoding_utils-0.0.12.tar.gz
-       > source root is character_encoding_utils-0.0.12
-       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "character_encoding_utils-0.0.12/src/character_encoding_utils/shiftjis.py"
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > Executing pypaBuildPhase
-       > Creating a wheel...
-       > pypa build flags: --no-isolation --outdir dist/ --wheel
-       > * Getting build dependencies for wheel...
-       >
-       > Traceback (most recent call last):
-       >   File "/nix/store/whq2p5xmj8p3qzcsjbmdw5xl2348c9v1-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py", line 402, in _call_hook
-       >     raise BackendUnavailable(
-       > pyproject_hooks._impl.BackendUnavailable: Cannot import 'uv_build'
-       >
-       > ERROR Backend 'uv_build' is not available.
-       For full logs, run:
-         nix log /nix/store/md89y3vh5jsgwjpkh5dq3dyyhkkdybkg-python3.12-character-encoding-utils-0.0.12.drv
-error: Cannot build '/nix/store/0hxsnyrjvppbg5s5ayhp56nyri5rr5sr-python3.12-ark-pixel-font-2025.08.24.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/qd4za762jlw6kiqicvyy57y6qvh49dwj-python3.12-ark-pixel-font-2025.08.24
-```
-
-### Additional context
-
-This is technically a build failure of a dependency, but I notice ark-pixel-font is referring to python 3.12 while character-encoding-utils is listed in the nixpkgs package search only for 3.13 and 3.14, so this is likely fixable by bumping ark-pixel-fonts to the latest upstream release and python 3.14?
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.3, NixOS, 26.05 (Yarara), 26.05.20260224.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/wb37bchc9qd53vd04yw0q2lbn5nicnwh-source`
-
-### Notify maintainers
-
-@h7x4
+Command: `nixpkgs-review pr 495244`
+Commit: `c7bccbac152f9692b5df8a3c379ff482bba64fc3`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 73 packages failed to build:
 
+- home-assistant-custom-components.dreo
+- home-assistant-custom-components.elegoo_printer
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.mitsubishi
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.mypyllant
+- home-assistant-custom-components.octopus_energy
+- home-assistant-custom-components.oref_alert
+- home-assistant-custom-components.pirate-weather
+- home-assistant-custom-components.powercalc
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.thewatchman
+- home-assistant-custom-components.yandex-station
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python314Packages.pyturbojpeg
+- python314Packages.pyturbojpeg.dist
+- tests.home-assistant-component-tests.abode
+- tests.home-assistant-component-tests.agent_dvr
+- tests.home-assistant-component-tests.automation
+- tests.home-assistant-component-tests.axis
+- tests.home-assistant-component-tests.canary
+- tests.home-assistant-component-tests.color_extractor
+- tests.home-assistant-component-tests.demo
+- tests.home-assistant-component-tests.dremel_3d_printer
+- tests.home-assistant-component-tests.emulated_kasa
+- tests.home-assistant-component-tests.esphome
+- tests.home-assistant-component-tests.foscam
+- tests.home-assistant-component-tests.freebox
+- tests.home-assistant-component-tests.google_generative_ai_conversation
+- tests.home-assistant-component-tests.group
+- tests.home-assistant-component-tests.homeassistant
+- tests.home-assistant-component-tests.homekit
+- tests.home-assistant-component-tests.homekit_controller
+- tests.home-assistant-component-tests.ifttt
+- tests.home-assistant-component-tests.image_processing
+- tests.home-assistant-component-tests.local_file
+- tests.home-assistant-component-tests.locative
+- tests.home-assistant-component-tests.loqed
+- tests.home-assistant-component-tests.mailgun
+- tests.home-assistant-component-tests.media_player
+- tests.home-assistant-component-tests.microsoft_face_identify
+- tests.home-assistant-component-tests.mjpeg
+- tests.home-assistant-component-tests.motioneye
+- tests.home-assistant-component-tests.mqtt
+- tests.home-assistant-component-tests.ollama
+- tests.home-assistant-component-tests.onedrive
+- tests.home-assistant-component-tests.open_router
+- tests.home-assistant-component-tests.openai_conversation
+- tests.home-assistant-component-tests.openalpr_cloud
+- tests.home-assistant-component-tests.overseerr
+- tests.home-assistant-component-tests.prosegur
+- tests.home-assistant-component-tests.rachio
+- tests.home-assistant-component-tests.script
+- tests.home-assistant-component-tests.sensor
+- tests.home-assistant-component-tests.sighthound
+- tests.home-assistant-component-tests.skybell
+- tests.home-assistant-component-tests.stream
+- tests.home-assistant-component-tests.switch
+- tests.home-assistant-component-tests.switch_as_x
+- tests.home-assistant-component-tests.synology_dsm
+- tests.home-assistant-component-tests.toon
+- tests.home-assistant-component-tests.tplink
+- tests.home-assistant-component-tests.twilio
+- tests.home-assistant-component-tests.uvc
+- tests.home-assistant-component-tests.watts
+- tests.home-assistant-component-tests.websocket_api
+- tests.home-assistant-component-tests.yale
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 57 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- home-assistant
+- home-assistant.dist
+- linphonePackages.liblinphone
+- linphonePackages.linphone-desktop
+- python313Packages.pyturbojpeg
+- python313Packages.pyturbojpeg.dist
+- tests.home-assistant-component-tests.ai_task
+- tests.home-assistant-component-tests.air_quality
+- tests.home-assistant-component-tests.alexa
+- tests.home-assistant-component-tests.android_ip_webcam
+- tests.home-assistant-component-tests.anthropic
+- tests.home-assistant-component-tests.august
+- tests.home-assistant-component-tests.blink
+- tests.home-assistant-component-tests.buienradar
+- tests.home-assistant-component-tests.camera
+- tests.home-assistant-component-tests.cast
+- tests.home-assistant-component-tests.cloud
+- tests.home-assistant-component-tests.default_config
+- tests.home-assistant-component-tests.dialogflow
+- tests.home-assistant-component-tests.doorbird
+- tests.home-assistant-component-tests.environment_canada
+- tests.home-assistant-component-tests.fully_kiosk
+- tests.home-assistant-component-tests.generic
+- tests.home-assistant-component-tests.geofency
+- tests.home-assistant-component-tests.go2rtc
+- tests.home-assistant-component-tests.google_assistant
+- tests.home-assistant-component-tests.gpslogger
+- tests.home-assistant-component-tests.hikvision
+- tests.home-assistant-component-tests.http
+- tests.home-assistant-component-tests.hyperion
+- tests.home-assistant-component-tests.logbook
+- tests.home-assistant-component-tests.microsoft_face
+- tests.home-assistant-component-tests.microsoft_face_detect
+- tests.home-assistant-component-tests.miele
+- tests.home-assistant-component-tests.mobile_app
+- tests.home-assistant-component-tests.nest
+- tests.home-assistant-component-tests.netatmo
+- tests.home-assistant-component-tests.octoprint
+- tests.home-assistant-component-tests.onvif
+- tests.home-assistant-component-tests.owntracks
+- tests.home-assistant-component-tests.plaato
+- tests.home-assistant-component-tests.prusalink
+- tests.home-assistant-component-tests.push
+- tests.home-assistant-component-tests.recovery_mode
+- tests.home-assistant-component-tests.reolink
+- tests.home-assistant-component-tests.ring
+- tests.home-assistant-component-tests.roku
+- tests.home-assistant-component-tests.sleep_as_android
+- tests.home-assistant-component-tests.tasmota
+- tests.home-assistant-component-tests.traccar
+- tests.home-assistant-component-tests.trafikverket_camera
+- tests.home-assistant-component-tests.tuya
+- tests.home-assistant-component-tests.unifiprotect
+- tests.home-assistant-component-tests.universal
+- tests.home-assistant-component-tests.vivotek
+- tests.home-assistant-component-tests.withings
+- tests.home-assistant-component-tests.yolink
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/495257
+WARNING: Some logs were not included in this report: there were too many.
