@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xf86-input-wacom: enable strictDeps, fix configured version, modernize
-Date: Sat, 28 Feb 2026 22:12:24 +0000
-Message-ID: <485588.merged.1772316744@nixpkgs.nixlore.dev>
-In-Reply-To: <485588@nixpkgs.nixlore.dev>
-References: <485588@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] boost 1.89 update build failures
+Date: Sat, 28 Feb 2026 23:37:04 +0000
+Message-ID: <485826.c3978621925@nixpkgs.nixlore.dev>
+In-Reply-To: <485826@nixpkgs.nixlore.dev>
+References: <485826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-3978621925
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 318c3b3f9d165bcf29788a1553fdea543152df79.
+I have a fix for `pkgsCross.x86_64-cygwin.boost189` in #495346.  I'd appreciate reviews.
