@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colorfuldarkglobal6-kde: Porting plasma theme
-Date: Sat, 28 Feb 2026 15:06:51 +0000
-Message-ID: <495221.c3977285135@nixpkgs.nixlore.dev>
-In-Reply-To: <495221@nixpkgs.nixlore.dev>
-References: <495221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] scx.full: 1.0.19 -> 1.0.20
+Date: Sat, 28 Feb 2026 15:08:57 +0000
+Message-ID: <495226.merged.1772291337@nixpkgs.nixlore.dev>
+In-Reply-To: <495226@nixpkgs.nixlore.dev>
+References: <495226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495221#issuecomment-3977285135
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495226
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't see this until now because I was reviewing on my phone, new packages should be in `pkgs/by-name`. (pkgs/by-name/co/colorfuldarkglobal6-kde/package.nix)
+Merged into release-25.11 as 27268503819725148cda0e64dae7d13caff82eb1.
