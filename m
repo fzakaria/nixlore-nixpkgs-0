@@ -1,17 +1,40 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.22 -> 1.12.23
-Date: Sat, 28 Feb 2026 02:29:37 +0000
-Message-ID: <494819.c3976154999@nixpkgs.nixlore.dev>
-In-Reply-To: <494819@nixpkgs.nixlore.dev>
-References: <494819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.devpi-{server,ldap,common,client}: fixes
+Date: Sat, 28 Feb 2026 02:38:09 +0000
+Message-ID: <494912.c3976167570@nixpkgs.nixlore.dev>
+In-Reply-To: <494912@nixpkgs.nixlore.dev>
+References: <494912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494819#issuecomment-3976154999
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494912#issuecomment-3976167570
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the only failed subtest is `wireguard`.
+## `nixpkgs-review` result
 
-The test has worked until 1.12.21 and has failed since 1.12.22.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494912`
+Commit: `2a726165cdb46ea89b20969db56ef17e5c98f2c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- devpi-client
+- devpi-client.dist
+- devpi-server (python313Packages.devpi-server)
+- devpi-server.dist (python313Packages.devpi-server.dist)
+- python313Packages.devpi-common
+- python313Packages.devpi-common.dist
+- python313Packages.devpi-ldap
+- python313Packages.devpi-ldap.dist
+- python314Packages.devpi-common
+- python314Packages.devpi-common.dist
+- python314Packages.devpi-ldap
+- python314Packages.devpi-ldap.dist
+- python314Packages.devpi-server
+- python314Packages.devpi-server.dist
