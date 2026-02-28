@@ -1,15 +1,30 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation needed for migrating Grafana secret key
-Date: Sat, 28 Feb 2026 21:19:48 +0000
-Message-ID: <495278.c3977885828@nixpkgs.nixlore.dev>
-In-Reply-To: <495278@nixpkgs.nixlore.dev>
-References: <495278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] quickemu: 4.9.7 -> 4.9.9
+Date: Sat, 28 Feb 2026 21:21:57 +0000
+Message-ID: <495308.c3977894053@nixpkgs.nixlore.dev>
+In-Reply-To: <495308@nixpkgs.nixlore.dev>
+References: <495308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495278#issuecomment-3977885828
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495308#issuecomment-3977894053
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for the response! But I still need the original encryption key to re-encrypt, right? And what happens if I deploy with a new key? Based on the docs it's not going to automatically re-encrypt, so do I need to do that before updating or afterwards, or does it not matter? I would assume Bad Things™ happen if I simply start up the service after changing the encryption key setting, without also re-encrypting the data. And I don't know how easy it is to recover from that. Other services I've dealt with will _ignore_ old encrypted data and act as if it doesn't even exist, which can make it really difficult to merge the old data with the new.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495308`
+Commit: `3a528f451f7ecf6453645a6f75d08973c3d50a9b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
