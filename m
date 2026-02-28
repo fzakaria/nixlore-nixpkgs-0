@@ -1,24 +1,24 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.2.74.477.g3be53afe -> 1.2.82.428.g0ac8be2b
-Date: Sat, 28 Feb 2026 21:45:17 +0000
-Message-ID: <494452.rc2867931353@nixpkgs.nixlore.dev>
-In-Reply-To: <494452.rc2867918018@nixpkgs.nixlore.dev>
-References: <494452@nixpkgs.nixlore.dev> <494452.rc2867918018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
+Date: Sat, 28 Feb 2026 22:03:44 +0000
+Message-ID: <494341.c3978071688@nixpkgs.nixlore.dev>
+In-Reply-To: <494341@nixpkgs.nixlore.dev>
+References: <494341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494452#discussion_r2867931353
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-3978071688
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
-> @@ -20,13 +20,13 @@ stdenv.mkDerivation {
->      # https://web.archive.org/web/*/https://download.scdn.co/Spotify.dmg
->      if stdenv.hostPlatform.isAarch64 then
->        (fetchurl {
-> -        url = "https://web.archive.org/web/20251212105149/https://download.scdn.co/SpotifyARM64.dmg";
-> -        hash = "sha256-/rrThZOpjzaHPX1raDe5X8PqtJeTI4GDS5sXSfthXTQ=";
-> +        url = "https://web.archive.org/save/https://download.scdn.co/SpotifyARM64.dmg";
+I got it to build successfully on darwin somehow. However, since I don't have a mac for testing, I cannot guarantee that the ouput actually works. Therefore, do test basic functionality before approving.
 
-Done by running the update script again.
+The key addition was adding `-c.mac.identity=null` to `electron-builder`, it seems to disable signing and is also what other packages here have done. See here as an example:
+https://github.com/NixOS/nixpkgs/blob/9ca27464f564332d23446fb6c130238ac5a2204c/pkgs/by-name/bl/blockbench/package.nix#L59-L63
+
+The rest was adapting everything to darwin which I copied from other similar packages. Again, I don't know whether any of it is correct so I would really appreciate it if someone could test functionality.
+
+Also to explain why it is only for x86_64-linux and aarch64-darwin, those two are what upstream does releases and provides electron sources for, therefore they are the only ones supported.
+
+Other than that, I'm open to any nitpicks before getting this merged. And I'll mention this once again, if using the appimage/dmg releases would be preffered, I do have the derivations ready for those as well. Since there should be no functionality differences now, it's just a matter of choice at this point.
