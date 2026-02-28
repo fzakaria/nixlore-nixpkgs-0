@@ -1,15 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fan2go: 0.12.0 -> 0.13.0
-Date: Sat, 28 Feb 2026 17:28:54 +0000
-Message-ID: <495235.merged.1772299734@nixpkgs.nixlore.dev>
-In-Reply-To: <495235@nixpkgs.nixlore.dev>
-References: <495235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.23.3 -> 0.23.6
+Date: Sat, 28 Feb 2026 17:29:49 +0000
+Message-ID: <495249.c3977464509@nixpkgs.nixlore.dev>
+In-Reply-To: <495249@nixpkgs.nixlore.dev>
+References: <495249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495235
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495249#issuecomment-3977464509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c43cc03877827314d77588d34101ae1feec054.
+@lonerOrz wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
