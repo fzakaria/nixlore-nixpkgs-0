@@ -1,13 +1,13 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scdl: 2.12.4 -> 3.0.4
-Date: Fri, 27 Feb 2026 00:56:32 +0000
-Message-ID: <476720.rc2861999835@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 23:39:41 +0000
+Message-ID: <476720.rc2868023171@nixpkgs.nixlore.dev>
 In-Reply-To: <476720.rc2861980428@nixpkgs.nixlore.dev>
 References: <476720@nixpkgs.nixlore.dev> <476720.rc2861980428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476720#discussion_r2861999835
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476720#discussion_r2868023171
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    dependencies = with python3Packages; [
 >      docopt-ng
 
-Worked without this but will follow upstream
+It may be an optional dependency and just fall back to urllib3 or something
