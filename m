@@ -1,48 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colima: 0.9.1 -> 0.10.1
-Date: Sat, 28 Feb 2026 21:12:32 +0000
-Message-ID: <495312.patch.f762fea72f9d@nixpkgs.nixlore.dev>
-In-Reply-To: <495312@nixpkgs.nixlore.dev>
-References: <495312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-pomodoro: init at 0.1.0
+Date: Sat, 28 Feb 2026 21:12:58 +0000
+Message-ID: <495307.r3870802029@nixpkgs.nixlore.dev>
+In-Reply-To: <495307@nixpkgs.nixlore.dev>
+References: <495307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495312/commits/f762fea72f9d603c17f03ea7f7a35989ad4cc25c
-X-GitHub-Login: tiferrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495307#pullrequestreview-3870802029
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3828505ee37d3920a6c7cf7ab7e5661cbd7f304f)
----
- pkgs/by-name/co/colima/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/co/colima/package.nix b/pkgs/by-name/co/colima/package.nix
-index 8a9f01c4955e..94a2c75ae286 100644
---- a/pkgs/by-name/co/colima/package.nix
-+++ b/pkgs/by-name/co/colima/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "colima";
--  version = "0.9.1";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "abiosoft";
-     repo = "colima";
-     tag = "v${version}";
--    hash = "sha256-oRhpABYyP4T6kfmvJ4llPXcXWrSbxU7uUfvXQhm2huc=";
-+    hash = "sha256-WYwHqMPHRF17j7EfZzxHAMV0JPGZKLfJCn0axpuh5sc=";
-     # We need the git revision
-     leaveDotGit = true;
-     postFetch = ''
-@@ -36,7 +36,7 @@ buildGoModule rec {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
- 
--  vendorHash = "sha256-ZwgzKCOEhgKK2LNRLjnWP6qHI4f6OGORvt3CREJf55I=";
-+  vendorHash = "sha256-UAnQZyZ4EcIZz55jXUjkJDjq3s0uLPBnwUPyNcBV6aE=";
- 
-   # disable flaky Test_extractZones
-   # https://hydra.nixos.org/build/212378003/log
+Introduces a new Nix package for the COSMIC pomodoro applet and adds the package maintainer to the maintainer registry.
+
+**Changes:**
+- Added `cosmic-ext-applet-pomodoro` Rust package definition (v0.1.0) under `pkgs/by-name`.
+- Added `bgub` to `maintainers/maintainer-list.nix`.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/co/cosmic-ext-applet-pomodoro/package.nix | Adds the new buildRustPackage-based derivation for the COSMIC pomodoro applet. |
+| maintainers/maintainer-list.nix | Registers `bgub` as a maintainer for package ownership/metadata. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
