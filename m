@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar-lyric: 0.14.3 -> 0.15.0
-Date: Sat, 28 Feb 2026 22:18:36 +0000
-Message-ID: <482997.merged.1772317116@nixpkgs.nixlore.dev>
-In-Reply-To: <482997@nixpkgs.nixlore.dev>
-References: <482997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: Use backtick in description to format the option
+Date: Sat, 28 Feb 2026 22:35:56 +0000
+Message-ID: <482752.rc2867976498@nixpkgs.nixlore.dev>
+In-Reply-To: <482752.patch.e635290bd96d@nixpkgs.nixlore.dev>
+References: <482752@nixpkgs.nixlore.dev> <482752.patch.e635290bd96d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482997
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482752#discussion_r2867976498
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c514ccd73ad5ac3cb76cbeac95dac8e6e6a606.
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -86,7 +86,7 @@ in
+>        type = types.bool;
+>        default = false;
+>        description = ''
+> -        **Deprecated**, please use hardware.nvidia-container-toolkit.enable instead.
+> +        **Deprecated**, please use `hardware.nvidia-container-toolkit.enable` instead.
+
+```suggestion
+        **Deprecated**, please use {option}`hardware.nvidia-container-toolkit.enable` instead.
+```
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#roles
