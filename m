@@ -1,39 +1,44 @@
-From: "Emily" <vcs@emily.moe>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-staging: use `release-supported-systems.json`
-Date: Sat, 28 Feb 2026 00:28:03 +0000
-Message-ID: <495040.patch.e4670639449a@nixpkgs.nixlore.dev>
-In-Reply-To: <495040@nixpkgs.nixlore.dev>
-References: <495040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpi-web: init at 5.0.1
+Date: Sat, 28 Feb 2026 00:29:01 +0000
+Message-ID: <495035.c3975856855@nixpkgs.nixlore.dev>
+In-Reply-To: <495035@nixpkgs.nixlore.dev>
+References: <495035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495040/commits/e4670639449aec5f310e3d4f645492526595969f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495035#issuecomment-3975856855
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For consistency with `release.nix`.
+## `nixpkgs-review` result
 
-(cherry picked from commit 1e7a16f3e50ae95c4267bf4a33ce43f500296a4d)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495035`
+Commit: `6733ac8b14e753864cdc44b340c9490e29653fcc`
+
 ---
- pkgs/top-level/release-staging.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/top-level/release-staging.nix b/pkgs/top-level/release-staging.nix
-index 3782c2c3d0c1..a789bb29e015 100644
---- a/pkgs/top-level/release-staging.nix
-+++ b/pkgs/top-level/release-staging.nix
-@@ -12,12 +12,7 @@
-     revision = "0000000000000000000000000000000000000000";
-   },
-   # The platform doubles for which we build Nixpkgs.
--  supportedSystems ? [
--    "x86_64-linux"
--    "x86_64-darwin"
--    "aarch64-linux"
--    "aarch64-darwin"
--  ],
-+  supportedSystems ? builtins.fromJSON (builtins.readFile ./release-supported-systems.json),
-   # Attributes passed to nixpkgs. Don't build packages marked as unfree.
-   nixpkgsArgs ? {
-     config = {
+  :white_check_mark: 18 packages built:
+
+- devpi-client
+- devpi-client.dist
+- devpi-server (python313Packages.devpi-server)
+- devpi-server.dist (python313Packages.devpi-server.dist)
+- python313Packages.devpi-common
+- python313Packages.devpi-common.dist
+- python313Packages.devpi-ldap
+- python313Packages.devpi-ldap.dist
+- python313Packages.devpi-web
+- python313Packages.devpi-web.dist
+- python314Packages.devpi-common
+- python314Packages.devpi-common.dist
+- python314Packages.devpi-ldap
+- python314Packages.devpi-ldap.dist
+- python314Packages.devpi-server
+- python314Packages.devpi-server.dist
+- python314Packages.devpi-web
+- python314Packages.devpi-web.dist
