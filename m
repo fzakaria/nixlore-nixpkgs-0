@@ -1,53 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torchaudio: remove unused ffmpeg dependency
-Date: Sat, 28 Feb 2026 23:43:23 +0000
-Message-ID: <495355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torchaudio: remove unused ffmpeg dependency
+Date: Sat, 28 Feb 2026 23:43:24 +0000
+Message-ID: <495355.patch.242a19f42ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <495355@nixpkgs.nixlore.dev>
+References: <495355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495355/commits/242a19f42ab635e5cc9784cbc5931a866109ddce
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-At some point between the 2.8.0 and 2.9.0 release of `torchaudio`, `ffmpeg` support was completely dropped:
-https://github.com/pytorch/audio/pull/4081
-
-This PR removes it from the closure.
-
-Thanks to @bengsparks for noticing this.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495355
-base-commit: e5a679a7f1586a99b2c0811bcea338b00cf461a3
+ .../development/python-modules/torchaudio/default.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index 4f5e02968940..0245755df3e6 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -10,7 +10,6 @@
+   ninja,
+ 
+   # buildInputs
+-  ffmpeg_6-full,
+   pybind11,
+   sox,
+   torch,
+@@ -99,15 +98,6 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+ 
+   env = {
+     TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" torch.cudaCapabilities}";
+-    # https://github.com/pytorch/audio/blob/v2.1.0/docs/source/build.linux.rst#optional-build-torchaudio-with-a-custom-built-ffmpeg
+-    FFMPEG_ROOT = symlinkJoin {
+-      name = "ffmpeg";
+-      paths = [
+-        ffmpeg_6-full.bin
+-        ffmpeg_6-full.dev
+-        ffmpeg_6-full.lib
+-      ];
+-    };
+     BUILD_SOX = 0;
+     BUILD_KALDI = 0;
+     BUILD_RNNT = 0;
+@@ -130,7 +120,6 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+   );
+ 
+   buildInputs = [
+-    ffmpeg_6-full
+     pybind11
+     sox
+     torch.cxxdev
