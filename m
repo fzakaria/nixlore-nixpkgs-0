@@ -1,15 +1,27 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy: 1.1.07 -> 1.1.10
-Date: Fri, 27 Feb 2026 10:44:46 +0000
-Message-ID: <474908.c3972155892@nixpkgs.nixlore.dev>
-In-Reply-To: <474908@nixpkgs.nixlore.dev>
-References: <474908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] mgccli: added
+Date: Sat, 28 Feb 2026 22:26:54 +0000
+Message-ID: <474912.rc2867969954@nixpkgs.nixlore.dev>
+In-Reply-To: <474912@nixpkgs.nixlore.dev>
+References: <474912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474908#issuecomment-3972155892
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474912#discussion_r2867969954
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to backport it to 25.11?
+> diff --git a/pkgs/by-name/mg/mgccli/package.nix b/pkgs/by-name/mg/mgccli/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mv $out/bin/cli $out/bin/mgc
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Interact with Magalu Cloud (MGC) services through the command line";
+> +    license = licenses.gpl3;
+
+only or Plus
