@@ -1,40 +1,24 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscad-unstable: 2021.01-unstable-2025-02-18 -> 2021.01-unstable-2026-02-25
-Date: Sat, 28 Feb 2026 14:56:52 +0000
-Message-ID: <495225.patch.ce96d63da3bd@nixpkgs.nixlore.dev>
-In-Reply-To: <495225@nixpkgs.nixlore.dev>
-References: <495225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] scx.full: 1.0.19 -> 1.0.20
+Date: Sat, 28 Feb 2026 14:57:56 +0000
+Message-ID: <495226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495225/commits/ce96d63da3bd8fce07beeb51b7b0d5457a9d75ab
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henner Zeller <h.zeller@acm.org>
----
- pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #487973.
 
-diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-index d4c8c74c9d20..269851c6005b 100644
---- a/pkgs/by-name/op/openscad-unstable/package.nix
-+++ b/pkgs/by-name/op/openscad-unstable/package.nix
-@@ -57,13 +57,13 @@ let
- in
- clangStdenv.mkDerivation rec {
-   pname = "openscad-unstable";
--  unstable_date = "2026-02-18";
-+  unstable_date = "2026-02-25";
-   version = "2021.01-unstable-${unstable_date}";
-   src = fetchFromGitHub {
-     owner = "openscad";
-     repo = "openscad";
--    rev = "231f4f8d5e3a0697825455cccbd2edb2fb9491cd";
--    hash = "sha256-YAKXU3z4ZBviGnt0LFgrS6yeEMm3REdkhyfJ4bZ4Vo8=";
-+    rev = "ae3a780de777bcb96d41631818551650bc79650d";
-+    hash = "sha256-jCiCB3tbM0dyIC2gvQarzwjfYI9mnREkMI+0R3EaGPM=";
-     fetchSubmodules = true; # Only really need sanitizers-cmake and MCAD and manifold
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495226
+base-commit: f2cc4bf11a6d6ddaeec55a93cb09aa4a410ec78d
