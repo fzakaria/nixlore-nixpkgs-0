@@ -1,55 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.radish-bdd: 0.18.3 -> 0.18.4
-Date: Sat, 28 Feb 2026 07:35:58 +0000
-Message-ID: <495119.patch.ee4c33a1eb50@nixpkgs.nixlore.dev>
-In-Reply-To: <495119@nixpkgs.nixlore.dev>
-References: <495119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.11 -> 0.9.12
+Date: Sat, 28 Feb 2026 07:36:00 +0000
+Message-ID: <495118.c3976600511@nixpkgs.nixlore.dev>
+In-Reply-To: <495118@nixpkgs.nixlore.dev>
+References: <495118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495119/commits/ee4c33a1eb503cea9aa36371b75086f61c1918f3
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495118#issuecomment-3976600511
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/radish-bdd/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/radish-bdd/default.nix b/pkgs/development/python-modules/radish-bdd/default.nix
-index 2941146bd0b7..34a55ef6fe49 100644
---- a/pkgs/development/python-modules/radish-bdd/default.nix
-+++ b/pkgs/development/python-modules/radish-bdd/default.nix
-@@ -8,7 +8,6 @@
-   humanize,
-   lxml,
-   parse-type,
--  pysingleton,
-   pytest-mock,
-   pytestCheckHook,
-   pyyaml,
-@@ -17,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "radish-bdd";
--  version = "0.18.3";
-+  version = "0.18.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "radish";
-     tag = "v${version}";
--    hash = "sha256-UjJz9ysejz5DBewMwoVof1+JU8tbGbBa3z1quuN1TWg=";
-+    hash = "sha256-pnZ/vqjMd1Q/wF1W6joYrIulZSXAzS2G3E5Ke5VSAQg=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -33,7 +32,6 @@ buildPythonPackage rec {
-     humanize
-     lxml
-     parse-type
--    pysingleton
-     pyyaml
-     tag-expressions
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495118`
+Commit: `a8ee881072c87328bfa02222d9b8df63c654bfee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-custom-components.mypyllant
+- python313Packages.mypyllant
+- python313Packages.mypyllant.dist
+- python314Packages.mypyllant
+- python314Packages.mypyllant.dist
