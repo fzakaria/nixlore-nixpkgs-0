@@ -1,29 +1,16 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/packages-info: pre-evaluate output paths
-Date: Sat, 28 Feb 2026 14:57:47 +0000
-Message-ID: <487944.rc2867543707@nixpkgs.nixlore.dev>
-In-Reply-To: <487944.patch.5ad5c714395c@nixpkgs.nixlore.dev>
-References: <487944@nixpkgs.nixlore.dev> <487944.patch.5ad5c714395c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.full: 1.0.19 -> 1.0.20
+Date: Sat, 28 Feb 2026 14:57:57 +0000
+Message-ID: <487973.c3977274597@nixpkgs.nixlore.dev>
+In-Reply-To: <487973@nixpkgs.nixlore.dev>
+References: <487973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487944#discussion_r2867543707
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487973#issuecomment-3977274597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/packages-info.nix b/pkgs/top-level/packages-info.nix
-> @@ -1,10 +1,29 @@
-> [...]
-> +        config = import ./packages-config.nix;
-> +      };
-> +    }) pkgsSystems
-> +  );
-> +
-> +  pkgs = pkgsByArch.${builtins.currentSystem};
-> +
->    inherit (pkgs) lib;
-
-Off-topic: a lot of this code could be simplified if we had access to a systemless instance of `lib` (i.e. `import ../lib` instead of `pkgs.lib`).
-
-E.g. the above code is re-implementing `lib.genAttrs` and `lib.optional`.
+Successfully created backport PR for `release-25.11`:
+- #495226
