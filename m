@@ -1,31 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.11 -> 0.9.12
-Date: Sat, 28 Feb 2026 16:07:03 +0000
-Message-ID: <495118.c3977357213@nixpkgs.nixlore.dev>
-In-Reply-To: <495118@nixpkgs.nixlore.dev>
-References: <495118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bumble: 0.0.223 -> 0.0.225
+Date: Sat, 28 Feb 2026 16:09:48 +0000
+Message-ID: <495247.r3870548139@nixpkgs.nixlore.dev>
+In-Reply-To: <495247@nixpkgs.nixlore.dev>
+References: <495247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495118#issuecomment-3977357213
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495247#pullrequestreview-3870548139
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495118`
-Commit: `7cb052a03243eb0357611031cd86f4f3fed28e13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-custom-components.mypyllant
-- python313Packages.mypyllant
-- python313Packages.mypyllant.dist
-- python314Packages.mypyllant
-- python314Packages.mypyllant.dist
+The PR's base branch is set to `master`, but this PR causes 1223 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
