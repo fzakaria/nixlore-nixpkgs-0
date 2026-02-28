@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poptracker: 0.33.0 -> 0.34.0
-Date: Sat, 28 Feb 2026 15:39:22 +0000
-Message-ID: <495237.patch.058e46f8582e@nixpkgs.nixlore.dev>
-In-Reply-To: <495237@nixpkgs.nixlore.dev>
-References: <495237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] objection: init at 1.12.3
+Date: Sat, 28 Feb 2026 15:44:34 +0000
+Message-ID: <495238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495237/commits/058e46f8582e6f55143e930e72813107e767411b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495238
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poptracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  ## Summary
+  - Add new package `objection` (`pkgs/by-name/ob/objection/package.nix`).
+  - Add maintainer entry `caverav` (`Camilo Vera Vidales`) in `maintainers/maintainer-list.nix`.
+  - Package source: PyPI `objection` version `1.12.3`.
+  - Upstream release notes: https://github.com/sensepost/objection/releases/tag/1.12.3
 
-diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-index c542b9f09a8a..bd9e24f9b560 100644
---- a/pkgs/by-name/po/poptracker/package.nix
-+++ b/pkgs/by-name/po/poptracker/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poptracker";
--  version = "0.33.0";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "black-sliver";
-     repo = "PopTracker";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3JcE963GSAUs82OF59Yf7PjQV0FHKsCYx+q3TWQsHpY=";
-+    hash = "sha256-4sdwW4P+5Y+JHy2dU55Fobedh0toXoU6pIWTN294GMc=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495238
+base-commit: f490651abaa28d4d25812dc4475ec88b99748016
