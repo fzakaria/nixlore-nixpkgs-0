@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-micro-benchmarks: init at 7.5.2
-Date: Sat, 28 Feb 2026 11:18:41 +0000
-Message-ID: <493715.c3977023792@nixpkgs.nixlore.dev>
-In-Reply-To: <493715@nixpkgs.nixlore.dev>
-References: <493715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hpcc: init at 1.5.0
+Date: Sat, 28 Feb 2026 11:18:42 +0000
+Message-ID: <493684.c3977023806@nixpkgs.nixlore.dev>
+In-Reply-To: <493684@nixpkgs.nixlore.dev>
+References: <493684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493715#issuecomment-3977023792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493684#issuecomment-3977023806
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
