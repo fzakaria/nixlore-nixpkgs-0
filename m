@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsv: remove perl deps; adopted
-Date: Sat, 28 Feb 2026 06:05:06 +0000
-Message-ID: <485539.r3870126399@nixpkgs.nixlore.dev>
-In-Reply-To: <485539@nixpkgs.nixlore.dev>
-References: <485539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedroid: set `-std=gnu17` to fix `gcc-15` build
+Date: Sat, 28 Feb 2026 09:14:06 +0000
+Message-ID: <485487.merged.1772270046@nixpkgs.nixlore.dev>
+In-Reply-To: <485487@nixpkgs.nixlore.dev>
+References: <485487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485539#pullrequestreview-3870126399
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485487
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as faca15ea7d33d9197f1cabf0492ec5bf8f1e0c47.
