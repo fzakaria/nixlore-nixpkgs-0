@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
-Date: Sun, 01 Mar 2026 03:48:10 +0000
-Message-ID: <485134.rc2868347682@nixpkgs.nixlore.dev>
-In-Reply-To: <485134.rc2761113472@nixpkgs.nixlore.dev>
-References: <485134@nixpkgs.nixlore.dev> <485134.rc2761113472@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 03:48:19 +0000
+Message-ID: <485134.rc2868348022@nixpkgs.nixlore.dev>
+In-Reply-To: <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
+References: <485134@nixpkgs.nixlore.dev> <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2868347682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2868348022
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/papra.nix b/nixos/modules/services/web-apps/papra.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.papra = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        ExecStartPre = "${lib.getExe pkgs.tsx} ${cfg.package}/lib/src/scripts/migrate-up.script.ts";
-> +        ExecStart = "${cfg.package}/bin/papra";
-> +        DynamicUser = true;
+> +  pnpm_10,
+> +  pnpmConfigHook,
+> +  stdenv,
+> +  lib,
+> +  vips,
+> +  pkg-config,
+> +  python3,
+> +  ...
 
-If you have many documents that will take more and more time. Generally we do not use DynamicUser when a program stores files.
+```suggestion
+```
