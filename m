@@ -1,48 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.dvc-gs: modernize
-Date: Sun, 01 Mar 2026 10:05:29 +0000
-Message-ID: <495478.patch.24a519a14554@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.dvc-s3: modernize
+Date: Sun, 01 Mar 2026 10:05:30 +0000
+Message-ID: <495478.patch.0a69265d0fb6@nixpkgs.nixlore.dev>
 In-Reply-To: <495478@nixpkgs.nixlore.dev>
 References: <495478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495478/commits/24a519a145543916f912d562db16a3dd49eb0ee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495478/commits/0a69265d0fb69a4db466744c4aadb16e84c5790c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Fix build
 ---
- pkgs/development/python-modules/dvc-gs/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/dvc-s3/default.nix         | 31 +++++++++----------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-gs/default.nix b/pkgs/development/python-modules/dvc-gs/default.nix
-index ce9895395f80..55c8866b39eb 100644
---- a/pkgs/development/python-modules/dvc-gs/default.nix
-+++ b/pkgs/development/python-modules/dvc-gs/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/dvc-s3/default.nix b/pkgs/development/python-modules/dvc-s3/default.nix
+index af81d9568130..fc47f162a15f 100644
+--- a/pkgs/development/python-modules/dvc-s3/default.nix
++++ b/pkgs/development/python-modules/dvc-s3/default.nix
+@@ -1,42 +1,40 @@
+ {
+   lib,
+-  aiobotocore,
+-  boto3,
++  botocore,
+   buildPythonPackage,
+   dvc-objects,
+   fetchPypi,
+   flatten-dict,
++  funcy,
+   s3fs,
    setuptools-scm,
++  setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "dvc-gs";
-   version = "3.0.2";
+   pname = "dvc-s3";
+   version = "3.3.0";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "dvc_gs";
+     pname = "dvc_s3";
 -    inherit version;
 +    inherit (finalAttrs) version;
-     hash = "sha256-c5aTwNglCjkHS6Fsfc51K7Wn/5NEQtYIH/z9ftkxO5o=";
+     hash = "sha256-8dcYpE3O5Rkb60bkSt9LsiiCy46czdjyZAB4q8VkV9Q=";
    };
  
-@@ -39,7 +39,8 @@ buildPythonPackage rec {
+   # Prevent circular dependency
+   pythonRemoveDeps = [ "dvc" ];
+ 
+-  # dvc-s3 uses boto3 directly, we add in propagatedBuildInputs
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "aiobotocore[boto3]" "aiobotocore"
+-  '';
+-
+-  build-system = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+-    aiobotocore
+-    boto3
++    botocore
+     dvc-objects
+     flatten-dict
++    funcy
+     s3fs
+   ];
+ 
+@@ -50,8 +48,9 @@ buildPythonPackage rec {
+ 
    meta = {
-     description = "gs plugin for dvc";
-     homepage = "https://pypi.org/project/dvc-gs/version";
--    changelog = "https://github.com/iterative/dvc-gs/releases/tag/${version}";
-+    changelog = "https://github.com/iterative/dvc-gs/releases/tag/${finalAttrs.version}";
+     description = "S3 plugin for dvc";
+-    homepage = "https://pypi.org/project/dvc-s3/${version}";
+-    changelog = "https://github.com/iterative/dvc-s3/releases/tag/${version}";
++    homepage = "https://pypi.org/project/dvc-s3";
++    changelog = "https://github.com/iterative/dvc-s3/releases/tag/${finalAttrs.version}";
      license = lib.licenses.asl20;
 +    maintainers = [ ];
    };
