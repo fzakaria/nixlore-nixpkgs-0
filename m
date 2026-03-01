@@ -1,15 +1,16 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arq: 7.35.1 -> 7.38.1
-Date: Sun, 01 Mar 2026 15:47:03 +0000
-Message-ID: <495009.merged.1772380023@nixpkgs.nixlore.dev>
-In-Reply-To: <495009@nixpkgs.nixlore.dev>
-References: <495009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: disable test that fails on Darwin
+Date: Sun, 01 Mar 2026 16:28:03 +0000
+Message-ID: <494591.c3980422149@nixpkgs.nixlore.dev>
+In-Reply-To: <494591@nixpkgs.nixlore.dev>
+References: <494591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495009
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494591#issuecomment-3980422149
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0424cf5f5a246a9354ddc354b141184f88842a4c.
+As the package is building fine I think that we should close this PR.
+If it comes back, we'll need to understand the underlying cause.
