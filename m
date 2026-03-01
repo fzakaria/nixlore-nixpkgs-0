@@ -1,31 +1,15 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/94] betterdiscord-installer: adopted by chillcicada
-Date: Sun, 01 Mar 2026 11:33:55 +0000
-Message-ID: <495495.patch.5a103d55d829@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/94] nixos/ergochat: Use Type=notify-reload (#495455)
+Date: Sun, 01 Mar 2026 11:33:56 +0000
+Message-ID: <495495.patch.40112d4bdf6c@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/5a103d55d829a084a78d2a0f7afae98d39ec7893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/40112d4bdf6c2063318d7967c2999a6702e3dea6
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betterdiscord-installer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/be/betterdiscord-installer/package.nix b/pkgs/by-name/be/betterdiscord-installer/package.nix
-index a46fcdc9f1eb..f982c22151b0 100644
---- a/pkgs/by-name/be/betterdiscord-installer/package.nix
-+++ b/pkgs/by-name/be/betterdiscord-installer/package.nix
-@@ -28,7 +28,7 @@ appimageTools.wrapType2 {
-     description = "Installer for BetterDiscord";
-     homepage = "https://betterdiscord.app";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ chillcicada ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "betterdiscord-installer";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+[nixlore: commit 40112d4bdf6c2063318d7967c2999a6702e3dea6 is a merge and has no patch of its own.]
