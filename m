@@ -1,46 +1,36 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cgal_5: 5.6.2 -> 5.6.3
-Date: Sun, 01 Mar 2026 10:02:56 +0000
-Message-ID: <495476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgal_5: 5.6.2 -> 5.6.3
+Date: Sun, 01 Mar 2026 10:02:57 +0000
+Message-ID: <495476.patch.1a9cf6dbb82e@nixpkgs.nixlore.dev>
+In-Reply-To: <495476@nixpkgs.nixlore.dev>
+References: <495476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495476/commits/1a9cf6dbb82e48ba4aaf4adb21a1154953640c90
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495476
-base-commit: 42bbf3e1e000963f4f3f37daa822c67c4d8856c4
+ pkgs/by-name/cg/cgal/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cg/cgal/5.nix b/pkgs/by-name/cg/cgal/5.nix
+index 345d123f5d01..9810a46160c6 100644
+--- a/pkgs/by-name/cg/cgal/5.nix
++++ b/pkgs/by-name/cg/cgal/5.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cgal";
+-  version = "5.6.2";
++  version = "5.6.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/CGAL/cgal/releases/download/v${finalAttrs.version}/CGAL-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-RY9g346PHy/a2TyPJOGqj0sJXMYaFPrIG5BoDXMGpC4=";
++    hash = "sha256-FcdDyzldGghVuQYlJfOuDNQEhkiaz+fOFFfDcQqzQRE=";
+   };
+ 
+   # note: optional component libCGAL_ImageIO would need zlib and opengl;
