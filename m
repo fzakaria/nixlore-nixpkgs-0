@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awakened-poe-trade: init at 3.27.106
-Date: Sun, 01 Mar 2026 18:03:40 +0000
-Message-ID: <485503.merged.1772388220@nixpkgs.nixlore.dev>
-In-Reply-To: <485503@nixpkgs.nixlore.dev>
-References: <485503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.7.6 -> 2.8.12
+Date: Sun, 01 Mar 2026 18:53:21 +0000
+Message-ID: <485074.r3873149460@nixpkgs.nixlore.dev>
+In-Reply-To: <485074@nixpkgs.nixlore.dev>
+References: <485074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485503
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485074#pullrequestreview-3873149460
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc2794b30762e818a43ff873aa9cef4a63957d40.
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
