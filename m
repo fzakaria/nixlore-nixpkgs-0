@@ -1,39 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ring-doorbell: 0.9.13 -> 0.9.14
-Date: Sun, 01 Mar 2026 09:07:26 +0000
-Message-ID: <495469.patch.881313dec22a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ring-doorbell: migrate to finalAttrs
+Date: Sun, 01 Mar 2026 09:07:27 +0000
+Message-ID: <495469.patch.27f870c36d02@nixpkgs.nixlore.dev>
 In-Reply-To: <495469@nixpkgs.nixlore.dev>
 References: <495469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495469/commits/881313dec22a548c70477aa15be92b63244499a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495469/commits/27f870c36d0244662abdc52a7c6cc1a96b66fc50
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tchellomello/python-ring-doorbell/blob/0.9.14/CHANGELOG.md
 ---
- pkgs/development/python-modules/ring-doorbell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ring-doorbell/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
-index 6f6895e10506..d89595d526d4 100644
+index d89595d526d4..8fb6f9a5741b 100644
 --- a/pkgs/development/python-modules/ring-doorbell/default.nix
 +++ b/pkgs/development/python-modules/ring-doorbell/default.nix
-@@ -23,13 +23,13 @@
+@@ -21,14 +21,14 @@
+   websockets,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "ring-doorbell";
--  version = "0.9.13";
-+  version = "0.9.14";
+   version = "0.9.14";
    pyproject = true;
  
    src = fetchPypi {
      pname = "ring_doorbell";
-     inherit version;
--    hash = "sha256-M8lHODHdWXLvrDbQMeEgGaQMYCXicHTQta+XjJxSQlM=";
-+    hash = "sha256-M99nwMuo0OziuJpNzuZgK69HtE+/wbOgheij1UwBaRc=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-M99nwMuo0OziuJpNzuZgK69HtE+/wbOgheij1UwBaRc=";
    };
  
-   patches = [
+@@ -75,9 +75,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to communicate with Ring Door Bell";
+     homepage = "https://github.com/tchellomello/python-ring-doorbell";
+-    changelog = "https://github.com/tchellomello/python-ring-doorbell/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/tchellomello/python-ring-doorbell/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.lgpl3Plus;
+     maintainers = with lib.maintainers; [ graham33 ];
+     mainProgram = "ring-doorbell";
+   };
+-}
++})
