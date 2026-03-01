@@ -1,27 +1,27 @@
-From: "DarkJaguar91" <DarkJaguar91@users.noreply.github.com>
+From: "jpteb" <jpteb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] polymath: init at 1.4.0.7
-Date: Sun, 01 Mar 2026 02:02:01 +0000
-Message-ID: <495100.rc2868186597@nixpkgs.nixlore.dev>
-In-Reply-To: <495100.rc2867816068@nixpkgs.nixlore.dev>
-References: <495100@nixpkgs.nixlore.dev> <495100.rc2867816068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-rpxy: init at 0.10.4
+Date: Sun, 01 Mar 2026 02:03:00 +0000
+Message-ID: <495387.c3978849593@nixpkgs.nixlore.dev>
+In-Reply-To: <495387@nixpkgs.nixlore.dev>
+References: <495387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495100#discussion_r2868186597
-X-GitHub-Login: DarkJaguar91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495387#issuecomment-3978849593
+X-GitHub-Login: jpteb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polymath/package.nix b/pkgs/by-name/po/polymath/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +            coreutils
-> +            gnugrep
-> +          ]
-> +        }
-> +
-> +    # Fix Paths in Desktop file
-> +    sed -i -e "s|Exec=.*|Exec=$out/bin/polymath|g" $out/share/applications/polymath.desktop
-> +    sed -i -e "s|Icon=.*|Icon=$out/share/pixmaps/polymath.png|g" $out/share/applications/polymath.desktop
+## `nixpkgs-review` result
 
-Moved the PNG from the DEB to the icons folder
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495387`
+Commit: `c757b1709a467a8661eb483bf666ad008e8a4f3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rust-rpxy
