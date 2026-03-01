@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: 11.6 -> 12.3
-Date: Sat, 28 Feb 2026 19:28:25 +0000
-Message-ID: <488907.merged.1772306905@nixpkgs.nixlore.dev>
-In-Reply-To: <488907@nixpkgs.nixlore.dev>
-References: <488907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpaper: enable tests
+Date: Sun, 01 Mar 2026 00:47:18 +0000
+Message-ID: <489012.c3978734915@nixpkgs.nixlore.dev>
+In-Reply-To: <489012@nixpkgs.nixlore.dev>
+References: <489012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488907
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489012#issuecomment-3978734915
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5412396d9afcba6ba567017c8639da84c2228b8b.
+> To my knowledge, `pytest` runs tests sequentially. Is it worth to get parallelization in there, for example with `pytest-xdist`? I'm by no means an expert here, just repeating quick google results :)
+
+If it works reliable, I would say yes.
