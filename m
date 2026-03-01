@@ -1,15 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bundlewrap: 4.24.0 -> 5.0.0
-Date: Sun, 01 Mar 2026 03:23:21 +0000
-Message-ID: <493734.closed.1772335401@nixpkgs.nixlore.dev>
-In-Reply-To: <493734@nixpkgs.nixlore.dev>
-References: <493734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/foot: add option xdg.serverAutostart, don't hardcode package
+Date: Sun, 01 Mar 2026 06:18:44 +0000
+Message-ID: <493708.c3979242570@nixpkgs.nixlore.dev>
+In-Reply-To: <493708@nixpkgs.nixlore.dev>
+References: <493708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493734
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493708#issuecomment-3979242570
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I thought this should be gated behind another option `defaultTerminal`.
