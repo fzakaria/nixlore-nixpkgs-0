@@ -1,50 +1,49 @@
-From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
+From: "umbrageodotus" <aestolfo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update Oracle GraalVM hashes and URLs to version 25.0.2
-Date: Sun, 01 Mar 2026 12:10:19 +0000
-Message-ID: <495505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update GraalVM hashes and URLs to version 25.0.2
+Date: Sun, 01 Mar 2026 12:10:20 +0000
+Message-ID: <495505.patch.8cbb422a979a@nixpkgs.nixlore.dev>
+In-Reply-To: <495505@nixpkgs.nixlore.dev>
+References: <495505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495505/commits/8cbb422a979ae93266705f9e7b18cb39bd5d1c27
 X-GitHub-Login: umbrageodotus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated Oracle GraalVM's hashes and URLs to 25.0.2.
-Darwin x64 specifically untouched as it's unsupported past the current version (not sure how to proceed).
-Changelog: https://docs.oracle.com/en/graalvm/jdk/25/docs/release-notes/#oracle-graalvm-2502
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495505
-base-commit: be3506b1876468f0b89f33df5a215c4e4faed732
+ .../compilers/graalvm/graalvm-oracle/hashes.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
+index 2a0202554eb6..4a1e7de5e3cc 100644
+--- a/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
++++ b/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
+@@ -6,20 +6,20 @@
+ {
+   "25" = {
+     "aarch64-linux" = {
+-      hash = "sha256-7dd1ZcdlcKbfXzjlPVRSQQLywbHPdO69n1Hn/Bn2Z80=";
+-      url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.1_linux-aarch64_bin.tar.gz";
++      hash = "sha256-4OGBBvodhijYuiH1SIZSEdfIYIo0I/eyXLKqTu+avxA=";
++      url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.2_linux-aarch64_bin.tar.gz";
+     };
+     "x86_64-linux" = {
+-      hash = "sha256-1KsCuhAp5jnwM3T9+RwkLh0NSQeYgOGvGTLqe3xDGDc=";
+-      url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.1_linux-x64_bin.tar.gz";
++      hash = "sha256-r1RbG8EuzSSlupXiNw2iFj6HxM8TmRpILVsXa/QWXBI=";
++      url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.2_linux-x64_bin.tar.gz";
+     };
+     "x86_64-darwin" = {
+       hash = "sha256-p2LKHZoWPjJ5C5KG869MFjaXKf8nmZ2NurYNe+Fs/y8=";
+       url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.1_macos-x64_bin.tar.gz";
+     };
+     "aarch64-darwin" = {
+-      hash = "sha256-Gd/UmtES5ubCve3FB8aFm/ISlPpMFk8b5nDUacZbeZM=";
+-      url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.1_macos-aarch64_bin.tar.gz";
++      hash = "sha256-SFhKpa4PTfCI1j2nv99BWFjqNAc4X7T1WbxNfhswAVE=";
++      url = "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.2_macos-aarch64_bin.tar.gz";
+     };
+   };
+   "17" = {
