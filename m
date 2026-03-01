@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: get supported systems from the target branch
-Date: Sun, 01 Mar 2026 21:22:42 +0000
-Message-ID: <493997.merged.1772400162@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 21:23:14 +0000
+Message-ID: <493997.c3981054979@nixpkgs.nixlore.dev>
 In-Reply-To: <493997@nixpkgs.nixlore.dev>
 References: <493997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493997
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493997#issuecomment-3981054979
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957de226611daff0e11c4b29b622aa07b667f159.
+Successfully created backport PR for `release-25.11`:
+- #495615
