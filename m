@@ -1,19 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/man-db: trigger mandb generation by multi-user.target
-Date: Sun, 01 Mar 2026 14:56:05 +0000
-Message-ID: <495430.r3872442463@nixpkgs.nixlore.dev>
-In-Reply-To: <495430@nixpkgs.nixlore.dev>
-References: <495430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: default temp directory to /tmp if too long
+Date: Sun, 01 Mar 2026 14:57:18 +0000
+Message-ID: <495501.c3980163521@nixpkgs.nixlore.dev>
+In-Reply-To: <495501@nixpkgs.nixlore.dev>
+References: <495501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495430#pullrequestreview-3872442463
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495501#issuecomment-3980163521
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM. Let's wait until the tests run in CI.
 
-LGTM, and the reasoning behind the change are also convincing. @gravndal's opinion would be nice though.
+I think we should lower it to ~30 or ~38. By only using `gettempdir()` we omit the path `nixos-rebuild.47i6dz8c` from the length, which would mean if we used 60, it should be 38 instead. If we imagine the case with the incredibly long FQDN, then it should be 30.
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+With a limit of 30, we should also be able to still use tmpdirs such as `/run/user/1000/tmp.X28g1DomJ5` (20 bytes).
+Could even be 35, just to give it some overhead :)
+
+What makes sense to you @thiagokokada ?
