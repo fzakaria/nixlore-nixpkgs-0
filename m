@@ -1,46 +1,47 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvscode-server: 1.106.3 -> 1.109.5
-Date: Sun, 01 Mar 2026 12:50:36 +0000
-Message-ID: <495513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvscode-server: 1.106.3 -> 1.109.5
+Date: Sun, 01 Mar 2026 12:50:37 +0000
+Message-ID: <495513.patch.fbcbcec64f20@nixpkgs.nixlore.dev>
+In-Reply-To: <495513@nixpkgs.nixlore.dev>
+References: <495513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495513/commits/fbcbcec64f206a0cecfa18365fc0cb43cd9181f4
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495513
-base-commit: 9146f69d90123be6f65c0e42f3ae862460318ac4
+ pkgs/by-name/op/openvscode-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openvscode-server/package.nix b/pkgs/by-name/op/openvscode-server/package.nix
+index 6a166a566048..55375fa981ab 100644
+--- a/pkgs/by-name/op/openvscode-server/package.nix
++++ b/pkgs/by-name/op/openvscode-server/package.nix
+@@ -39,13 +39,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openvscode-server";
+-  version = "1.106.3";
++  version = "1.109.5";
+ 
+   src = fetchFromGitHub {
+     owner = "gitpod-io";
+     repo = "openvscode-server";
+     rev = "openvscode-server-v${finalAttrs.version}";
+-    hash = "sha256-wcmk35oqJ6d5MR9YnqC/pR0pC03/vCFCd9KLRByQWqk=";
++    hash = "sha256-FWexstn6pmKPkMuoXOWr4+levM+3FK74q1HLu4kFWTc=";
+   };
+ 
+   ## fetchNpmDeps doesn't correctly process git dependencies
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+         inherit (finalAttrs) src nativeBuildInputs;
+         outputHashMode = "recursive";
+         outputHashAlgo = "sha256";
+-        outputHash = "sha256-FnlzXlhu72G9dUnezzc62qH2TG5mU9EJNe9akWtR6zg=";
++        outputHash = "sha256-DMjqFMdp7ocGdvMEmrKqB8RhF+BTN/9ybOKQAeuSG/o=";
+         env = {
+           FORCE_EMPTY_CACHE = true;
+           FORCE_GIT_DEPS = true;
