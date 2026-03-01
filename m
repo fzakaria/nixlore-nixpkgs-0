@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sing-box: wait until network is up
-Date: Sun, 01 Mar 2026 04:33:28 +0000
-Message-ID: <449541.closed.1772339608@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 04:33:34 +0000
+Message-ID: <449541.reopened.1772339614@nixpkgs.nixlore.dev>
 In-Reply-To: <449541@nixpkgs.nixlore.dev>
 References: <449541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
