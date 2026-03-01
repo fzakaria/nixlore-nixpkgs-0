@@ -1,15 +1,76 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flatapk: Flatpaks starting very slow
-Date: Sun, 01 Mar 2026 00:19:51 +0000
-Message-ID: <495362.c3978690491@nixpkgs.nixlore.dev>
-In-Reply-To: <495362@nixpkgs.nixlore.dev>
-References: <495362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.4.2 -> 1.4.4
+Date: Sun, 01 Mar 2026 00:20:37 +0000
+Message-ID: <495283.c3978691807@nixpkgs.nixlore.dev>
+In-Reply-To: <495283@nixpkgs.nixlore.dev>
+References: <495283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495362#issuecomment-3978690491
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495283#issuecomment-3978691807
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495283`
+Commit: `3a48975adaceb69089b5541ada894882483e322c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+- python314Packages.oelint-data
+- python314Packages.oelint-data.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+- python314Packages.oelint-data
+- python314Packages.oelint-data.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+- python314Packages.oelint-data
+- python314Packages.oelint-data.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+- python314Packages.oelint-data
+- python314Packages.oelint-data.dist
