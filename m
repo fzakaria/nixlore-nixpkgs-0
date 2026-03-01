@@ -1,63 +1,52 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/94] nixos-rebuild-ng: default temp directory to /tmp if too long
-Date: Sun, 01 Mar 2026 11:33:04 +0000
-Message-ID: <495495@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/94] freelens-bin: 1.8.0 -> 1.8.1
+Date: Sun, 01 Mar 2026 11:33:05 +0000
+Message-ID: <495495.patch.a6f982ca3113@nixpkgs.nixlore.dev>
+In-Reply-To: <495495@nixpkgs.nixlore.dev>
+References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/a6f982ca3113338e66fa8b783f09a7a70b380bf4
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If using nixos-rebuild-ng inside a shell on Linux, the temp directory will be very long, and cause `--target-host` commands to fail because SSH `ControlPath` gets too long.
-
-This removes that, as if any path is longer than 60 bytes, it will default to use `/tmp` instead.
-
-This also removes the argument to the package.nix, as it is no longer required.
-
-Ensure parity with the old nixos-rebuild command:
-https://github.com/NixOS/nixpkgs/blob/1267bb4920d0fc06ea916734c11b0bf004bbe17e/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L445-L450
-
-The error in question looks like this:
-```
-ControlPath too long ('/tmp/nix-shell-1kqklgwvzyb463sasqq66q1dg1/build-top-5akhvh2zwhki2f96cbcyh1wlj3/nixos-rebuild.47i6dz8c/ssh-gerd.fricloud.dk' >= 108 bytes)
-```
-I've tested this patch on my own setup, and it fixed my issue.
-
-Fixes #495484
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495495
-base-commit: 139f083eae1a046f1789c1719292632d998257c0
+ pkgs/by-name/fr/freelens-bin/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freelens-bin/package.nix b/pkgs/by-name/fr/freelens-bin/package.nix
+index ed52fbae4962..400660be9e83 100644
+--- a/pkgs/by-name/fr/freelens-bin/package.nix
++++ b/pkgs/by-name/fr/freelens-bin/package.nix
+@@ -16,24 +16,24 @@
+ let
+ 
+   pname = "freelens-bin";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   sources = {
+     x86_64-linux = {
+       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-amd64.AppImage";
+-      hash = "sha256-sgbsGUp/TKQZhPZgMpbIJy7n+BW0UGkp55jFHLO5T8s=";
++      hash = "sha256-Goe/eAmefL+4itHrGmQjBGVWalk559kGg/OgA1yKKdk=";
+     };
+     aarch64-linux = {
+       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-arm64.AppImage";
+-      hash = "sha256-8yAL+JxxjZ3XZOy+HCH5HfkZYr+84OoekTVcH3s6AsU=";
++      hash = "sha256-Mcvjiv7tQU56uaVvtoK5mn6jpQsRnP1F2UeG8OHhywQ=";
+     };
+     x86_64-darwin = {
+       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-macos-amd64.dmg";
+-      hash = "sha256-1htSmQ+p7LMziwroG4aVY7HV1ZoLZ1YBDw2EHI4bh+k=";
++      hash = "sha256-4b4xzr4shEBYhqQ+NZaew4ZSq3J5den5KPJ7X8UpTJ8=";
+     };
+     aarch64-darwin = {
+       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-macos-arm64.dmg";
+-      hash = "sha256-JFhzIhqdvcY3ssbKBoKyEcnX65C9OyVfTnGuuZJDAuw=";
++      hash = "sha256-jCR/ypqGTp8swi1b9hgm4iWjGoKA2pW0mqxF8QJzYVk=";
+     };
+   };
+ 
