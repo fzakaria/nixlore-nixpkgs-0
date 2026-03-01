@@ -1,56 +1,78 @@
-From: "sauricat" <sauricat@users.noreply.github.com>
+From: "sauricat" <linshu1729@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pebl: init at 2.3.0
-Date: Sun, 01 Mar 2026 02:25:45 +0000
-Message-ID: <495398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pebl: init at 2.3.0
+Date: Sun, 01 Mar 2026 02:25:46 +0000
+Message-ID: <495398.patch.51bcbae0bfc3@nixpkgs.nixlore.dev>
+In-Reply-To: <495398@nixpkgs.nixlore.dev>
+References: <495398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495398/commits/51bcbae0bfc3813ba61b01c54107de3d6d0eabc3
 X-GitHub-Login: sauricat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[PEBL](https://pebl.sourceforge.net/), or "Psychology Experiment Building Language" in its full form, is a free programming language and execution environment designed specifically for creating psychology experiments. It provides both AppImage and build-from-[source](https://github.com/stmueller/pebl), the latter of which I packaged in this submission, more suitable for our distro.
-
-I don't know why the author chose to invent a DSL to write psychology tests, and it's pretty glitchy. However, concerning its niche, irreplaceable significance in conducting psychological tests, I still would like to submit it as a new package for NixOS, and act as its maintainer.
-
-Run after build/shell:
-```bash
-pebl2 $(dirname $(which pebl2))/../pebl2/battery/affectgrid/affectgrid.pbl
-```
-This sample demonstrates its capability of launching specific `pbl` scripts. Only the basic function of this binary.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495398
-base-commit: c41b02578316fac7dadfa99740c465a13214c02b
+ pkgs/by-name/pe/pebl/package.nix | 53 ++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/pe/pebl/package.nix
+
+diff --git a/pkgs/by-name/pe/pebl/package.nix b/pkgs/by-name/pe/pebl/package.nix
+new file mode 100644
+index 000000000000..1078c8b429d8
+--- /dev/null
++++ b/pkgs/by-name/pe/pebl/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  clangStdenv,
++  fetchFromGitHub,
++  SDL2,
++  SDL2_ttf,
++  SDL2_image,
++  SDL2_mixer,
++  SDL2_net,
++  SDL2_gfx,
++  curl,
++  libpng,
++}:
++
++clangStdenv.mkDerivation rec {
++  pname = "pebl";
++  version = "2.3.0";
++  src = fetchFromGitHub {
++    owner = "stmueller";
++    repo = pname;
++    rev = version;
++    hash = "sha256-5BJUY4HHcWSzkPEuZRY9eguLJT5OTVMMqzzcnB9XSts=";
++  };
++  buildInputs = [
++    SDL2
++    SDL2_ttf
++    SDL2_image
++    SDL2_mixer
++    SDL2_net
++    SDL2_gfx
++    curl
++    libpng
++  ];
++  env.NIX_CFLAGS_COMPILE = ''
++    -I${SDL2.dev}/include/SDL2
++    -I${SDL2_ttf}/include/SDL2
++    -I${SDL2_image}/include/SDL2
++    -I${SDL2_mixer.dev}/include/SDL2
++    -I${SDL2_net.dev}/include/SDL2
++    -I${SDL2_gfx.dev}/include/SDL2
++    -I${curl.dev}/include
++  '';
++
++  installFlags = [ "PREFIX=${placeholder "out"}/" ];
++
++  meta = {
++    description = "Psychology Experiment Building Language";
++    license = lib.licenses.gpl2;
++    mainProgram = "pebl2";
++    maintainers = with lib.maintainers; [ sauricat ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
