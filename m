@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picoclaw: init at 0.2.0
-Date: Sun, 01 Mar 2026 21:07:20 +0000
-Message-ID: <492249.c3981028509@nixpkgs.nixlore.dev>
-In-Reply-To: <492249@nixpkgs.nixlore.dev>
-References: <492249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: init at 0.6.2
+Date: Sun, 01 Mar 2026 21:12:48 +0000
+Message-ID: <492111.closed.1772399568@nixpkgs.nixlore.dev>
+In-Reply-To: <492111@nixpkgs.nixlore.dev>
+References: <492111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492249#issuecomment-3981028509
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492111
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's almost good. There must be 3 commits in this PR. 
-
-We don't usually mix commits for a NixOS module and a package. So I will ask you to create a specific commit for adding the NixOS module.
+Closed without merging.
