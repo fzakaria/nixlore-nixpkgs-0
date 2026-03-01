@@ -1,15 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cms: 5.0.5 -> 5.0.6
-Date: Sun, 01 Mar 2026 10:09:35 +0000
-Message-ID: <495449.merged.1772359775@nixpkgs.nixlore.dev>
-In-Reply-To: <495449@nixpkgs.nixlore.dev>
-References: <495449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] php: refactor top-level definitions
+Date: Sun, 01 Mar 2026 10:09:51 +0000
+Message-ID: <495480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495449
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d9b7e7c067c4c7037e531ddcf52aaa2746f0fa5.
+Bot-based backport to `release-25.11`, triggered by a label in #483987.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495480
+base-commit: 19aaad3727d1de84f388549f85c07d18ae53e814
