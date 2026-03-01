@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libpointmatcher, rtabmap: fix boost 1.89 compatibility
-Date: Sun, 01 Mar 2026 20:09:07 +0000
-Message-ID: <495485.merged.1772395747@nixpkgs.nixlore.dev>
-In-Reply-To: <495485@nixpkgs.nixlore.dev>
-References: <495485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory-hydra: init at 25.4.0
+Date: Sun, 01 Mar 2026 20:14:23 +0000
+Message-ID: <495436.rc2869749578@nixpkgs.nixlore.dev>
+In-Reply-To: <495436.rc2869645904@nixpkgs.nixlore.dev>
+References: <495436@nixpkgs.nixlore.dev> <495436.rc2869645904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495485
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495436#discussion_r2869749578
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb6c18ccd3e6a889afa7754ebe53776468ae5a19.
+> diff --git a/pkgs/by-name/or/ory-hydra/package.nix b/pkgs/by-name/or/ory-hydra/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/ory/hydra/v2/driver/config.Version=v${finalAttrs.version}"
+> +    "-X github.com/ory/hydra/v2/driver/config.Commit=${finalAttrs.src.rev}"
+> +  ];
+
+implemented. thanks, good to know.
