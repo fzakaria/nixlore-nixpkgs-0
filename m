@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/94] python3Packages.pytest-spec: 5.2.0 -> 6.0.0
-Date: Sun, 01 Mar 2026 11:33:25 +0000
-Message-ID: <495495.patch.8974e280dc7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/94] openscad-unstable: 2021.01-unstable-2025-02-18 -> 2021.01-unstable-2026-02-25
+Date: Sun, 01 Mar 2026 11:33:26 +0000
+Message-ID: <495495.patch.ce96d63da3bd@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/8974e280dc7dbc6933a48254d26887ad68803eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/ce96d63da3bd8fce07beeb51b7b0d5457a9d75ab
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Henner Zeller <h.zeller@acm.org>
 ---
- pkgs/development/python-modules/pytest-spec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-spec/default.nix b/pkgs/development/python-modules/pytest-spec/default.nix
-index 6167d0d40974..42d469b2cd89 100644
---- a/pkgs/development/python-modules/pytest-spec/default.nix
-+++ b/pkgs/development/python-modules/pytest-spec/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytest-spec";
--  version = "5.2.0";
-+  version = "6.0.0";
-   pyproject = true;
- 
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index d4c8c74c9d20..269851c6005b 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -57,13 +57,13 @@ let
+ in
+ clangStdenv.mkDerivation rec {
+   pname = "openscad-unstable";
+-  unstable_date = "2026-02-18";
++  unstable_date = "2026-02-25";
+   version = "2021.01-unstable-${unstable_date}";
    src = fetchFromGitHub {
-     owner = "pchomik";
-     repo = "pytest-spec";
-     tag = finalAttrs.version;
--    hash = "sha256-nKBzQrosgTKHoID43u6G31fphsDyCVZhsNQuYIHiLfA=";
-+    hash = "sha256-2DXC02FSiGzsavdkoDFlxKdYaYpPAy3VbEG4YZSO5c8=";
+     owner = "openscad";
+     repo = "openscad";
+-    rev = "231f4f8d5e3a0697825455cccbd2edb2fb9491cd";
+-    hash = "sha256-YAKXU3z4ZBviGnt0LFgrS6yeEMm3REdkhyfJ4bZ4Vo8=";
++    rev = "ae3a780de777bcb96d41631818551650bc79650d";
++    hash = "sha256-jCiCB3tbM0dyIC2gvQarzwjfYI9mnREkMI+0R3EaGPM=";
+     fetchSubmodules = true; # Only really need sanitizers-cmake and MCAD and manifold
    };
  
-   build-system = [
