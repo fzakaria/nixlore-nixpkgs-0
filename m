@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-squashfs: 1.11 -> 1.12
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.9.0 -> 1.10.1
 Date: Sun, 01 Mar 2026 08:44:32 +0000
-Message-ID: <495165.merged.1772354672@nixpkgs.nixlore.dev>
-In-Reply-To: <495165@nixpkgs.nixlore.dev>
-References: <495165@nixpkgs.nixlore.dev>
+Message-ID: <495180.merged.1772354672@nixpkgs.nixlore.dev>
+In-Reply-To: <495180@nixpkgs.nixlore.dev>
+References: <495180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495180
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35c08baa8837155835891624ec3a711d560aa972.
+Merged into master as f09914584a7d950060e1c2f46b0f8e34ec69529d.
