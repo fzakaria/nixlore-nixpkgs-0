@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/packages-info: pre-evaluate output paths
-Date: Sat, 28 Feb 2026 15:12:58 +0000
-Message-ID: <487944.r3870478368@nixpkgs.nixlore.dev>
-In-Reply-To: <487944@nixpkgs.nixlore.dev>
-References: <487944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.distributed: 2026.1.1 -> 2026.1.2
+Date: Sun, 01 Mar 2026 03:26:58 +0000
+Message-ID: <487658.c3978975616@nixpkgs.nixlore.dev>
+In-Reply-To: <487658@nixpkgs.nixlore.dev>
+References: <487658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487944#pullrequestreview-3870478368
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487658#issuecomment-3978975616
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't yet have a strong opinion on whether this justifies the performance cost, but I've given the impl a quick once-over:
+Implemented in https://github.com/NixOS/nixpkgs/commit/8afc59defa10ddc0e56b47658c91e2b7b161131b.
