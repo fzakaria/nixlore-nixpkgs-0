@@ -1,15 +1,21 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spectacle: copy does not work in selection mode
-Date: Sun, 01 Mar 2026 11:49:47 +0000
-Message-ID: <458748.c3979814746@nixpkgs.nixlore.dev>
-In-Reply-To: <458748@nixpkgs.nixlore.dev>
-References: <458748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
+Date: Sun, 01 Mar 2026 15:14:08 +0000
+Message-ID: <458819.rc2869229773@nixpkgs.nixlore.dev>
+In-Reply-To: <458819.patch.3af88017de31@nixpkgs.nixlore.dev>
+References: <458819@nixpkgs.nixlore.dev> <458819.patch.3af88017de31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458748#issuecomment-3979814746
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#discussion_r2869229773
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be fixes in plasma 6.6
+> diff --git a/pkgs/by-name/ud/udpipe1/package.nix b/pkgs/by-name/ud/udpipe1/package.nix
+
+sorry forgot to include finalAttrs here
+
+```suggestion
+  sourceRoot = "${finalAttrs.src.name}/src";
+```
