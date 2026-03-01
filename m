@@ -1,33 +1,40 @@
 From: "Nathan Gill" <nathan.j.gill@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.qutip: drop removed `setup.cfg` from postPatch
-Date: Sun, 01 Mar 2026 19:32:08 +0000
-Message-ID: <495590.patch.41f2fbf1986e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.qutip: 5.2.2 -> 5.2.3
+Date: Sun, 01 Mar 2026 19:32:09 +0000
+Message-ID: <495590.patch.2ec12f7d7bef@nixpkgs.nixlore.dev>
 In-Reply-To: <495590@nixpkgs.nixlore.dev>
 References: <495590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495590/commits/41f2fbf1986e38ba3131b245d3d993cdc3b43ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495590/commits/2ec12f7d7befad5fe6247afabe24a6a559939a2c
 X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- remove `setup.cfg` from `substituteInPlace` invocation, this file
-    was removed in v5.2.2
+- Bump `qutip` from 5.2.2 to 5.2.3
 ---
- pkgs/development/python-modules/qutip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/qutip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
-index 4014c1310060..145a7410d8f3 100644
+index 145a7410d8f3..c2c8a02600ba 100644
 --- a/pkgs/development/python-modules/qutip/default.nix
 +++ b/pkgs/development/python-modules/qutip/default.nix
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   postPatch =
-     # build-time constraint, used to ensure forward and backward compat
-     ''
--      substituteInPlace pyproject.toml setup.cfg \
-+      substituteInPlace pyproject.toml \
-         --replace-fail "numpy>=2.0.0" "numpy"
-     '';
+@@ -28,14 +28,14 @@
  
+ buildPythonPackage rec {
+   pname = "qutip";
+-  version = "5.2.2";
++  version = "5.2.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "qutip";
+     repo = "qutip";
+     tag = "v${version}";
+-    hash = "sha256-Av6OVw3dwZUA13W+5kJ2EwGzIMhNn9lZwEsk5EKTbyk=";
++    hash = "sha256-y3yQf6rCjK0342WnUBieBmCLOWXjBAkxPe+G7TzZKio=";
+   };
+ 
+   postPatch =
