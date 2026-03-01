@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optuna: 4.5.0 -> 4.7.0
-Date: Wed, 25 Feb 2026 03:19:35 +0000
-Message-ID: <461830.closed.1771989575@nixpkgs.nixlore.dev>
-In-Reply-To: <461830@nixpkgs.nixlore.dev>
-References: <461830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nim: huge refactor of versioning
+Date: Sun, 01 Mar 2026 10:41:47 +0000
+Message-ID: <461756.c3979724228@nixpkgs.nixlore.dev>
+In-Reply-To: <461756@nixpkgs.nixlore.dev>
+References: <461756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461830
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461756#issuecomment-3979724228
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am going to add this to the 26.05 issue as the aim should be, nim 1 and nim 2.0 versions to be deprecated by 26.05.
