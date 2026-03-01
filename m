@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.bson: 26.1100.0 -> 26.1130.0
-Date: Sun, 01 Mar 2026 20:07:42 +0000
-Message-ID: <495530.c3980931735@nixpkgs.nixlore.dev>
-In-Reply-To: <495530@nixpkgs.nixlore.dev>
-References: <495530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libpointmatcher, rtabmap: fix boost 1.89 compatibility
+Date: Sun, 01 Mar 2026 20:09:07 +0000
+Message-ID: <495485.merged.1772395747@nixpkgs.nixlore.dev>
+In-Reply-To: <495485@nixpkgs.nixlore.dev>
+References: <495485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495530#issuecomment-3980931735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495485
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philocalyst wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :x: philocalyst is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: philocalyst is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as eb6c18ccd3e6a889afa7754ebe53776468ae5a19.
