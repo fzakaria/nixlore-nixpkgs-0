@@ -1,18 +1,19 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "sandangel" <sandangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.20.8 -> 0.21.0
-Date: Tue, 24 Feb 2026 11:47:46 +0000
-Message-ID: <475256.c3951169715@nixpkgs.nixlore.dev>
-In-Reply-To: <475256@nixpkgs.nixlore.dev>
-References: <475256@nixpkgs.nixlore.dev>
+Subject: Re: Some packages may fail to compile with GCC 15
+Date: Sun, 01 Mar 2026 02:38:18 +0000
+Message-ID: <475479.c3978905633@nixpkgs.nixlore.dev>
+In-Reply-To: <475479@nixpkgs.nixlore.dev>
+References: <475479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475256#issuecomment-3951169715
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475479#issuecomment-3978905633
+X-GitHub-Login: sandangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/482364
+Hi, I have another package failing: 
 
-
-I think this broke the package (missing base58 error) `python3.13-mautrix> E   ModuleNotFoundError: No module named 'base58'`
+```sh
+Cannot build '/nix/store/qnp9j8d0zniqsz9ia7zyxspj6c3qznrz-undmg-1.1.0-unstable-2024-08-02.drv'
+```
