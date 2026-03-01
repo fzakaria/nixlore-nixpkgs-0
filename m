@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "manfredmacx" <manfredmacx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] picoclaw: init at 0.2.0
-Date: Sun, 01 Mar 2026 18:39:28 +0000
-Message-ID: <492249.c3980733844@nixpkgs.nixlore.dev>
-In-Reply-To: <492249@nixpkgs.nixlore.dev>
-References: <492249@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 20:01:22 +0000
+Message-ID: <492249.rc2869736035@nixpkgs.nixlore.dev>
+In-Reply-To: <492249.rc2868376799@nixpkgs.nixlore.dev>
+References: <492249@nixpkgs.nixlore.dev> <492249.rc2868376799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492249#issuecomment-3980733844
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492249#discussion_r2869736035
+X-GitHub-Login: manfredmacx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@manfredmacx Do you plan to update this PR ?
+> diff --git a/pkgs/by-name/pi/picoclaw/package.nix b/pkgs/by-name/pi/picoclaw/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "picoclaw";
+> +  version = "0.1.2";
+
+There have been some config changes I'll need to catch up with and test
