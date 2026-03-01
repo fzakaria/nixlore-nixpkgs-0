@@ -1,15 +1,17 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: navidrome
-Date: Sat, 28 Feb 2026 08:16:55 +0000
-Message-ID: <481611.c3976650348@nixpkgs.nixlore.dev>
-In-Reply-To: <481611@nixpkgs.nixlore.dev>
-References: <481611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockmate: init at 0.1.0
+Date: Sun, 01 Mar 2026 02:37:02 +0000
+Message-ID: <481931.r3871142226@nixpkgs.nixlore.dev>
+In-Reply-To: <481931@nixpkgs.nixlore.dev>
+References: <481931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481611#issuecomment-3976650348
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481931#pullrequestreview-3871142226
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why there was a major version update at all in the stable branch?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
