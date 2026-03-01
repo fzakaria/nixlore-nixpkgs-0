@@ -1,49 +1,42 @@
-From: "ethernet-gravy" <ethernet-gravy@users.noreply.github.com>
+From: "Nakul S." <nakulsodhi@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stasis: 0.9.0 -> 1.0.0
-Date: Sun, 01 Mar 2026 18:00:05 +0000
-Message-ID: <495564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stasis: 0.9.0 -> 1.0.0
+Date: Sun, 01 Mar 2026 18:00:06 +0000
+Message-ID: <495564.patch.4aff1c5b7074@nixpkgs.nixlore.dev>
+In-Reply-To: <495564@nixpkgs.nixlore.dev>
+References: <495564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495564/commits/4aff1c5b7074f6a79b0f15b4038a99862e7a65a2
 X-GitHub-Login: ethernet-gravy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump. Changelog: https://github.com/saltnpepper97/stasis/releases/tag/v1.0.0.
-Fixes: #495527
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495564
-base-commit: 9aa0ca4fabd08fc6ace82a54d50903f687b42c65
+ pkgs/by-name/st/stasis/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stasis/package.nix b/pkgs/by-name/st/stasis/package.nix
+index 97815d6a4791..f64903294899 100644
+--- a/pkgs/by-name/st/stasis/package.nix
++++ b/pkgs/by-name/st/stasis/package.nix
+@@ -14,16 +14,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stasis";
+-  version = "0.9.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "saltnpepper97";
+     repo = "stasis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ILv0TY1x7DdZw+AqTSs1+TW8bdxlCIN0/tiLsAuIpXc=";
++    hash = "sha256-Rq3JnZAYzysIPdcVVM/ctKBARPGxKzzae2owVwqNPt8=";
+   };
+ 
+-  cargoHash = "sha256-reu0SJt5gQ/+XOx508PXzg9VL1+iBFwvUiyJyQC+oR0=";
++  cargoHash = "sha256-wAuiD66MFoQoAxsDL2bGV1GIUn7mw2TVespuD1gJcuQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
