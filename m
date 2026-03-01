@@ -1,15 +1,14 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3.pkgs.autodocsumm: mark as broken (conditionally)
+Subject: [PATCH 0/1] nixos-rebuild-ng: preserve local environment in nix.copy_closure
 Date: Sun, 01 Mar 2026 20:56:18 +0000
-Message-ID: <495609@nixpkgs.nixlore.dev>
+Message-ID: <495610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495609
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495610
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
 
 ## Things done
 
@@ -43,5 +42,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495609
-base-commit: 6811cf7e3d50391a089f64635d0dd22887c87150
+GitHub: https://github.com/NixOS/nixpkgs/pull/495610
+base-commit: f04f0e2b58d5e170b48228c91de754b17473488b
