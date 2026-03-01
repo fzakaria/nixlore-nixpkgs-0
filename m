@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llguidance: 1.5.1 -> 1.6.1
-Date: Sun, 01 Mar 2026 21:12:34 +0000
-Message-ID: <495614.patch.921edc14d007@nixpkgs.nixlore.dev>
-In-Reply-To: <495614@nixpkgs.nixlore.dev>
-References: <495614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.euporie: 2.10.3 -> 2.10.4
+Date: Sun, 01 Mar 2026 21:16:27 +0000
+Message-ID: <495559.merged.1772399787@nixpkgs.nixlore.dev>
+In-Reply-To: <495559@nixpkgs.nixlore.dev>
+References: <495559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495614/commits/921edc14d007420b61cf20aae77a1eae9d6ed1a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495559
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llguidance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llguidance/default.nix b/pkgs/development/python-modules/llguidance/default.nix
-index 1d5b7b4323cd..f8d4dcec89d4 100644
---- a/pkgs/development/python-modules/llguidance/default.nix
-+++ b/pkgs/development/python-modules/llguidance/default.nix
-@@ -23,19 +23,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llguidance";
--  version = "1.5.1";
-+  version = "1.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "guidance-ai";
-     repo = "llguidance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z6idcnLyrjTo6p/Vk7yjk8q0XYn5tCJz4GsNrWb0UYk=";
-+    hash = "sha256-jbNKNygJ0T1YWxQQ25gowqx7u2cIJDNToLTmvuJyAzU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-R8gX53RWrbo295/wXTZOWBpwSvyR5OqCWZhEf/E6LlE=";
-+    hash = "sha256-mKQC3DXoCD/478EHj0bTMBXvcKYEbgzUd0cuwmJbHJA=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 85c6e3f86cf75d24b1336d99352dca48272aeea8.
