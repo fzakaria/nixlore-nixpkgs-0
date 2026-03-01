@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible: 13.3.0 -> 13.5.0
-Date: Sun, 01 Mar 2026 07:44:31 +0000
-Message-ID: <495456.patch.d0e117df9af5@nixpkgs.nixlore.dev>
-In-Reply-To: <495456@nixpkgs.nixlore.dev>
-References: <495456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2026.02.16.00 -> 2026.02.23.00
+Date: Sun, 01 Mar 2026 07:45:13 +0000
+Message-ID: <495132.c3979431880@nixpkgs.nixlore.dev>
+In-Reply-To: <495132@nixpkgs.nixlore.dev>
+References: <495132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495456/commits/d0e117df9af55bca0a414ec137a078c4dbee2106
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495132#issuecomment-3979431880
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index 84e7e4ca9d49..bca70579b7f4 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -24,7 +24,7 @@
- 
- let
-   pname = "ansible";
--  version = "13.3.0";
-+  version = "13.5.0";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -32,7 +32,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fn7QUsjuexRJ+yhdDh2sACn2RAxwzp9HOvbBoxiHu4Q=";
-+    hash = "sha256-abF15pTZUR/sg4sKgvFQurNm3Zy3qCkJbD06cvYEZxk=";
-   };
- 
-   # we make ansible-core depend on ansible, not the other way around,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495132`
+Commit: `c1d98301411c1eade12c92a14ce6ac9fcef1b18c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- reindeer
