@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/94] python3Packages.env-canada: 0.12.4 -> 0.13.2
-Date: Sun, 01 Mar 2026 11:34:14 +0000
-Message-ID: <495495.patch.1057c74aac36@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/94] python3Packages.weheat: 2026.1.25 -> 2026.2.28
+Date: Sun, 01 Mar 2026 11:34:15 +0000
+Message-ID: <495495.patch.81aab7120254@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/1057c74aac36431bb1c6af5b5f4102427258d662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/81aab7120254f633789b4669df548c59339dee59
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/michaeldavie/env_canada/compare/v0.12.4...v0.13.2
+Diff: https://github.com/wefabricate/wh-python/compare/2026.1.25...2026.2.28
 
-Changelog: https://github.com/michaeldavie/env_canada/blob/v0.13.2/CHANGELOG.md
+Changelog: https://github.com/wefabricate/wh-python/releases/tag/2026.2.28
 ---
- pkgs/development/python-modules/env-canada/default.nix | 4 ++--
+ pkgs/development/python-modules/weheat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index c9ef82a7b10e..bd411980ea69 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/weheat/default.nix b/pkgs/development/python-modules/weheat/default.nix
+index c965380b0da4..b23e1eb8c2e7 100644
+--- a/pkgs/development/python-modules/weheat/default.nix
++++ b/pkgs/development/python-modules/weheat/default.nix
+@@ -13,14 +13,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "env-canada";
--  version = "0.12.4";
-+  version = "0.13.2";
+ buildPythonPackage rec {
+   pname = "weheat";
+-  version = "2026.1.25";
++  version = "2026.2.28";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2ajvBGgYf5xhygv2h9RzkhkedXm+6QJmPczLJ42hqMA=";
-+    hash = "sha256-E6ZStsc0T0zbjC11wi1h0JtQVBrEPtr0SJwUodCbF7k=";
+     owner = "wefabricate";
+     repo = "wh-python";
+     tag = version;
+-    hash = "sha256-8gpRK7vQojOskF0n8iY/UzfCfNPQZ5eVhw2H7vZvgps=";
++    hash = "sha256-V29B30LztIHFbTRTqppR3kvVNwDoK4BPq5fK1blJUrU=";
    };
  
    build-system = [ setuptools ];
