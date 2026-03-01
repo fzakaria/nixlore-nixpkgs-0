@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbted: init at 1.5.2-unstable-2026-02-27
-Date: Sun, 01 Mar 2026 00:38:54 +0000
-Message-ID: <494845.merged.1772325534@nixpkgs.nixlore.dev>
-In-Reply-To: <494845@nixpkgs.nixlore.dev>
-References: <494845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: remove `noto-sans` font workaround
+Date: Sun, 01 Mar 2026 01:21:03 +0000
+Message-ID: <494721.c3978792564@nixpkgs.nixlore.dev>
+In-Reply-To: <494721@nixpkgs.nixlore.dev>
+References: <494721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494845
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494721#issuecomment-3978792564
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c86c8b589141e35f89c0d912082ff7c4d242977.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-pick-an-old-channel-version-for-npins/75759/1
