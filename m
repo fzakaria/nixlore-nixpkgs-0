@@ -1,15 +1,15 @@
 From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/94] python3Packages.pytest-spec: 5.2.0 -> 6.0.0 (#495224)
-Date: Sun, 01 Mar 2026 11:34:36 +0000
-Message-ID: <495495.patch.32df217dbdcd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_93/94]_libretro.pcsx-rearmed:_0-unstable-2026-01-28_->_0?= =?utf-8?q?-unstable-2026-02-23=E2=80=A6?=
+Date: Sun, 01 Mar 2026 11:34:37 +0000
+Message-ID: <495495.patch.402ddbac802c@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/32df217dbdcda5d2d6d8bedf146b46676c61c741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/402ddbac802c8dd0ee7c29ec89c8d31a5eb4d38b
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 32df217dbdcda5d2d6d8bedf146b46676c61c741 is a merge and has no patch of its own.]
+[nixlore: commit 402ddbac802c8dd0ee7c29ec89c8d31a5eb4d38b is a merge and has no patch of its own.]
