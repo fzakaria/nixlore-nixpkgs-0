@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/94] libretro.pcsx-rearmed: 0-unstable-2026-01-28 -> 0-unstable-2026-02-23
-Date: Sun, 01 Mar 2026 11:33:36 +0000
-Message-ID: <495495.patch.e14df54a8760@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/94] cargo-update: 18.1.0 -> 18.1.1
+Date: Sun, 01 Mar 2026 11:33:37 +0000
+Message-ID: <495495.patch.28db2d283418@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/e14df54a876097bef98b027ac8c384ba9f468b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/28db2d2834186cdbdc2a82ecdfc81273ddc6db61
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix | 6 +++---
+ pkgs/by-name/ca/cargo-update/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-index 788d6a21f454..d384815bca0f 100644
---- a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-+++ b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx-rearmed";
--  version = "0-unstable-2026-01-28";
-+  version = "0-unstable-2026-02-23";
+diff --git a/pkgs/by-name/ca/cargo-update/package.nix b/pkgs/by-name/ca/cargo-update/package.nix
+index 9790061ed351..d36d2d4e44fd 100644
+--- a/pkgs/by-name/ca/cargo-update/package.nix
++++ b/pkgs/by-name/ca/cargo-update/package.nix
+@@ -16,14 +16,14 @@
  
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "pcsx_rearmed";
--    rev = "94a7ee303c7852799caceb5af93cfd4f75c442e0";
--    hash = "sha256-EaXFWS5rdslgf/++FsWfhX3B6HvPlEQWYmiYoWzqGXY=";
-+    rev = "5a8cedf59569a9f99caf5fda3b6d0b46a5d376a4";
-+    hash = "sha256-orGU73BWcLaT2CqbdWZAT+5YOYSIb+0b1L4zQVGFZs0=";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-update";
+-  version = "18.1.0";
++  version = "18.1.1";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-MsABAqpXz+IDKmfiPLnZtp2YIGN506z2D/mpOvwwFQ4=";
++    hash = "sha256-q7o9CPz9d4cBkrrnp2JY4CZiYkKx/ebVlrS4D34RbIo=";
    };
  
-   dontConfigure = true;
+-  cargoHash = "sha256-y3XNROr8JrT5UlAdg3zJ8+/D6e9V4FBoObzw9EbTUuU=";
++  cargoHash = "sha256-kkMeVoeLAeavhfGWdZRgPF3eddsnqIGLa/qrRiGbvLM=";
+ 
+   nativeBuildInputs = [
+     cmake
