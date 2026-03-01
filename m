@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-server: 8.4.6-6 -> 8.4.7-7
-Date: Fri, 27 Feb 2026 12:16:39 +0000
-Message-ID: <474499.c3972651440@nixpkgs.nixlore.dev>
-In-Reply-To: <474499@nixpkgs.nixlore.dev>
-References: <474499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/malloc: warn when passing old Scudo options
+Date: Sun, 01 Mar 2026 03:04:07 +0000
+Message-ID: <474481.merged.1772334247@nixpkgs.nixlore.dev>
+In-Reply-To: <474481@nixpkgs.nixlore.dev>
+References: <474481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474499#issuecomment-3972651440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #494793
+Merged into master as 89ea488fc4f6334a3e04cc3a603f84bdfac7e67a.
