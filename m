@@ -1,90 +1,63 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.sing-box: use tun inbound for wireguard
-Date: Sun, 01 Mar 2026 11:32:07 +0000
-Message-ID: <495494.patch.24a30c5dd8f5@nixpkgs.nixlore.dev>
-In-Reply-To: <495494@nixpkgs.nixlore.dev>
-References: <495494@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/94] nixos-rebuild-ng: default temp directory to /tmp if too long
+Date: Sun, 01 Mar 2026 11:33:04 +0000
+Message-ID: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495494/commits/24a30c5dd8f53961aa844f4bfab046cadae50a46
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3601ad8920a5b1984f7ee3b76a8ff561a8a36aab)
----
- nixos/tests/sing-box.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+If using nixos-rebuild-ng inside a shell on Linux, the temp directory will be very long, and cause `--target-host` commands to fail because SSH `ControlPath` gets too long.
 
-diff --git a/nixos/tests/sing-box.nix b/nixos/tests/sing-box.nix
-index 1ecac7fa9bb7..cc890fa6fe69 100644
---- a/nixos/tests/sing-box.nix
-+++ b/nixos/tests/sing-box.nix
-@@ -314,6 +314,9 @@ in
-         services.sing-box = {
-           enable = true;
-           settings = {
-+            inbounds = [
-+              tunInbound
-+            ];
-             outbounds = [
-               {
-                 type = "block";
-@@ -324,7 +327,6 @@ in
-               {
-                 type = "wireguard";
-                 tag = "outbound:wireguard";
--                name = "wg0";
-                 address = [ "10.23.42.2/32" ];
-                 mtu = 1280;
-                 private_key = wg-keys.peer1.privateKey;
-@@ -336,12 +338,19 @@ in
-                     allowed_ips = [ "0.0.0.0/0" ];
-                   }
-                 ];
--                system = true;
-               }
-             ];
-             route = {
-               default_interface = "eth1";
-               final = "outbound:block";
-+              rules = [
-+                {
-+                  inbound = [
-+                    "inbound:tun"
-+                  ];
-+                  outbound = "outbound:wireguard";
-+                }
-+              ];
-             };
-           };
-         };
-@@ -527,7 +536,6 @@ in
- 
-     with subtest("tun"):
-       tun.wait_for_unit("sing-box.service")
--      tun.wait_for_unit("sys-devices-virtual-net-${tunInbound.interface_name}.device")
-       tun.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev ${tunInbound.interface_name}'")
-       tun.succeed("ip addr show ${tunInbound.interface_name}")
-       tun.succeed("ip route show table ${toString tunInbound.iproute2_table_index} | grep ${tunInbound.interface_name}")
-@@ -539,9 +547,8 @@ in
- 
-     with subtest("wireguard"):
-       wireguard.wait_for_unit("sing-box.service")
--      wireguard.wait_for_unit("sys-devices-virtual-net-wg0.device")
--      wireguard.succeed("ip addr show wg0")
--      test_curl(wireguard, "--interface wg0")
-+      fakeip.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev ${tunInbound.interface_name}'")
-+      test_curl(wireguard)
- 
-     with subtest("tproxy"):
-       tproxy.wait_for_unit("sing-box.service")
-@@ -549,7 +556,6 @@ in
- 
-     with subtest("fakeip"):
-       fakeip.wait_for_unit("sing-box.service")
--      fakeip.wait_for_unit("sys-devices-virtual-net-${tunInbound.interface_name}.device")
-       fakeip.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev ${tunInbound.interface_name}'")
-       fakeip.succeed("dig +short A ${target_host} @${target_host} | grep '^198.18.'")
-   '';
+This removes that, as if any path is longer than 60 bytes, it will default to use `/tmp` instead.
+
+This also removes the argument to the package.nix, as it is no longer required.
+
+Ensure parity with the old nixos-rebuild command:
+https://github.com/NixOS/nixpkgs/blob/1267bb4920d0fc06ea916734c11b0bf004bbe17e/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L445-L450
+
+The error in question looks like this:
+```
+ControlPath too long ('/tmp/nix-shell-1kqklgwvzyb463sasqq66q1dg1/build-top-5akhvh2zwhki2f96cbcyh1wlj3/nixos-rebuild.47i6dz8c/ssh-gerd.fricloud.dk' >= 108 bytes)
+```
+I've tested this patch on my own setup, and it fixed my issue.
+
+Fixes #495484
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495495
+base-commit: 139f083eae1a046f1789c1719292632d998257c0
