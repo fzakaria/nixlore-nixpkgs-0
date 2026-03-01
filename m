@@ -1,39 +1,56 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/94] python3Packages.pick: 2.4.0 -> 2.6.0
-Date: Sun, 01 Mar 2026 11:33:31 +0000
-Message-ID: <495495.patch.c296319b51a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/94] parca: 0.25.0 -> 0.26.0
+Date: Sun, 01 Mar 2026 11:33:32 +0000
+Message-ID: <495495.patch.315994e75eab@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/c296319b51a41f1ce87dbf93413859b2733fe1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/315994e75eab7b12b9e49ed39435670c01afdf94
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/parca/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pick/default.nix b/pkgs/development/python-modules/pick/default.nix
-index 03baedf99a01..b7320c9ae80f 100644
---- a/pkgs/development/python-modules/pick/default.nix
-+++ b/pkgs/development/python-modules/pick/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/pa/parca/package.nix b/pkgs/by-name/pa/parca/package.nix
+index 7af0dcc3e798..022948afecae 100644
+--- a/pkgs/by-name/pa/parca/package.nix
++++ b/pkgs/by-name/pa/parca/package.nix
+@@ -10,13 +10,13 @@
+   stdenv,
+ }:
+ let
+-  version = "0.25.0";
++  version = "0.26.0";
  
- buildPythonPackage rec {
-   pname = "pick";
--  version = "2.4.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wong2";
-     repo = "pick";
+   parca-src = fetchFromGitHub {
+     owner = "parca-dev";
+     repo = "parca";
      tag = "v${version}";
--    hash = "sha256-SnH37n0MCjO60IU6kUPxJkIC5vBCVGZXBhFfwvRI/tQ=";
-+    hash = "sha256-/cvnDTRS3V9mk1T0zHAqdrDeRuOrnco9UF7luy687BM=";
+-    hash = "sha256-LDdydMiAp86C2gzUHgVy7UMc2xajyvrSdD4rIpNK4qI=";
++    hash = "sha256-/btYLSTP8AAZX8RHJO0hwbK4aN4gX+LU838oDSf2eRo=";
    };
  
-   build-system = [ poetry-core ];
+   ui = stdenv.mkDerivation (finalAttrs: {
+@@ -28,7 +28,7 @@ let
+       inherit (finalAttrs) pname src version;
+       pnpm = pnpm_9;
+       fetcherVersion = 1;
+-      hash = "sha256-3egNSL62TyuRg6JDMMptjT0vLlwYdDLnJC2rYzaPE1w=";
++      hash = "sha256-MRzM3CrfJmmIHBcqHKuaEwmCm9a2RFXKJXtwY2v1SuI=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -61,7 +61,7 @@ buildGoModule rec {
+   pname = "parca";
+   src = parca-src;
+ 
+-  vendorHash = "sha256-aVkPyrnkJMfn6NPbASDhH5ckIIktcFygKGqcSTA3yy8=";
++  vendorHash = "sha256-Ud0OsoY1z+MrKA4RaAhHbOYeLD75EJupLxZCycDAFnA=";
+ 
+   ldflags = [
+     "-X=main.version=${version}"
