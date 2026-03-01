@@ -1,21 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
-Date: Sun, 01 Mar 2026 15:14:08 +0000
-Message-ID: <458819.rc2869229773@nixpkgs.nixlore.dev>
-In-Reply-To: <458819.patch.3af88017de31@nixpkgs.nixlore.dev>
-References: <458819@nixpkgs.nixlore.dev> <458819.patch.3af88017de31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luabridge: 2.8 -> 2.10
+Date: Sun, 01 Mar 2026 17:35:43 +0000
+Message-ID: <458662.r3872801565@nixpkgs.nixlore.dev>
+In-Reply-To: <458662@nixpkgs.nixlore.dev>
+References: <458662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#discussion_r2869229773
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458662#pullrequestreview-3872801565
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/udpipe1/package.nix b/pkgs/by-name/ud/udpipe1/package.nix
-
-sorry forgot to include finalAttrs here
-
-```suggestion
-  sourceRoot = "${finalAttrs.src.name}/src";
-```
+dummy comment to enable merge
