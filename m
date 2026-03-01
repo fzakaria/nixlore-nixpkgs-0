@@ -1,8 +1,8 @@
 From: "TwoUnderscorez" <TwoUnderscorez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] LyX: add option to install dictionaries for the spell checker
-Date: Sun, 01 Mar 2026 16:31:34 +0000
-Message-ID: <472316.closed.1772382694@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 16:34:00 +0000
+Message-ID: <472316.reopened.1772382840@nixpkgs.nixlore.dev>
 In-Reply-To: <472316@nixpkgs.nixlore.dev>
 References: <472316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
