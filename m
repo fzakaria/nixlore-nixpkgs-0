@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.govee-ble: 1.1.0 -> 1.2.0
-Date: Sun, 01 Mar 2026 09:05:29 +0000
-Message-ID: <495467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.govee-ble: 1.1.0 -> 1.2.0
+Date: Sun, 01 Mar 2026 09:05:30 +0000
+Message-ID: <495467.patch.9e8bcf874236@nixpkgs.nixlore.dev>
+In-Reply-To: <495467@nixpkgs.nixlore.dev>
+References: <495467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495467/commits/9e8bcf8742366c59762b725c6c36601750941e63
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Bluetooth-Devices/govee-ble/compare/v1.1.0...v1.2.0
 
 Changelog: https://github.com/bluetooth-devices/govee-ble/blob/v1.2.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495467
-base-commit: 191fb086fe14ff1470f0bc456511a2e9b7e89af5
+ pkgs/development/python-modules/govee-ble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/govee-ble/default.nix b/pkgs/development/python-modules/govee-ble/default.nix
+index 7ca574f3d7de..eb7e3f3d1639 100644
+--- a/pkgs/development/python-modules/govee-ble/default.nix
++++ b/pkgs/development/python-modules/govee-ble/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "govee-ble";
+-  version = "1.1.0";
++  version = "1.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Bluetooth-Devices";
+     repo = "govee-ble";
+     tag = "v${version}";
+-    hash = "sha256-fIQZd25NlkFE24d2ro5N4liFneH2SdGBw4gkJKoSqnk=";
++    hash = "sha256-+qzSNwV+2h75LVly7kZaaulKQp5Hp0N8k05BauN1TXo=";
+   };
+ 
+   build-system = [ poetry-core ];
