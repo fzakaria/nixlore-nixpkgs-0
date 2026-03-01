@@ -1,28 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 18.1.0 -> 18.1.1
-Date: Sun, 01 Mar 2026 08:50:42 +0000
-Message-ID: <495453.c3979515827@nixpkgs.nixlore.dev>
-In-Reply-To: <495453@nixpkgs.nixlore.dev>
-References: <495453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.iamdata: 0.1.202602281 -> 0.1.202603011
+Date: Sun, 01 Mar 2026 08:54:59 +0000
+Message-ID: <495459.c3979520636@nixpkgs.nixlore.dev>
+In-Reply-To: <495459@nixpkgs.nixlore.dev>
+References: <495459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495453#issuecomment-3979515827
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495459#issuecomment-3979520636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 495459`
+Commit: `e346d36954d517af94e580d4232928e6a664ecd0`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- prowler
+- prowler.dist
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
