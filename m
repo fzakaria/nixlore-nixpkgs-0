@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresplit: 0-unstable-2026-01-22 -> 0-unstable-2026-02-11
-Date: Sun, 01 Mar 2026 17:46:20 +0000
-Message-ID: <485410.merged.1772387180@nixpkgs.nixlore.dev>
-In-Reply-To: <485410@nixpkgs.nixlore.dev>
-References: <485410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awakened-poe-trade: init at 3.27.106
+Date: Sun, 01 Mar 2026 18:03:40 +0000
+Message-ID: <485503.merged.1772388220@nixpkgs.nixlore.dev>
+In-Reply-To: <485503@nixpkgs.nixlore.dev>
+References: <485503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485410
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485503
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e11e3268d969cd0ff4655715952bba41e3467da9.
+Merged into master as bc2794b30762e818a43ff873aa9cef4a63957d40.
