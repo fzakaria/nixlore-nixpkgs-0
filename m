@@ -1,22 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hendr1km" <hendr1km@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: 0-unstable-2025-01-21 -> 0-unstable-2026-02-21
-Date: Sun, 01 Mar 2026 11:01:57 +0000
-Message-ID: <495323.c3979751648@nixpkgs.nixlore.dev>
-In-Reply-To: <495323@nixpkgs.nixlore.dev>
-References: <495323@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild boot --flake fails in systemd.unit=rescue.target, but manual switch-to-configuration boot works
+Date: Sun, 01 Mar 2026 11:03:46 +0000
+Message-ID: <495490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495323#issuecomment-3979751648
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495490
+X-GitHub-Login: hendr1km
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New hash mismatch:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/pshrxzj29yhzpzwziqajm9lp8a8b0sd3-xla-0-unstable-2026-02-21-deps.tar.gz.drv':
-         specified: sha256-GvEZB13DqUDJA9uLCIH3dS9D+Kaq71PSlJWE2uYynA8=
-            got:    sha256-QfS4GHB0ZTX1j34yYzxXNfob6fuy+p6Dmfm+Yy4PgdE
-```
+https://github.com/NixOS/nixpkgs/blob/1b09aa431ce1f4d384979a2aa7b402a81d95c971/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py#L689-L700
 
-Here's my archive: https://filesender.renater.fr/?s=download&token=f161f13d-ef7f-4a8b-a542-9967adb99317
+I recovered a NixOS system booted into a minimal rescue environment using:
+
+systemd.unit=rescue.target
+
+In this environment, systemd is not fully running (no system bus / D-Bus). The root filesystem and /nix and /boot are mounted read-write.
+
+Building the system with flakes works without issues (build it without a a network connection) and produces a valid ./result symlink.
+
+Manually activating the system boot works as expected:
+
+./result/bin/switch-to-configuration boot
+
+And prints 
+
+not checking switch inhibitors (action = boot)
+
+While this does not work:
+
+nixos-rebuild boot --flake .#pc
+
+Failed to connect to system scope bus via local transport: No such file or directory
+Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK —-collect os-system-nixos-26.05.20260223.2fc6539/bin/switch-to-configuration boot' returned non-zero exit. 
+
+ Is this the expected behaviour?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495490
