@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: noto-fonts-subset (affecting libreoffice)
-Date: Sun, 01 Mar 2026 15:38:13 +0000
-Message-ID: <495219.c3980310047@nixpkgs.nixlore.dev>
-In-Reply-To: <495219@nixpkgs.nixlore.dev>
-References: <495219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 12.3.3 -> 12.4.0
+Date: Sun, 01 Mar 2026 15:41:58 +0000
+Message-ID: <495215.merged.1772379718@nixpkgs.nixlore.dev>
+In-Reply-To: <495215@nixpkgs.nixlore.dev>
+References: <495215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495219#issuecomment-3980310047
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495215
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the issue isn't in the stirling-pdf package itself. The stirling-pdf module creates a systemd unit that depends on libreoffice, so the libreoffice build failure is propegating to the stirling-pdf module.
+Merged into master as b0e06d0922975c93885ce7613e6e0e317f3e9d39.
