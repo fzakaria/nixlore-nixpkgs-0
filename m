@@ -1,96 +1,55 @@
-From: "secretmango" <secretmango@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tuned-ppd: fails because of unknown profile
-Date: Sun, 01 Mar 2026 00:13:52 +0000
-Message-ID: <495361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchaudio: remove unused ffmpeg dependency
+Date: Sun, 01 Mar 2026 00:14:35 +0000
+Message-ID: <495355.c3978682652@nixpkgs.nixlore.dev>
+In-Reply-To: <495355@nixpkgs.nixlore.dev>
+References: <495355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495361
-X-GitHub-Login: secretmango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495355#issuecomment-3978682652
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-when using tuneD on KDE plasma, it should work with the GUI which expects power-profiles-daemon. It worked fine on Fedora, but on NixOS it says "unsupported"
-
-### Steps to reproduce
-
-use kde plasma 6 with tuned as powersave and tuned-ppd enabled
-
-it is unsupported and I get following log in journalctl -r
-
-### Expected behaviour
-
-it should translate tuned to ppd correctly or the other way around
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-journalctl -r
-
-Mär 01 01:02:14 PC systemd[1]: tuned-ppd.service: Consumed 2.159s CPU time over 3.002s wall clock time, 45.6M memory peak, 41.1M read from disk.
-Mär 01 01:02:14 PC systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
-Mär 01 01:02:14 PC systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
-Mär 01 01:02:14 PC systemd[1]: tuned-ppd.service: Main process exited, code=exited, status=1/FAILURE
-Mär 01 01:02:14 PC tuned-ppd[91410]: tuned.exceptions.TunedException: Unknown TuneD profiles in the configuration file: powersave-battery, performance-battery
-Mär 01 01:02:14 PC tuned-ppd[91410]:     raise TunedException("Unknown TuneD profiles in the configuration file: " + ", ".join(unknown_tuned_profiles))
-Mär 01 01:02:14 PC tuned-ppd[91410]:   File "/nix/store/48xjvv718ap4wkmihmb91zsgmcqr4q4f-tuned-2.26.0/lib/python3.13/site-packages/tuned/ppd/config.py", line 130, in load_from_file
-Mär 01 01:02:14 PC tuned-ppd[91410]:     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-Mär 01 01:02:14 PC tuned-ppd[91410]:     self.load_from_file(config_file)
-Mär 01 01:02:14 PC tuned-ppd[91410]:   File "/nix/store/48xjvv718ap4wkmihmb91zsgmcqr4q4f-tuned-2.26.0/lib/python3.13/site-packages/tuned/ppd/config.py", line 47, in __init__
-Mär 01 01:02:14 PC tuned-ppd[91410]:                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Mär 01 01:02:14 PC tuned-ppd[91410]:     self._config = PPDConfig(PPD_CONFIG_FILE, self._tuned_interface)
-Mär 01 01:02:14 PC tuned-ppd[91410]:   File "/nix/store/48xjvv718ap4wkmihmb91zsgmcqr4q4f-tuned-2.26.0/lib/python3.13/site-packages/tuned/ppd/controller.py", line 374, in initialize
-Mär 01 01:02:14 PC tuned-ppd[91410]:     ~~~~~~~~~~~~~~~^^
-Mär 01 01:02:14 PC tuned-ppd[91410]:     self.initialize()
-Mär 01 01:02:14 PC tuned-ppd[91410]:   File "/nix/store/48xjvv718ap4wkmihmb91zsgmcqr4q4f-tuned-2.26.0/lib/python3.13/site-packages/tuned/ppd/controller.py", line 237, in __init__
-Mär 01 01:02:14 PC tuned-ppd[91410]:     controller = controller.Controller(bus, tuned_iface)
-Mär 01 01:02:14 PC tuned-ppd[91410]:   File "/nix/store/48xjvv718ap4wkmihmb91zsgmcqr4q4f-tuned-2.26.0/bin/.tuned-ppd-wrapped", line 54, in <module>
-Mär 01 01:02:14 PC tuned-ppd[91410]: Traceback (most recent call last):
-Mär 01 01:02:11 PC systemd[1]: Starting PPD-to-TuneD API Translation Daemon...
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.13, NixOS, 26.05 (Yarara), 26.05.20260223.2fc6539`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source`
-
-### Notify maintainers
-
-@getchoo
+Command: `nixpkgs-review pr 495355`
+Commit: `242a19f42ab635e5cc9784cbc5931a866109ddce`
 
 ---
+### `aarch64-darwin`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 6 packages failed to build:
 
-### I assert that this issue is relevant for Nixpkgs
+- python314Packages.torch-audiomentations
+- python314Packages.torch-audiomentations.dist
+- python314Packages.torchcrepe
+- python314Packages.torchcrepe.dist
+- tts
+- tts.dist
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  :white_check_mark: 20 packages built:
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/495361
+- python313Packages.encodec
+- python313Packages.encodec.dist
+- python313Packages.onnx-asr
+- python313Packages.onnx-asr.dist
+- python313Packages.torch-audiomentations
+- python313Packages.torch-audiomentations.dist
+- python313Packages.torch-pitch-shift
+- python313Packages.torch-pitch-shift.dist
+- python313Packages.torchaudio
+- python313Packages.torchaudio.dist
+- python313Packages.torchcrepe
+- python313Packages.torchcrepe.dist
+- python314Packages.encodec
+- python314Packages.encodec.dist
+- python314Packages.onnx-asr
+- python314Packages.onnx-asr.dist
+- python314Packages.torch-pitch-shift
+- python314Packages.torch-pitch-shift.dist
+- python314Packages.torchaudio
+- python314Packages.torchaudio.dist
