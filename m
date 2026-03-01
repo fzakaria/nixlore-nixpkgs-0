@@ -1,55 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.logistro: init at 2.0.1, python3Packages.choreographer: init at 1.2.1
-Date: Sun, 01 Mar 2026 23:33:45 +0000
-Message-ID: <495647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.logistro: init at 2.0.1
+Date: Sun, 01 Mar 2026 23:33:46 +0000
+Message-ID: <495647.patch.d9945ffa33b4@nixpkgs.nixlore.dev>
+In-Reply-To: <495647@nixpkgs.nixlore.dev>
+References: <495647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495647/commits/d9945ffa33b4d5a4930ce8519f885fd30795edb3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.logistro: init at 2.0.1**
-    - wrapper for `logging`
-    - https://github.com/geopozo/logistro
-- **python3Packages.choreographer: init at 1.2.1**
-    - Remote control of browsers from Python
-    - https://github.com/plotly/choreographer
-
 ---
+ .../python-modules/logistro/default.nix       | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/logistro/default.nix
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/495647
-base-commit: d5436a21f7ea2d963573c6aeb4dd8bd1a1e7583c
+diff --git a/pkgs/development/python-modules/logistro/default.nix b/pkgs/development/python-modules/logistro/default.nix
+new file mode 100644
+index 000000000000..fe2866a5f3ad
+--- /dev/null
++++ b/pkgs/development/python-modules/logistro/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "logistro";
++  version = "2.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "geopozo";
++    repo = "logistro";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-c/wHOXDPDUYvfJCcLodbHzFdXGscvXEmOyPKCuzPIT0=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "setuptools-git-versioning"' "" \
++      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
++  '';
++
++  build-system = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [ "logistro" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Wrapper for logging";
++    homepage = "https://github.com/geopozo/logistro";
++    changelog = "https://github.com/geopozo/logistro/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 255cbae68748..914243788dc5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9237,6 +9237,8 @@ self: super: with self; {
+ 
+   logilab-constraint = callPackage ../development/python-modules/logilab/constraint.nix { };
+ 
++  logistro = callPackage ../development/python-modules/logistro { };
++
+   logmatic-python = callPackage ../development/python-modules/logmatic-python { };
+ 
+   logster = callPackage ../development/python-modules/logster { };
