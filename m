@@ -1,62 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.dvc-task: modernize
-Date: Sun, 01 Mar 2026 10:05:32 +0000
-Message-ID: <495478.patch.f68d51975465@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.dvc-webhdfs: modernize
+Date: Sun, 01 Mar 2026 10:05:33 +0000
+Message-ID: <495478.patch.7178e83bd3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <495478@nixpkgs.nixlore.dev>
 References: <495478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495478/commits/f68d51975465f48482b66af92c7c96eb857fb977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495478/commits/7178e83bd3d1334602418883396a6c45e54152cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dvc-task/default.nix            | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/dvc-webhdfs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
-index 57819113dc07..e838e5f41a4e 100644
---- a/pkgs/development/python-modules/dvc-task/default.nix
-+++ b/pkgs/development/python-modules/dvc-task/default.nix
-@@ -9,11 +9,12 @@
-   pytest-mock,
-   pytest-test-utils,
-   pytestCheckHook,
-+  setuptools,
-   setuptools-scm,
-   shortuuid,
+diff --git a/pkgs/development/python-modules/dvc-webhdfs/default.nix b/pkgs/development/python-modules/dvc-webhdfs/default.nix
+index 01703e0e5356..818b3fa1e8e0 100644
+--- a/pkgs/development/python-modules/dvc-webhdfs/default.nix
++++ b/pkgs/development/python-modules/dvc-webhdfs/default.nix
+@@ -9,13 +9,13 @@
+   setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "dvc-task";
-   version = "0.40.2";
+   pname = "dvc-webhdfs";
+   version = "3.1.0";
    pyproject = true;
-@@ -21,11 +22,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "iterative";
-     repo = "dvc-task";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-bRQJLncxCigYPEtlvKjUtKqhcBkB7erEtoJQ30yGamE=";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-bolIQ9Fc52agXGFt7anZvDYSSOk7+eozi5lublHqD+o=";
    };
  
--  build-system = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     celery
-@@ -53,8 +57,8 @@ buildPythonPackage rec {
+@@ -42,7 +42,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Celery task queue used in DVC";
-     homepage = "https://github.com/iterative/dvc-task";
--    changelog = "https://github.com/iterative/dvc-task/releases/tag/${version}";
-+    changelog = "https://github.com/iterative/dvc-task/releases/tag/${finalAttrs.src.tag}";
+     description = "Webhdfs plugin for dvc";
+     homepage = "https://pypi.org/project/dvc-webhdfs/";
++    changelog = "https://github.com/iterative/dvc-webhdfs/releases/tag/${finalAttrs.version}";
      license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ fab ];
    };
