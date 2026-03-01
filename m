@@ -1,33 +1,37 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rl-2605: add dropped nodePackages entries
-Date: Sun, 01 Mar 2026 18:36:53 +0000
-Message-ID: <495571.patch.4060fffe1925@nixpkgs.nixlore.dev>
-In-Reply-To: <495571@nixpkgs.nixlore.dev>
-References: <495571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stasis: 0.9.0 -> 1.0.0
+Date: Sun, 01 Mar 2026 18:37:01 +0000
+Message-ID: <495564.c3980728907@nixpkgs.nixlore.dev>
+In-Reply-To: <495564@nixpkgs.nixlore.dev>
+References: <495564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495571/commits/4060fffe1925395ceb60975e90d106b612101d9d
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495564#issuecomment-3980728907
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2605.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index adc8cb486bba..7f9f5fb9858f 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -76,6 +76,10 @@
- 
- - `nodePackages.wavedrom-cli` has been removed, as it was unmaintained within nixpkgs.
- 
-+- `nodePackages.browserify` has been removed, as it was unmaintained within nixpkgs.
-+
-+- `nodePackages.sass` has been removed, as it was unmaintained within nixpkgs.
-+
- - All `@tailwindcss` packages in the `nodePackages` set have been removed, as they are libraries that should instead be locked by JS projects that utilize them.
- 
- - `arti` has been updated to major version 2, which removed the long-deprecated `proxy.socks_port` and `proxy.dns_port` and the legacy syntax for specifying directory authorities. For more information, see the [changelog for 2.0.0](https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v2.0.0/CHANGELOG.md).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495564`
+Commit: [`4aff1c5b7074f6a79b0f15b4038a99862e7a65a2`](https://github.com/NixOS/nixpkgs/commit/4aff1c5b7074f6a79b0f15b4038a99862e7a65a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4aff1c5b7074f6a79b0f15b4038a99862e7a65a2..pull/495564/head))
+Merge: [`02301aaf4baf551ed362f658f28858e7621085fe`](https://github.com/NixOS/nixpkgs/commit/02301aaf4baf551ed362f658f28858e7621085fe)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/22549777647
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stasis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stasis
