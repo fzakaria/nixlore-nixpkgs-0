@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.librosa: skip failing tests on python>=3.14
-Date: Sun, 01 Mar 2026 18:22:11 +0000
-Message-ID: <495131.merged.1772389331@nixpkgs.nixlore.dev>
-In-Reply-To: <495131@nixpkgs.nixlore.dev>
-References: <495131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.110.0 -> 0.111.0
+Date: Sun, 01 Mar 2026 18:27:54 +0000
+Message-ID: <495526.r3873053321@nixpkgs.nixlore.dev>
+In-Reply-To: <495526@nixpkgs.nixlore.dev>
+References: <495526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495131
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495526#pullrequestreview-3873053321
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a125351a81aa30e7a8d6b99207db8cf1a678c02.
+Approved.
+
+Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
