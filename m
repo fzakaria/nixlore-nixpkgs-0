@@ -1,48 +1,53 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piper-tts: promote pathvalidate to non-optional dependency
-Date: Sun, 01 Mar 2026 09:39:29 +0000
-Message-ID: <495472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piper-tts: promote pathvalidate to non-optional dependency
+Date: Sun, 01 Mar 2026 09:39:30 +0000
+Message-ID: <495472.patch.3851489509b0@nixpkgs.nixlore.dev>
+In-Reply-To: <495472@nixpkgs.nixlore.dev>
+References: <495472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495472/commits/3851489509b0a8b80ec74bfc0ebfeffdc7c801de
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 pathvalidate is needed even when disabling training.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495472
-base-commit: 3d9b7e7c067c4c7037e531ddcf52aaa2746f0fa5
+ pkgs/by-name/pi/piper-tts/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/pi/piper-tts/package.nix b/pkgs/by-name/pi/piper-tts/package.nix
+index fc970291c386..c1bfc60b43ec 100644
+--- a/pkgs/by-name/pi/piper-tts/package.nix
++++ b/pkgs/by-name/pi/piper-tts/package.nix
+@@ -75,12 +75,15 @@ python3Packages.buildPythonApplication rec {
+     cythonize --inplace src/piper/train/vits/monotonic_align/core.pyx
+   '';
+ 
+-  dependencies = [
+-    python3Packages.onnxruntime
+-  ]
+-  ++ lib.optionals withTrain optional-dependencies.train
+-  ++ lib.optionals withHTTP optional-dependencies.http
+-  ++ lib.optionals withAlignment optional-dependencies.alignment;
++  dependencies =
++    with python3Packages;
++    [
++      onnxruntime
++      pathvalidate
++    ]
++    ++ lib.optionals withTrain optional-dependencies.train
++    ++ lib.optionals withHTTP optional-dependencies.http
++    ++ lib.optionals withAlignment optional-dependencies.alignment;
+ 
+   optional-dependencies = {
+     train =
+@@ -89,7 +92,6 @@ python3Packages.buildPythonApplication rec {
+         jsonargparse
+         librosa
+         lightning
+-        pathvalidate
+         pysilero-vad
+         tensorboard
+         tensorboardx
