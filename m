@@ -1,47 +1,65 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-socks: 2.8.0 -> 2.8.1
-Date: Sun, 01 Mar 2026 13:57:12 +0000
-Message-ID: <495522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-socks: 2.8.0 -> 2.8.1
+Date: Sun, 01 Mar 2026 13:57:13 +0000
+Message-ID: <495522.patch.1dff92828679@nixpkgs.nixlore.dev>
+In-Reply-To: <495522@nixpkgs.nixlore.dev>
+References: <495522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495522/commits/1dff928286798fb214fc6bd8803c7c3da5c24862
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also enables tests, as `python3Packages.tiny-proxy` is in nixpkgs
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495522
-base-commit: 4868e994de79bd9ff36581d73978549c35bc614d
+ pkgs/development/python-modules/python-socks/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
+index 8c77598f91cf..effeb9c0a994 100644
+--- a/pkgs/development/python-modules/python-socks/default.nix
++++ b/pkgs/development/python-modules/python-socks/default.nix
+@@ -10,6 +10,7 @@
+   pytest-trio,
+   pytestCheckHook,
+   setuptools,
++  tiny-proxy,
+   trio,
+   trustme,
+   yarl,
+@@ -17,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-socks";
+-  version = "2.8.0";
++  version = "2.8.1";
+   pyproject = true;
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "romis2012";
+     repo = "python-socks";
+     tag = "v${version}";
+-    hash = "sha256-b19DfvoJo/9NCjgZ+07WdZGnXNS7/f+FgGdU8s1k2io=";
++    hash = "sha256-Eu4xeBZbZvAGfFArMiUlUQQa4yywKWj+azv+OHiKJfU=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -43,14 +44,13 @@ buildPythonPackage rec {
+     anyio = [ anyio ];
+   };
+ 
+-  doCheck = false; # requires tiny_proxy module
+-
+   nativeCheckInputs = [
+     anyio
+     flask
+     pytest-asyncio
+     pytest-trio
+     pytestCheckHook
++    tiny-proxy
+     trustme
+     yarl
+   ];
