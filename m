@@ -1,86 +1,101 @@
-From: "floppymonster" <floppymonster@users.noreply.github.com>
+From: "katrinafyi" <katrinafyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-lumo: init at 0.5.11
-Date: Thu, 10 Dec 2026 21:54:18 +0000
-Message-ID: <589916.c7601750089@nixpkgs.nixlore.dev>
-In-Reply-To: <589916@nixpkgs.nixlore.dev>
-References: <589916@nixpkgs.nixlore.dev>
+Subject: Build failure: vinyl-cache (on -darwin)
+Date: Sun, 01 Mar 2026 00:44:02 +0000
+Message-ID: <495368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589916#issuecomment-7601750089
-X-GitHub-Login: floppymonster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495368
+X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210215418.DV0ReobtxNDIjauiuA5JGKU00V0Lef9wU6Jifx9pB_0@z>
+Message-ID: <20260301004402.o2-iyNw4bhYX_fj4Re1gUU-JiBtTWwYWBm5wp3E89BA@z>
 
-Not working out of the box,
+### Nixpkgs version
 
-This is my work around:
-```nix
-let
-  protonLumoSrc = pkgs.fetchFromGitHub {
-    owner = "WitteShadovv";
-    repo = "nixpkgs";
-    rev = "776163352708619fa4f2b7494d324b9a195bb4db"; # nixpkgs PR #589916: proton-lumo init
-    sha256 = "09a36nznypjfvgn7pmcbp5l6v46z7hsbggi366iadzxs7aybbi2g";
-  };
-  proton-lumo = (pkgs.callPackage "${protonLumoSrc}/pkgs/by-name/pr/proton-lumo/package.nix" { }).overrideAttrs (old: {
-    # Upstream bug in lumo-desktop: the Tauri deb-bundler expects a binary named
-    # `test_mcp_server` (underscore), but Cargo builds it as `test-mcp-server`
-    # (hyphen, per Cargo.toml's explicit [[bin]] name override), and it's never
-    # compiled during the release build (checkFeatures only covers `cargo test`).
-    # Verified locally (nix-build succeeds with this); reported upstream in
-    # https://github.com/NixOS/nixpkgs/pull/589916.
-    preBuild = (old.preBuild or "") + ''
-      npm run build:webview
-      node scripts/build-tools-helper.mjs
-      export CARGO_TARGET_DIR="$(pwd)/target"
-      pushd "$cargoRoot"
-      cargo build --offline --release --target x86_64-unknown-linux-gnu --bin test-mcp-server --features test-utils
-      popd
-      cp "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/release/test-mcp-server" \
-         "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/release/test_mcp_server"
-    '';
-  });
+- Unstable (26.05)
+
+### Steps to reproduce
+
+On at least aarch64-darwin,
 ```
-full configuration.nix code that is working as of today 10-dec-2026
-
-or as claude likes to say:
-**Build failure on NixOS 26.05, root cause + tested fix: binary name mismatch (`test-mcp-server` vs `test_mcp_server`)**
-
-*(Disclosure: this report was put together with AI-assisted analysis — I had Claude dig through the build log, the upstream source, and the `cargo-tauri.hook` source, then iteratively test candidate fixes with `nix-build` until one actually produced a working package. Flagging that up front so you can weigh it accordingly; happy to verify anything further myself.)*
-
-Building this on NixOS 26.05 ("Yarara") via `pkgs.callPackage` on commit `776163352708619fa4f2b7494d324b9a195bb4db` fails during the Tauri deb-bundling step:
+nix build nixpkgs#varnish
 ```
-Error failed to bundle project Failed to build data folders and files: Failed to copy binary from
-"/build/source/target/x86_64-unknown-linux-gnu/release/test_mcp_server" to
-".../data/usr/bin/test_mcp_server": "/build/source/target/x86_64-unknown-linux-gnu/release/test_mcp_server" does not exist
-error: Cannot build '.../proton-lumo-0.5.11.drv'.
+will fail to build. (faf8bcdb3621688b360627da1715e8f7119dca31 at time of writing)
+
+
+### Can Hydra reproduce this build failure?
+
+Yes.
+
+### Link to Hydra build job
+
+first failure: https://hydra.nixos.org/build/318357331
+
+### Relevant log output
+
+```console
+varnish>   CC       libvarnish_la-vsha256.lo
+varnish>   CC       libvarnish_la-vss.lo
+varnish>   CC       libvarnish_la-vsub.lo
+varnish> vsub.c:73:6: error: call to undeclared function 'close_range'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+varnish>    73 |         if (close_range(fd, ~0U, 0) == 0)
+varnish>       |             ^
+varnish> 1 error generated.
+varnish> make[3]: *** [Makefile:1083: libvarnish_la-vsub.lo] Error 1
+varnish> make[3]: Leaving directory '/nix/var/nix/b/4mkkmd4bfv5xr4ilrz8jxjpv1v/varnish-7.7.3/lib/libvarnish'
+varnish> make[2]: *** [Makefile:419: all-recursive] Error 1
+varnish> make[2]: Leaving directory '/nix/var/nix/b/4mkkmd4bfv5xr4ilrz8jxjpv1v/varnish-7.7.3/lib'
+varnish> make[1]: *** [Makefile:755: all-recursive] Error 1
+varnish> make[1]: Leaving directory '/nix/var/nix/b/4mkkmd4bfv5xr4ilrz8jxjpv1v/varnish-7.7.3'
+varnish> make: *** [Makefile:640: all] Error 2
 ```
-**Root cause (confirmed, not guessed):** `src-tauri/Cargo.toml` declares a second `[[bin]]`, source file `src/bin/test_mcp_server.rs` (underscore), but with an explicit `name = "test-mcp-server"` override (hyphen). It's gated behind the `test-utils` feature, which `package.nix` only enables via `checkFeatures` (test phase) — never during the actual release build that gets bundled. So two separate things need fixing, and I verified both in isolation before combining them:
 
-1. `test-utils` needs to be enabled during the **build**, not just `checkFeatures`. Enabling it via the standard `buildFeatures` attribute had *no effect* — `cargo-tauri.hook`'s `hook.sh` only reads `cargoBuildFeatures` (confirmed by reading `pkgs/by-name/ca/cargo-tauri/hook.sh`), and this package sets `__structuredAttrs = true`, so the generic `buildFeatures` alias doesn't get wired through.
-2. Even with the feature correctly enabled, the bundler still fails — because it's looking for **`test_mcp_server`** (underscore), while cargo actually produces **`test-mcp-server`** (hyphen, per the explicit `name` override in `Cargo.toml`). The bundler isn't reading the binary name from Cargo — it's expecting the literal source-file-derived name.
+### Additional context
 
-I verified the full chain locally with an `overrideAttrs` that:
-- runs `npm run build:webview && node scripts/build-tools-helper.mjs` (replicating Tauri's own `beforeBuildCommand`, needed because the shared `lumo` lib embeds frontend JS via `include_str!` and nothing else had produced `dist/` yet at that point),
-- then `cargo build --offline --release --target x86_64-unknown-linux-gnu --bin test-mcp-server --features test-utils`,
-- then copies the result to `test_mcp_server` (the name the bundler expects),
-- and only then lets `tauriBuildHook` run as normal.
+It's probably related to https://github.com/NixOS/nixpkgs/pull/448440. The package builds fine on nixos-25.11 which doesn't have this PR.
 
-With that in place, the build completes end-to-end — `nix-build` exits 0 and `bin/` contains both `lumo-desktop` and a correctly-wrapped `test_mcp_server`.
+I'm happy to try any fixes. Maybe it's as easy as adding a condition to those `ac_` overrides.
 
-**Suggested fix for the PR**, roughly:
-```nix
-preBuild = ''
-  npm run build:webview
-  node scripts/build-tools-helper.mjs
-  export CARGO_TARGET_DIR="$(pwd)/target"
-  pushd "$cargoRoot"
-  cargo build --offline --release --target x86_64-unknown-linux-gnu --bin test-mcp-server --features test-utils
-  popd
-  cp "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/release/test-mcp-server" \
-     "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/release/test_mcp_server"
-'';
-```
-This is a workaround, not a real fix — the cleanest long-term fix is upstream, in `lumo-desktop` itself: either rename the `[[bin]]` target to match what the bundler/tauri config expects, or fix whatever in the bundle config is referencing the underscore name. Happy to open that upstream issue if useful, or to turn the above into an actual diff on this PR if you'd rather land something now and clean it up later.
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.2.0, macOS 26.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Lix, like Nix) 2.94.0
+System type: aarch64-darwin
+Additional system types: x86_64-darwin
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /Users/uqklam5/.config/nix/nix.conf:/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/gxpdrn2sw1xpymxmsrxc7c706b7higws-lix-2.94.0/share`
+ - nixpkgs: `/nix/store/kkx2hzq20ggrwhy385jglnxjncg4lqck-source`
+
+
+### Notify maintainers
+
+@leona-ya @osnyx
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495368
