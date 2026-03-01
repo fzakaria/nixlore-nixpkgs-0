@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "barrettruth" <barrettruth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.2.9 -> 3.2.10
-Date: Sun, 01 Mar 2026 18:44:02 +0000
-Message-ID: <495574.patch.bb8f1bb96089@nixpkgs.nixlore.dev>
-In-Reply-To: <495574@nixpkgs.nixlore.dev>
-References: <495574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytest-language-server: init at 0.21.1
+Date: Sun, 01 Mar 2026 18:44:37 +0000
+Message-ID: <495575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495574/commits/bb8f1bb9608930ef84cee42a2726f94dcc7cfb72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495575
+X-GitHub-Login: barrettruth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index 0a0cf9e67605..6f109baa2660 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aliyun-cli";
--  version = "3.2.9";
-+  version = "3.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6zGNPw/nVV60qkUOJZXGe1CJu2I/dMVctk5EGhvkcE0=";
-+    hash = "sha256-qZhbqfPga6N5Mai0wzWO5szf0/nWy9s8DQ1MRaoHB1U=";
-     fetchSubmodules = true;
-   };
- 
+Add [pytest-language-server](https://github.com/bellini666/pytest-language-server),
+a Language Server Protocol implementation for pytest. It provides
+go-to-definition, find-references, hover, completions, and diagnostics for
+pytest fixtures.
+
+Built with `rustPlatform.buildRustPackage`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495575
+base-commit: ac674797ba2c6c0d1f63a3bed6d1ce75efa47323
