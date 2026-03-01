@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye J" <skye@skyenet.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] augeas: fixed darwin builds
-Date: Sun, 01 Mar 2026 02:52:56 +0000
-Message-ID: <495405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] augeas: fixed darwin builds
+Date: Sun, 01 Mar 2026 02:52:57 +0000
+Message-ID: <495405.patch.90df27cbc73e@nixpkgs.nixlore.dev>
+In-Reply-To: <495405@nixpkgs.nixlore.dev>
+References: <495405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495405/commits/90df27cbc73e71d05fb02febcec76b3eb6257a8b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #492596.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1ce87c045c26e3939f7c870c350a3ebeaf46edec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495405
-base-commit: 0d9a914c27bd7c966f984bafc2edfdd80ef2f90a
+ pkgs/by-name/au/augeas/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/au/augeas/package.nix b/pkgs/by-name/au/augeas/package.nix
+index ddf84c05ccf5..56b110920ea0 100644
+--- a/pkgs/by-name/au/augeas/package.nix
++++ b/pkgs/by-name/au/augeas/package.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+     ./bootstrap --gnulib-srcdir=.gnulib
+   '';
+ 
++  configureFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "--disable-gnulib-tests" ];
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
