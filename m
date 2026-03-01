@@ -1,52 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/94] freelens-bin: 1.8.0 -> 1.8.1
-Date: Sun, 01 Mar 2026 11:33:05 +0000
-Message-ID: <495495.patch.a6f982ca3113@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/94] mpvScripts.mpv-cheatsheet-ng: init at 0.1.0
+Date: Sun, 01 Mar 2026 11:33:06 +0000
+Message-ID: <495495.patch.c10aa4e32bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/a6f982ca3113338e66fa8b783f09a7a70b380bf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/c10aa4e32bbf4899eb96c78f942cbd4081e9a786
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freelens-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../mp/mpv/scripts/mpv-cheatsheet-ng.nix      | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet-ng.nix
 
-diff --git a/pkgs/by-name/fr/freelens-bin/package.nix b/pkgs/by-name/fr/freelens-bin/package.nix
-index ed52fbae4962..400660be9e83 100644
---- a/pkgs/by-name/fr/freelens-bin/package.nix
-+++ b/pkgs/by-name/fr/freelens-bin/package.nix
-@@ -16,24 +16,24 @@
- let
- 
-   pname = "freelens-bin";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   sources = {
-     x86_64-linux = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-amd64.AppImage";
--      hash = "sha256-sgbsGUp/TKQZhPZgMpbIJy7n+BW0UGkp55jFHLO5T8s=";
-+      hash = "sha256-Goe/eAmefL+4itHrGmQjBGVWalk559kGg/OgA1yKKdk=";
-     };
-     aarch64-linux = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-arm64.AppImage";
--      hash = "sha256-8yAL+JxxjZ3XZOy+HCH5HfkZYr+84OoekTVcH3s6AsU=";
-+      hash = "sha256-Mcvjiv7tQU56uaVvtoK5mn6jpQsRnP1F2UeG8OHhywQ=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-macos-amd64.dmg";
--      hash = "sha256-1htSmQ+p7LMziwroG4aVY7HV1ZoLZ1YBDw2EHI4bh+k=";
-+      hash = "sha256-4b4xzr4shEBYhqQ+NZaew4ZSq3J5den5KPJ7X8UpTJ8=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-macos-arm64.dmg";
--      hash = "sha256-JFhzIhqdvcY3ssbKBoKyEcnX65C9OyVfTnGuuZJDAuw=";
-+      hash = "sha256-jCR/ypqGTp8swi1b9hgm4iWjGoKA2pW0mqxF8QJzYVk=";
-     };
-   };
- 
+diff --git a/pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet-ng.nix b/pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet-ng.nix
+new file mode 100644
+index 000000000000..be5af26af5db
+--- /dev/null
++++ b/pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet-ng.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  buildLua,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++buildLua (finalAttrs: {
++  pname = "mpv-cheatsheet-ng";
++  version = "0.1.0";
++  scriptPath = "cheatsheet.lua";
++
++  src = fetchFromGitHub {
++    owner = "ambroisie";
++    repo = "mpv-cheatsheet-ng";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5CVEf5SPNiYaKKp0tn4zhwUvP5R75HU5/B+l8KCXJNg=";
++  };
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "mpv script for looking up keyboard shortcuts";
++    homepage = "https://github.com/ambroisie/mpv-cheatsheet-ng";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.ambroisie ];
++  };
++})
