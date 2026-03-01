@@ -1,89 +1,56 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noctalia-shell: 4.5.0 -> 4.6.7
-Date: Sun, 01 Mar 2026 05:11:09 +0000
-Message-ID: <495434.patch.fed6f0610d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <495434@nixpkgs.nixlore.dev>
-References: <495434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.sing-box: use tun inbound for wireguard
+Date: Sun, 01 Mar 2026 05:14:52 +0000
+Message-ID: <495428.c3979129097@nixpkgs.nixlore.dev>
+In-Reply-To: <495428@nixpkgs.nixlore.dev>
+References: <495428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434/commits/fed6f0610d2f85ea441eaa82702f032d267a682a
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495428#issuecomment-3979129097
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shell
----
- pkgs/by-name/no/noctalia-shell/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-index ad18205b0b15..686661c059cd 100644
---- a/pkgs/by-name/no/noctalia-shell/package.nix
-+++ b/pkgs/by-name/no/noctalia-shell/package.nix
-@@ -6,7 +6,7 @@
- 
-   # build
-   qt6,
--  quickshell,
-+  noctalia-qs,
- 
-   # runtime deps
-   bluez,
-@@ -16,6 +16,7 @@
-   ddcutil,
-   wlsunset,
-   wl-clipboard,
-+  wlr-randr,
-   imagemagick,
-   wget,
-   gpu-screen-recorder,
-@@ -37,6 +38,7 @@
-   ddcutilSupport ? true,
-   wlsunsetSupport ? true,
-   wl-clipboardSupport ? true,
-+  wlr-randrSupport ? true,
-   imagemagickSupport ? true,
-   calendarSupport ? false,
-   # gpu-screen-recorder support was moved to an optional plugin in v4.0.0
-@@ -54,6 +56,7 @@ let
-   ++ lib.optional ddcutilSupport ddcutil
-   ++ lib.optional wlsunsetSupport wlsunset
-   ++ lib.optional wl-clipboardSupport wl-clipboard
-+  ++ lib.optional wlr-randrSupport wlr-randr
-   ++ lib.optional imagemagickSupport imagemagick
-   ++ lib.optional gpuScreenRecorderSupport gpu-screen-recorder;
- 
-@@ -68,13 +71,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "noctalia-shell";
--  version = "4.5.0";
-+  version = "4.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "noctalia-dev";
-     repo = "noctalia-shell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y5P0RYO9NKxa4UZBoGmmxtz3mEwJrBOfvdLJRGjV2Os=";
-+    hash = "sha256-6fuxf185uga/AaeFgN6VUygGE8bUEkzZSA1UQ1FFes4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -90,7 +93,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir -p $out/share/noctalia-shell $out/bin
--    ln -s ${quickshell}/bin/qs $out/bin/noctalia-shell
-+    ln -s ${noctalia-qs}/bin/qs $out/bin/noctalia-shell
- 
-     cp -R \
-       Assets Commons CREDITS.md Helpers Modules Services Shaders Scripts Widgets shell.qml \
-@@ -119,6 +122,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     mainProgram = "noctalia-shell";
-     maintainers = with lib.maintainers; [ spacedentist ];
--    platforms = quickshell.meta.platforms;
-+    platforms = noctalia-qs.meta.platforms;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495428 -p nixosTests.sing-box`
+Commit: [`e94a0b005115b0dba97fdaefbd880117f35f3834`](https://github.com/NixOS/nixpkgs/commit/e94a0b005115b0dba97fdaefbd880117f35f3834) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e94a0b005115b0dba97fdaefbd880117f35f3834..pull/495428/head))
+Merge: [`077225341d0ce506cb5f16745c12b7a9ebd15917`](https://github.com/NixOS/nixpkgs/commit/077225341d0ce506cb5f16745c12b7a9ebd15917)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22536497247
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.sing-box
+
+---
+
+Error logs: `x86_64-linux`
+
+nixosTests.sing-box
+<pre>!!! RequestedAssertionFailed: unit &quot;sys-devices-virtual-net-tun0.device&quot; is inactive and there are no pending jobs
+cleanup
+kill machine (pid 125)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill machine (pid 36)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill machine (pid 9)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill machine (pid 64)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill machine (pid 92)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/m1fw8l8y9ycxh5dzispbb7cwl6rra14l-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill vlan (pid 7)
+(finished: cleanup, in 0.03 seconds)
+vde_switch: Caught signal 15, cleaning up and exiting</pre>
