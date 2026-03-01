@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update hare to 0.26.0
-Date: Sun, 01 Mar 2026 10:39:52 +0000
-Message-ID: <491596.c3979721618@nixpkgs.nixlore.dev>
-In-Reply-To: <491596@nixpkgs.nixlore.dev>
-References: <491596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: move env variable into env, use finalAttrs
+Date: Sun, 01 Mar 2026 11:38:38 +0000
+Message-ID: <491917.r3871953521@nixpkgs.nixlore.dev>
+In-Reply-To: <491917@nixpkgs.nixlore.dev>
+References: <491917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491596#issuecomment-3979721618
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491917#pullrequestreview-3871953521
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicates https://github.com/NixOS/nixpkgs/pull/491489 and https://github.com/NixOS/nixpkgs/pull/495479
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
