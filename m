@@ -1,51 +1,49 @@
-From: "Anas Elgarhy" <anas.elgarhy.dev@gmail.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdl: 2.4 -> 2.5
-Date: Sun, 01 Mar 2026 06:11:02 +0000
-Message-ID: <495444.patch.eb21ae5d6a07@nixpkgs.nixlore.dev>
-In-Reply-To: <495444@nixpkgs.nixlore.dev>
-References: <495444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.r8168: 8.055.00 -> 8.056.02
+Date: Sun, 01 Mar 2026 06:12:50 +0000
+Message-ID: <495445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495444/commits/eb21ae5d6a078553ca21e5422fc079979055ced6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495445
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be40118308f5f63e1570a0b3e7dea575ce23517d)
----
- pkgs/by-name/qd/qdl/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/qd/qdl/package.nix b/pkgs/by-name/qd/qdl/package.nix
-index 81b455613c75..5e51f74c185b 100644
---- a/pkgs/by-name/qd/qdl/package.nix
-+++ b/pkgs/by-name/qd/qdl/package.nix
-@@ -1,5 +1,4 @@
- {
--
-   lib,
-   stdenv,
-   fetchFromGitHub,
-@@ -11,19 +10,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qdl";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchFromGitHub {
-     owner = "linux-msm";
-     repo = "qdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8jkuSNK7xTBUkBWzh766zKOlh+7pTr+e0xT1w3xifsw=";
-+    hash = "sha256-k6PMiKPwdV3eOFm9FEQPMbyN73DypAZ/UgwOR6aigHA=";
-   };
- 
--  postPatch = ''
--    substituteInPlace Makefile --replace-fail 'pkg-config' '${stdenv.cc.targetPrefix}pkg-config'
--  '';
--
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     libxml2
+Updated `r8168` from `8.055.00` to `8.056.02`
+Tested functionality on Linux 6.18
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495445
+base-commit: e5de12531e9cdfcac2da5573c91c97b3188a5160
