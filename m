@@ -1,28 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-cli-zig: init at 0.3.5
-Date: Sun, 01 Mar 2026 01:13:30 +0000
-Message-ID: <493300.rc2868107496@nixpkgs.nixlore.dev>
-In-Reply-To: <493300@nixpkgs.nixlore.dev>
-References: <493300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.35.3 -> 1.35.4, vaultwarden.webvault: 2026.1.0+0 -> 2026.1.1+0
+Date: Sun, 01 Mar 2026 01:28:05 +0000
+Message-ID: <493483.rc2868140110@nixpkgs.nixlore.dev>
+In-Reply-To: <493483.rc2850481076@nixpkgs.nixlore.dev>
+References: <493483@nixpkgs.nixlore.dev> <493483.rc2850481076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2868107496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493483#discussion_r2868140110
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fast-cli/package.nix b/pkgs/by-name/fa/fast-cli/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    owner = "mikkelam";
-> +    repo = "fast-cli";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-KKjxKQHiSYMaGCfX1+h6DQ809xHh9Yfv8B4PXvr3CwQ=";
-> +  };
+> diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+> @@ -80,6 +81,13 @@ let
+>  
+>                wait.until_not(EC.title_contains("Set a strong password"))
+>  
+> +              wait.until_not(EC.title_contains("Join organization"))
 > +
-> +  nativeBuildInputs = [
-> +    # zig
+> +              # NOTE: When testing this locally, the extensions must not be installed, otherwise this screen does not appear
 
-```suggestion
-```
+https://github.com/NixOS/nixpkgs/pull/495381
