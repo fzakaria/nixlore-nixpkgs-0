@@ -1,39 +1,38 @@
-From: "loner" <2788892716@qq.com>
+From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/94] python3Packages.pygobject-stubs: fix build
-Date: Sun, 01 Mar 2026 11:33:10 +0000
-Message-ID: <495495.patch.11041124eff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/94] gridtracker2: 2.260101.3->2.260111.0
+Date: Sun, 01 Mar 2026 11:33:11 +0000
+Message-ID: <495495.patch.6d202260b36a@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/11041124eff14f66fb5a5def7e7c4a85f9a011a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/6d202260b36ae12d00a0c295fb1f4ea930da4583
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygobject-stubs/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/gr/gridtracker2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject-stubs/default.nix b/pkgs/development/python-modules/pygobject-stubs/default.nix
-index 16c93b13bc6d..e912c5883434 100644
---- a/pkgs/development/python-modules/pygobject-stubs/default.nix
-+++ b/pkgs/development/python-modules/pygobject-stubs/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  typing-extensions,
+diff --git a/pkgs/by-name/gr/gridtracker2/package.nix b/pkgs/by-name/gr/gridtracker2/package.nix
+index 893fb85bef10..388875c6d01b 100644
+--- a/pkgs/by-name/gr/gridtracker2/package.nix
++++ b/pkgs/by-name/gr/gridtracker2/package.nix
+@@ -11,13 +11,13 @@
  }:
+ buildNpmPackage (finalAttrs: {
+   pname = "gridtracker2";
+-  version = "2.260101.3";
++  version = "2.260111.0";
  
- buildPythonPackage rec {
-@@ -19,6 +20,8 @@ buildPythonPackage rec {
+   src = fetchFromGitLab {
+     owner = "gridtracker.org";
+     repo = "gridtracker2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Gtz5/caaDAIwG/vqtOO9w5ouysAIzQgD7GcTvXri8T8=";
++    hash = "sha256-LcaIOzCMtJxeMs7kEqTYmgMlrV62+HOXmG5wk67NUoE=";
+   };
  
-   build-system = [ setuptools ];
- 
-+  dependencies = [ typing-extensions ];
-+
-   # This package does not include any tests.
-   doCheck = false;
- 
+   npmDepsHash = "sha256-8bhOfLLsNSK+/mXku5ukLr65bfk+RwC3SyOGRHndqVQ=";
