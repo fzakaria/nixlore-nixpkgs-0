@@ -1,13 +1,13 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "3541" <3541@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel_9: init at 9.0.1
-Date: Sun, 01 Mar 2026 21:25:19 +0000
-Message-ID: <476183.rc2869824089@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 21:41:08 +0000
+Message-ID: <476183.rc2869843399@nixpkgs.nixlore.dev>
 In-Reply-To: <476183.rc2867385244@nixpkgs.nixlore.dev>
 References: <476183@nixpkgs.nixlore.dev> <476183.rc2867385244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#discussion_r2869824089
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476183#discussion_r2869843399
+X-GitHub-Login: 3541
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +-#!/usr/bin/env bash
 > ++#!/bin/sh
 
-actually /usr/bin/env bash should be handled by shebang patcher https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/patch-shebangs.sh#L4 haven't tried to debug further yet
+I didn't specifically try /usr/bin/env bash, since I assumed it wouldn't work because of that linked issue. 
+
+The script seems to get executed at least once *during* vendoring, so I am unsure whether we can entirely rely on the fixup. Nevertheless, will give this a try today.
