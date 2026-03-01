@@ -1,22 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "NooNameR" <NooNameR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-nixos: 2.1.1 -> 2.2.0
-Date: Sun, 01 Mar 2026 10:41:51 +0000
-Message-ID: <486948.rc2868807007@nixpkgs.nixlore.dev>
-In-Reply-To: <486948.rc2868104393@nixpkgs.nixlore.dev>
-References: <486948@nixpkgs.nixlore.dev> <486948.rc2868104393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
+Date: Sun, 01 Mar 2026 11:13:08 +0000
+Message-ID: <486972.c3979767725@nixpkgs.nixlore.dev>
+In-Reply-To: <486972@nixpkgs.nixlore.dev>
+References: <486972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486948#discussion_r2868807007
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#issuecomment-3979767725
+X-GitHub-Login: NooNameR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
-> @@ -29,6 +29,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      anthropic
->      pytestCheckHook
->      pytest-asyncio
-> +    pytest-cov
-
-#495486
+heya, is this PR still active ? :)
