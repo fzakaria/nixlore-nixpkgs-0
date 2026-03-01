@@ -1,27 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnx-asr: disable pythonImportsCheck on aarch64-linux
-Date: Sun, 01 Mar 2026 14:33:06 +0000
-Message-ID: <495491.c3980099586@nixpkgs.nixlore.dev>
-In-Reply-To: <495491@nixpkgs.nixlore.dev>
-References: <495491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monkeys-audio: 12.34 -> 12.36
+Date: Sun, 01 Mar 2026 14:42:33 +0000
+Message-ID: <495313.c3980121347@nixpkgs.nixlore.dev>
+In-Reply-To: <495313@nixpkgs.nixlore.dev>
+References: <495313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495491#issuecomment-3980099586
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495313#issuecomment-3980121347
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya wants to merge this PR.
+`flacon` failure is unrelated:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+```
+Build Status for nixpkgs.flacon.x86_64-linux on jobset nixos/unstable
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.flacon.x86_64-linux
+✖ (Dependency failed)  flacon-12.0.0  2026-02-24  https://hydra.nixos.org/build/322111268
+✔                      flacon-12.0.0  2026-02-17  https://hydra.nixos.org/build/321911906
+✔                      flacon-12.0.0  2026-02-03  https://hydra.nixos.org/build/320833316
+✔                      flacon-12.0.0  2026-01-30  https://hydra.nixos.org/build/320752272
+✔                      flacon-12.0.0  2026-01-22  https://hydra.nixos.org/build/319710061
+✔                      flacon-12.0.0  2026-01-22  https://hydra.nixos.org/build/319589041
+✔                      flacon-12.0.0  2026-01-11  https://hydra.nixos.org/build/318793739
+✔                      flacon-12.0.0  2026-01-02  https://hydra.nixos.org/build/318334335
+✖ (Dependency failed)  flacon-12.0.0  2025-12-31  https://hydra.nixos.org/build/317835614
+✔                      flacon-12.0.0  2025-12-24  https://hydra.nixos.org/build/317060162
 
-:x: Pull Request could not be merged (#305350)
+input: nixpkgs
+type: Git checkout
+value: https://github.com/nixos/nixpkgs.git
+revision: 28b0c9a726c808030179c680756f9840172dc9d7
+store_path: /nix/store/p2mrjkj1clw57gi2rm1h37nl4smv9qp4-source
+
+input: stableBranch
+type: Boolean
+value: false
+```
