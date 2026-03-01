@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.govee-ble: 1.1.0 -> 1.2.0
-Date: Sun, 01 Mar 2026 09:05:30 +0000
-Message-ID: <495467.patch.9e8bcf874236@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.govee-ble: migrate to finalAttrs
+Date: Sun, 01 Mar 2026 09:05:31 +0000
+Message-ID: <495467.patch.3c69cee44b14@nixpkgs.nixlore.dev>
 In-Reply-To: <495467@nixpkgs.nixlore.dev>
 References: <495467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495467/commits/9e8bcf8742366c59762b725c6c36601750941e63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495467/commits/3c69cee44b146eabb0162fd62e102de86831a4b0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/govee-ble/compare/v1.1.0...v1.2.0
-
-Changelog: https://github.com/bluetooth-devices/govee-ble/blob/v1.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/govee-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/govee-ble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/govee-ble/default.nix b/pkgs/development/python-modules/govee-ble/default.nix
-index 7ca574f3d7de..eb7e3f3d1639 100644
+index eb7e3f3d1639..5831629f8e20 100644
 --- a/pkgs/development/python-modules/govee-ble/default.nix
 +++ b/pkgs/development/python-modules/govee-ble/default.nix
-@@ -13,14 +13,14 @@
+@@ -11,7 +11,7 @@
+   sensor-state-data,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "govee-ble";
--  version = "1.1.0";
-+  version = "1.2.0";
+   version = "1.2.0";
    pyproject = true;
- 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
      repo = "govee-ble";
-     tag = "v${version}";
--    hash = "sha256-fIQZd25NlkFE24d2ro5N4liFneH2SdGBw4gkJKoSqnk=";
-+    hash = "sha256-+qzSNwV+2h75LVly7kZaaulKQp5Hp0N8k05BauN1TXo=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-+qzSNwV+2h75LVly7kZaaulKQp5Hp0N8k05BauN1TXo=";
    };
  
-   build-system = [ poetry-core ];
+@@ -42,8 +42,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for Govee BLE devices";
+     homepage = "https://github.com/Bluetooth-Devices/govee-ble";
+-    changelog = "https://github.com/bluetooth-devices/govee-ble/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/bluetooth-devices/govee-ble/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
