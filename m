@@ -1,48 +1,38 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spdlog: fix musl build
-Date: Sun, 01 Mar 2026 10:38:05 +0000
-Message-ID: <495483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spdlog: fix musl build
+Date: Sun, 01 Mar 2026 10:38:06 +0000
+Message-ID: <495483.patch.e783cdf76a45@nixpkgs.nixlore.dev>
+In-Reply-To: <495483@nixpkgs.nixlore.dev>
+References: <495483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495483/commits/e783cdf76a452fba728fa3a392daf153693f9b43
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes `nix-build -A pkgsMusl.spdlog` by cherry-picking [this](https://github.com/gabime/spdlog/pull/3542) upstreamed patch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495483
-base-commit: c6798d292d72e7ebaa516d37817b740212356eb7
+ pkgs/by-name/sp/spdlog/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/sp/spdlog/package.nix b/pkgs/by-name/sp/spdlog/package.nix
+index 11589629b129..c25ad11767cd 100644
+--- a/pkgs/by-name/sp/spdlog/package.nix
++++ b/pkgs/by-name/sp/spdlog/package.nix
+@@ -25,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-bL3hQmERXNwGmDoi7+wLv/TkppGhG6cO47k1iZvJGzY=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Remove when updating past 1.17.0. Fixes `pkgsMusl.spdlog` build.
++      url = "https://github.com/gabime/spdlog/commit/0f7562a0f9273cfc71fddc6ae52ebff7a490fa04.patch";
++      name = "tests-timezone-Provide-DST-rules-when-setting-TZ-on-POSIX-systems";
++      hash = "sha256-jsw3AgTXeRdU2ncuzAkYp6SPrBKntz2I3NLOjAPkW78=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+   # Required to build tests, even if they aren't executed
+   buildInputs = [ catch2_3 ];
