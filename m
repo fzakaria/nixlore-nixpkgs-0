@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0-unstable-2026-02-21 -> 0-unstable-2026-03-01
-Date: Sun, 01 Mar 2026 22:01:02 +0000
-Message-ID: <495626.patch.9cf4d12b3052@nixpkgs.nixlore.dev>
-In-Reply-To: <495626@nixpkgs.nixlore.dev>
-References: <495626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chronicler: init at 0.47.0
+Date: Sun, 01 Mar 2026 22:01:27 +0000
+Message-ID: <495618.rc2869872722@nixpkgs.nixlore.dev>
+In-Reply-To: <495618.patch.b088f496315d@nixpkgs.nixlore.dev>
+References: <495618@nixpkgs.nixlore.dev> <495618.patch.b088f496315d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495626/commits/9cf4d12b3052283abf83ffb35b1e01a76562dce1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495618#discussion_r2869872722
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -322,7 +322,9 @@ with pkgs;
+>    chef-cli = callPackage ../tools/misc/chef-cli { };
+>  
+>    coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
+> -
+> +  
+> +  chronicler = callPackage ../applications/editors/chronicler { };
+> +
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index e552b2beebd7..d48542b57eed 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -9,12 +9,12 @@
- }:
- let
-   pname = "models-dev";
--  version = "0-unstable-2026-02-21";
-+  version = "0-unstable-2026-03-01";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "models.dev";
--    rev = "c36b8e94339b004bddc0d84f816bcac14babe1ba";
--    hash = "sha256-z8yswVNWuf/aDbwirp99nCw4VCfzCVIOB4+5s5CKo3I=";
-+    rev = "fec48b83d3ef80134f2636202bbb81774ecf631a";
-+    hash = "sha256-nxUVyGzFwO7slGZr6lSHYqJKtEzYpW+eLxfMtAV28fk=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+Please move your package into `pkgs/by-name/ch/chronicler/package.nix`. This will make the package auto resolved and no longer requiring an entry within `all-packages.nix`. This is now the preferred way to add new packages!
