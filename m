@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrsync: init at 0.3
-Date: Sun, 01 Mar 2026 04:14:19 +0000
-Message-ID: <484131.merged.1772338459@nixpkgs.nixlore.dev>
-In-Reply-To: <484131@nixpkgs.nixlore.dev>
-References: <484131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipse: 1.1.0 -> 1.2.1
+Date: Sun, 01 Mar 2026 04:39:01 +0000
+Message-ID: <484504.rc2868413944@nixpkgs.nixlore.dev>
+In-Reply-To: <484504@nixpkgs.nixlore.dev>
+References: <484504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484504#discussion_r2868413944
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 136e3fa84c684a61784b82a667ef85de2e0b27f9.
+> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
+> @@ -2,26 +2,59 @@
+> [...]
+> +  stdenv,
+> +  enableWayland ? true,
+> +  enableX11 ? false,
+>  }:
+>  
+> -buildGoModule rec {
+> +let
+>    pname = "clipse";
+
+```suggestion
+```
