@@ -1,37 +1,28 @@
-From: "luojiyin" <luojiyin@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] fix: typo Adresses -> Addresses in kavita.nix
-Date: Sun, 01 Mar 2026 06:02:40 +0000
-Message-ID: <495442.patch.41f5e21d81de@nixpkgs.nixlore.dev>
-In-Reply-To: <495442@nixpkgs.nixlore.dev>
-References: <495442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] servo: 0.0.4 -> 0.0.5
+Date: Sun, 01 Mar 2026 06:05:15 +0000
+Message-ID: <495343.c3979222417@nixpkgs.nixlore.dev>
+In-Reply-To: <495343@nixpkgs.nixlore.dev>
+References: <495343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495442/commits/41f5e21d81dec18a1967da9f2f4e69adef34872e
-X-GitHub-Login: luojiyin1987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495343#issuecomment-3979222417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/kavita.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@eljamm wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/kavita.nix b/nixos/modules/services/web-apps/kavita.nix
-index bd42fb0885b3..6196fd15f9b3 100644
---- a/nixos/modules/services/web-apps/kavita.nix
-+++ b/nixos/modules/services/web-apps/kavita.nix
-@@ -15,12 +15,12 @@ in
- {
-   imports = [
-     (lib.mkChangedOptionModule
--      [ "services" "kavita" "ipAdresses" ]
-+      [ "services" "kavita" "ipAddresses" ]
-       [ "services" "kavita" "settings" "IpAddresses" ]
-       (
-         config:
-         let
--          value = lib.getAttrFromPath [ "services" "kavita" "ipAdresses" ] config;
-+          value = lib.getAttrFromPath [ "services" "kavita" "ipAddresses" ] config;
-         in
-         lib.concatStringsSep "," value
-       )
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
