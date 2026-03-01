@@ -1,38 +1,29 @@
 From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gforth: 0.7.9_20251203 -> 0.7.9_20260224
-Date: Sun, 01 Mar 2026 22:45:04 +0000
-Message-ID: <495636.patch.d59d89f9835a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gforth: Add rafaelrc as maintainer
+Date: Sun, 01 Mar 2026 22:45:05 +0000
+Message-ID: <495636.patch.a7aa6a06a090@nixpkgs.nixlore.dev>
 In-Reply-To: <495636@nixpkgs.nixlore.dev>
 References: <495636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495636/commits/d59d89f9835a7739bef6cd8506aa9a1eb71b5ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495636/commits/a7aa6a06a0907bd74f849e9a1c0a841c3b81ca4a
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gf/gforth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gf/gforth/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/gf/gforth/package.nix b/pkgs/by-name/gf/gforth/package.nix
-index 54cdecf7fcf1..db1e2d5f37e8 100644
+index db1e2d5f37e8..874841ff5a13 100644
 --- a/pkgs/by-name/gf/gforth/package.nix
 +++ b/pkgs/by-name/gf/gforth/package.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gforth";
--  version = "0.7.9_20251203";
-+  version = "0.7.9_20260224";
- 
-   src = fetchFromGitHub {
-     owner = "forthy42";
-     repo = "gforth";
-     rev = finalAttrs.version;
--    hash = "sha256-d1LU6FGnGOzL5Tdl0VLkYzHH+pUevGNCNwIqudS8emg=";
-+    hash = "sha256-8qHfoqhzDn3FmKqTCo/72xtjWFUo9+crFFcGvbHxI0E=";
+@@ -65,5 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+     broken = stdenv.hostPlatform.isDarwin;
+     platforms = lib.platforms.all;
+     mainProgram = "gforth";
++    maintainers = with lib.maintainers; [ rafaelrc ];
    };
- 
-   patches = [ ./use-nproc-instead-of-fhs.patch ];
+ })
