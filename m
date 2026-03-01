@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/94] svu: 3.3.0 -> 3.4.0
-Date: Sun, 01 Mar 2026 11:33:40 +0000
-Message-ID: <495495.patch.05822e31945f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_37/94]_goldendict-ng:_25.10.2_=E2=86=92_26.3.0?=
+Date: Sun, 01 Mar 2026 11:33:41 +0000
+Message-ID: <495495.patch.2f58ad92a573@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/05822e31945f7c9b2e0a848d6188c88d78439c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/2f58ad92a573ca3dfabb1c7c4139f40cef9c4b39
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/svu/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/go/goldendict-ng/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sv/svu/package.nix b/pkgs/by-name/sv/svu/package.nix
-index b504e888d299..9a7602fa6612 100644
---- a/pkgs/by-name/sv/svu/package.nix
-+++ b/pkgs/by-name/sv/svu/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/go/goldendict-ng/package.nix b/pkgs/by-name/go/goldendict-ng/package.nix
+index 600081eb7b6e..0016ba1628aa 100644
+--- a/pkgs/by-name/go/goldendict-ng/package.nix
++++ b/pkgs/by-name/go/goldendict-ng/package.nix
+@@ -23,13 +23,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "svu";
--  version = "3.3.0";
-+  version = "3.4.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "goldendict-ng";
+-  version = "25.10.2";
++  version = "26.3.0";
  
    src = fetchFromGitHub {
-     owner = "caarlos0";
-     repo = "svu";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-3Rj+2ROo9TuWc2aZ8kkGeXH+PHjKva6nD7wlXHY/LQg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KSNf4FQ7Shh0ggdoy9oFuM6AIoDKMaAO2NlvCFWHW8c=";
+     owner = "xiaoyifang";
+     repo = "goldendict-ng";
+-    tag = "v${finalAttrs.version}-Release.673d1b90";
+-    hash = "sha256-afzMUko09vGmQvu6sob8jYfVUvQECoUdAmIbLIoh1Dw=";
++    tag = "v${finalAttrs.version}-Release.fce2b872";
++    hash = "sha256-DLo3dVoeib/lIp6jKeMyeREN6pHufa3HhyNIxtu3Q94=";
    };
  
--  vendorHash = "sha256-2QznJ28lp/+f4MIbu4Wi5Kx46B7IIHGYGofY7B1OEjo=";
-+  vendorHash = "sha256-SWS8P2eJ1lPjPQ4GmvPcHg4II3Dv72b7UbyFg2uRj6g=";
- 
-   ldflags = [
-     "-s"
+   strictDeps = true;
