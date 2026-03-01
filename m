@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torch-mlir: init at unstable-2026-02-12
-Date: Sun, 01 Mar 2026 01:07:20 +0000
-Message-ID: <490242.rc2868101482@nixpkgs.nixlore.dev>
-In-Reply-To: <490242.patch.55427e0e13f6@nixpkgs.nixlore.dev>
-References: <490242@nixpkgs.nixlore.dev> <490242.patch.55427e0e13f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: init at 3.0.1
+Date: Sun, 01 Mar 2026 01:07:24 +0000
+Message-ID: <490382.c3978769962@nixpkgs.nixlore.dev>
+In-Reply-To: <490382@nixpkgs.nixlore.dev>
+References: <490382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490242#discussion_r2868101482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490382#issuecomment-3978769962
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/torch-mlir/package.nix b/pkgs/by-name/to/torch-mlir/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +    runHook postConfigure
-> +  '';
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    cmake --build build --target tools/torch-mlir/all TorchMLIRPythonModules -- -j''${NIX_BUILD_CORES:-1}
+## `nixpkgs-review` result
 
-and the standard cmake build phase
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490382`
+Commit: `106e2502e4801b9a842ecd4eabf45a133605aa4d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- tuxbox
+- tuxbox.dist
