@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SZanko" <SZanko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.celery-redbeat: 2.8.1 -> 2.9.0
-Date: Sun, 01 Mar 2026 02:49:07 +0000
-Message-ID: <495403.patch.a19ac45f8867@nixpkgs.nixlore.dev>
-In-Reply-To: <495403@nixpkgs.nixlore.dev>
-References: <495403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/probe-rs-tools: init module
+Date: Sun, 01 Mar 2026 02:50:09 +0000
+Message-ID: <495396.c3978922179@nixpkgs.nixlore.dev>
+In-Reply-To: <495396@nixpkgs.nixlore.dev>
+References: <495396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495403/commits/a19ac45f88674c1990c77556e97a37e1db064ab7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495396#issuecomment-3978922179
+X-GitHub-Login: SZanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/celery-redbeat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/celery-redbeat/default.nix b/pkgs/development/python-modules/celery-redbeat/default.nix
-index 9e58ef8a0d0b..e8271e625051 100644
---- a/pkgs/development/python-modules/celery-redbeat/default.nix
-+++ b/pkgs/development/python-modules/celery-redbeat/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "celery-redbeat";
--  version = "2.8.1";
-+  version = "2.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "celery";
-     repo = "django-celery-beat";
-     tag = "v${version}";
--    hash = "sha256-pakOpch5r2ug0UDSqEU34qr4Tz1/mkuFiHW+IOUuGcc=";
-+    hash = "sha256-UGKMSXB+Hg865sAk5ePc/noO3eNTr7b3pp7tvNvn1T8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495396`
+Commit: [`616c22760fcb1d37253bc27c3e08aa94dc4c8493`](https://github.com/NixOS/nixpkgs/commit/616c22760fcb1d37253bc27c3e08aa94dc4c8493) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/616c22760fcb1d37253bc27c3e08aa94dc4c8493..pull/495396/head))
+Merge: [`dc2f51ebbd93cb27352a232c32aebd6aaff96716`](https://github.com/NixOS/nixpkgs/commit/dc2f51ebbd93cb27352a232c32aebd6aaff96716)
+
+Logs: https://github.com/SZanko/nixpkgs-review-gha/actions/runs/22534404854
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
