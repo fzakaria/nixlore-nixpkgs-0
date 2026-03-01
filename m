@@ -1,51 +1,93 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pam: add u2f.control option
-Date: Sun, 01 Mar 2026 01:17:08 +0000
-Message-ID: <495378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pam: rename u2fAuth -> u2f.enable
+Date: Sun, 01 Mar 2026 01:17:09 +0000
+Message-ID: <495378.patch.d0ea24542dac@nixpkgs.nixlore.dev>
+In-Reply-To: <495378@nixpkgs.nixlore.dev>
+References: <495378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495378/commits/d0ea24542dac2ad37ae9644544a105af4c1a17ea
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an option to configure a service-specific `control` for the `u2f` rule. Adding to address [a use case in the wild](https://discourse.nixos.org/t/login-to-sddm-with-yubikey-doesnt-unlock-kde-wallet/74344).
-
-I would like to build a general solution for global service configuration defaults, but I ran into some snags with the module system. This will help users now until a general solution exists.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-    - `nixosTests.pam-u2f`
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495378
-base-commit: 27c3e94446bb9473debc2bcf37ae92e73def614e
+ nixos/modules/programs/i3lock.nix |  4 ++--
+ nixos/modules/security/pam.nix    | 27 +++++++++++++++------------
+ 2 files changed, 17 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/programs/i3lock.nix b/nixos/modules/programs/i3lock.nix
+index 1b4091abaac3..79b62635a454 100644
+--- a/nixos/modules/programs/i3lock.nix
++++ b/nixos/modules/programs/i3lock.nix
+@@ -32,7 +32,7 @@ in
+         description = ''
+           Whether to enable U2F support in the i3lock program.
+           U2F enables authentication using a hardware device, such as a security key.
+-          When U2F support is enabled, the i3lock program will set the setuid bit on the i3lock binary and enable the pam u2fAuth service,
++          When U2F support is enabled, the i3lock program will set the setuid bit on the i3lock binary and enable the pam u2f service,
+         '';
+       };
+     };
+@@ -51,7 +51,7 @@ in
+       source = "${cfg.package.out}/bin/i3lock";
+     };
+ 
+-    security.pam.services.i3lock.u2fAuth = cfg.u2fSupport;
++    security.pam.services.i3lock.u2f.enable = cfg.u2fSupport;
+ 
+   };
+ 
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index d568b32a45a3..7ec024b5e09c 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -135,6 +135,7 @@ let
+ 
+       imports = [
+         (lib.mkRenamedOptionModule [ "enableKwallet" ] [ "kwallet" "enable" ])
++        (lib.mkRenamedOptionModule [ "u2fAuth" ] [ "u2f" "enable" ])
+       ];
+ 
+       options = {
+@@ -202,17 +203,19 @@ let
+           '';
+         };
+ 
+-        u2fAuth = lib.mkOption {
+-          default = config.security.pam.u2f.enable;
+-          defaultText = lib.literalExpression "config.security.pam.u2f.enable";
+-          type = lib.types.bool;
+-          description = ''
+-            If set, users listed in
+-            {file}`$XDG_CONFIG_HOME/Yubico/u2f_keys` (or
+-            {file}`$HOME/.config/Yubico/u2f_keys` if XDG variable is
+-            not set) are able to log in with the associated U2F key. Path can be
+-            changed using {option}`security.pam.u2f.authFile` option.
+-          '';
++        u2f = {
++          enable = lib.mkOption {
++            default = config.security.pam.u2f.enable;
++            defaultText = lib.literalExpression "config.security.pam.u2f.enable";
++            type = lib.types.bool;
++            description = ''
++              If set, users listed in
++              {file}`$XDG_CONFIG_HOME/Yubico/u2f_keys` (or
++              {file}`$HOME/.config/Yubico/u2f_keys` if XDG variable is
++              not set) are able to log in with the associated U2F key. Path can be
++              changed using {option}`security.pam.u2f.authFile` option.
++            '';
++          };
+         };
+ 
+         usshAuth = lib.mkOption {
+@@ -1045,7 +1048,7 @@ let
+                   in
+                   {
+                     name = "u2f";
+-                    enable = cfg.u2fAuth;
++                    enable = cfg.u2f.enable;
+                     control = u2f.control;
+                     modulePath = "${pkgs.pam_u2f}/lib/security/pam_u2f.so";
+                     inherit (u2f) settings;
