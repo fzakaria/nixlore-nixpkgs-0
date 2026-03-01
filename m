@@ -1,15 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wasmtime can panic when adding excessive fields to a `wasi:http/types.fields` instance
-Date: Sun, 01 Mar 2026 09:24:46 +0000
-Message-ID: <494715.c3979565941@nixpkgs.nixlore.dev>
-In-Reply-To: <494715@nixpkgs.nixlore.dev>
-References: <494715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-fillets-ng: move icon to spec-compliant location
+Date: Sun, 01 Mar 2026 10:28:13 +0000
+Message-ID: <494640.merged.1772360893@nixpkgs.nixlore.dev>
+In-Reply-To: <494640@nixpkgs.nixlore.dev>
+References: <494640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494715#issuecomment-3979565941
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494640
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/495470
+Merged into master as c311e79ca97b8704ab30a6ad7671200835ead230.
