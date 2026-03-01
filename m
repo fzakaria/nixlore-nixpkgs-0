@@ -1,17 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
-Date: Sun, 01 Mar 2026 03:56:17 +0000
-Message-ID: <489388.c3979022749@nixpkgs.nixlore.dev>
-In-Reply-To: <489388@nixpkgs.nixlore.dev>
-References: <489388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] _7zz: 25.01 -> 26.00, enable asm, _7zip-zstd: init at 25.01-v1.5.7-R4
+Date: Sun, 01 Mar 2026 04:17:44 +0000
+Message-ID: <489204.r3871318294@nixpkgs.nixlore.dev>
+In-Reply-To: <489204@nixpkgs.nixlore.dev>
+References: <489204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489388#issuecomment-3979022749
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489204#pullrequestreview-3871318294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vicgeentor and now the module is available :)
+Approved.
 
-thanks for keeping up with my progress ^^
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
