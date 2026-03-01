@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Midar" <Midar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-hardware-acceleration: init at 0.8.0
-Date: Sun, 15 Feb 2026 21:56:52 +0000
-Message-ID: <441026.merged.1771192612@nixpkgs.nixlore.dev>
-In-Reply-To: <441026@nixpkgs.nixlore.dev>
-References: <441026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] objfw: 1.3.2 -> 1.4.1; add an option for ssl support; enable darwin
+Date: Sun, 01 Mar 2026 19:07:12 +0000
+Message-ID: <441043.c3980799826@nixpkgs.nixlore.dev>
+In-Reply-To: <441043@nixpkgs.nixlore.dev>
+References: <441043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441026
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441043#issuecomment-3980799826
+X-GitHub-Login: Midar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ff9490e3f2ad5ee7577534a9df7b445a6ad88f8.
+@khaneliman @Aleksanaa @NickCao Friendly ping, @steeleduncan has been trying to get this in for 6 months now and meanwhile upstream is at 1.5.1 already.
