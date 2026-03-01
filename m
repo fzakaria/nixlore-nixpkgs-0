@@ -1,38 +1,49 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/14]_bonsai:_1.2.1_=E2=86=92_1.5.1?=
-Date: Sun, 01 Mar 2026 10:08:26 +0000
-Message-ID: <495479.patch.7502a6ca01b9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/14]_haredo:_1.0.5_=E2=86=92_1.0.6?=
+Date: Sun, 01 Mar 2026 10:08:27 +0000
+Message-ID: <495479.patch.c09fa7ad381f@nixpkgs.nixlore.dev>
 In-Reply-To: <495479@nixpkgs.nixlore.dev>
 References: <495479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479/commits/7502a6ca01b9d659f4338e27f6077a0a919d5b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479/commits/c09fa7ad381f5171e014a4b7427580c9453c7136
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bonsai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/haredo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bonsai/package.nix b/pkgs/by-name/bo/bonsai/package.nix
-index 150e87e52459..b9cd7b49fe6b 100644
---- a/pkgs/by-name/bo/bonsai/package.nix
-+++ b/pkgs/by-name/bo/bonsai/package.nix
-@@ -9,13 +9,13 @@
- 
+diff --git a/pkgs/by-name/ha/haredo/package.nix b/pkgs/by-name/ha/haredo/package.nix
+index 62fd701f099f..2954ec587498 100644
+--- a/pkgs/by-name/ha/haredo/package.nix
++++ b/pkgs/by-name/ha/haredo/package.nix
+@@ -11,7 +11,7 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "bonsai";
--  version = "1.2.1";
-+  version = "1.5.1";
+   pname = "haredo";
+-  version = "1.0.5";
++  version = "1.0.6";
  
-   src = fetchFromSourcehut {
-     owner = "~stacyharper";
-     repo = "bonsai";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WAne0628lELQanUv2lg8Y9QEikZVAT7Xtkndhs8Ozjw=";
-+    hash = "sha256-cAlTppDNXXZaL5bG+h4jANfFg2OBd0WqEmDBmY5IvZ8=";
+   outputs = [
+     "out"
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "~autumnull";
+     repo = "haredo";
+     rev = finalAttrs.version;
+-    hash = "sha256-gpui5FVRw3NKyx0AB/4kqdolrl5vkDudPOgjHc/IE4U=";
++    hash = "sha256-wjowPlSIotP8RSV0whiVWne+irtDdoPD+iSC2F9GVfs=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   checkPhase = ''
+     runHook preCheck
+ 
+-    ./bin/haredo ''${enableParallelChecking:+-j$NIX_BUILD_CORES} test
++    ./bin/haredo ''${enableParallelChecking:+-j$NIX_BUILD_CORES} test/all
+ 
+     runHook postCheck
+   '';
