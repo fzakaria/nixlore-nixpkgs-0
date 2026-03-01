@@ -1,12 +1,12 @@
 From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update intel-media-driver version to 25.4.6
-Date: Sun, 01 Mar 2026 12:14:14 +0000
-Message-ID: <495503.c3979849777@nixpkgs.nixlore.dev>
-In-Reply-To: <495503@nixpkgs.nixlore.dev>
-References: <495503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Oracle GraalVM hashes and URLs to version 25.0.2
+Date: Sun, 01 Mar 2026 12:14:18 +0000
+Message-ID: <495505.c3979849874@nixpkgs.nixlore.dev>
+In-Reply-To: <495505@nixpkgs.nixlore.dev>
+References: <495505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495503#issuecomment-3979849777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495505#issuecomment-3979849874
 X-GitHub-Login: umbrageodotus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
