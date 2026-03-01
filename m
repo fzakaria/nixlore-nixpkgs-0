@@ -1,31 +1,27 @@
-From: "Skye J" <skye@skyenet.online>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] augeas: fixed darwin builds
-Date: Sun, 01 Mar 2026 02:52:57 +0000
-Message-ID: <495405.patch.90df27cbc73e@nixpkgs.nixlore.dev>
-In-Reply-To: <495405@nixpkgs.nixlore.dev>
-References: <495405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oathkeeper: fix ldflags for build info
+Date: Sun, 01 Mar 2026 02:55:03 +0000
+Message-ID: <495402.c3978928785@nixpkgs.nixlore.dev>
+In-Reply-To: <495402@nixpkgs.nixlore.dev>
+References: <495402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495405/commits/90df27cbc73e71d05fb02febcec76b3eb6257a8b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495402#issuecomment-3978928785
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ce87c045c26e3939f7c870c350a3ebeaf46edec)
----
- pkgs/by-name/au/augeas/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/augeas/package.nix b/pkgs/by-name/au/augeas/package.nix
-index ddf84c05ccf5..56b110920ea0 100644
---- a/pkgs/by-name/au/augeas/package.nix
-+++ b/pkgs/by-name/au/augeas/package.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-     ./bootstrap --gnulib-srcdir=.gnulib
-   '';
- 
-+  configureFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "--disable-gnulib-tests" ];
-   nativeBuildInputs = [
-     autoreconfHook
-     bison
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495402`
+Commit: `d717fc4cefc1dc6dc8dba54c2c2e254db839956c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oathkeeper
