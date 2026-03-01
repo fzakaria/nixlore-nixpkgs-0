@@ -1,91 +1,54 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] removed
-Date: Sun, 01 Mar 2026 18:17:26 +0000
-Message-ID: <495556.c3980681206@nixpkgs.nixlore.dev>
-In-Reply-To: <495556@nixpkgs.nixlore.dev>
-References: <495556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrct2: 0.4.31 -> 0.4.32, add assets fetch functionality
+Date: Sun, 01 Mar 2026 18:18:41 +0000
+Message-ID: <495567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495556#issuecomment-3980681206
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495567
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Bumps to latest version
+- Removes now unnecessary asset checks. See: https://github.com/OpenRCT2/OpenRCT2/pull/25968
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.32
+Diff: https://github.com/OpenRCT2/OpenRCT2/compare/v0.4.31...v0.4.32
 
-Command: `nixpkgs-review pr 495556`
-Commit: `2cc4ac655b7e64cca155f8f219149695fdab9b11`
+I'm not particularly in love with how I've implemented it here, but it does work. It allows for us to easily use nix-update now, so no need for manual updates anymore! Any suggestions on how to do this better would be greatly appreciated.
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 21 packages failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- gnat16Packages.gnatcoll-core
-- gnat16Packages.gnatcoll-cpp
-- gnat16Packages.gnatcoll-db2ada
-- gnat16Packages.gnatcoll-gmp
-- gnat16Packages.gnatcoll-iconv
-- gnat16Packages.gnatcoll-lzma
-- gnat16Packages.gnatcoll-omp
-- gnat16Packages.gnatcoll-postgres
-- gnat16Packages.gnatcoll-python3
-- gnat16Packages.gnatcoll-readline
-- gnat16Packages.gnatcoll-sql
-- gnat16Packages.gnatcoll-sqlite
-- gnat16Packages.gnatcoll-syslog
-- gnat16Packages.gnatcoll-xref
-- gnat16Packages.gnatcoll-zlib
-- gnat16Packages.gnatinspect
-- gnat16Packages.gnatprove
-- gnat16Packages.gpr2
-- gnat16Packages.gprbuild
-- gnat16Packages.gprbuild-boot
-- gnat16Packages.xmlada
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 15 packages built:
-
-- gcc16
-- gcc16.info
-- gcc16.man
-- gcc16Stdenv
-- gccgo16
-- gccgo16.info
-- gccgo16.man
-- gfortran16
-- gfortran16.info
-- gfortran16.man
-- gnat16 (gnat16Packages.gnat)
-- gnat16.info (gnat16Packages.gnat.info)
-- gnat16.man (gnat16Packages.gnat.man)
-- tests.cc-wrapper.gccTests.gcc16Stdenv
-- tests.cc-wrapper.supported
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-gnat16Packages.gprbuild-boot
-<pre>gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-names.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-opt.ads
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-osint.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-output.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-proc.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-script.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-snames.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-tree.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-util.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr-util-aux.adb
-gpr-osint.adb:30:06: warning: &quot;System.CRTL&quot; is an internal GNAT unit [-gnatwi]
-gpr-osint.adb:30:06: warning: use of this unit is non-portable and version-dependent [-gnatwi]
-gpr-osint.adb:31:06: warning: &quot;System.OS_Constants&quot; is an internal GNAT unit [-gnatwi]
-gpr-osint.adb:31:06: warning: use of this unit is non-portable and version-dependent [-gnatwi]
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/gpr/src/gpr_build_util.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/src/gprbuild.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/src/gprbuild-compile.adb
-gcc -c -I./ -I/build/gprbuild-25.0.0/src -I/build/gprbuild-25.0.0/gpr/src -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/sax -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/dom -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/schema -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/unicode -I/nix/store/0253xs18950603qgnwd032whccb4mqyp-xmlada-25.0.0-src/input_sources -B/nix/store/dyr07kdsmjhq84qvjaf03l740r84wzs6-gnat-wrapper-16.0.1.20260222/bin/ -I- /build/gprbuild-25.0.0/src/gprbuild-link.adb
-gpr-compilation-process.adb:44:29: error: operator for type &quot;String&quot; is not declared in &quot;Env_Maps&quot;
-gnatmake: &quot;/build/gprbuild-25.0.0/gpr/src/gpr-compilation-process.adb&quot; compilation error</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/495567
+base-commit: 7a125351a81aa30e7a8d6b99207db8cf1a678c02
