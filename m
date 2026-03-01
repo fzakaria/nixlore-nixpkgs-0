@@ -1,27 +1,15 @@
-From: "jpteb" <jpteb@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-rpxy: init at 0.10.4
-Date: Sun, 01 Mar 2026 02:03:00 +0000
-Message-ID: <495387.c3978849593@nixpkgs.nixlore.dev>
-In-Reply-To: <495387@nixpkgs.nixlore.dev>
-References: <495387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-02-28
+Date: Sun, 01 Mar 2026 02:05:28 +0000
+Message-ID: <495258.merged.1772330728@nixpkgs.nixlore.dev>
+In-Reply-To: <495258@nixpkgs.nixlore.dev>
+References: <495258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495387#issuecomment-3978849593
-X-GitHub-Login: jpteb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495258
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495387`
-Commit: `c757b1709a467a8661eb483bf666ad008e8a4f3e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rust-rpxy
+Merged into master as f87732098e62f0a1250fe8c0c0dd5eb61f42a2ca.
