@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarg: move icon to spec-compliant location
-Date: Sun, 01 Mar 2026 17:27:09 +0000
-Message-ID: <495021.merged.1772386029@nixpkgs.nixlore.dev>
-In-Reply-To: <495021@nixpkgs.nixlore.dev>
-References: <495021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.19.9 -> 0.20.2
+Date: Sun, 01 Mar 2026 17:47:30 +0000
+Message-ID: <494609.merged.1772387250@nixpkgs.nixlore.dev>
+In-Reply-To: <494609@nixpkgs.nixlore.dev>
+References: <494609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495021
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494609
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc512da49a05c466d6849d05a56544e7080c17c6.
+Merged into master as 53ad3bea21a0c3b6fab79f55364c1bae43f6ffe9.
