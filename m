@@ -1,52 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.301.1 -> 0.301.2
-Date: Sun, 01 Mar 2026 19:55:47 +0000
-Message-ID: <495595.patch.a8d642f7d539@nixpkgs.nixlore.dev>
-In-Reply-To: <495595@nixpkgs.nixlore.dev>
-References: <495595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.kcmutils: unsplit bin output
+Date: Sun, 01 Mar 2026 19:56:10 +0000
+Message-ID: <495596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495595/commits/a8d642f7d539101c10431254c56d660a818f71ec
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495596
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.301.2
----
- pkgs/by-name/ev/evcc/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Inspired by a14618e475d12e513d70cf12aaee2579cc3d1540, which did the same for `libsForQt5.kconfig`.
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 2a791d14b063..15d503b9e69d 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.301.1";
-+  version = "0.301.2";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-qs4jtqOn2Kjj6dL5qGBI5jQyt/VeZYGexYNtgV2mnCs=";
-+    hash = "sha256-14qIWgHLQCz+d0PlIavw4F7XEWpx9jJL43XbCpZb4XA=";
-   };
- 
--  vendorHash = "sha256-Wxu535IGvHD09/ZIn+Ky9pwsysi788+HN4WIsETMdyc=";
-+  vendorHash = "sha256-t70o3VWfypvWOLMCqC4I8GXywzrDgNKUi5yAaB0NdZw=";
- 
-   commonMeta = {
-     license = lib.licenses.mit;
-@@ -52,7 +52,7 @@ buildGo126Module rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-fblf49V+fn+9iuIwwOZ/iYMxUbjtWcm3iEs9mP9l59I=";
-+    hash = "sha256-lHbFy2iddAitNz9qxAnhKrhFKPn/w9yeyuNqaBCALEk=";
-   };
- 
-   nativeBuildInputs = [
+Fixes #493836.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495596
+base-commit: ef74023eff4ed80982a730c4f7e6840de36c3305
