@@ -1,50 +1,133 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Sun, 01 Mar 2026 23:08:31 +0000
-Message-ID: <495637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] devpi-web: init at 5.0.1
+Date: Sun, 01 Mar 2026 23:08:32 +0000
+Message-ID: <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
+In-Reply-To: <495637@nixpkgs.nixlore.dev>
+References: <495637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637/commits/e3be55090c5848de4f6537ca8eb15edd94ccdafb
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Devpi-web is a plugin for devpi-server that improves upon its web-UI.
-
-This PR also include a minor rework of the devpi-server package and the nixos module, to make it easier to run it with plugins.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495637
-base-commit: fd3ad86c7b6c8356598cc5a3c4e497acbe1df3b0
+ .../python-modules/devpi-web/default.nix      | 94 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/development/python-modules/devpi-web/default.nix
+
+diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
+new file mode 100644
+index 000000000000..258e5e2cb203
+--- /dev/null
++++ b/pkgs/development/python-modules/devpi-web/default.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  gitUpdater,
++
++  # dependencies
++  attrs,
++  beautifulsoup4,
++  defusedxml,
++  devpi-common,
++  devpi-server,
++  docutils,
++  pygments,
++  pyramid,
++  pyramid-chameleon,
++  readme-renderer,
++  setuptools,
++  tomli,
++  whoosh,
++
++  # tests
++  pytestCheckHook,
++  pytest-cov-stub,
++  packaging-legacy,
++  webtest,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "devpi-web";
++  version = "5.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "devpi";
++    repo = "devpi";
++    tag = "web-${finalAttrs.version}";
++    hash = "sha256-p52uwkXeCPPsnD9BLfqEa8NK4bAfIdpYIzdNgmwucms=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/web";
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "setuptools_changelog_shortener"' ""
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    attrs
++    beautifulsoup4
++    defusedxml
++    devpi-common
++    devpi-server
++    docutils
++    pygments
++    pyramid
++    pyramid-chameleon
++    readme-renderer
++    tomli
++    whoosh
++  ]
++  ++ readme-renderer.optional-dependencies.md;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++    packaging-legacy
++    webtest
++  ];
++
++  pythonImportsCheck = [ "devpi_web" ];
++
++  # devpi uses a monorepo for server, common, client and web
++  passthru = {
++    # bulk updater selects wrong tag
++    skipBulkUpdate = true;
++    updateScript = gitUpdater {
++      # devpi uses a monorepo for server, common, client and web
++      rev-prefix = "web-";
++    };
++  };
++
++  meta = {
++    homepage = "https://github.com/devpi/devpi";
++    description = "Web view for devpi-server";
++    changelog = "https://github.com/devpi/devpi/blob/${finalAttrs.src.tag}/common/CHANGELOG";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      confus
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 255cbae68748..fe822dfde9a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3872,6 +3872,8 @@ self: super: with self; {
+ 
+   devpi-server = callPackage ../development/python-modules/devpi-server { };
+ 
++  devpi-web = callPackage ../development/python-modules/devpi-web { };
++
+   devtools = callPackage ../development/python-modules/devtools { };
+ 
+   dfdiskcache = callPackage ../development/python-modules/dfdiskcache { };
