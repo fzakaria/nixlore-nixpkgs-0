@@ -1,23 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collabora-online: 24.04.13-2 -> 25.04.8-1
-Date: Sat, 21 Feb 2026 05:26:06 +0000
-Message-ID: <471360.rc2835852967@nixpkgs.nixlore.dev>
-In-Reply-To: <471360.patch.e7bef76bc374@nixpkgs.nixlore.dev>
-References: <471360@nixpkgs.nixlore.dev> <471360.patch.e7bef76bc374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-scheduler-hook: init at 0.4.0
+Date: Sun, 01 Mar 2026 02:48:32 +0000
+Message-ID: <471136.rc2868259402@nixpkgs.nixlore.dev>
+In-Reply-To: <471136.patch.477b964c2544@nixpkgs.nixlore.dev>
+References: <471136@nixpkgs.nixlore.dev> <471136.patch.477b964c2544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471360#discussion_r2835852967
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471136#discussion_r2868259402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/collabora-online/package.nix b/pkgs/by-name/co/collabora-online/package.nix
-> @@ -66,22 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
->      "--with-lokit-path=${libreoffice-collabora.src}/include"
->    ];
->  
-> -  patches = [
-> -    ./fix-file-server-regex.patch
+> diff --git a/pkgs/by-name/op/openpbs/package.nix b/pkgs/by-name/op/openpbs/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  postInstall = ''
+> +    cp src/scheduler/pbs_{dedicated,holidays,resource_group,sched_config} $out/etc/
+> +  '';
+> +
+> +  postFixup = ''
+> +    substituteInPlace $out/libexec/pbs_habitat --replace-fail /bin/ls ls
+> +    ${findutils}/bin/find $out/bin/ $out/sbin/ $out/libexec/ $out/lib/ -type f -exec file "{}" + |
+> +      ${gawk}/bin/awk -F: '/ELF/ {print $1}' |
 
-This patch is still required
+```suggestion
+    find $out/bin/ $out/sbin/ $out/libexec/ $out/lib/ -type f -exec file "{}" + |
+      awk -F: '/ELF/ {print $1}' |
+```
+those should be in the env already.
