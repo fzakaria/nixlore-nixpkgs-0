@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minidsp: set meta.mainProgram
-Date: Sun, 01 Mar 2026 17:33:21 +0000
-Message-ID: <495560.closed.1772386401@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 17:34:50 +0000
+Message-ID: <495560.c3980577470@nixpkgs.nixlore.dev>
 In-Reply-To: <495560@nixpkgs.nixlore.dev>
 References: <495560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495560
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495560#issuecomment-3980577470
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bjornfor minidsp is the main CLI program to interact with, I think it's a sane default to have it as mainProgram.
