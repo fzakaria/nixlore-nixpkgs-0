@@ -1,15 +1,23 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: turbo-unwrapped
-Date: Sun, 01 Mar 2026 19:05:00 +0000
-Message-ID: <494026.closed.1772391900@nixpkgs.nixlore.dev>
-In-Reply-To: <494026@nixpkgs.nixlore.dev>
-References: <494026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/,}light: drop
+Date: Sun, 01 Mar 2026 19:26:21 +0000
+Message-ID: <493773.rc2869700439@nixpkgs.nixlore.dev>
+In-Reply-To: <493773.rc2869010913@nixpkgs.nixlore.dev>
+References: <493773@nixpkgs.nixlore.dev> <493773.rc2869010913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494026
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493773#discussion_r2869700439
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -235,6 +235,9 @@ in
+>        "Atlassian software has been removed, as support for the Atlassian Server products ended in February 2024 and there was insufficient interest in maintaining the Atlassian Data Center replacements"
+>      )
+>      (mkRemovedOptionModule [ "services" "kippo" ] "The corresponding package was removed from nixpkgs.")
+> +    (mkRemovedOptionModule [ "programs" "light" ]
+> +      "The corresponding package was removed from nixpkgs due to being unmaintained upstream. brightnessctl and programs.acpilight offer replacements."
+
+Fixed, good catch!
