@@ -1,50 +1,73 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radicle-tui: 0.6.0 -> 0.7.0, fix tests
-Date: Sun, 01 Mar 2026 14:53:12 +0000
-Message-ID: <495528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radicle-tui: fix tests
+Date: Sun, 01 Mar 2026 14:53:13 +0000
+Message-ID: <495528.patch.f8efbb7d52d2@nixpkgs.nixlore.dev>
+In-Reply-To: <495528@nixpkgs.nixlore.dev>
+References: <495528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495528/commits/f8efbb7d52d23f60804ca0f3ca487c081885a142
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z39mP9rQAaGmERfUMPULfPUi473tY/tree/CHANGELOG.md
-
-Supersedes and closes #489838
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495528
-base-commit: 6772930cf2430e44ccffeb7f5619627ca9882715
+ pkgs/by-name/ra/radicle-tui/package.nix | 37 +++----------------------
+ 1 file changed, 4 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+index 8e16edbd5adc..abce58f12e98 100644
+--- a/pkgs/by-name/ra/radicle-tui/package.nix
++++ b/pkgs/by-name/ra/radicle-tui/package.nix
+@@ -5,6 +5,7 @@
+   stdenv,
+   libiconv,
+   zlib,
++  gitMinimal,
+   radicle-node,
+   makeBinaryWrapper,
+ }:
+@@ -35,39 +36,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "GIT_COMMIT_TIME={commit_time}" "GIT_COMMIT_TIME=$(<.git_time)"
+   '';
+ 
+-  nativeCheckInputs = [ radicle-node ];
+-
+-  checkFlags = [
+-    "--skip=cli::can_be_executed"
+-    "--skip=cli::empty_command_is_forwarded"
+-    "--skip=cli::help_command_is_forwarded"
+-    "--skip=cli::version_command_is_forwarded"
+-    "--skip=commands::tui_inbox::cli::empty_operation"
+-    "--skip=commands::tui_inbox::cli::empty_operation_is_not_forwarded"
+-    "--skip=commands::tui_inbox::cli::empty_operation_is_not_forwarded_explicitly"
+-    "--skip=commands::tui_inbox::cli::empty_operation_with_help_is_forwarded"
+-    "--skip=commands::tui_inbox::cli::list_operation_is_not_forwarded"
+-    "--skip=commands::tui_inbox::cli::list_operation_is_not_forwarded_explicitly"
+-    "--skip=commands::tui_inbox::cli::list_operation_with_help_is_forwarded"
+-    "--skip=commands::tui_inbox::cli::unknown_operation_show_is_forwarded"
+-    "--skip=commands::tui_patch::cli::empty_operation"
+-    "--skip=commands::tui_patch::cli::empty_operation_is_not_forwarded"
+-    "--skip=commands::tui_patch::cli::empty_operation_is_not_forwarded_explicitly"
+-    "--skip=commands::tui_patch::cli::empty_operation_with_help_is_forwarded"
+-    "--skip=commands::tui_patch::cli::list_operation_is_not_forwarded"
+-    "--skip=commands::tui_patch::cli::list_operation_is_not_forwarded_explicitly"
+-    "--skip=commands::tui_patch::cli::list_operation_with_help_is_forwarded"
+-    "--skip=commands::tui_patch::cli::unknown_operation_edit_is_forwarded"
+-    "--skip=commands::tui_patch::cli::unknown_operation_is_not_forwarded"
+-    "--skip=commands::tui_patch::cli::unknown_operation_show_is_forwarded"
+-    "--skip=commands::tui_patch::review::test::app_with_single_file_multiple_hunks_can_be_constructed"
+-    "--skip=commands::tui_patch::review::test::app_with_single_hunk_can_be_constructed"
+-    "--skip=commands::tui_patch::review::test::first_hunk_is_selected_by_default"
+-    "--skip=commands::tui_patch::review::test::hunk_can_be_selected"
+-    "--skip=commands::tui_patch::review::test::hunks_are_rejected_by_default"
+-    "--skip=commands::tui_patch::review::test::multiple_files_single_hunk_can_be_accepted"
+-    "--skip=commands::tui_patch::review::test::single_file_multiple_hunks_only_last_can_be_accepted"
+-    "--skip=commands::tui_patch::review::test::single_file_single_hunk_can_be_accepted"
++  nativeCheckInputs = [
++    gitMinimal
++    radicle-node
+   ];
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
