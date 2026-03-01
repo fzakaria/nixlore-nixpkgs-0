@@ -1,83 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "quinneden" <quinneden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.sphinx-autodoc-typehints: 3.6.2 -> 3.9.2
-Date: Sun, 01 Mar 2026 22:21:34 +0000
-Message-ID: <495632.patch.ae86c7a57d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <495632@nixpkgs.nixlore.dev>
-References: <495632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmnet-helper: init at v0.12.0
+Date: Sun, 01 Mar 2026 22:22:00 +0000
+Message-ID: <495633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495632/commits/ae86c7a57d3ad7ac32da95c7ea98c86c87222b40
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495633
+X-GitHub-Login: quinneden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/3.9.2
+## Things done
 
-Convert to finalAttrs pattern.
+Init vmnet-helper at v0.12.0
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (via rosetta)
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../sphinx-autodoc-typehints/default.nix      | 31 ++++++-------------
- 1 file changed, 10 insertions(+), 21 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index cd5c63625d9c..18f5c0d5590c 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -1,36 +1,25 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   hatch-vcs,
-   hatchling,
-   sphinx,
-   pytestCheckHook,
- }:
- 
--let
-+buildPythonPackage (finalAttrs: {
-   pname = "sphinx-autodoc-typehints";
--  version = "3.6.2";
--in
--
--buildPythonPackage {
--  inherit pname version;
-+  version = "3.9.2";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "sphinx_autodoc_typehints";
--    inherit version;
--    hash = "sha256-PTdwmiG3t2WtbiCgTs78sim56wAHyyT266qKRXbqfwY=";
-+  src = fetchFromGitHub {
-+    owner = "tox-dev";
-+    repo = "sphinx-autodoc-typehints";
-+    tag = finalAttrs.version;
-+    hash = "sha256-RfeY9i7M+5SoZtJzdORm/ZyCZ+RLyERJFK7I9L1B7ws=";
-   };
- 
--  postPatch = ''
--    # https://github.com/tox-dev/sphinx-autodoc-typehints/issues/586
--    substituteInPlace src/sphinx_autodoc_typehints/__init__.py \
--      --replace-fail "sphinx.ext.autodoc.mock" "sphinx.ext.autodoc._dynamic._mock"
--  '';
--
--  pythonRelaxDeps = [ "sphinx" ];
--
-   build-system = [
-     hatch-vcs
-     hatchling
-@@ -46,10 +35,10 @@ buildPythonPackage {
-   pythonImportsCheck = [ "sphinx_autodoc_typehints" ];
- 
-   meta = {
--    changelog = "https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/${version}";
-+    changelog = "https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/${finalAttrs.version}";
-     description = "Type hints (PEP 484) support for the Sphinx autodoc extension";
-     homepage = "https://github.com/tox-dev/sphinx-autodoc-typehints";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/495633
+base-commit: 23197ee335108cf868a4a8692bb24f9448620f81
