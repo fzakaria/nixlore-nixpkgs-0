@@ -1,15 +1,16 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Tue, 24 Feb 2026 20:57:10 +0000
-Message-ID: <455261.closed.1771966630@nixpkgs.nixlore.dev>
-In-Reply-To: <455261@nixpkgs.nixlore.dev>
-References: <455261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.maestral, maestral-qt: set updateScript
+Date: Sun, 01 Mar 2026 00:26:57 +0000
+Message-ID: <455148.c3978702027@nixpkgs.nixlore.dev>
+In-Reply-To: <455148@nixpkgs.nixlore.dev>
+References: <455148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455261
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455148#issuecomment-3978702027
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased to fix merge conflicts.
+@natsukium @peterhoeg any thoughts?
