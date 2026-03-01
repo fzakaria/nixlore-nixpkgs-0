@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jj-spr: init at 0-unstable-2026-07-28
-Date: Sun, 01 Mar 2026 08:40:15 +0000
-Message-ID: <495420.rc2868660712@nixpkgs.nixlore.dev>
-In-Reply-To: <495420.patch.dc3071cf6b09@nixpkgs.nixlore.dev>
-References: <495420@nixpkgs.nixlore.dev> <495420.patch.dc3071cf6b09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-index-graph-stores-neo4j: 0.5.1 -> 0.5.2
+Date: Sun, 01 Mar 2026 08:42:17 +0000
+Message-ID: <495448.merged.1772354537@nixpkgs.nixlore.dev>
+In-Reply-To: <495448@nixpkgs.nixlore.dev>
+References: <495448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495420#discussion_r2868660712
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jj/jj-spr/package.nix b/pkgs/by-name/jj/jj-spr/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  nativeCheckInputs = [ jujutsu ];
-> +  doCheck = false; # FIXME: https://github.com/LucioFranco/jj-spr/issues/102
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "The power tool for Jujutsu + GitHub workflows";
-
-```suggestion
-    description = "Power tool for Jujutsu + GitHub workflows";
-```
+Merged into master as fbd22c3af76043f3083f43a041e0c0e94b24afda.
