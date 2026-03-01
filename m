@@ -1,52 +1,37 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/man-db: trigger mandb generation by multi-user.target
-Date: Sun, 01 Mar 2026 04:58:26 +0000
-Message-ID: <495430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/man-db: trigger mandb generation by multi-user.target
+Date: Sun, 01 Mar 2026 04:58:27 +0000
+Message-ID: <495430.patch.a9bbe999f131@nixpkgs.nixlore.dev>
+In-Reply-To: <495430@nixpkgs.nixlore.dev>
+References: <495430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495430/commits/a9bbe999f131b6cd2aabed661e6b30e19f06c403
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-default.target is an alias[1] to either multi-user.target or graphical.target.  It makes a bit more sense to trigger mandb generation by multi-user.target since the generation does not depend on graphics.
+default.target is an alias[1] to either multi-user.target or
+graphical.target.  It makes a bit more sense to trigger mandb
+generation by multi-user.target since the generation does not depend
+on graphics.
 
 [1]: man bootup
-
-ref: #488395
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495430
-base-commit: e0515332bfcbfcccb628a12154356d77b6da64e1
+ nixos/modules/misc/man-db.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
+index bd5969770c1f..9fd686c43db1 100644
+--- a/nixos/modules/misc/man-db.nix
++++ b/nixos/modules/misc/man-db.nix
+@@ -136,7 +136,7 @@ in
+             BindReadOnlyPaths = [ "/dev/null:/etc/man_db.conf" ]; # mandb will still read /etc/man_db.conf if it exists, even when setting -C path/to/config.conf
+             ProtectSystem = "strict";
+           };
+-          wantedBy = [ "default.target" ];
++          wantedBy = [ "multi-user.target" ];
+         };
+       })
+     ]
