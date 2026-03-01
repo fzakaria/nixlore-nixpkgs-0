@@ -1,38 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/94] c3c: 0.7.9 -> 0.7.10
-Date: Sun, 01 Mar 2026 11:33:13 +0000
-Message-ID: <495495.patch.f7cf985fecc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/94] opencommit: 3.2.12 -> 3.2.14
+Date: Sun, 01 Mar 2026 11:33:14 +0000
+Message-ID: <495495.patch.c7b2bd8905ff@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/f7cf985fecc82f1d95defa97e9fcb1e4457bdb71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/c7b2bd8905ff2f8b2ef7c25c0dd5b468b0aad1f3
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/c3/c3c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opencommit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
-index ead052fd38bf..cdb3fd534940 100644
---- a/pkgs/by-name/c3/c3c/package.nix
-+++ b/pkgs/by-name/c3/c3c/package.nix
-@@ -19,13 +19,13 @@ in
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/op/opencommit/package.nix b/pkgs/by-name/op/opencommit/package.nix
+index 9820cb3f6770..9fd758d97495 100644
+--- a/pkgs/by-name/op/opencommit/package.nix
++++ b/pkgs/by-name/op/opencommit/package.nix
+@@ -8,13 +8,13 @@
  
-   pname = "c3c${optionalString debug "-debug"}";
--  version = "0.7.9";
-+  version = "0.7.10";
+ buildNpmPackage rec {
+   pname = "opencommit";
+-  version = "3.2.12";
++  version = "3.2.14";
  
    src = fetchFromGitHub {
-     owner = "c3lang";
-     repo = "c3c";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-stbYTAetCkydPutI/Ck9Yx1bD6xc2idWz0Zr+zzl5F0=";
-+    hash = "sha256-f4/tWe9pXogRNHLeMgwyK4yeQRWqeL+xPj6cwLWo2oo=";
+     owner = "di-sukharev";
+     repo = "opencommit";
+     rev = "v${version}";
+-    hash = "sha256-jtumHDDsoc/jJZf+V0bzTTS6dmgwKcIDNkDidXa8eYY=";
++    hash = "sha256-FA4ER8UDxDy/KcGgUu4xqjQnV17ouKt/QWUcrwjtb/s=";
+     postFetch = ''
+       cd $out
+       # Fix lockfile issues with bundled dependencies
+@@ -22,7 +22,7 @@ buildNpmPackage rec {
+     '';
    };
  
-   cmakeBuildType = if debug then "Debug" else "Release";
+-  npmDepsHash = "sha256-oqmRUzAptEurwEFux6kvxUC2TexWaXftSILjWDwakYU=";
++  npmDepsHash = "sha256-gxjJoodnKE08bhOnA5r6A0UQg8ElB693Vm2BVrA2Z0k=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
