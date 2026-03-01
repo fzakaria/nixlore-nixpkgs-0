@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.weheat: 2026.1.25 -> 2026.2.28
-Date: Sun, 01 Mar 2026 09:05:12 +0000
-Message-ID: <495466.patch.81aab7120254@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.weheat: migrate to finalAttrs
+Date: Sun, 01 Mar 2026 09:05:13 +0000
+Message-ID: <495466.patch.6eec0a017cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <495466@nixpkgs.nixlore.dev>
 References: <495466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495466/commits/81aab7120254f633789b4669df548c59339dee59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495466/commits/6eec0a017cd25135b28137c46b8cc29569b1bff5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wefabricate/wh-python/compare/2026.1.25...2026.2.28
-
-Changelog: https://github.com/wefabricate/wh-python/releases/tag/2026.2.28
 ---
- pkgs/development/python-modules/weheat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/weheat/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/weheat/default.nix b/pkgs/development/python-modules/weheat/default.nix
-index c965380b0da4..b23e1eb8c2e7 100644
+index b23e1eb8c2e7..f4a5fd26782d 100644
 --- a/pkgs/development/python-modules/weheat/default.nix
 +++ b/pkgs/development/python-modules/weheat/default.nix
-@@ -13,14 +13,14 @@
+@@ -11,7 +11,7 @@
+   urllib3,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "weheat";
--  version = "2026.1.25";
-+  version = "2026.2.28";
+   version = "2026.2.28";
    pyproject = true;
- 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "wefabricate";
      repo = "wh-python";
-     tag = version;
--    hash = "sha256-8gpRK7vQojOskF0n8iY/UzfCfNPQZ5eVhw2H7vZvgps=";
-+    hash = "sha256-V29B30LztIHFbTRTqppR3kvVNwDoK4BPq5fK1blJUrU=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-V29B30LztIHFbTRTqppR3kvVNwDoK4BPq5fK1blJUrU=";
    };
  
-   build-system = [ setuptools ];
+@@ -42,8 +42,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to interact with the weheat API";
+     homepage = "https://github.com/wefabricate/wh-python";
+-    changelog = "https://github.com/wefabricate/wh-python/releases/tag/${src.tag}";
++    changelog = "https://github.com/wefabricate/wh-python/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
