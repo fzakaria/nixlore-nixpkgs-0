@@ -1,27 +1,51 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ftl-profile-editor: init at 2020-07-10
-Date: Sun, 01 Mar 2026 15:54:36 +0000
-Message-ID: <451682.rc2869275719@nixpkgs.nixlore.dev>
-In-Reply-To: <451682.rc2868370199@nixpkgs.nixlore.dev>
-References: <451682@nixpkgs.nixlore.dev> <451682.rc2868370199@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 16:26:09 +0000
+Message-ID: <451682.c3980415480@nixpkgs.nixlore.dev>
+In-Reply-To: <451682@nixpkgs.nixlore.dev>
+References: <451682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451682#discussion_r2869275719
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451682#issuecomment-3980415480
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ft/ftl-profile-editor/package.nix b/pkgs/by-name/ft/ftl-profile-editor/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/FTLProfileEditor
-> +    install -Dm644 target/FTLProfileEditor.jar $out/share/FTLProfileEditor
-> +
-> +    makeWrapper ${lib.getExe' jre "java"} $out/bin/FTLProfileEditor \
-> +      --add-flags "-jar $out/share/FTLProfileEditor/FTLProfileEditor.jar"
-> +  '';
+## `nixpkgs-review` result
 
-not sure how i missed that - thanks :) especially for the review!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451682`
+Commit: [`fe4b702febb576fbe7f18f3277748eeef4be29ea`](https://github.com/NixOS/nixpkgs/commit/fe4b702febb576fbe7f18f3277748eeef4be29ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe4b702febb576fbe7f18f3277748eeef4be29ea..pull/451682/head))
+Merge: [`127af6d93d04d6789b1298a01f16eac847955eef`](https://github.com/NixOS/nixpkgs/commit/127af6d93d04d6789b1298a01f16eac847955eef)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/22547361173
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ftl-profile-editor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ftl-profile-editor
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ftl-profile-editor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ftl-profile-editor
