@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.8.2 -> 8.9.0
-Date: Sun, 01 Mar 2026 18:49:30 +0000
-Message-ID: <495352.r3873130956@nixpkgs.nixlore.dev>
-In-Reply-To: <495352@nixpkgs.nixlore.dev>
-References: <495352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] php: simplify version definitions
+Date: Sun, 01 Mar 2026 18:53:54 +0000
+Message-ID: <495518.merged.1772391234@nixpkgs.nixlore.dev>
+In-Reply-To: <495518@nixpkgs.nixlore.dev>
+References: <495518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495352#pullrequestreview-3873130956
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495518
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into release-25.11 as f4e97333bd8f817c708128d999518797bbd24228.
