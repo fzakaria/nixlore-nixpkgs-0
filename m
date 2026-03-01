@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ory: 0.3.4 -> 1.2.0
-Date: Sun, 01 Mar 2026 01:15:01 +0000
-Message-ID: <495376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ory: 0.3.4 -> 1.2.0
+Date: Sun, 01 Mar 2026 01:15:02 +0000
+Message-ID: <495376.patch.9a235e3792b8@nixpkgs.nixlore.dev>
+In-Reply-To: <495376@nixpkgs.nixlore.dev>
+References: <495376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495376/commits/9a235e3792b8c395494ce3c4442b8b19c9f3549e
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 * diff: https://github.com/ory/cli/compare/v0.3.4...v1.2.0
 * changelog: https://github.com/ory/cli/releases/tag/v1.2.0
-* newer version of ory cli reads `version` env var, and expects it in `vMAJOR.MINOR.PATCH` format. Rather than update `finalAttrs.version` I opted to temporarily export `version` to the expected format during postInstall phase. Appears to be a known bug in upstream (see: ory/cli#404)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+* newer version of ory cli reads `version` env var, and expects it in
+  `vMAJOR.MINOR.PATCH` format. Rather than update `finalAttrs.version` I
+  opted to temporarily export `version` to the expected format during
+  postInstall phase. Appears to be a known bug in upstream (see:
+  ory/cli#404)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495376
-base-commit: d3737c34b5c380f45c21efd69873f1b2416b6b9c
+ pkgs/by-name/or/ory/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/or/ory/package.nix b/pkgs/by-name/or/ory/package.nix
+index 4028fe1b2f04..5ba8a09a9d9f 100644
+--- a/pkgs/by-name/or/ory/package.nix
++++ b/pkgs/by-name/or/ory/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "ory";
+-  version = "0.3.4";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ory";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-q7+Fpttgx62GbKxCCiEDlX//e/pNO24e7KhhBeGRDH0=";
++    hash = "sha256-WqVcVqdgzlI6OvgLA4OViBsU0DGaTnv5F+Ew58UzQlM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,12 +29,12 @@ buildGoModule (finalAttrs: {
+     "sqlite"
+   ];
+ 
+-  vendorHash = "sha256-B0y1JVjJmC5eitn7yIcDpl+9+xaBDJBMdvm+7N/ZxTk=";
+-
++  vendorHash = "sha256-W7yi6CSioLnLmOsK7hdB3C96fV7METOe+wzKKMWpphw=";
+   postInstall = ''
+     mv $out/bin/cli $out/bin/ory
+   ''
+   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    export version=v${finalAttrs.version}
+     installShellCompletion --cmd ory \
+       --bash <($out/bin/ory completion bash) \
+       --fish <($out/bin/ory completion fish) \
