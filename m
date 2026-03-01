@@ -1,49 +1,68 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mame: use sdl3 directly; fix Darwin build
-Date: Sun, 01 Mar 2026 19:15:06 +0000
-Message-ID: <495586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mame: use sdl3 directly; fix Darwin build
+Date: Sun, 01 Mar 2026 19:15:07 +0000
+Message-ID: <495586.patch.e421e1d99a93@nixpkgs.nixlore.dev>
+In-Reply-To: <495586@nixpkgs.nixlore.dev>
+References: <495586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495586/commits/e421e1d99a93c21e67bc0025c677bebc9a4e4189
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #495438.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - **Note**: Tested `result/bin/mame`, but none of the `tools`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495586
-base-commit: 14c983e510eca96af5b766baec25d974fcbf7e85
+ pkgs/by-name/ma/mame/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mame/package.nix b/pkgs/by-name/ma/mame/package.nix
+index e2a9e2aa9030..184580915971 100644
+--- a/pkgs/by-name/ma/mame/package.nix
++++ b/pkgs/by-name/ma/mame/package.nix
+@@ -3,8 +3,8 @@
+   stdenv,
+   fetchFromGitHub,
+   alsa-lib,
+-  SDL2,
+-  SDL2_ttf,
++  sdl3,
++  sdl3-ttf,
+   copyDesktopItems,
+   expat,
+   fetchurl,
+@@ -55,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "CXX=${stdenv.cc.targetPrefix}c++"
+     "TOOLS=1"
++    "OSD=sdl3"
+     "USE_LIBSDL=1"
+     # "USE_SYSTEM_LIB_ASIO=1"
+     "USE_SYSTEM_LIB_EXPAT=1"
+@@ -84,8 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+     rapidjson
+     pugixml
+     glm
+-    SDL2
+-    SDL2_ttf
++    sdl3
++    sdl3-ttf
+     sqlite
+     libsForQt5.qtbase
+   ]
+@@ -135,11 +136,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # This replaces the `sw_vers` call with the macOS version actually being
+   # targeted, so everything gets linked correctly.
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    for file in scripts/src/osd/{mac,sdl}.lua; do
+-      substituteInPlace "$file" --replace-fail \
+-        'backtick("sw_vers -productVersion")' \
+-        "os.getenv('MACOSX_DEPLOYMENT_TARGET') or '$darwinMinVersion'"
+-      done
++    substituteInPlace scripts/src/osd/sdl3.lua --replace-fail \
++      'backtick("sw_vers -productVersion")' \
++      "os.getenv('MACOSX_DEPLOYMENT_TARGET') or '$darwinMinVersion'"
+   '';
+ 
+   desktopItems = [
