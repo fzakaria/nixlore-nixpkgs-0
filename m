@@ -1,41 +1,48 @@
-From: "hendr1km" <hendr1km@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild boot --flake fails in systemd.unit=rescue.target, but manual switch-to-configuration boot works
-Date: Sun, 01 Mar 2026 11:03:46 +0000
-Message-ID: <495490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.onnx-asr: disable pythonImportsCheck on aarch64-linux
+Date: Sun, 01 Mar 2026 11:06:27 +0000
+Message-ID: <495491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495490
-X-GitHub-Login: hendr1km
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/1b09aa431ce1f4d384979a2aa7b402a81d95c971/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py#L689-L700
+## Things done
 
-I recovered a NixOS system booted into a minimal rescue environment using:
+cc @jaredmontoya
 
-systemd.unit=rescue.target
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-In this environment, systemd is not fully running (no system bus / D-Bus). The root filesystem and /nix and /boot are mounted read-write.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Building the system with flakes works without issues (build it without a a network connection) and produces a valid ./result symlink.
-
-Manually activating the system boot works as expected:
-
-./result/bin/switch-to-configuration boot
-
-And prints 
-
-not checking switch inhibitors (action = boot)
-
-While this does not work:
-
-nixos-rebuild boot --flake .#pc
-
-Failed to connect to system scope bus via local transport: No such file or directory
-Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK —-collect os-system-nixos-26.05.20260223.2fc6539/bin/switch-to-configuration boot' returned non-zero exit. 
-
- Is this the expected behaviour?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/495490
+GitHub: https://github.com/NixOS/nixpkgs/pull/495491
+base-commit: d3ea5d7a12ead04a25733c8382dca070c511279b
