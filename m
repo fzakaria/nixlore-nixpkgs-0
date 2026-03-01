@@ -1,59 +1,61 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/14]_treecat:_1.0.2-unstable-2023-11-28_=E2=86=92_1.0.?= =?utf-8?q?3?=
-Date: Sun, 01 Mar 2026 10:08:29 +0000
-Message-ID: <495479.patch.f6f4c7bf1439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/14]_hareThirdParty.hare-ev:_0-unstable-2024-12-29_?= =?utf-8?q?=E2=86=92_0.26.0.0?=
+Date: Sun, 01 Mar 2026 10:08:30 +0000
+Message-ID: <495479.patch.97b85961ce23@nixpkgs.nixlore.dev>
 In-Reply-To: <495479@nixpkgs.nixlore.dev>
 References: <495479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479/commits/f6f4c7bf1439b5675fd346c1a6b8981ce45b396e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479/commits/97b85961ce238577688581c95f5c20c5c0cf92b5
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/treecat/package.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ .../hare-third-party/hare-ev/default.nix           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/tr/treecat/package.nix b/pkgs/by-name/tr/treecat/package.nix
-index 20b4592f56ee..b4ed08a3397e 100644
---- a/pkgs/by-name/tr/treecat/package.nix
-+++ b/pkgs/by-name/tr/treecat/package.nix
-@@ -1,6 +1,5 @@
- {
-   fetchFromSourcehut,
--  fetchpatch,
+diff --git a/pkgs/development/hare-third-party/hare-ev/default.nix b/pkgs/development/hare-third-party/hare-ev/default.nix
+index 0e27a65b8634..64c149826efd 100644
+--- a/pkgs/development/hare-third-party/hare-ev/default.nix
++++ b/pkgs/development/hare-third-party/hare-ev/default.nix
+@@ -3,18 +3,18 @@
    hareHook,
-   haredo,
    lib,
-@@ -9,7 +8,7 @@
+   stdenv,
+-  unstableGitUpdater,
++  gitUpdater,
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "treecat";
--  version = "1.0.2-unstable-2023-11-28";
-+  version = "1.0.3";
  
-   outputs = [
-     "out"
-@@ -19,18 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "hare-ev";
+-  version = "0-unstable-2024-12-29";
++  version = "0.26.0.0";
+ 
    src = fetchFromSourcehut {
-     owner = "~autumnull";
-     repo = "treecat";
--    rev = "d277aed99eb48eef891b76916a61029989c41d2d";
--    hash = "sha256-4A01MAGkBSSzkyRw4omNbLoX8z+pHfoUO7/6QvEUu70=";
+     owner = "~sircmpwn";
+     repo = "hare-ev";
+-    rev = "48bf3855a48467579321ba56c3406e574b046638";
+-    hash = "sha256-fWdmZj8j3CSVsWX7Yxf42iGwSZc0ae5/hTNtdeo9dkw=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-UCGx1v+AP9BeAktrniTXctkPp5mprf77fkapdhPWrqg=";
++    hash = "sha256-Chetww+F46ZJ+cgVuoFXRVYOT9g13iBK5EembWXQhuc=";
    };
  
--  patches = [
--    # Update for Hare 0.24.2.
--    (fetchpatch {
--      url = "https://git.sr.ht/~autumnull/treecat/commit/53ad8126261051dd3b3493c34ae49f23db2c2d16.patch";
--      hash = "sha256-cF/lMZjg1hB93rBXcjecT5Rrzb2Y73u6DSW1WcP5Vek=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     hareHook
-     haredo
+   nativeCheckInputs = [ hareHook ];
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+ 
+   doCheck = true;
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = gitUpdater { };
+ 
+   meta = {
+     description = "Event loop for Hare programs";
+@@ -32,4 +32,4 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ colinsane ];
+     inherit (hareHook.meta) platforms badPlatforms;
+   };
+-}
++})
