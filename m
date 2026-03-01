@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzmenu: 0.3.0 -> 0.4.0
-Date: Sun, 01 Mar 2026 12:30:28 +0000
-Message-ID: <495367.c3979871311@nixpkgs.nixlore.dev>
-In-Reply-To: <495367@nixpkgs.nixlore.dev>
-References: <495367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwmenu: 0.3.0 -> 0.4.0
+Date: Sun, 01 Mar 2026 12:30:29 +0000
+Message-ID: <495397.c3979871332@nixpkgs.nixlore.dev>
+In-Reply-To: <495397@nixpkgs.nixlore.dev>
+References: <495397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495367#issuecomment-3979871311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495397#issuecomment-3979871332
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
