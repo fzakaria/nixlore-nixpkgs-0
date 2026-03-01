@@ -2,20 +2,30 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetro-tui: init at 3.6.1
 Date: Sun, 01 Mar 2026 13:40:07 +0000
-Message-ID: <493620.r3872136191@nixpkgs.nixlore.dev>
-In-Reply-To: <493620@nixpkgs.nixlore.dev>
-References: <493620@nixpkgs.nixlore.dev>
+Message-ID: <493620.rc2869063601@nixpkgs.nixlore.dev>
+In-Reply-To: <493620.patch.53b7c86bdad5@nixpkgs.nixlore.dev>
+References: <493620@nixpkgs.nixlore.dev> <493620.patch.53b7c86bdad5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620#pullrequestreview-3872136191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620#discussion_r2869063601
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/te/tetro-tui/package.nix b/pkgs/by-name/te/tetro-tui/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A cross-platform terminal game where tetrominos fall and stack";
+> +    homepage = "https://github.com/Strophox/tetro-tui";
+> +    license = lib.licenses.mit;
 
-Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Consider specifying `meta.platforms` to avoid attempting builds on unsupported systems (and to document intended support). For example, if it’s truly cross-platform you can set `platforms = lib.platforms.all;`, otherwise restrict to the platforms you expect to work (e.g. `lib.platforms.linux` / `lib.platforms.unix`).
+```suggestion
+    license = lib.licenses.mit;
+    platforms = lib.platforms.all;
+```
