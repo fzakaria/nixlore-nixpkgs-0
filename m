@@ -1,53 +1,15 @@
-From: "dramforever" <dramforever@live.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/94] nixosTests.ergochat: Test configuration reloading
-Date: Sun, 01 Mar 2026 11:33:47 +0000
-Message-ID: <495495.patch.b00a03f81f3f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_44/94]_goldendict-ng:_25.10.2_=E2=86=92_26.3.0_(#495454)?=
+Date: Sun, 01 Mar 2026 11:33:48 +0000
+Message-ID: <495495.patch.59e1c6c3c9d9@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/b00a03f81f3f816f0ee449c3f47c0a3c780e2f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/59e1c6c3c9d96d7779f29719e7995ac89009bb41
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/ergochat.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/tests/ergochat.nix b/nixos/tests/ergochat.nix
-index 69fce2fe5396..dac74451f0b9 100644
---- a/nixos/tests/ergochat.nix
-+++ b/nixos/tests/ergochat.nix
-@@ -5,6 +5,7 @@ let
-   ];
-   server = "ergochat";
-   ircPort = 6667;
-+  altIrcPort = 16667;
-   channel = "nixos-cat";
-   iiDir = "/tmp/irc";
- in
-@@ -22,6 +23,10 @@ in
-           This one does.
-         '';
-       };
-+
-+      specialisation.new.configuration = {
-+        services.ergochat.settings.server.listeners.":${toString altIrcPort}" = null;
-+      };
-     };
-   }
-   // lib.listToAttrs (
-@@ -101,5 +106,10 @@ in
-       # entry is executed by every client before advancing
-       # to the next one.
-     ''
--    + lib.concatStrings (reduce (lib.zipListsWith (cs: c: cs + c)) (map clientScript clients));
-+    + lib.concatStrings (reduce (lib.zipListsWith (cs: c: cs + c)) (map clientScript clients))
-+    # Test server config reloading
-+    + ''
-+      ${server}.succeed("/run/current-system/specialisation/new/bin/switch-to-configuration test")
-+      ${server}.wait_for_open_port(${toString altIrcPort})
-+    '';
- }
+[nixlore: commit 59e1c6c3c9d96d7779f29719e7995ac89009bb41 is a merge and has no patch of its own.]
