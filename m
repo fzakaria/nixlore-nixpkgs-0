@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clipse: 1.1.0 -> 1.2.1
-Date: Sun, 01 Mar 2026 04:39:58 +0000
-Message-ID: <484504.rc2868414561@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 04:40:13 +0000
+Message-ID: <484504.rc2868414762@nixpkgs.nixlore.dev>
 In-Reply-To: <484504@nixpkgs.nixlore.dev>
 References: <484504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484504#discussion_r2868414561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484504#discussion_r2868414762
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
 > @@ -2,26 +2,59 @@
->    lib,
->    buildGoModule,
->    fetchFromGitHub,
-> +  stdenv,
-> +  enableWayland ? true,
+> [...]
+> -    homepage = "https://github.com/savedra1/clipse";
+> -    license = lib.licenses.mit;
+> -    mainProgram = "clipse";
+> -    maintainers = [ lib.maintainers.savedra1 ];
+> -  };
+> -}
+> +  version = "1.2.1";
+> +
 
-```suggestion
-  enableWayland ? stdenv.hostPlatform.isLinux,
+```
 ```
