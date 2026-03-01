@@ -1,100 +1,46 @@
-From: "Apollon Tsikas" <apollontsikas@gmail.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fluvio: init at 0.18.1
-Date: Sun, 01 Mar 2026 16:36:49 +0000
-Message-ID: <495549.patch.ff3693145966@nixpkgs.nixlore.dev>
-In-Reply-To: <495549@nixpkgs.nixlore.dev>
-References: <495549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insync: 3.9.6.60027 -> 3.9.8.60034
+Date: Sun, 01 Mar 2026 16:42:08 +0000
+Message-ID: <495550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495549/commits/ff369314596628aba66121d8ea68658d503cfb00
-X-GitHub-Login: aporro1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495550
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fluvio: use gitMinimal instead of bash mock
+## Things done
 
-comment correction
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fl/fluvio/package.nix | 72 ++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/fl/fluvio/package.nix
-
-diff --git a/pkgs/by-name/fl/fluvio/package.nix b/pkgs/by-name/fl/fluvio/package.nix
-new file mode 100644
-index 000000000000..8b532086e941
---- /dev/null
-+++ b/pkgs/by-name/fl/fluvio/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  perl,
-+  kubernetes-helm,
-+  gitMinimal,
-+  installShellFiles,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "fluvio-cli";
-+  version = "0.18.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "fluvio-community";
-+    repo = "fluvio";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7kGMOAzBGrMOMj4Fyvy9xVwTGEkee5W7JAldbyTV298=";
-+  };
-+
-+  cargoHash = "sha256-OAw/nftF63WyE3E+zaVCYYXh37p6HB0ib7WModfXKBA=";
-+
-+  nativeBuildInputs = [
-+    # Necessary because of a hard dependency to the openssl-src rust crate
-+    perl
-+    kubernetes-helm
-+    installShellFiles
-+    # Needed by build.rs scripts
-+    gitMinimal
-+  ];
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "fluvio-cli"
-+    "-p"
-+    "fluvio-run"
-+  ];
-+  cargoTestFlags = [
-+    "-p"
-+    "fluvio-cli"
-+    "-p"
-+    "fluvio-run"
-+  ];
-+
-+  # Patch to make cargoAuditable work
-+  postPatch = ''
-+    substituteInPlace crates/fluvio-cli-common/Cargo.toml \
-+      --replace-fail '"dep:fluvio-sc-schema"' '"fluvio-sc-schema"'
-+  '';
-+
-+  # asset generation
-+  preBuild = ''
-+    make -C k8-util/helm package
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --cmd fluvio \
-+      --bash <($out/bin/fluvio completions bash) \
-+      --fish <($out/bin/fluvio completions fish) \
-+      --zsh <($out/bin/fluvio completions zsh)
-+  '';
-+
-+  meta = {
-+    description = "Event stream processing for developers";
-+    homepage = "https://fluvio.io/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ aporro ];
-+    mainProgram = "fluvio";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/495550
+base-commit: dedeca4120ce6e82ecc59c01db8a6333fe412d1f
