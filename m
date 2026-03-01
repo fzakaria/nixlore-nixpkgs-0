@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/man-db: trigger mandb generation by multi-user.target
-Date: Sun, 01 Mar 2026 22:36:34 +0000
-Message-ID: <495430.merged.1772404594@nixpkgs.nixlore.dev>
-In-Reply-To: <495430@nixpkgs.nixlore.dev>
-References: <495430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.78.0 -> 0.94.0
+Date: Sun, 01 Mar 2026 22:45:59 +0000
+Message-ID: <495409.merged.1772405159@nixpkgs.nixlore.dev>
+In-Reply-To: <495409@nixpkgs.nixlore.dev>
+References: <495409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495430
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495409
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 601a48451377229cf696d13fd2bed99ce2de2398.
+Merged into master as 117d400983d38c4992617fd76f1f40751b0b221a.
