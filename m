@@ -1,51 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/94] python3Packages.dissect-squashfs: migrate to finalAttrs
-Date: Sun, 01 Mar 2026 11:33:28 +0000
-Message-ID: <495495.patch.9498b4aeaa75@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/94] cryptomator: 1.18.0 -> 1.18.1
+Date: Sun, 01 Mar 2026 11:33:29 +0000
+Message-ID: <495495.patch.73162f98c9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/9498b4aeaa7536f39c87cc1fcb902db191313569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/73162f98c9b63034f63a1809c5f5678d209c0986
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-squashfs/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/cr/cryptomator/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-squashfs/default.nix b/pkgs/development/python-modules/dissect-squashfs/default.nix
-index 666a9f3605e0..a5f69c9ac414 100644
---- a/pkgs/development/python-modules/dissect-squashfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-squashfs/default.nix
-@@ -11,7 +11,7 @@
-   zstandard,
- }:
+diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
+index ef89315ca6cd..628b952157f2 100644
+--- a/pkgs/by-name/cr/cryptomator/package.nix
++++ b/pkgs/by-name/cr/cryptomator/package.nix
+@@ -17,13 +17,13 @@ let
+ in
+ maven.buildMavenPackage rec {
+   pname = "cryptomator";
+-  version = "1.18.0";
++  version = "1.18.1";
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dissect-squashfs";
-   version = "1.12";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect.squashfs";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-p+8MKpjAq09jTrlTaA8zSf1wMYzAHtydm5c8RICCAOQ=";
+     owner = "cryptomator";
+     repo = "cryptomator";
+     tag = version;
+-    hash = "sha256-UWe9iBgb6eBasHnqfBtOFnZlLF1XCIF0y+ebphYQkQw=";
++    hash = "sha256-C2pvToxIK8gPzmqcRKYCu4B2FBrOGcH2Uzpjdt3nZZs=";
    };
  
-@@ -46,8 +46,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Dissect module implementing a parser for the SquashFS file system";
-     homepage = "https://github.com/fox-it/dissect.squashfs";
--    changelog = "https://github.com/fox-it/dissect.squashfs/releases/tag/${src.tag}";
-+    changelog = "https://github.com/fox-it/dissect.squashfs/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   mvnJdk = jdk;
