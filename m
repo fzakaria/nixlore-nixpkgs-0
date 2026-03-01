@@ -1,15 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.morecantile: fix build
-Date: Sun, 01 Mar 2026 14:41:42 +0000
-Message-ID: <475130.merged.1772376102@nixpkgs.nixlore.dev>
-In-Reply-To: <475130@nixpkgs.nixlore.dev>
-References: <475130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] instagram-cli: init at 1.4.0
+Date: Sun, 01 Mar 2026 22:17:52 +0000
+Message-ID: <475508.rc2869892213@nixpkgs.nixlore.dev>
+In-Reply-To: <475508.patch.ff418b8d3ae5@nixpkgs.nixlore.dev>
+References: <475508@nixpkgs.nixlore.dev> <475508.patch.ff418b8d3ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475130
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475508#discussion_r2869892213
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98723f662702bc0712299d4cd489a7ccaa1b7d90.
+> diff --git a/pkgs/by-name/in/instagram-cli/package.nix b/pkgs/by-name/in/instagram-cli/package.nix
+> @@ -0,0 +1,50 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  nodejs_24,
+
+If the project requires this Node.js version, write a comment about why this version is required; otherwise, just use `nodejs`.
