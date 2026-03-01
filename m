@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elevenlabs: 2.36.1 -> 2.37.0
-Date: Sun, 01 Mar 2026 08:30:24 +0000
-Message-ID: <495460.patch.f225840e0ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <495460@nixpkgs.nixlore.dev>
-References: <495460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] attyx: init at 0.2.47
+Date: Sun, 01 Mar 2026 08:30:28 +0000
+Message-ID: <495068.c3979490243@nixpkgs.nixlore.dev>
+In-Reply-To: <495068@nixpkgs.nixlore.dev>
+References: <495068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495460/commits/f225840e0ba1480798391f142113a1fce7820a7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495068#issuecomment-3979490243
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index 53ef0a574751..ead9e554e3d7 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "elevenlabs";
--  version = "2.36.1";
-+  version = "2.37.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xZzzzCdJ/jWVcdrhDr4/j6zYO2dQBOpRI9zyZ+Jdx+0=";
-+    hash = "sha256-Du3En4aID1uXJs8DPweUnxNzrM5tnIkXrnzZhuizy6U=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495068`
+Commit: `c1dc09d6ff8ed56430fb677d06d5fa9f51d8ade5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- attyx
