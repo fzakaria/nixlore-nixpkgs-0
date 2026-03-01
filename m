@@ -1,52 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pick: modernize
-Date: Sun, 01 Mar 2026 05:24:40 +0000
-Message-ID: <495435.patch.a2c533d3287a@nixpkgs.nixlore.dev>
-In-Reply-To: <495435@nixpkgs.nixlore.dev>
-References: <495435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ory-hydra: init at 25.4.0
+Date: Sun, 01 Mar 2026 05:26:14 +0000
+Message-ID: <495436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495435/commits/a2c533d3287a51721c10a1854f9bcc0ee497a44e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495436
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pick/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Several components of the Ory identity and access management system already exist in nixpkgs (oathkeeper, kratos, keto). This is yet another attempt to get it into nixpkgs as I do plan to write a nixos module that leverages all of these components (predecessors: #393364 #145747, both stale).
 
-diff --git a/pkgs/development/python-modules/pick/default.nix b/pkgs/development/python-modules/pick/default.nix
-index b7320c9ae80f..e33be6a35e8b 100644
---- a/pkgs/development/python-modules/pick/default.nix
-+++ b/pkgs/development/python-modules/pick/default.nix
-@@ -6,7 +6,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pick";
-   version = "2.6.0";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "wong2";
-     repo = "pick";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-/cvnDTRS3V9mk1T0zHAqdrDeRuOrnco9UF7luy687BM=";
-   };
- 
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to create curses-based interactive selection list in the terminal";
-     homepage = "https://github.com/wong2/pick";
--    changelog = "https://github.com/wong2/pick/releases/tag/v${version}";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/wong2/pick/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+* upstream repository: https://github.com/ory/hydra
+* changelog: https://github.com/ory/hydra/releases/tag/v25.4.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495436
+base-commit: fad1d272ba0262db2358a06e2dad62f8c3a1ecd1
