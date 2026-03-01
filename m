@@ -1,52 +1,41 @@
-From: "manuel-plavsic" <manuel-plavsic@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: Fibocom 350-GL modem issues
-Date: Sun, 01 Mar 2026 12:57:32 +0000
-Message-ID: <493446.c3979913549@nixpkgs.nixlore.dev>
-In-Reply-To: <493446@nixpkgs.nixlore.dev>
-References: <493446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klassy: 6.5 -> 6.5.3
+Date: Sun, 01 Mar 2026 14:39:00 +0000
+Message-ID: <493388.r3872341514@nixpkgs.nixlore.dev>
+In-Reply-To: <493388@nixpkgs.nixlore.dev>
+References: <493388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3979913549
-X-GitHub-Login: manuel-plavsic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493388#pullrequestreview-3872341514
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add this too
+Approved.
 
-```nix
-    security.polkit.extraConfig = ''
-      polkit.addRule(function(action, subject) {
-        if (action.id == "org.freedesktop.login1.suspend" ||
-            action.id == "org.freedesktop.login1.suspend-multiple-sessions" ||
-            action.id == "org.freedesktop.login1.hibernate" ||
-            action.id == "org.freedesktop.login1.hibernate-multiple-sessions") {
-            return polkit.Result.NO;
-        }
-      });
-    '';
-```
+## `nixpkgs-review` result for [#493388](https://github.com/NixOS/nixpkgs/pull/493388)
 
-to hide the default suspend and hibernate options in your DE.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I don't know exactly why, but after adding the polkit config, the D-Bus Suspend Call (step 4) needs root privileges now.
-I prepended `run0` to the command in my config, so it looks now like this:
+Command: `nixpkgs-review pr 493388`
+Commit: [`cef6c4f9e1e08342b9c838cabec2831f25b89251`](https://github.com/NixOS/nixpkgs/commit/cef6c4f9e1e08342b9c838cabec2831f25b89251) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cef6c4f9e1e08342b9c838cabec2831f25b89251..pull/493388/head))
+Merge: [`fcfe8e94b5f977784391bcc251f123b5a8ae4eca`](https://github.com/NixOS/nixpkgs/commit/fcfe8e94b5f977784391bcc251f123b5a8ae4eca)
 
-```sh
-run0 ${pkgs.dbus}/bin/dbus-send --system --print-reply \
-          --dest=org.freedesktop.login1 \
-          /org/freedesktop/login1 \
-          org.freedesktop.login1.Manager.Suspend boolean:true
-```
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/22544929548
 
-And I also added:
+---
+### `x86_64-linux`
 
-```nix
-  security = {
-    run0 = {
-      wheelNeedsPassword = false;
-    };
-  };
-```
+  :white_check_mark: 1 package built:
 
-(maybe it works also with `sudo` requiring password, but I did not test that)
+- klassy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- klassy
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
