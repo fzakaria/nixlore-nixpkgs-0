@@ -1,46 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyhive-integration: 1.0.7 -> 1.0.8
-Date: Sun, 01 Mar 2026 09:07:15 +0000
-Message-ID: <495468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyhive-integration: 1.0.7 -> 1.0.8
+Date: Sun, 01 Mar 2026 09:07:16 +0000
+Message-ID: <495468.patch.765e3889b9fa@nixpkgs.nixlore.dev>
+In-Reply-To: <495468@nixpkgs.nixlore.dev>
+References: <495468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495468/commits/765e3889b9fa4762235c188bef6cf26fc785c42d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/Pyhass/Pyhiveapi/releases/tag/1.0.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495468
-base-commit: 763898ecd953fbbe3d4dd9b98250b7c32236d480
+ .../development/python-modules/pyhive-integration/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyhive-integration/default.nix b/pkgs/development/python-modules/pyhive-integration/default.nix
+index d8e54e02eda2..ccb4591bf563 100644
+--- a/pkgs/development/python-modules/pyhive-integration/default.nix
++++ b/pkgs/development/python-modules/pyhive-integration/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyhive-integration";
+-  version = "1.0.7";
++  version = "1.0.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Pyhass";
+     repo = "Pyhiveapi";
+-    tag = "v${version}";
++    tag = version;
+     hash = "sha256-9qcRvkRV/3GT66jlnkdKk+J3frEcsJ3C+Oio5gbRi5s=";
+   };
+ 
