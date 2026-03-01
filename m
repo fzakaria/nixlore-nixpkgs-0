@@ -1,50 +1,74 @@
-From: "wcarlsen" <wcarlsen@users.noreply.github.com>
+From: "Willi Carlsen" <carlsenwilli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ec2-spot-interrupter: init at 0.0.16
-Date: Sun, 01 Mar 2026 18:53:15 +0000
-Message-ID: <495580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ec2-spot-interrupter: init at 0.0.16
+Date: Sun, 01 Mar 2026 18:53:16 +0000
+Message-ID: <495580.patch.635a0c628a50@nixpkgs.nixlore.dev>
+In-Reply-To: <495580@nixpkgs.nixlore.dev>
+References: <495580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495580/commits/635a0c628a50e625b78e1edec885cd44ef336bcd
 X-GitHub-Login: wcarlsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding [ec2-spot-interrupter](https://github.com/aws/amazon-ec2-spot-interrupter) package.
-
-I did test it with `nix-shell -p nixpkgs-review --run "nixpkgs-review rev init-ec2-spot-interrupter --package ec2-spot-interrupter"`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Willi Carlsen <carlsenwilli@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495580
-base-commit: bb9f54bb0eaa8ff80cfcc3627b079e6585082cf4
+ .../ec/ec2-spot-interrupter/package.nix       | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/ec/ec2-spot-interrupter/package.nix
+
+diff --git a/pkgs/by-name/ec/ec2-spot-interrupter/package.nix b/pkgs/by-name/ec/ec2-spot-interrupter/package.nix
+new file mode 100644
+index 000000000000..d670307b958e
+--- /dev/null
++++ b/pkgs/by-name/ec/ec2-spot-interrupter/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "ec2-spot-interrupter";
++  version = "0.0.16";
++
++  src = fetchFromGitHub {
++    owner = "aws";
++    repo = "amazon-ec2-spot-interrupter";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AdU+RzK1PBLNjKDQkysQQIRv8w8BLvgzN3zq4spo+6o=";
++  };
++
++  vendorHash = "sha256-pjNElAW9Qno7TesLVD4GYGKL++qCZY0pnRJcbZ1aEYg=";
++
++  subPackages = [ "cmd" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${finalAttrs.version}"
++  ];
++
++  postInstall = ''
++    mv $out/bin/cmd $out/bin/ec2-spot-interrupter
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckKeepEnvironment = [ "HOME" ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Trigger Amazon EC2 Spot Interruption Notifications and Rebalance Recommendations";
++    homepage = "https://github.com/aws/amazon-ec2-spot-interrupter";
++    changelog = "https://github.com/aws/amazon-ec2-spot-interrupter/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ wcarlsen ];
++    mainProgram = "ec2-spot-interrupter";
++  };
++})
