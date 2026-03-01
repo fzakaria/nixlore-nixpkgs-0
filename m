@@ -1,33 +1,15 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
-Date: Sun, 01 Mar 2026 04:19:53 +0000
-Message-ID: <458819.rc2868398826@nixpkgs.nixlore.dev>
-In-Reply-To: <458819.patch.3af88017de31@nixpkgs.nixlore.dev>
-References: <458819@nixpkgs.nixlore.dev> <458819.patch.3af88017de31@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 04:20:47 +0000
+Message-ID: <458819.r3871313029@nixpkgs.nixlore.dev>
+In-Reply-To: <458819@nixpkgs.nixlore.dev>
+References: <458819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#discussion_r2868398826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#pullrequestreview-3871313029
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/udpipe1/package.nix b/pkgs/by-name/ud/udpipe1/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  sourceRoot = "${src.name}/src";
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  buildPhase = ''
-> +    make VERBOSE=1 MODE=release -j$NIX_BUILD_CORES exe server lib
-> +  '';
-
-```suggestion
-  buildPhase = ''
-    runHook preBuild
-    make VERBOSE=1 MODE=release -j$NIX_BUILD_CORES exe server lib
-    runHook postBuild
-  '';
-```
+Changes requested.
