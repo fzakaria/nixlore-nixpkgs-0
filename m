@@ -1,29 +1,59 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: default temp directory to /tmp if too long
-Date: Sun, 01 Mar 2026 14:24:52 +0000
-Message-ID: <495501.rc2869132479@nixpkgs.nixlore.dev>
-In-Reply-To: <495501.rc2868960721@nixpkgs.nixlore.dev>
-References: <495501@nixpkgs.nixlore.dev> <495501.rc2868960721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.swoole: 6.1.6 -> 6.1.7
+Date: Sun, 01 Mar 2026 14:25:37 +0000
+Message-ID: <495427.c3980079375@nixpkgs.nixlore.dev>
+In-Reply-To: <495427@nixpkgs.nixlore.dev>
+References: <495427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495501#discussion_r2869132479
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495427#issuecomment-3980079375
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -2,5 +2,19 @@
-> [...]
-> +# Very long tmp dirs lead to "too long for Unix domain socket"
-> +# SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
-> +# This is also required for Linux, if the user tries to build
-> +# from inside a shell using `--target-host`, which will cause
-> +# ssh to fail with "ControlPath too long"
-> +def make_tmpdir() -> TemporaryDirectory[str]:
-> +    tmp = TemporaryDirectory(prefix="nixos-rebuild.")
-> +    if len(tmp.name) >= 60:
+## `nixpkgs-review` result for [#495427](https://github.com/NixOS/nixpkgs/pull/495427)
 
-Eh, I forgot to include this part of the path `nixos-rebuild.47i6dz8c`. Which would lower it further to 30 bytes. We're getting close to just always using `/tmp`. Any thoughts?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-EDIT: and yes I do also hate this hack. The alternative would be to change directory to the tempdir, and then it can be as long as we want it to be. Or to make an upstream patch to openssh, which seems more difficult.
+Command: `nixpkgs-review pr 495427`
+Commit: [`3f5cc49c814eb4cde4274bb9b089c88e40a1c0f8`](https://github.com/NixOS/nixpkgs/commit/3f5cc49c814eb4cde4274bb9b089c88e40a1c0f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f5cc49c814eb4cde4274bb9b089c88e40a1c0f8..pull/495427/head))
+Merge: [`791c8f6f5078376565e68d01f2fe035e705b55c5`](https://github.com/NixOS/nixpkgs/commit/791c8f6f5078376565e68d01f2fe035e705b55c5)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/22544335739
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
