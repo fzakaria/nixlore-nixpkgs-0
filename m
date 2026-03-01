@@ -1,48 +1,40 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] heroic{,-unwrapped}: 2.20.0 -> 2.20.1
-Date: Sun, 01 Mar 2026 18:20:45 +0000
-Message-ID: <495568.patch.2886cde55aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] heroic-unwrapped.legendary: 0.20.41 -> 0.20.42
+Date: Sun, 01 Mar 2026 18:20:46 +0000
+Message-ID: <495568.patch.428dab90da1a@nixpkgs.nixlore.dev>
 In-Reply-To: <495568@nixpkgs.nixlore.dev>
 References: <495568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568/commits/2886cde55aca2d8fd9f4f0f164eb725175ce04d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568/commits/428dab90da1a231e3685fcd312dedb51fa02a0a7
 X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d2c72153ccd47295112aa03a9bee98c22bec7921)
+(cherry picked from commit e7f4963431771e69f03f1389108f7b8d761f224a)
 ---
- pkgs/by-name/he/heroic-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/he/heroic-unwrapped/legendary.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 1168dc3d1c7b..24bd10a53ad1 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.20.0";
-+  version = "2.20.1";
+diff --git a/pkgs/by-name/he/heroic-unwrapped/legendary.nix b/pkgs/by-name/he/heroic-unwrapped/legendary.nix
+index 74ef51656de5..55b2b1b907b0 100644
+--- a/pkgs/by-name/he/heroic-unwrapped/legendary.nix
++++ b/pkgs/by-name/he/heroic-unwrapped/legendary.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "legendary-heroic";
+-  version = "0.20.41";
++  version = "0.20.42";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gjQPQ/PwpDlBUfNF1JAlWUDGJa+7hwoQtouihdSCDqI=";
-+    hash = "sha256-nXDQxctzXI/kB6o1ShhrhiloWnpYObG66nMAwxijFto=";
+     repo = "legendary";
+     tag = version;
+-    hash = "sha256-zX5Lyj8IDHETFyEpUaFnGaYZVs1hDy9rtwab1+rNlrw=";
++    hash = "sha256-ZnOQhIGAgUvZVdPpxdothKzPElp/hdvUJA0mTpXLyIM=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-JLUiPNxcOpwkYaabl2kP73fgr+WFyXQW8y6qDIb5gt4=";
-+    hash = "sha256-3SkCLoH4ZQzKZIdCkWOfBHt83vjxbpTpMvhMZPCysyI=";
-   };
- 
-   nativeBuildInputs = [
+   build-system = with python3Packages; [
