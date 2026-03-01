@@ -1,15 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Several vscode extensions missing architecture-specific handling
-Date: Fri, 27 Feb 2026 15:59:11 +0000
-Message-ID: <477368.c3973717540@nixpkgs.nixlore.dev>
-In-Reply-To: <477368@nixpkgs.nixlore.dev>
-References: <477368@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hvm
+Date: Sun, 01 Mar 2026 13:06:22 +0000
+Message-ID: <477501.c3979925128@nixpkgs.nixlore.dev>
+In-Reply-To: <477501@nixpkgs.nixlore.dev>
+References: <477501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477368#issuecomment-3973717540
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477501#issuecomment-3979925128
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qzylinra I'll see if I can open a PR for this soon, thanks for the heads up!
+Fixed by https://github.com/NixOS/nixpkgs/pull/477827, available in unstable channel now.
