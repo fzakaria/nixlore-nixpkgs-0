@@ -1,61 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.dvc-http: modernize
-Date: Sun, 01 Mar 2026 10:05:27 +0000
-Message-ID: <495478.patch.ea2a0f781364@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.dvc-gdrive: modernize
+Date: Sun, 01 Mar 2026 10:05:28 +0000
+Message-ID: <495478.patch.6bc511477136@nixpkgs.nixlore.dev>
 In-Reply-To: <495478@nixpkgs.nixlore.dev>
 References: <495478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495478/commits/ea2a0f7813646780383c0edb94c396566291fac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495478/commits/6bc511477136a66a8d55404e27fcba7a857c7b0d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dvc-http/default.nix            | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/dvc-gdrive/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-http/default.nix b/pkgs/development/python-modules/dvc-http/default.nix
-index e63fa80a393e..812acb9228a4 100644
---- a/pkgs/development/python-modules/dvc-http/default.nix
-+++ b/pkgs/development/python-modules/dvc-http/default.nix
-@@ -6,10 +6,11 @@
-   dvc-objects,
-   fsspec,
-   funcy,
-+  setuptools,
+diff --git a/pkgs/development/python-modules/dvc-gdrive/default.nix b/pkgs/development/python-modules/dvc-gdrive/default.nix
+index 722c1d12e454..b8c4dbcf6061 100644
+--- a/pkgs/development/python-modules/dvc-gdrive/default.nix
++++ b/pkgs/development/python-modules/dvc-gdrive/default.nix
+@@ -8,7 +8,7 @@
    setuptools-scm,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "dvc-http";
-   version = "2.32.0";
+   pname = "dvc-gdrive";
+   version = "3.0.1";
    pyproject = true;
-@@ -17,11 +18,14 @@ buildPythonPackage rec {
+@@ -16,16 +16,16 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "iterative";
-     repo = "dvc-http";
+     repo = "dvc-gdrive";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-ru/hOFv/RcS/7SBpTJU8xFxdllmaiH4dV1ouS6GGKkY=";
+     hash = "sha256-oqHSMmwfR24ydJlpXGI3cCxIlF0BwNdgje5zKa0c7FA=";
    };
  
--  build-system = [ setuptools-scm ];
+-  nativeBuildInputs = [
 +  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
+     setuptools
+     setuptools-scm
+   ];
  
-   dependencies = [
-     aiohttp-retry
-@@ -39,8 +43,8 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     dvc
+     pydrive2
+   ];
+@@ -38,8 +38,8 @@ buildPythonPackage rec {
    meta = {
-     description = "HTTP plugin for dvc";
-     homepage = "https://github.com/iterative/dvc-http";
--    changelog = "https://github.com/iterative/dvc-http/releases/tag/${version}";
-+    changelog = "https://github.com/iterative/dvc-http/releases/tag/${finalAttrs.src.tag}";
+     description = "Google Drive plugin for DVC";
+     homepage = "https://github.com/iterative/dvc-gdrive";
+-    changelog = "https://github.com/iterative/dvc-gdrive/releases/tag/${version}";
++    changelog = "https://github.com/iterative/dvc-gdrive/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ fab ];
    };
