@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/94] python3Packages.dissect-squashfs: 1.11 -> 1.12
-Date: Sun, 01 Mar 2026 11:33:22 +0000
-Message-ID: <495495.patch.65ea55304236@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/94] fosrl-newt: 1.9.0 -> 1.10.1
+Date: Sun, 01 Mar 2026 11:33:23 +0000
+Message-ID: <495495.patch.529b290bc703@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/65ea55304236a83fd65fee8f5c66b833c802fd41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/529b290bc703fa8347a9088637c1d4756bab6c65
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect-squashfs/default.nix | 4 ++--
+ pkgs/by-name/fo/fosrl-newt/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-squashfs/default.nix b/pkgs/development/python-modules/dissect-squashfs/default.nix
-index 0b35b03c028d..666a9f3605e0 100644
---- a/pkgs/development/python-modules/dissect-squashfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-squashfs/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
+index f3350ba8e357..21dc9d581209 100644
+--- a/pkgs/by-name/fo/fosrl-newt/package.nix
++++ b/pkgs/by-name/fo/fosrl-newt/package.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "dissect-squashfs";
--  version = "1.11";
-+  version = "1.12";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "newt";
+-  version = "1.9.0";
++  version = "1.10.1";
  
    src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect.squashfs";
-     tag = version;
--    hash = "sha256-glmrsbNkhgYBhcL+qgEnBfJnGL4ViHH1L5HN9rGlUNM=";
-+    hash = "sha256-p+8MKpjAq09jTrlTaA8zSf1wMYzAHtydm5c8RICCAOQ=";
+     owner = "fosrl";
+     repo = "newt";
+     tag = finalAttrs.version;
+-    hash = "sha256-Ya+OVSChGmiZ8JTAfl/im8fOhLCC+r6JKSlH+CnSwP8=";
++    hash = "sha256-JU4aBwwdlxlBGHKmceyjcAVUZoT9voaWPFAkha4aXSE=";
    };
  
-   build-system = [
+   vendorHash = "sha256-Sib6AUCpMgxlMpTc2Esvs+UU0yduVOxWUgT44FHAI+k=";
