@@ -1,15 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] andcli: 2.4.3 -> 2.5.0
-Date: Sun, 01 Mar 2026 21:04:58 +0000
-Message-ID: <495542.c3981024397@nixpkgs.nixlore.dev>
-In-Reply-To: <495542@nixpkgs.nixlore.dev>
-References: <495542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory-hydra: init at 25.4.0
+Date: Sun, 01 Mar 2026 21:07:30 +0000
+Message-ID: <495436.c3981028829@nixpkgs.nixlore.dev>
+In-Reply-To: <495436@nixpkgs.nixlore.dev>
+References: <495436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495542#issuecomment-3981024397
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495436#issuecomment-3981028829
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/strategy-for-grouping-packages-together-in-nixpkgs/75778/1
