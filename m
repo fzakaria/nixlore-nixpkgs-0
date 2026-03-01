@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal_5: 5.6.2 -> 5.6.3
-Date: Sun, 01 Mar 2026 12:38:57 +0000
-Message-ID: <495476.merged.1772368737@nixpkgs.nixlore.dev>
-In-Reply-To: <495476@nixpkgs.nixlore.dev>
-References: <495476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: default temp directory to /tmp if too long
+Date: Sun, 01 Mar 2026 12:39:29 +0000
+Message-ID: <495501.rc2868965036@nixpkgs.nixlore.dev>
+In-Reply-To: <495501.rc2868960721@nixpkgs.nixlore.dev>
+References: <495501@nixpkgs.nixlore.dev> <495501.rc2868960721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495476
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495501#discussion_r2868965036
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9146f69d90123be6f65c0e42f3ae862460318ac4.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
+> @@ -2,5 +2,19 @@
+> [...]
+> +# Very long tmp dirs lead to "too long for Unix domain socket"
+> +# SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
+> +# This is also required for Linux, if the user tries to build
+> +# from inside a shell using `--target-host`, which will cause
+> +# ssh to fail with "ControlPath too long"
+> +def make_tmpdir() -> TemporaryDirectory[str]:
+> +    tmp = TemporaryDirectory(prefix="nixos-rebuild.")
+> +    if len(tmp.name) >= 60:
+
+BTW, where is the 60 characters come from? Please don't say it is from `nixos-rebuild`.
+
+Let's just not blindly copy old hacks without having a proper explaination why.
