@@ -1,27 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rsshub: init module
-Date: Sun, 01 Mar 2026 09:32:33 +0000
-Message-ID: <495256.rc2868711292@nixpkgs.nixlore.dev>
-In-Reply-To: <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
-References: <495256@nixpkgs.nixlore.dev> <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: noto-fonts-subset (affecting libreoffice)
+Date: Sun, 01 Mar 2026 09:32:47 +0000
+Message-ID: <495219.c3979576537@nixpkgs.nixlore.dev>
+In-Reply-To: <495219@nixpkgs.nixlore.dev>
+References: <495219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r2868711292
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495219#issuecomment-3979576537
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/rsshub.nix b/nixos/modules/services/web-apps/rsshub.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +    enable = lib.mkEnableOption "RSSHub service";
-> +
-> +    package = lib.mkOption {
-> +      type = lib.types.package;
-> +      default = pkgs.rsshub;
-> +      defaultText = lib.literalExpression "pkgs.rsshub";
-> +      description = "The RSSHub package to use.";
-> +    };
-
-Use `lib.mkPackageOption`.
+@BlastboomStrice from the trace, it just affects the stirling-pdf module, not package; I think GitHub defaults (e.g. with Fixes: header) are to close on merge to the branch, not to wait for channel propagation.
