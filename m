@@ -1,47 +1,50 @@
-From: "SZanko" <SZanko@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/probe-rs-tools: init module
-Date: Sun, 01 Mar 2026 02:50:09 +0000
-Message-ID: <495396.c3978922179@nixpkgs.nixlore.dev>
-In-Reply-To: <495396@nixpkgs.nixlore.dev>
-References: <495396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tmp: allow customizing tmpfs options
+Date: Sun, 01 Mar 2026 02:51:16 +0000
+Message-ID: <495404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495396#issuecomment-3978922179
-X-GitHub-Login: SZanko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495404
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds an option to allow customizing the mount options when using a tmpfs for `/tmp`, for example, to add `noexec` to it.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Also moves the options to a "final options" internal option so they can be shared with the QEMU module instead of having to always keep them in sync.
 
-Command: `nixpkgs-review pr 495396`
-Commit: [`616c22760fcb1d37253bc27c3e08aa94dc4c8493`](https://github.com/NixOS/nixpkgs/commit/616c22760fcb1d37253bc27c3e08aa94dc4c8493) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/616c22760fcb1d37253bc27c3e08aa94dc4c8493..pull/495396/head))
-Merge: [`dc2f51ebbd93cb27352a232c32aebd6aaff96716`](https://github.com/NixOS/nixpkgs/commit/dc2f51ebbd93cb27352a232c32aebd6aaff96716)
+## Things done
 
-Logs: https://github.com/SZanko/nixpkgs-review-gha/actions/runs/22534404854
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/495404
+base-commit: b186df505b7f33e7092bb9b1534ce0556ea48257
