@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/94] python3Packages.airos: 0.6.3 -> 0.6.4
-Date: Sun, 01 Mar 2026 11:33:21 +0000
-Message-ID: <495495.patch.7dcdd2fc170c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/94] python3Packages.dissect-squashfs: 1.11 -> 1.12
+Date: Sun, 01 Mar 2026 11:33:22 +0000
+Message-ID: <495495.patch.65ea55304236@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/7dcdd2fc170c33e61ea2039f12c86705b33df9cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/65ea55304236a83fd65fee8f5c66b833c802fd41
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/airos/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-squashfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airos/default.nix b/pkgs/development/python-modules/airos/default.nix
-index d589d703e3ad..75d6b2b65c88 100644
---- a/pkgs/development/python-modules/airos/default.nix
-+++ b/pkgs/development/python-modules/airos/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/dissect-squashfs/default.nix b/pkgs/development/python-modules/dissect-squashfs/default.nix
+index 0b35b03c028d..666a9f3605e0 100644
+--- a/pkgs/development/python-modules/dissect-squashfs/default.nix
++++ b/pkgs/development/python-modules/dissect-squashfs/default.nix
+@@ -13,14 +13,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "airos";
--  version = "0.6.3";
-+  version = "0.6.4";
+ buildPythonPackage rec {
+   pname = "dissect-squashfs";
+-  version = "1.11";
++  version = "1.12";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "CoMPaTech";
-     repo = "python-airos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d8SmV+vDik7rIElVwPUkWdRtHyqLLLNJCkphNzdD6W4=";
-+    hash = "sha256-PXi4wZv8BcEdFcFvrlxryrp3JTEjDXydnkEKMud8IJc=";
+   src = fetchFromGitHub {
+     owner = "fox-it";
+     repo = "dissect.squashfs";
+     tag = version;
+-    hash = "sha256-glmrsbNkhgYBhcL+qgEnBfJnGL4ViHH1L5HN9rGlUNM=";
++    hash = "sha256-p+8MKpjAq09jTrlTaA8zSf1wMYzAHtydm5c8RICCAOQ=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
