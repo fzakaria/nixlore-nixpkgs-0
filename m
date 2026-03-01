@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] groff: 1.23.0 -> 1.24.1
-Date: Sun, 01 Mar 2026 07:17:38 +0000
-Message-ID: <481765.c3979380597@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 07:25:36 +0000
+Message-ID: <481765.c3979399219@nixpkgs.nixlore.dev>
 In-Reply-To: <481765@nixpkgs.nixlore.dev>
 References: <481765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481765#issuecomment-3979380597
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481765#issuecomment-3979399219
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6490
+Kindly requesting @reckenrode, @toon, @trofi, and @wegank to have a look, since you have been supportive and helpful with the [last update of groff in nixpkgs](https://github.com/NixOS/nixpkgs/pull/241870) :pray:
