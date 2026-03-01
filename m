@@ -1,24 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fast-cli-zig: init at 0.3.5
-Date: Sun, 01 Mar 2026 01:13:07 +0000
-Message-ID: <493300.rc2868107194@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 01:13:18 +0000
+Message-ID: <493300.rc2868107296@nixpkgs.nixlore.dev>
 In-Reply-To: <493300@nixpkgs.nixlore.dev>
 References: <493300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2868107194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2868107296
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -659,7 +659,7 @@ mapAliases {
->    eww-wayland = throw "'eww-wayland' has been renamed to/replaced by 'eww'"; # Converted to throw 2025-10-27
->    f3d_egl = warnAlias "'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead." f3d; # Added 2025-07-18
->    fabs = throw "'fabs' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-> -  fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
-> +  # fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
+> diff --git a/pkgs/by-name/fa/fast-cli/package.nix b/pkgs/by-name/fa/fast-cli/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +          ;
+> +        hash = "sha256-89ig8lO5Yb9qFlJ1yL3NDDfKeZDl/CeM6qFxT40eOf8=";
+> +      }
+> +    } $ZIG_GLOBAL_CACHE_DIR/p
+> +  '';
+> +
+> +  # zigBuildFlags = [ "-Dman-pages=true" ];
+> +
 
 ```suggestion
 ```
