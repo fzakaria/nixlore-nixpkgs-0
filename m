@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portunus: 2.1.4 -> 2.2.0
-Date: Sun, 01 Mar 2026 03:54:28 +0000
-Message-ID: <492529.rc2868364596@nixpkgs.nixlore.dev>
-In-Reply-To: <492529.patch.b68e86b90869@nixpkgs.nixlore.dev>
-References: <492529@nixpkgs.nixlore.dev> <492529.patch.b68e86b90869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picoclaw: init at 0.2.0
+Date: Sun, 01 Mar 2026 04:01:09 +0000
+Message-ID: <492249.rc2868376265@nixpkgs.nixlore.dev>
+In-Reply-To: <492249.patch.6a59f2c189c2@nixpkgs.nixlore.dev>
+References: <492249@nixpkgs.nixlore.dev> <492249.patch.6a59f2c189c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492529#discussion_r2868364596
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492249#discussion_r2868376265
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portunus/package.nix b/pkgs/by-name/po/portunus/package.nix
-> @@ -8,13 +8,13 @@
+> diff --git a/pkgs/by-name/pi/picoclaw/package.nix b/pkgs/by-name/pi/picoclaw/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
->    pname = "portunus";
-> -  version = "2.1.4";
-> +  version = "2.2.0";
->  
->    src = fetchFromGitHub {
->      owner = "majewsky";
->      repo = "portunus";
->      rev = "v${finalAttrs.version}";
+> +  };
+> +
+> +  vendorHash = "sha256-3kDU3pbcz+2cd36/bcbdU/IXTAeJosBZ+syUQqO2bls=";
+> +
+> +  doCheck = false; # tests require external 'codex' binary unavailable in sandbox
+> +
+> +  prePatch = ''
+> +    cp -r workspace cmd/picoclaw/workspace
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+This is not right. Please look at Picoclaw's Makefile.
