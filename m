@@ -1,29 +1,28 @@
-From: "rafaelrc7" <contact@rafaelrc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gforth: Add rafaelrc as maintainer
-Date: Sun, 01 Mar 2026 22:45:05 +0000
-Message-ID: <495636.patch.a7aa6a06a090@nixpkgs.nixlore.dev>
-In-Reply-To: <495636@nixpkgs.nixlore.dev>
-References: <495636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] andcli: 2.4.3 -> 2.5.0
+Date: Sun, 01 Mar 2026 22:47:16 +0000
+Message-ID: <495616.c3981209686@nixpkgs.nixlore.dev>
+In-Reply-To: <495616@nixpkgs.nixlore.dev>
+References: <495616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495636/commits/a7aa6a06a0907bd74f849e9a1c0a841c3b81ca4a
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495616#issuecomment-3981209686
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gforth/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@Cameo007 wants to merge this PR.
 
-diff --git a/pkgs/by-name/gf/gforth/package.nix b/pkgs/by-name/gf/gforth/package.nix
-index db1e2d5f37e8..874841ff5a13 100644
---- a/pkgs/by-name/gf/gforth/package.nix
-+++ b/pkgs/by-name/gf/gforth/package.nix
-@@ -65,5 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
-     broken = stdenv.hostPlatform.isDarwin;
-     platforms = lib.platforms.all;
-     mainProgram = "gforth";
-+    maintainers = with lib.maintainers; [ rafaelrc ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Cameo007 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
