@@ -1,19 +1,15 @@
-From: "aschleck" <aschleck@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-cli: init at 0.1.1
-Date: Sun, 01 Mar 2026 03:40:57 +0000
-Message-ID: <490230.r3871226263@nixpkgs.nixlore.dev>
-In-Reply-To: <490230@nixpkgs.nixlore.dev>
-References: <490230@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-25.11]_transmission=5F4:_4.0.?= =?utf-8?q?6_=E2=86=92_4.1.0?=
+Date: Sun, 01 Mar 2026 03:51:15 +0000
+Message-ID: <490130.merged.1772337075@nixpkgs.nixlore.dev>
+In-Reply-To: <490130@nixpkgs.nixlore.dev>
+References: <490130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490230#pullrequestreview-3871226263
-X-GitHub-Login: aschleck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on Darwin aarch64
-
-Reviewed-by: aschleck <aschleck@users.noreply.github.com>
+Merged into release-25.11 as 7940f15a248125b4bc2c86d7e6d01ef7fa32a9aa.
