@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abseil-cpp: add pkg-config validation
-Date: Sun, 01 Mar 2026 21:43:22 +0000
-Message-ID: <484059.closed.1772401402@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 21:43:24 +0000
+Message-ID: <484059.reopened.1772401404@nixpkgs.nixlore.dev>
 In-Reply-To: <484059@nixpkgs.nixlore.dev>
 References: <484059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
