@@ -1,53 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] protobuf_34: init at 34.0
-Date: Sun, 01 Mar 2026 14:57:33 +0000
-Message-ID: <495529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] protobuf: cleanup
+Date: Sun, 01 Mar 2026 14:57:34 +0000
+Message-ID: <495529.patch.537caa8efc09@nixpkgs.nixlore.dev>
+In-Reply-To: <495529@nixpkgs.nixlore.dev>
+References: <495529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495529/commits/537caa8efc09c24c04f1ab7492856bcbfa648856
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **protobuf: cleanup**
-- **protobuf_34: init at 34.0**
-- **protobuf: 33.5 -> 34.0**
-
-Diff: https://github.com/protocolbuffers/protobuf/compare/v33.5...v34.0
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v34.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495529
-base-commit: 8ee6fbb608dc537d09bf029dc0b797753b5b15d5
+ .../libraries/protobuf/generic.nix            | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index 8099f04007d2..8487277c20f7 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -36,11 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit hash;
+   };
+ 
+-  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && lib.versionOlder version "29") ''
+-    substituteInPlace src/google/protobuf/testing/googletest.cc \
+-      --replace-fail 'tmpnam(b)' '"'$TMPDIR'/foo"'
+-  '';
+-
+   patches =
+     lib.optionals (lib.versionOlder version "22") [
+       # fix protobuf-targets.cmake installation paths, and allow for CMAKE_INSTALL_LIBDIR to be absolute
+@@ -71,6 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
+       })
+     ];
+ 
++  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && lib.versionOlder version "29") ''
++    substituteInPlace src/google/protobuf/testing/googletest.cc \
++      --replace-fail 'tmpnam(b)' '"'$TMPDIR'/foo"'
++  '';
++
+   preHook = ''
+     export build_protobuf=${
+       if (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) then
+@@ -102,14 +102,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeDir = if lib.versionOlder version "22" then "../cmake" else null;
+   cmakeFlags = [
+-    "-Dprotobuf_USE_EXTERNAL_GTEST=ON"
+-    "-Dprotobuf_ABSL_PROVIDER=package"
++    (lib.cmakeBool "protobuf_USE_EXTERNAL_GTEST" true)
++    (lib.cmakeFeature "protobuf_ABSL_PROVIDER" "package")
++    (lib.cmakeBool "protobuf_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+   ]
+   ++ lib.optionals enableShared [
+-    "-Dprotobuf_BUILD_SHARED_LIBS=ON"
+-  ]
+-  ++ lib.optionals (!finalAttrs.finalPackage.doCheck) [
+-    "-Dprotobuf_BUILD_TESTS=OFF"
++    (lib.cmakeBool "protobuf_BUILD_SHARED_LIBS" true)
+   ];
+ 
+   doCheck =
+@@ -122,7 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgram = [ "${placeholder "out"}/bin/protoc" ];
+   doInstallCheck = true;
+ 
+   env = lib.optionalAttrs (lib.versions.major version == "29") {
