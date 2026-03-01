@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-index-graph-stores-neo4j: 0.5.1 -> 0.5.2
-Date: Sun, 01 Mar 2026 08:42:17 +0000
-Message-ID: <495448.merged.1772354537@nixpkgs.nixlore.dev>
-In-Reply-To: <495448@nixpkgs.nixlore.dev>
-References: <495448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.7.6 -> 2.8.12
+Date: Sun, 01 Mar 2026 08:42:22 +0000
+Message-ID: <495339.c3979504858@nixpkgs.nixlore.dev>
+In-Reply-To: <495339@nixpkgs.nixlore.dev>
+References: <495339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495339#issuecomment-3979504858
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbd22c3af76043f3083f43a041e0c0e94b24afda.
+Hello, there. Thanks for your contribution and welcome to `nixpkgs` :)
+There is currently already an open pull request (#485074) for updating turbo and fixing the build but it sadly hasn't been merged yet since it requires someone with write access to merge it.
