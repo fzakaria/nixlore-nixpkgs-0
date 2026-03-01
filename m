@@ -1,48 +1,63 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tdarr: 2.58.02 -> 2.66.01
-Date: Sun, 01 Mar 2026 08:09:26 +0000
-Message-ID: <495458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tdarr: fix update script to handle non-ASCII zip entries
+Date: Sun, 01 Mar 2026 08:09:27 +0000
+Message-ID: <495458.patch.eeffabacd0ac@nixpkgs.nixlore.dev>
+In-Reply-To: <495458@nixpkgs.nixlore.dev>
+References: <495458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495458/commits/eeffabacd0ac09ab0c91eee859b13306576d5782
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the update script to actually work properly. It ran into issues with non-ASCII characters. And also updated to the latest version
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nix-prefetch-url --unpack uses libarchive which fails on zip files
+containing non-ASCII filenames. Replace with curl + unzip + nix hash path
+to avoid the locale issue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495458
-base-commit: ef2397a2ef0b4245ed7ea889ee616f5243f58814
+ pkgs/tools/misc/tdarr/update-hashes.sh | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/tdarr/update-hashes.sh b/pkgs/tools/misc/tdarr/update-hashes.sh
+index 822ff243d9ca..9e50086ca940 100755
+--- a/pkgs/tools/misc/tdarr/update-hashes.sh
++++ b/pkgs/tools/misc/tdarr/update-hashes.sh
+@@ -1,4 +1,5 @@
+-#!/usr/bin/env bash
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq unzip
+ set -euo pipefail
+ 
+ # Updates tdarr packages to the latest version
+@@ -20,11 +21,12 @@ fi
+ 
+ echo "Latest version: $LATEST_VERSION" >&2
+ 
+-# Check current version in common.nix
+-CURRENT_VERSION=$(grep -oP '(?<=version = ")[^"]+' "$COMMON_FILE" 2>/dev/null)
++# Use the current version injected by update.nix, falling back to grepping common.nix for standalone use
++CURRENT_VERSION="${UPDATE_NIX_OLD_VERSION:-$(grep -oP '(?<=version = ")[^"]+' "$COMMON_FILE")}"
+ 
+ if [[ "$CURRENT_VERSION" == "$LATEST_VERSION" ]]; then
+     echo "Tdarr packages are already on the latest version ($LATEST_VERSION)" >&2
++    echo "[]"
+     exit 0
+ fi
+ 
+@@ -32,7 +34,14 @@ echo "Updating from $CURRENT_VERSION to $LATEST_VERSION..." >&2
+ 
+ fetch_and_convert() {
+     local url=$1
+-    nix-prefetch-url --unpack "$url" 2>/dev/null | xargs nix hash convert --hash-algo sha256 --to sri
++    local tmpdir
++    tmpdir=$(mktemp -d)
++    # Clean up temp directory on return
++    trap "rm -rf '$tmpdir'" RETURN
++
++    curl -sSL -o "$tmpdir/archive.zip" "$url" || { echo "Error: failed to download $url" >&2; return 1; }
++    unzip -q "$tmpdir/archive.zip" -d "$tmpdir/unpacked" || { echo "Error: failed to unzip $url" >&2; return 1; }
++    nix hash path "$tmpdir/unpacked"
+ }
+ 
+ # Fetch all hashes for both server and node
