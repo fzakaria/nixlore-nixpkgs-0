@@ -1,65 +1,93 @@
-From: "Aras14HD" <aras@aras14.dev>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] classicube: 1.3.7 -> 1.3.8
-Date: Sun, 01 Mar 2026 13:46:36 +0000
-Message-ID: <495520.patch.ed34cd172e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <495520@nixpkgs.nixlore.dev>
-References: <495520@nixpkgs.nixlore.dev>
+Subject: Build failure: freemind
+Date: Sun, 01 Mar 2026 13:48:31 +0000
+Message-ID: <495521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495520/commits/ed34cd172e8a19d82d701ce85139cc8b3b7918e9
-X-GitHub-Login: Aras14HD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495521
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/classicube/fix-linking.patch | 14 +++++++-------
- pkgs/by-name/cl/classicube/package.nix       |  4 ++--
- 2 files changed, 9 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cl/classicube/fix-linking.patch b/pkgs/by-name/cl/classicube/fix-linking.patch
-index a35d19caaca4..c149d94c2dae 100644
---- a/pkgs/by-name/cl/classicube/fix-linking.patch
-+++ b/pkgs/by-name/cl/classicube/fix-linking.patch
-@@ -1,14 +1,14 @@
- diff --git a/Makefile b/Makefile
--index a10eb5214..70e2f720e 100644
-+index 2dcc31725..8326df3c1 100644
- --- a/Makefile
- +++ b/Makefile
--@@ -55,7 +55,7 @@ endif
-+@@ -80,7 +80,7 @@ endif
-  
-  ifeq ($(PLAT),linux)
-- 	CFLAGS  += -DCC_BUILD_ICON
---	LIBS    =  -lX11 -lXi -lpthread -lGL -ldl
--+	LIBS    =  -lX11 -lXi -lpthread -lGL -ldl -lcurl -lopenal
-- 	BUILD_DIR = build-linux
-- endif
-+ 	# -lm may be needed for __builtin_sqrtf (in cases where it isn't replaced by a CPU instruction intrinsic)
-+-	LIBS    =  -lX11 -lXi -lpthread -lGL -ldl -lm
-++	LIBS    =  -lX11 -lXi -lpthread -lGL -ldl -lm -lcurl -lopenal
-+ 	BUILD_DIR = build/linux
-  
-+ 	# Detect MCST LCC, where -O3 is about equivalent to -O1
- 
-diff --git a/pkgs/by-name/cl/classicube/package.nix b/pkgs/by-name/cl/classicube/package.nix
-index 4076d261d389..a3bbdd2db1f7 100644
---- a/pkgs/by-name/cl/classicube/package.nix
-+++ b/pkgs/by-name/cl/classicube/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ClassiCube";
--  version = "1.3.7";
-+  version = "1.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "UnknownShadow200";
-     repo = "ClassiCube";
-     rev = version;
--    sha256 = "sha256-ZITyfxkQB4Jpm2ZsQyM+ouPLqCVmGB7UZRXDSU/BX0k=";
-+    sha256 = "sha256-AF4cr3ZXCixwiihS+2ayrzVH5eYShkjlfF0myb2PbHM=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Add ``freemind`` to ``systemPackages``.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/323007529
+
+### Relevant log output
+
+```console
+freemind> Running phase: buildPhase
+freemind> Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF8
+freemind> Buildfile: /build/freemind/build.xml
+freemind>
+freemind> init:
+freemind>      [echo] FreeMind Version = 1.0.1, build 6.
+freemind>      [echo] Checking for duplicate Resource strings
+freemind>
+freemind> xmlbind.checkStatusOfGeneration:
+freemind>
+freemind> gen:
+freemind>
+freemind> build:
+freemind>     [mkdir] Created dir: /build/bin/classes
+freemind>
+freemind> BUILD FAILED
+freemind> /build/freemind/build.xml:157: Unable to find a javac compiler;
+freemind> com.sun.tools.javac.Main is not on the classpath.
+freemind> Perhaps JAVA_HOME does not point to the JDK.
+freemind> It is currently set to "/nix/store/lakdsf2fqlp84ygjq1p5a00avi3kymp7-openjdk-8u472-b08-jre/lib/openjdk/jre"
+freemind>
+freemind> Total time: 0 seconds
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.12, NixOS, 26.05 (Yarara), 26.05.20260223.2fc6539`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source`
+
+### Notify maintainers
+
+@TomaSajt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495521
