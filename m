@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/94] reindeer: 2026.02.16.00 -> 2026.02.23.00
-Date: Sun, 01 Mar 2026 11:33:20 +0000
-Message-ID: <495495.patch.c1d98301411c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/94] python3Packages.airos: 0.6.3 -> 0.6.4
+Date: Sun, 01 Mar 2026 11:33:21 +0000
+Message-ID: <495495.patch.7dcdd2fc170c@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/c1d98301411c1eade12c92a14ce6ac9fcef1b18c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/7dcdd2fc170c33e61ea2039f12c86705b33df9cf
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/airos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 24203d5a01e8..48c181ac0cb8 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/airos/default.nix b/pkgs/development/python-modules/airos/default.nix
+index d589d703e3ad..75d6b2b65c88 100644
+--- a/pkgs/development/python-modules/airos/default.nix
++++ b/pkgs/development/python-modules/airos/default.nix
+@@ -14,7 +14,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "reindeer";
--  version = "2026.02.16.00";
-+  version = "2026.02.23.00";
+ buildPythonPackage (finalAttrs: {
+   pname = "airos";
+-  version = "0.6.3";
++  version = "0.6.4";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
+   disabled = pythonOlder "3.13";
+@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "CoMPaTech";
+     repo = "python-airos";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-O4Os1OFtNsr31Y93WikQjH1hhUO9sF3+k0CxotOO1d4=";
-+    hash = "sha256-m2IqtOzkrKhFfpwNX1KGW2HZz9DLskGXHum8mc4SVuc=";
+-    hash = "sha256-d8SmV+vDik7rIElVwPUkWdRtHyqLLLNJCkphNzdD6W4=";
++    hash = "sha256-PXi4wZv8BcEdFcFvrlxryrp3JTEjDXydnkEKMud8IJc=";
    };
  
--  cargoHash = "sha256-SC9vDpQQEASFQDZQbWijRPslqvuP1YDaG8I2rhMAJeY=";
-+  cargoHash = "sha256-fWpxIQJOcqzUwHNID+Wc+3QOY9P9hIAYSb9wP8x4pVU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   build-system = [ setuptools ];
