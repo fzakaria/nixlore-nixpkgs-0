@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verilator: 5.046 -> 5.048
-Date: Sun, 01 Mar 2026 01:13:03 +0000
-Message-ID: <495375.patch.a6850f736322@nixpkgs.nixlore.dev>
-In-Reply-To: <495375@nixpkgs.nixlore.dev>
-References: <495375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ory: 0.3.4 -> 1.2.0
+Date: Sun, 01 Mar 2026 01:15:01 +0000
+Message-ID: <495376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495375/commits/a6850f73632274d446ca6529b45df51c666de220
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495376
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/verilator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* diff: https://github.com/ory/cli/compare/v0.3.4...v1.2.0
+* changelog: https://github.com/ory/cli/releases/tag/v1.2.0
+* newer version of ory cli reads `version` env var, and expects it in `vMAJOR.MINOR.PATCH` format. Rather than update `finalAttrs.version` I opted to temporarily export `version` to the expected format during postInstall phase. Appears to be a known bug in upstream (see: ory/cli#404)
 
-diff --git a/pkgs/by-name/ve/verilator/package.nix b/pkgs/by-name/ve/verilator/package.nix
-index cc08aaf1d85c..b011167f1ee9 100644
---- a/pkgs/by-name/ve/verilator/package.nix
-+++ b/pkgs/by-name/ve/verilator/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "verilator";
--  version = "5.046";
-+  version = "5.048";
- 
-   src = fetchFromGitHub {
-     owner = "verilator";
-     repo = "verilator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dfZzbQrw/14dFvWnkmCDElwsGm6GdFstNAURujvEIb8=";
-+    hash = "sha256-xvqqgbW7L07+NBYzGN2KLhwir58ByShxo4VVPI3pgZk=";
-   };
- 
-   enableParallelBuilding = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495376
+base-commit: d3737c34b5c380f45c21efd69873f1b2416b6b9c
