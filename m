@@ -1,19 +1,27 @@
-From: "riconnon" <riconnon@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go: go build with 1.25 no longer static
-Date: Tue, 24 Feb 2026 09:26:21 +0000
-Message-ID: <456953.c3950304826@nixpkgs.nixlore.dev>
-In-Reply-To: <456953@nixpkgs.nixlore.dev>
-References: <456953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clippy-copy: init at 1.6.1
+Date: Sun, 01 Mar 2026 04:10:41 +0000
+Message-ID: <456824.rc2868387220@nixpkgs.nixlore.dev>
+In-Reply-To: <456824.patch.d794a1237fa9@nixpkgs.nixlore.dev>
+References: <456824@nixpkgs.nixlore.dev> <456824.patch.d794a1237fa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456953#issuecomment-3950304826
-X-GitHub-Login: riconnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456824#discussion_r2868387220
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cottand so this is due to [these lines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/go/1.25.nix#L114-L119) which were not reverted in #461615
+> diff --git a/pkgs/by-name/cl/clippy-copy/package.nix b/pkgs/by-name/cl/clippy-copy/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  fetchFromGitHub,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "clippy-copy";
+> +  version = "1.6.1";
 
-We're setting `CGO_ENABLED=0` which is then copied to `GO_EXTLINK_ENABLED=0` by this, so `-extldflags=-static` will have no effect because it's not using the external linker.
-
-Unfortunately there now doesn't seem to be a way to disable CGO while retaining external linking.
+[v1.6.7](https://github.com/neilberkman/clippy/releases/tag/v1.6.7) is out if you wanna bump
