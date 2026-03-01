@@ -1,39 +1,49 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/14]_hareThirdParty.hare-ssh:_0-unstable-2023-11-16_?= =?utf-8?q?=E2=86=92_0.26.0?=
-Date: Sun, 01 Mar 2026 10:08:32 +0000
-Message-ID: <495479.patch.0ce5e5152e2e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/14]_hareThirdParty.hare-toml:_0.1.2_=E2=86=92_0.2.1?=
+Date: Sun, 01 Mar 2026 10:08:33 +0000
+Message-ID: <495479.patch.02a0389205e1@nixpkgs.nixlore.dev>
 In-Reply-To: <495479@nixpkgs.nixlore.dev>
 References: <495479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479/commits/0ce5e5152e2e05783b37291f456fb7e43f013835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479/commits/02a0389205e1a3f6fdac14b41f0a546f2b28765e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/hare-third-party/hare-ssh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../hare-third-party/hare-toml/default.nix         | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/hare-third-party/hare-ssh/default.nix b/pkgs/development/hare-third-party/hare-ssh/default.nix
-index e98e3172b739..fcdba0b2e523 100644
---- a/pkgs/development/hare-third-party/hare-ssh/default.nix
-+++ b/pkgs/development/hare-third-party/hare-ssh/default.nix
-@@ -7,13 +7,13 @@
- 
+diff --git a/pkgs/development/hare-third-party/hare-toml/default.nix b/pkgs/development/hare-third-party/hare-toml/default.nix
+index 2194b6595c9b..c45b7c5cea5d 100644
+--- a/pkgs/development/hare-third-party/hare-toml/default.nix
++++ b/pkgs/development/hare-third-party/hare-toml/default.nix
+@@ -9,23 +9,15 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hare-ssh";
--  version = "0-unstable-2023-11-16";
-+  version = "0.26.0";
+   pname = "hare-toml";
+-  version = "0.1.2";
++  version = "0.2.1";
  
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "hare-ssh";
--    rev = "c6a39e37ba4a42721594e0a907fe016f8e2198a8";
--    hash = "sha256-I43TLPoImBsvkgV3hDy9dw0pXVt4ezINnxFtEV9P2/M=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-msPY8m7/GDKsGDrhZ1IK65U+6fcI26FW9CONC4w87Pg=";
+   src = fetchFromCodeberg {
+     owner = "lunacb";
+     repo = "hare-toml";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-MfflJElDMu15UBuewssqhCEsNtzmN/H421H4HV+JCWc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PAXK7BHPzmZaTm3PIbTTn0ZB/8l6HzOkJ2prARxD9UE=";
    };
  
-   nativeBuildInputs = [ hareHook ];
+-  patches = [
+-    # Update strconv module functions for 0.24.2
+-    (fetchpatch {
+-      url = "https://codeberg.org/lunacb/hare-toml/commit/9849908ba1fd3457abd6c708272ecb896954d2bc.patch";
+-      hash = "sha256-herJZXJ8uusTO2b7Ddby2chIvDRuAPDFOPEt+wotTA0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     scdoc
+     hareHook
