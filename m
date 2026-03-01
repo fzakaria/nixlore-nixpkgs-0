@@ -1,86 +1,36 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/94] mpvScripts: remove 'mpv-cheatsheet'
-Date: Sun, 01 Mar 2026 11:33:07 +0000
-Message-ID: <495495.patch.ed0a5a637c84@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/94] chatbox: 1.18.4 -> 1.19.0
+Date: Sun, 01 Mar 2026 11:33:08 +0000
+Message-ID: <495495.patch.72ff8e097974@nixpkgs.nixlore.dev>
 In-Reply-To: <495495@nixpkgs.nixlore.dev>
 References: <495495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/ed0a5a637c8424fec648c60bf4b6cbbef2df1c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495495/commits/72ff8e097974d80b46f1cc84c5b3d7468d4f9e55
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unmaintained, and relies on `browserify` which itself is
-unmaintained and about to be removed as part of #489959.
 ---
- pkgs/by-name/mp/mpv/scripts.nix               |  1 +
- .../by-name/mp/mpv/scripts/mpv-cheatsheet.nix | 46 -------------------
- 2 files changed, 1 insertion(+), 46 deletions(-)
- delete mode 100644 pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet.nix
+ pkgs/by-name/ch/chatbox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mp/mpv/scripts.nix b/pkgs/by-name/mp/mpv/scripts.nix
-index 3eb9f39075c7..073b91ca60ec 100644
---- a/pkgs/by-name/mp/mpv/scripts.nix
-+++ b/pkgs/by-name/mp/mpv/scripts.nix
-@@ -110,6 +110,7 @@ let
-       encode
-       seekTo
-       ; # added 2024-11-28
-+    mpv-cheatsheet = throw "'mpv-cheatsheet' is no longer maintained, use 'mpv-cheatsheet-ng' instead"; # added 2026-02-13
-     youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
+diff --git a/pkgs/by-name/ch/chatbox/package.nix b/pkgs/by-name/ch/chatbox/package.nix
+index 63a554668463..96eb7cc56491 100644
+--- a/pkgs/by-name/ch/chatbox/package.nix
++++ b/pkgs/by-name/ch/chatbox/package.nix
+@@ -6,11 +6,11 @@
+ }:
+ let
+   pname = "chatbox";
+-  version = "1.18.4";
++  version = "1.19.0";
+ 
+   src = fetchurl {
+     url = "https://download.chatboxai.app/releases/Chatbox-${version}-x86_64.AppImage";
+-    hash = "sha256-6BUvwL87ndtI2lFMcNKxpdOpn+EyUhAK9jc+a/zpjpU=";
++    hash = "sha256-ETquOwdYRWTbXyQChtXo1vz/xqvog3fYgOmSnWenJxE=";
    };
- in
-diff --git a/pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet.nix b/pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet.nix
-deleted file mode 100644
-index 6c148bb84f11..000000000000
---- a/pkgs/by-name/mp/mpv/scripts/mpv-cheatsheet.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  gitUpdater,
--  nodePackages,
--  stdenvNoCC,
--}:
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "mpv-cheatsheet";
--  version = "0.30.0.2";
--
--  src = fetchFromGitHub {
--    owner = "ento";
--    repo = "mpv-cheatsheet";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-MWK0CYto3zgn3fivmL43tvgZn6XrjPxKLp0lgTFdplM=";
--  };
--  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
--
--  nativeBuildInputs = [ nodePackages.browserify ];
--
--  buildPhase = ''
--    runHook preBuild
--
--    make dist/${finalAttrs.passthru.scriptName}
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D dist/${finalAttrs.passthru.scriptName} $out/share/mpv/scripts/${finalAttrs.passthru.scriptName}
--
--    runHook postInstall
--  '';
--
--  passthru.scriptName = "cheatsheet.js";
--
--  meta = {
--    description = "mpv script for looking up keyboard shortcuts";
--    homepage = "https://github.com/ento/mpv-cheatsheet";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ambroisie ];
--  };
--})
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
