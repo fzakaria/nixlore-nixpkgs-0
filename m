@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jchempaint: init at 3.4-SNAPSHOT-2025-10-15
-Date: Sun, 01 Mar 2026 17:36:40 +0000
-Message-ID: <454739.closed.1772386600@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 17:36:44 +0000
+Message-ID: <454739.reopened.1772386604@nixpkgs.nixlore.dev>
 In-Reply-To: <454739@nixpkgs.nixlore.dev>
 References: <454739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
