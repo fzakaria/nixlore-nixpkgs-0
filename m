@@ -1,38 +1,24 @@
-From: "manuel-plavsic" <manuel-plavsic@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: Fibocom 350-GL modem issues
-Date: Sat, 28 Feb 2026 22:19:51 +0000
-Message-ID: <493446.c3978146891@nixpkgs.nixlore.dev>
-In-Reply-To: <493446@nixpkgs.nixlore.dev>
-References: <493446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-cli-zig: init at 0.3.5
+Date: Sun, 01 Mar 2026 01:13:07 +0000
+Message-ID: <493300.rc2868107194@nixpkgs.nixlore.dev>
+In-Reply-To: <493300@nixpkgs.nixlore.dev>
+References: <493300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3978146891
-X-GitHub-Login: manuel-plavsic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2868107194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ii. does not work. You can get rid of those udev lines.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -659,7 +659,7 @@ mapAliases {
+>    eww-wayland = throw "'eww-wayland' has been renamed to/replaced by 'eww'"; # Converted to throw 2025-10-27
+>    f3d_egl = warnAlias "'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead." f3d; # Added 2025-07-18
+>    fabs = throw "'fabs' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+> -  fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
+> +  # fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
 
-I think I found a workaround that works. First of all, keep the two services defined here https://github.com/NixOS/nixpkgs/issues/493446#issuecomment-3953349677 in your config. Whenever you want to suspend, manually enter `nmcli radio wwan off` in the terminal (and maybe wait 2-3 second afterwards for the 5g modem to enter correctly a low-power state)., and then suspend.
-
-Manually it works fine for me.
-
-I tried creating this service to automate stuff, but it does not work (`Mar 01 02:06:51 the-world NetworkManager[2352]: <warn>  [1772327211.1128] modem-broadband[wwan0mbim0]: failed to disconnect modem: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/ModemManager1/Modem/0”` - the modem is "not to be found" after the suspend button was clicked, and this is logged immediately before the service below even gets to be called).
+```suggestion
 ```
-    # Disable WWAN radio via nmcli before ModemManager is stopped on sleep,
-    # so the radio is cleanly shut down before the modem daemon itself exits.
-    systemd.services.NetworkManager-radio-wwan-off-before-sleep = {
-      description = "Disable WWAN radio before sleep";
-      wantedBy = [ "sleep.target" ];
-      before = [ "ModemManager-stop-before-sleep.service" ];
-      after = [ "NetworkManager.service" ];
-      requires = [ "NetworkManager.service" ];
-
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${pkgs.networkmanager}/bin/nmcli radio wwan off";
-      };
-    };
-```
-I will be busy the next days. I'll get this new service working correctly once I have time again, unless you have some time to play with it first ;)
