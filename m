@@ -1,59 +1,24 @@
-From: "andre4ik3" <andre4ik3@fastmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tmp: allow customizing tmpfs options
-Date: Sun, 01 Mar 2026 02:51:18 +0000
-Message-ID: <495404.patch.b9f991e3ae23@nixpkgs.nixlore.dev>
-In-Reply-To: <495404@nixpkgs.nixlore.dev>
-References: <495404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] augeas: fixed darwin builds
+Date: Sun, 01 Mar 2026 02:52:56 +0000
+Message-ID: <495405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495404/commits/b9f991e3ae238cebda9c65931fd8e1e2041345b8
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495405
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/tmp.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #492596.
 
-diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
-index 630cc9fbddc1..1042e29a9b00 100644
---- a/nixos/modules/system/boot/tmp.nix
-+++ b/nixos/modules/system/boot/tmp.nix
-@@ -61,6 +61,22 @@ in
-         '';
-       };
- 
-+      tmpfsOptions = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = [
-+          "nosuid"
-+          "nodev"
-+        ];
-+        example = [
-+          "nosuid"
-+          "nodev"
-+          "noexec"
-+        ];
-+        description = ''
-+          Extra options to use when mounting {file}`/tmp` as a tmpfs.
-+        '';
-+      };
-+
-       # These options are also shared with virtualisation/qemu-vm.nix
-       tmpfsFinalOptions = lib.mkOption {
-         type = lib.types.listOf lib.types.str;
-@@ -79,11 +95,10 @@ in
-       "mode=1777"
-       "strictatime"
-       "rw"
--      "nosuid"
--      "nodev"
-       "size=${toString cfg.tmpfsSize}"
-       "huge=${cfg.tmpfsHugeMemoryPages}"
--    ];
-+    ]
-+    ++ cfg.tmpfsOptions;
- 
-     systemd.mounts = lib.mkIf cfg.useTmpfs [
-       {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495405
+base-commit: 0d9a914c27bd7c966f984bafc2edfdd80ef2f90a
