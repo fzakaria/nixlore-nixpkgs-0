@@ -1,27 +1,24 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firebase-tools: note: candidate expects 1 argument, 4 provided
-Date: Fri, 27 Feb 2026 20:45:39 +0000
-Message-ID: <478586.c3975014056@nixpkgs.nixlore.dev>
-In-Reply-To: <478586@nixpkgs.nixlore.dev>
-References: <478586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nextcloud-notify=5Fpush:_assert_that_not_?= =?utf-8?q?the_sqlite_db_backend_is=E2=80=A6?=
+Date: Sun, 01 Mar 2026 02:07:13 +0000
+Message-ID: <478869.rc2868201197@nixpkgs.nixlore.dev>
+In-Reply-To: <478869.rc2679295276@nixpkgs.nixlore.dev>
+References: <478869@nixpkgs.nixlore.dev> <478869.rc2679295276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478586#issuecomment-3975014056
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478869#discussion_r2868201197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What can we do as next steps here? Happy to help but unsure how.
-> 
-> I've sent the bug upstream and they have someone assigned to fix it. It takes more than overriding one dependency (there's core code in firebase-tools that assumes the older re2) so we're stuck waiting.
+> diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+> @@ -72,6 +72,13 @@ in
+>    );
+>  
+>    config = lib.mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = config.services.nextcloud.config.dbtype != "sqlite";
 
-I don't know how (I didn't look), but this has been working for me in an overlay. 
-
-```
-  firebase-tools = prev.firebase-tools.override {
-    buildNpmPackage = prev.buildNpmPackage.override {
-      nodejs = prev.nodejs_22;
-    };
-  };
-```
+To what lines are you referring? I couldn't find any that are specific to sqlite.
