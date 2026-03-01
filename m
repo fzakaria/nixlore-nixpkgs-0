@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-tests: 1.1.2 -> 1.1.5
-Date: Sun, 01 Mar 2026 19:05:28 +0000
-Message-ID: <495584.patch.99fb2109d106@nixpkgs.nixlore.dev>
-In-Reply-To: <495584@nixpkgs.nixlore.dev>
-References: <495584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] turbo-unwrapped: 2.7.6 -> 2.8.12
+Date: Sun, 01 Mar 2026 19:05:32 +0000
+Message-ID: <495585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495584/commits/99fb2109d106c7efd9fda0de7a2f1507372e11eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-tests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #485074.
 
-diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index bb08244095a2..c7b55e630282 100644
---- a/pkgs/development/python-modules/langchain-tests/default.nix
-+++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-tests";
--  version = "1.1.2";
-+  version = "1.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-tests==${version}";
--    hash = "sha256-g5s7zL4l/kIUoIu7/3+Ve3SXW3O9tj8f2N3bZ0gbBts=";
-+    hash = "sha256-HyPJ3binXV3ypksvpyz1t6B1Zdz3NY6z4Ttq7K4yo+g=";
-   };
- 
-   sourceRoot = "${src.name}/libs/standard-tests";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495585
+base-commit: f5c69870e880842c2b95be6d4b653771408989c8
