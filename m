@@ -1,23 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
-Date: Thu, 26 Feb 2026 10:03:54 +0000
-Message-ID: <463361.rc2858106457@nixpkgs.nixlore.dev>
-In-Reply-To: <463361.rc2736522896@nixpkgs.nixlore.dev>
-References: <463361@nixpkgs.nixlore.dev> <463361.rc2736522896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tuned: add recommend option, fix ppdSupport, minor refactor
+Date: Sun, 01 Mar 2026 00:46:06 +0000
+Message-ID: <463443.rc2868079937@nixpkgs.nixlore.dev>
+In-Reply-To: <463443.rc2830678459@nixpkgs.nixlore.dev>
+References: <463443@nixpkgs.nixlore.dev> <463443.rc2830678459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2858106457
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463443#discussion_r2868079937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -566,7 +566,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
->              # We wouldn't need to *copy* all, but it's easier and the result is temporary anyway.
->              installPhase = ''
->                mkdir -p "$out"/bin
-> -              cp -a '${prevStage.bintools.bintools}'/bin/* "$out"/bin/
-> +              cp -a '${prevStage.binutils.bintools}'/bin/* "$out"/bin/
+> diff --git a/nixos/modules/services/hardware/tuned.nix b/nixos/modules/services/hardware/tuned.nix
+> @@ -61,66 +103,23 @@ let
+> [...]
+> -
+>  {
+>    options.services.tuned = {
+>      enable = lib.mkEnableOption "TuneD";
+>  
+>      package = lib.mkPackageOption pkgs "tuned" { };
+>  
+> -    settings = lib.mkOption {
 
-Presumably bintools in the previous stage is null for some reason?
+oh
