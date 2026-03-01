@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.logistro: init at 2.0.1
-Date: Sun, 01 Mar 2026 23:33:46 +0000
-Message-ID: <495647.patch.d9945ffa33b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.choreographer: init at 1.2.1
+Date: Sun, 01 Mar 2026 23:33:47 +0000
+Message-ID: <495647.patch.16a58c887a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <495647@nixpkgs.nixlore.dev>
 References: <495647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495647/commits/d9945ffa33b4d5a4930ce8519f885fd30795edb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495647/commits/16a58c887a5f07eb8787b077d683d3bcd6abdbb3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logistro/default.nix       | 48 +++++++++++++++++++
+ .../python-modules/choreographer/default.nix  | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/logistro/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/choreographer/default.nix
 
-diff --git a/pkgs/development/python-modules/logistro/default.nix b/pkgs/development/python-modules/logistro/default.nix
+diff --git a/pkgs/development/python-modules/choreographer/default.nix b/pkgs/development/python-modules/choreographer/default.nix
 new file mode 100644
-index 000000000000..fe2866a5f3ad
+index 000000000000..53ecaaf6fa2d
 --- /dev/null
-+++ b/pkgs/development/python-modules/logistro/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/choreographer/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,20 +32,21 @@ index 000000000000..fe2866a5f3ad
 +  # build-system
 +  setuptools,
 +
-+  # tests
-+  pytestCheckHook,
++  # dependencies
++  logistro,
++  simplejson,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "logistro";
-+  version = "2.0.1";
++  pname = "choreographer";
++  version = "1.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "geopozo";
-+    repo = "logistro";
++    owner = "plotly";
++    repo = "choreographer";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-c/wHOXDPDUYvfJCcLodbHzFdXGscvXEmOyPKCuzPIT0=";
++    hash = "sha256-WjAE3UlUCiXK5DxwmZvehQQaoJRkgEE8rNJQdAyOM4Q=";
 +  };
 +
 +  postPatch = ''
@@ -58,30 +59,34 @@ index 000000000000..fe2866a5f3ad
 +    setuptools
 +  ];
 +
-+  pythonImportsCheck = [ "logistro" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  dependencies = [
++    logistro
++    simplejson
 +  ];
 +
++  pythonImportsCheck = [ "choreographer" ];
++
++  # Tests require running chrome
++  doCheck = false;
++
 +  meta = {
-+    description = "Wrapper for logging";
-+    homepage = "https://github.com/geopozo/logistro";
-+    changelog = "https://github.com/geopozo/logistro/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
++    description = "Devtools Protocol implementation for chrome";
++    homepage = "https://github.com/plotly/choreographer";
++    changelog = "https://github.com/plotly/choreographer/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 255cbae68748..914243788dc5 100644
+index 914243788dc5..12ba390f807e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9237,6 +9237,8 @@ self: super: with self; {
+@@ -2693,6 +2693,8 @@ self: super: with self; {
  
-   logilab-constraint = callPackage ../development/python-modules/logilab/constraint.nix { };
+   chispa = callPackage ../development/python-modules/chispa { };
  
-+  logistro = callPackage ../development/python-modules/logistro { };
++  choreographer = callPackage ../development/python-modules/choreographer { };
 +
-   logmatic-python = callPackage ../development/python-modules/logmatic-python { };
+   chroma-hnswlib = callPackage ../development/python-modules/chroma-hnswlib { };
  
-   logster = callPackage ../development/python-modules/logster { };
+   chromadb = callPackage ../development/python-modules/chromadb { zstd-c = pkgs.zstd; };
