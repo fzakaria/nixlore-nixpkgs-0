@@ -1,30 +1,25 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whisperx: default to a headless ffmpeg
-Date: Sat, 28 Feb 2026 18:39:02 +0000
-Message-ID: <494094.c3977556104@nixpkgs.nixlore.dev>
-In-Reply-To: <494094@nixpkgs.nixlore.dev>
-References: <494094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.13 -> 1.14.15
+Date: Sun, 01 Mar 2026 09:05:30 +0000
+Message-ID: <494074.rc2868683219@nixpkgs.nixlore.dev>
+In-Reply-To: <494074.patch.b5f5d0a9a126@nixpkgs.nixlore.dev>
+References: <494074@nixpkgs.nixlore.dev> <494074.patch.b5f5d0a9a126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494094#issuecomment-3977556104
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494074#discussion_r2868683219
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+> @@ -77,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Extensible Virtual Display Interface";
+>      homepage = "https://www.displaylink.com/";
+>      license = with lib.licenses; [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/DisplayLink/evdi#licensing
 
-Command: `nixpkgs-review pr 494094`
-Commit: `f45714827be861c9a5b19f0217060afe07c98fbd`
+> Remaining files and subfolders (unless a separate LICENSE file states otherwise) are licensed under MIT license.
 
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
-- whisperx
-- whisperx.dist
+Should we also add MIT to the list?
