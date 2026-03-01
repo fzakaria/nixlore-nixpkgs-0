@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rayhem" <rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cantus: 0.6.2 -> 0.6.3
-Date: Sun, 01 Mar 2026 23:54:07 +0000
-Message-ID: <495651.patch.9ba8fafef404@nixpkgs.nixlore.dev>
-In-Reply-To: <495651@nixpkgs.nixlore.dev>
-References: <495651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable: 5.2.1 -> 5.4.1
+Date: Sun, 01 Mar 2026 23:54:47 +0000
+Message-ID: <495652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495651/commits/9ba8fafef4047542bf76ac78efad9ec6ee124d51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495652
+X-GitHub-Login: rayhem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cantus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+My installation of Darktable appears to suffer from [this issue](https://github.com/darktable-org/darktable/issues/19682) where the UI becomes unresponsive several seconds after it opens. I kicked the tires on a local build of v5.4.1 per the discussion in that thread (`nix develop`with essentially just this change and a flake to pull it all together) and everything appears functional; no UI freezing and I can use my normal workflows.
 
-diff --git a/pkgs/by-name/ca/cantus/package.nix b/pkgs/by-name/ca/cantus/package.nix
-index e916f2c41958..07464c68b043 100644
---- a/pkgs/by-name/ca/cantus/package.nix
-+++ b/pkgs/by-name/ca/cantus/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cantus";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "CodedNil";
-     repo = "cantus";
-     tag = finalAttrs.version;
--    hash = "sha256-dAMphU+voDUwFzlPuV6nCUg0RaVVyRJLoM6IwjUtvA4=";
-+    hash = "sha256-7MaUdrFbpqfQ4Bim1zbQdT/J+SI79zXoaAmmwMbMeqg=";
-   };
- 
--  cargoHash = "sha256-0RVjHKg2msoxY+0WZHOPOAXK2nNne7CA9owmNUf8x6I=";
-+  cargoHash = "sha256-ttV8Ff+il71d6RbCCH3XkAj4CyKW3LO5zY5FiYOAWxo=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495652
+base-commit: 6811cf7e3d50391a089f64635d0dd22887c87150
