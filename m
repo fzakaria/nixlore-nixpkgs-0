@@ -1,36 +1,35 @@
-From: "enderfare" <enderfare@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chronicler: init at 0.47.0
-Date: Sun, 01 Mar 2026 22:00:13 +0000
-Message-ID: <495625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add enderfare
+Date: Sun, 01 Mar 2026 22:00:14 +0000
+Message-ID: <495625.patch.d78d3ab422e1@nixpkgs.nixlore.dev>
+In-Reply-To: <495625@nixpkgs.nixlore.dev>
+References: <495625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495625/commits/d78d3ab422e1c5d211198cb3f9bfec7225e4d820
 X-GitHub-Login: enderfare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds [Chronicler](https://github.com/mak-kirkland/chronicler), a worldbuilding application.
-
-- Built from the official precompiled `.deb` package (version 0.47.0).
-- Uses `autoPatchelfHook` and `wrapGAppsHook` to handle runtime dependencies and GTK integration.
-- Tested locally with `nix-build -A chronicler` and verified that the application launches.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/manual/nixos/stable/options#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-sandbox) on non-NixOS)
-- Built on platform(s)
-   - [x] x86_64-linux
-   - [ ] aarch64-linux
-   - [ ] x86_64-darwin
-   - [ ] aarch64-darwin
-- [ ] For non-Linux: Is sandboxed correctly?
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` (note: this may not be necessary as it's a new package)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495625
-base-commit: 622a5d777d19bb4ade085b44cc92f3b2fc84a77a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bffac97c82f6..f63aa0fb08d1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7874,6 +7874,12 @@
+     github = "encode42";
+     githubId = 34699884;
+   };
++  enderfare = {
++    name = "ender.fare";
++    email = "ender.fare.md@gmail.com";
++    github = "enderfare";
++    githubId = 135335132;
++  };
+   enderger = {
+     email = "endergeryt@gmail.com";
+     github = "enderger";
