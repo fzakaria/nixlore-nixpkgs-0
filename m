@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/prosody: add ldap authentication option
-Date: Sun, 01 Mar 2026 04:19:03 +0000
-Message-ID: <495422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prosody: add ldap authentication option
+Date: Sun, 01 Mar 2026 04:19:04 +0000
+Message-ID: <495422.patch.a2b7d733f78c@nixpkgs.nixlore.dev>
+In-Reply-To: <495422@nixpkgs.nixlore.dev>
+References: <495422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495422/commits/a2b7d733f78c9fd60066736da3fc54727f45e058
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #494314.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 28d2f3ce12d1352ae3d684d5959254986253cee6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495422
-base-commit: 7940f15a248125b4bc2c86d7e6d01ef7fa32a9aa
+ nixos/modules/services/networking/prosody.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index b2f480920db5..8bf9770e62cf 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -886,6 +886,7 @@ in
+           "internal_hashed"
+           "cyrus"
+           "anonymous"
++          "ldap"
+         ];
+         default = "internal_hashed";
+         example = "internal_plain";
