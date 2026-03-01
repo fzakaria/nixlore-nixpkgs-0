@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci: get supported systems from the target branch
-Date: Sun, 01 Mar 2026 21:39:41 +0000
-Message-ID: <495615.r3873413481@nixpkgs.nixlore.dev>
-In-Reply-To: <495615@nixpkgs.nixlore.dev>
-References: <495615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: preserve local environment in nix.copy_closure
+Date: Sun, 01 Mar 2026 21:41:39 +0000
+Message-ID: <495610.merged.1772401299@nixpkgs.nixlore.dev>
+In-Reply-To: <495610@nixpkgs.nixlore.dev>
+References: <495610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495615#pullrequestreview-3873413481
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495610
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into staging-nixos as 72f2b080fb2a85247e251e4f3b82987627553c39.
