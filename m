@@ -1,29 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: default temp directory to /tmp if too long
-Date: Sun, 01 Mar 2026 14:58:21 +0000
-Message-ID: <495501.rc2869199804@nixpkgs.nixlore.dev>
-In-Reply-To: <495501.rc2868960721@nixpkgs.nixlore.dev>
-References: <495501@nixpkgs.nixlore.dev> <495501.rc2868960721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piper-tts: promote pathvalidate to non-optional dependency
+Date: Sun, 01 Mar 2026 14:58:52 +0000
+Message-ID: <495472.merged.1772377132@nixpkgs.nixlore.dev>
+In-Reply-To: <495472@nixpkgs.nixlore.dev>
+References: <495472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495501#discussion_r2869199804
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495472
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -2,5 +2,19 @@
-> [...]
-> +# Very long tmp dirs lead to "too long for Unix domain socket"
-> +# SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
-> +# This is also required for Linux, if the user tries to build
-> +# from inside a shell using `--target-host`, which will cause
-> +# ssh to fail with "ControlPath too long"
-> +def make_tmpdir() -> TemporaryDirectory[str]:
-> +    tmp = TemporaryDirectory(prefix="nixos-rebuild.")
-> +    if len(tmp.name) >= 60:
-
-Always using `/tmp` is surprising at least. There is also `/var/tmp` that could be used for `TMPDIR` that is valid and would fit in 30 bytes or less.
-
-So yes, I think it is fine this hack for now. Can't think a better solution.
+Merged into master as 71ca7dd2dbbb8c6bdb5490a50443983c71217b12.
