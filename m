@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwmenu: 0.3.0 -> 0.4.0
-Date: Sun, 01 Mar 2026 12:30:27 +0000
-Message-ID: <495391.c3979871294@nixpkgs.nixlore.dev>
-In-Reply-To: <495391@nixpkgs.nixlore.dev>
-References: <495391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzmenu: 0.3.0 -> 0.4.0
+Date: Sun, 01 Mar 2026 12:30:28 +0000
+Message-ID: <495367.c3979871311@nixpkgs.nixlore.dev>
+In-Reply-To: <495367@nixpkgs.nixlore.dev>
+References: <495367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495391#issuecomment-3979871294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495367#issuecomment-3979871311
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
