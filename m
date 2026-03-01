@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: add darwin support
-Date: Sun, 01 Mar 2026 17:45:45 +0000
-Message-ID: <489990.merged.1772387145@nixpkgs.nixlore.dev>
-In-Reply-To: <489990@nixpkgs.nixlore.dev>
-References: <489990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-brother-dcpl2550dw: init at 4.0.0-1
+Date: Sun, 01 Mar 2026 17:52:38 +0000
+Message-ID: <489569.c3980618989@nixpkgs.nixlore.dev>
+In-Reply-To: <489569@nixpkgs.nixlore.dev>
+References: <489569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489990
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489569#issuecomment-3980618989
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 034b2a102b6518299d0a01e497a1c71d74c71334.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6495
