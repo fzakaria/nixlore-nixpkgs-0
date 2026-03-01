@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/sing-box: wait until network is up
-Date: Sun, 01 Mar 2026 04:39:45 +0000
-Message-ID: <495426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sing-box: wait until network is up
+Date: Sun, 01 Mar 2026 04:39:46 +0000
+Message-ID: <495426.patch.3f8046585b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <495426@nixpkgs.nixlore.dev>
+References: <495426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495426/commits/3f8046585b7bcabe6214313bf7f029a427f8ab95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #449541.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 716ce143d9ccaa34437f7ad9c8cd774f2db24e1c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495426
-base-commit: b11a4c5ca892042150c7db4efb5a2094f344d0ed
+ nixos/modules/services/networking/sing-box.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
+index 866c9f4fe470..bdf5c93ea1ee 100644
+--- a/nixos/modules/services/networking/sing-box.nix
++++ b/nixos/modules/services/networking/sing-box.nix
+@@ -89,6 +89,8 @@ in
+           "${lib.getExe cfg.package} -D \${STATE_DIRECTORY} -C \${RUNTIME_DIRECTORY} run"
+         ];
+       };
++      # After= is specified by upstream
++      requires = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+     };
+ 
