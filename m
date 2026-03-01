@@ -1,15 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browser-sync: init at 3.0.3
-Date: Sun, 01 Mar 2026 12:16:31 +0000
-Message-ID: <487195.c3979852925@nixpkgs.nixlore.dev>
-In-Reply-To: <487195@nixpkgs.nixlore.dev>
-References: <487195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: 1.11.5 -> 1.12.4
+Date: Sun, 01 Mar 2026 16:06:35 +0000
+Message-ID: <487401.c3980361805@nixpkgs.nixlore.dev>
+In-Reply-To: <487401@nixpkgs.nixlore.dev>
+References: <487401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487195#issuecomment-3979852925
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487401#issuecomment-3980361805
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 Done.
+Both approaches are reasonable and fine. We could introduce the CLI, even if it doesn't work in some cases. But since it seems we already identified the problem, we might as well fix it before introducing the feature.
