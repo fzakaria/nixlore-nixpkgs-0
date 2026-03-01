@@ -1,56 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parca: 0.25.0 -> 0.26.0
-Date: Sun, 01 Mar 2026 06:10:20 +0000
-Message-ID: <495443.patch.315994e75eab@nixpkgs.nixlore.dev>
-In-Reply-To: <495443@nixpkgs.nixlore.dev>
-References: <495443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qdl: 2.4 -> 2.5
+Date: Sun, 01 Mar 2026 06:11:01 +0000
+Message-ID: <495444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495443/commits/315994e75eab7b12b9e49ed39435670c01afdf94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parca/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #495002.
 
-diff --git a/pkgs/by-name/pa/parca/package.nix b/pkgs/by-name/pa/parca/package.nix
-index 7af0dcc3e798..022948afecae 100644
---- a/pkgs/by-name/pa/parca/package.nix
-+++ b/pkgs/by-name/pa/parca/package.nix
-@@ -10,13 +10,13 @@
-   stdenv,
- }:
- let
--  version = "0.25.0";
-+  version = "0.26.0";
- 
-   parca-src = fetchFromGitHub {
-     owner = "parca-dev";
-     repo = "parca";
-     tag = "v${version}";
--    hash = "sha256-LDdydMiAp86C2gzUHgVy7UMc2xajyvrSdD4rIpNK4qI=";
-+    hash = "sha256-/btYLSTP8AAZX8RHJO0hwbK4aN4gX+LU838oDSf2eRo=";
-   };
- 
-   ui = stdenv.mkDerivation (finalAttrs: {
-@@ -28,7 +28,7 @@ let
-       inherit (finalAttrs) pname src version;
-       pnpm = pnpm_9;
-       fetcherVersion = 1;
--      hash = "sha256-3egNSL62TyuRg6JDMMptjT0vLlwYdDLnJC2rYzaPE1w=";
-+      hash = "sha256-MRzM3CrfJmmIHBcqHKuaEwmCm9a2RFXKJXtwY2v1SuI=";
-     };
- 
-     nativeBuildInputs = [
-@@ -61,7 +61,7 @@ buildGoModule rec {
-   pname = "parca";
-   src = parca-src;
- 
--  vendorHash = "sha256-aVkPyrnkJMfn6NPbASDhH5ckIIktcFygKGqcSTA3yy8=";
-+  vendorHash = "sha256-Ud0OsoY1z+MrKA4RaAhHbOYeLD75EJupLxZCycDAFnA=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495444
+base-commit: 8955c3e4b16df775701a35e2ac6eaf15882de4e8
