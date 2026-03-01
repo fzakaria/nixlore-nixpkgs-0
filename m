@@ -1,48 +1,54 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deadcode: init at 0.42.0
-Date: Sun, 01 Mar 2026 11:29:09 +0000
-Message-ID: <495493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deadcode: init at 0.42.0
+Date: Sun, 01 Mar 2026 11:29:10 +0000
+Message-ID: <495493.patch.74e176acc99e@nixpkgs.nixlore.dev>
+In-Reply-To: <495493@nixpkgs.nixlore.dev>
+References: <495493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495493/commits/74e176acc99ec6eded55e11fd289521b339d11bf
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[deadcode](https://pkg.go.dev/golang.org/x/tools/cmd/deadcode) reports unreachable functions in Go programs using Rapid Type Analysis (RTA).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495493
-base-commit: e0718b943a3eb1c59d376fa72fafd073b2066ef8
+ pkgs/by-name/de/deadcode/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/de/deadcode/package.nix
+
+diff --git a/pkgs/by-name/de/deadcode/package.nix b/pkgs/by-name/de/deadcode/package.nix
+new file mode 100644
+index 000000000000..6fb66ffc8d6c
+--- /dev/null
++++ b/pkgs/by-name/de/deadcode/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "deadcode";
++  version = "0.42.0";
++
++  src = fetchFromGitHub {
++    owner = "golang";
++    repo = "tools";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0RiinnIocPaj8Z5jtYGkbFiRf1BXyap4Z8e/sw2FBgg=";
++  };
++
++  vendorHash = "sha256-oYmM+5lNmlP2i78NsG3v4WRhAUbiwS+EFkiicI6MKXA=";
++
++  subPackages = [ "cmd/deadcode" ];
++
++  meta = {
++    description = "Find unreachable functions in Go programs";
++    homepage = "https://pkg.go.dev/golang.org/x/tools/cmd/deadcode";
++    license = lib.licenses.bsd3;
++    mainProgram = "deadcode";
++  };
++})
