@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airos: 0.6.3 -> 0.6.4
-Date: Sun, 01 Mar 2026 07:41:13 +0000
-Message-ID: <495163.merged.1772350873@nixpkgs.nixlore.dev>
-In-Reply-To: <495163@nixpkgs.nixlore.dev>
-References: <495163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ergochat: Use Type=notify-reload
+Date: Sun, 01 Mar 2026 07:42:22 +0000
+Message-ID: <495455.c3979428615@nixpkgs.nixlore.dev>
+In-Reply-To: <495455@nixpkgs.nixlore.dev>
+References: <495455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495163
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495455#issuecomment-3979428615
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24c93d147103b515674845aa0ff74cdfad8db089.
+Ah, back when this module was added there was no `reloadTriggers`, and `reloadIfChanged` won't work because the path `/etc/ergo.yaml` never changes
+
+- https://github.com/NixOS/nixpkgs/pull/157329
