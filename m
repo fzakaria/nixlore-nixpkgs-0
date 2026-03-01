@@ -1,15 +1,19 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "sauricat" <sauricat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.24.0 -> 0.24.1
-Date: Sun, 01 Mar 2026 06:50:23 +0000
-Message-ID: <495450.c3979305626@nixpkgs.nixlore.dev>
-In-Reply-To: <495450@nixpkgs.nixlore.dev>
-References: <495450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.sing-box: use tun inbound for wireguard
+Date: Sun, 01 Mar 2026 06:50:59 +0000
+Message-ID: <495428.r3871599202@nixpkgs.nixlore.dev>
+In-Reply-To: <495428@nixpkgs.nixlore.dev>
+References: <495428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495450#issuecomment-3979305626
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495428#pullrequestreview-3871599202
+X-GitHub-Login: sauricat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+passed on x86_64-linux
+
+Reviewed-by: sauricat <sauricat@users.noreply.github.com>
