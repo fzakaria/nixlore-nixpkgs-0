@@ -1,55 +1,67 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: =?utf-8?q?Rolf_Schr=C3=B6der?= <rolf.schroeder@limbus-medtec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] corretto: use same build flags as openjdk & update corretto11
-Date: Mon, 02 Mar 2026 07:48:17 +0000
-Message-ID: <495733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] corretto: use openjdk build flags
+Date: Mon, 02 Mar 2026 07:48:18 +0000
+Message-ID: <495733.patch.e13089578eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <495733@nixpkgs.nixlore.dev>
+References: <495733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495733/commits/e13089578eaf6461aeb8f5679910999ee689dd66
 X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR makes the Corretto builds use the same configure flags as the corresponding OpenJDK build.
-This has two main consequences: We can get openjdk-version-specific flag-based fixes in the nix package build for free and we now use Adoptium as boot jdk (previously, it was OpenJDK).
-
-The latter avoids build problems as described [here](https://github.com/NixOS/nixpkgs/pull/487228#issuecomment-3853611645).
-
-This PR also updates corretto11 from 11.0.29.7.1 to 11.0.30.7.1 which then fixes https://github.com/NixOS/nixpkgs/issues/484613.
-
-I have re-ordered the commits (first use openjdk flags, then update corretto11) eventhough the corretto11 update originally caused my investigation that led to use usage of the openjdk flags.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Corretto builds now include the configure flags from the corresponding
+OpenJDK (Nix) package. This means that all openjdk-specific flag-based
+fixes are automatically included. We probably should have always built
+Corretto like this.
+Importantly, this also cause Corretto builds to use adoptium/temurin as
+boot jdk.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495733
-base-commit: 90afe6a9a650280b09473ac8d6deb3ec85e1b97d
+ pkgs/development/compilers/corretto/11.nix          | 6 ------
+ pkgs/development/compilers/corretto/mk-corretto.nix | 7 +++++++
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/corretto/11.nix b/pkgs/development/compilers/corretto/11.nix
+index 295d5c6a3037..2cc73e4f4071 100644
+--- a/pkgs/development/compilers/corretto/11.nix
++++ b/pkgs/development/compilers/corretto/11.nix
+@@ -20,12 +20,6 @@ let
+       ;
+     jdk = jdk11;
+     gradle = gradle_8;
+-    extraConfig = [
+-      # jdk11 is built with --disable-warnings-as-errors (see openjdk/11.nix)
+-      # because of several compile errors. We need to include this parameter for
+-      # Corretto, too.
+-      "--disable-warnings-as-errors"
+-    ];
+     version = "11.0.29.7.1";
+     src = fetchFromGitHub {
+       owner = "corretto";
+diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
+index df9282fb7abc..ef5bc738e8a4 100644
+--- a/pkgs/development/compilers/corretto/mk-corretto.nix
++++ b/pkgs/development/compilers/corretto/mk-corretto.nix
+@@ -44,6 +44,7 @@ jdk.overrideAttrs (
+     postPatch =
+       let
+         extra_config = builtins.concatStringsSep " " extraConfig;
++        jdk_configure_flags = "'" + builtins.concatStringsSep "', '" oldAttrs.configureFlags + "'";
+       in
+       (oldAttrs.postPatch or "")
+       + ''
+@@ -70,6 +71,12 @@ jdk.overrideAttrs (
+           substituteInPlace $file --replace-warn "workingDir '/usr/bin'" "workingDir '.'"
+         done
+ 
++        # Prepend corresponding OpenJDK flags to Corretto's own configure flags.
++        # This will provide us with the version-specific fixes (see
++        # openjdk/generic.nix) while giving Corretto's flags precedence.
++        # Note that the OpenJdK flags contain "--with-boot-jdk=..."!
++        substituteInPlace build.gradle --replace-fail "correttoCommonFlags = [" "correttoCommonFlags = [${jdk_configure_flags} ,"
++        # Finally, *append* nix-corretto-version specific flags.
+         gradleFlagsArray+=(-Pcorretto.extra_config="${extra_config}")
+       '';
+ 
