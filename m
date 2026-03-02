@@ -1,50 +1,60 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: only build GLX on darwin when targetting x11
-Date: Mon, 02 Mar 2026 20:39:44 +0000
-Message-ID: <495951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: only build GLX on darwin when targetting x11
+Date: Mon, 02 Mar 2026 20:39:45 +0000
+Message-ID: <495951.patch.7100ac2deebe@nixpkgs.nixlore.dev>
+In-Reply-To: <495951@nixpkgs.nixlore.dev>
+References: <495951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495951/commits/7100ac2deebef13452f3ec1ae2dd757953393386
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This keeps X11 support by default but makes it easy to remove any X11 dependencies when just wanting KosmicKrisp on darwin.
-
-If we decide to disable X11 for mesa on darwin by default, we can then simply remove it from `eglPlatforms`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This keeps X11 support by default but makes it easy to
+remove any X11 dependencies when just wanting KosmicKrisp
+on darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495951
-base-commit: ca1af0077ee5bd9e83459cd026c1aa21e04ef9ae
+ pkgs/development/libraries/mesa/darwin.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mesa/darwin.nix b/pkgs/development/libraries/mesa/darwin.nix
+index 5e7743f117b6..c52ce1f0e251 100644
+--- a/pkgs/development/libraries/mesa/darwin.nix
++++ b/pkgs/development/libraries/mesa/darwin.nix
+@@ -45,6 +45,7 @@
+ 
+ let
+   common = import ./common.nix { inherit lib fetchFromGitLab; };
++  withGLX = lib.elem "x11" eglPlatforms;
+ in
+ stdenv.mkDerivation {
+   inherit (common)
+@@ -90,12 +91,14 @@ stdenv.mkDerivation {
+     python3Packages.python # for shebang
+     spirv-llvm-translator
+     spirv-tools
++    zlib
++  ]
++  ++ lib.optionals withGLX [
+     libx11
+     libxext
+     libxfixes
+     libxcb
+     libxshmfence
+-    zlib
+   ];
+ 
+   mesonAutoFeatures = "disabled";
+@@ -121,6 +124,10 @@ stdenv.mkDerivation {
+     (lib.mesonEnable "shared-llvm" true)
+     (lib.mesonEnable "spirv-tools" true)
+ 
++    # Mesa OpenGL can't be built without GLX on darwin
++    (lib.mesonBool "opengl" withGLX)
++  ]
++  ++ lib.optionals withGLX [
+     # Needed for Apple GLX support
+     (lib.mesonOption "glx" "dri")
+   ];
