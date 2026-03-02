@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MichailiK" <MichailiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-your-shell: 1.4.8 -> 1.4.9
-Date: Mon, 02 Mar 2026 17:55:14 +0000
-Message-ID: <495229.merged.1772474114@nixpkgs.nixlore.dev>
-In-Reply-To: <495229@nixpkgs.nixlore.dev>
-References: <495229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] polymath: init at 1.4.0.7
+Date: Mon, 02 Mar 2026 17:57:53 +0000
+Message-ID: <495100.c3985978158@nixpkgs.nixlore.dev>
+In-Reply-To: <495100@nixpkgs.nixlore.dev>
+References: <495100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495229
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495100#issuecomment-3985978158
+X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 105b8743843dfef0532bb9af913d22abed7c9b5f.
+Quick note: I got asked to maintain polymath as well and am happy to oblige. Thus this PR contains commits adding me as a maintainer. I hope that's acceptable!
