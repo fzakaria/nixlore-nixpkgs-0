@@ -1,24 +1,69 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
-Date: Mon, 02 Mar 2026 20:14:15 +0000
-Message-ID: <495937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
+Date: Mon, 02 Mar 2026 20:14:16 +0000
+Message-ID: <495937.patch.0ae40dd10413@nixpkgs.nixlore.dev>
+In-Reply-To: <495937@nixpkgs.nixlore.dev>
+References: <495937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495937/commits/0ae40dd10413e0c74614d16e5e1d11014b48366a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477783.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9e2f7f60424075990a66d62087c6a40a29d7c540)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495937
-base-commit: f4651d6a71e5cd3298e96da25c2a3eaf090c5090
+ pkgs/by-name/fz/fzf-zsh-plugin/package.nix | 43 ++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+
+diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+new file mode 100644
+index 000000000000..08c059bb8baa
+--- /dev/null
++++ b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+@@ -0,0 +1,43 @@
++{
++  bash,
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  zsh,
++}:
++
++stdenv.mkDerivation {
++  pname = "fzf-zsh-plugin";
++  version = "1.0.0-unstable-2025-12-15";
++
++  src = fetchFromGitHub {
++    owner = "unixorn";
++    repo = "fzf-zsh-plugin";
++    rev = "cdd9d5cc3b41a3a390a0fb8605c40de652da6309";
++    hash = "sha256-i6qoaMWVofhD3K6/RaaNatzA2aokiNQ5ilqmahprJFU=";
++  };
++
++  strictDeps = true;
++
++  buildInputs = [
++    bash
++    zsh
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -D fzf-settings.zsh $out/share/zsh/fzf-zsh-plugin/fzf-settings.zsh
++    install -D fzf-zsh-plugin.plugin.zsh $out/share/zsh/fzf-zsh-plugin/fzf-zsh-plugin.plugin.zsh
++    mkdir -p $out/bin
++    cp -r bin/* $out/bin/
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/unixorn/fzf-zsh-plugin";
++    description = "ZSH plugin to enable fzf searches of a lot more stuff - docker, tmux, homebrew and more";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.eymeric ];
++    platforms = lib.platforms.all;
++  };
++}
