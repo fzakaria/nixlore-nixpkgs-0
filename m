@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.22.1 -> 1.22.3
-Date: Sun, 01 Mar 2026 17:40:19 +0000
-Message-ID: <482953.closed.1772386819@nixpkgs.nixlore.dev>
-In-Reply-To: <482953@nixpkgs.nixlore.dev>
-References: <482953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrime: init at 0.2.2
+Date: Mon, 02 Mar 2026 18:51:22 +0000
+Message-ID: <482592.c3986226550@nixpkgs.nixlore.dev>
+In-Reply-To: <482592@nixpkgs.nixlore.dev>
+References: <482592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482953
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482592#issuecomment-3986226550
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Isn't the package a bit niche / too small to be added to nixpkgs ? See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
