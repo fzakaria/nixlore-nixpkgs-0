@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2026-02-01 -> 0-unstable-2026-03-01
-Date: Mon, 02 Mar 2026 23:05:21 +0000
-Message-ID: <495866.merged.1772492721@nixpkgs.nixlore.dev>
-In-Reply-To: <495866@nixpkgs.nixlore.dev>
-References: <495866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/maintainer-list: reformat example
+Date: Mon, 02 Mar 2026 23:05:28 +0000
+Message-ID: <495864.r3879237421@nixpkgs.nixlore.dev>
+In-Reply-To: <495864@nixpkgs.nixlore.dev>
+References: <495864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495866
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495864#pullrequestreview-3879237421
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbf787b5cf4366ff0f3c90989d28f41b00c0ee41.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
