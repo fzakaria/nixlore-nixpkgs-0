@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-gvm: 26.10.0 -> 26.10.1
-Date: Mon, 02 Mar 2026 04:52:12 +0000
-Message-ID: <495703.patch.e02c0bd75459@nixpkgs.nixlore.dev>
-In-Reply-To: <495703@nixpkgs.nixlore.dev>
-References: <495703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: use sdl3 directly; fix Darwin build
+Date: Mon, 02 Mar 2026 04:54:15 +0000
+Message-ID: <495586.c3982066609@nixpkgs.nixlore.dev>
+In-Reply-To: <495586@nixpkgs.nixlore.dev>
+References: <495586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495703/commits/e02c0bd7545963abb328ab52af7276e2297e4d75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495586#issuecomment-3982066609
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-gvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Okay, I see what's going on. The default OSD was only changed from `sdl` to `sdl3` on macOS, not any of the other platforms: https://github.com/mamedev/mame/blob/d87f59736550a3d3f557f0fe268eb2e5436ae7b1/makefile#L449-L471
 
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
-index bf2aebbc6da1..0c81c7ae004f 100644
---- a/pkgs/development/python-modules/python-gvm/default.nix
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-gvm";
--  version = "26.10.0";
-+  version = "26.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "python-gvm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8xrjgKFzSn5dThp+z36q3WLTKvIiCVGO9rlkSxa6++w=";
-+    hash = "sha256-eGpu4OIhWB41eYOZjST2TNYpRTO8sdTQvRJIcEgSQTc=";
-   };
- 
-   build-system = [ poetry-core ];
+From <https://github.com/mamedev/mame/commit/8349e95e3e0ea4d3081739e2b8bb5787b9e366ba>:
+> SDL3 is the default for macOS targets.  Linux/Windows can build with `OSD=sdl3` while we wait for better distro support for SDL3.  Both X11 and Wayland sessions are fully supported on Linux.
+
+Am I okay explicitly set it to `OSD=sdl3` everywhere, or should we look for a different approach?
