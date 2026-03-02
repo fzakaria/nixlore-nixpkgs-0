@@ -1,36 +1,49 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] perlPackages.IOAIO: 4.73 -> 4.81
-Date: Mon, 02 Mar 2026 09:00:38 +0000
-Message-ID: <495754.patch.617d53247c2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] perlPackages.IOAsync: 0.802 -> 0.805
+Date: Mon, 02 Mar 2026 09:00:39 +0000
+Message-ID: <495754.patch.01464bff6590@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/617d53247c2fcd4aff2eb1fcb100f73963caf99f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/01464bff6590208d2f600a1994c38c5b2659e336
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1ffd3e933be8..db98e4e4b0c8 100644
+index db98e4e4b0c8..efbc84baf5c8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17662,10 +17662,10 @@ with self;
+@@ -17698,10 +17698,10 @@ with self;
  
-   IOAIO = buildPerlPackage {
-     pname = "IO-AIO";
--    version = "4.73";
-+    version = "4.81";
+   IOAsync = buildPerlModule {
+     pname = "IO-Async";
+-    version = "0.802";
++    version = "0.805";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/IO-AIO-4.73.tar.gz";
--      hash = "sha256-mltHx4Ak+rdmPR5a90ob6rRQ19Y7poV+MbP9gobkrFo=";
-+      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/IO-AIO-4.81.tar.gz";
-+      hash = "sha256-ZwKfIOm3NKwfSD9xddTORfkkWBx96P30TiDHm+bcByk=";
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-0.802.tar.gz";
+-      hash = "sha256-5YJzFXd2fEfqxDXvKQRmPUp1Cw5oAqSmGJo38Mswhzg";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-0.805.tar.gz";
++      hash = "sha256-d/mXt0lT299jp1D8/0M40b+s2JEA4fsnw0c/CiIqmgw=";
      };
-     buildInputs = [ CanaryStability ];
-     propagatedBuildInputs = [ commonsense ];
+     preCheck = "rm t/50resolver.t"; # this test fails with "Temporary failure in name resolution" in sandbox
+     propagatedBuildInputs = [
+@@ -17709,11 +17709,9 @@ with self;
+       StructDumb
+     ];
+     buildInputs = [
+-      TestFatal
++      ModuleBuild
+       TestFutureIOImpl
+-      TestIdentity
+       TestMetricsAny
+-      TestRefcount
+     ];
+     meta = {
+       description = "Asynchronous event-driven programming";
