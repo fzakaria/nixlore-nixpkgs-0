@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 22.5.0 -> 22.6.0
-Date: Mon, 02 Mar 2026 22:04:44 +0000
-Message-ID: <495386.merged.1772489084@nixpkgs.nixlore.dev>
-In-Reply-To: <495386@nixpkgs.nixlore.dev>
-References: <495386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-source-record: 0.4.6 -> 0.4.7
+Date: Mon, 02 Mar 2026 22:07:21 +0000
+Message-ID: <495390.merged.1772489241@nixpkgs.nixlore.dev>
+In-Reply-To: <495390@nixpkgs.nixlore.dev>
+References: <495390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495390
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52d590babb91b2aab6f0b27382f231800146e5ba.
+Merged into master as 39938f212b593c0d9f2d9fedea64ec1cdd4f2bf9.
