@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.eliom:_11.1.1_=E2=86=92_12.0.1?=
-Date: Mon, 02 Mar 2026 06:41:04 +0000
-Message-ID: <493321.merged.1772433664@nixpkgs.nixlore.dev>
-In-Reply-To: <493321@nixpkgs.nixlore.dev>
-References: <493321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: build bundle, 0.30.0 -> 0.31.0
+Date: Mon, 02 Mar 2026 08:26:55 +0000
+Message-ID: <493475.c3982885722@nixpkgs.nixlore.dev>
+In-Reply-To: <493475@nixpkgs.nixlore.dev>
+References: <493475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493321
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493475#issuecomment-3982885722
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf59864ef8aa2e178cccedbe2c178185b0365705.
+Upstream PR google-gemini/gemini-cli#20154 modified the shebang in `gemini.js` (v0.31.0), which `patchShebangs` cannot handle correctly.
+I've introduced `makeWrapper` in #495738 to resolve this for `gemini-cli-bin`.
+I'm concerned this might also impact the bundle build.
