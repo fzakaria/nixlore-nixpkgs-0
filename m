@@ -1,17 +1,17 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: 1.11.3 -> 1.12.0
-Date: Mon, 02 Mar 2026 18:04:18 +0000
-Message-ID: <494261.r3877827661@nixpkgs.nixlore.dev>
-In-Reply-To: <494261@nixpkgs.nixlore.dev>
-References: <494261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: 8.16.2 -> 9.4.0; python3.13 -> python3.14; fix build
+Date: Mon, 02 Mar 2026 19:21:37 +0000
+Message-ID: <494483.rc2874219446@nixpkgs.nixlore.dev>
+In-Reply-To: <494483.rc2871326909@nixpkgs.nixlore.dev>
+References: <494483@nixpkgs.nixlore.dev> <494483.rc2871326909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494261#pullrequestreview-3877827661
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494483#discussion_r2874219446
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
 
-Reviewed-by: claymorwan <claymorwan@users.noreply.github.com>
+Done.
