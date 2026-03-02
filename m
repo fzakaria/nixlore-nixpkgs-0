@@ -1,49 +1,33 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishin: switch to mpv-unwrapped
-Date: Mon, 02 Mar 2026 18:44:30 +0000
-Message-ID: <495910.patch.88bc149bd9d7@nixpkgs.nixlore.dev>
-In-Reply-To: <495910@nixpkgs.nixlore.dev>
-References: <495910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: add type signature to some of the functions and normalize existing ones
+Date: Mon, 02 Mar 2026 18:46:41 +0000
+Message-ID: <495873.r3877907077@nixpkgs.nixlore.dev>
+In-Reply-To: <495873@nixpkgs.nixlore.dev>
+References: <495873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495910/commits/88bc149bd9d7de7fa1e42b39cc62f3201d84b4a2
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495873#pullrequestreview-3877907077
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index 549813373fd6..4e82c1f72f48 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   electron_39,
-   dart-sass,
--  mpv,
-+  mpv-unwrapped,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpm,
-@@ -99,7 +99,7 @@ buildNpmPackage {
-     mkdir -p $out/{Applications,bin}
-     cp -r dist/**/Feishin.app $out/Applications/
-     makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin \
--      --prefix PATH : "${lib.makeBinPath [ mpv ]}" \
-+      --prefix PATH : "${lib.makeBinPath [ mpv-unwrapped ]}" \
-       --set DISABLE_AUTO_UPDATES 1
-   ''
-   + lib.optionalString stdenv.hostPlatform.isLinux ''
-@@ -113,7 +113,7 @@ buildNpmPackage {
-     # Set ELECTRON_FORCE_IS_PACKAGED=1.
-     # https://github.com/electron/electron/issues/35153#issuecomment-1202718531
-     makeWrapper ${lib.getExe electron} $out/bin/feishin \
--      --prefix PATH : "${lib.makeBinPath [ mpv ]}" \
-+      --prefix PATH : "${lib.makeBinPath [ mpv-unwrapped ]}" \
-       --add-flags $out/share/feishin/resources/app.asar \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-       --set ELECTRON_FORCE_IS_PACKAGED 1 \
+Thanks for engineering all the types. I know its a pain. So thanks for doing it :) 
+
+I would like to note some minor things for style consistency:
+We should probably add some better styleguide if not already described in the [doc/contributing](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#writing-function-documentation)
+
+- Section ordering: Examples before Types: 
+    - Examples are concrete, types are abstract: readers understand a concrete usage example faster than a type signature.
+- Type variables:
+    - Concrete types start with uppercase: Int, String, Map, Bool, Derivation                                              
+    - Type variables start with lowercase: a, b, k, v, m     
+- If we use `Map` should we also use `List` instead of `[]` ?
+
+
+EDIT:
+
+Made a PR for the ordering: https://github.com/NixOS/nixpkgs/pull/495918
+Reordering should probably be done later once we discussed and merged the style-rules.
