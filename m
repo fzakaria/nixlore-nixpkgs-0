@@ -1,15 +1,38 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: Remove Darwin from badPlatforms
-Date: Sun, 01 Mar 2026 20:43:13 +0000
-Message-ID: <490656.merged.1772397793@nixpkgs.nixlore.dev>
-In-Reply-To: <490656@nixpkgs.nixlore.dev>
-References: <490656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] man-pages: 6.16 -> 6.17, split outputs, add passthru test
+Date: Mon, 02 Mar 2026 01:13:31 +0000
+Message-ID: <490910.c3981499575@nixpkgs.nixlore.dev>
+In-Reply-To: <490910@nixpkgs.nixlore.dev>
+References: <490910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490656
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490910#issuecomment-3981499575
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 146032ac194d3086e6a5d92f4519e864baeb58e5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490910`
+Commit: `ece35c6a79ef3e59f80f98f1a57dc748edb68085`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- man-pages
+- man-pages.man
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- man-pages
+- man-pages.man
+- nixpkgs-manual
