@@ -1,39 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgvector: 0.8.1 -> 0.8.2
-Date: Mon, 02 Mar 2026 13:01:38 +0000
-Message-ID: <495827.patch.8c91e1712dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <495827@nixpkgs.nixlore.dev>
-References: <495827@nixpkgs.nixlore.dev>
+Subject: Build failure: cassandra
+Date: Mon, 02 Mar 2026 13:04:10 +0000
+Message-ID: <495828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495827/commits/8c91e1712dccae4eecf72045d3985f198fc4b4e3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495828
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f9917cf36837f1eab1de0d0a8c4de32a1cc3f4b)
----
- pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
-index 6483292d223e..d1bd5ec9e544 100644
---- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgvector";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "pgvector";
-     repo = "pgvector";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4EqazYWstczL9T3YFqq2gtbcKIj6zWU8ItYt2nnwPYo=";
-+    hash = "sha256-TLPlH+amFdeI2pEsUZuvoQ1JA0sCMiIAWdkgqGBo4mI=";
-   };
- 
-   meta = {
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Cassandra currently fails to evaluate with the attached output.
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'cassandra-4.1.8'
+         whose name attribute is located at ./nixpkgs/pkgs/stdenv/generic/make-derivation.nix:536:13
+
+       … while evaluating attribute 'buildInputs' of derivation 'cassandra-4.1.8'
+         at ./nixpkgs/pkgs/stdenv/generic/make-derivation.nix:588:13:
+          587|             depsHostHost = elemAt (elemAt dependencies 1) 0;
+          588|             buildInputs = elemAt (elemAt dependencies 1) 1;
+             |             ^
+          589|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: sphinx-9.1.0 not supported for interpreter python3.11
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@roberth
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495828
