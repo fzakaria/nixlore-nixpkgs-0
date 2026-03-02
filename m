@@ -1,60 +1,27 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irpf: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 20:52:45 +0000
-Message-ID: <495956.patch.31a29bdfe7d6@nixpkgs.nixlore.dev>
-In-Reply-To: <495956@nixpkgs.nixlore.dev>
-References: <495956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/utils: add regressions tests to genJqSecretsReplacement
+Date: Mon, 02 Mar 2026 20:53:38 +0000
+Message-ID: <495933.rc2874622559@nixpkgs.nixlore.dev>
+In-Reply-To: <495933.rc2874617054@nixpkgs.nixlore.dev>
+References: <495933@nixpkgs.nixlore.dev> <495933.rc2874617054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495956/commits/31a29bdfe7d637dfcbea3973adb214e9d9dc46fe
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495933#discussion_r2874622559
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irpf/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+> diff --git a/nixos/tests/utils/genJqSecretsReplacement.nix b/nixos/tests/utils/genJqSecretsReplacement.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +          got = machine.succeed("cat /var/lib/genJqTest-${name}/file")
+> +          print(got)
+> +          if "_secret" in got:
+> +              raise Exception("Found _secret in file")
+> +          expect = [${lib.concatMapStringsSep "," (x: ''"${x}"'') (test.expect or [ ])}]
+> +          for e in expect:
+> +              if e not in got:
+> +                 raise Exception(f"Did not find {e}")
 
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index 47b75758430e..a2d5d9088685 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -8,6 +8,7 @@
-   makeWrapper,
-   unzip,
-   xdg-utils,
-+  imagemagick,
-   writeScript,
- }:
- 
-@@ -40,13 +41,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     unzip
-     makeWrapper
-     copyDesktopItems
-+    imagemagick
-   ];
- 
-   desktopItems = [
-     (makeDesktopItem {
-       name = "irpf";
-       exec = "irpf";
--      icon = "rfb64";
-+      icon = "rfb";
-       desktopName = "Imposto de Renda Pessoa Física";
-       comment = "Programa Oficial da Receita para elaboração do IRPF";
-       categories = [ "Office" ];
-@@ -72,9 +74,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --set _JAVA_AWT_WM_NONREPARENTING 1 \
-       --set AWT_TOOLKIT MToolkit
- 
--    mkdir -p $out/share/pixmaps
--    unzip -j lib/ppgd-icones-4.0.jar icones/rfb64.png -d $out/share/pixmaps
--
-+    mkdir -p $out/share/icons/hicolor/{96x96,72x72,32x32}/apps
-+    unzip -jp lib/ppgd-icones-4.0.jar icones/rfb64.png | magick - -background none -gravity center -extent 96x96 $out/share/icons/hicolor/96x96/apps/rfb.png
-+    unzip -jp lib/ppgd-icones-4.0.jar icones/rfb48.png | magick - -background none -gravity center -extent 72x72 $out/share/icons/hicolor/72x72/apps/rfb.png
-+    unzip -j lib/ppgd-icones-4.0.jar icones/rfb.png -d $out/share/icons/hicolor/32x32/apps
-     runHook postInstall
-   '';
- 
+That way you could also test `secretJSON` in both `quote` contexts (which isn't _really_ exercised here).
