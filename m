@@ -1,28 +1,27 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: add type signature to some of the functions and normalize existing ones
-Date: Mon, 02 Mar 2026 18:38:57 +0000
-Message-ID: <495873.rc2874050629@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 18:39:50 +0000
+Message-ID: <495873.rc2874054627@nixpkgs.nixlore.dev>
 In-Reply-To: <495873.patch.e394a579b01a@nixpkgs.nixlore.dev>
 References: <495873@nixpkgs.nixlore.dev> <495873.patch.e394a579b01a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495873#discussion_r2874050629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495873#discussion_r2874054627
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -611,6 +665,12 @@ in
->      `b`
+> @@ -1178,6 +1244,12 @@ in
+>      Convert the given positive integer to a string of its hexadecimal
+>      representation.
 >  
->      : 2\. Function argument
-> +
 > +    # Type
 > +
 > +    ```
-> +    compare :: a -> a -> int
+> +    toHexString :: int -> string
 
 ```suggestion
-    compare :: a -> a -> Int
+    toHexString :: Int -> String
 ```
