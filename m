@@ -1,60 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiotankerkoenig: 0.5.0 -> 0.5.1
-Date: Mon, 02 Mar 2026 19:05:04 +0000
-Message-ID: <495913.patch.fef52ad09e03@nixpkgs.nixlore.dev>
-In-Reply-To: <495913@nixpkgs.nixlore.dev>
-References: <495913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
+Date: Mon, 02 Mar 2026 19:05:23 +0000
+Message-ID: <495637.c3986290709@nixpkgs.nixlore.dev>
+In-Reply-To: <495637@nixpkgs.nixlore.dev>
+References: <495637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495913/commits/fef52ad09e039983011d74f3c629d15cb0df9500
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-3986290709
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpbede/aiotankerkoenig/compare/v0.5.0...v0.5.1
+> > "Create one commit for each logical unit."
+> 
+> Sure thing, but before I shuffle commits around, are you happy with the end-result as is or do you need me to make more changes (other than cleaning up the history)? I did spin-up a test-vm and smoke tested devpi-server with and without plugins.
 
-Changelog: https://github.com/jpbede/aiotankerkoenig/releases/tag/v0.5.1
----
- .../python-modules/aiotankerkoenig/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The PR is hard to understand in its current state. Organizing it into a series of logical steps (as commits) will help.
 
-diff --git a/pkgs/development/python-modules/aiotankerkoenig/default.nix b/pkgs/development/python-modules/aiotankerkoenig/default.nix
-index 2116f1c96d33..3158dde61dee 100644
---- a/pkgs/development/python-modules/aiotankerkoenig/default.nix
-+++ b/pkgs/development/python-modules/aiotankerkoenig/default.nix
-@@ -6,7 +6,7 @@
-   fetchFromGitHub,
-   mashumaro,
-   orjson,
--  poetry-core,
-+  hatchling,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiotankerkoenig";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jpbede";
-     repo = "aiotankerkoenig";
-     tag = "v${version}";
--    hash = "sha256-5rxK6K10kUWEq3RMN8ojQhoy+w7NNbh/9+v8Jl7w4Ak=";
-+    hash = "sha256-TpSVRo8FWltZF5ZQx9kZ3mlJ1bEHVWmIdLVSyaKjj04=";
-   };
- 
-   postPatch = ''
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-       --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-   '';
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
+I need to call in someone with more experience in services and they should have a nice, clean picture laid out before them.
