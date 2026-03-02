@@ -1,83 +1,52 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "anna-oake" <anna-oake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nixosTests.bittorrent
-Date: Mon, 02 Mar 2026 12:51:45 +0000
-Message-ID: <495821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbird: do not update child packages
+Date: Mon, 02 Mar 2026 12:52:07 +0000
+Message-ID: <495822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495821
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495822
+X-GitHub-Login: anna-oake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This PR attempts to suppress automatic update PRs for `netbird-management`, `netbird-relay`, `netbird-signal`, `netbird-ui` and `netbird-upload`. All these packages are derived from `netbird`, which is the only one that needs updates.
 
-Please select a version.
+#433303 was meant to do this as it seems, which didn't work because `passthru.updateScript` only tells `nixpkgs-update` _how_ to update, not if updates are needed at all.
 
-### Steps to reproduce
+This doesn't affect derivations themselves, hence no rebuilds and empty `nixpkgs-review` result.
 
-The `bittorrent` test currently fails. Quick workaround I found was:
+## Things done
 
-```diff
-diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
-index 11758605a4eb..752d7d2555e9 100644
---- a/nixos/tests/bittorrent.nix
-+++ b/nixos/tests/bittorrent.nix
-@@ -83,6 +83,7 @@ in
-         networking.nat.externalInterface = "eth1";
-         networking.firewall.enable = true;
-         networking.firewall.trustedInterfaces = [ "eth2" ];
-+        networking.nftables.enable = true;
-         networking.interfaces.eth0.ipv4.addresses = [ ];
-         networking.interfaces.eth1.ipv4.addresses = [
-           {
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/job/nixos/unstable/nixos.tests.bittorrent.x86_64-linux
-
-### Relevant log output
-
-```console
-router # [   20.458300] systemd[1]: miniupnpd.service: Can't open PID file '/run/miniupnpd.pid' (yet?) after start: No such file or directory
-router # [   20.463292] miniupnpd[919]: iptc_init() failed : iptables who? (do you need to insmod?)
-router # [   20.472253] miniupnpd[919]: Failed to init redirection engine. EXITING
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@bobvanderlinden @rbvermaa 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/495821
+GitHub: https://github.com/NixOS/nixpkgs/pull/495822
+base-commit: d69af781413fd5d5d97dba9f96855f35f00f5530
