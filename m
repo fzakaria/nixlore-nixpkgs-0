@@ -1,48 +1,45 @@
 From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] octavePackages.signal: 1.4.6 -> 1.4.7
-Date: Mon, 02 Mar 2026 21:56:58 +0000
-Message-ID: <495985.patch.4d7c15667349@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] octavePackages.ocl: 1.2.3 -> 1.2.4
+Date: Mon, 02 Mar 2026 21:56:59 +0000
+Message-ID: <495985.patch.49ac25c4d2ba@nixpkgs.nixlore.dev>
 In-Reply-To: <495985@nixpkgs.nixlore.dev>
 References: <495985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985/commits/4d7c156673499208924c9fd8cda700957a8bddb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985/commits/49ac25c4d2babdd50657617e890061413452ff53
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It build and is no longer broken
 ---
- pkgs/development/octave-modules/signal/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/octave-modules/ocl/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/signal/default.nix b/pkgs/development/octave-modules/signal/default.nix
-index fc14571ba61c..fef5c120310a 100644
---- a/pkgs/development/octave-modules/signal/default.nix
-+++ b/pkgs/development/octave-modules/signal/default.nix
-@@ -1,17 +1,20 @@
- {
-   buildOctavePackage,
-   lib,
--  fetchurl,
-+  fetchFromGitHub,
-   control,
-+  nix-update-script,
- }:
+diff --git a/pkgs/development/octave-modules/ocl/default.nix b/pkgs/development/octave-modules/ocl/default.nix
+index 42e3521080fb..f57a141b5054 100644
+--- a/pkgs/development/octave-modules/ocl/default.nix
++++ b/pkgs/development/octave-modules/ocl/default.nix
+@@ -6,11 +6,11 @@
  
  buildOctavePackage rec {
-   pname = "signal";
--  version = "1.4.6";
-+  version = "1.4.7";
+   pname = "ocl";
+-  version = "1.2.3";
++  version = "1.2.4";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-lO74/qeMiWCfjd9tX/i/wuDauTK0P4bOkRR0pYtcce4=";
-+  src = fetchFromGitHub {
-+    owner = "gnu-octave";
-+    repo = "octave-signal";
-+    tag = "${version}";
-+    sha256 = "sha256-4E57x2hweO1TfpjBRRvsyQA/o83XJLrRKa5vqUA0t3s=";
+   src = fetchurl {
+     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-g/HLE0qjnzYkq3t3OhxFBpL250JWbWjHJBP0SYJSOZU=";
++    sha256 = "sha256-ymahtzdCX4D3rBMThUmhWOY238yckP0bmNE0xFhK0No=";
    };
  
-   requiredOctavePackages = [
+   meta = {
+@@ -23,7 +23,5 @@ buildOctavePackage rec {
+       Single-Instruction-Multiple-Data (SIMD) computations, selectively
+       using available OpenCL hardware and drivers.
+     '';
+-    # https://savannah.gnu.org/bugs/?66964
+-    broken = true;
+   };
+ }
