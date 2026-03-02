@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nom fonts: use installFonts hook
-Date: Mon, 02 Mar 2026 22:47:29 +0000
-Message-ID: <495716.r3879153195@nixpkgs.nixlore.dev>
-In-Reply-To: <495716@nixpkgs.nixlore.dev>
-References: <495716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.digitalocean_digitalocean: 2.76.0 -> 2.78.0
+Date: Mon, 02 Mar 2026 22:47:41 +0000
+Message-ID: <495986.merged.1772491661@nixpkgs.nixlore.dev>
+In-Reply-To: <495986@nixpkgs.nixlore.dev>
+References: <495986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495716#pullrequestreview-3879153195
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495986
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as ddb18f8b1bc307da9ae366b8c4232a61075e61a7.
