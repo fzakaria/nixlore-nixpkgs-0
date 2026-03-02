@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 16:07:07 +0000
-Message-ID: <495791.merged.1772467627@nixpkgs.nixlore.dev>
-In-Reply-To: <495791@nixpkgs.nixlore.dev>
-References: <495791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] microsoft-edge: symlink /bin/microsoft-edge to /bin/microsoft-edge-stable
+Date: Mon, 02 Mar 2026 16:07:43 +0000
+Message-ID: <495878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495791
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc5b69298cb717244068ae7ad49db39c0213967.
+Bot-based backport to `release-25.11`, triggered by a label in #494405.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495878
+base-commit: c581273b8d5bdf1c6ce7e0a54da9841e6a763913
