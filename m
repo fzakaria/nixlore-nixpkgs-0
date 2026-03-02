@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsite: 0-unstable-2026-02-20 -> 0-unstable-2026-02-25
-Date: Mon, 02 Mar 2026 01:49:43 +0000
-Message-ID: <495679.patch.b45f6b5abdbe@nixpkgs.nixlore.dev>
-In-Reply-To: <495679@nixpkgs.nixlore.dev>
-References: <495679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.vllm: fix rocm build
+Date: Mon, 02 Mar 2026 01:50:05 +0000
+Message-ID: <495680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495679/commits/b45f6b5abdbe7ea634ecad6a94d9bd9f3102ed76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495680
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pk/pkgsite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixed up version of #487987.
 
-diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
-index 6bf08c8ad1c5..56b66fbb5eab 100644
---- a/pkgs/by-name/pk/pkgsite/package.nix
-+++ b/pkgs/by-name/pk/pkgsite/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "pkgsite";
--  version = "0-unstable-2026-02-20";
-+  version = "0-unstable-2026-02-25";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "pkgsite";
--    rev = "bf658f25df2c830b76166ce77350f62e90834365";
--    hash = "sha256-9sGomOK0GCeUHDjo6HwKHLXR6DC/V1I7ev6Co/7FpXc=";
-+    rev = "d29b966ca794634ccd1758dcd59cd2c8baf23422";
-+    hash = "sha256-oNCkjcBC2dCJloJUcPpFqhGDQQMSzalZKITKt8IyL4Q=";
-   };
- 
-   vendorHash = "sha256-G/XTWobysyzONctabYDIfAQ/zaAA9w2Ky7Hn6cj9l/c=";
+Fixes #469677
+
+Tested on a box with MI100s with `vllm serve Qwen/Qwen3-VL-4B-Instruct  --max-model-len 4096  --gpu-memory-utilization 0.95  --limit-mm-per-prompt '{"image": 0, "video": 0}'` (no additional env vars were needed)
+
+cc @conroy-cheers @wulfsta @mweinelt
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495680
+base-commit: 5f99f468c2a3cf7747f58745d5aced6037266b4d
