@@ -1,15 +1,15 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.1 -> 1.2026.2
-Date: Mon, 02 Mar 2026 15:04:10 +0000
-Message-ID: <495077.c3984942354@nixpkgs.nixlore.dev>
-In-Reply-To: <495077@nixpkgs.nixlore.dev>
-References: <495077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.43.5 -> 1.44.0
+Date: Mon, 02 Mar 2026 15:08:09 +0000
+Message-ID: <495464.merged.1772464089@nixpkgs.nixlore.dev>
+In-Reply-To: <495464@nixpkgs.nixlore.dev>
+References: <495464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495077#issuecomment-3984942354
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c0908d8dcf57be0cd0a8189a0453b453c1a662fc.
