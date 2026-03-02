@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
-Date: Mon, 02 Mar 2026 20:42:49 +0000
-Message-ID: <495937.c3986807523@nixpkgs.nixlore.dev>
-In-Reply-To: <495937@nixpkgs.nixlore.dev>
-References: <495937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vice-x128: 0-unstable-2025-07-30 -> 0-unstable-2026-02-28
+Date: Mon, 02 Mar 2026 20:42:54 +0000
+Message-ID: <495919.merged.1772484174@nixpkgs.nixlore.dev>
+In-Reply-To: <495919@nixpkgs.nixlore.dev>
+References: <495919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495937#issuecomment-3986807523
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495919
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: hatch01 is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 89f7311e9868886dc009033614cf98a17e497c14.
