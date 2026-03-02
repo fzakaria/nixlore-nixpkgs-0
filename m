@@ -1,52 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.42.1 -> 0.44.0
-Date: Mon, 02 Mar 2026 17:02:07 +0000
-Message-ID: <495884.r3877449623@nixpkgs.nixlore.dev>
-In-Reply-To: <495884@nixpkgs.nixlore.dev>
-References: <495884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] turbo-unwrapped: 2.7.6 -> 2.8.12
+Date: Mon, 02 Mar 2026 17:02:18 +0000
+Message-ID: <495585.merged.1772470938@nixpkgs.nixlore.dev>
+In-Reply-To: <495585@nixpkgs.nixlore.dev>
+References: <495585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495884#pullrequestreview-3877449623
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495884`
-Commit: `fe5c00ea0d11d4d648a65ed46cf91056cdafec44`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Merged into release-25.11 as d46dae8b88b3d652ef81dce2609dc85e82b1f85b.
