@@ -1,33 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Mon, 02 Mar 2026 22:26:01 +0000
-Message-ID: <495637.c3987293129@nixpkgs.nixlore.dev>
-In-Reply-To: <495637@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliyun-cli: 3.2.9 -> 3.2.10
+Date: Mon, 02 Mar 2026 22:26:12 +0000
+Message-ID: <495574.merged.1772490372@nixpkgs.nixlore.dev>
+In-Reply-To: <495574@nixpkgs.nixlore.dev>
+References: <495574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-3987293129
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495574
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495637`
-Commit: `5920b1d63e7e0edaf96c9544ad45e76bed8980f5`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- devpi-client
-- devpi-client.dist
-- devpi-server
-- python313Packages.devpi-web
-- python313Packages.devpi-web.dist
-- python314Packages.devpi-web
-- python314Packages.devpi-web.dist
+Merged into master as 9b5ff42c6a3c5c285d0313d37dd8b27786671743.
