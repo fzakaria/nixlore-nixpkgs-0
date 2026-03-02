@@ -1,172 +1,172 @@
-From: "user" <email@gmail.com>
+From: "rafanochi" <zawkindev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] software-center: init at 0.1.2
-Date: Mon, 02 Mar 2026 13:00:07 +0000
-Message-ID: <495825.patch.e0373207550e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xeonitte: init at 0.0.3
+Date: Mon, 02 Mar 2026 13:00:08 +0000
+Message-ID: <495825.patch.1ba3b17cc875@nixpkgs.nixlore.dev>
 In-Reply-To: <495825@nixpkgs.nixlore.dev>
 References: <495825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495825/commits/e0373207550eaea6f00f2f5b05276315ff27feb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495825/commits/1ba3b17cc87583ff94f6685901d5a7d2da0a37e7
 X-GitHub-Login: rafanochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-software-center: init at 0.1.2
+Update pkgs/by-name/xe/xeonitte/package.nix
 
-remove `?`
+Co-authored-by: bahrom04 <116780481+bahrom04@users.noreply.github.com>
 
-remove `with pkgs`
+Update pkgs/by-name/xe/xeonitte/package.nix
 
-resolve comments
+Co-authored-by: bahrom04 <116780481+bahrom04@users.noreply.github.com>
 
-fix: format the file
+fix: format code
 ---
- .../software-center/nixos-appstream-data.nix  |  31 ++++++
- pkgs/by-name/so/software-center/package.nix   | 104 ++++++++++++++++++
- 2 files changed, 135 insertions(+)
- create mode 100644 pkgs/by-name/so/software-center/nixos-appstream-data.nix
- create mode 100644 pkgs/by-name/so/software-center/package.nix
+ .../xe/xeonitte/convertyml/convertyml.sh      |   4 +
+ .../xe/xeonitte/convertyml/default.nix        |  13 +++
+ pkgs/by-name/xe/xeonitte/package.nix          | 110 ++++++++++++++++++
+ 3 files changed, 127 insertions(+)
+ create mode 100644 pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh
+ create mode 100644 pkgs/by-name/xe/xeonitte/convertyml/default.nix
+ create mode 100644 pkgs/by-name/xe/xeonitte/package.nix
 
-diff --git a/pkgs/by-name/so/software-center/nixos-appstream-data.nix b/pkgs/by-name/so/software-center/nixos-appstream-data.nix
+diff --git a/pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh b/pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh
 new file mode 100644
-index 000000000000..8e82d6873369
+index 000000000000..705994f9c246
 --- /dev/null
-+++ b/pkgs/by-name/so/software-center/nixos-appstream-data.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh
+@@ -0,0 +1,4 @@
++#!/usr/bin/env bash
++export INPUT="$1"
++export OUTPUT="$2"
++sed 's/_("\(.*\)")/"\1"/g; s/gettext("\(.*\)")/"\1"/g' $INPUT > $OUTPUT
+diff --git a/pkgs/by-name/xe/xeonitte/convertyml/default.nix b/pkgs/by-name/xe/xeonitte/convertyml/default.nix
+new file mode 100644
+index 000000000000..2270056293c4
+--- /dev/null
++++ b/pkgs/by-name/xe/xeonitte/convertyml/default.nix
+@@ -0,0 +1,13 @@
 +{
-+  set ? "all",
 +  stdenv,
-+  fetchFromGitHub,
-+  appstream,
 +}:
++
 +stdenv.mkDerivation {
-+  pname = "nixos-appstream-data";
-+  version = "0.0.1";
-+
-+  buildInputs = [
-+    appstream
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "korfuri";
-+    repo = "nixos-appstream-data";
-+    rev = "flake";
-+    hash = "sha256-XE7gr+zU3N4SHPAhsgk8cVAFp1iBg+Lxxp3y4dUF1vE=";
-+  };
-+
++  name = "convertyml";
++  src = [ ./. ];
 +  installPhase = ''
-+    runHook	preInstall
-+    ./build.sh	${set}
-+    mkdir	-p	$out/share/app-info/{icons/nixos,xmls}
-+    cp	dest/*.gz	$out/share/app-info/xmls/
-+    cp	-r	dest/icons/64x64	$out/share/app-info/icons/nixos/
-+    cp	-r	dest/icons/128x128	$out/share/app-info/icons/nixos/
-+    runHook	postInstall
++    mkdir -p $out/bin
++    cp $src/convertyml.sh $out/bin/convertyml
++    chmod +x $out/bin/convertyml
 +  '';
 +}
-diff --git a/pkgs/by-name/so/software-center/package.nix b/pkgs/by-name/so/software-center/package.nix
+diff --git a/pkgs/by-name/xe/xeonitte/package.nix b/pkgs/by-name/xe/xeonitte/package.nix
 new file mode 100644
-index 000000000000..7ad512df294c
+index 000000000000..0e42b7e854e4
 --- /dev/null
-+++ b/pkgs/by-name/so/software-center/package.nix
-@@ -0,0 +1,104 @@
++++ b/pkgs/by-name/xe/xeonitte/package.nix
+@@ -0,0 +1,110 @@
 +{
-+  pkgs,
 +  stdenv,
 +  lib,
++  fetchFromGitHub,
++  cargo,
 +  desktop-file-utils,
-+  gdk-pixbuf,
-+  gtk4,
-+  gtksourceview5,
-+  libadwaita,
++  gnome-desktop,
 +  meson,
 +  ninja,
-+  openssl,
 +  pkg-config,
 +  polkit,
-+  wrapGAppsHook4,
++  rustc,
 +  rustPlatform,
-+  fetchFromGitHub,
++  wrapGAppsHook4,
++  gdk-pixbuf,
++  glib,
++  adwaita-icon-theme,
++  gtk4,
++  libadwaita,
++  openssl,
++  nix-update-script,
 +  callPackage,
++  parted,
++  vte-gtk4,
 +  appstream-glib,
 +  gettext,
 +  git,
-+  glib,
-+  libxml2,
-+  wayland,
-+  adwaita-icon-theme,
-+  cargo,
-+  rustc,
-+
++  libgweather,
++  rust-analyzer,
++  clippy,
 +}:
++
 +let
-+  nixos-appstream-data = callPackage ./nixos-appstream-data.nix { };
++  convertyml = (callPackage ./convertyml/default.nix { });
 +in
-+stdenv.mkDerivation (finalAttrs: rec {
-+  pname = "software-center";
-+  version = "0.1.2";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xeonitte";
++  version = "0.0.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "xinux-org";
-+    repo = "software-center";
-+    tag = version;
-+    hash = "sha256-KwdctGfzR2H8GbAL7OWizM2Y6afoQEJKjuffUS1mmnI=";
++    repo = "xeonitte";
++    tag = finalAttrs.version;
++    hash = "sha256-VY3WmsgCiVQyLo7DqjCq8A/GwRjAnImyedbaILgbNIw=";
 +  };
 +
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit (finalAttrs) pname version src;
-+    hash = "sha256-QIV/X6zfZUKmMSnu6KdTCLiEWMm2zApPqQobs8QEsAk=";
++    hash = "sha256-8Cdg/xiaQnG3PGG5+XCgiCWrjEuGpzngt+KDiH/0A4I=";
 +  };
++
++  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    appstream-glib
-+    polkit
-+    gettext
++    cargo
++    rust-analyzer
++    clippy
++    convertyml
 +    desktop-file-utils
++    gettext
++    git
 +    meson
 +    ninja
 +    pkg-config
-+    git
-+    wrapGAppsHook4
-+    cargo
++    polkit
 +    rustc
 +    rustPlatform.cargoSetupHook
++    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
++    polkit
++    desktop-file-utils
 +    gdk-pixbuf
 +    glib
-+    gtk4
-+    gtksourceview5
-+    libadwaita
-+    libxml2
-+    openssl
-+    wayland
++    gnome-desktop
 +    adwaita-icon-theme
-+    desktop-file-utils
-+    nixos-appstream-data
++    gtk4
++    libadwaita
++    libgweather
++    openssl
++    parted
++    rustPlatform.bindgenHook
++    vte-gtk4
 +  ];
 +
-+  patchPhase = ''
-+    substituteInPlace ./src/lib.rs \
-+        --replace "/usr/share/app-info" "${nixos-appstream-data}/share/app-info"
-+  '';
++  propagatedUserEnvPkgs = [ polkit ];
 +
 +  postInstall = ''
-+    wrapProgram $out/bin/nix-software-center --prefix PATH : '${
-+      lib.makeBinPath [
-+        pkgs.gnome-console
-+        pkgs.gtk3 # provides gtk-launch
-+        pkgs.sqlite
-+      ]
-+    }'
++    gappsWrapperArgs+=(
++      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
++    )
 +  '';
 +
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    homepage = "https://github.com/xinux-org/software-center";
-+    mainProgram = "Software Center";
-+    description = "A simple gtk4/libadwaita software center to easily install and manage nix packages";
++    homepage = "https://github.com/xinux-org/xeonitte";
++    mainProgram = "Xeonitte";
++    description = "A graphical installer for Xinux";
 +    license = with lib.licenses; [ gpl3 ];
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [
