@@ -1,13 +1,13 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
-Date: Mon, 02 Mar 2026 16:55:21 +0000
-Message-ID: <495434.rc2873537211@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 16:55:34 +0000
+Message-ID: <495434.rc2873538441@nixpkgs.nixlore.dev>
 In-Reply-To: <495434.rc2871902252@nixpkgs.nixlore.dev>
 References: <495434@nixpkgs.nixlore.dev> <495434.rc2871902252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#discussion_r2873537211
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#discussion_r2873538441
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.linux;
 > +    mainProgram = "noctalia-qs";
 
-Make sense.
+I've changed it to "quickshell" to match the quickshell package
