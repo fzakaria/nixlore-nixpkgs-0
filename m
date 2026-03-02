@@ -1,16 +1,33 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: 2.15.0 -> 2.17.0
-Date: Mon, 02 Mar 2026 07:21:01 +0000
-Message-ID: <494079.c3982593909@nixpkgs.nixlore.dev>
-In-Reply-To: <494079@nixpkgs.nixlore.dev>
-References: <494079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kissat: fix static build by setting AR for cross toolchains
+Date: Mon, 02 Mar 2026 15:28:48 +0000
+Message-ID: <494085.c3985087821@nixpkgs.nixlore.dev>
+In-Reply-To: <494085@nixpkgs.nixlore.dev>
+References: <494085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494079#issuecomment-3982593909
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494085#issuecomment-3985087821
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be an upstream issue.
-https://github.com/binwiederhier/ntfy/issues/1631
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494085`
+Commit: `9d89c3a58ec622ed3492a959c8cdd46b81819aa2`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- bitwuzla
+- haskellPackages.sbv
+- haskellPackages.sbv.data
+- haskellPackages.sbv.doc
+- kissat
+- kissat.dev
+- kissat.lib
