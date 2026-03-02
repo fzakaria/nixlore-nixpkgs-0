@@ -1,17 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: navidrome
-Date: Mon, 02 Mar 2026 16:34:14 +0000
-Message-ID: <481611.c3985465123@nixpkgs.nixlore.dev>
-In-Reply-To: <481611@nixpkgs.nixlore.dev>
-References: <481611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groff: 1.23.0 -> 1.24.1
+Date: Mon, 02 Mar 2026 22:08:12 +0000
+Message-ID: <481765.c3987197433@nixpkgs.nixlore.dev>
+In-Reply-To: <481765@nixpkgs.nixlore.dev>
+References: <481765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481611#issuecomment-3985465123
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481765#issuecomment-3987197433
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updating navidrome didn't cause this, it's a golang bug (in a patch release).
-
-Also yes, thanks @eclairevoyant maybe I misunderstood the earlier comment.
+This PR causes far too many rebuilds for nixpkgs-review-gha to handle. If you have a couple of packages you want to test, you can use nixpkgs-review's `-p` option to specify the packages you want.
