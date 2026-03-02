@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] qemu: add fuse support
-Date: Mon, 02 Mar 2026 09:48:58 +0000
-Message-ID: <495768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: add fuse support
+Date: Mon, 02 Mar 2026 09:48:59 +0000
+Message-ID: <495768.patch.c77780f9bae8@nixpkgs.nixlore.dev>
+In-Reply-To: <495768@nixpkgs.nixlore.dev>
+References: <495768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495768/commits/c77780f9bae8870e6b8cb49fd6abf4bc513de240
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #494804.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 006fbf16a6eb6e58c28778587b3ce6614af36bce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495768
-base-commit: f8b4fd450c7eee9865da5c3cdfd62a5fd2f01c89
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index c62b5cc27db1..dd78ec079284 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -88,6 +88,8 @@
+   tpmSupport ? !minimal,
+   uringSupport ? stdenv.hostPlatform.isLinux && !userOnly,
+   liburing,
++  fuseSupport ? stdenv.hostPlatform.isLinux && !minimal,
++  fuse3,
+   canokeySupport ? false,
+   canokey-qemu,
+   capstoneSupport ? !minimal,
+@@ -241,6 +243,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals libiscsiSupport [ libiscsi ]
+   ++ lib.optionals smbdSupport [ samba ]
+   ++ lib.optionals uringSupport [ liburing ]
++  ++ lib.optionals fuseSupport [ fuse3 ]
+   ++ lib.optionals canokeySupport [ canokey-qemu ]
+   ++ lib.optionals capstoneSupport [ capstone ]
+   ++ lib.optionals valgrindSupport [ valgrind-light ];
+@@ -325,6 +328,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional libiscsiSupport "--enable-libiscsi"
+   ++ lib.optional smbdSupport "--smbd=${samba}/bin/smbd"
+   ++ lib.optional uringSupport "--enable-linux-io-uring"
++  ++ lib.optional fuseSupport "--enable-fuse"
+   ++ lib.optional canokeySupport "--enable-canokey"
+   ++ lib.optional capstoneSupport "--enable-capstone"
+   ++ lib.optional (!pluginsSupport) "--disable-plugins"
