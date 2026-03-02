@@ -1,48 +1,45 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanosaur{,2}: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 20:24:58 +0000
-Message-ID: <495942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanosaur{,2}: move icon to spec-compliant location
+Date: Mon, 02 Mar 2026 20:24:59 +0000
+Message-ID: <495942.patch.20887ff246fd@nixpkgs.nixlore.dev>
+In-Reply-To: <495942@nixpkgs.nixlore.dev>
+References: <495942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495942/commits/20887ff246fd29254359a56a478881858155ceb3
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495942
-base-commit: a4e8eb1e62ce251c872ad7a44ed0624224a8a8a2
+ pkgs/by-name/na/nanosaur/package.nix  | 2 +-
+ pkgs/by-name/na/nanosaur2/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/na/nanosaur/package.nix b/pkgs/by-name/na/nanosaur/package.nix
+index 35a1ab8778da..1c013e87d160 100644
+--- a/pkgs/by-name/na/nanosaur/package.nix
++++ b/pkgs/by-name/na/nanosaur/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+     install -Dm755 {.,$out/bin}/Nanosaur
+     wrapProgram $out/bin/Nanosaur --chdir "$out/share/Nanosaur"
+     install -Dm644 $src/packaging/io.jor.nanosaur.desktop $out/share/applications/nanosaur.desktop
+-    install -Dm644 $src/packaging/io.jor.nanosaur.png $out/share/pixmaps/nanosaur-desktopicon.png
++    install -Dm644 $src/packaging/io.jor.nanosaur.png -t $out/share/icons/hicolor/512x512/apps
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/na/nanosaur2/package.nix b/pkgs/by-name/na/nanosaur2/package.nix
+index 139fa5730c3d..6f1bf35db77f 100644
+--- a/pkgs/by-name/na/nanosaur2/package.nix
++++ b/pkgs/by-name/na/nanosaur2/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+     install -Dm755 {.,$out/bin}/Nanosaur2
+     wrapProgram $out/bin/Nanosaur2 --chdir "$out/share/Nanosaur2"
+     install -Dm644 $src/packaging/io.jor.nanosaur2.desktop $out/share/applications/nanosaur2.desktop
+-    install -Dm644 $src/packaging/io.jor.nanosaur2.png $out/share/pixmaps/nanosaur2.png
++    install -Dm644 $src/packaging/io.jor.nanosaur2.png -t $out/share/icons/hicolor/256x256/apps
+     runHook postInstall
+   '';
+ 
