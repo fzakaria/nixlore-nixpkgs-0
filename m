@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libzim: 9.3.0 -> 9.5.0, libkiwix: 14.0.0 -> 14.1.1, kiwix-tools: 3.7.0-unstable-2024-12-21 -> 3.8.1
-Date: Mon, 02 Mar 2026 08:53:19 +0000
-Message-ID: <495709.r3874833331@nixpkgs.nixlore.dev>
-In-Reply-To: <495709@nixpkgs.nixlore.dev>
-References: <495709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ax-platform: 1.2.2 -> 1.2.3
+Date: Mon, 02 Mar 2026 08:53:39 +0000
+Message-ID: <495557.merged.1772441619@nixpkgs.nixlore.dev>
+In-Reply-To: <495557@nixpkgs.nixlore.dev>
+References: <495557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495709#pullrequestreview-3874833331
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495557
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 0c4bf692f3f2df7c785f00a7c97bbe563e590727.
