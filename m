@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] perlPackages.MathBigIntLite: 0.29 -> 0.30
-Date: Mon, 02 Mar 2026 09:01:21 +0000
-Message-ID: <495754.patch.bcfbdaf37b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] perlPackages.MathGMPz: 0.59 -> 0.68
+Date: Mon, 02 Mar 2026 09:01:22 +0000
+Message-ID: <495754.patch.3da8abb0d5ee@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/bcfbdaf37b7af464e9b47cb3b836c77c85b0b03b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/3da8abb0d5ee57b676060a8bff94e0538ca6426e
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 66a3c2fd7ffb..3fe8d20db59f 100644
+index 3fe8d20db59f..22be693091de 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -21093,10 +21093,10 @@ with self;
+@@ -21182,10 +21182,10 @@ with self;
  
-   MathBigIntLite = buildPerlPackage {
-     pname = "Math-BigInt-Lite";
--    version = "0.29";
-+    version = "0.30";
+   MathGMPz = buildPerlPackage {
+     pname = "Math-GMPz";
+-    version = "0.59";
++    version = "0.68";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PJ/PJACKLAM/Math-BigInt-Lite-0.29.tar.gz";
--      hash = "sha256-R4YN/KYxl4txxKqZkaGynk7LrzYbW7nrOVl1t//Nd/U=";
-+      url = "mirror://cpan/authors/id/P/PJ/PJACKLAM/Math-BigInt-Lite-0.30.tar.gz";
-+      hash = "sha256-K0R8adle6QltpiVqzAK4LTUAxjl01Xp6Inw7X816PrU=";
+-      url = "mirror://cpan/authors/id/S/SI/SISYPHUS/Math-GMPz-0.59.tar.gz";
+-      hash = "sha256-mmrN45G0Ff5f7HwUyCTVUf/j+W81rycYRWuJ3jpkEaQ=";
++      url = "mirror://cpan/authors/id/S/SI/SISYPHUS/Math-GMPz-0.68.tar.gz";
++      hash = "sha256-Pt3OOJl4a0WCp2f69afLdyOnAZwdg1k7RSDkkm5S5l0=";
      };
-     propagatedBuildInputs = [ MathBigInt ];
-     meta = {
+     buildInputs = [
+       TestWarn
