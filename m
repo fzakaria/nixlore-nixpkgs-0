@@ -1,25 +1,55 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop-bin: drop
-Date: Mon, 02 Mar 2026 15:25:06 +0000
-Message-ID: <495837.c3985066053@nixpkgs.nixlore.dev>
-In-Reply-To: <495837@nixpkgs.nixlore.dev>
-References: <495837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python31{3,4}.pkgs.meshcore: 2.2.5 -> 2.2.8
+Date: Mon, 02 Mar 2026 15:25:40 +0000
+Message-ID: <495860.c3985069646@nixpkgs.nixlore.dev>
+In-Reply-To: <495860@nixpkgs.nixlore.dev>
+References: <495860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495837#issuecomment-3985066053
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495860#issuecomment-3985069646
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `warnAlias` is for renames, this is an actual change in the package imo
+## `nixpkgs-review` result
 
-So, do you want to use `throw` instead?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495860`
+Commit: [`f831f8edadf49aa6eac8222e6f7a32d64c4f7ade`](https://github.com/NixOS/nixpkgs/commit/f831f8edadf49aa6eac8222e6f7a32d64c4f7ade) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f831f8edadf49aa6eac8222e6f7a32d64c4f7ade..pull/495860/head))
+Merge: [`dc21278b70bfc7eefcec9d3825d8b5541d8d4e9e`](https://github.com/NixOS/nixpkgs/commit/dc21278b70bfc7eefcec9d3825d8b5541d8d4e9e)
+
+Logs: https://github.com/robertjakub/nixpkgs-review-gha/actions/runs/22582448114
 
 ---
+### `x86_64-linux`
 
-I feel like there should be better documentation on how to properly rename/replace/drop packages and when to use no keyword like I did at first, or use `warnAlias` or `throw`.
+  :white_check_mark: 2 packages built:
 
-For instance, I can't see any mention that `warnAlias` is limited to renames (or did I miss it?). It is also unclear when to use `throw`, I remember being asked to not use it in a previous PR (although the context might have been different), but there isn't a clear explanation on when to use it or not.
+- python313Packages.meshcore
+- python313Packages.meshcore.dist
 
-The only documented sections seem to be https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages and within https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.meshcore
+- python313Packages.meshcore.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.meshcore
+- python313Packages.meshcore.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.meshcore
+- python313Packages.meshcore.dist
