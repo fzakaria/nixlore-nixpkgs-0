@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whosthere: 0.5.1 -> 0.6.1
-Date: Mon, 02 Mar 2026 14:21:56 +0000
-Message-ID: <495850.patch.9848ad2fd50c@nixpkgs.nixlore.dev>
-In-Reply-To: <495850@nixpkgs.nixlore.dev>
-References: <495850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.331.0 -> 2.332.0
+Date: Mon, 02 Mar 2026 14:22:49 +0000
+Message-ID: <495807.r3876540362@nixpkgs.nixlore.dev>
+In-Reply-To: <495807@nixpkgs.nixlore.dev>
+References: <495807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495850/commits/9848ad2fd50cea7b63db9cd3f92811eccc824206
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495807#pullrequestreview-3876540362
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whosthere/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wh/whosthere/package.nix b/pkgs/by-name/wh/whosthere/package.nix
-index fac4be2372cc..8733ca1acbf1 100644
---- a/pkgs/by-name/wh/whosthere/package.nix
-+++ b/pkgs/by-name/wh/whosthere/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "whosthere";
--  version = "0.5.1";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "ramonvermeulen";
-     repo = "whosthere";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EuEq3HG7j5kz0GomJELcVy+POtbA+NtIM/Y/G3kGZn4=";
-+    hash = "sha256-ZvbAwOrVg77H0WifK7Rmp4ArRbLJ/POvo+E9HCEbWYM=";
-   };
- 
--  vendorHash = "sha256-YVPsWpIXC5SLm+T2jEGqF4MBcKOAAk0Vpc7zCIFkNw8=";
-+  vendorHash = "sha256-N/yfy1IbxD16WpBSZBurDZWasibef/wxF+/05yEbHuA=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Reviewed-by: osnyx <osnyx@users.noreply.github.com>
