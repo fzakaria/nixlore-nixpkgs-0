@@ -1,37 +1,33 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zipline: set NODE_PATH for sharp
-Date: Mon, 02 Mar 2026 10:13:50 +0000
-Message-ID: <495774.c3983418954@nixpkgs.nixlore.dev>
-In-Reply-To: <495774@nixpkgs.nixlore.dev>
-References: <495774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kcmutils: unsplit bin output
+Date: Mon, 02 Mar 2026 10:18:33 +0000
+Message-ID: <495596.c3983442554@nixpkgs.nixlore.dev>
+In-Reply-To: <495596@nixpkgs.nixlore.dev>
+References: <495596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495774#issuecomment-3983418954
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495596#issuecomment-3983442554
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 495774`
-Commit: [`f797c11c6a3225ceb5d36485a331a47ad34fda42`](https://github.com/NixOS/nixpkgs/commit/f797c11c6a3225ceb5d36485a331a47ad34fda42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f797c11c6a3225ceb5d36485a331a47ad34fda42..pull/495774/head))
-Merge: [`4f5c9b737e955f7f695bac8b880c3bb143ec7a43`](https://github.com/NixOS/nixpkgs/commit/4f5c9b737e955f7f695bac8b880c3bb143ec7a43)
-
-Logs: https://github.com/uku3lig/nixpkgs-review-gha/actions/runs/22571133651
+Command: `nixpkgs-review pr 495596`
+Commit: `1f03cb91d53143d810fa2afde097a837b46d9b0b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 7 packages built:
 
-- zipline
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zipline
+- darkly-qt5
+- fancontrol-gui
+- kup
+- libsForQt5.kcmutils (plasma5Packages.kcmutils)
+- libsForQt5.kcmutils.dev (plasma5Packages.kcmutils.dev)
+- okteta
+- okteta.dev
