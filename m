@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.20.2 -> 3.21.0
-Date: Mon, 02 Mar 2026 06:24:52 +0000
-Message-ID: <479471.closed.1772432692@nixpkgs.nixlore.dev>
-In-Reply-To: <479471@nixpkgs.nixlore.dev>
-References: <479471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: 6.00 -> 6.20
+Date: Mon, 02 Mar 2026 12:37:38 +0000
+Message-ID: <479087.merged.1772455058@nixpkgs.nixlore.dev>
+In-Reply-To: <479087@nixpkgs.nixlore.dev>
+References: <479087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479471
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479087
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d69af781413fd5d5d97dba9f96855f35f00f5530.
