@@ -1,17 +1,42 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
-Date: Sun, 01 Mar 2026 14:13:51 +0000
-Message-ID: <476711.c3980053092@nixpkgs.nixlore.dev>
-In-Reply-To: <476711@nixpkgs.nixlore.dev>
-References: <476711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird2: 2.17.3 -> 2.18
+Date: Mon, 02 Mar 2026 00:13:53 +0000
+Message-ID: <476724.c3981370889@nixpkgs.nixlore.dev>
+In-Reply-To: <476724@nixpkgs.nixlore.dev>
+References: <476724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476711#issuecomment-3980053092
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476724#issuecomment-3981370889
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- rebased it onto current master and resolved the conflicts in my branch, since I cannot push to this PR directly:  https://github.com/pinpox/nixpkgs/tree/rawtherapee-fix-476711
+## `nixpkgs-review` result
 
-@jcumming do you plan on continuing on this? Otherwise I'd open a new PR
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476724 --additional-package nixosTests.bird2`
+Commit: `054720310396bc08f4dbb9e005f5b89e1812ce5d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.bird2.twoNodeOSPF
+
+  :white_check_mark: 1 package built:
+
+- bird2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.bird2.twoNodeOSPF
+
+  :white_check_mark: 1 package built:
+
+- bird2
