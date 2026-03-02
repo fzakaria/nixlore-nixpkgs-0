@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hist: 2.9.2 -> 2.10.1
-Date: Mon, 02 Mar 2026 02:46:39 +0000
-Message-ID: <495183.merged.1772419599@nixpkgs.nixlore.dev>
-In-Reply-To: <495183@nixpkgs.nixlore.dev>
-References: <495183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/man-db: trigger mandb generation by multi-user.target
+Date: Mon, 02 Mar 2026 03:20:49 +0000
+Message-ID: <495430.c3981791298@nixpkgs.nixlore.dev>
+In-Reply-To: <495430@nixpkgs.nixlore.dev>
+References: <495430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495183
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495430#issuecomment-3981791298
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e89528790b60c485d0595cd1e39919935b8fac.
+I created an issue for default.targets in other modules
+- https://github.com/NixOS/nixpkgs/issues/495691
