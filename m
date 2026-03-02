@@ -1,15 +1,28 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vllm: fix rocm build
-Date: Mon, 02 Mar 2026 03:59:12 +0000
-Message-ID: <495680.c3981878613@nixpkgs.nixlore.dev>
-In-Reply-To: <495680@nixpkgs.nixlore.dev>
-References: <495680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.49.0 -> 1.50.0
+Date: Mon, 02 Mar 2026 04:06:48 +0000
+Message-ID: <495604.c3981908920@nixpkgs.nixlore.dev>
+In-Reply-To: <495604@nixpkgs.nixlore.dev>
+References: <495604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495680#issuecomment-3981878613
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495604#issuecomment-3981908920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CertainLach @daniel-fahey @happysalada mind if I add myself to the maintainer list for vllm? I'd like to get notified for PRs touching it so I can keep the ROCm support in better condition going forward.
+@iamanaws wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
