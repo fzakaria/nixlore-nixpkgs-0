@@ -1,36 +1,80 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] perlPackages.MailAuthenticationResults: 2.20230112 -> 2.20260216
-Date: Mon, 02 Mar 2026 09:01:09 +0000
-Message-ID: <495754.patch.b872ea4df711@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] perlPackages.MailBox: 3.010 -> 4.01
+Date: Mon, 02 Mar 2026 09:01:10 +0000
+Message-ID: <495754.patch.029d6c18cb0e@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/b872ea4df711c79ff3aa6d3d2d403a658b29d84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/029d6c18cb0ed41249ca3c3c7a4b1a76228092d6
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dependencies:
+perlPackages.ObjectRealizeLater: init at 4.00
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 33 ++++++++++++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a565733a5a69..f793ca1a46b4 100644
+index f793ca1a46b4..f17b8268af34 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20605,10 +20605,10 @@ with self;
+@@ -20693,11 +20693,11 @@ with self;
+   };
  
-   MailAuthenticationResults = buildPerlPackage {
-     pname = "Mail-AuthenticationResults";
--    version = "2.20230112";
-+    version = "2.20260216";
+   MailBox = buildPerlPackage {
+-    version = "3.010";
++    version = "4.01";
+     pname = "Mail-Box";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20230112.tar.gz";
--      hash = "sha256-wtFEyuAiX4vJ0PX60cPxOdJ89TT85+rHB2T79m/SI0E=";
-+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20260216.tar.gz";
-+      hash = "sha256-mlPBt8fxYOiY5stb6ZSNZBQdKBmt4teoc9DofR6D9mY=";
+-      url = "mirror://cpan/authors/id/M/MA/MARKOV/Mail-Box-3.010.tar.gz";
+-      hash = "sha256-rhlPolDFRcm5FT4/tRA8qyn3nPKs1On9dc7FMiAalWQ=";
++      url = "mirror://cpan/authors/id/M/MA/MARKOV/Mail-Box-4.01.tar.gz";
++      hash = "sha256-rWaAfdgwNxJ4x/wx89+QSMFs6dAUMNX7RBT+rgXx/g0=";
      };
-     buildInputs = [ TestException ];
+ 
+     doCheck = false;
+@@ -20705,9 +20705,15 @@ with self;
      propagatedBuildInputs = [
+       DevelGlobalDestruction
+       FileRemove
+-      Later
++      IOStringy
++      LogReport
++      MailMessage
+       MailTransport
++      ObjectRealizeLater
++      StringPrint
++      TimeDate
+     ];
++    buildInputs = [ TestPod ];
+     meta = {
+       description = "Manage a mailbox, a folder with messages";
+       license = with lib.licenses; [
+@@ -40447,4 +40453,23 @@ with self;
+       ];
+     };
+   };
++
++  ObjectRealizeLater = buildPerlPackage {
++    pname = "Object-Realize-Later";
++    version = "4.00";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MA/MARKOV/Object-Realize-Later-4.00.tar.gz";
++      hash = "sha256-xHU9WjXxR+7eCc29Xm1ifd472qq/6eVvLP9yty0Zl5s=";
++    };
++    buildInputs = [ TestPod ];
++    propagatedBuildInputs = [ LogReport ];
++    meta = {
++      description = "Delayed realization of objects";
++      homepage = "http://perl.overmeer.net/CPAN/";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++    };
++  };
+ }
