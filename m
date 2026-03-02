@@ -1,12 +1,12 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fast-cli-zig: init at 0.3.5
-Date: Mon, 02 Mar 2026 15:15:34 +0000
-Message-ID: <493300.rc2873010563@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 15:16:25 +0000
+Message-ID: <493300.rc2873014980@nixpkgs.nixlore.dev>
 In-Reply-To: <493300.rc2868107194@nixpkgs.nixlore.dev>
 References: <493300@nixpkgs.nixlore.dev> <493300.rc2868107194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2873010563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2873014980
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
 > +  # fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
 
-@SuperSandro2000  Is it the correct way to just remove that? Or do we need some mitigation that people who have fast-cli in their configuration? I figured that when they update from 25.11, it could be surprising to have a different tool installed under that same name.
+Basically, that was what I had commented on in https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2840652643
