@@ -1,15 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 23:07:15 +0000
-Message-ID: <495956.c3987518835@nixpkgs.nixlore.dev>
-In-Reply-To: <495956@nixpkgs.nixlore.dev>
-References: <495956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aws-encryption-sdk: 4.0.3 -> 4.0.4
+Date: Mon, 02 Mar 2026 23:07:41 +0000
+Message-ID: <495690.r3879248316@nixpkgs.nixlore.dev>
+In-Reply-To: <495690@nixpkgs.nixlore.dev>
+References: <495690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495956#issuecomment-3987518835
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495690#pullrequestreview-3879248316
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed, sorry about that!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
