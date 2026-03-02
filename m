@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-02-21 -> 0-unstable-2026-03-01
-Date: Mon, 02 Mar 2026 11:19:57 +0000
-Message-ID: <495728.c3983757535@nixpkgs.nixlore.dev>
-In-Reply-To: <495728@nixpkgs.nixlore.dev>
-References: <495728@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild-ng: Strips SSH_AUTH_SOCK from the environment passed to SSH
+Date: Mon, 02 Mar 2026 11:21:53 +0000
+Message-ID: <495798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495728#issuecomment-3983757535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495798
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+Hi!
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages.
+Recently, I have been observing that I have to re-enter my SSH password when running `nixos-rebuild switch --tartegt-host ...`. Did anybody else observe this problem?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+For example,
+
+```console
+$ nixos-rebuild switch --no-reexec --flake .#system-derivation-of-target-host --target-host root@target-host
+...
+Enter passphrase for key '/home/dominik/.ssh/id_ed25519':
+```
+
+But running
+
+```console
+$ ssh root@target-host
+```
+
+just like so, directly enters the root shell on the target host, as expected (i.e., the key _is_ cached).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495798
