@@ -1,48 +1,70 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegram-desktop: actually support AVIF/HEIF/JXL on Darwin
-Date: Mon, 02 Mar 2026 01:49:05 +0000
-Message-ID: <495677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-desktop: actually support AVIF/HEIF/JXL on Darwin
+Date: Mon, 02 Mar 2026 01:49:06 +0000
+Message-ID: <495677.patch.5bbeebfd807a@nixpkgs.nixlore.dev>
+In-Reply-To: <495677@nixpkgs.nixlore.dev>
+References: <495677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495677/commits/5bbeebfd807ad926a6cca53f3b5c3f95cc634d1f
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 There's no sense to supply libraries to the wrapper, they should be unwrapped build inputs so that tdesktop builds the bundled kimageformats code using those libraries
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495677
-base-commit: 5f99f468c2a3cf7747f58745d5aced6037266b4d
+ .../telegram/telegram-desktop/default.nix                 | 8 --------
+ .../telegram/telegram-desktop/unwrapped.nix               | 6 ++++++
+ 2 files changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 85597e015e99..67f074899154 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -9,9 +9,6 @@
+   qtsvg,
+   qtwayland,
+   kimageformats,
+-  libavif,
+-  libheif,
+-  libjxl,
+   wrapGAppsHook3,
+   wrapQtAppsHook,
+   geoclue2,
+@@ -41,11 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+     kimageformats
+     qtwayland
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    libavif
+-    libheif
+-    libjxl
+-  ]
+   ++ lib.optionals withWebkit [
+     glib-networking
+   ];
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index fd425efbd9f5..7c1d9eb12fd2 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -28,6 +28,9 @@
+   microsoft-gsl,
+   boost,
+   ada,
++  libavif,
++  libheif,
++  libjxl,
+   libicns,
+   apple-sdk_15,
+   nix-update-script,
+@@ -90,6 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     apple-sdk_15
+     libicns
++    libavif
++    libheif
++    libjxl
+   ];
+ 
+   dontWrapQtApps = true;
