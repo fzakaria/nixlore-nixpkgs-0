@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] various: migrate fetchPnpmDeps from fetcherVersion = 1 to fetcherVersion = 3 (part 2)
-Date: Mon, 02 Mar 2026 15:44:38 +0000
-Message-ID: <494400.merged.1772466278@nixpkgs.nixlore.dev>
-In-Reply-To: <494400@nixpkgs.nixlore.dev>
-References: <494400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: 0.6.25 -> 0.6.26-unstable-2026-03-01
+Date: Mon, 02 Mar 2026 15:59:52 +0000
+Message-ID: <494140.c3985266876@nixpkgs.nixlore.dev>
+In-Reply-To: <494140@nixpkgs.nixlore.dev>
+References: <494140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494400
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494140#issuecomment-3985266876
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad91054bc1d62856c9e58dddd4e29077a9426124.
+Was this introduced by a version bump from 0.6.24 to 0.6.25? Can we maybe instead revert to the last working version?
