@@ -1,52 +1,94 @@
-From: "anna-oake" <anna-oake@users.noreply.github.com>
+From: "Anna Oake" <anna@oa.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird: do not update child packages
-Date: Mon, 02 Mar 2026 12:52:07 +0000
-Message-ID: <495822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: do not update child packages
+Date: Mon, 02 Mar 2026 12:52:08 +0000
+Message-ID: <495822.patch.73e3e72c0fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <495822@nixpkgs.nixlore.dev>
+References: <495822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495822/commits/73e3e72c0fdc6ed42aa6ba86df4e0117e692fb81
 X-GitHub-Login: anna-oake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR attempts to suppress automatic update PRs for `netbird-management`, `netbird-relay`, `netbird-signal`, `netbird-ui` and `netbird-upload`. All these packages are derived from `netbird`, which is the only one that needs updates.
-
-#433303 was meant to do this as it seems, which didn't work because `passthru.updateScript` only tells `nixpkgs-update` _how_ to update, not if updates are needed at all.
-
-This doesn't affect derivations themselves, hence no rebuilds and empty `nixpkgs-review` result.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495822
-base-commit: d69af781413fd5d5d97dba9f96855f35f00f5530
+ pkgs/by-name/ne/netbird-management/package.nix | 2 ++
+ pkgs/by-name/ne/netbird-relay/package.nix      | 2 ++
+ pkgs/by-name/ne/netbird-signal/package.nix     | 2 ++
+ pkgs/by-name/ne/netbird-ui/package.nix         | 2 ++
+ pkgs/by-name/ne/netbird-upload/package.nix     | 2 ++
+ pkgs/by-name/ne/netbird/package.nix            | 3 ---
+ 6 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netbird-management/package.nix b/pkgs/by-name/ne/netbird-management/package.nix
+index e56743ab82fe..1131d4bc8203 100644
+--- a/pkgs/by-name/ne/netbird-management/package.nix
++++ b/pkgs/by-name/ne/netbird-management/package.nix
+@@ -1,3 +1,5 @@
++# nixpkgs-update: no auto update
++# updated via the parent 'netbird' derivation
+ { netbird }:
+ 
+ netbird.override {
+diff --git a/pkgs/by-name/ne/netbird-relay/package.nix b/pkgs/by-name/ne/netbird-relay/package.nix
+index 7eb4459c9dd1..7d46542836b6 100644
+--- a/pkgs/by-name/ne/netbird-relay/package.nix
++++ b/pkgs/by-name/ne/netbird-relay/package.nix
+@@ -1,3 +1,5 @@
++# nixpkgs-update: no auto update
++# updated via the parent 'netbird' derivation
+ { netbird }:
+ 
+ netbird.override {
+diff --git a/pkgs/by-name/ne/netbird-signal/package.nix b/pkgs/by-name/ne/netbird-signal/package.nix
+index 6e994d7cbd72..1ac7e8717391 100644
+--- a/pkgs/by-name/ne/netbird-signal/package.nix
++++ b/pkgs/by-name/ne/netbird-signal/package.nix
+@@ -1,3 +1,5 @@
++# nixpkgs-update: no auto update
++# updated via the parent 'netbird' derivation
+ { netbird }:
+ 
+ netbird.override {
+diff --git a/pkgs/by-name/ne/netbird-ui/package.nix b/pkgs/by-name/ne/netbird-ui/package.nix
+index 297e40c870d0..069acc026684 100644
+--- a/pkgs/by-name/ne/netbird-ui/package.nix
++++ b/pkgs/by-name/ne/netbird-ui/package.nix
+@@ -1,3 +1,5 @@
++# nixpkgs-update: no auto update
++# updated via the parent 'netbird' derivation
+ { netbird }:
+ 
+ netbird.override {
+diff --git a/pkgs/by-name/ne/netbird-upload/package.nix b/pkgs/by-name/ne/netbird-upload/package.nix
+index 5ca47f5a59f6..2a777b78af7b 100644
+--- a/pkgs/by-name/ne/netbird-upload/package.nix
++++ b/pkgs/by-name/ne/netbird-upload/package.nix
+@@ -1,3 +1,5 @@
++# nixpkgs-update: no auto update
++# updated via the parent 'netbird' derivation
+ { netbird }:
+ 
+ netbird.override {
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index 3b38bcc0481a..d5225dba1fce 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -19,7 +19,6 @@
+   netbird-ui,
+   netbird-upload,
+   componentName ? "client",
+-  needsUpdateScript ? componentName == "client",
+ }:
+ let
+   /*
+@@ -152,8 +151,6 @@ buildGoModule (finalAttrs: {
+         netbird-upload
+         ;
+     };
+-  }
+-  // lib.attrsets.optionalAttrs needsUpdateScript {
+     updateScript = nix-update-script { };
+   };
+ 
