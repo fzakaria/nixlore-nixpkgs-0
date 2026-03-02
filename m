@@ -1,25 +1,27 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.415 -> 0.0.420; disable auto update
-Date: Mon, 02 Mar 2026 18:39:07 +0000
-Message-ID: <495050.rc2874051402@nixpkgs.nixlore.dev>
-In-Reply-To: <495050.rc2867148377@nixpkgs.nixlore.dev>
-References: <495050@nixpkgs.nixlore.dev> <495050.rc2867148377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.41.90 -> 0.43.110
+Date: Mon, 02 Mar 2026 18:46:39 +0000
+Message-ID: <495030.rc2874081567@nixpkgs.nixlore.dev>
+In-Reply-To: <495030.rc2873962931@nixpkgs.nixlore.dev>
+References: <495030@nixpkgs.nixlore.dev> <495030.rc2873962931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495050#discussion_r2874051402
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495030#discussion_r2874081567
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
-> @@ -21,7 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
->      inherit (srcConfig) hash;
->    };
->  
-> -  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-> +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ] ++ [
-> +    makeBinaryWrapper
-> +  ];
+> diff --git a/pkgs/development/tools/infisical/update.sh b/pkgs/development/tools/infisical/update.sh
+> @@ -3,13 +3,8 @@
+> [...]
+> -RELEASE_NAME=$(curl -s https://api.github.com/repos/infisical/infisical/releases \
+> -  | jq -r 'sort_by(.created_at) | reverse |
+> -           (map
+> -             (select ((.prerelease == false) and (.draft == false) and (.name | contains("infisical-cli")))) |
+> -             first
+> -           ) | .name')
+> -VERSION=$(echo "$RELEASE_NAME" | sed -E 's/^infisical-cli\/v//')
+> +RELEASE_NAME=$(curl -s https://api.github.com/repos/Infisical/cli/releases/latest | jq -r '.tag_name')
 
-Updated the ordering and applied nixfmt style
+The `prerelease` and `.draft` filters are redundant here. According to the [GitHub Docs](https://docs.github.com/en/rest/releases/releases?apiVersion=2022-11-28#get-the-latest-release), the `/releases/latest` endpoint is defined to return only the *latest full release* — prereleases and drafts are excluded by the API itself. Keeping those filters would imply the endpoint can return them, which it cannot.
