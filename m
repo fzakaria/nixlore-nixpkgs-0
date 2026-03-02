@@ -1,50 +1,58 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seaweedfs: 4.12 -> 4.16
-Date: Mon, 02 Mar 2026 13:29:51 +0000
-Message-ID: <495833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seaweedfs: 4.12 -> 4.16
+Date: Mon, 02 Mar 2026 13:29:52 +0000
+Message-ID: <495833.patch.6e30bbb59fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <495833@nixpkgs.nixlore.dev>
+References: <495833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495833/commits/6e30bbb59fb7d1bfc4a8f86a28e5a796d482c325
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/494366
-Diff : https://github.com/seaweedfs/seaweedfs/compare/4.12...4.16
-Changelog : https://github.com/seaweedfs/seaweedfs/releases/tag/4.16
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495833
-base-commit: 846ad5c9959614e74d89873fe6835ce677326437
+ pkgs/by-name/se/seaweedfs/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
+index b080ce99fb39..6527f487b69a 100644
+--- a/pkgs/by-name/se/seaweedfs/package.nix
++++ b/pkgs/by-name/se/seaweedfs/package.nix
+@@ -11,23 +11,22 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "seaweedfs";
+-  version = "4.12";
++  version = "4.16";
+ 
+   src = fetchFromGitHub {
+     owner = "seaweedfs";
+     repo = "seaweedfs";
+     tag = finalAttrs.version;
+-    hash = "sha256-AiNtGepaNZ/1cGWp3SFQ7l4+mjpag9MNZb2IXKar9Qo=";
++    hash = "sha256-BRdI/50YxwdCdBj91w6OPgTcOb7JkshkVSD8b8bHcYA=";
+   };
+ 
+-  vendorHash = "sha256-P2wbXslmHF2dwNoXemuOscKUHrPrypRR+Ehv89tlVUM=";
++  vendorHash = "sha256-XbfKYftKfbJDkbp9DwVAs56w5lMvqdlW5cwhhivniBM=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libredirect.hook ];
+ 
+   subPackages = [ "weed" ];
+ 
+   ldflags = [
+-    "-w"
+     "-s"
+     "-X github.com/seaweedfs/seaweedfs/weed/util.COMMIT=N/A"
+   ];
+@@ -48,7 +47,7 @@ buildGoModule (finalAttrs: {
+     # Test all targets.
+     unset subPackages
+     # Remove unmaintained tests and those that require additional services.
+-    rm -rf unmaintained test/s3 test/fuse_integration test/kafka test/sftp
++    rm -rf unmaintained test/s3 test/fuse_integration test/kafka test/sftp test/tus test/volume_server
+     # TestECEncodingVolumeLocationTimingBug, TestECEncodingMasterTimingRaceCondition: weed binary not found
+     export PATH=$PATH:$NIX_BUILD_TOP/go/bin
+   ''
