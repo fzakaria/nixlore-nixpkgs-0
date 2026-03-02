@@ -1,25 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.13 -> 1.14.15
-Date: Sun, 01 Mar 2026 09:05:30 +0000
-Message-ID: <494074.rc2868683219@nixpkgs.nixlore.dev>
-In-Reply-To: <494074.patch.b5f5d0a9a126@nixpkgs.nixlore.dev>
-References: <494074@nixpkgs.nixlore.dev> <494074.patch.b5f5d0a9a126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] minimal-bootstrap: Cross-compile to any *-linux platform
+Date: Mon, 02 Mar 2026 07:04:18 +0000
+Message-ID: <494106.rc2870846828@nixpkgs.nixlore.dev>
+In-Reply-To: <494106@nixpkgs.nixlore.dev>
+References: <494106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494074#discussion_r2868683219
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494106#discussion_r2870846828
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-> @@ -77,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Extensible Virtual Display Interface";
->      homepage = "https://www.displaylink.com/";
->      license = with lib.licenses; [
+> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
 
-https://github.com/DisplayLink/evdi#licensing
+Deleting this file also needs adjustment in release.nix
 
-> Remaining files and subfolders (unless a separate LICENSE file states otherwise) are licensed under MIT license.
-
-Should we also add MIT to the list?
+https://github.com/NixOS/nixpkgs/blob/cf59864ef8aa2e178cccedbe2c178185b0365705/pkgs/top-level/release.nix#L305-L315
