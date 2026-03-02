@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport 493459 to release 25.11
-Date: Mon, 02 Mar 2026 23:39:40 +0000
-Message-ID: <496007.c3987662178@nixpkgs.nixlore.dev>
-In-Reply-To: <496007@nixpkgs.nixlore.dev>
-References: <496007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 1.1.2 -> 1.1.3
+Date: Mon, 02 Mar 2026 23:39:44 +0000
+Message-ID: <495911.merged.1772494784@nixpkgs.nixlore.dev>
+In-Reply-To: <495911@nixpkgs.nixlore.dev>
+References: <495911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496007#issuecomment-3987662178
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495911
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello reviewer. This is my first time trying to cherry-pick into release and something's not quite right. Would love help figuring it out.
+Merged into master as 93cd30f531fdf90c9004d9ac31a8c491efa40510.
