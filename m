@@ -1,23 +1,52 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3.pkgs.autodocsumm: mark as broken (conditionally)
-Date: Mon, 02 Mar 2026 10:26:15 +0000
-Message-ID: <495609.rc2871620009@nixpkgs.nixlore.dev>
-In-Reply-To: <495609.rc2871104449@nixpkgs.nixlore.dev>
-References: <495609@nixpkgs.nixlore.dev> <495609.rc2871104449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-webui: 0.8.5-> 0.8.7
+Date: Mon, 02 Mar 2026 10:32:01 +0000
+Message-ID: <495781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495609#discussion_r2871620009
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495781
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+Diff: https://github.com/open-webui/open-webui/compare/v0.8.5...v0.8.7
 
-> Rather than removing the docs, how about adding a `withDocs` and switch it to `false` until the sphinx dependency is repaired?
+Changelog: https://github.com/open-webui/open-webui/blob/v0.8.7/CHANGELOG.md
 
-I'm just not optimistic it will be fixed anytime soon. `autodocsumm` seems barely maintained, and the [`sphinx-toolbox` issue](https://github.com/sphinx-toolbox/sphinx-toolbox/issues/197) seems ignored. If this issue will be fixed, I will be notified by the upstream issues' subscription, and I will simply revert the relevant commits from this PR. If beets will make their docs build with Sphinx 9 in the near future, it will be with different sphinx plugins, which will make the revert non-trivial. I created the following beets issue to make them aware of it:
+P.S. Confirmed no changes to pyproject.toml
 
-- https://github.com/beetbox/beets/issues/6406
+## Things done
 
-Also, for reference, adding `pythonRelaxDeps = [ "sphinx" ];` to `autodocsumm` caused import errors.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495781
+base-commit: d5c4d72d2a15186c2791cd96739e28436c9adbf3
