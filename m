@@ -1,17 +1,39 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] corretto: use same build flags as openjdk & update corretto11
-Date: Mon, 02 Mar 2026 08:56:55 +0000
-Message-ID: <495733.rc2871236029@nixpkgs.nixlore.dev>
-In-Reply-To: <495733.patch.2b623d0085a5@nixpkgs.nixlore.dev>
-References: <495733@nixpkgs.nixlore.dev> <495733.patch.2b623d0085a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202603011 -> 0.1.202603021
+Date: Mon, 02 Mar 2026 08:57:44 +0000
+Message-ID: <495735.c3983025995@nixpkgs.nixlore.dev>
+In-Reply-To: <495735@nixpkgs.nixlore.dev>
+References: <495735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495733#discussion_r2871236029
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495735#issuecomment-3983025995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
+## `nixpkgs-review` result
 
-Convert the [configureFlags](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/generic.nix#L319) to `'READELF=readelf', 'AR=ar', 'STRIP=strip', 'NM=nm', ...`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495735`
+Commit: `89844c74242d97a85ec9e8b4ec8e0385d8bc5317`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- prowler
+- prowler.dist
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
