@@ -1,51 +1,46 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.30.0 -> 0.32.1
-Date: Mon, 02 Mar 2026 08:14:49 +0000
-Message-ID: <495738.c3982828049@nixpkgs.nixlore.dev>
-In-Reply-To: <495738@nixpkgs.nixlore.dev>
-References: <495738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ineffassign: 0.1.0 -> 0.2.0
+Date: Mon, 02 Mar 2026 08:18:58 +0000
+Message-ID: <495740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495738#issuecomment-3982828049
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495740
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 495738`
-Commit: [`e02e7a398b21feca4fead15168fb8f67186c1dad`](https://github.com/NixOS/nixpkgs/commit/e02e7a398b21feca4fead15168fb8f67186c1dad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e02e7a398b21feca4fead15168fb8f67186c1dad..pull/495738/head))
-Merge: [`95fa23ecdeaff432c603455462c21f7327764df8`](https://github.com/NixOS/nixpkgs/commit/95fa23ecdeaff432c603455462c21f7327764df8)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/22566978101
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
+GitHub: https://github.com/NixOS/nixpkgs/pull/495740
+base-commit: 19be933f870f9106ab80fc891911f6323b6beec3
