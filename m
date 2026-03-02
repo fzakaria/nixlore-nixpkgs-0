@@ -1,32 +1,28 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srb2kart: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 11:36:52 +0000
-Message-ID: <495803.patch.ce925c3836be@nixpkgs.nixlore.dev>
-In-Reply-To: <495803@nixpkgs.nixlore.dev>
-References: <495803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] open-webui: 0.8.5-> 0.8.7
+Date: Mon, 02 Mar 2026 11:38:50 +0000
+Message-ID: <495793.c3983846704@nixpkgs.nixlore.dev>
+In-Reply-To: <495793@nixpkgs.nixlore.dev>
+References: <495793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495803/commits/ce925c3836beafd050c0ba5fe20238e097e06706
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495793#issuecomment-3983846704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/srb2kart/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+@codgician wants to merge this PR.
 
-diff --git a/pkgs/by-name/sr/srb2kart/package.nix b/pkgs/by-name/sr/srb2kart/package.nix
-index db9a64591472..49ff69277b4d 100644
---- a/pkgs/by-name/sr/srb2kart/package.nix
-+++ b/pkgs/by-name/sr/srb2kart/package.nix
-@@ -81,8 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 ../srb2.png $out/share/pixmaps/srb2kart.png
--    install -Dm644 ../srb2.png $out/share/icons/srb2kart.png
-+    install -Dm644 ../srb2.png $out/share/icons/hicolor/256x256/apps/srb2kart.png
-     install -Dm755 bin/srb2kart $out/bin/srb2kart
- 
-     wrapProgram $out/bin/srb2kart \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
