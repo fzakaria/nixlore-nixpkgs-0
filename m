@@ -1,46 +1,58 @@
 From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] octavePackages.quaternion: 2.4.1 -> 2.4.2
-Date: Mon, 02 Mar 2026 21:57:08 +0000
-Message-ID: <495985.patch.1439e24031ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] octavePackages.windows: 1.6.5 -> 1.7.0 (Broken)
+Date: Mon, 02 Mar 2026 21:57:09 +0000
+Message-ID: <495985.patch.ef52b02565af@nixpkgs.nixlore.dev>
 In-Reply-To: <495985@nixpkgs.nixlore.dev>
 References: <495985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985/commits/1439e24031ce6f4dbda0bcb9a9d5196aac7d2998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985/commits/ef52b02565afd2d24f6adf8e160d806030eac804
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The Windows package build fine.
+However it cannot be build into an Octave env.
 ---
- .../octave-modules/quaternion/default.nix            | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ .../octave-modules/windows/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/quaternion/default.nix b/pkgs/development/octave-modules/quaternion/default.nix
-index 91e572da06d7..0fe0f7a33464 100644
---- a/pkgs/development/octave-modules/quaternion/default.nix
-+++ b/pkgs/development/octave-modules/quaternion/default.nix
-@@ -6,21 +6,13 @@
+diff --git a/pkgs/development/octave-modules/windows/default.nix b/pkgs/development/octave-modules/windows/default.nix
+index e65e281b735d..8c25872f889a 100644
+--- a/pkgs/development/octave-modules/windows/default.nix
++++ b/pkgs/development/octave-modules/windows/default.nix
+@@ -1,22 +1,28 @@
+ {
+   buildOctavePackage,
+   lib,
+-  fetchurl,
++  fetchFromGitHub,
++  nix-update-script,
+ }:
  
  buildOctavePackage rec {
-   pname = "quaternion";
--  version = "2.4.1";
-+  version = "2.4.2";
+   pname = "windows";
+-  version = "1.6.5";
++  version = "1.7.0";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-kY5mU7dJuUjprub+LTc1BH6YGdEnP9ydX0lRU0fmOYE=";
-+    sha256 = "sha256-S8tkdDlyaT8E7W0v6kkGs4qTU/G4DG5vLQvA9vjPOgc=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-j/goQc57jcfxlCsbf31Mx8oNud1vNE0D/hNfXyvVmTc=";
++  src = fetchFromGitHub {
++    owner = "gnu-octave";
++    repo = "octave-windows";
++    tag = "release-${version}";
++    sha256 = "sha256-hr94VALlAEwpqNU7imEN63M0BdPFSu5IznhWOn/mNiQ=";
    };
  
--  # Octave replaced many of the is_thing_type check function with isthing.
--  # The patch changes the occurrences of the old functions.
--  patchPhase = ''
--    sed -i s/is_numeric_type/isnumeric/g src/*.cc
--    sed -i s/is_real_type/isreal/g src/*.cc
--    sed -i s/is_bool_type/islogical/g src/*.cc
--  '';
--
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
++
    meta = {
-     homepage = "https://gnu-octave.github.io/packages/quaternion/";
+     homepage = "https://gnu-octave.github.io/packages/windows/";
      license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ KarlJoad ];
+     description = "Provides COM interface and additional functionality on Windows";
++    broken = true;
+   };
+ }
