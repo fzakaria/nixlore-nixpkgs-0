@@ -1,62 +1,145 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-annex-metadata-gui: migrate to by-name, modernize, switch to PEP517
-Date: Mon, 02 Mar 2026 14:13:19 +0000
-Message-ID: <495846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-annex-metadata-gui: migrate to by-name
+Date: Mon, 02 Mar 2026 14:13:20 +0000
+Message-ID: <495846.patch.a4382f4b412e@nixpkgs.nixlore.dev>
+In-Reply-To: <495846@nixpkgs.nixlore.dev>
+References: <495846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495846/commits/a4382f4b412e47d304adfaf2d64e0f2517c374f8
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `git-annex-metadata-gui` to modernize its Python build process and update its location in the repository. The main changes involve switching to the `python3Packages.buildPythonApplication` style, adopting the new dependency specification, and relocating the package to the by-name directory.
-
-**Packaging modernization:**
-
-* Refactored `git-annex-metadata-gui` to use `python3Packages.buildPythonApplication` with the `pyproject` format and explicit `build-system` declaration, aligning with modern Python packaging standards.
-* Updated dependency specification from `propagatedBuildInputs` to the new `dependencies` attribute, referencing dependencies via `python3Packages`.
-* Changed the source hash to the new format and updated the source reference to use `tag` instead of `rev`.
-
-**Repository structure:**
-
-* Moved the package definition from `pkgs/applications/version-management/git-annex-metadata-gui/default.nix` to `pkgs/by-name/gi/git-annex-metadata-gui/package.nix` for improved organization.
-
-**Top-level package list cleanup:**
-
-* Removed the old top-level reference to `git-annex-metadata-gui` in `all-packages.nix`, reflecting the updated packaging approach.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495846
-base-commit: 137489f271944ebb836943b64267ed1cbf3e4cbe
+ .../git-annex-metadata-gui/default.nix        | 48 -------------------
+ .../gi/git-annex-metadata-gui/package.nix     | 46 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 ---
+ 3 files changed, 46 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-annex-metadata-gui/default.nix
+ create mode 100644 pkgs/by-name/gi/git-annex-metadata-gui/package.nix
+
+diff --git a/pkgs/applications/version-management/git-annex-metadata-gui/default.nix b/pkgs/applications/version-management/git-annex-metadata-gui/default.nix
+deleted file mode 100644
+index d92ee4662222..000000000000
+--- a/pkgs/applications/version-management/git-annex-metadata-gui/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  pyqt5,
+-  qt5,
+-  git-annex-adapter,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "git-annex-metadata-gui";
+-  version = "0.2.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "alpernebbi";
+-    repo = "git-annex-metadata-gui";
+-    rev = "v${version}";
+-    sha256 = "03kch67k0q9lcs817906g864wwabkn208aiqvbiyqp1qbg99skam";
+-  };
+-
+-  prePatch = ''
+-    substituteInPlace setup.py --replace "'PyQt5', " ""
+-  '';
+-
+-  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
+-
+-  propagatedBuildInputs = [
+-    pyqt5
+-    git-annex-adapter
+-  ];
+-
+-  meta = {
+-    homepage = "https://github.com/alpernebbi/git-annex-metadata-gui";
+-    description = "Graphical interface for git-annex metadata commands";
+-    mainProgram = "git-annex-metadata-gui";
+-    maintainers = with lib.maintainers; [
+-      dotlambda
+-      matthiasbeyer
+-    ];
+-    license = lib.licenses.gpl3Plus;
+-    platforms = with lib.platforms; linux;
+-  };
+-}
+diff --git a/pkgs/by-name/gi/git-annex-metadata-gui/package.nix b/pkgs/by-name/gi/git-annex-metadata-gui/package.nix
+new file mode 100644
+index 000000000000..e5ad93ce0e2c
+--- /dev/null
++++ b/pkgs/by-name/gi/git-annex-metadata-gui/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  qt5,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "git-annex-metadata-gui";
++  version = "0.2.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "alpernebbi";
++    repo = "git-annex-metadata-gui";
++    rev = "v${version}";
++    sha256 = "03kch67k0q9lcs817906g864wwabkn208aiqvbiyqp1qbg99skam";
++  };
++
++  prePatch = ''
++    substituteInPlace setup.py --replace "'PyQt5', " ""
++  '';
++
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  propagatedBuildInputs = [
++    python3Packages.pyqt5
++    python3Packages.git-annex-adapter
++  ];
++
++  meta = {
++    homepage = "https://github.com/alpernebbi/git-annex-metadata-gui";
++    description = "Graphical interface for git-annex metadata commands";
++    mainProgram = "git-annex-metadata-gui";
++    maintainers = with lib.maintainers; [
++      dotlambda
++      matthiasbeyer
++    ];
++    license = lib.licenses.gpl3Plus;
++    platforms = with lib.platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7dd32a0c162..ec1ab7b3f31b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1123,12 +1123,6 @@ with pkgs;
+ 
+   github-cli = gh;
+ 
+-  git-annex-metadata-gui =
+-    libsForQt5.callPackage ../applications/version-management/git-annex-metadata-gui
+-      {
+-        inherit (python3Packages) buildPythonApplication pyqt5 git-annex-adapter;
+-      };
+-
+   git-annex-remote-dbx = callPackage ../applications/version-management/git-annex-remote-dbx {
+     inherit (python3Packages)
+       buildPythonApplication
