@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytensor: 2.37.0 -> 2.38.1, python3Packages.pymc: 5.27.1 -> 5.28.1
-Date: Sun, 01 Mar 2026 21:07:43 +0000
-Message-ID: <493160.merged.1772399263@nixpkgs.nixlore.dev>
-In-Reply-To: <493160@nixpkgs.nixlore.dev>
-References: <493160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild-ng: rework env handling in process.run_wrapper
+Date: Mon, 02 Mar 2026 05:37:21 +0000
+Message-ID: <493085.c3982246893@nixpkgs.nixlore.dev>
+In-Reply-To: <493085@nixpkgs.nixlore.dev>
+References: <493085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493160
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493085#issuecomment-3982246893
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c07200849902a7fd6d4c3ea0f02c2d9629bc1bd3.
+> Let me try to force `/bin/sh`, it is guarantee to exist and should avoid those issues. I don't want to make the code work in multiple shell environments, ir is already complicated as it is.
+
+Wondering if the fix has been implemented? nixos-rebuild-ng fails with the same error for me because I use fish as the default shell.
