@@ -1,78 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beszel: move to finalAttrs
-Date: Mon, 02 Mar 2026 13:00:50 +0000
-Message-ID: <495826.patch.2a625b2b8ad6@nixpkgs.nixlore.dev>
-In-Reply-To: <495826@nixpkgs.nixlore.dev>
-References: <495826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] postgresqlPackages.pgvector: 0.8.1 -> 0.8.2
+Date: Mon, 02 Mar 2026 13:01:37 +0000
+Message-ID: <495827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495826/commits/2a625b2b8ad686cd818d7b2fa63274021fd52d23
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beszel/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #494613.
 
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index 018dc284d5b4..a14c962232d8 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -6,19 +6,19 @@
-   buildNpmPackage,
-   nixosTests,
- }:
--buildGo126Module rec {
-+buildGo126Module (finalAttrs: {
-   pname = "beszel";
-   version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "henrygd";
-     repo = "beszel";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Ugxy23bLrKIDclrYRFJc6Nq4Ak2S3OLeyMaxuRkS/tY=";
-   };
- 
-   webui = buildNpmPackage {
--    inherit
-+    inherit (finalAttrs)
-       pname
-       version
-       src
-@@ -46,7 +46,7 @@ buildGo126Module rec {
-       runHook postInstall
-     '';
- 
--    sourceRoot = "${src.name}/internal/site";
-+    sourceRoot = "${finalAttrs.src.name}/internal/site";
- 
-     npmDepsHash = "sha256-509/n5OH4z6LZH+jlmDLl2DlqKrD7M5ajtalmF/4n1o=";
-   };
-@@ -55,7 +55,7 @@ buildGo126Module rec {
- 
-   preBuild = ''
-     mkdir -p internal/site/dist
--    cp -r ${webui}/* internal/site/dist
-+    cp -r ${finalAttrs.webui}/* internal/site/dist
-   '';
- 
-   postInstall = ''
-@@ -75,7 +75,7 @@ buildGo126Module rec {
- 
-   meta = {
-     homepage = "https://github.com/henrygd/beszel";
--    changelog = "https://github.com/henrygd/beszel/releases/tag/v${version}";
-+    changelog = "https://github.com/henrygd/beszel/releases/tag/v${finalAttrs.version}";
-     description = "Lightweight server monitoring hub with historical data, docker stats, and alerts";
-     maintainers = with lib.maintainers; [
-       bot-wxt1221
-@@ -84,4 +84,4 @@ buildGo126Module rec {
-     ];
-     license = lib.licenses.mit;
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495827
+base-commit: 70c06bdcd8779a184b89be1e4ac20e4321cf89cc
