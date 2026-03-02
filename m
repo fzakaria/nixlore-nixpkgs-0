@@ -1,48 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.earlybird:_1?= =?utf-8?q?.3.4_=E2=86=92_1.3.5?=
-Date: Mon, 02 Mar 2026 13:28:52 +0000
-Message-ID: <495832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.earlybird:_1.3.4_=E2=86=92_1.3.5?=
+Date: Mon, 02 Mar 2026 13:28:53 +0000
+Message-ID: <495832.patch.6d7eb01b5587@nixpkgs.nixlore.dev>
+In-Reply-To: <495832@nixpkgs.nixlore.dev>
+References: <495832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495832/commits/6d7eb01b55870f0bd47e3ef4c3e9a64a32d9b04b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit f8fa92dbc19e66d364827f39c3a76d5475f95a77)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495832
-base-commit: a2ed907083e6bdd68fc91e0fea8cc8a80118ad67
+ pkgs/development/ocaml-modules/earlybird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/earlybird/default.nix b/pkgs/development/ocaml-modules/earlybird/default.nix
+index 1f8aad31337b..8be2694561da 100644
+--- a/pkgs/development/ocaml-modules/earlybird/default.nix
++++ b/pkgs/development/ocaml-modules/earlybird/default.nix
+@@ -20,7 +20,7 @@
+ 
+ buildDunePackage rec {
+   pname = "earlybird";
+-  version = "1.3.4";
++  version = "1.3.5";
+ 
+   minimalOCamlVersion = "4.12";
+ 
+@@ -28,7 +28,7 @@ buildDunePackage rec {
+     owner = "hackwaly";
+     repo = "ocamlearlybird";
+     tag = version;
+-    hash = "sha256-uwx8N4GDs7NT2fEmNlvdBe2cIZGVPQpoaiiKROFa+kk=";
++    hash = "sha256-QDRtuphOb02L75JyCF9K1NqvIdtWlfefeLG3HmJVHW4=";
+   };
+ 
+   nativeBuildInputs = [ menhir ];
