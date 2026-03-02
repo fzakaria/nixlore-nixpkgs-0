@@ -1,15 +1,50 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapQtAppsHook: Discussion: Qt apps crash in gnome-session when file open dialog is requested, fix wrapQtAppsHook instead of all packages?
-Date: Mon, 02 Mar 2026 08:46:06 +0000
-Message-ID: <495741.c3982974641@nixpkgs.nixlore.dev>
-In-Reply-To: <495741@nixpkgs.nixlore.dev>
-References: <495741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.tencentcloud-sdk-python: 3.1.49 -> 3.1.50
+Date: Mon, 02 Mar 2026 08:47:54 +0000
+Message-ID: <495750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495741#issuecomment-3982974641
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to see some kind of fix like this, hopefully there is a satisfactory way to implement it. I'd be happy to help with cleanup of excess hooks after the fact as well.
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.49...3.1.50
+
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.50/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495750
+base-commit: 14fc170c3962a2b5ca31b5c6fad98dff6f1e9548
