@@ -1,27 +1,51 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Mon, 02 Mar 2026 20:00:55 +0000
-Message-ID: <495637.rc2874411242@nixpkgs.nixlore.dev>
-In-Reply-To: <495637.rc2874395243@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev> <495637.rc2874395243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2025.10.186.0 -> 2026.1.150.0
+Date: Mon, 02 Mar 2026 20:04:15 +0000
+Message-ID: <495831.c3986624961@nixpkgs.nixlore.dev>
+In-Reply-To: <495831@nixpkgs.nixlore.dev>
+References: <495831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#discussion_r2874411242
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495831#issuecomment-3986624961
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devpi-server/package.nix b/pkgs/by-name/de/devpi-server/package.nix
-> @@ -1,4 +1,27 @@
-> -{ python3Packages }:
-> +{
-> +  lib,
-> +  python3,
-> +  runCommand,
-> +  # configurable options
-> +  extraPackages ? (ps: [ ]),
+## `nixpkgs-review` result
 
-:question: I don't follow. This is a default value `ps: with ps; []` is the same as `ps: []`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It's python, so it need to have a mechanism to pass a different `python???Packages` and the option has a function there, too. See `programs.xonsh`, it seems to be an idiom for python services with optional features/dependencies.
+Command: `nixpkgs-review pr 495831`
+Commit: [`c7194da13f1c4c3bf77f6b72cc015e43d7e019ed`](https://github.com/NixOS/nixpkgs/commit/c7194da13f1c4c3bf77f6b72cc015e43d7e019ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7194da13f1c4c3bf77f6b72cc015e43d7e019ed..pull/495831/head))
+Merge: [`cbf6943c0c0f37291cf27011f22b575663f4366f`](https://github.com/NixOS/nixpkgs/commit/cbf6943c0c0f37291cf27011f22b575663f4366f)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/22593197369
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp
