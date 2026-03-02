@@ -1,27 +1,27 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
-Date: Mon, 02 Mar 2026 16:55:34 +0000
-Message-ID: <495434.rc2873538441@nixpkgs.nixlore.dev>
-In-Reply-To: <495434.rc2871902252@nixpkgs.nixlore.dev>
-References: <495434@nixpkgs.nixlore.dev> <495434.rc2871902252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-user-chroot: init
+Date: Mon, 02 Mar 2026 16:56:35 +0000
+Message-ID: <495286.rc2873543098@nixpkgs.nixlore.dev>
+In-Reply-To: <495286.rc2867835577@nixpkgs.nixlore.dev>
+References: <495286@nixpkgs.nixlore.dev> <495286.rc2867835577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#discussion_r2873538441
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495286#discussion_r2873543098
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia-qs/package.nix b/pkgs/by-name/no/noctalia-qs/package.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/by-name/ni/nix-user-chroot/package.nix b/pkgs/by-name/ni/nix-user-chroot/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  dontStrip = false;
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/noctalia-dev/noctalia-qs";
-> +    description = "Flexbile QtQuick based desktop shell toolkit";
-> +    license = licenses.lgpl3Only;
-> +    platforms = platforms.linux;
-> +    mainProgram = "noctalia-qs";
+> +  meta = {
+> +    description = "<TODO add desc>";
+> +    homepage = "https://github.com";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      artturin
+> +      tomberek
 
-I've changed it to "quickshell" to match the quickshell package
+That's fine. Yes.
