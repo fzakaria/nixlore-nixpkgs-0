@@ -1,36 +1,45 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] perlPackages.LogAny: 1.717 -> 1.718
-Date: Mon, 02 Mar 2026 09:00:57 +0000
-Message-ID: <495754.patch.564df08171c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] perlPackages.LogContextual: 0.008001 -> 0.009001
+Date: Mon, 02 Mar 2026 09:00:58 +0000
+Message-ID: <495754.patch.f442ef7453f1@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/564df08171c01326ca277e8b4947fa9774dd2438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/f442ef7453f18e47b00454fd305436a568b8e8e1
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dda902b95483..454c552a333e 100644
+index 454c552a333e..ac9f3b0e7593 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19885,10 +19885,10 @@ with self;
+@@ -19946,15 +19946,17 @@ with self;
  
-   LogAny = buildPerlPackage {
-     pname = "Log-Any";
--    version = "1.717";
-+    version = "1.718";
+   LogContextual = buildPerlPackage {
+     pname = "Log-Contextual";
+-    version = "0.008001";
++    version = "0.009001";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PR/PREACTION/Log-Any-1.717.tar.gz";
--      hash = "sha256-VmSdoPOQAjDJ49KSUssKdIBvst3r0igFrNc2iVmmW8o=";
-+      url = "mirror://cpan/authors/id/P/PR/PREACTION/Log-Any-1.718.tar.gz";
-+      hash = "sha256-tlt90PfSngX0mou6atQQg9lkftfCtg2LARWwbnlu4Zo=";
+-      url = "mirror://cpan/authors/id/F/FR/FREW/Log-Contextual-0.008001.tar.gz";
+-      hash = "sha256-uTy8+7h5bVHINuOwAkPNpWMICMFSwU7uXyDKCclFGZM=";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Log-Contextual-0.009001.tar.gz";
++      hash = "sha256-51aHKEv+A7Dka/ncUwbmXu1oBwjsg+SgD+KWCLj9zJE=";
      };
-     # Syslog test fails.
-     preCheck = "rm t/syslog.t";
+-    buildInputs = [ TestFatal ];
++    buildInputs = [
++      TestFatal
++      TestNeeds
++    ];
+     propagatedBuildInputs = [
+       DataDumperConcise
+-      ExporterDeclare
+       Moo
+     ];
+     meta = {
