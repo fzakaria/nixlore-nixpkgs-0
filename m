@@ -1,34 +1,48 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild-ng: Strips SSH_AUTH_SOCK from the environment passed to SSH
-Date: Mon, 02 Mar 2026 11:21:53 +0000
-Message-ID: <495798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.223.0 -> 3.224.0
+Date: Mon, 02 Mar 2026 11:24:23 +0000
+Message-ID: <495799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495798
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495799
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
+https://github.com/pulumi/pulumi/releases/tag/v3.224.0
 
-Recently, I have been observing that I have to re-enter my SSH password when running `nixos-rebuild switch --tartegt-host ...`. Did anybody else observe this problem?
+## Things done
 
-For example,
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```console
-$ nixos-rebuild switch --no-reexec --flake .#system-derivation-of-target-host --target-host root@target-host
-...
-Enter passphrase for key '/home/dominik/.ssh/id_ed25519':
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-But running
-
-```console
-$ ssh root@target-host
-```
-
-just like so, directly enters the root shell on the target host, as expected (i.e., the key _is_ cached).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/495798
+GitHub: https://github.com/NixOS/nixpkgs/pull/495799
+base-commit: dc7513872406b53d2ff417a003895d6daffdff2f
