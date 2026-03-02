@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "richiejp" <richiejp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Czkawka: Included program Krokiet fails to start.
-Date: Mon, 02 Mar 2026 14:34:54 +0000
-Message-ID: <474963.closed.1772462094@nixpkgs.nixlore.dev>
-In-Reply-To: <474963@nixpkgs.nixlore.dev>
-References: <474963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
+Date: Mon, 02 Mar 2026 17:11:46 +0000
+Message-ID: <475019.c3985701021@nixpkgs.nixlore.dev>
+In-Reply-To: <475019@nixpkgs.nixlore.dev>
+References: <475019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474963
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#issuecomment-3985701021
+X-GitHub-Login: richiejp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Please rebase
+
+@SuperSandro2000 Done, thanks!
