@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] perlPackages.MooseXTypesURI: 0.09 -> 0.10
-Date: Mon, 02 Mar 2026 09:01:58 +0000
-Message-ID: <495754.patch.e9957f722505@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] perlPackages.Mouse: 2.5.11 -> 2.6.1
+Date: Mon, 02 Mar 2026 09:01:59 +0000
+Message-ID: <495754.patch.4c384f1bc9cb@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/e9957f7225059efdbe7e9baa6b46754985f04654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/4c384f1bc9cb94218fb8b04ae8556826a507214a
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dbf5139e3d08..f05984d975c3 100644
+index f05984d975c3..de2869c73298 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -25001,13 +25001,14 @@ with self;
+@@ -25099,12 +25099,13 @@ with self;
  
-   MooseXTypesURI = buildPerlModule {
-     pname = "MooseX-Types-URI";
--    version = "0.09";
-+    version = "0.10";
+   Mouse = buildPerlModule {
+     pname = "Mouse";
+-    version = "2.5.11";
++    version = "2.6.1";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Types-URI-0.09.tar.gz";
--      hash = "sha256-Jxd1Ta25EIbhHSH+oGy6qaEuYBtB0VRDFQ7dfZUI7+g=";
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Types-URI-0.10.tar.gz";
-+      hash = "sha256-Mwqx0TTu+FQq4raFLwEx61PX2QOgL5B0DMANyY7uCMw=";
+-      url = "mirror://cpan/authors/id/S/SK/SKAJI/Mouse-v2.5.11.tar.gz";
+-      hash = "sha256-4qDQkwGQwhpES5YHk6ouNp7yih3QuPNIKXlfhqGRWVY=";
++      url = "mirror://cpan/authors/id/S/SK/SKAJI/Mouse-v2.6.1.tar.gz";
++      hash = "sha256-qs+6G/xvn4nY7LJtq4aU8lav5E62dQaDGHWWmLtH4po=";
      };
      buildInputs = [
-       ModuleBuildTiny
-+      Moose
-       TestNeeds
-       TestWithoutModule
-     ];
++      ModuleBuild
+       ModuleBuildXSUtil
+       TestException
+       TestFatal
