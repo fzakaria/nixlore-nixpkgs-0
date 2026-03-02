@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 660 -> 661
-Date: Mon, 02 Mar 2026 08:14:28 +0000
-Message-ID: <495739.patch.a3e2f176a3db@nixpkgs.nixlore.dev>
-In-Reply-To: <495739@nixpkgs.nixlore.dev>
-References: <495739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.30.0 -> 0.32.1
+Date: Mon, 02 Mar 2026 08:14:49 +0000
+Message-ID: <495738.c3982828049@nixpkgs.nixlore.dev>
+In-Reply-To: <495738@nixpkgs.nixlore.dev>
+References: <495738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495739/commits/a3e2f176a3db8f3dd9a81a3be8896529ec95a681
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495738#issuecomment-3982828049
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydrus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-index 1b97b23d419b..adc84d216ddb 100644
---- a/pkgs/by-name/hy/hydrus/package.nix
-+++ b/pkgs/by-name/hy/hydrus/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "hydrus";
--  version = "660";
-+  version = "661";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nIXzSwdf/9Pd2mQoFYzttYvmUOFhytYQSEmIkFdaKTY=";
-+    hash = "sha256-H7dL8hbWWEVZUs9tlisoDVJc60bxX4k/AURm5SIEhWI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495738`
+Commit: [`e02e7a398b21feca4fead15168fb8f67186c1dad`](https://github.com/NixOS/nixpkgs/commit/e02e7a398b21feca4fead15168fb8f67186c1dad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e02e7a398b21feca4fead15168fb8f67186c1dad..pull/495738/head))
+Merge: [`95fa23ecdeaff432c603455462c21f7327764df8`](https://github.com/NixOS/nixpkgs/commit/95fa23ecdeaff432c603455462c21f7327764df8)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/22566978101
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
