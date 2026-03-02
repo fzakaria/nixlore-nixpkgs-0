@@ -1,31 +1,28 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keymapp: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 20:18:21 +0000
-Message-ID: <495938.patch.420d661048d7@nixpkgs.nixlore.dev>
-In-Reply-To: <495938@nixpkgs.nixlore.dev>
-References: <495938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2025.10.186.0 -> 2026.1.150.0
+Date: Mon, 02 Mar 2026 20:18:34 +0000
+Message-ID: <495831.c3986698269@nixpkgs.nixlore.dev>
+In-Reply-To: <495831@nixpkgs.nixlore.dev>
+References: <495831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495938/commits/420d661048d786606354ea444a12e6cfcde4856b
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495831#issuecomment-3986698269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keymapp/linux.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@ap-1 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ke/keymapp/linux.nix b/pkgs/by-name/ke/keymapp/linux.nix
-index 4f8f00cb8894..2bbc75904008 100644
---- a/pkgs/by-name/ke/keymapp/linux.nix
-+++ b/pkgs/by-name/ke/keymapp/linux.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
-     runHook preInstall
- 
-     install -m755 -D keymapp "$out/bin/keymapp"
--    install -Dm644 icon.png "$out/share/pixmaps/keymapp.png"
-+    install -Dm644 icon.png "$out/share/icons/keymapp.png"
- 
-     runHook postInstall
-   '';
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ap-1 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
