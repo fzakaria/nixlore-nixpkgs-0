@@ -1,53 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsvlite: 14.0.0 -> 16.1.0
-Date: Mon, 02 Mar 2026 20:13:16 +0000
-Message-ID: <495936.patch.86feecd04cff@nixpkgs.nixlore.dev>
-In-Reply-To: <495936@nixpkgs.nixlore.dev>
-References: <495936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
+Date: Mon, 02 Mar 2026 20:14:15 +0000
+Message-ID: <495937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495936/commits/86feecd04cff1bba7ff065759996c94d4ee9e6a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477783.
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 63b53894e3ba..02ca49e34997 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -15,7 +15,7 @@
-   withUi ? true,
-   buildFeatures ?
-     # enable all features except self_update by default
--    # https://github.com/dathere/qsv/blob/14.0.0/Cargo.toml#L370
-+    # https://github.com/dathere/qsv/blob/16.1.0/Cargo.toml#L370
-     [
-       "apply"
-       "feature_capable"
-@@ -33,7 +33,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "14.0.0";
-+  version = "16.1.0";
- 
-   inherit buildFeatures;
- 
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-Y/rCNG74R9EZMp+vLdGr+62HRM5Y4LpXq2C9S7gZ3fM=";
-+    hash = "sha256-7v4I5UufODXgEBeM5+s6zBBPRlrihHrfCYOPjrny53I=";
-   };
- 
--  cargoHash = "sha256-5Q3Eim6Yk0a+0Pq0JHHQw/X9Zl4TNml2OjoCRwjd5Lw=";
-+  cargoHash = "sha256-wD5LjdHhCVltHYWij+/b8j9ER4OnwecVlc/2nGjvClE=";
- 
-   buildInputs = [
-     file
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495937
+base-commit: f4651d6a71e5cd3298e96da25c2a3eaf090c5090
