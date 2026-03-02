@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyadjoint-ad: add missing dependency sympy
-Date: Mon, 02 Mar 2026 22:24:39 +0000
-Message-ID: <495572.merged.1772490279@nixpkgs.nixlore.dev>
-In-Reply-To: <495572@nixpkgs.nixlore.dev>
-References: <495572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
+Date: Mon, 02 Mar 2026 22:26:01 +0000
+Message-ID: <495637.c3987293129@nixpkgs.nixlore.dev>
+In-Reply-To: <495637@nixpkgs.nixlore.dev>
+References: <495637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495572
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-3987293129
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0c339b1297966464b80e6b45f7c91a5cf759fc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495637`
+Commit: `5920b1d63e7e0edaf96c9544ad45e76bed8980f5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- python313Packages.devpi-web
+- python313Packages.devpi-web.dist
+- python314Packages.devpi-web
+- python314Packages.devpi-web.dist
