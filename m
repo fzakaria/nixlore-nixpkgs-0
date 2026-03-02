@@ -1,43 +1,51 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] libre-franklin: add doc output
-Date: Mon, 02 Mar 2026 05:54:36 +0000
-Message-ID: <495715.patch.6766871eaa52@nixpkgs.nixlore.dev>
-In-Reply-To: <495715@nixpkgs.nixlore.dev>
-References: <495715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nom fonts: use installFonts hook
+Date: Mon, 02 Mar 2026 05:54:54 +0000
+Message-ID: <495716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715/commits/6766871eaa521158ca05a46e2fbf01ac34e0eca3
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495716
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libre-franklin/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+- **nomnatong: adopt**
+- **nomnatong: use installFonts hook**
+  - tracking: #495640
+- **hannom: use installFonts hook**
 
-diff --git a/pkgs/by-name/li/libre-franklin/package.nix b/pkgs/by-name/li/libre-franklin/package.nix
-index f7994fa6ff9b..48820b374746 100644
---- a/pkgs/by-name/li/libre-franklin/package.nix
-+++ b/pkgs/by-name/li/libre-franklin/package.nix
-@@ -16,6 +16,11 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-GR1KHiQ1lTOmU8eAPR2pxUlMpWiW2EDMG78VDjELxDU=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
-+
-   nativeBuildInputs = [ installFonts ];
- 
-   # Same fonts as fonts/OTF, so install only the OTF versions
-@@ -26,7 +31,7 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -m444 -Dt $out/share/doc/${pname}-${version} README.md FONTLOG.txt
-+    install -m444 -Dt $doc/share/doc/${pname}-${version} README.md FONTLOG.txt
- 
-     runHook postInstall
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495716
+base-commit: 704e1a5c16d80bd366117049b7ad00730341fd54
