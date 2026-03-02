@@ -1,93 +1,102 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.django-modelsearch: 1.1.1 -> 1.2.0
-Date: Mon, 02 Mar 2026 13:59:25 +0000
-Message-ID: <495843.patch.524c88a1e156@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.wagtail: 7.2.2 -> 7.3
+Date: Mon, 02 Mar 2026 13:59:26 +0000
+Message-ID: <495843.patch.99cc294595b0@nixpkgs.nixlore.dev>
 In-Reply-To: <495843@nixpkgs.nixlore.dev>
 References: <495843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495843/commits/524c88a1e1566b587da3077f4318117af5fa7369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495843/commits/99cc294595b04ff43f6308c987f739d3af95dfa3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wagtail/django-modelsearch/releases/tag/v1.2.0
+https://github.com/wagtail/wagtail/blob/v7.3/CHANGELOG.txt
 
-Move to finalAttrs, enable the test suite.
+Migrates to finalAttrs, builds the npm bits.
 ---
- .../django-modelsearch/default.nix            | 36 ++++++++++++-------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ .../python-modules/wagtail/default.nix        | 47 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-modelsearch/default.nix b/pkgs/development/python-modules/django-modelsearch/default.nix
-index 73fd60e8d7be..142199c417d3 100644
---- a/pkgs/development/python-modules/django-modelsearch/default.nix
-+++ b/pkgs/development/python-modules/django-modelsearch/default.nix
-@@ -11,21 +11,24 @@
-   django-tasks,
+diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
+index 9093204a71f3..d8ff1eb6e4c6 100644
+--- a/pkgs/development/python-modules/wagtail/default.nix
++++ b/pkgs/development/python-modules/wagtail/default.nix
+@@ -1,7 +1,12 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++
++  # frontend
++  fetchNpmDeps,
++  nodejs,
++  npmHooks,
  
-   # tests
--  pytest-django,
--  pytestCheckHook,
-   django-modelcluster,
-+  django-taggit,
-+  dj-database-url,
-+  psycopg,
-+  pytestCheckHook,
-+  pytest-django,
+   # build-system
+   setuptools,
+@@ -30,24 +35,42 @@
+   callPackage,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "modelsearch";
--  version = "1.1.1";
-+  version = "1.2.0";
+   pname = "wagtail";
+-  version = "7.2.2";
++  version = "7.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "wagtail";
-     repo = "django-modelsearch";
--    tag = "v${version}";
--    hash = "sha256-tjwVepI9mdrMbTtxfe6yNUrSHWKndGxv2lJ8AfyNcr0=";
+-  # The GitHub source requires some assets to be compiled, which in turn
+-  # requires fixing the upstream package lock. We need to use the PyPI release
+-  # until https://github.com/wagtail/wagtail/pull/13136 gets merged.
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-v2rao6zZDZ7nc0dW3XAxsJAe7bgKSqTlGIqx5IHOML4=";
++  src = fetchFromGitHub {
++    owner = "wagtail";
++    repo = "wagtail";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zmurjjiJO6A/9XuGsGQcBWRX4NW9xVCFkCVRUk0Ziro=";
++    hash = "sha256-o/4jn32ffR3BPVNwtFKJ6PowXYi7SpjBqghdeZIl5tM=";
    };
  
-   build-system = [
-@@ -34,21 +37,30 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     django
--    django-modelcluster
-     django-tasks
-   ];
- 
-   pythonImportsCheck = [ "modelsearch" ];
- 
--  # django.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured.
--  # You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
--  doCheck = false;
-+  nativeCheckInputs = [
-+    dj-database-url
-+    psycopg
-+    django-modelcluster
-+    django-taggit
-+    pytest-django
-+    pytestCheckHook
++  nativeBuildInputs = [
++    npmHooks.npmConfigHook
++    nodejs
 +  ];
 +
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=modelsearch.test.settings
-+    export SEARCH_BACKEND=db
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-Uc16K1RZUCnr4qRe2u4yB44F+zYFBxMpEQCz5992RMA=";
++  };
++
++  preBuild = ''
++    # upstream only provides a hook for sdists, not wheels
++    # https://github.com/wagtail/wagtail/blob/v7.3/setup.py#L22
++    npm run build
 +  '';
++
+   build-system = [
+     setuptools
+   ];
  
-   meta = {
-     description = "Index Django Models with Elasticsearch or OpenSearch and query them with the ORM";
-     homepage = "https://github.com/wagtail/django-modelsearch";
--    changelog = "https://github.com/wagtail/django-modelsearch/releases/tag/${src.tag}";
-+    changelog = "https://github.com/wagtail/django-modelsearch/releases/tag/${finalAttrs.src.tag}";
+-  pythonRelaxDeps = [ "django-tasks" ];
++  pythonRelaxDeps = [
++    "django-tasks"
++    "modelsearch"
++  ];
+ 
+   dependencies = [
+     anyascii
+@@ -83,8 +106,8 @@ buildPythonPackage rec {
+     description = "Django content management system focused on flexibility and user experience";
+     mainProgram = "wagtail";
+     homepage = "https://github.com/wagtail/wagtail";
+-    changelog = "https://github.com/wagtail/wagtail/blob/v${version}/CHANGELOG.txt";
++    changelog = "https://github.com/wagtail/wagtail/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
      license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
+     maintainers = with lib.maintainers; [ sephi ];
    };
 -}
 +})
