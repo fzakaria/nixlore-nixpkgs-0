@@ -1,52 +1,108 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/installFonts: init hook docs in manual
-Date: Mon, 02 Mar 2026 00:31:27 +0000
-Message-ID: <495663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/installFonts: init hook docs in manual
+Date: Mon, 02 Mar 2026 00:31:28 +0000
+Message-ID: <495663.patch.cc5058278b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <495663@nixpkgs.nixlore.dev>
+References: <495663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495663/commits/cc5058278b7f962e6bd79e0584cababdb95b0780
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have docs now \\o/ I hope they don't completely suck, there's not a whole lot to it but I've never written docs for nixpkgs before.
-
-They aren't that detailed rn, partly bc we don't have a great example for `postInstall` use of `installFont`, which seems like it would be the most illustrative.
-
-(there is https://github.com/NixOS/nixpkgs/pull/475296 which has an svg format but it is in limbo rn)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495663
-base-commit: 257192bbd6f9d22f02f65d6693fe8212cc5c3941
+ doc/hooks/index.md                |  1 +
+ doc/hooks/installFonts.section.md | 24 ++++++++++++++++++++++++
+ doc/redirects.json                | 21 +++++++++++++++------
+ 3 files changed, 40 insertions(+), 6 deletions(-)
+ create mode 100644 doc/hooks/installFonts.section.md
+
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index 8338c4629fd0..bac8306ff10e 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -20,6 +20,7 @@ ghc.section.md
+ gnome.section.md
+ haredo.section.md
+ installShellFiles.section.md
++installFonts.section.md
+ julec.section.md
+ just.section.md
+ libglycin.section.md
+diff --git a/doc/hooks/installFonts.section.md b/doc/hooks/installFonts.section.md
+new file mode 100644
+index 000000000000..6c1c2c139313
+--- /dev/null
++++ b/doc/hooks/installFonts.section.md
+@@ -0,0 +1,24 @@
++# `installFonts` {#installfonts}
++
++This hook installs common font formats to the proper location. In its default state, the hook automatically handles ttf, ttc, otf, bdf, and psf. Given a `webfont` output, woff and woff2 formats will be installed under this output.
++
++The automatic behavior of the hook can be disabled by setting the `dontInstallFonts` variable to true.
++
++Additionally, it exposes the `installFont` function that can be used from your `postInstall`
++hook, to install additional formats:
++
++## `installFont` {#installfonts-installfont}
++
++The `installFont` function takes two arguments, a file extension to move (*without* a preceding dot), and the install location.
++
++### Example Usage {#installfonts-installfont-exampleusage}
++
++```nix
++{
++  nativeBuildInputs = [ installFonts ];
++
++  postInstall = ''
++    installFont svg $out/share/fonts/svg
++  '';
++}
++```
+diff --git a/doc/redirects.json b/doc/redirects.json
+index f12f7ed29da9..9e22def037df 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -134,18 +134,21 @@
+   "inkscape-plugins": [
+     "index.html#inkscape-plugins"
+   ],
++  "installfonts": [
++    "index.html#installfonts"
++  ],
++  "installfonts-installfont": [
++    "index.html#installfonts-installfont"
++  ],
++  "installfonts-installfont-exampleusage": [
++    "index.html#installfonts-installfont-exampleusage"
++  ],
+   "javascript-buildNpmPackage-npmFlags": [
+     "index.html#javascript-buildNpmPackage-npmFlags"
+   ],
+   "javascript-buildNpmPackage-npmWorkspace": [
+     "index.html#javascript-buildNpmPackage-npmWorkspace"
+   ],
+-  "libcxxhardeningextensive": [
+-    "index.html#libcxxhardeningextensive"
+-  ],
+-  "libcxxhardeningfast": [
+-    "index.html#libcxxhardeningfast"
+-  ],
+   "julec-hook": [
+     "index.html#julec-hook"
+   ],
+@@ -182,6 +185,12 @@
+   "julec-hook-variables": [
+     "index.html#julec-hook-variables"
+   ],
++  "libcxxhardeningextensive": [
++    "index.html#libcxxhardeningextensive"
++  ],
++  "libcxxhardeningfast": [
++    "index.html#libcxxhardeningfast"
++  ],
+   "major-ghc-deprecation": [
+     "index.html#major-ghc-deprecation"
+   ],
