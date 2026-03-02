@@ -1,143 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] postgresqlPackages.pgvector: 0.8.1 -> 0.8.2
-Date: Mon, 02 Mar 2026 19:34:17 +0000
-Message-ID: <495827.c3986445547@nixpkgs.nixlore.dev>
-In-Reply-To: <495827@nixpkgs.nixlore.dev>
-References: <495827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtscrcpy: move icon to spec-compliant location, finalAttrs
+Date: Mon, 02 Mar 2026 19:35:53 +0000
+Message-ID: <495926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495827#issuecomment-3986445547
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495926
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Part of #428824
+801x801 -> 512x512
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 495827`
-Commit: `8c91e1712dccae4eecf72045d3985f198fc4b4e3`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 117 packages built:
-
-- discourse
-- discourseAllPlugins
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- postgresql14Packages.pgvector
-- postgresql15Packages.pgvector
-- postgresql16Packages.pgvector
-- postgresqlPackages.pgvector (postgresql17Packages.pgvector)
-- postgresql18Packages.pgvector
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.langchain
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-classic
-- python312Packages.langchain-classic.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-deepseek
-- python312Packages.langchain-deepseek.dist
-- python312Packages.langchain-experimental
-- python312Packages.langchain-experimental.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-mongodb
-- python312Packages.langgraph-checkpoint-mongodb.dist
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
-- python312Packages.langgraph-prebuilt
-- python312Packages.langgraph-prebuilt.dist
-- python312Packages.langgraph-runtime-inmem
-- python312Packages.langgraph-runtime-inmem.dist
-- python312Packages.langgraph-store-mongodb
-- python312Packages.langgraph-store-mongodb.dist
-- python312Packages.langgraph.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.pgvector
-- python312Packages.pgvector.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.pgvector
-- python313Packages.pgvector.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/495926
+base-commit: 4215e62dc2cd3bc705b0a423b9719ff6be378a43
