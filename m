@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] postgresqlPackages.pgvector: 0.8.1 -> 0.8.2
-Date: Mon, 02 Mar 2026 13:01:37 +0000
-Message-ID: <495827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pgvector: 0.8.1 -> 0.8.2
+Date: Mon, 02 Mar 2026 13:01:38 +0000
+Message-ID: <495827.patch.8c91e1712dcc@nixpkgs.nixlore.dev>
+In-Reply-To: <495827@nixpkgs.nixlore.dev>
+References: <495827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495827/commits/8c91e1712dccae4eecf72045d3985f198fc4b4e3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #494613.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0f9917cf36837f1eab1de0d0a8c4de32a1cc3f4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495827
-base-commit: 70c06bdcd8779a184b89be1e4ac20e4321cf89cc
+ pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+index 6483292d223e..d1bd5ec9e544 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+@@ -7,13 +7,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pgvector";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pgvector";
+     repo = "pgvector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4EqazYWstczL9T3YFqq2gtbcKIj6zWU8ItYt2nnwPYo=";
++    hash = "sha256-TLPlH+amFdeI2pEsUZuvoQ1JA0sCMiIAWdkgqGBo4mI=";
+   };
+ 
+   meta = {
