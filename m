@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.vscode-yaml: 1.20.0 -> 1.21.0
-Date: Mon, 02 Mar 2026 23:06:48 +0000
-Message-ID: <495759.r3879244159@nixpkgs.nixlore.dev>
-In-Reply-To: <495759@nixpkgs.nixlore.dev>
-References: <495759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: move icon to spec-compliant location
+Date: Mon, 02 Mar 2026 23:07:15 +0000
+Message-ID: <495956.c3987518835@nixpkgs.nixlore.dev>
+In-Reply-To: <495956@nixpkgs.nixlore.dev>
+References: <495956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495759#pullrequestreview-3879244159
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495956#issuecomment-3987518835
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+fixed, sorry about that!
