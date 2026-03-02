@@ -1,15 +1,47 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.15.7 -> 0.9.15.9
-Date: Mon, 02 Mar 2026 14:34:47 +0000
-Message-ID: <495698.c3984778771@nixpkgs.nixlore.dev>
-In-Reply-To: <495698@nixpkgs.nixlore.dev>
-References: <495698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: fix build on darwin
+Date: Mon, 02 Mar 2026 14:35:33 +0000
+Message-ID: <495834.c3984782861@nixpkgs.nixlore.dev>
+In-Reply-To: <495834@nixpkgs.nixlore.dev>
+References: <495834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495698#issuecomment-3984778771
-X-GitHub-Login: ymstnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495834#issuecomment-3984782861
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495834`
+Commit: [`3bf0bed9b90de114459e7a838f7493c03368c4a7`](https://github.com/NixOS/nixpkgs/commit/3bf0bed9b90de114459e7a838f7493c03368c4a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bf0bed9b90de114459e7a838f7493c03368c4a7..pull/495834/head))
+Merge: [`0f909ebac84744074673ccd9bc67c4dcf36333b5`](https://github.com/NixOS/nixpkgs/commit/0f909ebac84744074673ccd9bc67c4dcf36333b5)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/22578767962
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- czkawka
+- czkawka-full
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- czkawka
+- czkawka-full
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- czkawka
+- czkawka-full
