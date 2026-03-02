@@ -1,49 +1,47 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.8.5-> 0.8.7 Diff: https://github.com/open-webui/open-webui/compare/v0.8.5...v0.8.7
-Date: Mon, 02 Mar 2026 11:10:06 +0000
-Message-ID: <495793.patch.965527bab514@nixpkgs.nixlore.dev>
-In-Reply-To: <495793@nixpkgs.nixlore.dev>
-References: <495793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gforth: 0.7.9_20251203 -> 0.7.9_20260224
+Date: Mon, 02 Mar 2026 11:10:36 +0000
+Message-ID: <495636.c3983714797@nixpkgs.nixlore.dev>
+In-Reply-To: <495636@nixpkgs.nixlore.dev>
+References: <495636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495793/commits/965527bab5146819499426d1dab08cbfcadadc4b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495636#issuecomment-3983714797
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.8.7/CHANGELOG.md
-(cherry picked from commit c7cc0ac6c16499d3937dd5eb7446ab1cc1df304f)
----
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 90f43ddb284d..4de640ab355e 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.8.5";
-+  version = "0.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-uK80y3ncHyYGTO2x7HKx19r5/2VW2PnarE4pnxrzleI=";
-+    hash = "sha256-uuezPd2Lo1LYxfgxK2VxWL03Si1q2MIVKXSzvUouor8=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-Su7WcgvJ5nUW3juTI7kr+l324v+6nWtGMKecY57Xk84=";
-+    npmDepsHash = "sha256-4jtxbd4RCEh5ga+e1I/HSB6Osp1Y4sDWnvmhRP3mfzc=";
- 
-     # See https://github.com/open-webui/open-webui/issues/15880
-     npmFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495636`
+Commit: [`a7aa6a06a0907bd74f849e9a1c0a841c3b81ca4a`](https://github.com/NixOS/nixpkgs/commit/a7aa6a06a0907bd74f849e9a1c0a841c3b81ca4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7aa6a06a0907bd74f849e9a1c0a841c3b81ca4a..pull/495636/head))
+Merge: [`5fbe466e20928a39c1c390d0896b6530d6b562b5`](https://github.com/NixOS/nixpkgs/commit/5fbe466e20928a39c1c390d0896b6530d6b562b5)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/22572812685
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gbforth
+- gforth
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gbforth
+- gforth
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
