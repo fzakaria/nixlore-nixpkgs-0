@@ -1,31 +1,17 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jameica: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 21:26:17 +0000
-Message-ID: <495972.patch.4bc740c8e6b1@nixpkgs.nixlore.dev>
-In-Reply-To: <495972@nixpkgs.nixlore.dev>
-References: <495972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: only build GLX on darwin when targetting x11
+Date: Mon, 02 Mar 2026 21:26:52 +0000
+Message-ID: <495951.c3987005459@nixpkgs.nixlore.dev>
+In-Reply-To: <495951@nixpkgs.nixlore.dev>
+References: <495951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495972/commits/4bc740c8e6b1701a7d3650c217a75815cae17e92
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495951#issuecomment-3987005459
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jameica/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Splitting them into separate outputs works as well as having separate callPackage instances (i.e., `kosmickrisp` with `eglPlatforms = [ "macos" ];`, and `libGLX` with `vulkanDrivers = [ ]; vulkanLayers = [ ];`). The main motivation to disable GLX for kosmickrisp is to not unnecessarily pull in any X11 dependencies that would otherwise be rarely needed on darwin.
 
-diff --git a/pkgs/by-name/ja/jameica/package.nix b/pkgs/by-name/ja/jameica/package.nix
-index e41386949f13..556acfc74307 100644
---- a/pkgs/by-name/ja/jameica/package.nix
-+++ b/pkgs/by-name/ja/jameica/package.nix
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
- 
-     install -Dm644 releases/${version}/jameica/jameica.jar $out/share/java/
-     install -Dm644 plugin.xml $out/share/java/
--    install -Dm644 build/jameica-icon.png $out/share/pixmaps/jameica.png
-+    install -Dm644 build/jameica-icon.png $out/share/icons/hicolor/64x64/apps/jameica.png
-     cp ${desktopItem}/share/applications/* $out/share/applications/
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+The outputs themselves for GL and Vulkan are entirely disjunct.
