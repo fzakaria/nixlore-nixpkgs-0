@@ -1,126 +1,90 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "gregorburger" <gregorburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ineffassign: 0.1.0 -> 0.2.0
-Date: Mon, 02 Mar 2026 08:18:59 +0000
-Message-ID: <495740.patch.d1b23aea8e25@nixpkgs.nixlore.dev>
-In-Reply-To: <495740@nixpkgs.nixlore.dev>
-References: <495740@nixpkgs.nixlore.dev>
+Subject: wrapQtAppsHook: Discussion: Qt apps crash in gnome-session when file open dialog is requested, fix wrapQtAppsHook instead of all packages?
+Date: Mon, 02 Mar 2026 08:22:11 +0000
+Message-ID: <495741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495740/commits/d1b23aea8e25c9c9276b2a4f9e031307eda55fab
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495741
+X-GitHub-Login: gregorburger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../in/ineffassign/0001-fix-build.patch       | 72 -------------------
- pkgs/by-name/in/ineffassign/package.nix       | 10 +--
- 2 files changed, 3 insertions(+), 79 deletions(-)
- delete mode 100644 pkgs/by-name/in/ineffassign/0001-fix-build.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/in/ineffassign/0001-fix-build.patch b/pkgs/by-name/in/ineffassign/0001-fix-build.patch
-deleted file mode 100644
-index 3b953539d852..000000000000
---- a/pkgs/by-name/in/ineffassign/0001-fix-build.patch
-+++ /dev/null
-@@ -1,72 +0,0 @@
--From 731d5be8e39bdf28266057ef06705a1a5fd45750 Mon Sep 17 00:00:00 2001
--From: wxt <3264117476@qq.com>
--Date: Tue, 22 Oct 2024 11:46:12 +0800
--Subject: [PATCH] fix build
--
-----
-- go.mod | 11 +++++++++--
-- go.sum | 35 ++++++++---------------------------
-- 2 files changed, 17 insertions(+), 29 deletions(-)
--
--diff --git a/go.mod b/go.mod
--index b65ec67..84cc7ca 100644
----- a/go.mod
--+++ b/go.mod
--@@ -1,5 +1,12 @@
-- module github.com/gordonklaus/ineffassign
-- 
---go 1.14
--+go 1.22.0
-- 
---require golang.org/x/tools v0.1.5
--+toolchain go1.23.2
--+
--+require golang.org/x/tools v0.26.0
--+
--+require (
--+	golang.org/x/mod v0.21.0 // indirect
--+	golang.org/x/sync v0.8.0 // indirect
--+)
--diff --git a/go.sum b/go.sum
--index 6483b19..486c8d4 100644
----- a/go.sum
--+++ b/go.sum
--@@ -1,27 +1,8 @@
---github.com/yuin/goldmark v1.3.5/go.mod h1:mwnBkeHKe2W/ZEtQ+71ViKU8L12m81fl3OWwC1Zlc8k=
---golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
---golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
---golang.org/x/mod v0.4.2 h1:Gz96sIWK3OalVv/I/qNygP42zyoKp3xptRVCWRFEBvo=
---golang.org/x/mod v0.4.2/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
---golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
---golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
---golang.org/x/net v0.0.0-20210405180319-a5a99cb37ef4/go.mod h1:p54w0d4576C0XHj96bSt6lcn1PtDYWL6XObtHCRCNQM=
---golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
---golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
---golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
---golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
---golang.org/x/sys v0.0.0-20201119102817-f84b799fce68/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
---golang.org/x/sys v0.0.0-20210330210617-4fbd30eecc44/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
---golang.org/x/sys v0.0.0-20210510120138-977fb7262007 h1:gG67DSER+11cZvqIMb8S8bt0vZtiN6xWYARwirrOSfE=
---golang.org/x/sys v0.0.0-20210510120138-977fb7262007/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
---golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
---golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
---golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
---golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
---golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
---golang.org/x/tools v0.1.5 h1:ouewzE6p+/VEB31YYnTbEJdi8pFqKp4P4n85vwo3DHA=
---golang.org/x/tools v0.1.5/go.mod h1:o0xws9oXOQQZyjljx8fwUC0k7L1pTE6eaCbjGeHmOkk=
---golang.org/x/xerrors v0.0.0-20190717185122-a985d3407aa7/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
---golang.org/x/xerrors v0.0.0-20191011141410-1b5146add898/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
---golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1 h1:go1bK/D/BFZV2I8cIQd1NKEZ+0owSTG1fDTci4IqFcE=
---golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
--+github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
--+github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
--+golang.org/x/mod v0.21.0 h1:vvrHzRwRfVKSiLrG+d4FMl/Qi4ukBCE6kZlTUkDYRT0=
--+golang.org/x/mod v0.21.0/go.mod h1:6SkKJ3Xj0I0BrPOZoBy3bdMptDDU9oJrpohJ3eWZ1fY=
--+golang.org/x/sync v0.8.0 h1:3NFvSEYkUoMifnESzZl15y791HH1qU2xm6eCJU5ZPXQ=
--+golang.org/x/sync v0.8.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
--+golang.org/x/tools v0.26.0 h1:v/60pFQmzmT9ExmjDv2gGIfi3OqfKoEP6I5+umXlbnQ=
--+golang.org/x/tools v0.26.0/go.mod h1:TPVVj70c7JJ3WCazhD8OdXcZg/og+b9+tH/KxylGwH0=
---- 
--2.46.1
--
-diff --git a/pkgs/by-name/in/ineffassign/package.nix b/pkgs/by-name/in/ineffassign/package.nix
-index 61d29acfc9a2..1dc6fa78c008 100644
---- a/pkgs/by-name/in/ineffassign/package.nix
-+++ b/pkgs/by-name/in/ineffassign/package.nix
-@@ -7,20 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ineffassign";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "gordonklaus";
-     repo = "ineffassign";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JVrAIspRL6XvDd/AnPFt9IJPQ0hY1KPwXvldAfwYkzU=";
-+    hash = "sha256-3bn13aQCz7Zn7DUmOTawFYI/xHUqabXrrVOYlOC5J/g=";
-   };
- 
--  patches = [
--    ./0001-fix-build.patch # run go get -u. Old dependency can't run correctly on go 1.23
--  ];
--
--  vendorHash = "sha256-WpX5I9PK7xuln6BkIEW2qIF1K/BgaEu/gkJsz+ThVk0=";
-+  vendorHash = "sha256-h6r13xxPRTlSdTwi88ITra7SizU1z4pXWsmqlG2frU8=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+25.11
+
+### Describe the bug
+
+There are several Qt apps that crash in gnome-session when a file dialog is requested. This happens because Qt tries to integrate into the desktop environment by using the native file dialog if possible. This causes then a crash with the error: 
+> (qtcreator:8838): GLib-GIO-ERROR **: 08:21:17.348: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+
+I saw several different types of attempts to fix this problem, but each one is just touching the package in the crashing application.
+
+Question: If Qt has a hard dependency on gtk3 schemas in a gnome-session, wouldn't it make sense to extend the qtWrapperArgs to include the missing XDG_DATA_DIRS and fix all packages at once, instead of one-by-one?
+
+### Steps to reproduce
+
+start qtcreator in gnome-session and open project
+start vkconfig-gui in gnome-session and save setting to a file
+
+
+### Expected behaviour
+
+does not crash when opening a file dialog
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+(qtcreator:8838): GLib-GIO-ERROR **: 08:21:17.348: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+```
+
+### Additional context
+
+Issues describing that problem:
+https://github.com/NixOS/nixpkgs/issues/487961
+https://github.com/NixOS/nixpkgs/issues/477406
+https://github.com/NixOS/nixpkgs/issues/467783
+https://github.com/NixOS/nixpkgs/issues/467263
+https://github.com/NixOS/nixpkgs/issues/87667
+...
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.70, NixOS, 25.11 (Xantusia), 25.11.6074.fa56d7d6de78`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/jyqf4h6n1wm7kg3qrc5njvvgzkn1m2j5-nixos-25.11/nixos`
+
+
+### Notify maintainers
+
+@NickCao 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495741
