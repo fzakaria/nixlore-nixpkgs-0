@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ts_query_ls: 3.15.1 -> 3.16.0
-Date: Mon, 02 Mar 2026 21:28:18 +0000
-Message-ID: <495274.merged.1772486898@nixpkgs.nixlore.dev>
-In-Reply-To: <495274@nixpkgs.nixlore.dev>
-References: <495274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pizauth: 1.0.9 -> 1.0.10
+Date: Mon, 02 Mar 2026 21:30:18 +0000
+Message-ID: <495176.merged.1772487018@nixpkgs.nixlore.dev>
+In-Reply-To: <495176@nixpkgs.nixlore.dev>
+References: <495176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495176
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e277a211277bce6698e3e8b399fed825eaeb1229.
+Merged into release-25.11 as 62d1f188dc2012164c9a23d3ddc275922a814988.
