@@ -1,57 +1,61 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs/readme: add 'examples first' convention
-Date: Mon, 02 Mar 2026 19:18:24 +0000
-Message-ID: <495918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs/readme: add 'examples first' convention
+Date: Mon, 02 Mar 2026 19:18:25 +0000
+Message-ID: <495918.patch.b7b4b005f513@nixpkgs.nixlore.dev>
+In-Reply-To: <495918@nixpkgs.nixlore.dev>
+References: <495918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495918/commits/b7b4b005f513af76623b8cb2a13c4a9bdfb1959c
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Establish a guiding convention for structuring documentation.
-
-This may be applied to any kind of documentation with the right mindset:
-
-- Reference
-- Guides & Tutorials
-
-Examples are a great tool and should be used first.
-
-Speaking examples are best for learning and understanding basic mechanics.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495918
-base-commit: 6e68c516e0afd58a56d42333497ffff3e2123da3
+ doc/README.md | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/doc/README.md b/doc/README.md
+index c8e0189a2a19..abb07f6ff3dd 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -217,6 +217,38 @@ Not everything has been migrated to this format yet.
+ Please always use it for new content.
+ When changing existing content, update formatting if possible, but avoid excessive diffs.
+ 
++### Examples first
++
++Readers look at examples first: an example communicates what something does faster than a description.
++Put examples before detailed explanations.
++
++Prefer this structure for each documented item:
++
++1. Title
++2. Abstract (optional, one sentence max, the example often speaks for itself)
++3. Example
++4. Explanation (details, edge cases, types, defaults)
++
++For instance:
++
++````markdown
++## `lib.toUpper`
++
++Converts all characters in a string to uppercase.
++
++:::{.example #ex-lib-toUpper}
++# Converting a string to uppercase
++```nix
++lib.toUpper "hello"
++=> "HELLO"
++```
++
++:::
++
++Only acts on ASCII characters.
++Unicode characters are passed through unchanged.
++````
++
+ ### Writing Function Documentation
+ 
+ Function documentation is *reference documentation*, for which
