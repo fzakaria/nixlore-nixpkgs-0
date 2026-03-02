@@ -1,52 +1,42 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "rucadi" <ruben.cano96@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devcontainer: fix build and upgrade nodejs
-Date: Mon, 02 Mar 2026 19:24:55 +0000
-Message-ID: <495923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devcontainer: fix build and upgrade to nodejs 24
+Date: Mon, 02 Mar 2026 19:24:56 +0000
+Message-ID: <495923.patch.9db9098601e1@nixpkgs.nixlore.dev>
+In-Reply-To: <495923@nixpkgs.nixlore.dev>
+References: <495923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495923/commits/9db9098601e1ceb072aaa01c1bd3f2ef71306f5c
 X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-In the past, this package was set to a fixed nodejs version, now it seems to be not necessary to use an older version of nodejs.
-
-Update the package to use the common version in nixpkgs.
-https://github.com/user-attachments/assets/7ea11b9d-64ab-4e6e-9dee-dbe2165f48c2
-tested devcontainer cli was able to be used with these changes in the current repo.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux (tested by jaudiger)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495923
-base-commit: 40e883ab156c506a53bdf7a868b0076523bb9284
+ pkgs/by-name/de/devcontainer/package.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/de/devcontainer/package.nix b/pkgs/by-name/de/devcontainer/package.nix
+index 63b4ca0d7ddd..ff4b6d705edd 100644
+--- a/pkgs/by-name/de/devcontainer/package.nix
++++ b/pkgs/by-name/de/devcontainer/package.nix
+@@ -4,7 +4,7 @@
+   fetchYarnDeps,
+   fetchFromGitHub,
+   fixup-yarn-lock,
+-  nodejs_20,
++  nodejs,
+   node-gyp,
+   python3,
+   makeBinaryWrapper,
+@@ -14,10 +14,6 @@
+   docker-compose,
+   nix-update-script,
+ }:
+-
+-let
+-  nodejs = nodejs_20; # does not build with 22
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "devcontainer";
+   version = "0.83.0";
