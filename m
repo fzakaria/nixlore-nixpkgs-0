@@ -1,17 +1,17 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Mon, 02 Mar 2026 18:55:23 +0000
-Message-ID: <495637.c3986244968@nixpkgs.nixlore.dev>
-In-Reply-To: <495637@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: switch to mpv-unwrapped
+Date: Mon, 02 Mar 2026 18:58:59 +0000
+Message-ID: <495910.r3878063323@nixpkgs.nixlore.dev>
+In-Reply-To: <495910@nixpkgs.nixlore.dev>
+References: <495910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-3986244968
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495910#pullrequestreview-3878063323
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "Create one commit for each logical unit."
+Approved.
 
-Sure thing, but before I shuffle commits around, are you happy with the end-result as is or do you need me to make more changes (other than cleaning up the history)? I did spin-up a test-vm and smoke tested devpi-server with and without plugins.
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
