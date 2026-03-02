@@ -1,47 +1,70 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] perlPackages.MailDKIM: 1.20230911 -> 1.20240923
-Date: Mon, 02 Mar 2026 09:01:11 +0000
-Message-ID: <495754.patch.cfeea15fda8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] perlPackages.MailDMARC: 1.20230215 -> 1.20260301
+Date: Mon, 02 Mar 2026 09:01:12 +0000
+Message-ID: <495754.patch.3c68cfe1da0f@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/cfeea15fda8fa3143e2337b0b2f3f4e3f5638a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/3c68cfe1da0f7a1654964660201fe9c7d657e042
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f17b8268af34..daf097cc9edf 100644
+index daf097cc9edf..8f127cc95320 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20774,10 +20774,10 @@ with self;
- 
-   MailDKIM = buildPerlPackage {
-     pname = "Mail-DKIM";
--    version = "1.20230911";
-+    version = "1.20240923";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20230911.tar.gz";
--      hash = "sha256-kecxcoK3JM+9LJtuZjDvFDKISLb8UgPv1w3sL7hyaMo=";
-+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20240923.tar.gz";
-+      hash = "sha256-Rd5G9dxNI7y2rWQBdZiB3UOWjqsg5z9vedlVdGfeIO4=";
+@@ -20624,16 +20624,20 @@ with self;
      };
-     propagatedBuildInputs = [
-       CryptOpenSSLRSA
-@@ -20788,8 +20788,10 @@ with self;
-     ];
-     doCheck = false; # tries to access the domain name system
+   };
+ 
+-  MailDMARC = buildPerlPackage {
++  MailDMARC = buildPerlModule {
+     pname = "Mail-DMARC";
+-    version = "1.20230215";
++    version = "1.20260301";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DMARC-1.20230215.tar.gz";
+-      hash = "sha256-V9z1R1nLkkSOVukUE0D2E0QnTFjZ3WWqkKqczw5+uQM=";
++      url = "mirror://cpan/authors/id/M/MS/MSIMERSON/Mail-DMARC-1.20260301.tar.gz";
++      hash = "sha256-/H95KSDpP4NIaNL3AL/VoSNFyiBwRTBSj0PDQ28HB1M=";
+     };
      buildInputs = [
-+      NetDNS
-       NetDNSResolverMock
-       TestRequiresInternet
-+      YAML
-       YAMLLibYAML
+-      ExtUtilsMakeMaker
+       FileShareDirInstall
++      ModuleBuild
++      NetDNSResolverMock
++      TestException
++      TestFileShareDir
++      TestOutput
      ];
-     meta = {
+     doCheck = false; # uses actual DNS at runtime
+     checkInputs = [
+@@ -20650,11 +20654,8 @@ with self;
+       DBIxSimple
+       EmailMIME
+       EmailSender
+-      Encode
++      EmailSimple
+       FileShareDir
+-      GetoptLong
+-      IOCompress
+-      IO
+       IOSocketSSL
+       NetDNS
+       NetIDNEncode
+@@ -20662,7 +20663,7 @@ with self;
+       NetSSLeay
+       RegexpCommon
+       Socket6
+-      SysSyslog
++      TestFileShareDir
+       URI
+       XMLLibXML
+     ];
