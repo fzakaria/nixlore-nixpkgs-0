@@ -1,91 +1,187 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ty: init at 0.0.20
-Date: Mon, 02 Mar 2026 18:41:08 +0000
-Message-ID: <495909.patch.f06a9f3e793d@nixpkgs.nixlore.dev>
-In-Reply-To: <495909@nixpkgs.nixlore.dev>
-References: <495909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 10.3.0 -> 11.1.0
+Date: Mon, 02 Mar 2026 18:44:03 +0000
+Message-ID: <495669.c3986193939@nixpkgs.nixlore.dev>
+In-Reply-To: <495669@nixpkgs.nixlore.dev>
+References: <495669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495909/commits/f06a9f3e793dac05f4331f8fa23a2736aa303c57
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495669#issuecomment-3986193939
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to `python3Packages.ruff` and `python3Packages.uv`, the Python
-module for ty allows for the ty binary to be searched for, e.g. for
-subprocess CLI invocations.
+The errors with `--cores 1`:
 
-This derivation uses the same tricks to speedup its build by referencing
-the nixpkgs ty binary instead of rebuilding from scratch.
----
- .../development/python-modules/ty/default.nix | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/ty/default.nix
-
-diff --git a/pkgs/development/python-modules/ty/default.nix b/pkgs/development/python-modules/ty/default.nix
-new file mode 100644
-index 000000000000..799eb31759e8
---- /dev/null
-+++ b/pkgs/development/python-modules/ty/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  buildPythonPackage,
-+  hatchling,
-+  lib,
-+  ty,
-+}:
-+
-+buildPythonPackage {
-+  inherit (ty)
-+    pname
-+    version
-+    src
-+    meta
-+    ;
-+  pyproject = true;
-+
-+  build-system = [ hatchling ];
-+
-+  postPatch =
-+    # Add the path to the ty binary as a fallback after other path search methods have been exhausted
-+    ''
-+      substituteInPlace python/ty/_find_ty.py \
-+        --replace-fail \
-+        'sysconfig.get_path("scripts", scheme=_user_scheme()),' \
-+        'sysconfig.get_path("scripts", scheme=_user_scheme()), "${baseNameOf (lib.getExe ty)}",'
-+    ''
-+    # Sidestep the maturin build system in favour of reusing the binary already built by nixpkgs,
-+    # to avoid rebuilding the ty binary for every active python package set.
-+    + ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail 'requires = ["maturin>=1.0,<2.0"]' 'requires = ["hatchling"]' \
-+        --replace-fail 'build-backend = "maturin"' 'build-backend = "hatchling.build"'
-+
-+      cat >> pyproject.toml <<EOF
-+      [tool.hatch.build]
-+      packages = ['python/ty']
-+
-+      EOF
-+    '';
-+
-+  postInstall = ''
-+    mkdir -p $out/bin && ln -s ${lib.getExe ty} $out/bin/ty
-+  '';
-+
-+  pythonImportsCheck = [ "ty" ];
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e27fb27d8d6..0171634c2910 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19685,6 +19685,8 @@ self: super: with self; {
- 
-   txzmq = callPackage ../development/python-modules/txzmq { };
- 
-+  ty = callPackage ../development/python-modules/ty { inherit (pkgs) ty; };
-+
-   type-infer = callPackage ../development/python-modules/type-infer { };
- 
-   typechecks = callPackage ../development/python-modules/typechecks { };
+```
+openat-die.c:38:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
+   37 |   error (exit_failure, errnum,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   38 |          _("unable to record current working directory"));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:442:44: note: expanded from macro '__gl_error_call'
+  442 |      ? __gl_error_call1 (function, status, __VA_ARGS__)         \
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^~~~~~~~~~~
+openat-die.c:38:10: note: treat the string as an argument to avoid this
+   38 |          _("unable to record current working directory"));
+      |          ^
+      |          "%s", 
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |                                       ^
+./error.h:442:44: note: expanded from macro '__gl_error_call'
+  442 |      ? __gl_error_call1 (function, status, __VA_ARGS__)         \
+      |                                            ^
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^
+openat-die.c:38:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
+   37 |   error (exit_failure, errnum,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   38 |          _("unable to record current working directory"));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:446:51: note: expanded from macro '__gl_error_call'
+  446 |          __gl_error_call1 (function, __errstatus, __VA_ARGS__); \
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^~~~~~~~~~~
+openat-die.c:38:10: note: treat the string as an argument to avoid this
+   38 |          _("unable to record current working directory"));
+      |          ^
+      |          "%s", 
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |                                       ^
+./error.h:446:51: note: expanded from macro '__gl_error_call'
+  446 |          __gl_error_call1 (function, __errstatus, __VA_ARGS__); \
+      |                                                   ^
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^
+openat-die.c:57:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
+   56 |   error (exit_failure, errnum,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   57 |          _("failed to return to initial working directory"));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:442:44: note: expanded from macro '__gl_error_call'
+  442 |      ? __gl_error_call1 (function, status, __VA_ARGS__)         \
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^~~~~~~~~~~
+openat-die.c:57:10: note: treat the string as an argument to avoid this
+   57 |          _("failed to return to initial working directory"));
+      |          ^
+      |          "%s", 
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |                                       ^
+./error.h:442:44: note: expanded from macro '__gl_error_call'
+  442 |      ? __gl_error_call1 (function, status, __VA_ARGS__)         \
+      |                                            ^
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^
+openat-die.c:57:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
+   56 |   error (exit_failure, errnum,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   57 |          _("failed to return to initial working directory"));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:446:51: note: expanded from macro '__gl_error_call'
+  446 |          __gl_error_call1 (function, __errstatus, __VA_ARGS__); \
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^~~~~~~~~~~
+openat-die.c:57:10: note: treat the string as an argument to avoid this
+   57 |          _("failed to return to initial working directory"));
+      |          ^
+      |          "%s", 
+openat-die.c:31:18: note: expanded from macro '_'
+   31 | #define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
+      |                  ^
+./gettext.h:127:39: note: expanded from macro 'dgettext'
+  127 | #  define dgettext(Domainname, Msgid) ((void) (Domainname), gettext (Msgid))
+      |                                       ^
+./error.h:506:39: note: expanded from macro 'error'
+  506 |       __gl_error_call (error, status, __VA_ARGS__)
+      |                                       ^
+./error.h:446:51: note: expanded from macro '__gl_error_call'
+  446 |          __gl_error_call1 (function, __errstatus, __VA_ARGS__); \
+      |                                                   ^
+./error.h:431:26: note: expanded from macro '__gl_error_call1'
+  431 |     ((function) (status, __VA_ARGS__), \
+      |                          ^
+4 errors generated.
+make[3]: *** [Makefile:5733: libgnu_la-openat-die.lo] Error 1
+make[3]: *** Waiting for unfinished jobs....
+  GEN      liboctave/operators/mx-ui16-fnda.h
+  GEN      liboctave/operators/mx-fnda-i32.h
+  GEN      liboctave/operators/mx-i32-fnda.h
+make[3]: Leaving directory '/nix/var/nix/builds/nix-39148-2003162735/octave-11.1.0/libgnu'
+make[2]: *** [Makefile:6925: all-recursive] Error 1
+make[2]: Leaving directory '/nix/var/nix/builds/nix-39148-2003162735/octave-11.1.0/libgnu'
+make[1]: *** [Makefile:4078: all] Error 2
+make[1]: Leaving directory '/nix/var/nix/builds/nix-39148-2003162735/octave-11.1.0/libgnu'
+make: *** [Makefile:32037: libgnu/libgnu.la] Error 2
+make: *** Waiting for unfinished jobs....
+```
