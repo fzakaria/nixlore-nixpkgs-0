@@ -1,15 +1,23 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/misc/nixpkgs: add documentation for nixpkgs.config.allowUnfreePackages
-Date: Mon, 02 Mar 2026 16:42:39 +0000
-Message-ID: <485365.c3985514008@nixpkgs.nixlore.dev>
-In-Reply-To: <485365@nixpkgs.nixlore.dev>
-References: <485365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joycond: unstable-2021-07-30 -> 0-unstable-2026-03-02
+Date: Mon, 02 Mar 2026 17:53:37 +0000
+Message-ID: <485170.c3985957340@nixpkgs.nixlore.dev>
+In-Reply-To: <485170@nixpkgs.nixlore.dev>
+References: <485170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485365#issuecomment-3985514008
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485170#issuecomment-3985957340
+X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird I really like your suggestions and I tried to follow them. What do you think of this altered structure for the docs?
+> You have not updated the `version` attribute. Could you also prefix it with `0-` to match [the current conventions](https://github.com/NixOS/nixpkgs/blob/db89791206f32d0e0c7618fa1d1475218cc8ea05/pkgs/README.md#versioning)?
+> 
+> Optionally you could also add update script so that future updates are handled automatically. Simply add this line to the package:
+> 
+> ```nix
+>   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+> ```
+
+all done
