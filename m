@@ -1,17 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vllm: fix rocm build
-Date: Mon, 02 Mar 2026 08:29:09 +0000
-Message-ID: <495680.c3982897308@nixpkgs.nixlore.dev>
-In-Reply-To: <495680@nixpkgs.nixlore.dev>
-References: <495680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metacubexd: 1.241.2 -> 1.241.3
+Date: Mon, 02 Mar 2026 08:30:19 +0000
+Message-ID: <495718.merged.1772440219@nixpkgs.nixlore.dev>
+In-Reply-To: <495718@nixpkgs.nixlore.dev>
+References: <495718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495680#issuecomment-3982897308
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495718
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @CertainLach @daniel-fahey @happysalada mind if I add myself to the maintainer list for vllm? I'd like to get notified for PRs touching it so I can keep the ROCm support in better condition going forward.
-
-Perfect
+Merged into master as 77346a63c860c9d3b7bb13ae849b3220cc36a4e9.
