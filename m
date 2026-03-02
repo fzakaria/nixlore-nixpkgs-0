@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: use -std=c23 when cross compiling with clang
-Date: Mon, 02 Mar 2026 21:09:32 +0000
-Message-ID: <491436.merged.1772485772@nixpkgs.nixlore.dev>
-In-Reply-To: <491436@nixpkgs.nixlore.dev>
-References: <491436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-modelsearch: 1.1.1 -> 1.2.0
+Date: Mon, 02 Mar 2026 23:47:47 +0000
+Message-ID: <491263.closed.1772495267@nixpkgs.nixlore.dev>
+In-Reply-To: <491263@nixpkgs.nixlore.dev>
+References: <491263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491436
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491263
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4b555a8e149998f086ba36bb9c78469839d48dd9.
+Closed without merging.
