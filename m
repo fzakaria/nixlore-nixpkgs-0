@@ -1,56 +1,46 @@
-From: "Defelo" <mail@defelo.de>
+From: "nettika-cat" <nettika-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-tui: use canonical release tag
-Date: Mon, 02 Mar 2026 08:22:41 +0000
-Message-ID: <495742.patch.4c67b3664cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <495742@nixpkgs.nixlore.dev>
-References: <495742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsel: init at 3.1.0
+Date: Mon, 02 Mar 2026 08:23:57 +0000
+Message-ID: <495743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495742/commits/4c67b3664cc141e0ccd46d112c44f98bb5adb659
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495743
+X-GitHub-Login: nettika-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-tui/package.nix |  1 -
- pkgs/by-name/ra/radicle-tui/update.sh   | 17 ++---------------
- 2 files changed, 2 insertions(+), 16 deletions(-)
+Package [fsel](https://github.com/Mjoyufull/fsel), a TUI app launcher.
 
-diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
-index 52e1a9502fc0..ac536ae1bc59 100644
---- a/pkgs/by-name/ra/radicle-tui/package.nix
-+++ b/pkgs/by-name/ra/radicle-tui/package.nix
-@@ -17,7 +17,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z39mP9rQAaGmERfUMPULfPUi473tY";
--    node = "z6MkgFq6z5fkF2hioLLSNu1zP2qEL1aHXHZzGH1FLFGAnBGz";
-     tag = "releases/${finalAttrs.version}";
-     hash = "sha256-2/pLlhilJyrZl9eLFWIh4YxlJwBbzjmb1Cg1xFSSl5k=";
-     leaveDotGit = true;
-diff --git a/pkgs/by-name/ra/radicle-tui/update.sh b/pkgs/by-name/ra/radicle-tui/update.sh
-index 8acbcf00aa85..3c95cbbd1579 100755
---- a/pkgs/by-name/ra/radicle-tui/update.sh
-+++ b/pkgs/by-name/ra/radicle-tui/update.sh
-@@ -1,18 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p coreutils gnused gitMinimal nix-update
-+#!nix-shell -i bash -p coreutils gnugrep common-updater-scripts nix-update
- 
--set -euo pipefail
--
--dirname="$(dirname "${BASH_SOURCE[0]}")"
--
--url=$(nix-instantiate --eval --raw -A radicle-tui.src.url)
--old_node=$(nix-instantiate --eval --raw -A radicle-tui.src.node)
--
--ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/releases/*' \
--  | cut -f2 | grep -Ev '\^\{\}$' | sort -t/ -k6rV | head -1)
--[[ "$ref" =~ ^refs/namespaces/([^/]+)/refs/tags/releases/([^/]+)$ ]]
--new_node="${BASH_REMATCH[1]}"
--version="${BASH_REMATCH[2]}"
--
--sed -i "s/${old_node}/${new_node}/g" "${dirname}/package.nix"
-+version=$(list-git-tags | grep -oP '^releases/\K\d+\.\d+\.\d+$' | sort -rV | head -1)
- nix-update --version="$version" radicle-tui
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495743
+base-commit: 04ec391ffef217cc6564689de1fd27607599ff0f
