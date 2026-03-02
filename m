@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.1 -> 1.2026.2
-Date: Mon, 02 Mar 2026 15:30:04 +0000
-Message-ID: <495077.merged.1772465404@nixpkgs.nixlore.dev>
-In-Reply-To: <495077@nixpkgs.nixlore.dev>
-References: <495077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia-shell: 4.5.0 -> 4.6.7, noctalia-qs: init at 0.0.9
+Date: Mon, 02 Mar 2026 15:32:21 +0000
+Message-ID: <495434.r3875586723@nixpkgs.nixlore.dev>
+In-Reply-To: <495434@nixpkgs.nixlore.dev>
+References: <495434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495077
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495434#pullrequestreview-3875586723
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0130076d459d9fd027f60982e456e46d3bc181c.
+Changes requested.
