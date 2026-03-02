@@ -1,47 +1,51 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] perlPackages.MooseXNonMoose: 0.26 -> 0.27
-Date: Mon, 02 Mar 2026 09:01:53 +0000
-Message-ID: <495754.patch.f85f0d10d1c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] perlPackages.MooseXTypes: 0.50 -> 0.51
+Date: Mon, 02 Mar 2026 09:01:54 +0000
+Message-ID: <495754.patch.89c1087fb90e@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/f85f0d10d1c4153ccbad9f670d8448a04f19b1cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/89c1087fb90eff6b1dff0112ce36ead9104e395a
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 063183a79250..7a5b3c152bda 100644
+index 7a5b3c152bda..ae5cb24c444d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -24418,15 +24418,19 @@ with self;
+@@ -24749,20 +24749,24 @@ with self;
  
-   MooseXNonMoose = buildPerlPackage {
-     pname = "MooseX-NonMoose";
--    version = "0.26";
-+    version = "0.27";
+   MooseXTypes = buildPerlModule {
+     pname = "MooseX-Types";
+-    version = "0.50";
++    version = "0.51";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DO/DOY/MooseX-NonMoose-0.26.tar.gz";
--      hash = "sha256-y75S7PFgOCMfvX8sxrzhZqNWnIyzlq6A7EUXwuCNqn0=";
-+      url = "mirror://cpan/authors/id/P/PL/PLICEASE/MooseX-NonMoose-0.27.tar.gz";
-+      hash = "sha256-b8eJO0en24EqPB/ou5DZwjUUPGk3JR5XDie9vQ2ETs4=";
+-      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Types-0.50.tar.gz";
+-      hash = "sha256-nNh7NJLL8L6dLfkxeyrfn8MGY3cOaZBmVL6j9BsXywg=";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Types-0.51.tar.gz";
++      hash = "sha256-pTdMewJzIgI5sZ3aiLgk3XO5U5jJE8XJ4wXtvbXgJw8=";
      };
--    buildInputs = [ TestFatal ];
-+    buildInputs = [
+     buildInputs = [
+       ModuleBuildTiny
 +      Moose
-+      TestFatal
-+    ];
+       TestFatal
+-      TestRequires
++      TestNeeds
+     ];
      propagatedBuildInputs = [
--      ListMoreUtils
+       CarpClan
 +      ModuleRuntime
        Moose
-+      TryTiny
++      SubExporter
+       SubExporterForMethods
++      SubInstall
+       namespaceautoclean
      ];
      meta = {
-       description = "Easy subclassing of non-Moose classes";
