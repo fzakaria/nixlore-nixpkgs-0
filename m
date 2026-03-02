@@ -1,42 +1,30 @@
-From: "Daniel Beecham" <daniel@beecham.se>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oklch-color-picker: add darwin build support
-Date: Mon, 02 Mar 2026 17:50:45 +0000
-Message-ID: <495900.patch.c7c8fcd98e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <495900@nixpkgs.nixlore.dev>
-References: <495900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
+Date: Mon, 02 Mar 2026 17:52:34 +0000
+Message-ID: <495637.rc2873853839@nixpkgs.nixlore.dev>
+In-Reply-To: <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
+References: <495637@nixpkgs.nixlore.dev> <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495900/commits/c7c8fcd98e0c461019f671035fb71befd927ab52
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#discussion_r2873853839
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/oklch-color-picker/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail ', "setuptools_changelog_shortener"' ""
+> +  '';
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  # some transitive deps incompatible <3.12
+> +  disabled = pythonOlder "3.12";
 
-diff --git a/pkgs/by-name/ok/oklch-color-picker/package.nix b/pkgs/by-name/ok/oklch-color-picker/package.nix
-index 4a17e541f9eb..b00d7948ce6a 100644
---- a/pkgs/by-name/ok/oklch-color-picker/package.nix
-+++ b/pkgs/by-name/ok/oklch-color-picker/package.nix
-@@ -27,9 +27,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
- 
-   runtimeDependencies = [
-+    libGL
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     wayland
-     libxkbcommon
--    libGL
-   ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-@@ -46,6 +48,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/eero-lehtinen/oklch-color-picker/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ videl ];
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+```suggestion
+```
+
+We don't support Python 3.11 and earlier, so OK to remove.
