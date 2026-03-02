@@ -1,15 +1,54 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop-bin: drop
-Date: Mon, 02 Mar 2026 14:48:59 +0000
-Message-ID: <495837.c3984857549@nixpkgs.nixlore.dev>
-In-Reply-To: <495837@nixpkgs.nixlore.dev>
-References: <495837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python31{3,4}.pkgs.meshcore: 2.2.5 -> 2.2.8
+Date: Mon, 02 Mar 2026 14:53:51 +0000
+Message-ID: <495860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495837#issuecomment-3984857549
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495860
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah its technically new package, but i doubt many users have both signal-desktop and signal-desktop-bin in their clousure so i see no issues in warnAlias
+Python library for interacting with MeshCore companion radio nodes.
+
+* GitHub-tagged version instead of PyPi one.
+* updated dependencies (pyserial-asyncio -> pyserial-asyncio-fast)
+* compatible with bleak 2.0+
+
+ChangeLog: https://github.com/meshcore-dev/meshcore_py/releases/tag/v2.2.8
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495860
+base-commit: ce8de01ca4e1fdd238963bc91b104a21b2638743
