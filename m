@@ -1,32 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.modelsearch: relax django-tasks
-Date: Mon, 02 Mar 2026 03:02:12 +0000
-Message-ID: <495689.patch.15dbdea6b515@nixpkgs.nixlore.dev>
-In-Reply-To: <495689@nixpkgs.nixlore.dev>
-References: <495689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slidev-cli: 52.12.0 -> 52.13.0
+Date: Mon, 02 Mar 2026 03:08:08 +0000
+Message-ID: <495683.merged.1772420888@nixpkgs.nixlore.dev>
+In-Reply-To: <495683@nixpkgs.nixlore.dev>
+References: <495683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495689/commits/15dbdea6b5154f3786f66d6e7886f23897bdfc02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495683
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/modelsearch/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/modelsearch/default.nix b/pkgs/development/python-modules/modelsearch/default.nix
-index 142199c417d3..c79c336e1405 100644
---- a/pkgs/development/python-modules/modelsearch/default.nix
-+++ b/pkgs/development/python-modules/modelsearch/default.nix
-@@ -35,6 +35,9 @@ buildPythonPackage (finalAttrs: {
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [
-+    "django-tasks"
-+  ];
-   dependencies = [
-     django
-     django-tasks
+Merged into master as a72d9bccab80ca851bd08267d98ec846d7502591.
