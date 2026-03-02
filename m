@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastcore: 1.12.16 -> 1.12.34
-Date: Mon, 02 Mar 2026 03:23:14 +0000
-Message-ID: <495692.patch.95c68b3cf63d@nixpkgs.nixlore.dev>
-In-Reply-To: <495692@nixpkgs.nixlore.dev>
-References: <495692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empire-compiler: 0.4.3 -> 0.4.4
+Date: Mon, 02 Mar 2026 03:27:01 +0000
+Message-ID: <495599.c3981805082@nixpkgs.nixlore.dev>
+In-Reply-To: <495599@nixpkgs.nixlore.dev>
+References: <495599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495692/commits/95c68b3cf63daeb7f332513dfdaa20ba0d83d9a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495599#issuecomment-3981805082
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index f66b8f30b1f9..bdd236f11bae 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "1.12.16";
-+  version = "1.12.34";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastai";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-E/f+bJ6p645ZdavmQ75sxBqEuM5Y7aKXN7mJA+554RA=";
-+    hash = "sha256-kWF3xEou6yq1si0pfJEljzFKY1xV2IMGQceTOEOe3qI=";
-   };
- 
-   build-system = [ setuptools ];
+@NixOS/nixpkgs-merge-bot  merge
