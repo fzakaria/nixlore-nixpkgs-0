@@ -1,31 +1,51 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rime-moegirl: fix license
-Date: Mon, 02 Mar 2026 07:38:17 +0000
-Message-ID: <495732.patch.e1cc0d981756@nixpkgs.nixlore.dev>
-In-Reply-To: <495732@nixpkgs.nixlore.dev>
-References: <495732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.23.8 -> 0.24.0
+Date: Mon, 02 Mar 2026 07:42:32 +0000
+Message-ID: <495578.c3982675330@nixpkgs.nixlore.dev>
+In-Reply-To: <495578@nixpkgs.nixlore.dev>
+References: <495578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495732/commits/e1cc0d981756a80acdb89f390cd6f99a458b95df
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495578#issuecomment-3982675330
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-moegirl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rime-moegirl/package.nix b/pkgs/by-name/ri/rime-moegirl/package.nix
-index c0ba17f0c8ea..9dcb3d6679ed 100644
---- a/pkgs/by-name/ri/rime-moegirl/package.nix
-+++ b/pkgs/by-name/ri/rime-moegirl/package.nix
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "RIME dictionary file for entries from zh.moegirl.org.cn";
-     homepage = "https://github.com/outloudvi/mw2fcitx/releases";
-     license = with lib.licenses; [
--      unlicense # the tool packaging dictionary
-+      mit # the tool packaging dictionary
-       cc-by-nc-sa-30 # moegirl wiki itself
-     ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495578`
+Commit: [`ad45c691fafd99665d601ed617e30566e0a8a14f`](https://github.com/NixOS/nixpkgs/commit/ad45c691fafd99665d601ed617e30566e0a8a14f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad45c691fafd99665d601ed617e30566e0a8a14f..pull/495578/head))
+Merge: [`b6250ce1579ec523e0df8bc7edeacaddd7127375`](https://github.com/NixOS/nixpkgs/commit/b6250ce1579ec523e0df8bc7edeacaddd7127375)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/22565798417
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
