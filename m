@@ -1,55 +1,80 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/roundcube: add `database.type` to support SQLite
-Date: Mon, 02 Mar 2026 02:31:52 +0000
-Message-ID: <495685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/roundcube: remove deprecated password option
+Date: Mon, 02 Mar 2026 02:31:53 +0000
+Message-ID: <495685.patch.0d5b19814cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <495685@nixpkgs.nixlore.dev>
+References: <495685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495685/commits/0d5b19814cc42afc7b0292e56441e9fb82a5e75d
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit of cleanup and support for SQLite which is easier to admin.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Deprecated by 20.03:
+52cf727a53ff1805da0da9ef86ecc27e20c3d335
 ---
+ nixos/modules/services/mail/roundcube.nix | 21 ++++++++-------------
+ nixos/tests/roundcube.nix                 |  2 +-
+ 2 files changed, 9 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/495685
-base-commit: 786cce0a95d4e2124e25dfd80800e1642a89ec09
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index fe1eacafebbd..da6fb416823a 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -16,6 +16,14 @@ let
+   };
+ in
+ {
++  imports = [
++    (lib.mkRemovedOptionModule [ "services" "roundcube" "database" "postgresql" "password" ] ''
++      Use `services.roundcube.database.passwordFile` instead.
++
++      As with all `password` options, it was insecure: the value was stored as world readable in the Nix store.
++    '')
++  ];
++
+   options.services.roundcube = {
+     enable = lib.mkOption {
+       type = lib.types.bool;
+@@ -58,11 +66,6 @@ in
+           permissions.
+         '';
+       };
+-      password = lib.mkOption {
+-        type = lib.types.str;
+-        description = "Password for the postgresql connection. Do not use: the password will be stored world readable in the store; use `passwordFile` instead.";
+-        default = "";
+-      };
+       passwordFile = lib.mkOption {
+         type = lib.types.path;
+         example = lib.literalExpression ''
+@@ -132,14 +135,6 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    # backward compatibility: if password is set but not passwordFile, make one.
+-    services.roundcube.database.passwordFile = lib.mkIf (!localDB && cfg.database.password != "") (
+-      lib.mkDefault "${pkgs.writeText "roundcube-password" cfg.database.password}"
+-    );
+-    warnings =
+-      lib.optional (!localDB && cfg.database.password != "")
+-        "services.roundcube.database.password is deprecated and insecure; use services.roundcube.database.passwordFile instead";
+-
+     environment.etc."roundcube/config.inc.php".text = ''
+       <?php
+ 
+diff --git a/nixos/tests/roundcube.nix b/nixos/tests/roundcube.nix
+index fd9c72915943..bd0ac224b575 100644
+--- a/nixos/tests/roundcube.nix
++++ b/nixos/tests/roundcube.nix
+@@ -12,7 +12,7 @@
+         services.roundcube = {
+           enable = true;
+           hostName = "roundcube";
+-          database.password = "not production";
++          database.passwordFile = pkgs.writeText "roundcube-test-password.txt" "not production";
+           package = pkgs.roundcube.withPlugins (plugins: [ plugins.persistent_login ]);
+           plugins = [ "persistent_login" ];
+           dicts = with pkgs.aspellDicts; [
