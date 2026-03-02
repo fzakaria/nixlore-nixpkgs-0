@@ -1,15 +1,19 @@
-From: "Hartmnt" <Hartmnt@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mumble: 1.5.939 -> 1.6.0-alpha2
-Date: Mon, 02 Mar 2026 20:36:46 +0000
-Message-ID: <495932.c3986781075@nixpkgs.nixlore.dev>
-In-Reply-To: <495932@nixpkgs.nixlore.dev>
-References: <495932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: fix build on darwin
+Date: Mon, 02 Mar 2026 20:39:02 +0000
+Message-ID: <495834.r3878573669@nixpkgs.nixlore.dev>
+In-Reply-To: <495834@nixpkgs.nixlore.dev>
+References: <495834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495932#issuecomment-3986781075
-X-GitHub-Login: Hartmnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495834#pullrequestreview-3878573669
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, we added https://github.com/mumble-voip/mumble/blob/master/docs/dev/build-instructions/cmake_options.md#use-timestamps to make reproducible builds a tiny bit nicer.
+Approved.
+
+Packages build and all `czkawka_cli`, `czkawka_gui` and `krokiet` seem to run without issues on `aarch64-darwin`. Thanks!
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>
