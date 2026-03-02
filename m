@@ -1,61 +1,45 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs/readme: add 'examples first' convention
-Date: Mon, 02 Mar 2026 19:18:25 +0000
-Message-ID: <495918.patch.b7b4b005f513@nixpkgs.nixlore.dev>
-In-Reply-To: <495918@nixpkgs.nixlore.dev>
-References: <495918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turn-rs: 3.4.0 -> 4.0.0
+Date: Mon, 02 Mar 2026 19:18:28 +0000
+Message-ID: <495844.c3986371635@nixpkgs.nixlore.dev>
+In-Reply-To: <495844@nixpkgs.nixlore.dev>
+References: <495844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495918/commits/b7b4b005f513af76623b8cb2a13c4a9bdfb1959c
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495844#issuecomment-3986371635
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/README.md | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/doc/README.md b/doc/README.md
-index c8e0189a2a19..abb07f6ff3dd 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -217,6 +217,38 @@ Not everything has been migrated to this format yet.
- Please always use it for new content.
- When changing existing content, update formatting if possible, but avoid excessive diffs.
- 
-+### Examples first
-+
-+Readers look at examples first: an example communicates what something does faster than a description.
-+Put examples before detailed explanations.
-+
-+Prefer this structure for each documented item:
-+
-+1. Title
-+2. Abstract (optional, one sentence max, the example often speaks for itself)
-+3. Example
-+4. Explanation (details, edge cases, types, defaults)
-+
-+For instance:
-+
-+````markdown
-+## `lib.toUpper`
-+
-+Converts all characters in a string to uppercase.
-+
-+:::{.example #ex-lib-toUpper}
-+# Converting a string to uppercase
-+```nix
-+lib.toUpper "hello"
-+=> "HELLO"
-+```
-+
-+:::
-+
-+Only acts on ASCII characters.
-+Unicode characters are passed through unchanged.
-+````
-+
- ### Writing Function Documentation
- 
- Function documentation is *reference documentation*, for which
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 495844`
+Commit: [`37bf213ab9d4b1ffd7a3385b1361743ba236370b`](https://github.com/NixOS/nixpkgs/commit/37bf213ab9d4b1ffd7a3385b1361743ba236370b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37bf213ab9d4b1ffd7a3385b1361743ba236370b..pull/495844/head))
+Merge: [`f3acecf01ab38ce5da1ad0d6c78e7eb7943d8c7f`](https://github.com/NixOS/nixpkgs/commit/f3acecf01ab38ce5da1ad0d6c78e7eb7943d8c7f)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/22591413322
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turn-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turn-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
