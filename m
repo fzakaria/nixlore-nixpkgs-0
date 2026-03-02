@@ -1,18 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lets use the new `installFonts` hook
-Date: Mon, 02 Mar 2026 02:00:12 +0000
-Message-ID: <495640.c3981601239@nixpkgs.nixlore.dev>
-In-Reply-To: <495640@nixpkgs.nixlore.dev>
-References: <495640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: fix rocm build
+Date: Mon, 02 Mar 2026 02:05:11 +0000
+Message-ID: <495680.r3873758681@nixpkgs.nixlore.dev>
+In-Reply-To: <495680@nixpkgs.nixlore.dev>
+References: <495680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495640#issuecomment-3981601239
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495680#pullrequestreview-3873758681
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh wow, uh, that sort command on the list sure did *something*
->  pkgs/by-name/zi/zilla-slab/package.nix
-pkgs/by-name/dr/drafting-mono/package.nix
-pkgs/by-name/pr/prociono/package.nix
+Approved.
+
+Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
