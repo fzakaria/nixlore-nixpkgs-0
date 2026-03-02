@@ -1,48 +1,33 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssb-patchwork: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 11:02:45 +0000
-Message-ID: <495791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssb-patchwork: move icon to spec-compliant location
+Date: Mon, 02 Mar 2026 11:02:46 +0000
+Message-ID: <495791.patch.db2899d4e83d@nixpkgs.nixlore.dev>
+In-Reply-To: <495791@nixpkgs.nixlore.dev>
+References: <495791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495791/commits/db2899d4e83d2ab2d9e12cd29e9e2575c922372c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #428824
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495791
-base-commit: ec853f54375a420e9b95cb7d4d807c57f986bf35
+ pkgs/by-name/ss/ssb-patchwork/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ss/ssb-patchwork/package.nix b/pkgs/by-name/ss/ssb-patchwork/package.nix
+index 7e4264a64e78..64c456fc7ecd 100644
+--- a/pkgs/by-name/ss/ssb-patchwork/package.nix
++++ b/pkgs/by-name/ss/ssb-patchwork/package.nix
+@@ -42,8 +42,8 @@ symlinkJoin {
+   paths = [ binary ];
+ 
+   postBuild = ''
+-    mkdir -p $out/share/pixmaps/ $out/share/applications
+-    cp ${appimage-contents}/ssb-patchwork.png $out/share/pixmaps
++    mkdir -p $out/share/applications
++    install -D ${appimage-contents}/ssb-patchwork.png -t $out/share/icons/hicolor/512x512/apps
+     cp ${desktopItem}/share/applications/* $out/share/applications/
+   '';
+ 
