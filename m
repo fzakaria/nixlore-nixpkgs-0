@@ -1,15 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nb: 7.25.0 -> 7.25.2
-Date: Mon, 02 Mar 2026 13:43:33 +0000
-Message-ID: <495482.merged.1772459013@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 13:44:05 +0000
+Message-ID: <495482.c3984495689@nixpkgs.nixlore.dev>
 In-Reply-To: <495482@nixpkgs.nixlore.dev>
 References: <495482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495482
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495482#issuecomment-3984495689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bf52f09988098585ef28a71e0c51aa2f342c426.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-495482-to-release-25.11 origin/release-25.11
+cd .worktree/backport-495482-to-release-25.11
+git switch --create backport-495482-to-release-25.11
+git cherry-pick -x b509d6df99aed23992b75210a31fdd1072b8a7ee
+```
