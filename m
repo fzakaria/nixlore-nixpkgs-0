@@ -1,17 +1,16 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rocmPackages: 7.1.1 -> 7.2.0
-Date: Mon, 02 Mar 2026 16:14:21 +0000
-Message-ID: <484792.rc2873319287@nixpkgs.nixlore.dev>
-In-Reply-To: <484792.patch.3376d1efb517@nixpkgs.nixlore.dev>
-References: <484792@nixpkgs.nixlore.dev> <484792.patch.3376d1efb517@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 17:00:47 +0000
+Message-ID: <484792.r3877439768@nixpkgs.nixlore.dev>
+In-Reply-To: <484792@nixpkgs.nixlore.dev>
+References: <484792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484792#discussion_r2873319287
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484792#pullrequestreview-3877439768
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/miopen/update.sh b/pkgs/development/rocm-modules/miopen/update.sh
-
-Specifically calling out this DVC stuff as odd, is there a nicer approach I'm missing than this script and the generated kdbs file full of s3 paths?
+Changes look good to me (though @06kellyjac left some good comments).
+Thanks for your tremendous effort on these updates!
