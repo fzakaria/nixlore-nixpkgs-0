@@ -1,36 +1,41 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] perlPackages.ImageInfo: 1.44 -> 1.45
-Date: Mon, 02 Mar 2026 09:00:45 +0000
-Message-ID: <495754.patch.b6958403e101@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] perlPackages.Imager: 1.025 -> 1.029
+Date: Mon, 02 Mar 2026 09:00:46 +0000
+Message-ID: <495754.patch.107a071b55fa@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/b6958403e101e8affbb527d5e0d11b611dd2d83d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/107a071b55faff2c470908af94b1bdada6c7f59f
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dd2d2105eef8..17f2f8fb442f 100644
+index 17f2f8fb442f..569cdff2df52 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17465,10 +17465,10 @@ with self;
+@@ -17416,14 +17416,14 @@ with self;
  
-   ImageInfo = buildPerlPackage {
-     pname = "Image-Info";
--    version = "1.44";
-+    version = "1.45";
+   Imager = buildPerlPackage {
+     pname = "Imager";
+-    version = "1.025";
++    version = "1.029";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SR/SREZIC/Image-Info-1.44.tar.gz";
--      hash = "sha256-y3/GXdHv/gHrR8HHmlLdFlT0KOOpfbHvI7EmzgFjbw0=";
-+      url = "mirror://cpan/authors/id/S/SR/SREZIC/Image-Info-1.45.tar.gz";
-+      hash = "sha256-nWwdKMKbE3saUVLmKAg9hDdXczbYvqGRYF3aINVbNTk=";
+-      url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-1.025.tar.gz";
+-      hash = "sha256-TwJ1y7HgEdfz/sYE3GtgwaxvAt78KYs9A31ur3vqcFg=";
++      url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-1.029.tar.gz";
++      hash = "sha256-/4mps2s44kVjxTjvN5LT//3Es4l4Ziw5Tlk+rRypKIc=";
      };
-     propagatedBuildInputs = [ IOStringy ];
-     meta = {
+     buildInputs = [
+-      pkgs.freetype
+       pkgs.fontconfig
++      pkgs.freetype
+       pkgs.libjpeg
+       pkgs.libpng
+     ];
