@@ -1,31 +1,29 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intiface-central: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 21:13:21 +0000
-Message-ID: <495967.patch.02865537ed1b@nixpkgs.nixlore.dev>
-In-Reply-To: <495967@nixpkgs.nixlore.dev>
-References: <495967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/utils: add regressions tests to genJqSecretsReplacement
+Date: Mon, 02 Mar 2026 21:14:55 +0000
+Message-ID: <495933.rc2874697368@nixpkgs.nixlore.dev>
+In-Reply-To: <495933.rc2874617054@nixpkgs.nixlore.dev>
+References: <495933@nixpkgs.nixlore.dev> <495933.rc2874617054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495967/commits/02865537ed1bd89689dce87cf629ef7b13458885
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495933#discussion_r2874697368
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intiface-central/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/utils/genJqSecretsReplacement.nix b/nixos/tests/utils/genJqSecretsReplacement.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +          got = machine.succeed("cat /var/lib/genJqTest-${name}/file")
+> +          print(got)
+> +          if "_secret" in got:
+> +              raise Exception("Found _secret in file")
+> +          expect = [${lib.concatMapStringsSep "," (x: ''"${x}"'') (test.expect or [ ])}]
+> +          for e in expect:
+> +              if e not in got:
+> +                 raise Exception(f"Did not find {e}")
 
-diff --git a/pkgs/by-name/in/intiface-central/package.nix b/pkgs/by-name/in/intiface-central/package.nix
-index 7d0f211678ca..10b3d4895487 100644
---- a/pkgs/by-name/in/intiface-central/package.nix
-+++ b/pkgs/by-name/in/intiface-central/package.nix
-@@ -151,7 +151,7 @@ flutter338.buildFlutterApplication {
-   extraWrapProgramArgs = "--chdir $out/app/intiface-central";
- 
-   postInstall = ''
--    install -Dm644 $out/app/intiface-central/data/flutter_assets/assets/icons/intiface_central_icon.png $out/share/pixmaps/intiface-central.png
-+    install -Dm644 $out/app/intiface-central/data/flutter_assets/assets/icons/intiface_central_icon.png $out/share/icons/hicolor/512x512/apps/intiface-central.png
-   '';
- 
-   desktopItems = [
+I thought about that but then I didn't really see how this would work with not json values. At least without making the code horrendous.
+
+For a concrete example, the monica module uses a key-value style function. https://github.com/NixOS/nixpkgs/blob/be9efab25b4164ab2ad0502cb5ca99ad321e52fc/nixos/modules/services/web-apps/monica.nix#L406-L424 `json.reads` won't work on those.
