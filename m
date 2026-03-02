@@ -1,47 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slackdump: 4.1.2 -> 4.3.0
+Subject: [PATCH 1/1] tailwindcss_4: 4.2.0 -> 4.2.1
 Date: Mon, 02 Mar 2026 03:43:17 +0000
-Message-ID: <495695.patch.49b249946f11@nixpkgs.nixlore.dev>
-In-Reply-To: <495695@nixpkgs.nixlore.dev>
-References: <495695@nixpkgs.nixlore.dev>
+Message-ID: <495696.patch.f6fe15c8ee79@nixpkgs.nixlore.dev>
+In-Reply-To: <495696@nixpkgs.nixlore.dev>
+References: <495696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495695/commits/49b249946f11b7ed1cd27a6bad3bb94964c7810d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495696/commits/f6fe15c8ee791a97a0d9e0eed8fdefffdef23c60
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slackdump/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tailwindcss_4/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
-index fc841e2aea68..8dffb3edc9f0 100644
---- a/pkgs/by-name/sl/slackdump/package.nix
-+++ b/pkgs/by-name/sl/slackdump/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
+index 475d6035125f..361ea215c529 100644
+--- a/pkgs/by-name/ta/tailwindcss_4/package.nix
++++ b/pkgs/by-name/ta/tailwindcss_4/package.nix
+@@ -7,7 +7,7 @@
+   makeWrapper,
+ }:
+ let
+-  version = "4.2.0";
++  version = "4.2.1";
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "tailwindcss has not been packaged for ${system} yet.";
  
- buildGoModule (finalAttrs: {
-   pname = "slackdump";
--  version = "4.1.2";
-+  version = "4.3.0";
+@@ -22,10 +22,10 @@ let
  
-   src = fetchFromGitHub {
-     owner = "rusq";
-     repo = "slackdump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Kt9FGQiGaWDOpJMeg/UFDcNO16skQ8qblYwl26Fr5Bk=";
-+    hash = "sha256-Ds3nggx1f389goOWelYXNviFRZ/h4XX54LgtU9oqklc=";
-   };
- 
-   nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.IOKitTools;
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-       "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
-     ];
- 
--  vendorHash = "sha256-3pZCGE8MLNIdU4zVDwkHJwPr7xHHDhnUlzidej6c4E0=";
-+  vendorHash = "sha256-fRvtdl0+uVhN6cQJxRsOw1vQsrcsPvcn/Tb7US7MKmM=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+   hash =
+     {
+-      aarch64-darwin = "sha256-2edZ/WYS3UQqnKpJ02ayTlCX6pgC01gp2j9ttu5cIEM=";
+-      aarch64-linux = "sha256-N2/U2iwp64GuBjjNL4SkMEr5JTLy8VdlVfQb20TBhdo=";
+-      x86_64-darwin = "sha256-GM1ruU0PJv+KD6ipZr656ja+osfERDl/dhmiuIAmDmU=";
+-      x86_64-linux = "sha256-j2Xi0hxnXx6NJlIZl50X0QY0wfVTovWDJlt+2yhyZDI=";
++      aarch64-darwin = "sha256-5RCveSh1DJ7o1f8uXpgIi9W5moqOLFVGaGIcfhUfqR8=";
++      aarch64-linux = "sha256-2H5khrs/cLBO8dyqzE7mVIpaFfv1IbMbwk0sd09oqVE=";
++      x86_64-darwin = "sha256-AZ5c+kQZku3idyxvquuNf7FyaqtQsROMCqOOiPS3vUQ=";
++      x86_64-linux = "sha256-OejU4ks8g7Cm5p4QCpcvvHXV/vjc5Hs92sPPkt6oH+M=";
+     }
+     .${system} or throwSystem;
+ in
