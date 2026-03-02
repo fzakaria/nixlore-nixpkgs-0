@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sylr" <sylr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlTestHook: use meta.badPlatforms to allow usage of lib.meta.availableOn; libpqxx: use lib.meta.availableOn to only run tests when supported
-Date: Mon, 02 Mar 2026 12:13:48 +0000
-Message-ID: <493674.merged.1772453628@nixpkgs.nixlore.dev>
-In-Reply-To: <493674@nixpkgs.nixlore.dev>
-References: <493674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 4 - 2026-02-24
+Date: Mon, 02 Mar 2026 13:54:18 +0000
+Message-ID: <493587.c3984552033@nixpkgs.nixlore.dev>
+In-Reply-To: <493587@nixpkgs.nixlore.dev>
+References: <493587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493674
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493587#issuecomment-3984552033
+X-GitHub-Login: sylr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 044caf719b418f74f388fe712177c63fd84111e5.
+Any chance this could wait for go1.25.8 to be released on [March 5th](https://groups.google.com/g/golang-dev/c/VFvPiRJMY2k/m/ZO9LbfpmBAAJ?utm_medium=email&utm_source=footer&pli=1) ?
