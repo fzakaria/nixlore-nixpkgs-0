@@ -1,15 +1,20 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] zfs_2_3: 2.3.5 -> 2.3.6, zfs_2_4: 2.4.0 -> 2.4.1
-Date: Mon, 02 Mar 2026 08:31:19 +0000
-Message-ID: <493840.c3982907318@nixpkgs.nixlore.dev>
-In-Reply-To: <493840@nixpkgs.nixlore.dev>
-References: <493840@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Connection to the local host terminated.
+Date: Mon, 02 Mar 2026 08:44:50 +0000
+Message-ID: <493934.c3982969226@nixpkgs.nixlore.dev>
+In-Reply-To: <493934@nixpkgs.nixlore.dev>
+References: <493934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493840#issuecomment-3982907318
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493934#issuecomment-3982969226
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be good to go now, I think! :)
+Oh lol no need for adding a regression test, the `pam-lastlog` tests actually started failing on unstable due to this issue:
+
+https://hydra.nixos.org/job/nixos/unstable/nixos.tests.pam-lastlog.x86_64-linux
+
+
+Should these be a channel blocker? :hmm:
