@@ -1,54 +1,37 @@
 From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] octavePackages.sockets: 1.4.1 -> 1.5.0
-Date: Mon, 02 Mar 2026 21:56:56 +0000
-Message-ID: <495985.patch.e91a64eeda91@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] octavePackages.queueing: 1.2.7 -> 1.2.8
+Date: Mon, 02 Mar 2026 21:56:57 +0000
+Message-ID: <495985.patch.310a26b619a6@nixpkgs.nixlore.dev>
 In-Reply-To: <495985@nixpkgs.nixlore.dev>
 References: <495985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985/commits/e91a64eeda91cce45db93bbc117ffaf7db77365a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495985/commits/310a26b619a6a033c5ee3e8142e10dd49384f221
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/sockets/default.nix        | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/development/octave-modules/queueing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/sockets/default.nix b/pkgs/development/octave-modules/sockets/default.nix
-index 340c9bf74d16..905c3fe8c8cf 100644
---- a/pkgs/development/octave-modules/sockets/default.nix
-+++ b/pkgs/development/octave-modules/sockets/default.nix
-@@ -1,16 +1,26 @@
- {
-   buildOctavePackage,
-   lib,
--  fetchurl,
-+  fetchFromGitHub,
-+  nix-update-script,
- }:
+diff --git a/pkgs/development/octave-modules/queueing/default.nix b/pkgs/development/octave-modules/queueing/default.nix
+index f8f9e76c90e9..9256479c8708 100644
+--- a/pkgs/development/octave-modules/queueing/default.nix
++++ b/pkgs/development/octave-modules/queueing/default.nix
+@@ -6,11 +6,11 @@
  
  buildOctavePackage rec {
-   pname = "sockets";
--  version = "1.4.1";
-+  version = "1.5.0";
+   pname = "queueing";
+-  version = "1.2.7";
++  version = "1.2.8";
  
--  src = fetchurl {
+   src = fetchurl {
 -    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-u5Nb9PVyMoR0lIzXEMtkZntXbBfpyXrtLB8U+dkgYrc=";
-+  src = fetchFromGitHub {
-+    owner = "gnu-octave";
-+    repo = "octave-sockets";
-+    tag = "release-${version}";
-+    sha256 = "sha256-l5W/mLYVcTRYKLCzM8MQW7nad+Gq0fy2XKQmdH8GG/Y=";
-+  };
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "release-(.*)"
-+    ];
+-    sha256 = "1yhw277i1qgmddf6wbfb6a4zrfhvplkmfr20q1l15z4xi8afnm6d";
++    url = "https://github.com/mmarzolla/queueing/releases/download/${version}/${pname}-${version}.tar.gz";
++    sha256 = "sha256-kJGURTYig+aImnjXu8ldyqFAJDqV+fpUzR+h6OdvwzM=";
    };
  
    meta = {
