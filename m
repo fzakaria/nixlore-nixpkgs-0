@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpewebkit: init at 2.50.6
-Date: Mon, 02 Mar 2026 22:51:12 +0000
-Message-ID: <495988.r3879173303@nixpkgs.nixlore.dev>
-In-Reply-To: <495988@nixpkgs.nixlore.dev>
-References: <495988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] build(deps): bump actions/upload-artifact from 6.0.0 to 7.0.0
+Date: Mon, 02 Mar 2026 22:51:33 +0000
+Message-ID: <495996.merged.1772491893@nixpkgs.nixlore.dev>
+In-Reply-To: <495996@nixpkgs.nixlore.dev>
+References: <495996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495988#pullrequestreview-3879173303
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495996
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there.
-
-It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
+Merged into release-25.11 as 110d9798a646a633d359d1f79a398965dd92031f.
