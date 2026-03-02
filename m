@@ -1,35 +1,55 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wfuzz: drop moot patch
-Date: Mon, 02 Mar 2026 08:51:59 +0000
-Message-ID: <495753.patch.7177a0807c4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wfuzz: modernize
+Date: Mon, 02 Mar 2026 08:52:00 +0000
+Message-ID: <495753.patch.13286f562f42@nixpkgs.nixlore.dev>
 In-Reply-To: <495753@nixpkgs.nixlore.dev>
 References: <495753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495753/commits/7177a0807c4ed06a73b8f7869ab2ae889b275004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495753/commits/13286f562f4259bf23704ad6fa2af7c86934b03e
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #493740
 ---
- pkgs/development/python-modules/wfuzz/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/python-modules/wfuzz/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-index 2fdce5236819..d1d63ab4deaa 100644
+index d1d63ab4deaa..058836e43726 100644
 --- a/pkgs/development/python-modules/wfuzz/default.nix
 +++ b/pkgs/development/python-modules/wfuzz/default.nix
-@@ -37,11 +37,6 @@ buildPythonPackage rec {
-     })
-   ];
+@@ -16,7 +16,7 @@
+   legacy-cgi,
+ }:
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "pyparsing>=2.4*" "pyparsing>=2.4"
--  '';
--
-   build-system = [ setuptools ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "wfuzz";
+   version = "3.1.1";
+   pyproject = true;
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "xmendez";
+     repo = "wfuzz";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-OYMZHo0ujRzwOcE+EKRNPxffxVbbiMHe+AqBz7q/u2A=";
+   };
  
-   dependencies = [
+@@ -75,7 +75,7 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = {
+-    changelog = "https://github.com/xmendez/wfuzz/releases/tag/${src.tag}";
++    changelog = "https://github.com/xmendez/wfuzz/releases/tag/${finalAttrs.src.tag}";
+     description = "Web content fuzzer to facilitate web applications assessments";
+     longDescription = ''
+       Wfuzz provides a framework to automate web applications security assessments
+@@ -86,4 +86,4 @@ buildPythonPackage rec {
+     license = with lib.licenses; [ gpl2Only ];
+     maintainers = with lib.maintainers; [ pamplemousse ];
+   };
+-}
++})
