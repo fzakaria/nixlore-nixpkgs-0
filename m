@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxker: 0.12.0 -> 0.13.0
-Date: Mon, 02 Mar 2026 22:50:47 +0000
-Message-ID: <495999.patch.668a32df84ba@nixpkgs.nixlore.dev>
-In-Reply-To: <495999@nixpkgs.nixlore.dev>
-References: <495999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpewebkit: init at 2.50.6
+Date: Mon, 02 Mar 2026 22:51:12 +0000
+Message-ID: <495988.r3879173303@nixpkgs.nixlore.dev>
+In-Reply-To: <495988@nixpkgs.nixlore.dev>
+References: <495988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495999/commits/668a32df84bac5310edcc44b8ad76ae386acfc20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495988#pullrequestreview-3879173303
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hey there.
 
-diff --git a/pkgs/by-name/ox/oxker/package.nix b/pkgs/by-name/ox/oxker/package.nix
-index 61c330f71359..6b1635ad994a 100644
---- a/pkgs/by-name/ox/oxker/package.nix
-+++ b/pkgs/by-name/ox/oxker/package.nix
-@@ -10,14 +10,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxker";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-cTusvvxr2ec2Qy6iWwGRmPcvGpRMOKxzrAx/qRvj+BE=";
-+    hash = "sha256-4rIqZOWYqd7zUrDmEIZTH7iDRzed8on6UeP871M/KAI=";
-   };
- 
--  cargoHash = "sha256-X5iNAwp0DcXoT82ZLq37geifztvJ/zZgOgM3SycAazA=";
-+  cargoHash = "sha256-/Uw8IDVHmWpClAwWol2t10biDD3AGkZQDz5fmRSLlRI=";
- 
-   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-     "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_one_definition"
+It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
