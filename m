@@ -1,30 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Mon, 02 Mar 2026 17:52:34 +0000
-Message-ID: <495637.rc2873853839@nixpkgs.nixlore.dev>
-In-Reply-To: <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev> <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 10.3.0 -> 11.1.0
+Date: Mon, 02 Mar 2026 17:53:02 +0000
+Message-ID: <495669.c3985954564@nixpkgs.nixlore.dev>
+In-Reply-To: <495669@nixpkgs.nixlore.dev>
+References: <495669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#discussion_r2873853839
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495669#issuecomment-3985954564
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail ', "setuptools_changelog_shortener"' ""
-> +  '';
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  # some transitive deps incompatible <3.12
-> +  disabled = pythonOlder "3.12";
-
-```suggestion
-```
-
-We don't support Python 3.11 and earlier, so OK to remove.
+I have no idea about that build error @doronbehar. I don't have any darwin machines to try this on, so I can only guess. Could you redo the build with `-j 1` and post the full log, please?
