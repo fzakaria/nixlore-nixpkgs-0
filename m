@@ -1,49 +1,44 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "Thorsten Weber" <cpt.chaos83@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolt: 1.81.2 -> 1.83.0
-Date: Mon, 02 Mar 2026 22:26:24 +0000
-Message-ID: <495994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolt: 1.81.2 -> 1.83.0
+Date: Mon, 02 Mar 2026 22:26:25 +0000
+Message-ID: <495994.patch.7477729614d3@nixpkgs.nixlore.dev>
+In-Reply-To: <495994@nixpkgs.nixlore.dev>
+References: <495994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495994/commits/7477729614d309c2d0cba139fc605db4fdb5553c
 X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update dolt package so nix users can enjoy new features.
-especially https://www.dolthub.com/blog/2026-02-13-announcing-git-remote-support-in-dolt/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495994
-base-commit: 9159f114fabf9f9a8b63c6c063f5125ccc8d052b
+ pkgs/by-name/do/dolt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
+index ddb1ba53a4d2..160f2bc56d14 100644
+--- a/pkgs/by-name/do/dolt/package.nix
++++ b/pkgs/by-name/do/dolt/package.nix
+@@ -7,18 +7,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dolt";
+-  version = "1.81.2";
++  version = "1.83.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dolthub";
+     repo = "dolt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dL6WJvApRGC8ADFowms81YbJpLbbTyNQfI/RIotgTdc=";
++    hash = "sha256-rEImycuuuX3IAPnkCnA1n6mjauzqQR7Z8eVgkx48Pig=";
+   };
+ 
+   modRoot = "./go";
+   subPackages = [ "cmd/dolt" ];
+-  vendorHash = "sha256-wufwBlRiRiNVZgkBFRqZIB6vNeWBBaCDdV2tcynhatk=";
++  vendorHash = "sha256-599NDn2SXvKwwaAzpgw/zp8703uG62rF1jlS7FYUYFo=";
+   proxyVendor = true;
+   doCheck = false;
+ 
