@@ -1,17 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvzge: init at 0.7.1
-Date: Mon, 02 Mar 2026 21:00:50 +0000
-Message-ID: <495401.c3986889920@nixpkgs.nixlore.dev>
-In-Reply-To: <495401@nixpkgs.nixlore.dev>
-References: <495401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts_query_ls: 3.15.1 -> 3.16.0
+Date: Mon, 02 Mar 2026 21:21:39 +0000
+Message-ID: <495274.r3878742620@nixpkgs.nixlore.dev>
+In-Reply-To: <495274@nixpkgs.nixlore.dev>
+References: <495274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495401#issuecomment-3986889920
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495274#pullrequestreview-3878742620
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> dubious legal status aside 😆 
+Approved.
 
-Yeah but [`lib.licenses.illegal`](https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2855478207) still isn't a thing yet.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
