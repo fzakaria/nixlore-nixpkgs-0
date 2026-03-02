@@ -1,44 +1,28 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linuxPackages.nvidiaPackages.dc_5{3,7}5.fabricmanager: use versionCheckHook
-Date: Mon, 02 Mar 2026 15:00:45 +0000
-Message-ID: <495862.patch.e11b385250fc@nixpkgs.nixlore.dev>
-In-Reply-To: <495862@nixpkgs.nixlore.dev>
-References: <495862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifile: 0.9.15.7 -> 0.9.15.9
+Date: Mon, 02 Mar 2026 15:00:56 +0000
+Message-ID: <495698.c3984924125@nixpkgs.nixlore.dev>
+In-Reply-To: <495698@nixpkgs.nixlore.dev>
+References: <495698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495862/commits/e11b385250fc6ef2bff9f009b70a176731deda5a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495698#issuecomment-3984924125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Darcy Owens <owens.darcy67@gmail.com>
----
- pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@ymstnt wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-index d6ba2b7c38da..f81a304ba152 100644
---- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-@@ -7,6 +7,7 @@ nvidia_x11: sha256:
-   patchelf,
-   zlib,
-   glibc,
-+  versionCheckHook,
- }:
- 
- let
-@@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
- 
-     runHook postCheck
-   '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-   # Default stdenv fixup shrinkings cause undefined symbols when trying to run
-   # meta.mainProgram
-   dontFixup = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ymstnt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ymstnt is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
