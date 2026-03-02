@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapv: 0.2.1.0 -> 0.2.1.1
-Date: Mon, 02 Mar 2026 22:09:55 +0000
-Message-ID: <495078.merged.1772489395@nixpkgs.nixlore.dev>
-In-Reply-To: <495078@nixpkgs.nixlore.dev>
-References: <495078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: 3.9.11 -> 3.10.0
+Date: Mon, 02 Mar 2026 22:15:38 +0000
+Message-ID: <495512.r3878973387@nixpkgs.nixlore.dev>
+In-Reply-To: <495512@nixpkgs.nixlore.dev>
+References: <495512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495078
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495512#pullrequestreview-3878973387
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 70791cc10ceed68bce1e0ce7250548b76b87d708.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
