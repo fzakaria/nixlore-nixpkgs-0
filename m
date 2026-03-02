@@ -1,48 +1,49 @@
-From: "Aadniz" <Aadniz@users.noreply.github.com>
+From: "Aadniz" <8147434+Aadniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] searxng: 0-unstable-2026-02-22 -> 0-unstable-2026-03-02
-Date: Mon, 02 Mar 2026 14:07:42 +0000
-Message-ID: <495845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searxng: 0-unstable-2026-02-22 -> 0-unstable-2026-03-02
+Date: Mon, 02 Mar 2026 14:07:43 +0000
+Message-ID: <495845.patch.27a082254c56@nixpkgs.nixlore.dev>
+In-Reply-To: <495845@nixpkgs.nixlore.dev>
+References: <495845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495845/commits/27a082254c56af9296f2a04029303c149c2ae8b9
 X-GitHub-Login: Aadniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update SearXNG to 2026-03-02, and add python requirement `cloudscraper` as seen in commit: https://github.com/searxng/searxng/commit/c3e3d2d85de1d82ecb6bbde469c1961306c268f7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495845
-base-commit: b804b6b992ac690f1403a601801a9082bebea22f
+ pkgs/by-name/se/searxng/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index cff29a46c7fb..87e14de305c0 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -13,14 +13,14 @@ in
+ python.pkgs.toPythonModule (
+   python.pkgs.buildPythonApplication rec {
+     pname = "searxng";
+-    version = "0-unstable-2026-02-22";
++    version = "0-unstable-2026-03-02";
+     pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "searxng";
+       repo = "searxng";
+-      rev = "5054e69844cbedfa0f5184955d662d944bcd35c1";
+-      hash = "sha256-JfkBDKggxJwdhLMaFBSlzYyE/6+U9j7i9e83jqGr5Tc=";
++      rev = "dd98f761ad393e9efce113bfe56cfd40aa10ed2a";
++      hash = "sha256-LSNStNZZddtWYbppPL4pNqT0oVcem/FLZFhk1DELG84=";
+     };
+ 
+     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+@@ -53,6 +53,7 @@ python.pkgs.toPythonModule (
+       [
+         babel
+         certifi
++        cloudscraper
+         fasttext-predict
+         flask
+         flask-babel
