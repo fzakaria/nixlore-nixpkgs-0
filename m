@@ -1,39 +1,36 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] perlPackages.LongJump: 0.000001 -> 0.000003
-Date: Mon, 02 Mar 2026 09:01:01 +0000
-Message-ID: <495754.patch.ea9b3eac5216@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] perlPackages.MCE: 1.901 -> 1.902
+Date: Mon, 02 Mar 2026 09:01:02 +0000
+Message-ID: <495754.patch.29a84bad5c03@nixpkgs.nixlore.dev>
 In-Reply-To: <495754@nixpkgs.nixlore.dev>
 References: <495754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/ea9b3eac521696b409dccedf75dd12eab8bdc125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495754/commits/29a84bad5c03d298105e6572eb6e3c6b03e774a8
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6fadf7ece037..f534b2ecb96d 100644
+index f534b2ecb96d..5806b658e9ef 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20262,12 +20262,13 @@ with self;
+@@ -20120,10 +20120,10 @@ with self;
  
-   LongJump = buildPerlPackage {
-     pname = "Long-Jump";
--    version = "0.000001";
-+    version = "0.000003";
+   MCE = buildPerlPackage {
+     pname = "MCE";
+-    version = "1.901";
++    version = "1.902";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/EX/EXODIST/Long-Jump-0.000001.tar.gz";
--      hash = "sha256-1dZFbYaZK1Wdj2b8kJYPkZKSzTgDwTQD+qxXV2LHevQ=";
-+      url = "mirror://cpan/authors/id/E/EX/EXODIST/Long-Jump-0.000003.tar.gz";
-+      hash = "sha256-W0rvEiHdo92XCOe42nP/2LjbvPVxcmrGz6EVWgw4IGQ=";
+-      url = "mirror://cpan/authors/id/M/MA/MARIOROY/MCE-1.901.tar.gz";
+-      hash = "sha256-3RRrHpmFPjPBzbtowgJK7nQGeseDlNUbgdH6so9Q0TU=";
++      url = "mirror://cpan/authors/id/M/MA/MARIOROY/MCE-1.902.tar.gz";
++      hash = "sha256-VZryjVMQMCymNZnlnw3XbDJHtFI0ScJ0XF7xWZaAUaE=";
      };
-     buildInputs = [ Test2Suite ];
-+    propagatedBuildInputs = [ Importer ];
      meta = {
-       description = "Mechanism for returning to a specific point from a deeply nested stack";
-       license = with lib.licenses; [
+       description = "Many-Core Engine for Perl providing parallel processing capabilities";
