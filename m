@@ -1,51 +1,80 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "Franta Bartik" <fb@franta.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird-lg: 1.3.11 -> 1.4.4
-Date: Mon, 02 Mar 2026 15:57:09 +0000
-Message-ID: <495875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird-lg: 1.3.11 -> 1.4.4
+Date: Mon, 02 Mar 2026 15:57:10 +0000
+Message-ID: <495875.patch.f22488522f87@nixpkgs.nixlore.dev>
+In-Reply-To: <495875@nixpkgs.nixlore.dev>
+References: <495875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495875/commits/f22488522f87eb3a12d9debabefd45125cfa5fa0
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-* Updated `bird-lg` to [1.4.4](https://github.com/xddxdd/bird-lg-go/releases/tag/v1.4.4)
-  - Adding vrf support by @frantathefranta in https://github.com/xddxdd/bird-lg-go/pull/138
-  - Use more robust method to get host/port from WHOIS server setting (https://github.com/xddxdd/bird-lg-go/issues/137)
-* Added an update script
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495875
-base-commit: d7cefed47654b25f03d0ba27516f2f8f801dea82
+ pkgs/by-name/bi/bird-lg/package.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bird-lg/package.nix b/pkgs/by-name/bi/bird-lg/package.nix
+index 1ad9d568af3c..317b2f0651d5 100644
+--- a/pkgs/by-name/bi/bird-lg/package.nix
++++ b/pkgs/by-name/bi/bird-lg/package.nix
+@@ -2,6 +2,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
++  nix-update-script,
+   symlinkJoin,
+ }:
+ let
+@@ -9,13 +10,13 @@ let
+     { modRoot, vendorHash }:
+     buildGoModule rec {
+       pname = "bird-lg-${modRoot}";
+-      version = "1.3.11";
++      version = "1.4.4";
+ 
+       src = fetchFromGitHub {
+         owner = "xddxdd";
+         repo = "bird-lg-go";
+         rev = "v${version}";
+-        hash = "sha256-C0JC8vLLEk+d6vlrtuW7tHj06K7A3HBjKXZ5Nt+2i4I=";
++        hash = "sha256-60QyqilUI0yNCTZrCyUZhQYFio0gP/Z5Lcb3btlQRaE=";
+       };
+ 
+       doDist = false;
+@@ -41,19 +42,30 @@ let
+ 
+   bird-lg-frontend = generic {
+     modRoot = "frontend";
+-    vendorHash = "sha256-kNysGHtOUtYGHDFDlYNzdkCXGUll105Triy4UR7UP0M=";
++    vendorHash = "sha256-tqpDH7KfpwPuOvIfx3vVclMGOMNFroiBcNb1lN0PtQc=";
+   };
+ 
+   bird-lg-proxy = generic {
+     modRoot = "proxy";
+-    vendorHash = "sha256-iosWHHeJyqMPF+Y01+mj70HDKWw0FAZKDpEESAwS/i4=";
++    vendorHash = "sha256-9BpsRIIidBEm+ivwFIo00H9MTH4R3kkze/W/HaH8124=";
+   };
+ in
+ symlinkJoin {
+   pname = "bird-lg";
+-  inherit (bird-lg-frontend) version meta;
++  inherit (bird-lg-frontend) version meta src;
+   paths = [
+     bird-lg-frontend
+     bird-lg-proxy
+   ];
++  passthru = {
++    inherit bird-lg-frontend bird-lg-proxy;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "bird-lg-frontend"
++        "--subpackage"
++        "bird-lg-proxy"
++      ];
++    };
++  };
+ }
