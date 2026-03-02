@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crossplane-cli: 2.1.3 -> 2.2.0
-Date: Mon, 02 Mar 2026 11:38:49 +0000
-Message-ID: <493672.c3983846645@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 11:44:18 +0000
+Message-ID: <493672.merged.1772451858@nixpkgs.nixlore.dev>
 In-Reply-To: <493672@nixpkgs.nixlore.dev>
 References: <493672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493672#issuecomment-3983846645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493672
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@selfuryon wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: selfuryon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: selfuryon is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 02d0d84cbb1d5669536ba616a748c55dd821ecbc.
