@@ -1,19 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mdbook-linkcheck2: init at 0.12.0
-Date: Mon, 02 Mar 2026 13:19:56 +0000
-Message-ID: <491741.c3984353870@nixpkgs.nixlore.dev>
-In-Reply-To: <491741@nixpkgs.nixlore.dev>
-References: <491741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prst: init at 13.3
+Date: Mon, 02 Mar 2026 23:17:27 +0000
+Message-ID: <491908.c3987565639@nixpkgs.nixlore.dev>
+In-Reply-To: <491908@nixpkgs.nixlore.dev>
+References: <491908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491741#issuecomment-3984353870
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491908#issuecomment-3987565639
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There could theoretically be users who are still on mdbook <0.5, that are using it, so I'm not sure what the correct approach is
+## `nixpkgs-review` result
 
-No, not on master/unstable. We did ship 0.4.52 in 25.11, but unstable is on mdbook 0.5.2. And we don't support mixing different releases.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So dropping the old one seems fine. If it's the spiritual successor, replacing it would also be fine. A note in the release note would be correct then, though
+Command: `nixpkgs-review pr 491908`
+Commit: `9e33efd8581407e7c14b7a346f187f2e717f901d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prst
