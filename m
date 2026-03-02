@@ -1,17 +1,27 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkmate-capture: init at 1.3.2
-Date: Mon, 02 Mar 2026 13:35:56 +0000
-Message-ID: <493358.c3984446243@nixpkgs.nixlore.dev>
-In-Reply-To: <493358@nixpkgs.nixlore.dev>
-References: <493358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-cli-zig: init at 0.3.5
+Date: Mon, 02 Mar 2026 15:13:47 +0000
+Message-ID: <493300.rc2873001543@nixpkgs.nixlore.dev>
+In-Reply-To: <493300.rc2867678976@nixpkgs.nixlore.dev>
+References: <493300@nixpkgs.nixlore.dev> <493300.rc2867678976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493358#issuecomment-3984446243
-X-GitHub-Login: robertjakub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#discussion_r2873001543
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the nixos module, please add at least a basic nixos test to check if the service comes up and exposes the expected metrics at `/api/v1/metrics`. The way the module is right now, I suspect it won't be able to collect anything more than CPU, memory and OS information.
+> diff --git a/pkgs/by-name/fa/fast-cli/package.nix b/pkgs/by-name/fa/fast-cli/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +          src
+> +          pname
+> +          version
+> +          ;
+> +        hash = "sha256-89ig8lO5Yb9qFlJ1yL3NDDfKeZDl/CeM6qFxT40eOf8=";
+> +      }
+> +    } $ZIG_GLOBAL_CACHE_DIR/p
+> +  '';
 
-I wrote a test (just to check if the /health and /api/v1/metrics/host are accessible). And fixed the service - you are right, it collects the disk information but not the network.
+That worked like a charm. Thank you!
