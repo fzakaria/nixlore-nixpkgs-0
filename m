@@ -1,27 +1,20 @@
-From: "Verantor" <Verantor@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nautilus-admin-gtk4: init at 1.2.0
-Date: Mon, 02 Mar 2026 08:48:48 +0000
-Message-ID: <489094.rc2871203623@nixpkgs.nixlore.dev>
-In-Reply-To: <489094.rc2869786757@nixpkgs.nixlore.dev>
-References: <489094@nixpkgs.nixlore.dev> <489094.rc2869786757@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Error: Command "--ozone-platform=wayland" not found
+Date: Mon, 02 Mar 2026 09:16:03 +0000
+Message-ID: <489339.c3983108662@nixpkgs.nixlore.dev>
+In-Reply-To: <489339@nixpkgs.nixlore.dev>
+References: <489339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489094#discussion_r2871203623
-X-GitHub-Login: Verantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489339#issuecomment-3983108662
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nautilus-admin-gtk4/package.nix b/pkgs/by-name/na/nautilus-admin-gtk4/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Extension for Nautilus to do administrative operations";
-> +    homepage = "https://github.com/MacTavishAO/nautilus-admin-gtk4";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.linux;
-> +    maintainers = [ ];
-
-First of all, thank you for your response and I guess I can be added as a maintainer.
+i was unable to reproduce this when testing #487401 and would appreciate someone to help me out there since i don't have much time to look into this
+i opened a shell with obsidian 1.12.4 using the following command:
+```sh
+NIXPKGS_ALLOW_UNFREE=1 nix shell "github:ddogfoodd/nixpkgs/update-obsidian#obsidian" --impure
+```
+i set `NIXOS_OZONE_WL` to 1 and had no issues using `obsidian version`.
