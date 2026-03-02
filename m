@@ -1,41 +1,61 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: 2.6.1 -> 3.0.4
-Date: Mon, 02 Mar 2026 12:32:53 +0000
-Message-ID: <492466.c3984123297@nixpkgs.nixlore.dev>
-In-Reply-To: <492466@nixpkgs.nixlore.dev>
-References: <492466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: replace all pre-compiled binaries, music-assistant: bring back airplay support
+Date: Mon, 02 Mar 2026 15:08:07 +0000
+Message-ID: <492341.c3984963961@nixpkgs.nixlore.dev>
+In-Reply-To: <492341@nixpkgs.nixlore.dev>
+References: <492341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492466#issuecomment-3984123297
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492341#issuecomment-3984963961
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also seems that it does not actually run and stacktraces at startup.
+@SuperSandro2000
 
-```
-Mar 02 06:55:16 surrealdb systemd[1]: Started A scalable, distributed, collaborative, document-graph database, for the realtime web.
-Mar 02 06:55:16 surrealdb surreal[494]:  .d8888b.                                             888 8888888b.  888888b.
-Mar 02 06:55:16 surrealdb surreal[494]: d88P  Y88b                                            888 888  'Y88b 888  '88b
-Mar 02 06:55:16 surrealdb surreal[494]: Y88b.                                                 888 888    888 888  .88P
-Mar 02 06:55:16 surrealdb surreal[494]:  'Y888b.   888  888 888d888 888d888  .d88b.   8888b.  888 888    888 8888888K.
-Mar 02 06:55:16 surrealdb surreal[494]:     'Y88b. 888  888 888P'   888P'   d8P  Y8b     '88b 888 888    888 888  'Y88b
-Mar 02 06:55:16 surrealdb surreal[494]:       '888 888  888 888     888     88888888 .d888888 888 888    888 888    888
-Mar 02 06:55:16 surrealdb surreal[494]: Y88b  d88P Y88b 888 888     888     Y8b.     888  888 888 888  .d88P 888   d88P
-Mar 02 06:55:16 surrealdb surreal[494]:  'Y8888P'   'Y88888 888     888      'Y8888  'Y888888 888 8888888P'  8888888P'
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.271822Z  INFO surrealdb_server::env: Running 3.0.1 for linux on x86_64
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.271894Z  INFO surrealdb::core::kvs::ds: Starting kvs store at absolute path rocksdb:/var/lib/surrealdb
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.272837Z  INFO surrealdb::core::kvs::rocksdb: Background thread count: 8
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.273607Z  INFO surrealdb::core::kvs::rocksdb: Maximum background jobs count: 16
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.273619Z  INFO surrealdb::core::kvs::rocksdb: Maximum number of open files: 1024
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.273622Z  INFO surrealdb::core::kvs::rocksdb: Number of log files to keep: 10
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.273624Z  INFO surrealdb::core::kvs::rocksdb: Target file size for compaction: 67108864
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.273626Z  INFO surrealdb::core::kvs::rocksdb: Target file size compaction multiplier: 2
-Mar 02 06:55:16 surrealdb surreal[494]: 2026-03-02T11:55:16.273628Z  INFO surrealdb::core::kvs::rocksdb: Number of files to trigger compaction: 4
-Mar 02 06:55:16 surrealdb surreal[494]: thread 'main' (494) panicked at /build/surrealdb-3.0.1-vendor/sysinfo-0.37.2/src/unix/linux/system.rs:645:9:
-Mar 02 06:55:16 surrealdb surreal[494]: You need to call System::refresh_memory before trying to get cgroup limits!
-Mar 02 06:55:16 surrealdb surreal[494]: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-Mar 02 06:55:17 surrealdb systemd[1]: surrealdb.service: Main process exited, code=dumped, status=6/ABRT
-Mar 02 06:55:17 surrealdb systemd[1]: surrealdb.service: Failed with result 'core-dump'.
+> I would go on with that PR for now since I think we are in a much better position right now than we were before.
+
+I agree, this is shaping up nicely, just frustrating that the actual functionality of the library is running into the same issue I had.
+
+> Can you build the package without stripping, start the binary with gdb and then type and run the following:
+```console
+$ nix run nixpkgs#gdb -- -ex run -ex bt --args \
+    ./result/bin/cliraop -alac -secret 'SuperSecret' -volume 50 192.168.0.99 /path/to/music.m4a
+GNU gdb (GDB) 17.1
+Copyright (C) 2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-unknown-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./result/bin/cliraop...
+Starting program: /nix/store/qxjm670w5cy92yvamh6ad3ynmhs4hb42-libraop-0-unstable-2026-02-09/bin/cliraop -alac -secret SuperSecret -volume 50 192.168.0.99 /path/to/music.m4a
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/wb6rhpznjfczwlwx23zmdrrw74bayxw4-glibc-2.42-47/lib/libthread_db.so.1".
+[09:16:44.988] main:480 Binding to 192.168.0.98 [eno1] with mask 0xffffff00
+[09:16:44.988] main:537 Using existing audio source: /path/to/music.m4a (file)
+[09:16:44.996] raopcl_create:716 [0x5555555bdd70]: using ALAC coding
+[09:16:44.997] main:650 Connecting to player: 192.168.0.99 (192.168.0.99:5000)
+[09:16:45.101] raopcl_connect:1003 [0x5555555bdd70]: local interface 192.168.0.98
+[09:16:45.126] exec_request:722 [0x5555555bb790]: Body data len 96
+[New Thread 0x7ffff72546c0 (LWP 1755500)]
+[09:16:55.192] exec_request:655 [0x5555555bb790]: response :  request failed
+
+Thread 1 "cliraop" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7412a24 in __pthread_clockjoin_ex () from /nix/store/wb6rhpznjfczwlwx23zmdrrw74bayxw4-glibc-2.42-47/lib/libc.so.6
+#0  0x00007ffff7412a24 in __pthread_clockjoin_ex () from /nix/store/wb6rhpznjfczwlwx23zmdrrw74bayxw4-glibc-2.42-47/lib/libc.so.6
+#1  0x000055555556567a in _raopcl_terminate_rtp (p=p@entry=0x5555555bdd70) at src/raop_client.c:737
+#2  0x0000555555565720 in _raopcl_disconnect (p=p@entry=0x5555555bdd70, force=force@entry=true) at src/raop_client.c:1141
+#3  0x00005555555675b6 in raopcl_connect (p=0x5555555bdd70, peer=..., destport=<optimized out>, set_volume=set_volume@entry=true) at src/raop_client.c:1097
+#4  0x000055555555ff21 in main (argc=<optimized out>, argv=<optimized out>) at src/cliraop.c:651
+(gdb)
 ```
