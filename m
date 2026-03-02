@@ -1,77 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump actions/upload-artifact from 6.0.0 to 7.0.0
-Date: Mon, 02 Mar 2026 22:36:50 +0000
-Message-ID: <495996.patch.ed0235dde82d@nixpkgs.nixlore.dev>
-In-Reply-To: <495996@nixpkgs.nixlore.dev>
-References: <495996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.langchain-huggingface: 1.2.0 -> 1.2.1
+Date: Mon, 02 Mar 2026 22:38:58 +0000
+Message-ID: <495997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495996/commits/ed0235dde82d635fdcb95775b493fac0e75ec1da
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495997
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6.0.0 to 7.0.0.
-- [Release notes](https://github.com/actions/upload-artifact/releases)
-- [Commits](https://github.com/actions/upload-artifact/compare/b7c566a772e6b6bfb58ed0dc250532a479d7789f...bbbca2ddaa5d8feaa63e36b76fdaad77386f024f)
+https://github.com/langchain-ai/langchain/releases/tag/langchain-huggingface%3D%3D1.2.1
+
+1. Version bump (solves import issue with huggingface-hub)
+2. Migrate to `finalAttrs`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-updated-dependencies:
-- dependency-name: actions/upload-artifact
-  dependency-version: 7.0.0
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 60662ebb5e90bf79b5871db9065864b364eb0a57)
----
- .github/workflows/build.yml | 2 +-
- .github/workflows/eval.yml  | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 48d69eeaea4a..23ad08728f6e 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -104,7 +104,7 @@ jobs:
-         if: |
-           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-           contains(fromJSON(inputs.baseBranch).type, 'primary')
--        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
-         with:
-           name: ${{ inputs.artifact-prefix }}nixos-manual-${{ matrix.name }}
-           path: nixos-manual
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 307ba4442540..76c58b79621f 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -238,7 +238,7 @@ jobs:
-             --out-link diff
- 
-       - name: Upload outpaths diff and stats
--        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
-         with:
-           name: ${{ inputs.artifact-prefix }}${{ matrix.version && format('{0}-', matrix.version) || '' }}diff-${{ matrix.system }}
-           path: diff/*
-@@ -279,7 +279,7 @@ jobs:
-             --out-link combined
- 
-       - name: Upload the maintainer list
--        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
-         with:
-           name: ${{ inputs.artifact-prefix }}maintainers
-           path: combined/maintainers.json
-@@ -300,7 +300,7 @@ jobs:
-           cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
- 
-       - name: Upload the comparison results
--        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
-         with:
-           name: ${{ inputs.artifact-prefix }}comparison
-           path: comparison/*
+GitHub: https://github.com/NixOS/nixpkgs/pull/495997
+base-commit: 35f46ea84133575eb420d57957f11646536f4290
