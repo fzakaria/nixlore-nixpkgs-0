@@ -1,81 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/14]_hare,harec:_0.24.2_=E2=86=92_0.26.0,_adopt?=
-Date: Mon, 02 Mar 2026 16:05:41 +0000
-Message-ID: <495479.c3985300665@nixpkgs.nixlore.dev>
-In-Reply-To: <495479@nixpkgs.nixlore.dev>
-References: <495479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.110.0 -> 0.111.0
+Date: Mon, 02 Mar 2026 16:43:27 +0000
+Message-ID: <495526.c3985518582@nixpkgs.nixlore.dev>
+In-Reply-To: <495526@nixpkgs.nixlore.dev>
+References: <495526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495479#issuecomment-3985300665
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495526#issuecomment-3985518582
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Oh, I didn't know about that. I thought I was being helpful! I'll make sure not to do it again. Thanks for the info.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Don't worry, as said I have fallen for this trap myself.
 
-Command: `nixpkgs-review pr 495479`
-Commit: [`e5aa9219b2cd871f05613d95ec4ffda879078377`](https://github.com/NixOS/nixpkgs/commit/e5aa9219b2cd871f05613d95ec4ffda879078377) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5aa9219b2cd871f05613d95ec4ffda879078377..pull/495479/head))
-Merge: [`04de28111647e676bb4b384f2cacb922b3f7492a`](https://github.com/NixOS/nixpkgs/commit/04de28111647e676bb4b384f2cacb922b3f7492a)
+Recently I learned that the NixOS org is about to officially adopt r-ryantm (currently it is in the community realm). 
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/22584167297
+Edit: clarification, I somewhat mangled this until it makes no since anymore: this adoption hopefully will eventually lead to a more insightful process what the bot is currently processing and what it was failing on.
 
----
-### `x86_64-linux`
+> If I close this, will r-ryantm open a new PR?
 
-  :white_check_mark: 19 packages built:
-
-- bonsai
-- hare
-- hare.man
-- hareHook
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-http
-- hareThirdParty.hare-json
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- hareThirdParty.hare-xml
-- harec
-- haredo
-- haredo.man
-- haredoc
-- haredoc.man
-- himitsu
-- treecat
-- treecat.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- bonsai
-- hare
-- hare.man
-- hareHook
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-http
-- hareThirdParty.hare-json
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- hareThirdParty.hare-xml
-- harec
-- haredo
-- haredo.man
-- haredoc
-- haredoc.man
-- himitsu
-- treecat
-- treecat.man
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I am not certain if that would trigger the bot again, but potentially it will delay the process further.
