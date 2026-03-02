@@ -1,48 +1,55 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: move override to package.nix
-Date: Mon, 02 Mar 2026 13:54:45 +0000
-Message-ID: <495839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmolcas: move override to package.nix
+Date: Mon, 02 Mar 2026 13:54:46 +0000
+Message-ID: <495839.patch.97102ad423fb@nixpkgs.nixlore.dev>
+In-Reply-To: <495839@nixpkgs.nixlore.dev>
+References: <495839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495839/commits/97102ad423fba2dc6258951550a7f594b6ba6778
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully last step for #483820
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495839
-base-commit: f88889dd2451655660dde8700eae20f93a789355
+ pkgs/by-name/op/openmolcas/package.nix | 3 ++-
+ pkgs/top-level/all-packages.nix        | 4 ----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/op/openmolcas/package.nix b/pkgs/by-name/op/openmolcas/package.nix
+index 6bca06f11afa..e7de35123455 100644
+--- a/pkgs/by-name/op/openmolcas/package.nix
++++ b/pkgs/by-name/op/openmolcas/package.nix
+@@ -15,7 +15,7 @@
+   libxc,
+   makeWrapper,
+   gsl,
+-  boost,
++  boost188,
+   autoPatchelfHook,
+   enableQcmaquis ? true,
+   # Note that the CASPT2 module is broken with MPI
+@@ -29,6 +29,7 @@ assert blas-ilp64.isILP64;
+ assert lapack-ilp64.isILP64;
+ 
+ let
++  boost = boost188;
+   python = python3.withPackages (
+     ps: with ps; [
+       six
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6ef0add7e5f..1fd311ea128f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11601,10 +11601,6 @@ with pkgs;
+     hdf5 = hdf5-fortran;
+   };
+ 
+-  openmolcas = callPackage ../by-name/op/openmolcas/package.nix {
+-    boost = boost188;
+-  };
+-
+   siesta-mpi = callPackage ../by-name/si/siesta/package.nix { useMpi = true; };
+ 
+   ### SCIENCE/BIOLOGY
