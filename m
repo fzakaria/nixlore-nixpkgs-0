@@ -1,48 +1,39 @@
-From: "backspace-phill" <backspace-phill@users.noreply.github.com>
+From: "Phillip" <psusemiehl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcrl2: 202407.1 -> 202507.0
-Date: Mon, 02 Mar 2026 19:55:59 +0000
-Message-ID: <495930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcrl2: 202407.1 -> 202507.0
+Date: Mon, 02 Mar 2026 19:56:00 +0000
+Message-ID: <495930.patch.47900887f869@nixpkgs.nixlore.dev>
+In-Reply-To: <495930@nixpkgs.nixlore.dev>
+References: <495930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495930/commits/47900887f869dcb91511d71928d6853db935df65
 X-GitHub-Login: backspace-phill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mcrl2: 202407.1 -> 202507.0
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495930
-base-commit: 390b3e82d7217198d69c2cb5f629e5416d325562
+ pkgs/by-name/mc/mcrl2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mc/mcrl2/package.nix b/pkgs/by-name/mc/mcrl2/package.nix
+index cfc94fe5f9f8..0118eecc98a9 100644
+--- a/pkgs/by-name/mc/mcrl2/package.nix
++++ b/pkgs/by-name/mc/mcrl2/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "202407";
+-  build_nr = "1";
++  version = "202507";
++  build_nr = "0";
+   pname = "mcrl2";
+ 
+   src = fetchurl {
+     url = "https://www.mcrl2.org/download/release/mcrl2-${version}.${build_nr}.tar.gz";
+-    hash = "sha256-VhP9BFSujxYMcQVu6P6k6yiH2UUhCB3P+Pj+9Ir7x6s=";
++    hash = "sha256-Ur7GGXbYvVmrEUq/CTRyuVNLDHKfFrYHJibo0JvYhyM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
