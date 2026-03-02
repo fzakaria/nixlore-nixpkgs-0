@@ -1,15 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "MichailiK" <MichailiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_telnetd_in_GNU_inetutils_through_2.7_allows_privilege_escal?= =?utf-8?q?ation_that_=E2=80=A6?=
-Date: Mon, 02 Mar 2026 09:43:37 +0000
-Message-ID: <495296.c3983256334@nixpkgs.nixlore.dev>
-In-Reply-To: <495296@nixpkgs.nixlore.dev>
-References: <495296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] polymath: init at 1.4.0.7
+Date: Mon, 02 Mar 2026 09:57:16 +0000
+Message-ID: <495100.r3875133822@nixpkgs.nixlore.dev>
+In-Reply-To: <495100@nixpkgs.nixlore.dev>
+References: <495100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495296#issuecomment-3983256334
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495100#pullrequestreview-3875133822
+X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS uses `login` from `shadow` and no `util-linux` so I think we might not be affected?
+there is a binary being shipped in  `opt/polymath/bin/rkdeveloptool_linux`. ideally, instead of using the deb package's binary, this should perhaps symlink to nixpkgs' `rkdeveloptool`? e.g.
+```nix
+{
+  # ...
+  rkdeveloptool,
+}:
+stdenv.mkDerivation rec {
+  # ...
+  installPhase = ''
+    # ...
+    rm $out/opt/bin/rkdeveloptool_linux
+    ln -s ${lib.getExe rkdeveloptool} $out/opt/bin/rkdeveloptool_linux
+  '';
+}
+```
+
+EDIT: to be fair, theres a fair bunch of other libraries in `/opt/polymath/lib` as well, some of which could be substituted with the nixpkgs equivalents. Though with the proprietary nature of this package, it's probably not worth the effort.
