@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Mon, 02 Mar 2026 22:27:32 +0000
-Message-ID: <495637.c3987299741@nixpkgs.nixlore.dev>
-In-Reply-To: <495637@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.105 -> 0.0.106
+Date: Mon, 02 Mar 2026 22:28:09 +0000
+Message-ID: <495605.merged.1772490489@nixpkgs.nixlore.dev>
+In-Reply-To: <495605@nixpkgs.nixlore.dev>
+References: <495605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-3987299741
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495605
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's mark this ready for review, it's in decent shape.
+Merged into master as c3c3fed31376a92c49e0a9a939a000ffb6a2cf10.
