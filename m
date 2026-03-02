@@ -1,59 +1,29 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sing-box: support naive outbound
-Date: Mon, 02 Mar 2026 10:23:17 +0000
-Message-ID: <495515.c3983465618@nixpkgs.nixlore.dev>
-In-Reply-To: <495515@nixpkgs.nixlore.dev>
-References: <495515@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2026 10:27:10 +0000
+Message-ID: <495515.rc2871624293@nixpkgs.nixlore.dev>
+In-Reply-To: <495515.patch.726b971e8919@nixpkgs.nixlore.dev>
+References: <495515@nixpkgs.nixlore.dev> <495515.patch.726b971e8919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#issuecomment-3983465618
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#discussion_r2871624293
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    name = "llvmCcAndBintools";
+> +    paths = [
+> +      buildPackages.rustc.llvmPackages.llvm
+> +      buildPackages.rustc.llvmPackages.stdenv.cc
+> +    ];
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This seems to depends on a sub-module using some outdated parts of Chromium: https://github.com/SagerNet/naiveproxy/blob/2be061b6c2e9b316f75ec1e329e345406cd4c62d/CHROMIUM_VERSION
 
-Command: `nixpkgs-review pr 495515 -p sing-box -p nixosTests.sing-box`
-Commit: [`1be6ca56f85353f8e502ea42f3a5322127662903`](https://github.com/NixOS/nixpkgs/commit/1be6ca56f85353f8e502ea42f3a5322127662903) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1be6ca56f85353f8e502ea42f3a5322127662903..pull/495515/head))
-Merge: [`079fff0413132bc84c1a51d9c639b6e8854635bc`](https://github.com/NixOS/nixpkgs/commit/079fff0413132bc84c1a51d9c639b6e8854635bc)
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/22569057745
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+Upstream does not seem to have a proper maintenance strategy in place not the ability to keep up with Chromium. This is something that will have to work with untrusted/network traffic by design so depending on something that is outdated is going to be a liability. This package is not suitable for nixpkgs in his current state.
