@@ -1,17 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 1.5.0 -> 1.6.0
-Date: Mon, 02 Mar 2026 12:56:31 +0000
-Message-ID: <490353.c3984237189@nixpkgs.nixlore.dev>
-In-Reply-To: <490353@nixpkgs.nixlore.dev>
-References: <490353@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-25.11]_transmission=5F4:_4.0.?= =?utf-8?q?6_=E2=86=92_4.1.0?=
+Date: Mon, 02 Mar 2026 12:57:51 +0000
+Message-ID: <490130.c3984244395@nixpkgs.nixlore.dev>
+In-Reply-To: <490130@nixpkgs.nixlore.dev>
+References: <490130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490353#issuecomment-3984237189
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490130#issuecomment-3984244395
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pentago temporary fix: https://github.com/NixOS/nixpkgs/issues/493775#issuecomment-3969526444
-Its a yt-dlp issue (pulled in due to mpv usage)
-The base issue is already fixed https://github.com/NixOS/nixpkgs/pull/493943 but i guess feishin's mpv shouldnt be pulling in yt-dlp anyway so thats probably a bug of another sort
+Marking as broken won't unblock the channel surely.  We could consider dropping transmission from channel blockers, but...
