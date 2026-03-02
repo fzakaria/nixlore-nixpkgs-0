@@ -1,50 +1,69 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yalexs-ble: 3.2.6 -> 3.2.7
-Date: Mon, 02 Mar 2026 19:13:32 +0000
-Message-ID: <495917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yalexs-ble: 3.2.6 -> 3.2.7
+Date: Mon, 02 Mar 2026 19:13:33 +0000
+Message-ID: <495917.patch.14d897e15c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <495917@nixpkgs.nixlore.dev>
+References: <495917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495917/commits/14d897e15c6f91ebc0e802d4441532fbe5406b50
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/yalexs-ble/compare/v3.2.6...v3.2.7
+Diff: https://github.com/Yale-Libs/yalexs-ble/compare/v3.2.6...v3.2.7
 
 Changelog: https://github.com/Yale-Libs/yalexs-ble/releases/tag/v3.2.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/495917
-base-commit: ae98002c83b966c601ae067fdbf31ccd36226d7e
+ .../python-modules/yalexs-ble/default.nix            | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
+index b190154ac3eb..5440e47e84a9 100644
+--- a/pkgs/development/python-modules/yalexs-ble/default.nix
++++ b/pkgs/development/python-modules/yalexs-ble/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   async-interrupt,
+-  async-timeout,
+   bleak,
+   bleak-retry-connector,
+   buildPythonPackage,
+@@ -16,21 +15,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "yalexs-ble";
+-  version = "3.2.6";
++  version = "3.2.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "bdraco";
++    owner = "Yale-Libs";
+     repo = "yalexs-ble";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kk9D6433xh4MRbpdJpep7XdEEO0rsEUS3I94iBjQ6kM=";
++    hash = "sha256-8Y2ix5ikrWC9taCHJhg8Irt3PGOiH+OzqLRSVW/q8Gs=";
+   };
+ 
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+     async-interrupt
+-    async-timeout
+     bleak
+     bleak-retry-connector
+     cryptography
+@@ -47,8 +45,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Library for Yale BLE devices";
+-    homepage = "https://github.com/bdraco/yalexs-ble";
+-    changelog = "https://github.com/bdraco/yalexs-ble/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    homepage = "https://github.com/Yale-Libs/yalexs-ble";
++    changelog = "https://github.com/Yale-Libs/yalexs-ble/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
