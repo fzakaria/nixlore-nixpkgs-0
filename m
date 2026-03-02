@@ -1,33 +1,28 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liberation-circuit: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 11:19:42 +0000
-Message-ID: <495797.patch.d56cba4cf122@nixpkgs.nixlore.dev>
-In-Reply-To: <495797@nixpkgs.nixlore.dev>
-References: <495797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-02-21 -> 0-unstable-2026-03-01
+Date: Mon, 02 Mar 2026 11:19:57 +0000
+Message-ID: <495728.c3983757535@nixpkgs.nixlore.dev>
+In-Reply-To: <495728@nixpkgs.nixlore.dev>
+References: <495728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495797/commits/d56cba4cf122106cd553577c03c96c5ce6f73afa
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495728#issuecomment-3983757535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liberation-circuit/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/liberation-circuit/package.nix b/pkgs/by-name/li/liberation-circuit/package.nix
-index 356fbb3c5d60..285cf2b2dd1c 100644
---- a/pkgs/by-name/li/liberation-circuit/package.nix
-+++ b/pkgs/by-name/li/liberation-circuit/package.nix
-@@ -39,7 +39,9 @@ stdenv.mkDerivation {
- 
-     install -D linux-packaging/liberation-circuit.desktop $out/share/applications/liberation-circuit.desktop
-     install -D linux-packaging/liberation-circuit.appdata.xml $out/share/metainfo/liberation-circuit.appdata.xml
--    install -D linux-packaging/icon-256px.png $out/share/pixmaps/liberation-circuit.png
-+    install -D linux-packaging/icon-16px.png $out/share/icons/hicolor/16x16/apps/liberation-circuit.png
-+    install -D linux-packaging/icon-32px.png $out/share/icons/hicolor/32x32/apps/liberation-circuit.png
-+    install -D linux-packaging/icon-256px.png $out/share/icons/hicolor/256x256/apps/liberation-circuit.png
- 
-     runHook postInstall
-   '';
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
