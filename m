@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 1.5.1 -> 1.5.2
-Date: Mon, 02 Mar 2026 17:18:56 +0000
-Message-ID: <495811.c3985756621@nixpkgs.nixlore.dev>
-In-Reply-To: <495811@nixpkgs.nixlore.dev>
-References: <495811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpvScripts.{modernx,modernx-zydezu,modernz,mpv-osc-modern}: use installFonts
+Date: Mon, 02 Mar 2026 17:19:21 +0000
+Message-ID: <495852.r3877562212@nixpkgs.nixlore.dev>
+In-Reply-To: <495852@nixpkgs.nixlore.dev>
+References: <495852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495811#issuecomment-3985756621
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495852#pullrequestreview-3877562212
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
