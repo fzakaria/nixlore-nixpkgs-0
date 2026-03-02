@@ -1,15 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-collector: 2.0.0 -> 2.1.0
-Date: Mon, 02 Mar 2026 12:18:06 +0000
-Message-ID: <495721.c3984040420@nixpkgs.nixlore.dev>
-In-Reply-To: <495721@nixpkgs.nixlore.dev>
-References: <495721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: move icon to spec-compliant location
+Date: Mon, 02 Mar 2026 12:21:47 +0000
+Message-ID: <495800.merged.1772454107@nixpkgs.nixlore.dev>
+In-Reply-To: <495800@nixpkgs.nixlore.dev>
+References: <495800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495721#issuecomment-3984040420
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495800
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 662217570eae0f0434efe5be1445766c581218fe.
