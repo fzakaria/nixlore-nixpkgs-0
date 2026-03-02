@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.agate: 1.14.1 -> 1.14.2
-Date: Mon, 02 Mar 2026 16:37:09 +0000
-Message-ID: <495883.patch.5cf566160676@nixpkgs.nixlore.dev>
-In-Reply-To: <495883@nixpkgs.nixlore.dev>
-References: <495883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.29 -> 0.2.30
+Date: Mon, 02 Mar 2026 16:37:15 +0000
+Message-ID: <495876.c3985482642@nixpkgs.nixlore.dev>
+In-Reply-To: <495876@nixpkgs.nixlore.dev>
+References: <495876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495883/commits/5cf5661606769c37cb661d232b69baaac65b9ce7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495876#issuecomment-3985482642
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/agate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
-index d21337899238..bd5a0064e738 100644
---- a/pkgs/development/python-modules/agate/default.nix
-+++ b/pkgs/development/python-modules/agate/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "agate";
--  version = "1.14.1";
-+  version = "1.14.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wireservice";
-     repo = "agate";
-     tag = finalAttrs.version;
--    hash = "sha256-REo26vSWFzWsvJzmqlc5A5xEYA2TebQFW6jFRIbH53I=";
-+    hash = "sha256-tjPI2LLiWbjAZW4uh2EPUa4m19w5XgODiHP2R/S/8mU=";
-   };
- 
-   build-system = [ setuptools ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-495876-to-release-25.11 origin/release-25.11
+cd .worktree/backport-495876-to-release-25.11
+git switch --create backport-495876-to-release-25.11
+git cherry-pick -x 207e93f599897fde8d866d11968ef0bd4e9df4ad
+```
