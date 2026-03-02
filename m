@@ -1,21 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: move icon to spec-compliant location
-Date: Mon, 02 Mar 2026 23:02:15 +0000
-Message-ID: <495956.rc2875127488@nixpkgs.nixlore.dev>
-In-Reply-To: <495956.rc2875084931@nixpkgs.nixlore.dev>
-References: <495956@nixpkgs.nixlore.dev> <495956.rc2875084931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: 4.21.0 -> 4.21.1
+Date: Mon, 02 Mar 2026 23:02:18 +0000
+Message-ID: <495829.r3879222506@nixpkgs.nixlore.dev>
+In-Reply-To: <495829@nixpkgs.nixlore.dev>
+References: <495829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495956#discussion_r2875127488
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495829#pullrequestreview-3879222506
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-> @@ -73,7 +73,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        --set AWT_TOOLKIT MToolkit
->  
->      mkdir -p $out/share/pixmaps
+Approved.
 
-oops! thanks for catching that, I'll push a fix in just a sec, dunno how I did that
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
