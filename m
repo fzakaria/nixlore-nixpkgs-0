@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chess-tui: 2.4.0 -> 2.5.1
+Subject: Re: [PATCH 0/1] python3Packages.streamlit-folium: 0.26.1 -> 0.26.2
 Date: Mon, 02 Mar 2026 23:03:29 +0000
-Message-ID: <495787.r3879228537@nixpkgs.nixlore.dev>
-In-Reply-To: <495787@nixpkgs.nixlore.dev>
-References: <495787@nixpkgs.nixlore.dev>
+Message-ID: <495895.r3879228571@nixpkgs.nixlore.dev>
+In-Reply-To: <495895@nixpkgs.nixlore.dev>
+References: <495895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495787#pullrequestreview-3879228537
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495895#pullrequestreview-3879228571
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
