@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 1.153.1 -> 1.154.0
-Date: Mon, 02 Mar 2026 07:52:02 +0000
-Message-ID: <495706.c3982711998@nixpkgs.nixlore.dev>
-In-Reply-To: <495706@nixpkgs.nixlore.dev>
-References: <495706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tsandall.opa: 0.21.0 -> 0.22.1
+Date: Mon, 02 Mar 2026 07:52:25 +0000
+Message-ID: <495734.r3874579445@nixpkgs.nixlore.dev>
+In-Reply-To: <495734@nixpkgs.nixlore.dev>
+References: <495734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495706#issuecomment-3982711998
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495734#pullrequestreview-3874579445
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495706`
-Commit: `4a1912c09ff4b345ed9632f876ea3346c968a9b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
+Reviewed-by: msanft <msanft@users.noreply.github.com>
