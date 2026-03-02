@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop-bin: drop
-Date: Mon, 02 Mar 2026 17:29:43 +0000
-Message-ID: <495837.c3985826370@nixpkgs.nixlore.dev>
-In-Reply-To: <495837@nixpkgs.nixlore.dev>
-References: <495837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.5.1 -> 1.5.2
+Date: Mon, 02 Mar 2026 17:32:14 +0000
+Message-ID: <495811.merged.1772472734@nixpkgs.nixlore.dev>
+In-Reply-To: <495811@nixpkgs.nixlore.dev>
+References: <495811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495837#issuecomment-3985826370
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495811
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose we’ll have to keep bumping it on stable for another ~5 months or else add `meta.knownVulnerabilities`?
+Merged into master as 6efb58f06a62b1d0f51ebc041ad225fb579a4220.
