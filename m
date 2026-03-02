@@ -1,28 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Mon, 02 Mar 2026 17:55:43 +0000
-Message-ID: <495637.rc2873867202@nixpkgs.nixlore.dev>
-In-Reply-To: <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev> <495637.patch.e3be55090c58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.fetchgit.withGitConfig: fix build
+Date: Mon, 02 Mar 2026 17:57:50 +0000
+Message-ID: <495684.rc2873876532@nixpkgs.nixlore.dev>
+In-Reply-To: <495684.rc2873809382@nixpkgs.nixlore.dev>
+References: <495684@nixpkgs.nixlore.dev> <495684.rc2873809382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#discussion_r2873867202
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495684#discussion_r2873876532
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
+> @@ -238,21 +239,15 @@
 > [...]
-> +  defusedxml,
-> +  devpi-common,
-> +  devpi-server,
-> +  docutils,
-> +  pygments,
-> +  pyramid,
-> +  pyramid-chameleon,
-> +  pythonOlder,
+> -      sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+> -    };
+> +  withGitConfig = testers.invalidateFetcherByDrvHash fetchgit {
+> +    name = "fetchgit-with-config";
+> +    url = "https://doesntexist.forsure/NixOS/nix";
+> +    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+> +    sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+> +    gitConfigFile = writeText "gitconfig" (
 
-```suggestion
-```
+applied 👍
