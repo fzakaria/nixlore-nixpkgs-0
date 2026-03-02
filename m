@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.streamlit-folium: 0.26.1 -> 0.26.2
-Date: Mon, 02 Mar 2026 23:03:29 +0000
-Message-ID: <495895.r3879228571@nixpkgs.nixlore.dev>
-In-Reply-To: <495895@nixpkgs.nixlore.dev>
-References: <495895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.205 -> 2.15.207
+Date: Mon, 02 Mar 2026 23:03:51 +0000
+Message-ID: <495853.merged.1772492631@nixpkgs.nixlore.dev>
+In-Reply-To: <495853@nixpkgs.nixlore.dev>
+References: <495853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495895#pullrequestreview-3879228571
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495853
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 463914993fbeb736565801866054a5fc753e63a5.
