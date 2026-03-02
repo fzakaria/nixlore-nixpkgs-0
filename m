@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anna-oake" <anna-oake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.15.7 -> 0.9.15.9
-Date: Mon, 02 Mar 2026 15:10:12 +0000
-Message-ID: <495698.merged.1772464212@nixpkgs.nixlore.dev>
-In-Reply-To: <495698@nixpkgs.nixlore.dev>
-References: <495698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: do not update child packages
+Date: Mon, 02 Mar 2026 15:12:20 +0000
+Message-ID: <495822.c3984990758@nixpkgs.nixlore.dev>
+In-Reply-To: <495822@nixpkgs.nixlore.dev>
+References: <495822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495822#issuecomment-3984990758
+X-GitHub-Login: anna-oake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a374016ad35404c6620abd8ede20470c1b461d3.
+Thanks for the review, @nazarewk!
+I think you should be able to comment `@NixOS/nixpkgs-merge-bot merge` to get it merged.
