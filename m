@@ -1,46 +1,48 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyhumps: revert PR breaking the tests
-Date: Mon, 02 Mar 2026 21:08:35 +0000
-Message-ID: <495963.patch.d3f25ffbe3f7@nixpkgs.nixlore.dev>
-In-Reply-To: <495963@nixpkgs.nixlore.dev>
-References: <495963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ideamaker: move icon to spec-compliant location
+Date: Mon, 02 Mar 2026 21:09:13 +0000
+Message-ID: <495964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495963/commits/d3f25ffbe3f722172e25db49a9535fba27d95458
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495964
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhumps/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Part of #428824
 
-diff --git a/pkgs/development/python-modules/pyhumps/default.nix b/pkgs/development/python-modules/pyhumps/default.nix
-index d4dcb867a3b9..578f5d3c586c 100644
---- a/pkgs/development/python-modules/pyhumps/default.nix
-+++ b/pkgs/development/python-modules/pyhumps/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   poetry-core,
-   pytestCheckHook,
-+  fetchpatch2,
- }:
- 
- buildPythonPackage rec {
-@@ -11,6 +12,15 @@ buildPythonPackage rec {
-   version = "3.9.0";
-   pyproject = true;
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "revert_decamelize_ignore_numeric_characters.patch";
-+      revert = true;
-+      url = "https://github.com/nficano/humps/commit/661828b8b3e6fac15236b14ffbdf038aef516d4c.patch";
-+      hash = "sha256-5+ZKEqydN+SF2ihWUf7B8TBY2DK7xFIU/WRDS3+pD0k=";
-+    })
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "nficano";
-     repo = "humps";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/495964
+base-commit: be9efab25b4164ab2ad0502cb5ca99ad321e52fc
