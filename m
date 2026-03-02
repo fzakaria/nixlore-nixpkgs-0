@@ -1,31 +1,15 @@
-From: "MichailiK" <MichailiK@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] polymath: init at 1.4.0.7
-Date: Mon, 02 Mar 2026 09:57:16 +0000
-Message-ID: <495100.r3875133822@nixpkgs.nixlore.dev>
-In-Reply-To: <495100@nixpkgs.nixlore.dev>
-References: <495100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.110.0 -> 0.111.0
+Date: Mon, 02 Mar 2026 10:23:07 +0000
+Message-ID: <495526.c3983464774@nixpkgs.nixlore.dev>
+In-Reply-To: <495526@nixpkgs.nixlore.dev>
+References: <495526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495100#pullrequestreview-3875133822
-X-GitHub-Login: MichailiK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495526#issuecomment-3983464774
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is a binary being shipped in  `opt/polymath/bin/rkdeveloptool_linux`. ideally, instead of using the deb package's binary, this should perhaps symlink to nixpkgs' `rkdeveloptool`? e.g.
-```nix
-{
-  # ...
-  rkdeveloptool,
-}:
-stdenv.mkDerivation rec {
-  # ...
-  installPhase = ''
-    # ...
-    rm $out/opt/bin/rkdeveloptool_linux
-    ln -s ${lib.getExe rkdeveloptool} $out/opt/bin/rkdeveloptool_linux
-  '';
-}
-```
-
-EDIT: to be fair, theres a fair bunch of other libraries in `/opt/polymath/lib` as well, some of which could be substituted with the nixpkgs equivalents. Though with the proprietary nature of this package, it's probably not worth the effort.
+@SymphonySimper I am curious, did you open the pr "out of the blue" as you saw there was a nushell bump, or did you somehow catch why the bot was late/failed to open one?
