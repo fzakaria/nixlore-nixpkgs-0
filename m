@@ -1,55 +1,29 @@
-From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_grub2_2.12_=E2=86=92_2.14?=
-Date: Mon, 02 Mar 2026 17:48:51 +0000
-Message-ID: <495899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.fetchgit.withGitConfig: fix build
+Date: Mon, 02 Mar 2026 17:49:17 +0000
+Message-ID: <495684.rc2873836193@nixpkgs.nixlore.dev>
+In-Reply-To: <495684.rc2873809382@nixpkgs.nixlore.dev>
+References: <495684@nixpkgs.nixlore.dev> <495684.rc2873809382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495899
-X-GitHub-Login: Sk7Str1p3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495684#discussion_r2873836193
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
+> @@ -238,21 +239,15 @@
+> [...]
+> -      sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+> -    };
+> +  withGitConfig = testers.invalidateFetcherByDrvHash fetchgit {
+> +    name = "fetchgit-with-config";
+> +    url = "https://doesntexist.forsure/NixOS/nix";
+> +    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+> +    sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+> +    gitConfigFile = writeText "gitconfig" (
 
-- Unstable (26.05)
+where `lib.toFile` == `builtins.toFile`?
 
-### Package name
-
-grub2
-
-### Upstream version
-
-2.12
-
-### Nixpkgs version
-
-26.05
-
-### Changelog
-
-https://www.phoronix.com/news/GRUB-2.14-Released
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/495899
+i thought using the `builtins` flavor of writers inside nixpkgs was an anti-pattern because of the way they block eval. or is this only true for networked writers like `builtins.fetchGit`?
