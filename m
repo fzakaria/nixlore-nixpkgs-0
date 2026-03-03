@@ -1,50 +1,69 @@
-From: "macalinao" <macalinao@users.noreply.github.com>
+From: "Ian Macalinao" <github@igm.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wacli: init at 0.20.0
-Date: Tue, 03 Mar 2026 02:51:59 +0000
-Message-ID: <496066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wacli: init at 0.20.0
+Date: Tue, 03 Mar 2026 02:52:00 +0000
+Message-ID: <496066.patch.32ed477d6245@nixpkgs.nixlore.dev>
+In-Reply-To: <496066@nixpkgs.nixlore.dev>
+References: <496066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496066/commits/32ed477d6245366238d227dde4668d8a6a4aa873
 X-GitHub-Login: macalinao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Add [wacli](https://github.com/steipete/wacli), WhatsApp CLI built on whatsmeow.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496066
-base-commit: b8c12aaa0c1be9c4e3f0582b50a2a706b804ba2e
+ pkgs/by-name/wa/wacli/package.nix | 44 +++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wacli/package.nix
+
+diff --git a/pkgs/by-name/wa/wacli/package.nix b/pkgs/by-name/wa/wacli/package.nix
+new file mode 100644
+index 000000000000..00f3d312ec84
+--- /dev/null
++++ b/pkgs/by-name/wa/wacli/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildGoLatestModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildGoLatestModule (finalAttrs: {
++  pname = "wacli";
++  version = "0.20.0";
++
++  src = fetchFromGitHub {
++    owner = "openclaw";
++    repo = "wacli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hbJcS22EtgxgJ0wK3dlqkBF/FTAs4zdOthr3st/4x3o=";
++  };
++
++  vendorHash = "sha256-E/LnctFkSYMctq2wJaCjjUip7UPniNVEVwxQ6ewUIxo=";
++
++  # Enables SQLite FTS5 (full-text search) in mattn/go-sqlite3 for message history search
++  tags = [ "sqlite_fts5" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  subPackages = [ "cmd/wacli" ];
++
++  __structuredAttrs = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "WhatsApp CLI built on whatsmeow";
++    homepage = "https://github.com/openclaw/wacli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ macalinao ];
++    mainProgram = "wacli";
++  };
++})
