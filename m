@@ -1,25 +1,21 @@
-From: "Azelphur" <Azelphur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cec: init at 0.2.8, cecdaemon: init at 1.0.0-unstable-2025-11-12
-Date: Tue, 03 Mar 2026 12:54:56 +0000
-Message-ID: <464399.r3882390896@nixpkgs.nixlore.dev>
-In-Reply-To: <464399@nixpkgs.nixlore.dev>
-References: <464399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rollo-printer: init at 1.8.4
+Date: Tue, 03 Mar 2026 15:49:38 +0000
+Message-ID: <464258.c3991938990@nixpkgs.nixlore.dev>
+In-Reply-To: <464258@nixpkgs.nixlore.dev>
+References: <464258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464399#pullrequestreview-3882390896
-X-GitHub-Login: Azelphur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464258#issuecomment-3991938990
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> However, I wouldn't say its necessary to use GHA for this PR to be merged, surely? It seems like an artificial limitation to require GHA for it to work, although I note the CI checks for this PR seem to pass...
 
-Just in case it helps move this along:
+ignore that part, they should produce the same output as building it via a remote builder locally, just the sandbox may be more secure per default which is usually only a problem when doing local networking.
 
-- I have been running this PR for a few months now
-- I have read the code, it looks good to me
-- I am just a user who is using this package
+> With regards to macOS, I think its - for some reason - trying to compile the binary for x86_64, which `ld` is refusing because of the arm64 runner. I wonder what we can do to mitigate this.
 
-Would be nice to see it merged, hopefully my review assists with that.
-
-Reviewed-by: Azelphur <Azelphur@users.noreply.github.com>
+I do not know, hence I suggested to just mark it broken for darwin and then I merge the PR. We know that it doesn't work, so we do not need to retry it on hydra over and over again.
