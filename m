@@ -1,17 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rustc-wrapper: use explicit substitution instead of substituteAll
-Date: Tue, 03 Mar 2026 15:39:35 +0000
-Message-ID: <485294.c3991876911@nixpkgs.nixlore.dev>
-In-Reply-To: <485294@nixpkgs.nixlore.dev>
-References: <485294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joycond: unstable-2021-07-30 -> 0-unstable-2026-03-02
+Date: Tue, 03 Mar 2026 16:30:16 +0000
+Message-ID: <485170.r3883726088@nixpkgs.nixlore.dev>
+In-Reply-To: <485170@nixpkgs.nixlore.dev>
+References: <485170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485294#issuecomment-3991876911
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485170#pullrequestreview-3883726088
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An argument for `replaceVars` would be that it that any missing substitutions cause a build failure, which is a nice feature to have.
+Approved.
 
-Thats the same with `substitute` when using the `--replace-fail` option.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
