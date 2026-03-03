@@ -1,20 +1,30 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-web: init at 5.0.1
-Date: Tue, 03 Mar 2026 08:32:51 +0000
-Message-ID: <495637.c3989493561@nixpkgs.nixlore.dev>
-In-Reply-To: <495637@nixpkgs.nixlore.dev>
-References: <495637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ty: init at 0.0.20
+Date: Tue, 03 Mar 2026 08:33:01 +0000
+Message-ID: <495909.c3989494222@nixpkgs.nixlore.dev>
+In-Reply-To: <495909@nixpkgs.nixlore.dev>
+References: <495909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495637#issuecomment-3989493561
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495909#issuecomment-3989494222
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be marked.
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/4200171b-e459-4964-932d-6ef18a31ccba
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Did I miss a comment from you? Github won't tell me which change.
-If not I'm ready to have this merged! :grin:
+Command: `nixpkgs-review pr 495909`
+Commit: `f06a9f3e793dac05f4331f8fa23a2736aa303c57`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
