@@ -1,48 +1,40 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "pinpox" <git@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] less: 691 -> 692
-Date: Tue, 03 Mar 2026 11:02:36 +0000
-Message-ID: <496175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] less: 691 -> 692
+Date: Tue, 03 Mar 2026 11:02:37 +0000
+Message-ID: <496175.patch.cd68ebdb5879@nixpkgs.nixlore.dev>
+In-Reply-To: <496175@nixpkgs.nixlore.dev>
+References: <496175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496175/commits/cd68ebdb58791c164d6e790a64e4658e4b888db3
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Less version 691 contains a regression, which whas fixed in 692 (https://github.com/gwsw/less/issues/709)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496175
-base-commit: 9bc72c3724721b307f643a91400e90bf233da2d9
+ pkgs/by-name/le/less/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+index 6e4272c156f9..fa2f854f4d80 100644
+--- a/pkgs/by-name/le/less/package.nix
++++ b/pkgs/by-name/le/less/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "less";
+-  version = "691";
++  version = "692";
+ 
+   # `less` is provided by the following sources:
+   # - meta.homepage
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # homepage, and only those not marked as beta.
+   src = fetchurl {
+     url = "https://www.greenwoodsoftware.com/less/less-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-iLSA7aG7T5IAn3losjGJ6vEykhH1o1FYaeEz0oYVTSU=";
++    hash = "sha256-YTAPYDeY7PHXeGVweJ8P8/WhrPB1pvufdWg30WbjfRQ=";
+   };
+ 
+   buildInputs = [
