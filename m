@@ -1,40 +1,39 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erofs-utils: 1.9 -> 1.9.1
-Date: Tue, 03 Mar 2026 17:07:59 +0000
-Message-ID: <496277.patch.a3685b37256e@nixpkgs.nixlore.dev>
-In-Reply-To: <496277@nixpkgs.nixlore.dev>
-References: <496277@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] emacs: type-check update-from-overlay.py with mypy
+Date: Tue, 03 Mar 2026 17:08:00 +0000
+Message-ID: <496276.patch.ae4c428a2f55@nixpkgs.nixlore.dev>
+In-Reply-To: <496276@nixpkgs.nixlore.dev>
+References: <496276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496277/commits/a3685b37256e1da56bf2947c66960e3129a0a4ee
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496276/commits/ae4c428a2f5500e2204788d81d8102449edc3ce9
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/er/erofs-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../editors/emacs/elisp-packages/update-from-overlay.py        | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/er/erofs-utils/package.nix b/pkgs/by-name/er/erofs-utils/package.nix
-index be6f4b7a53ad..3d8b5ebe8e90 100644
---- a/pkgs/by-name/er/erofs-utils/package.nix
-+++ b/pkgs/by-name/er/erofs-utils/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+index e4860da7c683..8719a66d5950 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+@@ -3,6 +3,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "erofs-utils";
--  version = "1.9";
-+  version = "1.9.1";
-   outputs = [
-     "out"
-     "man"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+ # linter: ruff check update-from-overlay.py
+ # formatter: ruff format update-from-overlay.py
++# type-checker: mypy update-from-overlay.py
  
-   src = fetchurl {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-${finalAttrs.version}.tar.gz";
--    hash = "sha256-0byEtdYLyuEhp/V+qX1BVRiQh+F4+BJ/MIRtn1N8nXM=";
-+    hash = "sha256-qe9atnxLjS0+ntcfOc0Ai9plMUKnINijlaNvERDQxDI=";
-   };
- 
-   nativeBuildInputs = [
+ import argparse
+ import contextlib
+@@ -220,7 +221,7 @@ def check_fileset(
+         cmdline = [
+             "nix-instantiate",
+             "--show-trace",
+-            here_directory.git_root(),
++            str(here_directory.git_root()),
+             "-A",
+             f"emacsPackages.{nix_attr}",
+         ]
