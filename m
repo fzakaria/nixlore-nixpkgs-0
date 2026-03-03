@@ -1,79 +1,35 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-starship: init at 0.7.0
-Date: Tue, 03 Mar 2026 07:30:45 +0000
-Message-ID: <496117.patch.2df6d513d118@nixpkgs.nixlore.dev>
-In-Reply-To: <496117@nixpkgs.nixlore.dev>
-References: <496117@nixpkgs.nixlore.dev>
+Subject: Mattermost allows external websites to open within the app, exposing preload functionality to non-trusted sites.
+Date: Tue, 03 Mar 2026 07:32:13 +0000
+Message-ID: <496118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496117/commits/2df6d513d1187d46fc77941b88ffc7dc235705df
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496118
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-starship/package.nix | 54 +++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/jj/jj-starship/package.nix
+- [CVE-2026-1628](https://nvd.nist.gov/vuln/detail/CVE-2026-1628)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0496)
 
-diff --git a/pkgs/by-name/jj/jj-starship/package.nix b/pkgs/by-name/jj/jj-starship/package.nix
-new file mode 100644
-index 000000000000..950979726160
---- /dev/null
-+++ b/pkgs/by-name/jj/jj-starship/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libgit2,
-+  zlib,
-+  apple-sdk,
-+  libiconv,
-+  versionCheckHook,
-+  withGit ? true,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "jj-starship";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dmmulroy";
-+    repo = "jj-starship";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YfcFlJsPCRfqhN+3JUWE77c+eHIp5RAu2rq/JhSxCec=";
-+  };
-+
-+  cargoHash = "sha256-XMz6b63raPkgmUzB6L3tOYPxTenytmGWOQrs+ikcSts=";
-+
-+  buildNoDefaultFeatures = !withGit;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    zlib
-+  ]
-+  ++ lib.optionals withGit [ libgit2 ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk
-+    libiconv
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    changelog = "https://github.com/dmmulroy/jj-starship/releases/tag/${finalAttrs.src.tag}";
-+    description = "Unified Starship prompt module for Git and Jujutsu repositories that is optimized for latency";
-+    homepage = "https://github.com/dmmulroy/jj-starship";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "jj-starship";
-+  };
-+})
+## Description
+
+Mattermost Desktop App versions <=5.13.3 fail to attach listeners restricting navigation to external sites within the Mattermost app which allows a malicious server to expose preload script functionality to untrusted servers via having a user open an external link in their Mattermost server. Mattermost Advisory ID: MMSA-2026-00596
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+
+Affected packages
+- `mattermost-desktop` (6.0.4@nixos-25.11, 6.0.4@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496118
