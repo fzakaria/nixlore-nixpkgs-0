@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamesdsp: move icon to spec-compliant location
-Date: Tue, 03 Mar 2026 05:29:39 +0000
-Message-ID: <495974.merged.1772515779@nixpkgs.nixlore.dev>
-In-Reply-To: <495974@nixpkgs.nixlore.dev>
-References: <495974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-classic: cleanup
+Date: Tue, 03 Mar 2026 05:37:06 +0000
+Message-ID: <496006.c3988775205@nixpkgs.nixlore.dev>
+In-Reply-To: <496006@nixpkgs.nixlore.dev>
+References: <496006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495974
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496006#issuecomment-3988775205
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 992e267eead616e46d9e85328b7f83691068c4ce.
+I don't have rights to speak for this as I am no maintainer or helper for river but I think this is a nice cleanup, however since its still almost the old code-base I also think we should wait until something major is required and squish these cleanups with that major change
