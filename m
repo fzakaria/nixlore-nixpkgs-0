@@ -1,58 +1,28 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-unwrapped: skip rebuilding native modules
-Date: Tue, 03 Mar 2026 11:08:29 +0000
-Message-ID: <496178.patch.ed3af005ba04@nixpkgs.nixlore.dev>
-In-Reply-To: <496178@nixpkgs.nixlore.dev>
-References: <496178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.78.0 -> 1.79.0
+Date: Tue, 03 Mar 2026 11:08:42 +0000
+Message-ID: <496119.c3990294506@nixpkgs.nixlore.dev>
+In-Reply-To: <496119@nixpkgs.nixlore.dev>
+References: <496119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496178/commits/ed3af005ba04e541baa14f6cf6c67be8533f4f98
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496119#issuecomment-3990294506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+@daspk04 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index f55428608294..433a166dbb07 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -2,13 +2,7 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  giflib,
--  python3,
--  pkg-config,
--  pixman,
-   nodejs_22,
--  cairo,
--  pango,
-   stdenv,
- }:
- 
-@@ -29,18 +23,11 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-2Lrd0jAwAH6HkwLHyivqwaEhcpFAIALuno+MchSIfxo=";
- 
--  nativeBuildInputs = [
--    python3
--    pkg-config
-+  # Skip rebuilding native modules since they're not needed for the web app
-+  npmRebuildFlags = [
-+    "--ignore-scripts"
-   ];
- 
--  buildInputs = [
--    pixman
--    cairo
--    pango
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ giflib ];
--
-   installPhase = ''
-     runHook preInstall
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: daspk04 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
