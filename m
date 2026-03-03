@@ -1,15 +1,15 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fna3d: 26.02 -> 26.03
-Date: Tue, 03 Mar 2026 03:11:03 +0000
-Message-ID: <495968.c3988344703@nixpkgs.nixlore.dev>
-In-Reply-To: <495968@nixpkgs.nixlore.dev>
-References: <495968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.61 -> 1.8.62
+Date: Tue, 03 Mar 2026 03:28:56 +0000
+Message-ID: <495914.c3988410581@nixpkgs.nixlore.dev>
+In-Reply-To: <495914@nixpkgs.nixlore.dev>
+References: <495914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495968#issuecomment-3988344703
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495914#issuecomment-3988410581
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+fixes: #494322
