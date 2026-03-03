@@ -1,87 +1,53 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "abcsds" <abcsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freeipa: modernize derivation
-Date: Tue, 03 Mar 2026 16:15:05 +0000
-Message-ID: <496259.patch.eabd21e43414@nixpkgs.nixlore.dev>
-In-Reply-To: <496259@nixpkgs.nixlore.dev>
-References: <496259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labrecorder: init at 1.17.1
+Date: Tue, 03 Mar 2026 16:15:18 +0000
+Message-ID: <496260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496259/commits/eabd21e434140ec58bdca220ffede64e1019ce76
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496260
+X-GitHub-Login: abcsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeipa/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+#### Things done
 
-diff --git a/pkgs/by-name/fr/freeipa/package.nix b/pkgs/by-name/fr/freeipa/package.nix
-index fa66da6d8212..6813e656de96 100644
---- a/pkgs/by-name/fr/freeipa/package.nix
-+++ b/pkgs/by-name/fr/freeipa/package.nix
-@@ -27,7 +27,7 @@
-   libverto,
-   libpwquality,
-   systemd,
--  python3,
-+  python3Packages,
-   bind,
-   sssd,
-   jre,
-@@ -39,7 +39,7 @@
- }:
- 
- let
--  pythonInputs = with python3.pkgs; [
-+  pythonInputs = with python3Packages; [
-     distutils
-     six
-     python-ldap
-@@ -73,12 +73,12 @@ let
-     enableLDAP = true;
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "freeipa";
-   version = "4.12.5";
- 
-   src = fetchurl {
--    url = "https://releases.pagure.org/freeipa/freeipa-${version}.tar.gz";
-+    url = "https://releases.pagure.org/freeipa/freeipa-${finalAttrs.version}.tar.gz";
-     hash = "sha256-jvXS9Hx9VGFccFL19HogfH15JVIW7pc3/TY1pOvJglM=";
-   };
- 
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
--    python3.pkgs.wrapPython
-+    python3Packages.wrapPython
-     jre
-     rhino
-     lesscpy
-@@ -115,7 +115,6 @@ stdenv.mkDerivation rec {
-     xmlrpc_c
-     ding-libs
-     p11-kit
--    python3
-     nspr
-     nss
-     _389-ds-base
-@@ -178,7 +177,7 @@ stdenv.mkDerivation rec {
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
--  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgram = "${placeholder "out"}/bin/ipa";
-   doInstallCheck = true;
- 
-   meta = {
-@@ -199,4 +198,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux;
-     mainProgram = "ipa";
-   };
--}
-+})
+- [x] Built on platform(s)
+   - [x] x86_64-linux
+   - [ ] aarch64-linux
+   - [ ] x86_64-darwin
+   - [ ] aarch64-darwin
+- [x] For non-Linux: Is sandboxing enabled in nix.conf? (sandbox = true)
+- [ ] Tested, as applicable:
+   - [ ] NixOS test(s)
+   - [ ] and/or package tests
+   - [x] Executed by ./result/bin/LabRecorderCLI --help
+- [x] Tested compilation of all packages that depend on this change using nix-shell -p nixpkgs-review --run "nixpkgs-review wip"
+- [x] Tested basic functionality of all binary files (usually in ./result/bin/)
+- [ ] Release Notes
+   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+   - [ ] (Module updates) Added a release notes entry if the change is significant
+   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits CONTRIBUTING.md
+
+---
+
+### Change summary
+
+Initialize \`labrecorder\` (Lab Streaming Layer multi-stream recorder) at upstream v1.17.1.
+
+Records data from any combination of LSL streams (EEG, gaze, motion, etc.) into the XDF container format, alongside optional CSV exports. Provides a Qt6 GUI (\`LabRecorder\`) and a headless command-line variant (\`LabRecorderCLI\`).
+
+Ships a freedesktop \`.desktop\` entry via \`copyDesktopItems\` + \`makeDesktopItem\` under the **Science** category so the GUI is discoverable in desktop application menus.
+
+\`meta.mainProgram = "LabRecorder"\` (the GUI binary). Enables \`strictDeps\` and \`__structuredAttrs\` per nixpkgs-vet NPV-164 / NPV-166.
+
+Upstream release notes: https://github.com/labstreaminglayer/App-LabRecorder/releases/tag/v1.17.1
+
+### \`nixpkgs-review wip\` output
+
+\`N = 1\` rebuild (labrecorder itself — new leaf package, no reverse dependencies). 1 built, 0 failed on x86_64-linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496260
+base-commit: 29f052d489cf0098697c1f09f6fbde225561f142
