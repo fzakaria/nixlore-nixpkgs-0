@@ -1,40 +1,15 @@
-From: "pinpox" <git@pablo.tools>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] less: 691 -> 692
-Date: Tue, 03 Mar 2026 11:02:37 +0000
-Message-ID: <496175.patch.cd68ebdb5879@nixpkgs.nixlore.dev>
-In-Reply-To: <496175@nixpkgs.nixlore.dev>
-References: <496175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.78.0 -> 1.79.0
+Date: Tue, 03 Mar 2026 11:02:39 +0000
+Message-ID: <496119.c3990264374@nixpkgs.nixlore.dev>
+In-Reply-To: <496119@nixpkgs.nixlore.dev>
+References: <496119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496175/commits/cd68ebdb58791c164d6e790a64e4658e4b888db3
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496119#issuecomment-3990264374
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/less/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
-index 6e4272c156f9..fa2f854f4d80 100644
---- a/pkgs/by-name/le/less/package.nix
-+++ b/pkgs/by-name/le/less/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "less";
--  version = "691";
-+  version = "692";
- 
-   # `less` is provided by the following sources:
-   # - meta.homepage
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # homepage, and only those not marked as beta.
-   src = fetchurl {
-     url = "https://www.greenwoodsoftware.com/less/less-${finalAttrs.version}.tar.gz";
--    hash = "sha256-iLSA7aG7T5IAn3losjGJ6vEykhH1o1FYaeEz0oYVTSU=";
-+    hash = "sha256-YTAPYDeY7PHXeGVweJ8P8/WhrPB1pvufdWg30WbjfRQ=";
-   };
- 
-   buildInputs = [
+@NixOS/nixpkgs-merge-bot merge
