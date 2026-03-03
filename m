@@ -1,20 +1,27 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Tue, 03 Mar 2026 13:40:06 +0000
-Message-ID: <486412.r3882637451@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: Check that mitmCache.updateScript is run from a valid location
+Date: Tue, 03 Mar 2026 22:44:21 +0000
+Message-ID: <486373.rc2880878650@nixpkgs.nixlore.dev>
+In-Reply-To: <486373.rc2783148253@nixpkgs.nixlore.dev>
+References: <486373@nixpkgs.nixlore.dev> <486373.rc2783148253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#pullrequestreview-3882637451
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486373#discussion_r2880878650
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/build-managers/gradle/update-deps.nix b/pkgs/development/tools/build-managers/gradle/update-deps.nix
+> @@ -101,6 +101,13 @@ lib.makeOverridable (
+> [...]
+>        }"
+>  
+> +      # Check that the parent directory exists before running more costly tasks
+> +      if [ ! -d $(dirname "$outPath") ]
+> +      then
+> +        echo "Parent directory of $outPath does not exist"
+> +        exit 1
+> +      fi
 
-The build seems to fail now.
-However I don't know if it's due to my environment but the window is glitched, wherever I move the cursor if I click it resizes the window and I can't focus the main textbox. 
-
-PS: please rename the PR's title with the new version
+Trying another ping for this small change.
