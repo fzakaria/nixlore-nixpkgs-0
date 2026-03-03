@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] bark-server: 2.3.2 -> 2.3.3
-Date: Tue, 03 Mar 2026 15:44:59 +0000
-Message-ID: <496246.merged.1772552699@nixpkgs.nixlore.dev>
-In-Reply-To: <496246@nixpkgs.nixlore.dev>
-References: <496246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bark-server: 2.3.3 -> 2.3.4
+Date: Tue, 03 Mar 2026 15:49:19 +0000
+Message-ID: <496252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496252
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8b171217d061b08741027d930e9c0b3c8a7c6287.
+Bot-based backport to `release-25.11`, triggered by a label in #495126.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496252
+base-commit: 8b171217d061b08741027d930e9c0b3c8a7c6287
