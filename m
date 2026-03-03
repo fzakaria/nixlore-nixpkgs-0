@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linear-operator: 0.6 -> 0.6.1
-Date: Tue, 03 Mar 2026 13:49:24 +0000
-Message-ID: <496223.patch.9f2ee1c41ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <496223@nixpkgs.nixlore.dev>
-References: <496223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: 2.2.1.3 -> 2.2.1.4
+Date: Tue, 03 Mar 2026 13:50:22 +0000
+Message-ID: <496068.c3991220335@nixpkgs.nixlore.dev>
+In-Reply-To: <496068@nixpkgs.nixlore.dev>
+References: <496068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496223/commits/9f2ee1c41ae6446943f760145e65dd34b1da6fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496068#issuecomment-3991220335
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/linear-operator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/linear-operator/default.nix b/pkgs/development/python-modules/linear-operator/default.nix
-index 7a00d4115e69..a3ecd88ba731 100644
---- a/pkgs/development/python-modules/linear-operator/default.nix
-+++ b/pkgs/development/python-modules/linear-operator/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "linear-operator";
--  version = "0.6";
-+  version = "0.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cornellius-gp";
-     repo = "linear_operator";
-     tag = "v${version}";
--    hash = "sha256-qBC7wrpcZ8ViFqIOSd2F8heeBRQxrac/l33srHhNaIM=";
-+    hash = "sha256-Ghe4a3zMSvTv3J6ROd1RLELK+k24/rO8p+XUPVsl090=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496068`
+Commit: `3998b38c64548050e3d250e5f6580ff81237c5b0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- librecad
+- meerk40t
+- meerk40t.dist
+- nixpkgs-manual
+- python313Packages.ezdxf
+- python313Packages.ezdxf.dist
+- python314Packages.ezdxf
+- python314Packages.ezdxf.dist
