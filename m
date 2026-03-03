@@ -1,15 +1,52 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strictdoc: 0.10.1 -> 0.18.1
-Date: Tue, 03 Mar 2026 05:40:38 +0000
-Message-ID: <495782.c3988784942@nixpkgs.nixlore.dev>
-In-Reply-To: <495782@nixpkgs.nixlore.dev>
-References: <495782@nixpkgs.nixlore.dev>
+Subject: Re: inkscape: cache missing
+Date: Tue, 03 Mar 2026 06:07:17 +0000
+Message-ID: <496008.c3988872743@nixpkgs.nixlore.dev>
+In-Reply-To: <496008@nixpkgs.nixlore.dev>
+References: <496008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495782#issuecomment-3988784942
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496008#issuecomment-3988872743
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you 🚀
+> I don't know how to call this other than directly installing the system…
+
+From nixpkgs checkout with `nix-build`
+
+```console
+$ cd nixpkgs
+$ nix-build -A inkscape --no-out-link
+/nix/store/2wxjxkxnyxy72sz4cb2p8l7b8kj5clvy-inkscape-1.4.3
+```
+
+From nixpkgs checkout with `nix repl`
+
+```console
+$ cd nixpkgs
+$ nix repl --file default.nix
+Nix 2.31.3
+…
+nix-repl> :b inkscape
+
+This derivation produced the following outputs:
+  man -> /nix/store/1y2dzf0q3fd1s88bnjnmkjzwc9af8ac8-inkscape-1.4.3-man
+  out -> /nix/store/2wxjxkxnyxy72sz4cb2p8l7b8kj5clvy-inkscape-1.4.3
+```
+
+“Run” an attribute from a channel that is broken
+
+```console
+$ nix-shell -p nix-run # or skip if already installed
+$ nix-run channel:nixpkgs-unstable -A inkscape
+
+(org.inkscape.Inkscape:3881094): Gtk-CRITICAL **: 13:03:41.665: invalid accelerator string ''
+
+(org.inkscape.Inkscape:3881094): Gtk-CRITICAL **: 13:03:41.665: gtk_application_accels_get_actions_for_accel: assertion 'accel_key.key != 0' failed
+
+(org.inkscape.Inkscape:3881094): Gtk-WARNING **: 13:03:41.666: Unable to parse accelerator '': ignored request to install 1 accelerators
+```
+
+Best part is none of this requires experimental features.
