@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: move icon to spec-compliant location
-Date: Tue, 03 Mar 2026 00:23:40 +0000
-Message-ID: <495956.r3879513826@nixpkgs.nixlore.dev>
-In-Reply-To: <495956@nixpkgs.nixlore.dev>
-References: <495956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-hypr-nav: init at 0-unstable-2023-11-29
+Date: Tue, 03 Mar 2026 00:23:52 +0000
+Message-ID: <495896.merged.1772497432@nixpkgs.nixlore.dev>
+In-Reply-To: <495896@nixpkgs.nixlore.dev>
+References: <495896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495956#pullrequestreview-3879513826
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495896
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is not square :o
-
-https://github.com/user-attachments/assets/4747c1db-02fe-4698-95f6-3b3cbe5dd546
+Merged into master as 637b4d9b01fa3c32d779adcf00d6a90fd6764ddc.
