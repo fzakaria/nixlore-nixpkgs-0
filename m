@@ -1,17 +1,27 @@
-From: "anna-oake" <anna-oake@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.65.3 -> 0.66.3
-Date: Tue, 03 Mar 2026 16:12:23 +0000
-Message-ID: <490827.c3992076097@nixpkgs.nixlore.dev>
-In-Reply-To: <490827@nixpkgs.nixlore.dev>
-References: <490827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Tue, 03 Mar 2026 16:15:52 +0000
+Message-ID: <490985.rc2879207288@nixpkgs.nixlore.dev>
+In-Reply-To: <490985.rc2859072835@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev> <490985.rc2859072835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490827#issuecomment-3992076097
-X-GitHub-Login: anna-oake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r2879207288
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that #495822 has been merged, I suggest closing #494878, #489792, #489793, #489791 and #489790 to avoid confusion as they won't be updated anymore (hopefully).
+> diff --git a/pkgs/build-support/fetchtraefikplugin/default.nix b/pkgs/build-support/fetchtraefikplugin/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      name
+> +      ;
+> +
+> +    # Every single published Traefik plugin starts its version string with 'v'.
+> +    url = "https://plugins.traefik.io/public/download/${moduleName}/v${version}";
+> +    extension = "zip";
+> +    stripRoot = false;
+> +    postFetch = ''
 
-For the current and following netbird updates, consider reviewing `netbird:` PRs such as this one.
+@adamcstephens could you link me one such plugin?
