@@ -1,16 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] python314 failures
-Date: Thu, 26 Feb 2026 23:08:06 +0000
-Message-ID: <475732.c3969766553@nixpkgs.nixlore.dev>
-In-Reply-To: <475732@nixpkgs.nixlore.dev>
-References: <475732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liboprf: 0.9.2 -> 0.9.3
+Date: Tue, 03 Mar 2026 11:22:02 +0000
+Message-ID: <475753.merged.1772536922@nixpkgs.nixlore.dev>
+In-Reply-To: <475753@nixpkgs.nixlore.dev>
+References: <475753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475732#issuecomment-3969766553
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475753
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been seeing this for a couple of my packages: https://github.com/NixOS/nixpkgs/issues/494500
-Maybe it's something that should be tracked here.
+Merged into master as ccb55fd4aade4c1436ae219fc6e1dd2695a18dc6.
