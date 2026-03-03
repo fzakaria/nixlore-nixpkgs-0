@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LucienDufour" <LucienDufour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_akkoma-fe:_3.12.0_=E2=86=92_3.12.0-unstable-202?= =?utf-8?q?5-12-07?=
-Date: Mon, 02 Mar 2026 08:54:54 +0000
-Message-ID: <471972.merged.1772441694@nixpkgs.nixlore.dev>
-In-Reply-To: <471972@nixpkgs.nixlore.dev>
-References: <471972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docutils: 0.21.2 -> 0.22.3
+Date: Tue, 03 Mar 2026 12:34:51 +0000
+Message-ID: <471917.c3990722552@nixpkgs.nixlore.dev>
+In-Reply-To: <471917@nixpkgs.nixlore.dev>
+References: <471917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471917#issuecomment-3990722552
+X-GitHub-Login: LucienDufour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 561232bc9ee9ad26d7dffa801d31b9be2cfe03ad.
+Someone already merged 0.22.4, so this isnt needed anymore.
