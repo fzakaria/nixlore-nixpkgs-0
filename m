@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] charls: 2.4.2 -> 2.4.3
-Date: Tue, 03 Mar 2026 23:25:41 +0000
-Message-ID: <496357.r3885680934@nixpkgs.nixlore.dev>
-In-Reply-To: <496357@nixpkgs.nixlore.dev>
-References: <496357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daisydisk: 4.33.2 -> 4.33.3
+Date: Tue, 03 Mar 2026 23:26:39 +0000
+Message-ID: <496275.merged.1772580399@nixpkgs.nixlore.dev>
+In-Reply-To: <496275@nixpkgs.nixlore.dev>
+References: <496275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496357#pullrequestreview-3885680934
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496275
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM; `python3Packages.nexusformat` already failing.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as 08bcd6a9cff2c87a7f2aa2fc17fd3f1e8e00299d.
