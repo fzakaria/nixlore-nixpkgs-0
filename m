@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ppsspp: 1.19.3 -> 1.20.3
-Date: Tue, 03 Mar 2026 15:00:49 +0000
-Message-ID: <496237.patch.354b40b89de0@nixpkgs.nixlore.dev>
-In-Reply-To: <496237@nixpkgs.nixlore.dev>
-References: <496237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcompare: migrate to by-name, hardcode pname
+Date: Tue, 03 Mar 2026 15:02:11 +0000
+Message-ID: <496234.c3991653499@nixpkgs.nixlore.dev>
+In-Reply-To: <496234@nixpkgs.nixlore.dev>
+References: <496234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496237/commits/354b40b89de04a46b04e959288fc1f4aeac535c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496234#issuecomment-3991653499
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppsspp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
-index 1bc3b1a69348..0509acbba662 100644
---- a/pkgs/by-name/pp/ppsspp/package.nix
-+++ b/pkgs/by-name/pp/ppsspp/package.nix
-@@ -40,14 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString enableQt "-qt"
-     + lib.optionalString (!enableQt) "-sdl"
-     + lib.optionalString forceWayland "-wayland";
--  version = "1.19.3";
-+  version = "1.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-71oIjUXYGFNyhcXQP65Bd2gYF6golrPR4USwS7bTxFQ=";
-+    hash = "sha256-BE+4juBSl4mwN7hQNevC1F4UMoVEWB1zhRUgB2ejf/M=";
-   };
- 
-   patches = lib.optionals useSystemFfmpeg [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496234`
+Commit: `abdbf5dd2187151af1b6c8aad803e868c4159b7b`
