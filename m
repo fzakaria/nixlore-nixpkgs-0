@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.pacomb: init at 1.4.3
-Date: Tue, 03 Mar 2026 04:28:04 +0000
-Message-ID: <494796.merged.1772512084@nixpkgs.nixlore.dev>
-In-Reply-To: <494796@nixpkgs.nixlore.dev>
-References: <494796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.4 -> 25H2u1
+Date: Tue, 03 Mar 2026 04:42:50 +0000
+Message-ID: <495055.r3880207990@nixpkgs.nixlore.dev>
+In-Reply-To: <495055@nixpkgs.nixlore.dev>
+References: <495055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494796
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495055#pullrequestreview-3880207990
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f8939af5f889d08ac59501bd6da7274466dc4ab.
+Approved.
+
+LGTM, file hash matches other mirrors
+
+Reviewed-by: deinferno <deinferno@users.noreply.github.com>
