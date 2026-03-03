@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3.pkgs.autodocsumm: mark as broken (conditionally)
+Subject: Re: [PATCH 0/2] codebuff: 1.0.615 -> 1.0.623
 Date: Tue, 03 Mar 2026 20:15:43 +0000
-Message-ID: <495609.merged.1772568943@nixpkgs.nixlore.dev>
-In-Reply-To: <495609@nixpkgs.nixlore.dev>
-References: <495609@nixpkgs.nixlore.dev>
+Message-ID: <496018.merged.1772568943@nixpkgs.nixlore.dev>
+In-Reply-To: <496018@nixpkgs.nixlore.dev>
+References: <496018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495609
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e5a6acd1bfbfd3068f106319f1db7c0a0c30372.
+Merged into master as daf4db17a77ecf626e988f94c364a8169dd09732.
