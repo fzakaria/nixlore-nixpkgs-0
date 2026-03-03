@@ -1,17 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-openevse-http: 0.2.4 -> 0.2.5
-Date: Tue, 03 Mar 2026 04:13:11 +0000
-Message-ID: <496031.r3880125266@nixpkgs.nixlore.dev>
-In-Reply-To: <496031@nixpkgs.nixlore.dev>
-References: <496031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.15.2 -> 0.15.3
+Date: Tue, 03 Mar 2026 04:27:52 +0000
+Message-ID: <496053.r3880170841@nixpkgs.nixlore.dev>
+In-Reply-To: <496053@nixpkgs.nixlore.dev>
+References: <496053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496031#pullrequestreview-3880125266
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496053#pullrequestreview-3880170841
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+lgtm
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
