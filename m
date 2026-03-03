@@ -1,55 +1,48 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeblocks: pin boost to fix build
-Date: Tue, 03 Mar 2026 04:27:54 +0000
-Message-ID: <496084.patch.e8710697fb5a@nixpkgs.nixlore.dev>
-In-Reply-To: <496084@nixpkgs.nixlore.dev>
-References: <496084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kavita: fix option renaming
+Date: Tue, 03 Mar 2026 04:29:38 +0000
+Message-ID: <496085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496084/commits/e8710697fb5abe92ff0e76ba210a33fb2b087d64
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496085
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeblocks/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+An incorrect semantic change is hidden in typo fixes in #495442.  This patch reverts that.
 
-diff --git a/pkgs/by-name/co/codeblocks/package.nix b/pkgs/by-name/co/codeblocks/package.nix
-index ef647155ab38..0eb919a37034 100644
---- a/pkgs/by-name/co/codeblocks/package.nix
-+++ b/pkgs/by-name/co/codeblocks/package.nix
-@@ -10,10 +10,12 @@
-   gtk3,
-   contribPlugins ? false,
-   hunspell,
--  boost,
-+  boost187,
-   wrapGAppsHook3,
- }:
--
-+let
-+  boost' = boost187;
-+in
- stdenv.mkDerivation rec {
-   name = "${pname}-${lib.optionalString contribPlugins "full-"}${version}";
-   pname = "codeblocks";
-@@ -37,7 +39,7 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals contribPlugins [
-     hunspell
--    boost
-+    boost'
-   ];
- 
-   enableParallelBuilding = true;
-@@ -56,7 +58,7 @@ stdenv.mkDerivation rec {
-       "--with-contrib-plugins=all,-FileManager"
-       + lib.optionalString stdenv.hostPlatform.isDarwin ",-NassiShneiderman"
-     )
--    "--with-boost-libdir=${boost}/lib"
-+    "--with-boost-libdir=${boost'}/lib"
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496085
+base-commit: 5f8939af5f889d08ac59501bd6da7274466dc4ab
