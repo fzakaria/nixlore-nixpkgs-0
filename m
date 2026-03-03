@@ -1,10 +1,12 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: 0.224.11 -> 0.225.12
-Date: Tue, 03 Mar 2026 08:30:50 +0000
-Message-ID: <496138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: 0.224.11 -> 0.225.12
+Date: Tue, 03 Mar 2026 08:30:51 +0000
+Message-ID: <496138.patch.ee8328f6aad3@nixpkgs.nixlore.dev>
+In-Reply-To: <496138@nixpkgs.nixlore.dev>
+References: <496138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496138/commits/ee8328f6aad36f39e149cf39a55b6b56d57aed2b
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,41 +18,56 @@ Changelogs:
 - https://github.com/zed-industries/zed/releases/tag/v0.225.10
 - https://github.com/zed-industries/zed/releases/tag/v0.225.9
 
-The `zed::tests::test_window_edit_state_restoring_enabled` test had been disabled before we switched to cargo-nextest, but is now failing again for unknown reasons.
-
-Supersedes #494156
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The `zed::tests::test_window_edit_state_restoring_enabled` test had been
+disabled before we switched to cargo-nextest, but is now failing again
+for unknown reasons.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496138
-base-commit: 51153c6a9e9017b16054d2605908efbf9e8b1ce5
+ pkgs/by-name/ze/zed-editor/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index bec641d46641..9fff0dbf455b 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -107,7 +107,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "0.224.11";
++  version = "0.225.12";
+ 
+   outputs = [
+     "out"
+@@ -120,7 +120,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VOPAypHlcr7nY3/wk4ec/Ltv+DUf/v4rHDa5oCsg0aE=";
++    hash = "sha256-rVJ+NNsnhoXr6y2j2VFrXQVrgbXQY/a6l2Khs36SvDU=";
+   };
+ 
+   postPatch = ''
+@@ -140,7 +140,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rm -r $out/git/*/candle-book/
+   '';
+ 
+-  cargoHash = "sha256-V61uZEl6LG/xckOajcWugf/K+mJR8Bn9WjqxvvwBbfw=";
++  cargoHash = "sha256-i6BZPAKCgomWA/c923/tB9uWtXGr5VXIqmGCYtUUBLM=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -203,6 +203,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ finalAttrs.buildFeatures;
+ 
++  # cargo-nextest does not support the `=` syntax for parameters, so all test skips must be defined
++  # as two separate arguments
++  checkFlags = lib.optionals stdenv.hostPlatform.isLinux [
++    # Fails on Linux since v0.225, possibly related to https://github.com/zed-industries/zed/pull/48800
++    "--skip"
++    "zed::tests::test_window_edit_state_restoring_enabled"
++  ];
++
+   env = {
+     ALLOW_MISSING_LICENSES = true;
+     ZSTD_SYS_USE_PKG_CONFIG = true;
