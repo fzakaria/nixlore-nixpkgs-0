@@ -1,8 +1,8 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminusdb: 12.0.2 -> 12.0.4
-Date: Tue, 03 Mar 2026 21:01:47 +0000
-Message-ID: <489365.closed.1772571707@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 21:01:50 +0000
+Message-ID: <489365.reopened.1772571710@nixpkgs.nixlore.dev>
 In-Reply-To: <489365@nixpkgs.nixlore.dev>
 References: <489365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
