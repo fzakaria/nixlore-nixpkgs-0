@@ -1,15 +1,15 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchis-kde: init at 0-unstable-2025-10-18
-Date: Mon, 02 Mar 2026 13:00:33 +0000
-Message-ID: <473177.closed.1772456433@nixpkgs.nixlore.dev>
-In-Reply-To: <473177@nixpkgs.nixlore.dev>
-References: <473177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
+Date: Tue, 03 Mar 2026 04:25:36 +0000
+Message-ID: <473079.merged.1772511936@nixpkgs.nixlore.dev>
+In-Reply-To: <473079@nixpkgs.nixlore.dev>
+References: <473079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473177
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0aea45158fb7853b27fad05702f8ae595c7fa107.
