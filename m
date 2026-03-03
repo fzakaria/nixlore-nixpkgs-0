@@ -1,17 +1,24 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vscode: system-wide policies option
-Date: Tue, 03 Mar 2026 12:50:19 +0000
-Message-ID: <496195.c3990802212@nixpkgs.nixlore.dev>
-In-Reply-To: <496195@nixpkgs.nixlore.dev>
-References: <496195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/kavita: fix option renaming
+Date: Tue, 03 Mar 2026 12:51:00 +0000
+Message-ID: <496204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496195#issuecomment-3990802212
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As mentioned in the other PR, I think that you will need to bind the policy.json file to vscode. Otherwise, vscode might not see the file.
+Bot-based backport to `release-25.11`, triggered by a label in #496085.
 
-I don't think that's required because it's valid without it. See if you can verify and let me know
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496204
+base-commit: 47aea2b40a6de16dcbc4b4cf6bab3fd779b8678c
