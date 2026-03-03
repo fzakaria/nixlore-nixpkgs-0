@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 3.13.3 -> 3.13.4
-Date: Tue, 03 Mar 2026 21:42:18 +0000
-Message-ID: <496337.c3993718570@nixpkgs.nixlore.dev>
-In-Reply-To: <496337@nixpkgs.nixlore.dev>
-References: <496337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.screensaver-nvim: init at 0-unstable-2026-03-02
+Date: Tue, 03 Mar 2026 21:42:30 +0000
+Message-ID: <496287.rc2880628626@nixpkgs.nixlore.dev>
+In-Reply-To: <496287.rc2880384840@nixpkgs.nixlore.dev>
+References: <496287@nixpkgs.nixlore.dev> <496287.rc2880384840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496337#issuecomment-3993718570
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496287#discussion_r2880628626
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3303,6 +3303,14 @@ assertNoAdditions {
+>      dependencies = [ self.plenary-nvim ];
+>    };
+>  
+> +  screensaver-nvim = super.screensaver-nvim.overrideAttrs (old: {
+> +    meta = old.meta // {
+> +      description = "Screensaver plugin for Neovim";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ m3l6h ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Oh, right, sorry. CI does not see vimPlugins as there are no rebuilds (for technical reasons, vim plugins are not built by hydra). Then it's fine
