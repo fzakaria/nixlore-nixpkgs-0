@@ -1,31 +1,49 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission_4: set RUN_CLANG_TIDY=OFF to unbreak darwin
-Date: Tue, 03 Mar 2026 08:09:26 +0000
-Message-ID: <496134.patch.3ecdbf2553f4@nixpkgs.nixlore.dev>
-In-Reply-To: <496134@nixpkgs.nixlore.dev>
-References: <496134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-lc: 1.67.0 -> 1.69.0
+Date: Tue, 03 Mar 2026 08:14:56 +0000
+Message-ID: <496135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496134/commits/3ecdbf2553f43cd3f7bff12f6cead51152705e5c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496135
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3dc10603736739362b90c2db88cdd63fae44633e)
----
- pkgs/applications/networking/p2p/transmission/4.nix | 1 +
- 1 file changed, 1 insertion(+)
+Fixes #496129, #496126, and #496124.
+Closes #495076
 
-diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-index 0b91cc805ca3..38c48050e413 100644
---- a/pkgs/applications/networking/p2p/transmission/4.nix
-+++ b/pkgs/applications/networking/p2p/transmission/4.nix
-@@ -87,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (cmakeBool "ENABLE_MAC" false) # requires xcodebuild
-     (cmakeBool "ENABLE_QT" (enableQt5 || enableQt6))
-     (cmakeBool "INSTALL_LIB" installLib)
-+    (cmakeBool "RUN_CLANG_TIDY" false)
-   ]
-   ++ optionals stdenv.hostPlatform.isDarwin [
-     # Transmission sets this to 10.13 if not explicitly specified, see https://github.com/transmission/transmission/blob/0be7091eb12f4eb55f6690f313ef70a66795ee72/CMakeLists.txt#L7-L16.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496135
+base-commit: 72b1d820cb0149b40a35aa077b4b6d60cd1b23c3
