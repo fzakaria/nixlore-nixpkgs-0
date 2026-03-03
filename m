@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] music-assistant: add soundcloud
-Date: Tue, 03 Mar 2026 15:20:11 +0000
-Message-ID: <494559.r3883293293@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 15:31:30 +0000
+Message-ID: <494559.merged.1772551890@nixpkgs.nixlore.dev>
 In-Reply-To: <494559@nixpkgs.nixlore.dev>
 References: <494559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494559#pullrequestreview-3883293293
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as e3ac2688c46da55926ade284bc09064b5233fb51.
