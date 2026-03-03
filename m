@@ -1,452 +1,87 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] freeipa: migrate to by-name
-Date: Tue, 03 Mar 2026 16:15:04 +0000
-Message-ID: <496259.patch.f33349ad68e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] freeipa: modernize derivation
+Date: Tue, 03 Mar 2026 16:15:05 +0000
+Message-ID: <496259.patch.eabd21e43414@nixpkgs.nixlore.dev>
 In-Reply-To: <496259@nixpkgs.nixlore.dev>
 References: <496259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496259/commits/f33349ad68e25eda6a15bf2a68b56302ad331f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496259/commits/eabd21e434140ec58bdca220ffede64e1019ce76
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freeipa/package.nix        | 202 +++++++++++++++++++++
- pkgs/os-specific/linux/freeipa/default.nix | 194 --------------------
- pkgs/top-level/all-packages.nix            |  11 --
- 3 files changed, 202 insertions(+), 205 deletions(-)
- create mode 100644 pkgs/by-name/fr/freeipa/package.nix
- delete mode 100644 pkgs/os-specific/linux/freeipa/default.nix
+ pkgs/by-name/fr/freeipa/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/fr/freeipa/package.nix b/pkgs/by-name/fr/freeipa/package.nix
-new file mode 100644
-index 000000000000..fa66da6d8212
---- /dev/null
+index fa66da6d8212..6813e656de96 100644
+--- a/pkgs/by-name/fr/freeipa/package.nix
 +++ b/pkgs/by-name/fr/freeipa/package.nix
-@@ -0,0 +1,202 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  fetchpatch,
-+  pkg-config,
-+  autoconf,
-+  automake,
-+  krb5,
-+  openldap,
-+  popt,
-+  cyrus_sasl,
-+  curl,
-+  xmlrpc_c,
-+  ding-libs,
-+  p11-kit,
-+  gettext,
-+  nspr,
-+  nss,
-+  _389-ds-base,
-+  svrcore,
-+  libuuid,
-+  talloc,
-+  tevent,
-+  samba4,
-+  libunistring,
-+  libverto,
-+  libpwquality,
-+  systemd,
-+  python3,
-+  bind,
-+  sssd,
-+  jre,
-+  rhino,
-+  lesscpy,
-+  jansson,
-+  runtimeShell,
-+  versionCheckHook,
-+}:
-+
-+let
-+  pythonInputs = with python3.pkgs; [
-+    distutils
-+    six
-+    python-ldap
-+    dnspython
-+    netaddr
-+    netifaces
-+    gssapi
-+    dogtag-pki
-+    pyasn1
-+    sssd
-+    cffi
-+    lxml
-+    dbus-python
-+    cryptography
-+    python-memcached
-+    qrcode
-+    pyusb
-+    yubico
-+    setuptools
-+    jinja2
-+    augeas
-+    samba
-+    ifaddr
-+  ];
-+  # NOTE: freeipa and sssd need to be built with the same version of python
-+  kerberos = krb5.override {
-+    withVerto = true;
-+  };
-+  sasl = cyrus_sasl;
-+  samba = samba4.override {
-+    enableLDAP = true;
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "freeipa";
-+  version = "4.12.5";
-+
-+  src = fetchurl {
-+    url = "https://releases.pagure.org/freeipa/freeipa-${version}.tar.gz";
-+    hash = "sha256-jvXS9Hx9VGFccFL19HogfH15JVIW7pc3/TY1pOvJglM=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "support-pyca-44.0";
-+      url = "https://github.com/freeipa/freeipa/pull/7619/commits/2dc4133920fe58ce414c545102c74173d40d1997.patch";
-+      hash = "sha256-PROnPc/1qS3hcO8s5sel55tsyZ1VPjEKLcua8Pd4DP0=";
-+    })
-+    (fetchpatch {
-+      name = "fix-tripledes-cipher-warnings";
-+      url = "https://github.com/freeipa/freeipa/pull/7619/commits/e2bf6e4091c7b5320ec6387dab2d5cabe4a9a42d.patch";
-+      hash = "sha256-AyMK0hjXMrFK4/qIcjPMFH9DKvnvYOK2QS83Otcc+l4=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.wrapPython
-+    jre
-+    rhino
-+    lesscpy
-+    automake
-+    autoconf
-+    gettext
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    kerberos
-+    openldap
-+    popt
-+    sasl
-+    curl
-+    xmlrpc_c
-+    ding-libs
-+    p11-kit
-+    python3
-+    nspr
-+    nss
-+    _389-ds-base
-+    svrcore
-+    libuuid
-+    talloc
-+    tevent
-+    samba
-+    libunistring
-+    libverto
-+    systemd
-+    bind
-+    libpwquality
-+    jansson
-+  ]
-+  ++ pythonInputs;
-+
-+  postPatch = ''
-+    patchShebangs makeapi makeaci install/ui/util
-+
-+    substituteInPlace ipasetup.py.in \
-+      --replace 'int(v)' 'int(v.replace("post", ""))'
-+
-+    substituteInPlace client/ipa-join.c \
-+      --replace /usr/sbin/ipa-getkeytab $out/bin/ipa-getkeytab
-+
-+    substituteInPlace ipaplatform/nixos/paths.py \
-+      --subst-var out \
-+      --subst-var-by bind ${bind.dnsutils} \
-+      --subst-var-by curl ${curl} \
-+      --subst-var-by kerberos ${kerberos}
-+  '';
-+
-+  env.NIX_CFLAGS_COMPILE = "-I${_389-ds-base}/include/dirsrv";
-+  pythonPath = pythonInputs;
-+
-+  # Building and installing the server fails with silent Rhino errors, skipping
-+  # for now. Need a newer Rhino version.
-+  #buildFlags = [ "client" "server" ]
-+
-+  configureFlags = [
-+    "--with-systemdsystemunitdir=$out/lib/systemd/system"
-+    "--with-ipaplatform=nixos"
-+    "--disable-server"
-+  ];
-+
-+  postInstall = ''
-+    echo "
-+     #!${runtimeShell}
-+     echo 'ipa-client-install is not available on NixOS. Please see security.ipa, instead.'
-+     exit 1
-+    " > $out/sbin/ipa-client-install
-+  '';
-+
-+  postFixup = ''
-+    wrapPythonPrograms
-+    rm -rf $out/etc/ipa $out/var/lib/ipa-client/sysrestore
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Identity, Policy and Audit system";
-+    longDescription = ''
-+      IPA is an integrated solution to provide centrally managed Identity (users,
-+      hosts, services), Authentication (SSO, 2FA), and Authorization
-+      (host access control, SELinux user roles, services). The solution provides
-+      features for further integration with Linux based clients (SUDO, automount)
-+      and integration with Active Directory based infrastructures (Trusts).
-+    '';
-+    homepage = "https://www.freeipa.org/";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      s1341
-+      benley
-+    ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "ipa";
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-deleted file mode 100644
-index d6a25e26aa24..000000000000
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ /dev/null
-@@ -1,194 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchurl,
--  fetchpatch,
--  pkg-config,
--  autoconf,
--  automake,
--  kerberos,
--  openldap,
--  popt,
--  sasl,
--  curl,
--  xmlrpc_c,
--  ding-libs,
--  p11-kit,
--  gettext,
--  nspr,
--  nss,
--  _389-ds-base,
--  svrcore,
--  libuuid,
--  talloc,
--  tevent,
--  samba,
--  libunistring,
--  libverto,
--  libpwquality,
--  systemd,
+@@ -27,7 +27,7 @@
+   libverto,
+   libpwquality,
+   systemd,
 -  python3,
--  bind,
--  sssd,
--  jre,
--  rhino,
--  lesscpy,
--  jansson,
--  runtimeShell,
--  versionCheckHook,
--}:
--
--let
++  python3Packages,
+   bind,
+   sssd,
+   jre,
+@@ -39,7 +39,7 @@
+ }:
+ 
+ let
 -  pythonInputs = with python3.pkgs; [
--    distutils
--    six
--    python-ldap
--    dnspython
--    netaddr
--    netifaces
--    gssapi
--    dogtag-pki
--    pyasn1
--    sssd
--    cffi
--    lxml
--    dbus-python
--    cryptography
--    python-memcached
--    qrcode
--    pyusb
--    yubico
--    setuptools
--    jinja2
--    augeas
--    samba
--    ifaddr
--  ];
--in
++  pythonInputs = with python3Packages; [
+     distutils
+     six
+     python-ldap
+@@ -73,12 +73,12 @@ let
+     enableLDAP = true;
+   };
+ in
 -stdenv.mkDerivation rec {
--  pname = "freeipa";
--  version = "4.12.5";
--
--  src = fetchurl {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "freeipa";
+   version = "4.12.5";
+ 
+   src = fetchurl {
 -    url = "https://releases.pagure.org/freeipa/freeipa-${version}.tar.gz";
--    hash = "sha256-jvXS9Hx9VGFccFL19HogfH15JVIW7pc3/TY1pOvJglM=";
--  };
--
--  patches = [
--    (fetchpatch {
--      name = "support-pyca-44.0";
--      url = "https://github.com/freeipa/freeipa/pull/7619/commits/2dc4133920fe58ce414c545102c74173d40d1997.patch";
--      hash = "sha256-PROnPc/1qS3hcO8s5sel55tsyZ1VPjEKLcua8Pd4DP0=";
--    })
--    (fetchpatch {
--      name = "fix-tripledes-cipher-warnings";
--      url = "https://github.com/freeipa/freeipa/pull/7619/commits/e2bf6e4091c7b5320ec6387dab2d5cabe4a9a42d.patch";
--      hash = "sha256-AyMK0hjXMrFK4/qIcjPMFH9DKvnvYOK2QS83Otcc+l4=";
--    })
--  ];
--
--  nativeBuildInputs = [
++    url = "https://releases.pagure.org/freeipa/freeipa-${finalAttrs.version}.tar.gz";
+     hash = "sha256-jvXS9Hx9VGFccFL19HogfH15JVIW7pc3/TY1pOvJglM=";
+   };
+ 
+@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
 -    python3.pkgs.wrapPython
--    jre
--    rhino
--    lesscpy
--    automake
--    autoconf
--    gettext
--    pkg-config
--  ];
--
--  buildInputs = [
--    kerberos
--    openldap
--    popt
--    sasl
--    curl
--    xmlrpc_c
--    ding-libs
--    p11-kit
++    python3Packages.wrapPython
+     jre
+     rhino
+     lesscpy
+@@ -115,7 +115,6 @@ stdenv.mkDerivation rec {
+     xmlrpc_c
+     ding-libs
+     p11-kit
 -    python3
--    nspr
--    nss
--    _389-ds-base
--    svrcore
--    libuuid
--    talloc
--    tevent
--    samba
--    libunistring
--    libverto
--    systemd
--    bind
--    libpwquality
--    jansson
--  ]
--  ++ pythonInputs;
--
--  postPatch = ''
--    patchShebangs makeapi makeaci install/ui/util
--
--    substituteInPlace ipasetup.py.in \
--      --replace 'int(v)' 'int(v.replace("post", ""))'
--
--    substituteInPlace client/ipa-join.c \
--      --replace /usr/sbin/ipa-getkeytab $out/bin/ipa-getkeytab
--
--    substituteInPlace ipaplatform/nixos/paths.py \
--      --subst-var out \
--      --subst-var-by bind ${bind.dnsutils} \
--      --subst-var-by curl ${curl} \
--      --subst-var-by kerberos ${kerberos}
--  '';
--
--  env.NIX_CFLAGS_COMPILE = "-I${_389-ds-base}/include/dirsrv";
--  pythonPath = pythonInputs;
--
--  # Building and installing the server fails with silent Rhino errors, skipping
--  # for now. Need a newer Rhino version.
--  #buildFlags = [ "client" "server" ]
--
--  configureFlags = [
--    "--with-systemdsystemunitdir=$out/lib/systemd/system"
--    "--with-ipaplatform=nixos"
--    "--disable-server"
--  ];
--
--  postInstall = ''
--    echo "
--     #!${runtimeShell}
--     echo 'ipa-client-install is not available on NixOS. Please see security.ipa, instead.'
--     exit 1
--    " > $out/sbin/ipa-client-install
--  '';
--
--  postFixup = ''
--    wrapPythonPrograms
--    rm -rf $out/etc/ipa $out/var/lib/ipa-client/sysrestore
--  '';
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
+     nspr
+     nss
+     _389-ds-base
+@@ -178,7 +177,7 @@ stdenv.mkDerivation rec {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
 -  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
--  doInstallCheck = true;
--
--  meta = {
--    description = "Identity, Policy and Audit system";
--    longDescription = ''
--      IPA is an integrated solution to provide centrally managed Identity (users,
--      hosts, services), Authentication (SSO, 2FA), and Authorization
--      (host access control, SELinux user roles, services). The solution provides
--      features for further integration with Linux based clients (SUDO, automount)
--      and integration with Active Directory based infrastructures (Trusts).
--    '';
--    homepage = "https://www.freeipa.org/";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      s1341
--      benley
--    ];
--    platforms = lib.platforms.linux;
--    mainProgram = "ipa";
--  };
++  versionCheckProgram = "${placeholder "out"}/bin/ipa";
+   doInstallCheck = true;
+ 
+   meta = {
+@@ -199,4 +198,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     mainProgram = "ipa";
+   };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e1cbd4ffd8f..3b83791cffa5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6362,17 +6362,6 @@ with pkgs;
- 
-   fmt = fmt_12;
- 
--  freeipa = callPackage ../os-specific/linux/freeipa {
--    # NOTE: freeipa and sssd need to be built with the same version of python
--    kerberos = krb5.override {
--      withVerto = true;
--    };
--    sasl = cyrus_sasl;
--    samba = samba4.override {
--      enableLDAP = true;
--    };
--  };
--
-   fontconfig = callPackage ../development/libraries/fontconfig { };
- 
-   makeFontsConf = callPackage ../development/libraries/fontconfig/make-fonts-conf.nix { };
++})
