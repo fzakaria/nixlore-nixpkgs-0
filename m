@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: 10.0.0 -> 11.0.1
-Date: Tue, 03 Mar 2026 10:54:16 +0000
-Message-ID: <490371.merged.1772535256@nixpkgs.nixlore.dev>
-In-Reply-To: <490371@nixpkgs.nixlore.dev>
-References: <490371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: build from source
+Date: Tue, 03 Mar 2026 11:12:05 +0000
+Message-ID: <490383.rc2877648274@nixpkgs.nixlore.dev>
+In-Reply-To: <490383.rc2877320075@nixpkgs.nixlore.dev>
+References: <490383@nixpkgs.nixlore.dev> <490383.rc2877320075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490371
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2877648274
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9d049de81b8fadd4868c7b8274124fd46d4417.
+> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
+> @@ -1,49 +1,150 @@
+> [...]
+> +  # https://github.com/msojocs/bilibili-linux/tree/master/tools
+> +  # We mirror the logic from setup-bilibili + update-bilibili + fix-other.sh + extension.sh
+> +  # here instead of invoking them directly.
+> +  # Reason: those scripts call `wget` at build time
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    export HOME="$TMPDIR"
+
+added writableTmpDirAsHomeHook
