@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "DaniD3v" <DaniD3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.*: move icon to spec-compliant location
-Date: Tue, 03 Mar 2026 09:02:03 +0000
-Message-ID: <492230.merged.1772528523@nixpkgs.nixlore.dev>
-In-Reply-To: <492230@nixpkgs.nixlore.dev>
-References: <492230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sddm-astronaut: refactor, update, reduce closure size, add qweered as a maintainer
+Date: Tue, 03 Mar 2026 09:31:04 +0000
+Message-ID: <492325.r3881329626@nixpkgs.nixlore.dev>
+In-Reply-To: <492325@nixpkgs.nixlore.dev>
+References: <492325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492230
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492325#pullrequestreview-3881329626
+X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c7fdb784314cbef520e8d5a633a3784a10dabde.
+Approved.
+
+Reviewed-by: DaniD3v <DaniD3v@users.noreply.github.com>
