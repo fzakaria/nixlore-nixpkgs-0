@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: "systemmonitor" broken, psutil version mismatch
-Date: Tue, 03 Mar 2026 08:07:38 +0000
-Message-ID: <496133.c3989384222@nixpkgs.nixlore.dev>
-In-Reply-To: <496133@nixpkgs.nixlore.dev>
-References: <496133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4: set RUN_CLANG_TIDY=OFF to unbreak darwin
+Date: Tue, 03 Mar 2026 08:08:20 +0000
+Message-ID: <496111.c3989387002@nixpkgs.nixlore.dev>
+In-Reply-To: <496111@nixpkgs.nixlore.dev>
+References: <496111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496133#issuecomment-3989384222
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496111#issuecomment-3989387002
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to maintainers: here's the required `psutil` version: https://github.com/home-assistant/core/blob/dev/homeassistant/components/systemmonitor/manifest.json#L9C53-L9C66
+Ah, so when building with clang, tidy is on path and thus tried.  And for some reason it blows up.  Either way, tidy on distro side doesn't make sense to me.
