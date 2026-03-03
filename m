@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lavalink: 4.1.2 -> 4.2.0
-Date: Tue, 03 Mar 2026 16:01:58 +0000
-Message-ID: <495388.merged.1772553718@nixpkgs.nixlore.dev>
-In-Reply-To: <495388@nixpkgs.nixlore.dev>
-References: <495388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Contract for files containing secrets
+Date: Tue, 03 Mar 2026 17:55:00 +0000
+Message-ID: <495303.rc2879710145@nixpkgs.nixlore.dev>
+In-Reply-To: <495303.patch.dea828c56967@nixpkgs.nixlore.dev>
+References: <495303@nixpkgs.nixlore.dev> <495303.patch.dea828c56967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495388
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#discussion_r2879710145
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0d346b2f1c34312d8fde47d4a07c9499b41b6c9.
+> diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
+> @@ -514,9 +577,15 @@ in
+> [...]
+> +                  password=$(< ${
+> +                    if lib.isPath cfg.passwordFile then cfg.passwordFile else cfg.passwordFile.output.path
+> +                  }) \
+> +                  jwtSecretKeyFile=$(< ${
+> +                    if lib.isPath cfg.jwtSecretKey then cfg.jwtSecretKey else cfg.jwtSecretKey.output.path
+> +                  }) \
+> +                  sessionStoreKeyFile=$(< ${
+> +                    if lib.isPath cfg.sessionStoreKey then cfg.sessionStoreKey else cfg.sessionStoreKey.output.path
+
+i wonder if backward compatibility with path would be more desirable than just with plain string, given path is insecure
