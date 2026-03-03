@@ -1,47 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opus-tools: switch to fetchFromGitLab
-Date: Tue, 03 Mar 2026 19:59:35 +0000
-Message-ID: <496318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opus-tools: add versionCheckHook for opusenc
+Date: Tue, 03 Mar 2026 19:59:36 +0000
+Message-ID: <496318.patch.249cbe133300@nixpkgs.nixlore.dev>
+In-Reply-To: <496318@nixpkgs.nixlore.dev>
+References: <496318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496318/commits/249cbe13330004fde0b27974db178b911848c30a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496318
-base-commit: 7ff9861cf72864562a9b505c1de6ce62d1ad205c
+ pkgs/by-name/op/opus-tools/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/op/opus-tools/package.nix b/pkgs/by-name/op/opus-tools/package.nix
+index 398b6cf67942..bc3777f9d541 100644
+--- a/pkgs/by-name/op/opus-tools/package.nix
++++ b/pkgs/by-name/op/opus-tools/package.nix
+@@ -8,6 +8,7 @@
+   flac,
+   opusfile,
+   libopusenc,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -28,6 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
+     libopusenc
+   ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/opusenc";
++
+   meta = {
+     description = "Tools to work with opus encoded audio streams";
+     homepage = "https://www.opus-codec.org/";
