@@ -1,32 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-02-16 -> 2026-03-02
-Date: Tue, 03 Mar 2026 20:22:00 +0000
-Message-ID: <493806.c3993327011@nixpkgs.nixlore.dev>
-In-Reply-To: <493806@nixpkgs.nixlore.dev>
-References: <493806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustscan: add bodier123 as maintainer
+Date: Tue, 03 Mar 2026 23:29:57 +0000
+Message-ID: <493768.r3885713261@nixpkgs.nixlore.dev>
+In-Reply-To: <493768@nixpkgs.nixlore.dev>
+References: <493768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493806#issuecomment-3993327011
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493768#pullrequestreview-3885713261
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493806`
-Commit: `d580e5f3ede449dd27e6a2e938fa054dacbdddd8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nixpkgs-manual
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
