@@ -1,19 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucky-commit: fix build on aarch64-darwin
-Date: Tue, 03 Mar 2026 10:51:01 +0000
-Message-ID: <495593.r3881790408@nixpkgs.nixlore.dev>
-In-Reply-To: <495593@nixpkgs.nixlore.dev>
-References: <495593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: use installFonts
+Date: Tue, 03 Mar 2026 10:52:46 +0000
+Message-ID: <495848.merged.1772535166@nixpkgs.nixlore.dev>
+In-Reply-To: <495848@nixpkgs.nixlore.dev>
+References: <495848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495593#pullrequestreview-3881790408
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495848
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+Merged into master as 8a13d49e0f0f0f1ad416bd9609ee2db50fe7e370.
