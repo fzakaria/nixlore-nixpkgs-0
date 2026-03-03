@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sarasa-gothic: use installFonts
-Date: Tue, 03 Mar 2026 10:52:46 +0000
-Message-ID: <495848.merged.1772535166@nixpkgs.nixlore.dev>
-In-Reply-To: <495848@nixpkgs.nixlore.dev>
-References: <495848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.32.14 -> 0.32.15
+Date: Tue, 03 Mar 2026 10:53:29 +0000
+Message-ID: <496012.merged.1772535209@nixpkgs.nixlore.dev>
+In-Reply-To: <496012@nixpkgs.nixlore.dev>
+References: <496012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495848
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496012
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a13d49e0f0f0f1ad416bd9609ee2db50fe7e370.
+Merged into master as 4a3e9ff3ccb86671a3ff5116991bff7585624126.
