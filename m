@@ -1,15 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Isabell-Hauel" <Isabell-Hauel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRaspberryPiAarch64: init
-Date: Tue, 03 Mar 2026 02:58:22 +0000
-Message-ID: <493816.c3988303604@nixpkgs.nixlore.dev>
-In-Reply-To: <493816@nixpkgs.nixlore.dev>
-References: <493816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ashpd-demo: refactor meta.homepage
+Date: Tue, 03 Mar 2026 04:32:56 +0000
+Message-ID: <493982.closed.1772512376@nixpkgs.nixlore.dev>
+In-Reply-To: <493982@nixpkgs.nixlore.dev>
+References: <493982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816#issuecomment-3988303604
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493982
+X-GitHub-Login: Isabell-Hauel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I simply find it odd to remove the kernel from the vendors while adding a board-specific uboot on the other hand, but I don't have a very strong motivation to block this PR. Perhaps we need more discussion to clarify the relevant rules (or maybe there are things I haven't noticed?).
+Closed without merging.
