@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 6.5.1 -> 6.6.1
-Date: Tue, 03 Mar 2026 14:12:36 +0000
-Message-ID: <496014.merged.1772547156@nixpkgs.nixlore.dev>
-In-Reply-To: <496014@nixpkgs.nixlore.dev>
-References: <496014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] en-croissant: fix build on darwin by disabling codesigning
+Date: Tue, 03 Mar 2026 14:15:46 +0000
+Message-ID: <495973.r3882870494@nixpkgs.nixlore.dev>
+In-Reply-To: <495973@nixpkgs.nixlore.dev>
+References: <495973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496014
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495973#pullrequestreview-3882870494
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 641ab936fe3c2896070485d133e192ee460f568e.
+Approved.
+
+Reviewed-by: snue <snue@users.noreply.github.com>
