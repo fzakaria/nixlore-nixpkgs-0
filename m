@@ -1,19 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: expose option for LDAP support
-Date: Mon, 02 Mar 2026 12:51:04 +0000
-Message-ID: <482356.r3876011450@nixpkgs.nixlore.dev>
-In-Reply-To: <482356@nixpkgs.nixlore.dev>
-References: <482356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: copy config instead of symlinking to nix store
+Date: Tue, 03 Mar 2026 04:06:12 +0000
+Message-ID: <482534.c3988517776@nixpkgs.nixlore.dev>
+In-Reply-To: <482534@nixpkgs.nixlore.dev>
+References: <482534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482356#pullrequestreview-3876011450
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482534#issuecomment-3988517776
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.  Thanks!
-
-Reviewed-by: scvalex <scvalex@users.noreply.github.com>
+@undefined-landmark Pushed!
