@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harbor-cli: 0.0.17 -> 0.0.18
-Date: Tue, 03 Mar 2026 22:59:42 +0000
-Message-ID: <496251.r3885518971@nixpkgs.nixlore.dev>
-In-Reply-To: <496251@nixpkgs.nixlore.dev>
-References: <496251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auth0-cli: 1.27.2 -> 1.28.0
+Date: Tue, 03 Mar 2026 23:00:33 +0000
+Message-ID: <496268.r3885523842@nixpkgs.nixlore.dev>
+In-Reply-To: <496268@nixpkgs.nixlore.dev>
+References: <496268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496251#pullrequestreview-3885518971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496268#pullrequestreview-3885523842
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
