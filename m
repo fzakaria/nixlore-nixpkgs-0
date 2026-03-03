@@ -1,105 +1,43 @@
-From: "randoneering" <justin@randoneering.tech>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] fresh-editor: init at 0.1.67
-Date: Tue, 03 Mar 2026 06:37:33 +0000
-Message-ID: <496105.patch.a359feb6f948@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] fresh-editor: 0.1.67 -> 0.1.70
+Date: Tue, 03 Mar 2026 06:37:34 +0000
+Message-ID: <496105.patch.bd7543d0bfae@nixpkgs.nixlore.dev>
 In-Reply-To: <496105@nixpkgs.nixlore.dev>
 References: <496105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/a359feb6f94832ff7e98b9cf88db58c782eab658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/bd7543d0bfae9fe98d71c862870fdb2b2e2de90a
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fec30a85eb16132895c26f07ce89f6700405119)
+(cherry picked from commit 689383d8c76ad769a637c12db4726809a1b77fd9)
 ---
- pkgs/by-name/fr/fresh-editor/package.nix | 79 ++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/fr/fresh-editor/package.nix
+ pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-new file mode 100644
-index 000000000000..b6c24047fc06
---- /dev/null
+index b6c24047fc06..c5b994182160 100644
+--- a/pkgs/by-name/fr/fresh-editor/package.nix
 +++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  gzip,
-+  gitMinimal,
-+  deno,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "fresh";
-+  version = "0.1.67";
-+
-+  src = fetchFromGitHub {
-+    owner = "sinelaw";
-+    repo = "fresh";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OA5foQEAs01bAi78c6tEaLKaQHcRhRVtNkwpOjbPgEQ=";
-+  };
-+
-+  cargoHash = "sha256-/sJ956ZqtI1xV0JW3RwRd0b5pYW2W/vQhb9ApF61eF0=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    gzip
-+  ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  # Tests create a local http server to check update functionality
-+  __darwinAllowLocalNetworking = true;
-+
-+  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
-+  checkFlags = [
-+    "--skip=e2e::"
-+  ];
-+  cargoTestFlags = [
-+    "--lib"
-+    "--bins"
-+  ];
-+
-+  # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
-+  # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
-+  env.RUSTY_V8_ARCHIVE = deno.librusty_v8;
-+  preBuild = ''
-+    mkdir -p $out/share/fresh-editor/plugins/
-+  '';
-+
-+  postInstall = ''
-+    rm -rf $out/bin/fresh.dSYM
-+  '';
-+
-+  meta = {
-+    description = "Terminal-based text editor with LSP support and TypeScript plugins";
-+    homepage = "https://github.com/sinelaw/fresh";
-+    changelog = "https://github.com/sinelaw/fresh/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [
-+      chillcicada
-+      dwt
-+    ];
-+    mainProgram = "fresh";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode # librusty_v8.a
-+    ];
-+  };
-+})
+@@ -11,16 +11,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fresh";
+-  version = "0.1.67";
++  version = "0.1.70";
+ 
+   src = fetchFromGitHub {
+     owner = "sinelaw";
+     repo = "fresh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OA5foQEAs01bAi78c6tEaLKaQHcRhRVtNkwpOjbPgEQ=";
++    hash = "sha256-Lr5tMzEuUJJjsixji3H1Ms9of7JZD47kH8bJoOt2niw=";
+   };
+ 
+-  cargoHash = "sha256-/sJ956ZqtI1xV0JW3RwRd0b5pYW2W/vQhb9ApF61eF0=";
++  cargoHash = "sha256-OJwyckBWBPBcQL3f0wTDrNeyhwEXCzQesEiwTxt9uco=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
