@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philschatz" <philschatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4: 4.1.0 -> 4.1.1
-Date: Tue, 03 Mar 2026 13:33:18 +0000
-Message-ID: <492458.c3991120202@nixpkgs.nixlore.dev>
-In-Reply-To: <492458@nixpkgs.nixlore.dev>
-References: <492458@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mindustry:_154.3_=E2=86=92_155.4?=
+Date: Tue, 03 Mar 2026 15:40:37 +0000
+Message-ID: <492374.c3991883174@nixpkgs.nixlore.dev>
+In-Reply-To: <492374@nixpkgs.nixlore.dev>
+References: <492374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492458#issuecomment-3991120202
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492374#issuecomment-3991883174
+X-GitHub-Login: philschatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #496217
+Thanks @7karni. I made your suggestions
