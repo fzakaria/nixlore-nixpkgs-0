@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpv-webm: 0-unstable-2025-07-14 -> 0-unstable-2026-03-01
-Date: Mon, 02 Mar 2026 23:59:37 +0000
-Message-ID: <496020.patch.ef7171171334@nixpkgs.nixlore.dev>
-In-Reply-To: <496020@nixpkgs.nixlore.dev>
-References: <496020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/npm: update npm package reference
+Date: Tue, 03 Mar 2026 00:00:29 +0000
+Message-ID: <496021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496020/commits/ef7171171334a5e97b11628deb705d54545ee996
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496021
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/mpv-webm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There is no nodePackages.npm anymore, instead it's nodejs in disguise.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/mpv-webm.nix b/pkgs/by-name/mp/mpv/scripts/mpv-webm.nix
-index 8913b7621792..efc41e0d613d 100644
---- a/pkgs/by-name/mp/mpv/scripts/mpv-webm.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/mpv-webm.nix
-@@ -8,13 +8,13 @@
- 
- buildLua {
-   pname = "mpv-webm";
--  version = "0-unstable-2025-07-14";
-+  version = "0-unstable-2026-03-01";
- 
-   src = fetchFromGitHub {
-     owner = "ekisu";
-     repo = "mpv-webm";
--    rev = "e15234567d2064791319df1e6193fcb433602d08";
--    hash = "sha256-C1N+fY5Xv6Y6tG3mTdymSlLlLYaA7XUvM0PZtkBTS4k=";
-+    rev = "8d703b49dffa954d19a61e3c61d19514607b2e0d";
-+    hash = "sha256-Kl5LkdMcUtQAkx/hWvAjebvaptcURfDzOe5oMyBqY4I=";
-   };
-   passthru.updateScript = unstableGitUpdater {
-     # only "latest" tag pointing at HEAD
+Ping #489959
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496021
+base-commit: 5890806f6b51dcb12dddbce81cd08e0c7e0ebcf6
