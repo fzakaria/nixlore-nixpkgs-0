@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.49 -> 3.1.50
-Date: Tue, 03 Mar 2026 22:55:40 +0000
-Message-ID: <496010.r3885498375@nixpkgs.nixlore.dev>
-In-Reply-To: <496010@nixpkgs.nixlore.dev>
-References: <496010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiowebdav2: 0.5.0 -> 0.6.1
+Date: Tue, 03 Mar 2026 22:56:07 +0000
+Message-ID: <495920.merged.1772578567@nixpkgs.nixlore.dev>
+In-Reply-To: <495920@nixpkgs.nixlore.dev>
+References: <495920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496010#pullrequestreview-3885498375
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6671459874e40a384e9c6937be67723262372a36.
