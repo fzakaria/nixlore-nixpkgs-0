@@ -1,27 +1,26 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] various: use installFonts hook
-Date: Tue, 03 Mar 2026 10:10:20 +0000
-Message-ID: <495715.rc2877361055@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 10:10:46 +0000
+Message-ID: <495715.rc2877363210@nixpkgs.nixlore.dev>
 In-Reply-To: <495715.patch.a30f38070ee6@nixpkgs.nixlore.dev>
 References: <495715@nixpkgs.nixlore.dev> <495715.patch.a30f38070ee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2877361055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2877363210
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/am/amiri/package.nix b/pkgs/by-name/am/amiri/package.nix
-> @@ -13,13 +14,13 @@ stdenvNoCC.mkDerivation rec {
-> [...]
->      runHook preInstall
->  
-> -    mkdir -p $out/share/fonts/truetype
-> -    mv *.ttf $out/share/fonts/truetype/
-> -    mkdir -p $out/share/doc/${pname}-${version}
-> -    mv {*.html,*.txt,*.md} $out/share/doc/${pname}-${version}/
-> +    install -Dm644 {*.html,*.txt,*.md} \
-> +      --target-directory=$out/share/doc/${pname}-${version}
+> @@ -1,16 +1,17 @@
+>  {
+> -  lib,
+> -  stdenvNoCC,
+>    fetchzip,
+>    installFonts,
+> +  lib,
+> +  nix-update-script,
+> +  stdenvNoCC,
 
-While at it, maybe it'd be nice to have a `$doc` output, and install these files there.
+The same comments apply here too.
