@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tucho" <tucho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptagon: move override to package.nix
-Date: Mon, 02 Mar 2026 22:14:29 +0000
-Message-ID: <493748.merged.1772489669@nixpkgs.nixlore.dev>
-In-Reply-To: <493748@nixpkgs.nixlore.dev>
-References: <493748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopusenc: 0.2.1 -> 0.3
+Date: Tue, 03 Mar 2026 00:18:34 +0000
+Message-ID: <493745.c3987800280@nixpkgs.nixlore.dev>
+In-Reply-To: <493745@nixpkgs.nixlore.dev>
+References: <493745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493748
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493745#issuecomment-3987800280
+X-GitHub-Login: tucho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1274c748d12722c3b3c8ebc7bbe1ced0c42cdca6.
+@jopejoe1 , @pmiddend , why are these two pending checks stuck? Can you help, please?
