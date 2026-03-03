@@ -1,31 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AFFiNE: Open Redirect via Regex Bypass in redirect-proxy
-Date: Tue, 03 Mar 2026 07:43:15 +0000
-Message-ID: <496123@nixpkgs.nixlore.dev>
+Subject: PKCS7_verify Signature Validation Bypass in AWS-LC
+Date: Tue, 03 Mar 2026 07:43:17 +0000
+Message-ID: <496124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496124
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25477](https://nvd.nist.gov/vuln/detail/CVE-2026-25477)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0500)
-- affected package maintainers: cc @xiaoxiangmoe, @redyf, @ri-char
+- [CVE-2026-3338](https://nvd.nist.gov/vuln/detail/CVE-2026-3338)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0501)
+- affected package maintainers: cc @theoparis
 
 ## Description
 
-AFFiNE is an open-source, all-in-one workspace and an operating system. Prior to version 0.26.0, there is an Open Redirect vulnerability located at the /redirect-proxy endpoint. The flaw exists in the domain validation logic, where an improperly anchored Regular Expression allows an attacker to bypass the whitelist by using malicious domains that end with a trusted string. This issue has been patched in version 0.26.0.
+Improper signature validation in PKCS7_verify() in AWS-LC allows an unauthenticated user to bypass signature verification when processing PKCS7 objects with Authenticated Attributes.
+
+Customers of AWS services do not need to take action. Applications using AWS-LC should upgrade to AWS-LC version 1.69.0.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `affine` (0.25.5@nixos-25.11, 0.26.2@nixos-unstable)
-- `affine-bin` (0.18.1@nixos-25.11, 0.18.1@nixos-unstable)
+- `aws-lc` (1.65.0@nixos-25.11, 1.67.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/toeverything/AFFiNE/security/advisories/GHSA-wx9m-v7wq-g289
+Upstream advisory: https://github.com/aws/aws-lc/security/advisories/GHSA-jchq-39cv-q4wj
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496123
+GitHub: https://github.com/NixOS/nixpkgs/issues/496124
