@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: fix paths inside compressed step files
+Subject: Re: [PATCH 0/1] netbird: do not update child packages
 Date: Tue, 03 Mar 2026 16:04:10 +0000
-Message-ID: <495672.merged.1772553850@nixpkgs.nixlore.dev>
-In-Reply-To: <495672@nixpkgs.nixlore.dev>
-References: <495672@nixpkgs.nixlore.dev>
+Message-ID: <495822.merged.1772553850@nixpkgs.nixlore.dev>
+In-Reply-To: <495822@nixpkgs.nixlore.dev>
+References: <495822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495672
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffbf62d12e16b2bf63a3ef41541887bae944a7f6.
+Merged into master as be8954f9b91db1a82cf54990e63591e29a136090.
