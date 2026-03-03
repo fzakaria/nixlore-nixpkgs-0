@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: fix paths inside compressed step files
-Date: Tue, 03 Mar 2026 15:56:08 +0000
-Message-ID: <495672.c3991977209@nixpkgs.nixlore.dev>
-In-Reply-To: <495672@nixpkgs.nixlore.dev>
-References: <495672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.17.4 -> 1.18.0
+Date: Tue, 03 Mar 2026 15:58:08 +0000
+Message-ID: <495927.merged.1772553488@nixpkgs.nixlore.dev>
+In-Reply-To: <495927@nixpkgs.nixlore.dev>
+References: <495927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495672#issuecomment-3991977209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@korken89 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: korken89 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: korken89 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as a029b57f0f31ce12dfdcf82dc72d15a20dfc2333.
