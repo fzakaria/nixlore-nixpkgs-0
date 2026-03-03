@@ -1,46 +1,42 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vuetorrent: 2.31.3 -> 2.32.0
-Date: Tue, 03 Mar 2026 19:36:14 +0000
-Message-ID: <496309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vuetorrent: 2.31.3 -> 2.32.0
+Date: Tue, 03 Mar 2026 19:36:15 +0000
+Message-ID: <496309.patch.e7207e03c51b@nixpkgs.nixlore.dev>
+In-Reply-To: <496309@nixpkgs.nixlore.dev>
+References: <496309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496309/commits/e7207e03c51b0b859e303e79db50ac1ccaedc01b
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496309
-base-commit: 0e962b837c27f88b2b0b84cb72a82a284676a563
+ pkgs/by-name/vu/vuetorrent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+index 356296c31b96..d2c8f39a8140 100644
+--- a/pkgs/by-name/vu/vuetorrent/package.nix
++++ b/pkgs/by-name/vu/vuetorrent/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "vuetorrent";
+-  version = "2.31.3";
++  version = "2.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VueTorrent";
+     repo = "VueTorrent";
+     tag = "v${version}";
+-    hash = "sha256-v/50xZzRt+Tsc4tAXXoNIRi9g7aCsr+1UOSzhMa3gJM=";
++    hash = "sha256-2s3CLL3/pDSrBq+lCedVnnSjBWm5QrPo+i7emszmdBM=";
+   };
+ 
+-  npmDepsHash = "sha256-rPsSIxkKt3KTWPCccy0GKFocBzTike8tpY8oKEfTG4w=";
++  npmDepsHash = "sha256-CKpv8L4v3GZ/8lyeBwSi7jnnVdMfqdPTLyjBk4KVmIM=";
+ 
+   installPhase = ''
+     runHook preInstall
