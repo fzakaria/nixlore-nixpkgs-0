@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orbiton: 2.72.1 -> 2.73.0
-Date: Tue, 03 Mar 2026 20:32:47 +0000
-Message-ID: <496330.patch.205e39398d14@nixpkgs.nixlore.dev>
-In-Reply-To: <496330@nixpkgs.nixlore.dev>
-References: <496330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiceberg: 0.11.0 -> 0.11.1
+Date: Tue, 03 Mar 2026 20:33:17 +0000
+Message-ID: <496314.c3993381233@nixpkgs.nixlore.dev>
+In-Reply-To: <496314@nixpkgs.nixlore.dev>
+References: <496314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496330/commits/205e39398d14dd567c53644cf2a5645413ec3e79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496314#issuecomment-3993381233
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orbiton/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
-index 88675756c747..6e74b746a704 100644
---- a/pkgs/by-name/or/orbiton/package.nix
-+++ b/pkgs/by-name/or/orbiton/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.72.1";
-+  version = "2.73.0";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
-     tag = "v${version}";
--    hash = "sha256-tQufX7LIRrPDCid2lfKKEJjZHInVDRVmoCd1oYiSCfk=";
-+    hash = "sha256-qPIdSsWsbJlJQKGY9AA4qJRKmYTSdXtL1/okjQogGg4=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496314`
+Commit: `b93ed73f26dd8295df88a8c54e4bc98327dc4bd1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
