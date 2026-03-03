@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-25.11]_transmission=5F4:_4.0.?= =?utf-8?q?6_=E2=86=92_4.1.0?=
-Date: Tue, 03 Mar 2026 12:54:53 +0000
-Message-ID: <490130.c3990833648@nixpkgs.nixlore.dev>
-In-Reply-To: <490130@nixpkgs.nixlore.dev>
-References: <490130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rqbit: Add versionCheckHook and tests
+Date: Tue, 03 Mar 2026 17:44:35 +0000
+Message-ID: <490240.merged.1772559875@nixpkgs.nixlore.dev>
+In-Reply-To: <490240@nixpkgs.nixlore.dev>
+References: <490240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490130#issuecomment-3990833648
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490240
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I would have never found that!
+Merged into master as ce9803307f43804d46cc058cc9da55217f35a6b4.
