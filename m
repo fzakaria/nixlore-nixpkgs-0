@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gelly: 0.18.2 -> 0.18.3
-Date: Tue, 03 Mar 2026 22:43:43 +0000
-Message-ID: <496057.r3885460084@nixpkgs.nixlore.dev>
-In-Reply-To: <496057@nixpkgs.nixlore.dev>
-References: <496057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-arch-lint: 1.13.0 -> 1.14.0
+Date: Tue, 03 Mar 2026 22:44:39 +0000
+Message-ID: <496064.r3885462891@nixpkgs.nixlore.dev>
+In-Reply-To: <496064@nixpkgs.nixlore.dev>
+References: <496064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496057#pullrequestreview-3885460084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496064#pullrequestreview-3885462891
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
