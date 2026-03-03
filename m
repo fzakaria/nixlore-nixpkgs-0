@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ron-lsp: 0.1.1 -> 0.1.3
-Date: Tue, 03 Mar 2026 22:51:37 +0000
-Message-ID: <496354.c3994054250@nixpkgs.nixlore.dev>
-In-Reply-To: <496354@nixpkgs.nixlore.dev>
-References: <496354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-docutils: 0.22.3.20251115 -> 0.22.3.20260223
+Date: Tue, 03 Mar 2026 22:51:38 +0000
+Message-ID: <496071.merged.1772578298@nixpkgs.nixlore.dev>
+In-Reply-To: <496071@nixpkgs.nixlore.dev>
+References: <496071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496354#issuecomment-3994054250
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496071
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dietr1ch wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Dietr1ch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Dietr1ch is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as 25dc35b210e75566961496d845ab6cd007cdb8cc.
