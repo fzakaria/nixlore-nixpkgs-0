@@ -1,35 +1,35 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lxgw-wenkai: use installFonts
-Date: Tue, 03 Mar 2026 06:59:22 +0000
-Message-ID: <496109.patch.465589aa9e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxgw-wenkai-tc: use installFonts
+Date: Tue, 03 Mar 2026 06:59:23 +0000
+Message-ID: <496109.patch.c2e49f21c2a6@nixpkgs.nixlore.dev>
 In-Reply-To: <496109@nixpkgs.nixlore.dev>
 References: <496109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109/commits/465589aa9e5f8f42a390ca9bc67fe9926f814e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109/commits/c2e49f21c2a682bae53cb398b121321756437a41
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lx/lxgw-wenkai/package.nix | 10 ++--------
+ pkgs/by-name/lx/lxgw-wenkai-tc/package.nix | 10 ++--------
  1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/lx/lxgw-wenkai/package.nix b/pkgs/by-name/lx/lxgw-wenkai/package.nix
-index be50342ee3f6..96fa62eb3632 100644
---- a/pkgs/by-name/lx/lxgw-wenkai/package.nix
-+++ b/pkgs/by-name/lx/lxgw-wenkai/package.nix
+diff --git a/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix b/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
+index c13bd716be93..07619db5a043 100644
+--- a/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
++++ b/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
 @@ -2,6 +2,7 @@
-   lib,
    stdenvNoCC,
    fetchurl,
+   lib,
 +  installFonts,
  }:
  
  stdenvNoCC.mkDerivation rec {
-@@ -13,14 +14,7 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-4GWCSMl+gdxnEPa8JPz7c+bWmxP7HaZHj+D0yUDqgVc=";
+@@ -12,14 +13,7 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-secUl91sR6AgHD1ac96ka4BtaMjdQYUPnzVM7jgv5n4=";
    };
  
 -  installPhase = ''
@@ -43,4 +43,4 @@ index be50342ee3f6..96fa62eb3632 100644
 +  nativeBuildInputs = [ installFonts ];
  
    meta = {
-     homepage = "https://lxgw.github.io/";
+     homepage = "https://github.com/lxgw/LxgwWenKaiTC";
