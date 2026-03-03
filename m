@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.61 -> 1.8.62
-Date: Tue, 03 Mar 2026 03:50:21 +0000
-Message-ID: <495914.c3988469418@nixpkgs.nixlore.dev>
-In-Reply-To: <495914@nixpkgs.nixlore.dev>
-References: <495914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.15.2 -> 0.15.3
+Date: Tue, 03 Mar 2026 03:52:43 +0000
+Message-ID: <496053.c3988476560@nixpkgs.nixlore.dev>
+In-Reply-To: <496053@nixpkgs.nixlore.dev>
+References: <496053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495914#issuecomment-3988469418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496053#issuecomment-3988476560
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Vonfry is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 496053`
+Commit: [`4db02df1d6787d596a8180f12257ab7fa80fb391`](https://github.com/NixOS/nixpkgs/commit/4db02df1d6787d596a8180f12257ab7fa80fb391) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4db02df1d6787d596a8180f12257ab7fa80fb391..pull/496053/head))
+Merge: [`646a3eb68006a0924bf4f868f34060ee833d45f3`](https://github.com/NixOS/nixpkgs/commit/646a3eb68006a0924bf4f868f34060ee833d45f3)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/22607066063
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- television
