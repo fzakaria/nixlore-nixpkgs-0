@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-regex: 2026.2.19.20260221 -> 2026.2.28.20260301
-Date: Tue, 03 Mar 2026 17:11:26 +0000
-Message-ID: <496278.patch.0b421c037d03@nixpkgs.nixlore.dev>
-In-Reply-To: <496278@nixpkgs.nixlore.dev>
-References: <496278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paratest: 7.13.0 -> 7.19.1; add updateScript; add myself as maintainer
+Date: Tue, 03 Mar 2026 17:12:28 +0000
+Message-ID: <496273.c3992431117@nixpkgs.nixlore.dev>
+In-Reply-To: <496273@nixpkgs.nixlore.dev>
+References: <496273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496278/commits/0b421c037d03a6cf4eb9ac5026849a84d245efe2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496273#issuecomment-3992431117
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-regex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#496273](https://github.com/NixOS/nixpkgs/pull/496273)
 
-diff --git a/pkgs/development/python-modules/types-regex/default.nix b/pkgs/development/python-modules/types-regex/default.nix
-index f7730eda393e..d400055c5856 100644
---- a/pkgs/development/python-modules/types-regex/default.nix
-+++ b/pkgs/development/python-modules/types-regex/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-regex";
--  version = "2026.2.19.20260221";
-+  version = "2026.2.28.20260301";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_regex";
-     inherit (finalAttrs) version;
--    hash = "sha256-u+fQHX/c3O2nu+Kz4TUL556ddY9h+YqnsEgczFXOZ8s=";
-+    hash = "sha256-ZEwjHbPzaJCDIBcMFJBXMaeuX6vawPYPXW0S7N07yN0=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 496273`
+Commit: [`93151a14e4cd931fe5d6c2b538c4ac6779a8d69c`](https://github.com/NixOS/nixpkgs/commit/93151a14e4cd931fe5d6c2b538c4ac6779a8d69c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93151a14e4cd931fe5d6c2b538c4ac6779a8d69c..pull/496273/head))
+Merge: [`4be230ce18193e7bb9efab553a2568d8d176ea43`](https://github.com/NixOS/nixpkgs/commit/4be230ce18193e7bb9efab553a2568d8d176ea43)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/22633914204
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paratest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paratest
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- paratest
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- paratest
