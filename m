@@ -1,46 +1,48 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lxgw-wenkai-tc: use installFonts
-Date: Tue, 03 Mar 2026 06:59:23 +0000
-Message-ID: <496109.patch.c2e49f21c2a6@nixpkgs.nixlore.dev>
-In-Reply-To: <496109@nixpkgs.nixlore.dev>
-References: <496109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2p: 2.10.0 -> 2.11.0
+Date: Tue, 03 Mar 2026 07:04:38 +0000
+Message-ID: <496110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109/commits/c2e49f21c2a682bae53cb398b121321756437a41
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496110
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-wenkai-tc/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix b/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
-index c13bd716be93..07619db5a043 100644
---- a/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
-+++ b/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
-@@ -2,6 +2,7 @@
-   stdenvNoCC,
-   fetchurl,
-   lib,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation rec {
-@@ -12,14 +13,7 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-secUl91sR6AgHD1ac96ka4BtaMjdQYUPnzVM7jgv5n4=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/fonts/truetype
--    mv *.ttf $out/share/fonts/truetype
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://github.com/lxgw/LxgwWenKaiTC";
+Close https://github.com/NixOS/nixpkgs/pull/489068
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496110
+base-commit: ee22b1b160d6e1aa3c2542d6cf8e6df0fb82e558
