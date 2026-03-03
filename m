@@ -1,17 +1,15 @@
-From: "majkrzak" <majkrzak@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: 3.0.1 -> 3.8.3
-Date: Mon, 02 Mar 2026 22:25:28 +0000
-Message-ID: <488435.r3879027277@nixpkgs.nixlore.dev>
-In-Reply-To: <488435@nixpkgs.nixlore.dev>
-References: <488435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-language-server: init at 0.18.0
+Date: Tue, 03 Mar 2026 09:03:18 +0000
+Message-ID: <488246.closed.1772528598@nixpkgs.nixlore.dev>
+In-Reply-To: <488246@nixpkgs.nixlore.dev>
+References: <488246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488435#pullrequestreview-3879027277
-X-GitHub-Login: majkrzak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488246
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: majkrzak <majkrzak@users.noreply.github.com>
+Closed without merging.
