@@ -1,16 +1,52 @@
-From: "Go08er" <Go08er@users.noreply.github.com>
+From: "parnavh" <parnavh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linux_zen: 6.18.13 -> 6.19.5
-Date: Tue, 03 Mar 2026 20:06:39 +0000
-Message-ID: <496157.c3993250924@nixpkgs.nixlore.dev>
-In-Reply-To: <496157@nixpkgs.nixlore.dev>
-References: <496157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Zitadel: add start subcommand option
+Date: Tue, 03 Mar 2026 20:10:17 +0000
+Message-ID: <496320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496157#issuecomment-3993250924
-X-GitHub-Login: Go08er
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496320
+X-GitHub-Login: parnavh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not merge Linux ZEN kernel v6.19.5-zen1; this kernel contains a severe iommu regression 
-. I would also recommend removing it from unstable. see https://github.com/zen-kernel/zen-kernel/issues/401
+Just added an option to specify start subcommand.
+
+Resolves #393873 
+
+Can specify start-from-setup, will not try to create database and in turn won't have to use admin credentials
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496320
+base-commit: 90b67da4b0d4be20dd209bedc4fa86190b6dce9e
