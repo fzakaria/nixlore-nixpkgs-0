@@ -1,48 +1,45 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lxgw-{wenkai,wenkai-tc,fusionkai}: use installFonts
-Date: Tue, 03 Mar 2026 06:59:20 +0000
-Message-ID: <496109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lxgw-fusionkai: use installFonts
+Date: Tue, 03 Mar 2026 06:59:21 +0000
+Message-ID: <496109.patch.c1a23fdddfd0@nixpkgs.nixlore.dev>
+In-Reply-To: <496109@nixpkgs.nixlore.dev>
+References: <496109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109/commits/c1a23fdddfd08414c2806c34cf4257e449944cec
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496109
-base-commit: ee22b1b160d6e1aa3c2542d6cf8e6df0fb82e558
+ pkgs/by-name/lx/lxgw-fusionkai/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/lx/lxgw-fusionkai/package.nix b/pkgs/by-name/lx/lxgw-fusionkai/package.nix
+index f41da234e594..53e43fa9d48b 100644
+--- a/pkgs/by-name/lx/lxgw-fusionkai/package.nix
++++ b/pkgs/by-name/lx/lxgw-fusionkai/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   stdenvNoCC,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -15,13 +16,7 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-pEISoFEsv8SJOGa2ud/nV1yvl8T9kakfKENu3mfYA5A=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm644 *.ttf -t $out/share/fonts/truetype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://github.com/lxgw/FusionKai";
