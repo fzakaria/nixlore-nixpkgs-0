@@ -1,15 +1,76 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.14 -> 0.12.1
-Date: Tue, 03 Mar 2026 18:51:03 +0000
-Message-ID: <496231.c3992944917@nixpkgs.nixlore.dev>
-In-Reply-To: <496231@nixpkgs.nixlore.dev>
-References: <496231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.25.1 -> 2.25.2
+Date: Tue, 03 Mar 2026 18:51:15 +0000
+Message-ID: <496218.c3992945433@nixpkgs.nixlore.dev>
+In-Reply-To: <496218@nixpkgs.nixlore.dev>
+References: <496218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496231#issuecomment-3992944917
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496218#issuecomment-3992945433
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496218`
+Commit: `c0777c3f475cde5857ed11c3cdbd8ac93abb72f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
