@@ -1,27 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] various: use installFonts hook
-Date: Tue, 03 Mar 2026 20:46:35 +0000
-Message-ID: <495715.rc2880400248@nixpkgs.nixlore.dev>
-In-Reply-To: <495715.rc2877974253@nixpkgs.nixlore.dev>
-References: <495715@nixpkgs.nixlore.dev> <495715.rc2877974253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshell: 4.9.2 -> 4.9.4
+Date: Tue, 03 Mar 2026 20:49:43 +0000
+Message-ID: <495674.c3993460896@nixpkgs.nixlore.dev>
+In-Reply-To: <495674@nixpkgs.nixlore.dev>
+References: <495674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2880400248
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495674#issuecomment-3993460896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/vollkorn/package.nix b/pkgs/by-name/vo/vollkorn/package.nix
-> @@ -16,13 +17,13 @@ stdenvNoCC.mkDerivation rec {
-> [...]
->      runHook preInstall
->  
->      mkdir -pv $out/share/{doc/${pname}-${version},fonts/{opentype,truetype,WOFF,WOFF2}}
->      cp -v {Fontlog,OFL-FAQ,OFL}.txt $out/share/doc/${pname}-${version}/
-> -    cp -v PS-OTF/*.otf $out/share/fonts/opentype
-> -    cp -v TTF/*.ttf $out/share/fonts/truetype
->      cp -v WOFF/*.woff $out/share/fonts/WOFF
->      cp -v WOFF2/*.woff2 $out/share/fonts/WOFF2
+@arminius-smh wants to merge this PR.
 
-That's what I thought as well, but for some reason, woff and woff2 files aren't copied by `installFonts`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: arminius-smh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arminius-smh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
