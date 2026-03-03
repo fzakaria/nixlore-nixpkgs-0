@@ -1,19 +1,22 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overturemaps: 0.17.0 -> 0.18.0
-Date: Tue, 03 Mar 2026 10:53:35 +0000
-Message-ID: <469728.r3881803298@nixpkgs.nixlore.dev>
-In-Reply-To: <469728@nixpkgs.nixlore.dev>
-References: <469728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualbox-guest: Limit access to /dev/vboxuser
+Date: Tue, 03 Mar 2026 14:02:06 +0000
+Message-ID: <470050.rc2878446475@nixpkgs.nixlore.dev>
+In-Reply-To: <470050.rc2640863533@nixpkgs.nixlore.dev>
+References: <470050@nixpkgs.nixlore.dev> <470050.rc2640863533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469728#pullrequestreview-3881803298
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470050#discussion_r2878446475
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+> @@ -131,10 +131,12 @@ in
+>            serviceConfig.ExecStart = "@${kernel.virtualboxGuestAdditions}/bin/VBoxService VBoxService --foreground";
+>          };
+>  
+> +        users.groups.vboxuser = { };
 
-Commits are fine now. Looks good!
-
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+@felixsinger ping
