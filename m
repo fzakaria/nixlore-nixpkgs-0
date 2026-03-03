@@ -1,43 +1,44 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PKCS7_verify Signature Validation Bypass in AWS-LC
-Date: Tue, 03 Mar 2026 07:43:17 +0000
-Message-ID: <496124@nixpkgs.nixlore.dev>
+Subject: Gradio has Open Redirect in OAuth Flow
+Date: Tue, 03 Mar 2026 07:43:19 +0000
+Message-ID: <496125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496125
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-3338](https://nvd.nist.gov/vuln/detail/CVE-2026-3338)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0501)
-- affected package maintainers: cc @theoparis
+- [CVE-2026-28415](https://nvd.nist.gov/vuln/detail/CVE-2026-28415)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0502)
+- affected package maintainers: cc @pbsds
 
 ## Description
 
-Improper signature validation in PKCS7_verify() in AWS-LC allows an unauthenticated user to bypass signature verification when processing PKCS7 objects with Authenticated Attributes.
+Gradio is an open-source Python package designed for quick prototyping. Prior to version 6.6.0, the _redirect_to_target() function in Gradio's OAuth flow accepts an unvalidated _target_url query parameter, allowing redirection to arbitrary external URLs. This affects the /logout and /login/callback endpoints on Gradio apps with OAuth enabled (i.e. apps running on Hugging Face Spaces with gr.LoginButton). Starting in version 6.6.0, the _target_url parameter is sanitized to only use the path, query, and fragment, stripping any scheme or host.
 
-Customers of AWS services do not need to take action. Applications using AWS-LC should upgrade to AWS-LC version 1.69.0.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): High (H)
+- Integrity (I): Low (L)
 - Availability (A): None (N)
 
 Affected packages
-- `aws-lc` (1.65.0@nixos-25.11, 1.67.0@nixos-unstable)
+- `python312Packages.gradio` (5.49.1@nixos-25.11)
+- `python313Packages.gradio` (5.49.1@nixos-25.11, 6.5.1@nixos-unstable)
+- `python314Packages.gradio` (6.5.1@nixos-unstable)
+- `pkgsRocm.python3Packages.gradio` (5.49.1@nixos-25.11, 6.5.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/aws/aws-lc/security/advisories/GHSA-jchq-39cv-q4wj
+Upstream advisory: https://github.com/gradio-app/gradio/security/advisories/GHSA-pfjf-5gxr-995x
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496124
+GitHub: https://github.com/NixOS/nixpkgs/issues/496125
