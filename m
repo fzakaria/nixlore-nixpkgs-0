@@ -1,45 +1,44 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Timing Side-Channel in AES-CCM Tag Verification in AWS-LC
-Date: Tue, 03 Mar 2026 07:43:21 +0000
-Message-ID: <496126@nixpkgs.nixlore.dev>
+Subject: calibre has IP Ban Bypass via X-Forwarded-For Header Spoofing
+Date: Tue, 03 Mar 2026 07:43:22 +0000
+Message-ID: <496127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496127
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-3337](https://nvd.nist.gov/vuln/detail/CVE-2026-3337)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0503)
-- affected package maintainers: cc @theoparis
+- [CVE-2026-27824](https://nvd.nist.gov/vuln/detail/CVE-2026-27824)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0504)
+- affected package maintainers: cc @pSub
 
 ## Description
 
-Observable timing discrepancy in AES-CCM decryption in AWS-LC allows an unauthenticated user to potentially determine authentication tag validity via timing analysis.
+calibre is a cross-platform e-book manager for viewing, converting, editing, and cataloging e-books. Prior to version 9.4.0, the calibre Content Server's brute-force protection mechanism uses a ban key derived from both `remote_addr` and the `X-Forwarded-For` header. Since the `X-Forwarded-For` header is read directly from the HTTP request without any validation or trusted-proxy configuration, an attacker can bypass IP-based bans by simply changing or adding this header, rendering the brute-force protection completely ineffective. This is particularly dangerous for calibre servers exposed to the internet, where brute-force protection is the primary defense against credential stuffing and password guessing attacks. Version 9.4.0 contains a fix for the issue.
 
-The impacted implementations are through the EVP CIPHER API: EVP_aes_128_ccm, EVP_aes_192_ccm, and EVP_aes_256_ccm.
-
-Customers of AWS services do not need to take action. Applications using AWS-LC should upgrade to AWS-LC version 1.69.0.
-
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
 - Availability (A): None (N)
 
 Affected packages
-- `aws-lc` (1.65.0@nixos-25.11, 1.67.0@nixos-unstable)
+- `calibre` (8.14.0@nixos-25.11, 8.16.2@nixos-unstable)
+- `pkgsRocm.calibre` (8.14.0@nixos-25.11, 8.16.2@nixos-unstable)
+- `calibre-no-speech` (8.16.2@nixos-unstable)
+- `pkgsRocm.calibre-no-speech` (8.16.2@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/aws/aws-lc/security/advisories/GHSA-frmv-5gcm-jwxh
+Upstream advisory: https://github.com/kovidgoyal/calibre/security/advisories/GHSA-vhxc-r7v8-2xrw
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496126
+GitHub: https://github.com/NixOS/nixpkgs/issues/496127
