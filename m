@@ -1,23 +1,19 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Tue, 03 Mar 2026 08:08:38 +0000
-Message-ID: <489526.c3989388116@nixpkgs.nixlore.dev>
-In-Reply-To: <489526@nixpkgs.nixlore.dev>
-References: <489526@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Error: Command "--ozone-platform=wayland" not found
+Date: Tue, 03 Mar 2026 09:31:20 +0000
+Message-ID: <489339.c3989768502@nixpkgs.nixlore.dev>
+In-Reply-To: <489339@nixpkgs.nixlore.dev>
+References: <489339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-3989388116
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489339#issuecomment-3989768502
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> rusty-v8> test dropped_context_slots_on_kept_context ... ok
-> rusty-v8> test slots_auto_boxing ... ok
-> rusty-v8> <unknown>:0: Uncaught bar
-> rusty-v8> ../../../../third_party/libc++/src/include/__vector/vector.h:416: libc++ Hardening assertion __n < size() failed: vector[] index out of bounds
-> on matching commit `08149363d40e02de8755090d6502cf4a4d5821c1`
+> i was unable to reproduce this when testing [#487401](https://github.com/NixOS/nixpkgs/pull/487401)
 
-I rebuilt again on a x86_64-linux machine without problems. Ofborg and nixpkgs-review agree.
-@06kellyjac After re-reading the log, `Hardening assertion __n < size() failed: vector[] index out of bounds` is the relevant part. Do you have any special hardening options set that could cause this? As Ofborg builds without issues, I think there has to be something on your side.
+I've attempted to reproduce this issue myself using the same command and running `NIXOS_OZONE_WL=1 obsidian version` and have had no luck.
+
+https://github.com/user-attachments/assets/e8b3f40c-7800-4fe6-a7aa-d0c1a11f5d28
