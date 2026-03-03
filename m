@@ -1,54 +1,24 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glpi-agent: 1.15 -> 1.16
-Date: Tue, 03 Mar 2026 10:17:14 +0000
-Message-ID: <496166.patch.248156facf68@nixpkgs.nixlore.dev>
-In-Reply-To: <496166@nixpkgs.nixlore.dev>
-References: <496166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jay: add wayland session, shell completions, update script
+Date: Tue, 03 Mar 2026 10:23:30 +0000
+Message-ID: <496158.rc2877427543@nixpkgs.nixlore.dev>
+In-Reply-To: <496158.rc2877371201@nixpkgs.nixlore.dev>
+References: <496158@nixpkgs.nixlore.dev> <496158.rc2877371201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496166/commits/248156facf6810b0d9ce7cc590ab9b3b638c7347
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496158#discussion_r2877427543
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glpi-agent/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
+> @@ -53,8 +56,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    postInstall = ''
+>      install -D etc/jay.portal $out/share/xdg-desktop-portal/portals/jay.portal
+>      install -D etc/jay-portals.conf $out/share/xdg-desktop-portal/jay-portals.conf
+> +    install -D etc/jay.desktop $out/share/wayland-sessions/jay.desktop
+> +
+> +    installShellCompletion --cmd jay \
 
-diff --git a/pkgs/by-name/gl/glpi-agent/package.nix b/pkgs/by-name/gl/glpi-agent/package.nix
-index 7cfbc3b72d42..21a04c5825a0 100644
---- a/pkgs/by-name/gl/glpi-agent/package.nix
-+++ b/pkgs/by-name/gl/glpi-agent/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   perlPackages,
-+  libiec61850,
-   nix,
-   dmidecode,
-   pciutils,
-@@ -15,13 +16,13 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "glpi-agent";
--  version = "1.15";
-+  version = "1.16";
- 
-   src = fetchFromGitHub {
-     owner = "glpi-project";
-     repo = "glpi-agent";
-     tag = version;
--    hash = "sha256-+zHTlxfkZ1x21ePZUni7lbRJQ/NUDeoZnvOzM+yzG3M=";
-+    hash = "sha256-JocNClbFH6fSZJDAVQCPaRvHrkLboNbQVTpyHjOV7go=";
-   };
- 
-   postPatch = ''
-@@ -101,6 +102,7 @@ perlPackages.buildPerlPackage rec {
-         sed -e "s|./lib|$out/lib|" -i "$cur"
-         wrapProgram "$cur" --prefix PATH : ${
-           lib.makeBinPath [
-+            libiec61850
-             nix
-             dmidecode
-             pciutils
+Good catch, thank you.
