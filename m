@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.54.0 -> 0.54.1
-Date: Tue, 03 Mar 2026 22:50:16 +0000
-Message-ID: <496364.c3994049307@nixpkgs.nixlore.dev>
-In-Reply-To: <496364@nixpkgs.nixlore.dev>
-References: <496364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-view-allocations: 1.0.0 -> 1.1.0
+Date: Tue, 03 Mar 2026 22:51:20 +0000
+Message-ID: <496067.merged.1772578280@nixpkgs.nixlore.dev>
+In-Reply-To: <496067@nixpkgs.nixlore.dev>
+References: <496067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496364#issuecomment-3994049307
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496067
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely oversight from the last PR. Can be removed.
+Merged into master as acff2c6cfea9c3e30d912135a42338719737a896.
