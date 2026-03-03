@@ -1,45 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackout: use installFonts
-Date: Tue, 03 Mar 2026 01:17:26 +0000
-Message-ID: <496049.patch.4a22b7be1912@nixpkgs.nixlore.dev>
-In-Reply-To: <496049@nixpkgs.nixlore.dev>
-References: <496049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cm_unicode: use installFonts
+Date: Tue, 03 Mar 2026 01:21:15 +0000
+Message-ID: <496050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496049/commits/4a22b7be191298f1b8a9b32f26fa020dd003bce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496050
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackout/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/495640
 
-diff --git a/pkgs/by-name/bl/blackout/package.nix b/pkgs/by-name/bl/blackout/package.nix
-index 1fa0f8e704f2..cc353081a0b1 100644
---- a/pkgs/by-name/bl/blackout/package.nix
-+++ b/pkgs/by-name/bl/blackout/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   stdenvNoCC,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -15,13 +16,7 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-UmJVmtuPQYW/w+mdnJw9Ql4R1xf/07l+/Ky1wX9WKqw=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/truetype $src/*.ttf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Bad-ass, unholy-mother-shut-your-mouth stencil sans-serif";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496050
+base-commit: ae413f2b784aac479016f3b14ab315226d39a6f5
