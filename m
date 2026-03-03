@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nbxmpp: 7.1.0 -> 7.2.0
-Date: Tue, 03 Mar 2026 16:33:54 +0000
-Message-ID: <496265.patch.5d63225acaff@nixpkgs.nixlore.dev>
-In-Reply-To: <496265@nixpkgs.nixlore.dev>
-References: <496265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: 8.1.0 -> 8.1.2
+Date: Tue, 03 Mar 2026 16:35:27 +0000
+Message-ID: <496191.r3883756439@nixpkgs.nixlore.dev>
+In-Reply-To: <496191@nixpkgs.nixlore.dev>
+References: <496191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496265/commits/5d63225acaffd65d9320f21ddd90a10f18117a78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496191#pullrequestreview-3883756439
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index 42d490b6acbd..ae9ed1ea77a8 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "nbxmpp";
--  version = "7.1.0";
-+  version = "7.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "gajim";
-     repo = "python-nbxmpp";
-     tag = version;
--    hash = "sha256-eQYGOLV9P7zrqXB8dW8/CatBUT3xpl5h1TChKbY369g=";
-+    hash = "sha256-OtJzCcaqcy2a46iNRcpknORgdTbzMtILocs5c6Akzrc=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>
