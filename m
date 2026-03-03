@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/misc/nixpkgs: add documentation for nixpkgs.config.allowUnfreePackages
-Date: Tue, 03 Mar 2026 20:17:47 +0000
-Message-ID: <485365.c3993305894@nixpkgs.nixlore.dev>
-In-Reply-To: <485365@nixpkgs.nixlore.dev>
-References: <485365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.57.1598 -> 2.62.1641
+Date: Tue, 03 Mar 2026 21:41:28 +0000
+Message-ID: <485304.c3993714283@nixpkgs.nixlore.dev>
+In-Reply-To: <485304@nixpkgs.nixlore.dev>
+References: <485304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485365#issuecomment-3993305894
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485304#issuecomment-3993714283
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping at @afh
+@lovesegfault I updated the PR with newest release, can we merge this?
