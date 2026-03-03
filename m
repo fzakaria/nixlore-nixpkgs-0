@@ -1,17 +1,19 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mastodon: 'SMTP-AUTH requested but missing user name' with smtp.authenticate = false
-Date: Tue, 03 Mar 2026 15:06:11 +0000
-Message-ID: <489109.c3991677444@nixpkgs.nixlore.dev>
-In-Reply-To: <489109@nixpkgs.nixlore.dev>
-References: <489109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrsistent: 0.20.0 -> 0.21.0
+Date: Tue, 03 Mar 2026 15:27:55 +0000
+Message-ID: <489128.c3991807447@nixpkgs.nixlore.dev>
+In-Reply-To: <489128@nixpkgs.nixlore.dev>
+References: <489128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489109#issuecomment-3991677444
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489128#issuecomment-3991807447
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I mean that my postfix is configured to allow email relay from localhost without auth. That's what I expected `authenticate = false` to do.
+> Have you considered adding yourself as maintainer of the package ?
 
-In the end I resorted to a probably more secure approach (I authenticate to the remote SMTP server directly, without postfix relay in the middle).
+I might consider doing so in the future, but I'm not actively this package right now, so I don't think that would be sensible. I was just playing with it a bit.
+
+And thanks for the review! I wasn't sure if I should touch up the package a bit as part of the version bump; guess I should have :D
