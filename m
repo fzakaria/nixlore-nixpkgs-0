@@ -1,20 +1,19 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vengi-tools: 0.1.0 -> 0.4.0
-Date: Tue, 03 Mar 2026 11:50:49 +0000
-Message-ID: <494363.r3882075074@nixpkgs.nixlore.dev>
-In-Reply-To: <494363@nixpkgs.nixlore.dev>
-References: <494363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnglab: 0.7.1 -> 0.7.2
+Date: Tue, 03 Mar 2026 12:27:20 +0000
+Message-ID: <494482.r3882239221@nixpkgs.nixlore.dev>
+In-Reply-To: <494482@nixpkgs.nixlore.dev>
+References: <494482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494363#pullrequestreview-3882075074
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494482#pullrequestreview-3882239221
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Does not build currently.
-Also, there are warnings of unused direct dependencies.
+LGTM 👍
 
-I would guess that from release 0.1.0 to 0.4.0 the dependencies have changed (some got removed, hence the warnings, some got added, hence the build error). But haven't looked into it, just my guess.
+Reviewed-by: Sciencentistguy <Sciencentistguy@users.noreply.github.com>
