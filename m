@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 145.0.7632.116 -> 145.0.7632.159
-Date: Tue, 03 Mar 2026 22:35:01 +0000
-Message-ID: <496346.r3885432163@nixpkgs.nixlore.dev>
-In-Reply-To: <496346@nixpkgs.nixlore.dev>
-References: <496346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop milibopp
+Date: Tue, 03 Mar 2026 22:35:26 +0000
+Message-ID: <496267.c3993988008@nixpkgs.nixlore.dev>
+In-Reply-To: <496267@nixpkgs.nixlore.dev>
+References: <496267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496346#pullrequestreview-3885432163
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496267#issuecomment-3993988008
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hm… I don't have an issue with this per se. Maintenance seems to be done by scripts and other people way more quickly than I typically find time to react.
 
-Tested on x86_64-linux.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+What's going to happen to the unmaintained packages though?
