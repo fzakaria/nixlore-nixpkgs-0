@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore-evolution: 3.7.0-unstable-2026-01-12 -> 3.7.0-unstable-2026-01-2026-03-03
-Date: Tue, 03 Mar 2026 12:29:11 +0000
-Message-ID: <496196.patch.5b64b0f8030d@nixpkgs.nixlore.dev>
-In-Reply-To: <496196@nixpkgs.nixlore.dev>
-References: <496196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages: Plasma 6.6.1 -> 6.6.2
+Date: Tue, 03 Mar 2026 12:30:24 +0000
+Message-ID: <496197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496196/commits/5b64b0f8030df4b156de30104e89b80664a7cb8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496197
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/musescore-evolution/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://kde.org/announcements/plasma/6/6.6.2/
 
-diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
-index 2e8ca20d2d02..2b9475851d3f 100644
---- a/pkgs/by-name/mu/musescore-evolution/package.nix
-+++ b/pkgs/by-name/mu/musescore-evolution/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "musescore-evolution";
--  version = "3.7.0-unstable-2026-01-12";
-+  version = "3.7.0-unstable-2026-01-2026-03-03";
- 
-   src = fetchFromGitHub {
-     owner = "Jojo-Schmitz";
-     repo = "MuseScore";
--    rev = "0b4543baca9b1b70d54cecb33cbf846dabc073d1";
--    hash = "sha256-piOXHKlnfCO1n0kAgeszqa6JVoHgF8B2OF7agpadGKQ=";
-+    rev = "e9063d8d22dfd4b6c782d576cb1cc54ef7ab1181";
-+    hash = "sha256-72ia8UjmxITH5ntIhuUlbD0MbGO0tvXuDf/EkWIZaC4=";
-   };
- 
-   patches = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496197
+base-commit: 109d6c9890d652ab25ecb9759493bc9921111862
