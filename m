@@ -1,45 +1,50 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] glpi-agent: 1.15 -> 1.16
-Date: Tue, 03 Mar 2026 12:02:56 +0000
-Message-ID: <496188.c3990568047@nixpkgs.nixlore.dev>
-In-Reply-To: <496188@nixpkgs.nixlore.dev>
-References: <496188@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.plasma-workspace: plasmashell crash on login
+Date: Tue, 03 Mar 2026 12:06:10 +0000
+Message-ID: <496163.c3990583322@nixpkgs.nixlore.dev>
+In-Reply-To: <496163@nixpkgs.nixlore.dev>
+References: <496163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496188#issuecomment-3990568047
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496163#issuecomment-3990583322
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 496188`
-Commit: [`71ac96c1a8113b26a2ac4268710460cbeb2e0022`](https://github.com/NixOS/nixpkgs/commit/71ac96c1a8113b26a2ac4268710460cbeb2e0022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71ac96c1a8113b26a2ac4268710460cbeb2e0022..pull/496188/head))
-Merge: [`99bfb3855dc91ef8985aedbae4a04bd4eb04f56b`](https://github.com/NixOS/nixpkgs/commit/99bfb3855dc91ef8985aedbae4a04bd4eb04f56b)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/22621935816
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+kwin_wayland is crashing as well.
+```console
+är 03 11:29:35 Yon systemd[2867]: Starting KDE Wayland Compositor...
+Mär 03 11:29:35 Yon systemd[2867]: Started KDE Wayland Compositor.
+Mär 03 11:29:34 Yon kwin_wayland[3161]: No backend specified, automatically choosing drm
+Mär 03 11:29:35 Yon kwin_wayland[3161]: could not create a component for  "plasma-manager-commands.desktop"
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: > Warning:          Unsupported maximum keycode 708, clipping.
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: >                   X11 cannot support keycodes above 255.
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: > Warning:          Virtual modifier Hyper multiply defined
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: >                   Using 0, ignoring 0
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: > Warning:          Virtual modifier ScrollLock multiply defined
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: >                   Using 0, ignoring 0
+Mär 03 11:29:42 Yon kwin_wayland_wrapper[3313]: Errors from xkbcomp are not fatal to the X server
+Mär 03 11:29:43 Yon kwin_wayland[3161]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3161/root")
+Mär 03 11:29:43 Yon kwin_wayland[3161]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3161/root")
+Mär 03 11:29:47 Yon kwin_wayland[3161]: Libinput: event21 - PIXA3854:00 093A:0274 Touchpad: kernel bug: Touch jump detected and discarded.
+                                         See https://wayland.freedesktop.org/libinput/doc/1.29.2/touchpad-jumping-cursors.html for details
+Mär 03 11:30:05 Yon kwin_wayland[3161]: Libinput: event21 - PIXA3854:00 093A:0274 Touchpad: kernel bug: Touch jump detected and discarded.
+                                         See https://wayland.freedesktop.org/libinput/doc/1.29.2/touchpad-jumping-cursors.html for details
+Mär 03 11:30:05 Yon kwin_wayland[3161]: Libinput: event21 - PIXA3854:00 093A:0274 Touchpad: kernel bug: Touch jump detected and discarded.
+                                         See https://wayland.freedesktop.org/libinput/doc/1.29.2/touchpad-jumping-cursors.html for details
+Mär 03 11:30:09 Yon kwin_wayland[3161]: Libinput: event21 - PIXA3854:00 093A:0274 Touchpad: kernel bug: Touch jump detected and discarded.
+                                         See https://wayland.freedesktop.org/libinput/doc/1.29.2/touchpad-jumping-cursors.html for details
+Mär 03 11:30:09 Yon kwin_wayland[3161]: Libinput: event21 - PIXA3854:00 093A:0274 Touchpad: kernel bug: Touch jump detected and discarded.
+                                         See https://wayland.freedesktop.org/libinput/doc/1.29.2/touchpad-jumping-cursors.html for details
+Mär 03 11:30:09 Yon kwin_wayland[3161]: Libinput: event21 - PIXA3854:00 093A:0274 Touchpad: WARNING: log rate limit exceeded (5 msgs per 24h). Discarding future messages.
+Mär 03 11:47:38 Yon kwin_wayland[3161]: Libinput: event14 - Framework Laptop 16 Keyboard Module - ISO Keyboard: client bug: event processing lagging behind by 74ms, your system is too slow
+Mär 03 11:47:39 Yon kscreenlocker_greet[7303]: pam_warn(kde-smartcard:auth): function=[pam_sm_authenticate] flags=0 service=[kde-smartcard] terminal=[<unknown>] user=[sven] ruser=[<unknown>] rhost=[<u>
+Mär 03 11:49:28 Yon kwin_wayland[3161]: PipeWire remote error:  connection error
+Mär 03 11:49:28 Yon kwin_wayland[3161]: Atomic modeset test failed! Permission denied
+Mär 03 11:49:28 Yon kwin_wayland[3161]: Applying output configuration failed!
+Mär 03 11:49:28 Yon systemd[2867]: Stopping KDE Wayland Compositor...
+Mär 03 11:49:28 Yon systemd[2867]: Stopped KDE Wayland Compositor.
+Mär 03 11:49:28 Yon systemd[2867]: plasma-kwin_wayland.service: Consumed 12.278s CPU time, 1.2G memory peak.
+```
