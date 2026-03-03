@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastchess: 1.6.0-alpha -> 1.8.0-alpha
-Date: Mon, 02 Mar 2026 19:48:21 +0000
-Message-ID: <489142.merged.1772480901@nixpkgs.nixlore.dev>
-In-Reply-To: <489142@nixpkgs.nixlore.dev>
-References: <489142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2p: 2.10.0 -> 2.11.0
+Date: Tue, 03 Mar 2026 07:04:56 +0000
+Message-ID: <489068.closed.1772521496@nixpkgs.nixlore.dev>
+In-Reply-To: <489068@nixpkgs.nixlore.dev>
+References: <489068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489142
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489068
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac674797ba2c6c0d1f63a3bed6d1ce75efa47323.
+Closed without merging.
