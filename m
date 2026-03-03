@@ -1,17 +1,24 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.plasma-workspace: plasmashell crash on login
-Date: Tue, 03 Mar 2026 17:18:27 +0000
-Message-ID: <496163.c3992463212@nixpkgs.nixlore.dev>
-In-Reply-To: <496163@nixpkgs.nixlore.dev>
-References: <496163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.8.3925.73 -> 7.8.3925.74
+Date: Tue, 03 Mar 2026 17:18:34 +0000
+Message-ID: <496281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496163#issuecomment-3992463212
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this issue:
-https://community.frame.work/t/amdgpu-crashes-with-6-18-13-100-fc42-x86-64/81002
-https://community.frame.work/t/attn-critical-bugs-in-amdgpu-driver-included-with-kernel-6-18-x-6-19-x/79221
+Bot-based backport to `release-25.11`, triggered by a label in #496194.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496281
+base-commit: 2fbb83e9abdac0430564b65246e3cf345c4d4461
