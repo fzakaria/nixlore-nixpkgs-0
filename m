@@ -1,15 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bumble: 0.0.223 -> 0.0.225
-Date: Tue, 03 Mar 2026 11:44:00 +0000
-Message-ID: <495247.c3990471994@nixpkgs.nixlore.dev>
-In-Reply-To: <495247@nixpkgs.nixlore.dev>
-References: <495247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 147.0.2 -> 148.0
+Date: Tue, 03 Mar 2026 11:48:28 +0000
+Message-ID: <495551.merged.1772538508@nixpkgs.nixlore.dev>
+In-Reply-To: <495551@nixpkgs.nixlore.dev>
+References: <495551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495247#issuecomment-3990471994
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495551
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new release: https://github.com/google/bumble/releases/tag/v0.0.226
+Merged into master as 0efdea81bab80e4979c750a398e520b7692c364a.
