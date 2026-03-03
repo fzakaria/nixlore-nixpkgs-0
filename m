@@ -1,15 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuradioPackages.osmosdr: fix build with boost 1.89
-Date: Tue, 03 Mar 2026 21:43:03 +0000
-Message-ID: <496315.merged.1772574183@nixpkgs.nixlore.dev>
-In-Reply-To: <496315@nixpkgs.nixlore.dev>
-References: <496315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxgw-{wenkai,wenkai-tc,fusionkai}: use installFonts
+Date: Tue, 03 Mar 2026 21:48:32 +0000
+Message-ID: <496109.c3993749887@nixpkgs.nixlore.dev>
+In-Reply-To: <496109@nixpkgs.nixlore.dev>
+References: <496109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496315
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109#issuecomment-3993749887
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57382e4936ea7ae7eede5cb6b8e2e0e88cfe97d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496109`
+Commit: `c2e49f21c2a682bae53cb398b121321756437a41`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- lxgw-fusionkai
+- lxgw-wenkai
+- lxgw-wenkai-tc
