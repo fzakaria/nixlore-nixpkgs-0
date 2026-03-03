@@ -1,51 +1,31 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.86.0 -> 1.89.0
-Date: Tue, 03 Mar 2026 07:27:12 +0000
-Message-ID: <496112.c3989229087@nixpkgs.nixlore.dev>
-In-Reply-To: <496112@nixpkgs.nixlore.dev>
-References: <496112@nixpkgs.nixlore.dev>
+Subject: Exiv2: Out-of-bounds read in CrwMap::decode0x0805
+Date: Tue, 03 Mar 2026 07:29:46 +0000
+Message-ID: <496114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496112#issuecomment-3989229087
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496114
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-25884](https://nvd.nist.gov/vuln/detail/CVE-2026-25884)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0493)
+- affected package maintainers: cc @wegank
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Description
 
-Command: `nixpkgs-review pr 496112`
-Commit: [`ad0bded12eb34a745c7ef7a053f0539a1148a4b8`](https://github.com/NixOS/nixpkgs/commit/ad0bded12eb34a745c7ef7a053f0539a1148a4b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad0bded12eb34a745c7ef7a053f0539a1148a4b8..pull/496112/head))
-Merge: [`3d2b46c032a7ced016cc662818d0bf6bc9827656`](https://github.com/NixOS/nixpkgs/commit/3d2b46c032a7ced016cc662818d0bf6bc9827656)
+Exiv2 is a C++ library and a command-line utility to read, write, delete and modify Exif, IPTC, XMP and ICC image metadata. Prior to version 0.28.8, an out-of-bounds read was found. The vulnerability is in the CRW image parser. This issue has been patched in version 0.28.8.
 
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/22612448074
+Affected packages
+- `exiv2` (0.28.7@nixos-25.11, 0.28.7@nixos-unstable)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glab
+## Additional comment
+```
+Upstream advisory: https://github.com/Exiv2/exiv2/security/advisories/GHSA-9mxq-4j5g-5wrp
+Upstream patch: https://github.com/Exiv2/exiv2/commit/cbba4d206512fe63e12d164fdd1881562f072a9d
+```
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- glab
+GitHub: https://github.com/NixOS/nixpkgs/issues/496114
