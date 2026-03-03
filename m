@@ -1,43 +1,55 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] fresh-editor: 0.1.90 -> 0.1.97
-Date: Tue, 03 Mar 2026 06:37:43 +0000
-Message-ID: <496105.patch.3e076dbce5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] fresh-editor: enable `--no-upgrade-check` by default
+Date: Tue, 03 Mar 2026 06:37:44 +0000
+Message-ID: <496105.patch.1652deff2edb@nixpkgs.nixlore.dev>
 In-Reply-To: <496105@nixpkgs.nixlore.dev>
 References: <496105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/3e076dbce5fca556f383ccb8aeaca016fbb8f969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/1652deff2edb464c7e6a7da3d6d6f7c1ac916798
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e75f539b9281ffa6a0172896567841820a82df8b)
+(cherry picked from commit 3d509e68852b2b4c3c9e25d84d230c78698badfc)
 ---
- pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fr/fresh-editor/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-index 7edfe42ae493..84b3f06cf358 100644
+index 84b3f06cf358..ad4c7966efed 100644
 --- a/pkgs/by-name/fr/fresh-editor/package.nix
 +++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -11,16 +11,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fresh";
--  version = "0.1.90";
-+  version = "0.1.97";
- 
-   src = fetchFromGitHub {
-     owner = "sinelaw";
-     repo = "fresh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZJ6T1LUeuuaGu4l5mVUNcmtId3qleP5PE4lY+fGGnaE=";
-+    hash = "sha256-iXa+hMXPIsRYaTUTBE3hWx08NG0igRFew6OaEpFDUjg=";
-   };
- 
--  cargoHash = "sha256-tHuesoVUZ5OC9R662T4q0W8deXM/Gzvl0WEpHIltBOM=";
-+  cargoHash = "sha256-I7/M1wo3s+6M1AKc4JReMb9tHuLuzQlHIXVPdigCvFQ=";
+@@ -2,9 +2,10 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  gzip,
++  makeBinaryWrapper,
+   pkg-config,
+   openssl,
+-  gzip,
+   gitMinimal,
+   nix-update-script,
+   versionCheckHook,
+@@ -23,8 +24,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-I7/M1wo3s+6M1AKc4JReMb9tHuLuzQlHIXVPdigCvFQ=";
  
    nativeBuildInputs = [
-     pkg-config
+-    pkg-config
+     gzip
++    makeBinaryWrapper
++    pkg-config
+   ];
+ 
+   nativeCheckInputs = [
+@@ -41,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   postInstall = ''
++    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
++      --add-flags "--no-upgrade-check"
+     rm -rf $out/bin/fresh.dSYM
+   '';
+ 
