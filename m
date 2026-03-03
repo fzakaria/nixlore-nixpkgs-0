@@ -1,13 +1,13 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 6.1.0 -> 6.2.0
-Date: Tue, 03 Mar 2026 17:55:28 +0000
-Message-ID: <496286.c3992665820@nixpkgs.nixlore.dev>
-In-Reply-To: <496286@nixpkgs.nixlore.dev>
-References: <496286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.8.3925.73 -> 7.8.3925.74
+Date: Tue, 03 Mar 2026 17:55:39 +0000
+Message-ID: <496281.c3992666997@nixpkgs.nixlore.dev>
+In-Reply-To: <496281@nixpkgs.nixlore.dev>
+References: <496281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496286#issuecomment-3992665820
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496281#issuecomment-3992666997
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
