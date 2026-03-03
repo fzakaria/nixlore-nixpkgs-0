@@ -1,34 +1,31 @@
 From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Tue, 03 Mar 2026 13:34:25 +0000
-Message-ID: <486412.c3991126131@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 13:37:09 +0000
+Message-ID: <486412.rc2878318901@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-3991126131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2878318901
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  wails,
+> +  pnpmConfigHook,
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +  makeWrapper,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+buildGo126Module (finalAttrs: {
+```
 
-Command: `nixpkgs-review pr 486412`
-Commit: `069292a01abb88e268d8201738605a4e9d723bf3`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- spotiflac
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- spotiflac
+With just this change it seems to build.
