@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vllm: fix rocm build
-Date: Tue, 03 Mar 2026 19:33:37 +0000
-Message-ID: <495680.c3993098663@nixpkgs.nixlore.dev>
-In-Reply-To: <495680@nixpkgs.nixlore.dev>
-References: <495680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-ftl: remove patches
+Date: Tue, 03 Mar 2026 19:39:43 +0000
+Message-ID: <495603.c3993124878@nixpkgs.nixlore.dev>
+In-Reply-To: <495603@nixpkgs.nixlore.dev>
+References: <495603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495680#issuecomment-3993098663
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495603#issuecomment-3993124878
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #495680
+There is also #495363
