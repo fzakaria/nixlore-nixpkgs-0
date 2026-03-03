@@ -1,27 +1,15 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] commet-chat: init at 0.4.2+hotfix.2
-Date: Tue, 03 Mar 2026 04:14:34 +0000
-Message-ID: <491888.rc2875985837@nixpkgs.nixlore.dev>
-In-Reply-To: <491888.patch.697246d75721@nixpkgs.nixlore.dev>
-References: <491888@nixpkgs.nixlore.dev> <491888.patch.697246d75721@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 04:16:53 +0000
+Message-ID: <491888.r3880101119@nixpkgs.nixlore.dev>
+In-Reply-To: <491888@nixpkgs.nixlore.dev>
+References: <491888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888#discussion_r2875985837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888#pullrequestreview-3880101119
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commet-chat/package.nix b/pkgs/by-name/co/commet-chat/package.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +
-> +    patchelf --add-rpath ${libwebrtcRpath} $out/app/commet-chat/lib/libwebrtc.so
-> +
-> +    wrapProgram $out/bin/commet \
-> +      --suffix LD_LIBRARY_PATH : "$out/app/commet-chat/lib"
-> +  '';
-> +
-> +  meta = with lib; {
-
-I have been told to not use `with lib` in this spot because there are a looooot of things under lib. I was told to instead use lib explicitly when needed. So im forwarding that to you.
+Changes requested.
