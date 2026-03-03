@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meshtastic: 2.7.7 -> 2.7.8
-Date: Tue, 03 Mar 2026 01:02:12 +0000
-Message-ID: <496045.patch.b7bdcc468236@nixpkgs.nixlore.dev>
-In-Reply-To: <496045@nixpkgs.nixlore.dev>
-References: <496045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.unstructured-inference: Fix build
+Date: Tue, 03 Mar 2026 01:02:29 +0000
+Message-ID: <496038.c3987939506@nixpkgs.nixlore.dev>
+In-Reply-To: <496038@nixpkgs.nixlore.dev>
+References: <496038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496045/commits/b7bdcc468236cd03f9b2924412deb889d7b40f81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496038#issuecomment-3987939506
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meshtastic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 4c82178aab11..df554a9b6079 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "meshtastic";
--  version = "2.7.7";
-+  version = "2.7.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meshtastic";
-     repo = "python";
-     tag = finalAttrs.version;
--    hash = "sha256-dpO5mYdEagJ/dDiKV7vJMRdQAZN0GY7/Sf6/kkHRpCM=";
-+    hash = "sha256-LAcBD7BUNzexq3kTY/fw2yPMq66T5+cPj9p3GeGH/Vw=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496038`
+Commit: `b7a125d6ce0ff186ed6a829376a5c5f66d5b4eb4`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- unstructured-api
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
