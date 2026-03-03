@@ -1,21 +1,15 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/goatcounter: add automigrate flag by default
-Date: Tue, 03 Mar 2026 04:49:19 +0000
-Message-ID: <482854.c3988645788@nixpkgs.nixlore.dev>
-In-Reply-To: <482854@nixpkgs.nixlore.dev>
-References: <482854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixops_unstable_minimal: 1.7.0 (2024-02-28) -> 2.0.0 (2025-12-28)
+Date: Tue, 03 Mar 2026 08:33:05 +0000
+Message-ID: <482952.c3989494494@nixpkgs.nixlore.dev>
+In-Reply-To: <482952@nixpkgs.nixlore.dev>
+References: <482952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482854#issuecomment-3988645788
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482952#issuecomment-3989494494
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Adding a config option for whether or not to automigrate (I don't understand why anyone would want to disable this, though).
-
-What happens during downgrade? Does it gracefully migrate back? Does anything major break?
-
-I have to semi-regularly (once or twice per year) roll back to previous generation because something in new build caused issue at runtime, hence the question.
-
-Thank you for opening this regardless, other than this one question, LGTM.
+I have reported issue #467844 3 months ago and it has been fixed since then. As it is now, NixOps is unusable under NixOS 25.11 so what exactly is blocking this backport?
