@@ -1,30 +1,63 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icloudpd: 1.35.0 -> 1.36.0
-Date: Thu, 10 Dec 2026 21:48:35 +0000
-Message-ID: <600225.c7601610785@nixpkgs.nixlore.dev>
-In-Reply-To: <600225@nixpkgs.nixlore.dev>
-References: <600225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_linux-hardened_6.12.69_=E2=86=92_6.12.74?=
+Date: Tue, 03 Mar 2026 02:15:18 +0000
+Message-ID: <496056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600225#issuecomment-7601610785
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496056
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 600225`
-Commit: [`d18c03a11e30d43f374a77e784975ede2ef0bc9e`](https://github.com/NixOS/nixpkgs/commit/d18c03a11e30d43f374a77e784975ede2ef0bc9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d18c03a11e30d43f374a77e784975ede2ef0bc9e..pull/600225/head))
-Merge: [`5b77efa4c8b18ed16a9844f5d06e2d75a22b9b1b`](https://github.com/NixOS/nixpkgs/commit/5b77efa4c8b18ed16a9844f5d06e2d75a22b9b1b)
+### Package name
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48654375373/attempts/1
+linuxKernel.packages.linux_hardened
+
+### Upstream version
+
+6.12.74
+
+### Nixpkgs version
+
+6.12.69
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+the update script doesn't work in this case; it wanted to remove the kernel
+```
+COMMIT=y ./pkgs/os-specific/linux/kernel/hardened/update.py
+```
+
+### Notify maintainers
+
+@thoughtpolice @alyssais @K900 @Ma27 @zowoq
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- icloudpd
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496056
