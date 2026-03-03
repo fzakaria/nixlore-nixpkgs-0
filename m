@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbyak: 7.33.3 -> 7.34.1
-Date: Tue, 03 Mar 2026 23:28:19 +0000
-Message-ID: <496212.merged.1772580499@nixpkgs.nixlore.dev>
-In-Reply-To: <496212@nixpkgs.nixlore.dev>
-References: <496212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202603021 -> 0.1.202603031
+Date: Tue, 03 Mar 2026 23:29:04 +0000
+Message-ID: <496306.merged.1772580544@nixpkgs.nixlore.dev>
+In-Reply-To: <496306@nixpkgs.nixlore.dev>
+References: <496306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496306
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf9c90c21715ce470a0d049e2c245eca2f230af2.
+Merged into master as dc6f3d9e31eccf44930d5bbfbd25217abc75809f.
