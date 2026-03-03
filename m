@@ -1,27 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Tue, 03 Mar 2026 15:20:19 +0000
-Message-ID: <478109.rc2878894084@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.rc2867573017@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.rc2867573017@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 15:28:56 +0000
+Message-ID: <478109.rc2878943048@nixpkgs.nixlore.dev>
+In-Reply-To: <478109.rc2878876957@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev> <478109.rc2878876957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2878894084
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2878943048
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/tests/nixos-test-driver/containers.nix b/nixos/tests/nixos-test-driver/containers.nix
-> @@ -0,0 +1,82 @@
+> @@ -0,0 +1,77 @@
 > [...]
+> +    c12.wait_for_unit("network-online.target")
 > +
-> +  containers = {
-> +    c1 = {
-> +      networking.firewall.enable = false;
-> +      virtualisation.vlans = [ 1 ];
-> +    };
-> +    c2 = {
-> +      networking.firewall.enable = false;
+> +    # Confirm containers in vlan 1 can talk to each other.
+> +    c1.succeed("ping -c 1 c12")
+> +    c12.succeed("ping -c 1 c1")
+> +
+> +    # Confirm containers in vlan 2 can talk to each other.
+> +    # <<< c2.succeed("ping -c 1 c12")  # <<< TODO: this doesn't work because c12's "primary ip" is for vlan 1
 
-No idea, sorry. Maybe I thought the nixos firewall blocked ICMP pings?
+Thanks! Gonna take a look at it.
