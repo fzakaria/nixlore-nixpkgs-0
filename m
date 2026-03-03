@@ -1,59 +1,50 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yazi: get correct position by inheriting meta attrs
-Date: Tue, 03 Mar 2026 19:17:26 +0000
-Message-ID: <496304.patch.1d7e7748a6c6@nixpkgs.nixlore.dev>
-In-Reply-To: <496304@nixpkgs.nixlore.dev>
-References: <496304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-hdr-layer-kwin6: drop
+Date: Tue, 03 Mar 2026 19:19:33 +0000
+Message-ID: <496305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496304/commits/1d7e7748a6c6c58ef3b9554fa2d71c836c14ecf8
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496305
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inheriting `yazi-unwrapped`'s meta means we also inherit its position,
-which is not correct and could lead to confusions (e.g. in the NixOS
-search).
+NVIDIA added the `VK_EXT_swapchain_colorspace` and `VK_EXT_hdr_metadata` Vulkan extensions in their 595 driver, and Mesa has already supported these extensions since version 25.1. Therefore, this layer is no longer needed.
 
-Instead, we should inherit the individual attributes, thus giving us the
-corrrect position.
+See: https://forums.developer.nvidia.com/t/vulkan-extensions-needed-for-hdr-is-missing/334268/16
 
-```
-# before
-nix-repl> yazi.meta.position
-"/path/to/nixpkgs/pkgs/by-name/ya/yazi-unwrapped/package.nix:63"
-```
+## Things done
 
-```
-# after
-nix-repl> yazi.meta.position
-"/path/to/nixpkgs/pkgs/by-name/ya/yazi/package.nix:100"
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ya/yazi/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-index 2b08089ee729..917605f0bfc6 100644
---- a/pkgs/by-name/ya/yazi/package.nix
-+++ b/pkgs/by-name/ya/yazi/package.nix
-@@ -93,7 +93,17 @@ let
- in
- runCommand yazi-unwrapped.name
-   {
--    inherit (yazi-unwrapped) pname version meta;
-+    inherit (yazi-unwrapped) pname version;
-+
-+    meta = {
-+      inherit (yazi-unwrapped.meta)
-+        description
-+        homepage
-+        license
-+        maintainers
-+        mainProgram
-+        ;
-+    };
- 
-     nativeBuildInputs = [ makeWrapper ];
-   }
+GitHub: https://github.com/NixOS/nixpkgs/pull/496305
+base-commit: dd3019ffe2cfc01af2fb0e81d5b3c1ae2d4362e1
