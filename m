@@ -1,45 +1,46 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lxgw-fusionkai: use installFonts
-Date: Tue, 03 Mar 2026 06:59:21 +0000
-Message-ID: <496109.patch.c1a23fdddfd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lxgw-wenkai: use installFonts
+Date: Tue, 03 Mar 2026 06:59:22 +0000
+Message-ID: <496109.patch.465589aa9e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <496109@nixpkgs.nixlore.dev>
 References: <496109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109/commits/c1a23fdddfd08414c2806c34cf4257e449944cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496109/commits/465589aa9e5f8f42a390ca9bc67fe9926f814e35
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lx/lxgw-fusionkai/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/lx/lxgw-wenkai/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/lx/lxgw-fusionkai/package.nix b/pkgs/by-name/lx/lxgw-fusionkai/package.nix
-index f41da234e594..53e43fa9d48b 100644
---- a/pkgs/by-name/lx/lxgw-fusionkai/package.nix
-+++ b/pkgs/by-name/lx/lxgw-fusionkai/package.nix
+diff --git a/pkgs/by-name/lx/lxgw-wenkai/package.nix b/pkgs/by-name/lx/lxgw-wenkai/package.nix
+index be50342ee3f6..96fa62eb3632 100644
+--- a/pkgs/by-name/lx/lxgw-wenkai/package.nix
++++ b/pkgs/by-name/lx/lxgw-wenkai/package.nix
 @@ -2,6 +2,7 @@
    lib,
-   fetchFromGitHub,
    stdenvNoCC,
+   fetchurl,
 +  installFonts,
  }:
  
  stdenvNoCC.mkDerivation rec {
-@@ -15,13 +16,7 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-pEISoFEsv8SJOGa2ud/nV1yvl8T9kakfKENu3mfYA5A=";
+@@ -13,14 +14,7 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-4GWCSMl+gdxnEPa8JPz7c+bWmxP7HaZHj+D0yUDqgVc=";
    };
  
 -  installPhase = ''
 -    runHook preInstall
 -
--    install -Dm644 *.ttf -t $out/share/fonts/truetype
+-    mkdir -p $out/share/fonts/truetype
+-    mv *.ttf $out/share/fonts/truetype
 -
 -    runHook postInstall
 -  '';
 +  nativeBuildInputs = [ installFonts ];
  
    meta = {
-     homepage = "https://github.com/lxgw/FusionKai";
+     homepage = "https://lxgw.github.io/";
