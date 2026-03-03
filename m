@@ -1,17 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: out-of-cycle minor releases
-Date: Tue, 03 Mar 2026 20:41:46 +0000
-Message-ID: <496297.r3884937685@nixpkgs.nixlore.dev>
-In-Reply-To: <496297@nixpkgs.nixlore.dev>
-References: <496297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.screensaver-nvim: init at 0-unstable-2026-03-02
+Date: Tue, 03 Mar 2026 20:42:56 +0000
+Message-ID: <496287.rc2880384840@nixpkgs.nixlore.dev>
+In-Reply-To: <496287.patch.855878075f1a@nixpkgs.nixlore.dev>
+References: <496287@nixpkgs.nixlore.dev> <496287.patch.855878075f1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496297#pullrequestreview-3884937685
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496287#discussion_r2880384840
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1023 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3303,6 +3303,14 @@ assertNoAdditions {
+>      dependencies = [ self.plenary-nvim ];
+>    };
+>  
+> +  screensaver-nvim = super.screensaver-nvim.overrideAttrs (old: {
+> +    meta = old.meta // {
+> +      description = "Screensaver plugin for Neovim";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ m3l6h ];
+
+You will probably be pinged on every vimPlugins update, are you sure?
