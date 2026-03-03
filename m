@@ -1,32 +1,34 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Tue, 03 Mar 2026 13:20:51 +0000
-Message-ID: <486412.rc2878240278@nixpkgs.nixlore.dev>
-In-Reply-To: <486412.rc2877459408@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev> <486412.rc2877459408@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 13:34:25 +0000
+Message-ID: <486412.c3991126131@nixpkgs.nixlore.dev>
+In-Reply-To: <486412@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2878240278
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-3991126131
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    pnpmRoot = "frontend";
-> +  };
-> +
-> +  overrideModAttrs = {
-> +    preBuild = ''
-> +      GOTOOLCHAIN=go1.26.0 wails build -compiler '${go_1_26}/bin/go' -tags webkit2_41 -o spotiflac
-> +    '';
-> +  };
+## `nixpkgs-review` result
 
-i get the following error after removing `overrideModAttrs`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-@nix { "action": "setPhase", "phase": "buildPhase" }
-go: go.mod requires go >= 1.26 (running go 1.25.7; GOTOOLCHAIN=local)
-```
+Command: `nixpkgs-review pr 486412`
+Commit: `069292a01abb88e268d8201738605a4e9d723bf3`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- spotiflac
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- spotiflac
