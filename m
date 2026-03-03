@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.textstat
-Date: Tue, 03 Mar 2026 13:17:52 +0000
-Message-ID: <494468.closed.1772543872@nixpkgs.nixlore.dev>
-In-Reply-To: <494468@nixpkgs.nixlore.dev>
-References: <494468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vengi-tools: 0.1.0 -> 0.4.0
+Date: Tue, 03 Mar 2026 13:22:16 +0000
+Message-ID: <494363.c3991060286@nixpkgs.nixlore.dev>
+In-Reply-To: <494363@nixpkgs.nixlore.dev>
+References: <494363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494468
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494363#issuecomment-3991060286
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+0.1.0 is also broken on linux unfortunately. There's a segfault that I don't have time to investigate. It should work on darwin though. I marked it as broken on linux.
