@@ -1,15 +1,15 @@
-From: "Go08er" <Go08er@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_zen: 6.19.5 introduces severe AMD IOMMU boot regression
-Date: Tue, 03 Mar 2026 20:43:09 +0000
-Message-ID: <496329.c3993428291@nixpkgs.nixlore.dev>
-In-Reply-To: <496329@nixpkgs.nixlore.dev>
-References: <496329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.25.1 -> 2.25.2
+Date: Tue, 03 Mar 2026 20:44:05 +0000
+Message-ID: <496218.merged.1772570645@nixpkgs.nixlore.dev>
+In-Reply-To: <496218@nixpkgs.nixlore.dev>
+References: <496218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496329#issuecomment-3993428291
-X-GitHub-Login: Go08er
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496218
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in other bad news it just made it into https://github.com/NixOS/nixpkgs/commit/8c809a146a140c5c8806f13399592dbcb1bb5dc4
+Merged into master as fe9a4e7362615803f6596a2d02484da25697c26c.
