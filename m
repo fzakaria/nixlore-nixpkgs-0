@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hstspreload: 2026.3.1 -> 2026.4.1
-Date: Tue, 03 Mar 2026 19:45:47 +0000
-Message-ID: <496313.patch.34a45dba2a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <496313@nixpkgs.nixlore.dev>
-References: <496313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] glpi-agent: 1.15 -> 1.16
+Date: Tue, 03 Mar 2026 19:45:53 +0000
+Message-ID: <496188.merged.1772567153@nixpkgs.nixlore.dev>
+In-Reply-To: <496188@nixpkgs.nixlore.dev>
+References: <496188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496313/commits/34a45dba2a0c3f6626289079696b006396ad4ade
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496188
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
-index b878b614a389..c7179a646c31 100644
---- a/pkgs/development/python-modules/hstspreload/default.nix
-+++ b/pkgs/development/python-modules/hstspreload/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hstspreload";
--  version = "2026.3.1";
-+  version = "2026.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sethmlarson";
-     repo = "hstspreload";
-     tag = finalAttrs.version;
--    hash = "sha256-vxELSpTQMidvwDzSny1oJINE6ZxYC9H4pw3SDP44xCI=";
-+    hash = "sha256-ve2tBOuSL/GWpnOK+AuFtNNXtSPDWj7Cz5LiVAVjrwU=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into release-25.11 as daf48a3319792752a911d3a65e0324b58c1081d3.
