@@ -1,49 +1,68 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worldmonitor: init at 2.5.23
-Date: Tue, 03 Mar 2026 16:18:05 +0000
-Message-ID: <496262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worldmonitor: init at 2.5.23
+Date: Tue, 03 Mar 2026 16:18:06 +0000
+Message-ID: <496262.patch.b868ab63879d@nixpkgs.nixlore.dev>
+In-Reply-To: <496262@nixpkgs.nixlore.dev>
+References: <496262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496262/commits/b868ab63879d14e75b897237349425c5470a2371
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/koala73/worldmonitor
-Built on x86_64, not tested on aarch64 but there's an Appimage available
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496262
-base-commit: 6dee6078e84aa270c9ed531e049e398e35931656
+ pkgs/by-name/wo/worldmonitor/package.nix | 43 ++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/wo/worldmonitor/package.nix
+
+diff --git a/pkgs/by-name/wo/worldmonitor/package.nix b/pkgs/by-name/wo/worldmonitor/package.nix
+new file mode 100644
+index 000000000000..f6918c1cdde4
+--- /dev/null
++++ b/pkgs/by-name/wo/worldmonitor/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools,
++}:
++
++let
++  version = "2.5.23";
++  pname = "worldmonitor";
++  cpu_name = stdenv.hostPlatform.parsed.cpu.name;
++  throwSystem = throw "Unsupported system: ${cpu_name}";
++
++  arch =
++    {
++      x86_64 = "amd64";
++    }
++    .${cpu_name} or cpu_name;
++
++  hash =
++    {
++      amd64 = "sha256-QEuPgOX1D0m08upP544NLCv5jXLnrHcCRT1TJIHKNY0=";
++      aarch64 = "sha256-ZISYarD8Kwgd9pulfbeId7gmL3YUDVtxAPlcecw19lQ=";
++    }
++    .${arch} or throwSystem;
++
++  src = fetchurl {
++    url = "https://github.com/koala73/worldmonitor/releases/download/v${version}/World.Monitor_${version}_${arch}.AppImage";
++    hash = hash;
++  };
++
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++  meta = {
++    description = "Real-time global intelligence dashboard";
++    mainProgram = "worldmonitor";
++    homepage = "https://github.com/koala73/worldmonitor";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ skohtv ];
++    platforms = lib.platforms.linux;
++  };
++}
