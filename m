@@ -1,15 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "20Finger-Squared" <20Finger-Squared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] betterdiscord-installer: 1.0.0-beta -> 1.3.0; adopted
-Date: Sun, 01 Mar 2026 08:40:27 +0000
-Message-ID: <471021.merged.1772354427@nixpkgs.nixlore.dev>
-In-Reply-To: <471021@nixpkgs.nixlore.dev>
-References: <471021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwm: init module
+Date: Tue, 03 Mar 2026 10:53:19 +0000
+Message-ID: <470575.c3990211130@nixpkgs.nixlore.dev>
+In-Reply-To: <470575@nixpkgs.nixlore.dev>
+References: <470575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471021
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470575#issuecomment-3990211130
+X-GitHub-Login: 20Finger-Squared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51ade5a8356c62d3688970ed34a9598557e42274.
+Ok after talking with others about this module, people have sugested another way which seems more common within nix. Which is to include the option of a config file instead. 
+This would mean it would be simple to maintain.
+
+I have no idea on whether I should continue using the current method, or use a "customRC" config option?
+For the time being I have made both an option.
