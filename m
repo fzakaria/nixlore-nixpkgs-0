@@ -1,34 +1,43 @@
-From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] fresh-editor: add randoneering as maintainer
-Date: Tue, 03 Mar 2026 06:37:35 +0000
-Message-ID: <496105.patch.84f9e294248d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] fresh-editor: 0.1.70 -> 0.1.75
+Date: Tue, 03 Mar 2026 06:37:36 +0000
+Message-ID: <496105.patch.bcbf375f2579@nixpkgs.nixlore.dev>
 In-Reply-To: <496105@nixpkgs.nixlore.dev>
 References: <496105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/84f9e294248d82f29467e3b284c725a5e0eb662b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/bcbf375f25792939863f72f719525cd25b64e67d
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in
-https://github.com/NixOS/nixpkgs/pull/472278#issuecomment-3724255798
-
-(cherry picked from commit 70e3a4506e10dbc5ef8449991fd29626c86d11b8)
+(cherry picked from commit 69d0d2917bea55ed9d5beede965ece56d5e16bea)
 ---
- pkgs/by-name/fr/fresh-editor/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-index c5b994182160..542dfecb91b5 100644
+index 542dfecb91b5..915529cef0e6 100644
 --- a/pkgs/by-name/fr/fresh-editor/package.nix
 +++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -68,6 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       chillcicada
-       dwt
-+      randoneering
-     ];
-     mainProgram = "fresh";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+@@ -11,16 +11,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fresh";
+-  version = "0.1.70";
++  version = "0.1.75";
+ 
+   src = fetchFromGitHub {
+     owner = "sinelaw";
+     repo = "fresh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Lr5tMzEuUJJjsixji3H1Ms9of7JZD47kH8bJoOt2niw=";
++    hash = "sha256-c/zpPvPOlbZvmSGb+DqPV9HA+ic8/9TYv9MgI8d4Bgs=";
+   };
+ 
+-  cargoHash = "sha256-OJwyckBWBPBcQL3f0wTDrNeyhwEXCzQesEiwTxt9uco=";
++  cargoHash = "sha256-o6/ER521tpmn8hkMDEw1ykgYuFpG1DTkFbw95NGYqGo=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
