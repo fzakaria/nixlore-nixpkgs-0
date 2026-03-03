@@ -1,26 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Go08er" <Go08er@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.screensaver-nvim: init at 0-unstable-2026-03-02
-Date: Tue, 03 Mar 2026 20:42:56 +0000
-Message-ID: <496287.rc2880384840@nixpkgs.nixlore.dev>
-In-Reply-To: <496287.patch.855878075f1a@nixpkgs.nixlore.dev>
-References: <496287@nixpkgs.nixlore.dev> <496287.patch.855878075f1a@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_zen: 6.19.5 introduces severe AMD IOMMU boot regression
+Date: Tue, 03 Mar 2026 20:43:09 +0000
+Message-ID: <496329.c3993428291@nixpkgs.nixlore.dev>
+In-Reply-To: <496329@nixpkgs.nixlore.dev>
+References: <496329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496287#discussion_r2880384840
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496329#issuecomment-3993428291
+X-GitHub-Login: Go08er
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -3303,6 +3303,14 @@ assertNoAdditions {
->      dependencies = [ self.plenary-nvim ];
->    };
->  
-> +  screensaver-nvim = super.screensaver-nvim.overrideAttrs (old: {
-> +    meta = old.meta // {
-> +      description = "Screensaver plugin for Neovim";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [ m3l6h ];
-
-You will probably be pinged on every vimPlugins update, are you sure?
+in other bad news it just made it into https://github.com/NixOS/nixpkgs/commit/8c809a146a140c5c8806f13399592dbcb1bb5dc4
