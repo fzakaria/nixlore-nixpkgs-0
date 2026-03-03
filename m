@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.28.7 -> 0.28.8
-Date: Tue, 03 Mar 2026 10:37:14 +0000
-Message-ID: <495563.c3990130383@nixpkgs.nixlore.dev>
-In-Reply-To: <495563@nixpkgs.nixlore.dev>
-References: <495563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] various: use installFonts hook
+Date: Tue, 03 Mar 2026 10:38:40 +0000
+Message-ID: <495715.rc2877497658@nixpkgs.nixlore.dev>
+In-Reply-To: <495715.rc2877369340@nixpkgs.nixlore.dev>
+References: <495715@nixpkgs.nixlore.dev> <495715.rc2877369340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495563#issuecomment-3990130383
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2877497658
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/le/league-spartan/package.nix b/pkgs/by-name/le/league-spartan/package.nix
+> @@ -17,19 +17,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [ installFonts ];
+>  
+>    meta = {
+> -    description = "Fantastic new revival of ATF's classic Spartan, a geometric sans-serif that has no problem kicking its enemies in the chest";
+> +    description = "League Spartan Variable";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-495563-to-release-25.11 origin/release-25.11
-cd .worktree/backport-495563-to-release-25.11
-git switch --create backport-495563-to-release-25.11
-git cherry-pick -x 383f43a81280450c9f5e7c33bae3b6dedfe69c7c
-```
+> I thought it was too long, and my editor started soft wrapping the line. I moved the more descriptive part to `longDescription` instead. If this is bad practice, I'll change it back.
+
+I think that at least this description obeys these rules:
+
+https://github.com/NixOS/nixpkgs/blob/fd2811259cf53b574d47e8f6fbf9591d82115f1c/pkgs/README.md?plain=1#L488-L496
+
+And there are no recommendations there on the length. Also, I think it'd be nice to stick to upstream's description (on the right panel on GitHub) as much as possible.
