@@ -1,15 +1,17 @@
-From: "gg-plato" <gg-plato@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: Failed to install bootloader
-Date: Tue, 03 Mar 2026 15:41:25 +0000
-Message-ID: <493017.c3991887964@nixpkgs.nixlore.dev>
-In-Reply-To: <493017@nixpkgs.nixlore.dev>
-References: <493017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.11] splayer: 3.0.0-beta.5 -> 3.0.0
+Date: Tue, 03 Mar 2026 16:06:46 +0000
+Message-ID: <492927.r3883587585@nixpkgs.nixlore.dev>
+In-Reply-To: <492927@nixpkgs.nixlore.dev>
+References: <492927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493017#issuecomment-3991887964
-X-GitHub-Login: gg-plato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492927#pullrequestreview-3883587585
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for advice, I'll try to find out where is the issue, worst case I'll just leave it on systemd-boot. I appreciate your help!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
