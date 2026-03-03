@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noto-fonts: 2026.02.01 -> 2026.03.01
-Date: Tue, 03 Mar 2026 08:45:57 +0000
-Message-ID: <496143.patch.a9e004e247aa@nixpkgs.nixlore.dev>
-In-Reply-To: <496143@nixpkgs.nixlore.dev>
-References: <496143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocks: pin boost to fix build
+Date: Tue, 03 Mar 2026 08:48:28 +0000
+Message-ID: <496084.c3989559911@nixpkgs.nixlore.dev>
+In-Reply-To: <496084@nixpkgs.nixlore.dev>
+References: <496084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496143/commits/a9e004e247aad059a3320824151143580dde8346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496084#issuecomment-3989559911
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noto-fonts/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @BlastboomStrice can you test this PR for me? The package seems to build but I don't use codeblocks so I want to make sure this will actually work for you.
 
-diff --git a/pkgs/by-name/no/noto-fonts/package.nix b/pkgs/by-name/no/noto-fonts/package.nix
-index 496e87504761..c23b92ab4fa7 100644
---- a/pkgs/by-name/no/noto-fonts/package.nix
-+++ b/pkgs/by-name/no/noto-fonts/package.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "noto-fonts${suffix}";
--  version = "2026.02.01";
-+  version = "2026.03.01";
- 
-   src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notofonts.github.io";
-     tag = "noto-monthly-release-${finalAttrs.version}";
--    hash = "sha256-vhu3jojG6QlgY5gP4bCbpJznsQ1gExAfcRT42FcZUp4=";
-+    hash = "sha256-WWLNBT+Su8cKxmkJIUBZykhFQIAyhG3DV2r8ksqikL0=";
-   };
- 
-   nativeBuildInputs = [
+Hi:) I dont know how to test PRs is the truth, but I can try searching how in some hours. Is it hard?
+
+PS. I'm in no rush btw, I just have like 250 packages on my system so I frequently find and report breakages.
+
+Edit: I dont think I can do it today, maybe at some point in this week
