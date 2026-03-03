@@ -1,32 +1,24 @@
-From: "Aaron Kaiser" <a_kaiser@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/calibre-web: fix ReadWritePaths when dataDir or calibreLibrary is set
-Date: Tue, 03 Mar 2026 11:47:03 +0000
-Message-ID: <496185.patch.e08cc214fb79@nixpkgs.nixlore.dev>
-In-Reply-To: <496185@nixpkgs.nixlore.dev>
-References: <496185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 147.0.2 -> 148.0
+Date: Tue, 03 Mar 2026 11:49:03 +0000
+Message-ID: <496186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496185/commits/e08cc214fb790307feeccb3e1888219e62995a24
-X-GitHub-Login: Rixxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/calibre-web.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #495551.
 
-diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
-index c452f25b7984..85e0348ed78a 100644
---- a/nixos/modules/services/web-apps/calibre-web.nix
-+++ b/nixos/modules/services/web-apps/calibre-web.nix
-@@ -187,6 +187,9 @@ in
- 
-           NoNewPrivileges = true;
-           ProtectSystem = "strict";
-+          ReadWritePaths =
-+            lib.optional (lib.hasPrefix "/" cfg.dataDir) cfg.dataDir
-+            ++ lib.optional (cfg.options.calibreLibrary != null) cfg.options.calibreLibrary;
-           PrivateTmp = true;
-           PrivateDevices = true;
-           PrivateIPC = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496186
+base-commit: 47aea2b40a6de16dcbc4b4cf6bab3fd779b8678c
