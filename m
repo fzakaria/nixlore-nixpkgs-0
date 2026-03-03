@@ -1,27 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bilibili: build from source
-Date: Tue, 03 Mar 2026 09:55:42 +0000
-Message-ID: <490383.c3989902336@nixpkgs.nixlore.dev>
-In-Reply-To: <490383@nixpkgs.nixlore.dev>
-References: <490383@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 10:03:05 +0000
+Message-ID: <490383.rc2877320075@nixpkgs.nixlore.dev>
+In-Reply-To: <490383.patch.9579bf739971@nixpkgs.nixlore.dev>
+References: <490383@nixpkgs.nixlore.dev> <490383.patch.9579bf739971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#issuecomment-3989902336
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#discussion_r2877320075
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
+> @@ -1,49 +1,150 @@
+> [...]
+> +  # https://github.com/msojocs/bilibili-linux/tree/master/tools
+> +  # We mirror the logic from setup-bilibili + update-bilibili + fix-other.sh + extension.sh
+> +  # here instead of invoking them directly.
+> +  # Reason: those scripts call `wget` at build time
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    export HOME="$TMPDIR"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 490383`
-Commit: `c223537164b1f7c909f73fe29d60bfb236b207e7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bilibili
+`writableTmpDirAsHomeHook`?
