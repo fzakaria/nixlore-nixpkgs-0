@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "evan-goode" <evan-goode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squeezelite: 2.0.0.1556 -> 2.0.0.1561
-Date: Tue, 03 Mar 2026 14:51:09 +0000
-Message-ID: <496230.c3991589354@nixpkgs.nixlore.dev>
-In-Reply-To: <496230@nixpkgs.nixlore.dev>
-References: <496230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drasl: 3.4.2 -> 3.4.3
+Date: Tue, 03 Mar 2026 14:51:37 +0000
+Message-ID: <496199.r3883118629@nixpkgs.nixlore.dev>
+In-Reply-To: <496199@nixpkgs.nixlore.dev>
+References: <496199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496230#issuecomment-3991589354
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496199#pullrequestreview-3883118629
+X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is only a copyright year update
+Approved.
+
+Reviewed-by: evan-goode <evan-goode@users.noreply.github.com>
