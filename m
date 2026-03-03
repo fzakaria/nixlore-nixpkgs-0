@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "barraponto" <barraponto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-cli-zig: init at 0.3.5
-Date: Tue, 03 Mar 2026 19:48:19 +0000
-Message-ID: <493300.c3993162174@nixpkgs.nixlore.dev>
-In-Reply-To: <493300@nixpkgs.nixlore.dev>
-References: <493300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_prek_0.3.0_=E2=86=92_0.3.3?=
+Date: Tue, 03 Mar 2026 20:20:05 +0000
+Message-ID: <493340.c3993317659@nixpkgs.nixlore.dev>
+In-Reply-To: <493340@nixpkgs.nixlore.dev>
+References: <493340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493300#issuecomment-3993162174
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493340#issuecomment-3993317659
+X-GitHub-Login: barraponto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git Actions are currently broken according to https://www.githubstatus.com, so the checks all fail.
+Upstream released an update: https://github.com/j178/prek/releases/tag/v0.3.4
