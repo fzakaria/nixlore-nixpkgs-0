@@ -1,15 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-25.11]_transmission=5F4:_4.0.?= =?utf-8?q?6_=E2=86=92_4.1.0?=
-Date: Tue, 03 Mar 2026 07:04:40 +0000
-Message-ID: <490130.c3989115585@nixpkgs.nixlore.dev>
-In-Reply-To: <490130@nixpkgs.nixlore.dev>
-References: <490130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: build from source
+Date: Tue, 03 Mar 2026 09:55:42 +0000
+Message-ID: <490383.c3989902336@nixpkgs.nixlore.dev>
+In-Reply-To: <490383@nixpkgs.nixlore.dev>
+References: <490383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490130#issuecomment-3989115585
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490383#issuecomment-3989902336
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `(cmakeBool "RUN_CLANG_TIDY" false)` gets it to build on `aarch64-darwin`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490383`
+Commit: `c223537164b1f7c909f73fe29d60bfb236b207e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bilibili
