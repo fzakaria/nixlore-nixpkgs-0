@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-arch-lint: 1.13.0 -> 1.14.0
-Date: Tue, 03 Mar 2026 02:39:50 +0000
-Message-ID: <496064.patch.aaa8ae45f507@nixpkgs.nixlore.dev>
-In-Reply-To: <496064@nixpkgs.nixlore.dev>
-References: <496064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanzaboote-{tool,uefi-stub}: init at 1.2.0
+Date: Tue, 03 Mar 2026 02:40:26 +0000
+Message-ID: <496059.c3988258689@nixpkgs.nixlore.dev>
+In-Reply-To: <496059@nixpkgs.nixlore.dev>
+References: <496059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496064/commits/aaa8ae45f507167719796043226c508dfa8913ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496059#issuecomment-3988258689
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-arch-lint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+During compilation, this is full of warnings like this:
+```
+warning: compiler_builtins@0.1.160: Warning: supplying the --target x86_64-unknown-windows-gnu != x86_64-uefi argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+```
 
-diff --git a/pkgs/by-name/go/go-arch-lint/package.nix b/pkgs/by-name/go/go-arch-lint/package.nix
-index 66089852b435..4f3227f92365 100644
---- a/pkgs/by-name/go/go-arch-lint/package.nix
-+++ b/pkgs/by-name/go/go-arch-lint/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGo125Module (finalAttrs: {
-   pname = "go-arch-lint";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "fe3dback";
-     repo = "go-arch-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TtYeowoL8NEOw1coiLHJ/epcFMaxT4zsBSsnLgmhKDc=";
-+    hash = "sha256-AMPqMtBg1RjbqlfAHz193q1SFeqDmF7WrjvX2psqVro=";
-   };
- 
-   vendorHash = "sha256-2n7OjF4gl+qq9M5EtU0nmgWwRPZ3YvmLQDAgJ8w9S1M=";
+Why are they safe to ignore?
