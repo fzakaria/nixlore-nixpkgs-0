@@ -1,43 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] fresh-editor: 0.1.67 -> 0.1.70
-Date: Tue, 03 Mar 2026 06:37:34 +0000
-Message-ID: <496105.patch.bd7543d0bfae@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] fresh-editor: add randoneering as maintainer
+Date: Tue, 03 Mar 2026 06:37:35 +0000
+Message-ID: <496105.patch.84f9e294248d@nixpkgs.nixlore.dev>
 In-Reply-To: <496105@nixpkgs.nixlore.dev>
 References: <496105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/bd7543d0bfae9fe98d71c862870fdb2b2e2de90a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496105/commits/84f9e294248d82f29467e3b284c725a5e0eb662b
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 689383d8c76ad769a637c12db4726809a1b77fd9)
+As discussed in
+https://github.com/NixOS/nixpkgs/pull/472278#issuecomment-3724255798
+
+(cherry picked from commit 70e3a4506e10dbc5ef8449991fd29626c86d11b8)
 ---
- pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fr/fresh-editor/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-index b6c24047fc06..c5b994182160 100644
+index c5b994182160..542dfecb91b5 100644
 --- a/pkgs/by-name/fr/fresh-editor/package.nix
 +++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -11,16 +11,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fresh";
--  version = "0.1.67";
-+  version = "0.1.70";
- 
-   src = fetchFromGitHub {
-     owner = "sinelaw";
-     repo = "fresh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OA5foQEAs01bAi78c6tEaLKaQHcRhRVtNkwpOjbPgEQ=";
-+    hash = "sha256-Lr5tMzEuUJJjsixji3H1Ms9of7JZD47kH8bJoOt2niw=";
-   };
- 
--  cargoHash = "sha256-/sJ956ZqtI1xV0JW3RwRd0b5pYW2W/vQhb9ApF61eF0=";
-+  cargoHash = "sha256-OJwyckBWBPBcQL3f0wTDrNeyhwEXCzQesEiwTxt9uco=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+@@ -68,6 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       chillcicada
+       dwt
++      randoneering
+     ];
+     mainProgram = "fresh";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
