@@ -1,48 +1,93 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "n" <54501296+2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vscode: system-wide policies option
-Date: Tue, 03 Mar 2026 12:25:59 +0000
-Message-ID: <496195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vscode: system-wide policies option
+Date: Tue, 03 Mar 2026 12:26:00 +0000
+Message-ID: <496195.patch.4663b523782d@nixpkgs.nixlore.dev>
+In-Reply-To: <496195@nixpkgs.nixlore.dev>
+References: <496195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496195/commits/4663b523782d601060edeac3822c15faef8d7945
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#480362 - Github had an issue resolving the conflict in the previous PR
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nixos/vscode: bind policy change var name
+nixos/vscode: requested changes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496195
-base-commit: 817d55f70af17edbd9e12deaf44cdb09716c05f8
+ nixos/modules/programs/vscode.nix            | 34 ++++++++++++++++----
+ pkgs/applications/editors/vscode/generic.nix |  1 +
+ 2 files changed, 29 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/programs/vscode.nix b/nixos/modules/programs/vscode.nix
+index a20b6b055b10..087278a6d4d0 100644
+--- a/nixos/modules/programs/vscode.nix
++++ b/nixos/modules/programs/vscode.nix
+@@ -7,6 +7,7 @@
+ 
+ let
+   cfg = config.programs.vscode;
++  jsonFormat = pkgs.formats.json { };
+ in
+ {
+   options.programs.vscode = {
+@@ -36,6 +37,21 @@ in
+       description = "List of extensions to install.";
+     };
+ 
++    enterprisePolicies = lib.mkOption {
++      type = jsonFormat.type;
++      default = { };
++      example = lib.literalExpression ''
++        {
++          "UpdateMode" = "none";
++          "TelemetryLevel" = "off";
++        }
++      '';
++      description = ''
++        System-wide policies for VSCode in `/etc/vscode/policy.json`.
++        See <https://code.visualstudio.com/docs/setup/enterprise#_centrally-manage-vs-code-settings> for more information.
++      '';
++    };
++
+     finalPackage = lib.mkOption {
+       type = lib.types.package;
+       visible = false;
+@@ -45,13 +61,19 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [
+-      cfg.finalPackage
+-    ];
++    environment = {
++      systemPackages = [
++        cfg.finalPackage
++      ];
+ 
+-    environment.sessionVariables.EDITOR = lib.mkIf cfg.defaultEditor (
+-      lib.mkOverride 900 cfg.finalPackage.meta.mainProgram
+-    );
++      sessionVariables.EDITOR = lib.mkIf cfg.defaultEditor (
++        lib.mkOverride 900 cfg.finalPackage.meta.mainProgram
++      );
++
++      etc."vscode/policy.json" = lib.mkIf (cfg.enterprisePolicies != { }) {
++        source = jsonFormat.generate "vscode-policy.json" cfg.enterprisePolicies;
++      };
++    };
+ 
+     programs.vscode.finalPackage = pkgs.vscode-with-extensions.override {
+       vscode = cfg.package;
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 8215bf9e7c05..85ff5de965c9 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -144,6 +144,7 @@ stdenv.mkDerivation (
+           extraBwrapArgs = [
+             "--bind-try /etc/nixos/ /etc/nixos/"
+             "--ro-bind-try /etc/xdg/ /etc/xdg/"
++            "--ro-bind-try /etc/vscode/policy.json /etc/vscode/policy.json"
+           ];
+ 
+           # symlink shared assets, including icons and desktop entries
