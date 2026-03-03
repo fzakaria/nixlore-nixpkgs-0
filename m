@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal: 1.29.3 -> 1.30.1
-Date: Tue, 03 Mar 2026 09:20:59 +0000
-Message-ID: <496075.c3989715237@nixpkgs.nixlore.dev>
-In-Reply-To: <496075@nixpkgs.nixlore.dev>
-References: <496075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: 0.3.30 -> 0.3.31
+Date: Tue, 03 Mar 2026 09:21:00 +0000
+Message-ID: <496076.c3989715350@nixpkgs.nixlore.dev>
+In-Reply-To: <496076@nixpkgs.nixlore.dev>
+References: <496076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496075#issuecomment-3989715237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496076#issuecomment-3989715350
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
