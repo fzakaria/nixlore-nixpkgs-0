@@ -1,38 +1,15 @@
-From: "Rhea" <bloodstainedqueen@outlook.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickemu: add coreutils to path
-Date: Tue, 03 Mar 2026 20:47:12 +0000
-Message-ID: <496332.patch.7aabe3a1aa31@nixpkgs.nixlore.dev>
-In-Reply-To: <496332@nixpkgs.nixlore.dev>
-References: <496332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiceberg: 0.11.0 -> 0.11.1
+Date: Tue, 03 Mar 2026 20:50:24 +0000
+Message-ID: <496314.merged.1772571024@nixpkgs.nixlore.dev>
+In-Reply-To: <496314@nixpkgs.nixlore.dev>
+References: <496314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496332/commits/7aabe3a1aa31e4206b81baa17a891215758a3eb6
-X-GitHub-Login: lovelymono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496314
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quickemu/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-index d73c4bfd38c2..cb1bdfc61070 100644
---- a/pkgs/by-name/qu/quickemu/package.nix
-+++ b/pkgs/by-name/qu/quickemu/package.nix
-@@ -5,6 +5,7 @@
-   makeWrapper,
-   gitUpdater,
-   cdrtools,
-+  coreutils,
-   curl,
-   gawk,
-   mesa-demos,
-@@ -32,6 +33,7 @@
- let
-   runtimePaths = [
-     cdrtools
-+    coreutils
-     curl
-     gawk
-     gnugrep
+Merged into master as e3f59c3b5954fd6bd471d35291e7b42c112ceb65.
