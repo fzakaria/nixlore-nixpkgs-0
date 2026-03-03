@@ -1,44 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calibre has IP Ban Bypass via X-Forwarded-For Header Spoofing
-Date: Tue, 03 Mar 2026 07:43:22 +0000
-Message-ID: <496127@nixpkgs.nixlore.dev>
+Subject: Manipulated RunLengthDecode streams can exhaust RAM
+Date: Tue, 03 Mar 2026 07:43:25 +0000
+Message-ID: <496128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496128
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-27824](https://nvd.nist.gov/vuln/detail/CVE-2026-27824)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0504)
-- affected package maintainers: cc @pSub
+- [CVE-2026-28351](https://nvd.nist.gov/vuln/detail/CVE-2026-28351)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0505)
+- affected package maintainers: cc @javaes, @desiderius, @ambroisie
 
 ## Description
 
-calibre is a cross-platform e-book manager for viewing, converting, editing, and cataloging e-books. Prior to version 9.4.0, the calibre Content Server's brute-force protection mechanism uses a ban key derived from both `remote_addr` and the `X-Forwarded-For` header. Since the `X-Forwarded-For` header is read directly from the HTTP request without any validation or trusted-proxy configuration, an attacker can bypass IP-based bans by simply changing or adding this header, rendering the brute-force protection completely ineffective. This is particularly dangerous for calibre servers exposed to the internet, where brute-force protection is the primary defense against credential stuffing and password guessing attacks. Version 9.4.0 contains a fix for the issue.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+pypdf is a free and open-source pure-python PDF library. Prior to version 6.7.4, an attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires parsing the content stream using the RunLengthDecode filter. This has been fixed in pypdf 6.7.4. As a workaround, consider applying the changes from PR #3664.
 
 Affected packages
-- `calibre` (8.14.0@nixos-25.11, 8.16.2@nixos-unstable)
-- `pkgsRocm.calibre` (8.14.0@nixos-25.11, 8.16.2@nixos-unstable)
-- `calibre-no-speech` (8.16.2@nixos-unstable)
-- `pkgsRocm.calibre-no-speech` (8.16.2@nixos-unstable)
+- `python312Packages.pypdf` (6.6.0@nixos-25.11)
+- `python313Packages.pypdf` (6.6.0@nixos-25.11, 6.7.0@nixos-unstable)
+- `python314Packages.pypdf` (6.7.0@nixos-unstable)
+- `python312Packages.pypdf2` (pypdf2-3.0.1@nixos-25.11)
+- `python312Packages.pypdf3` (pypdf3-1.0.6@nixos-25.11)
+- `python313Packages.pypdf2` (pypdf2-3.0.1@nixos-25.11, pypdf2-3.0.1@nixos-unstable)
+- `python313Packages.pypdf3` (pypdf3-1.0.6@nixos-25.11, pypdf3-1.0.6@nixos-unstable)
+- `python314Packages.pypdf2` (pypdf2-3.0.1@nixos-unstable)
+- `python314Packages.pypdf3` (pypdf3-1.0.6@nixos-unstable)
 
 ## Additional comment
 ```
 Upstream advisory: https://github.com/kovidgoyal/calibre/security/advisories/GHSA-vhxc-r7v8-2xrw
+Upstream patch: https://github.com/py-pdf/pypdf/commit/f309c6003746414dc7b5048c19e6d879ff2dc858
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496127
+GitHub: https://github.com/NixOS/nixpkgs/issues/496128
