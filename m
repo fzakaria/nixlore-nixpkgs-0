@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.15 -> 0.14.17
-Date: Tue, 03 Mar 2026 17:09:57 +0000
-Message-ID: <496154.c3992417252@nixpkgs.nixlore.dev>
-In-Reply-To: <496154@nixpkgs.nixlore.dev>
-References: <496154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.8.3925.73 -> 7.8.3925.74
+Date: Tue, 03 Mar 2026 17:09:59 +0000
+Message-ID: <496194.c3992417427@nixpkgs.nixlore.dev>
+In-Reply-To: <496194@nixpkgs.nixlore.dev>
+References: <496194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496154#issuecomment-3992417252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496194#issuecomment-3992417427
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli wants to merge this PR.
+@max06 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hakan-demirli is a maintainer of all touched packages.
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
