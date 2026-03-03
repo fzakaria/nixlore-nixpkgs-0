@@ -1,15 +1,37 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: add a `corepack` output
-Date: Mon, 02 Mar 2026 20:34:25 +0000
-Message-ID: <487796.c3986771111@nixpkgs.nixlore.dev>
-In-Reply-To: <487796@nixpkgs.nixlore.dev>
-References: <487796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 5.1.1 -> 5.1.3
+Date: Tue, 03 Mar 2026 15:11:34 +0000
+Message-ID: <487949.c3991708801@nixpkgs.nixlore.dev>
+In-Reply-To: <487949@nixpkgs.nixlore.dev>
+References: <487949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487796#issuecomment-3986771111
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487949#issuecomment-3991708801
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So `pkgs.corepack` has been failing to build on nixos-unstable ([example](https://hydra.nixos.org/build/322106234)) and I bisected it to this PR. I'm not super familiar with the JS ecosystem but I seem to have been able to work around this by replacing `pkgs.corepack` with `pkgs.nodejs-slim.corepack` (new in this PR). Was the breakage to `pkgs.corepack` intentional? Is my workaround the right course of action?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487949`
+Commit: [`3bfbb2fe07840b84ef7a2385a1aa3a6ee915e38b`](https://github.com/NixOS/nixpkgs/commit/3bfbb2fe07840b84ef7a2385a1aa3a6ee915e38b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bfbb2fe07840b84ef7a2385a1aa3a6ee915e38b..pull/487949/head))
+Merge: [`f3761e447b20841e002b1bd0183a9b6962abb447`](https://github.com/NixOS/nixpkgs/commit/f3761e447b20841e002b1bd0183a9b6962abb447)
+
+Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/22629199981
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moodle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moodle
