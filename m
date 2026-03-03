@@ -1,15 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.mediascanner2: 0.118 -> 0.200
-Date: Tue, 03 Mar 2026 16:20:04 +0000
-Message-ID: <493720.c3992121422@nixpkgs.nixlore.dev>
-In-Reply-To: <493720@nixpkgs.nixlore.dev>
-References: <493720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/foot: add option xdg.serverAutostart, don't hardcode package
+Date: Tue, 03 Mar 2026 18:31:10 +0000
+Message-ID: <493708.rc2879881745@nixpkgs.nixlore.dev>
+In-Reply-To: <493708.patch.712437666997@nixpkgs.nixlore.dev>
+References: <493708@nixpkgs.nixlore.dev> <493708.patch.712437666997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493720#issuecomment-3992121422
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493708#discussion_r2879881745
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/nixos/modules/programs/foot/default.nix b/nixos/modules/programs/foot/default.nix
+> @@ -48,6 +48,10 @@ in
+>        };
+>      };
+>  
+> +    serverAutostart = lib.mkEnableOption "starting the foot server via xdg-autostart";
+> +
+> +    defaultTerminal = lib.mkEnableOption "foot as the default for terminal-exec";
+
+It is probably prudent to group these options into a `programs.foot.xdg` subset.
