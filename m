@@ -1,18 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-zlib: disable tests
-Date: Tue, 03 Mar 2026 10:48:09 +0000
-Message-ID: <494567.c3990184403@nixpkgs.nixlore.dev>
-In-Reply-To: <494567@nixpkgs.nixlore.dev>
-References: <494567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/outline: Remove references to minio
+Date: Tue, 03 Mar 2026 10:54:02 +0000
+Message-ID: <494633.r3881805638@nixpkgs.nixlore.dev>
+In-Reply-To: <494633@nixpkgs.nixlore.dev>
+References: <494633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494567#issuecomment-3990184403
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494633#pullrequestreview-3881805638
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This also seems to work
-> zlib.override { static = false; }
+Approved.
 
-worth including in #490999?
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>
