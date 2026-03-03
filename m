@@ -1,29 +1,40 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] various: use installFonts hook
-Date: Tue, 03 Mar 2026 20:45:55 +0000
-Message-ID: <495715.rc2880397723@nixpkgs.nixlore.dev>
-In-Reply-To: <495715.rc2877983209@nixpkgs.nixlore.dev>
-References: <495715@nixpkgs.nixlore.dev> <495715.rc2877983209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.unsloth: 2025.9.4 -> 2026.2.1
+Date: Tue, 03 Mar 2026 20:46:18 +0000
+Message-ID: <495958.c3993444175@nixpkgs.nixlore.dev>
+In-Reply-To: <495958@nixpkgs.nixlore.dev>
+References: <495958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r2880397723
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495958#issuecomment-3993444175
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/nerd-fonts/default.nix b/pkgs/data/fonts/nerd-fonts/default.nix
-> @@ -49,21 +50,7 @@ let
-> [...]
-> -          dst_truetype=$out/share/fonts/truetype/NerdFonts/${dirName}
-> -
-> -          find -name \*.otf -exec mkdir -p $dst_opentype \; -exec cp -p {} $dst_opentype \;
-> -          find -name \*.ttf -exec mkdir -p $dst_truetype \; -exec cp -p {} $dst_truetype \;
-> -
-> -          runHook postInstall
-> -        '';
-> +      nativeBuildInputs = [ installFonts ];
+## `nixpkgs-review` result
 
-> Are you sure this is equivalent? In terms of the tree of $out...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-All the same files, but with different directory structure due the implementation of `installFonts`.
+Command: `nixpkgs-review pr 495958`
+Commit: `4fb5eb7fb95cb42f3924cbc04d9f58b4033f0249`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python313Packages.cut-cross-entropy
+- python313Packages.cut-cross-entropy.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python314Packages.cut-cross-entropy
+- python314Packages.cut-cross-entropy.dist
+- python314Packages.trl
+- python314Packages.trl.dist
