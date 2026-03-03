@@ -1,51 +1,27 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadcode: init at 0.42.0
-Date: Tue, 03 Mar 2026 11:17:49 +0000
-Message-ID: <495493.c3990340280@nixpkgs.nixlore.dev>
-In-Reply-To: <495493@nixpkgs.nixlore.dev>
-References: <495493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuple: init at 3.2.0
+Date: Tue, 03 Mar 2026 11:18:29 +0000
+Message-ID: <495506.rc2877675356@nixpkgs.nixlore.dev>
+In-Reply-To: <495506.rc2872173478@nixpkgs.nixlore.dev>
+References: <495506@nixpkgs.nixlore.dev> <495506.rc2872173478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495493#issuecomment-3990340280
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495506#discussion_r2877675356
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tu/tuple/linux.nix b/pkgs/by-name/tu/tuple/linux.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  dontUnpack = true;
+> +  dontBuild = true;
+> +  dontPatchELF = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/libexec
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 495493`
-Commit: [`8eedf410255b620ae1b4aa58b8c1f77af5119945`](https://github.com/NixOS/nixpkgs/commit/8eedf410255b620ae1b4aa58b8c1f77af5119945) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8eedf410255b620ae1b4aa58b8c1f77af5119945..pull/495493/head))
-Merge: [`79ced138f8bfc2f1284f6070b20c577ec773bdd7`](https://github.com/NixOS/nixpkgs/commit/79ced138f8bfc2f1284f6070b20c577ec773bdd7)
-
-Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/22620360893
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deadcode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deadcode
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- deadcode
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- deadcode
+Thank you for the feedback, updated!
