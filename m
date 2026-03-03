@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ark-pixel-font
-Date: Tue, 03 Mar 2026 15:58:31 +0000
-Message-ID: <495257.closed.1772553511@nixpkgs.nixlore.dev>
-In-Reply-To: <495257@nixpkgs.nixlore.dev>
-References: <495257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lavalink: 4.1.2 -> 4.2.0
+Date: Tue, 03 Mar 2026 16:01:58 +0000
+Message-ID: <495388.merged.1772553718@nixpkgs.nixlore.dev>
+In-Reply-To: <495388@nixpkgs.nixlore.dev>
+References: <495388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495388
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a0d346b2f1c34312d8fde47d4a07c9499b41b6c9.
