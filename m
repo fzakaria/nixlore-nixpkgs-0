@@ -1,57 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freefilesync: pin wxwidgets to 3.3.1
-Date: Tue, 03 Mar 2026 19:03:12 +0000
-Message-ID: <496298.patch.18f770385773@nixpkgs.nixlore.dev>
-In-Reply-To: <496298@nixpkgs.nixlore.dev>
-References: <496298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] n8n: 2.9.4 -> 2.10.2
+Date: Tue, 03 Mar 2026 19:05:48 +0000
+Message-ID: <496172.c3992984759@nixpkgs.nixlore.dev>
+In-Reply-To: <496172@nixpkgs.nixlore.dev>
+References: <496172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496298/commits/18f77038577361a6f949690ce9b5587cd5cc251e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496172#issuecomment-3992984759
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freefilesync/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/freefilesync/package.nix b/pkgs/by-name/fr/freefilesync/package.nix
-index 3d3b480e49d3..2465edb9a541 100644
---- a/pkgs/by-name/fr/freefilesync/package.nix
-+++ b/pkgs/by-name/fr/freefilesync/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   replaceVars,
-+  fetchFromGitHub,
-   fetchDebianPatch,
-   copyDesktopItems,
-   pkg-config,
-@@ -19,8 +20,16 @@
- }:
- 
- let
--  wxwidgets_3_3' = wxwidgets_3_3.overrideAttrs (
-+  wxwidgets_3_3_1 = wxwidgets_3_3.overrideAttrs (
-     finalAttrs: previousAttrs: {
-+      version = "3.3.1";
-+      src = fetchFromGitHub {
-+        owner = "wxWidgets";
-+        repo = "wxWidgets";
-+        tag = "v${finalAttrs.version}";
-+        fetchSubmodules = true;
-+        hash = "sha256-eYmZrh9lvDnJ3VAS+TllT21emtKBPAOhqIULw1dTPhk=";
-+      };
-       patches = [
-         ./wxcolorhook.patch
-       ];
-@@ -78,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libidn2
-     libssh2
-     openssl
--    wxwidgets_3_3'
-+    wxwidgets_3_3_1
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = toString [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496172 --package nixosTests.n8n`
+Commit: `e5884044d5f8b2102b6887fdbf110e04465cfbd9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.n8n
