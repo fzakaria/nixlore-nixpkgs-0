@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libsForQt5.kcmutils
-Date: Mon, 02 Mar 2026 22:40:46 +0000
-Message-ID: <493836.closed.1772491246@nixpkgs.nixlore.dev>
-In-Reply-To: <493836@nixpkgs.nixlore.dev>
-References: <493836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRaspberryPiAarch64: init
+Date: Tue, 03 Mar 2026 02:58:22 +0000
+Message-ID: <493816.c3988303604@nixpkgs.nixlore.dev>
+In-Reply-To: <493816@nixpkgs.nixlore.dev>
+References: <493816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493836
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493816#issuecomment-3988303604
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I simply find it odd to remove the kernel from the vendors while adding a board-specific uboot on the other hand, but I don't have a very strong motivation to block this PR. Perhaps we need more discussion to clarify the relevant rules (or maybe there are things I haven't noticed?).
