@@ -1,79 +1,28 @@
-From: "mana-byte" <manaikilaut@gmail.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sigtools: disable failing test
-Date: Tue, 03 Mar 2026 15:36:53 +0000
-Message-ID: <496247.patch.44a11044e48b@nixpkgs.nixlore.dev>
-In-Reply-To: <496247@nixpkgs.nixlore.dev>
-References: <496247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode,opencode-desktop: 1.2.13 -> 1.2.17
+Date: Tue, 03 Mar 2026 15:38:42 +0000
+Message-ID: <496203.c3991871657@nixpkgs.nixlore.dev>
+In-Reply-To: <496203@nixpkgs.nixlore.dev>
+References: <496203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496247/commits/44a11044e48b770666dce4d154f8e63239024d20
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496203#issuecomment-3991871657
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sigtools/default.nix       | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sigtools/default.nix b/pkgs/development/python-modules/sigtools/default.nix
-index c5564683b1da..02f58b4fc724 100644
---- a/pkgs/development/python-modules/sigtools/default.nix
-+++ b/pkgs/development/python-modules/sigtools/default.nix
-@@ -2,27 +2,29 @@
-   lib,
-   attrs,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   mock,
-   repeated-test,
-   setuptools-scm,
-   sphinx,
-   unittestCheckHook,
-+  pythonAtLeast,
- }:
--
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "sigtools";
-   version = "4.0.1";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-S44TWpzU0uoA2mcMCTNy105nK6OruH9MmNjnPepURFw=";
-+  src = fetchFromGitHub {
-+    owner = "epsy";
-+    repo = "sigtools";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-q5Bzc6fgDJCqt0SA/C/mg2fbUFyXLcsRU+tSl8FdZdI=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [ attrs ];
-+  dependencies = [ attrs ];
- 
-   nativeCheckInputs = [
-     mock
-@@ -31,6 +33,12 @@ buildPythonPackage rec {
-     unittestCheckHook
-   ];
- 
-+  unittestFlags = lib.optionals (pythonAtLeast "3.14") [
-+    "-s sigtools/tests"
-+    # python314 only: NameError: name 'o' is not defined
-+    "-k [!RoundTripTests.test_locals]"
-+  ];
-+
-   pythonImportsCheck = [ "sigtools" ];
- 
-   meta = {
-@@ -39,4 +47,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496203`
+Commit: `784c7470c545dbbd8f97f9913593f44b6ca4d5c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
