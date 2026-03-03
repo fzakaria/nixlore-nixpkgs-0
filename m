@@ -1,15 +1,24 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 691 -> 692
-Date: Tue, 03 Mar 2026 15:18:55 +0000
-Message-ID: <496175.c3991753610@nixpkgs.nixlore.dev>
-In-Reply-To: <496175@nixpkgs.nixlore.dev>
-References: <496175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] acgtk: 2.1.0 -> 2.2.0
+Date: Tue, 03 Mar 2026 15:21:39 +0000
+Message-ID: <496242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496175#issuecomment-3991753610
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #490763 ?
+Bot-based backport to `release-25.11`, triggered by a label in #484383.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496242
+base-commit: 1af72b52f2952426f53e08c466fcc57dfb0c0a8e
