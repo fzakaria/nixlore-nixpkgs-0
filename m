@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminusdb: 12.0.2 -> 12.0.4
-Date: Tue, 03 Mar 2026 21:01:50 +0000
-Message-ID: <489365.reopened.1772571710@nixpkgs.nixlore.dev>
+Date: Tue, 03 Mar 2026 21:13:01 +0000
+Message-ID: <489365.c3993571513@nixpkgs.nixlore.dev>
 In-Reply-To: <489365@nixpkgs.nixlore.dev>
 References: <489365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489365
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489365#issuecomment-3993571513
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@marcin-serwin that last attempt seemed to do the trick 😅
