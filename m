@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "LucienDufour" <LucienDufour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failures: many packages src attribute is a 404
-Date: Fri, 27 Feb 2026 11:30:07 +0000
-Message-ID: <471645.c3972422915@nixpkgs.nixlore.dev>
-In-Reply-To: <471645@nixpkgs.nixlore.dev>
-References: <471645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.html2pdf4doc: 0.0.21 -> 0.0.25
+Date: Tue, 03 Mar 2026 12:40:02 +0000
+Message-ID: <471689.closed.1772541602@nixpkgs.nixlore.dev>
+In-Reply-To: <471689@nixpkgs.nixlore.dev>
+References: <471689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471645#issuecomment-3972422915
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471689
+X-GitHub-Login: LucienDufour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently stdenv now doesn't build too because of https://github.com/NixOS/nixpkgs/issues/494264.
+Closed without merging.
