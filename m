@@ -1,30 +1,23 @@
-From: "Hoang Nguyen" <folliekazetani@protonmail.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] httm: increase package priority
-Date: Tue, 03 Mar 2026 04:58:00 +0000
-Message-ID: <496091.patch.0ecb6f6e416c@nixpkgs.nixlore.dev>
-In-Reply-To: <496091@nixpkgs.nixlore.dev>
-References: <496091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanzaboote-{tool,uefi-stub}: init at 1.2.0
+Date: Tue, 03 Mar 2026 05:03:49 +0000
+Message-ID: <496059.rc2876112435@nixpkgs.nixlore.dev>
+In-Reply-To: <496059.rc2875712330@nixpkgs.nixlore.dev>
+References: <496059@nixpkgs.nixlore.dev> <496059.rc2875712330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496091/commits/0ecb6f6e416c73346147c2b7505e340cbd678273
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496059#discussion_r2876112435
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both httm and nicotine-plus packages provide `nicotine` in their bin outputs.
----
- pkgs/by-name/ht/httm/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -341,15 +341,15 @@ rec {
+>    # UEFI
+>    #
+>  
+> -  x86_64-unknown-uefi = {
 
-diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
-index 08c19980878c..a5e61b60bfe2 100644
---- a/pkgs/by-name/ht/httm/package.nix
-+++ b/pkgs/by-name/ht/httm/package.nix
-@@ -42,5 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ wyndon ];
-     mainProgram = "httm";
-+    priority = 4; # higher priority than nicotine-plus package
-   };
- })
+The lib.systems code represents the names without "unknown" so I think it's more consistent and grep-able to follow suit.  
+I don't really mind either way so if you don't find that convincing I can drop the commit.
