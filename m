@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Go08er" <Go08er@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniaudio: 0.11.24 -> 0.11.25
-Date: Tue, 03 Mar 2026 21:01:00 +0000
-Message-ID: <496335.patch.935ef3f5be05@nixpkgs.nixlore.dev>
-In-Reply-To: <496335@nixpkgs.nixlore.dev>
-References: <496335@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_zen: 6.19.5 introduces severe AMD IOMMU boot regression
+Date: Tue, 03 Mar 2026 21:02:00 +0000
+Message-ID: <496329.c3993518676@nixpkgs.nixlore.dev>
+In-Reply-To: <496329@nixpkgs.nixlore.dev>
+References: <496329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496335/commits/935ef3f5be05e770255797ca0dd60f148cda0cea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496329#issuecomment-3993518676
+X-GitHub-Login: Go08er
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miniaudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/miniaudio/package.nix b/pkgs/by-name/mi/miniaudio/package.nix
-index 1b41b4aeba1b..1c958ad68420 100644
---- a/pkgs/by-name/mi/miniaudio/package.nix
-+++ b/pkgs/by-name/mi/miniaudio/package.nix
-@@ -21,13 +21,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miniaudio";
--  version = "0.11.24";
-+  version = "0.11.25";
- 
-   src = fetchFromGitHub {
-     owner = "mackron";
-     repo = "miniaudio";
-     tag = finalAttrs.version;
--    hash = "sha256-2i0VTbf/zcolGcf1vzleFNRiGnisoaN+g+Dy9iCbei8=";
-+    hash = "sha256-2k346Z/ueINPbaY20P2cbBvRfFXXH0ugdv4d7WaYt2w=";
-   };
- 
-   outputs = [
+Can confirm, [d637c631f17ce22ea5b681b9e4ceac719ec09c7e](https://github.com/NixOS/nixpkgs/commit/d637c631f17ce22ea5b681b9e4ceac719ec09c7e) is the last unstable branch that is still safe.
