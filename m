@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-managers: add Hyprland to list of systemd-aware display managers
-Date: Tue, 03 Mar 2026 04:26:17 +0000
-Message-ID: <493701.c3988577789@nixpkgs.nixlore.dev>
-In-Reply-To: <493701@nixpkgs.nixlore.dev>
-References: <493701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopusenc: 0.2.1 -> 0.3
+Date: Tue, 03 Mar 2026 07:55:27 +0000
+Message-ID: <493745.c3989338249@nixpkgs.nixlore.dev>
+In-Reply-To: <493745@nixpkgs.nixlore.dev>
+References: <493745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493701#issuecomment-3988577789
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493745#issuecomment-3989338249
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6502
+To be honest, I don't even remember adding this package to nixpkgs, it was so long ago. I can confirm that it builds, but I don't have merge rights.
