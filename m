@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresql: out-of-cycle minor releases
-Date: Tue, 03 Mar 2026 19:02:36 +0000
-Message-ID: <496297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql_14: 14.21 -> 14.22
+Date: Tue, 03 Mar 2026 19:02:37 +0000
+Message-ID: <496297.patch.8b20770fadf3@nixpkgs.nixlore.dev>
+In-Reply-To: <496297@nixpkgs.nixlore.dev>
+References: <496297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496297/commits/8b20770fadf3792067fde97315cd18f5feba6dab
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,22 @@ Out-of-cycle release to fix regressions in the last set of releases.
 
 Release Notes:
 https://www.postgresql.org/about/news/out-of-cycle-release-scheduled-for-february-26-2026-3241/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496297
-base-commit: 1bc456f48e38391fe1e9597e408784712ab785d6
+ pkgs/servers/sql/postgresql/14.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/14.nix b/pkgs/servers/sql/postgresql/14.nix
+index 283873a2485f..8dd87f358533 100644
+--- a/pkgs/servers/sql/postgresql/14.nix
++++ b/pkgs/servers/sql/postgresql/14.nix
+@@ -1,7 +1,7 @@
+ import ./generic.nix {
+-  version = "14.21";
+-  rev = "refs/tags/REL_14_21";
+-  hash = "sha256-9uG32BVzXOL2yAJmFVkIvEZJrmI5ToL7ojtivWmufL8=";
++  version = "14.22";
++  rev = "refs/tags/REL_14_22";
++  hash = "sha256-0vZEdsrj2WAdXFpZAli5sd0liAfvp9/Os93GjVTy7wk=";
+   muslPatches = {
+     disable-test-collate-icu-utf8 = {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
