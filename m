@@ -1,88 +1,97 @@
-From: "Cal-Nine" <Cal-Nine@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/Syncthing: ignorePatterns breaks if folder id has space in it
-Date: Tue, 03 Mar 2026 01:34:54 +0000
-Message-ID: <496052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] johnny: move icon to spec-compliant location
+Date: Tue, 03 Mar 2026 01:36:56 +0000
+Message-ID: <495979.c3988053979@nixpkgs.nixlore.dev>
+In-Reply-To: <495979@nixpkgs.nixlore.dev>
+References: <495979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496052
-X-GitHub-Login: Cal-Nine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495979#issuecomment-3988053979
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 495979`
+Commit: [`ba00ceb0adcace3308393b357e1e1a836ef42490`](https://github.com/NixOS/nixpkgs/commit/ba00ceb0adcace3308393b357e1e1a836ef42490) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba00ceb0adcace3308393b357e1e1a836ef42490..pull/495979/head))
+Merge: [`aeb8c82478c8bb9d86eeae0a970835ea847fd1d0`](https://github.com/NixOS/nixpkgs/commit/aeb8c82478c8bb9d86eeae0a970835ea847fd1d0)
 
-The use of `services.syncthing.settings.folders.<name>.ignorePatterns` on folders with a space in the name breaks init command. ignorePatterns don't work, and any folders that would appear after that folder in the command are not put into the config at all. Seems like the quotes in the command end after the first word.
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/22604051080
 
-### Steps to reproduce
+---
+### `x86_64-linux`
 
-Something like:
-```
-...
-  services.syncthing.folders."A Folder" = {
-    path = "/A Folder/with or without spaces";
-    ignorePatterns = [  "*patterns with or without spaces" ];
-  };
-...
-```
-Run `$ sudo nixos-rebuild switch` (which hangs on starting systemctl-init.service) then `$ systemctl status syncthing-init` and the current command will be something like:
-```
-├─747121 /nix/store/f15k3dpilmiyv6zgpib289rnjykgr1r4-bash-5.3p9/bin/bash /nix/store/ip1dqwff34m026qnnxhhz7cl5gc10xnb-merge-syncthing-config
-└─747411 /nix/store/jqfr3p49g3lch84y45jfzw9fshlv8jyp-curl-8.17.0-bin/bin/curl -sSLk -H @/run/syncthing-init/headers --retry 1000 --retry-delay 1 --retry-all-errors -d "{\"ignore\": [\"*patterns with or without spaces\"]}" -X POST "127.0.0.1:8384/rest/db/ignores?folder=A" Folder
-```
-Note the incorrect quotes at the end.
+  :x: 1 package failed to build:
 
-Because it hangs on that command, nothing after it is included in the configuration.
-
-### Expected behaviour
-
-Adding an ignorePattern doesn't break anything that would otherwise work.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.73, NixOS, 26.05 (Yarara), 26.05.20260217.0182a36`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/dx2qikyb4dyb6hbdfywbmsyla0z5a1h3-source`
-
-### Notify maintainers
-
-@zorrobert @Jayman2000 @universenox
+- johnny
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+johnny
+<pre> 1354 | QList&lt;Key&gt; QMap&lt;Key, T&gt;::uniqueKeys() const
+      |            ^~~~~~~~~~~~
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_hashtypechecker.o moc_hashtypechecker.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_textlabel.o moc_textlabel.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_johnhandler.o moc_johnhandler.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_johnattack.o moc_johnattack.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_menu.o moc_menu.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_tabwidget.o moc_tabwidget.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_hashsortfilterproxymodel.o moc_hashsortfilterproxymodel.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_passwordfilemodel.o moc_passwordfilemodel.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtGui -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/3drkfkyzxfb9rcpnv1xy0nvdj78qngy8-libglvnd-1.7.0-dev/include -I. -I/nix/store/vf3xwpc27lf6z4vd10dqh3appjdx89hk-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_openotherformatfiledialog.o moc_openotherformatfiledialog.cpp
+g++ -Wl,-O1 -Wl,-rpath,/nix/store/p7271wvnp99nxj445hc2a2zgwf740v0w-qtbase-5.15.18/lib -o johnny main.o mainwindow.o translator.o johnprocess.o hashtypechecker.o textlabel.o johnhandler.o johnattack.o menu.o tabwidget.o johnsession.o hashsortfilterproxymodel.o passwordfilemodel.o openotherformatfiledialog.o qrc_resources.o moc_mainwindow.o moc_johnprocess.o moc_hashtypechecker.o moc_textlabel.o moc_johnhandler.o moc_johnattack.o moc_menu.o moc_tabwidget.o moc_hashsortfilterproxymodel.o moc_passwordfilemodel.o moc_openotherformatfiledialog.o   -L/nix/store/wwckb31fcbwj479g7qwcb3b7cv6416pf-libglvnd-1.7.0/lib /nix/store/p7271wvnp99nxj445hc2a2zgwf740v0w-qtbase-5.15.18/lib/libQt5Widgets.so /nix/store/p7271wvnp99nxj445hc2a2zgwf740v0w-qtbase-5.15.18/lib/libQt5Gui.so /nix/store/p7271wvnp99nxj445hc2a2zgwf740v0w-qtbase-5.15.18/lib/libQt5Core.so -lGL -pthread
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+magick: unable to open image &#x27;/nix/store/2zxinykjk03hyvzlixvw2d3dzs8q91nx-johnny-2.2/share/icons/hicolor/512x512/apps/johnny.png&#x27;: No such file or directory @ error/blob.c/OpenBlob/3596.
+magick: WriteBlob Failed `/nix/store/2zxinykjk03hyvzlixvw2d3dzs8q91nx-johnny-2.2/share/icons/hicolor/512x512/apps/johnny.png&#x27; @ error/png.c/MagickPNGError/1305.</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/496052
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- johnny
+
+---
+
+Error logs: `aarch64-linux`
+
+johnny
+<pre>      |            ^~~~~~~~~~~~
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_johnprocess.o moc_johnprocess.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_hashtypechecker.o moc_hashtypechecker.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_textlabel.o moc_textlabel.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_johnhandler.o moc_johnhandler.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_johnattack.o moc_johnattack.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_menu.o moc_menu.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_tabwidget.o moc_tabwidget.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_hashsortfilterproxymodel.o moc_hashsortfilterproxymodel.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_passwordfilemodel.o moc_passwordfilemodel.cpp
+g++ -c -pipe -O2 -D_REENTRANT -Wall -Wextra -fPIC -DAPP_VERSION=\&quot;2.2\&quot; -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I. -Isrc -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtGui -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/include/QtCore -I. -I/nix/store/hpdbg5n5xyq76zc9hx6kixvmjgvzlkrw-libglvnd-1.7.0-dev/include -I. -I/nix/store/kqi1d81ws6f2z3j7fngwpqnb986c76ah-qtbase-5.15.18-dev/mkspecs/linux-g++ -o moc_openotherformatfiledialog.o moc_openotherformatfiledialog.cpp
+g++ -Wl,-O1 -Wl,-rpath,/nix/store/ldl7i1ldidxkkqdivwi2k9vidi9hsbrl-qtbase-5.15.18/lib -o johnny main.o mainwindow.o translator.o johnprocess.o hashtypechecker.o textlabel.o johnhandler.o johnattack.o menu.o tabwidget.o johnsession.o hashsortfilterproxymodel.o passwordfilemodel.o openotherformatfiledialog.o qrc_resources.o moc_mainwindow.o moc_johnprocess.o moc_hashtypechecker.o moc_textlabel.o moc_johnhandler.o moc_johnattack.o moc_menu.o moc_tabwidget.o moc_hashsortfilterproxymodel.o moc_passwordfilemodel.o moc_openotherformatfiledialog.o   -L/nix/store/c63alr7rhak4lr5x7cbcd89v6wnk7m5l-libglvnd-1.7.0/lib /nix/store/ldl7i1ldidxkkqdivwi2k9vidi9hsbrl-qtbase-5.15.18/lib/libQt5Widgets.so /nix/store/ldl7i1ldidxkkqdivwi2k9vidi9hsbrl-qtbase-5.15.18/lib/libQt5Gui.so /nix/store/ldl7i1ldidxkkqdivwi2k9vidi9hsbrl-qtbase-5.15.18/lib/libQt5Core.so -lGL -pthread
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+magick: unable to open image &#x27;/nix/store/ncsag669zg48i7yiypr2jfzqg2zck4c4-johnny-2.2/share/icons/hicolor/512x512/apps/johnny.png&#x27;: No such file or directory @ error/blob.c/OpenBlob/3596.
+magick: WriteBlob Failed `/nix/store/ncsag669zg48i7yiypr2jfzqg2zck4c4-johnny-2.2/share/icons/hicolor/512x512/apps/johnny.png&#x27; @ error/png.c/MagickPNGError/1305.</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
