@@ -1,60 +1,56 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modrinth-app-unwrapped: 0.10.30 -> 0.12.4
-Date: Tue, 03 Mar 2026 06:19:30 +0000
-Message-ID: <496103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modrinth-app-unwrapped: 0.10.30 -> 0.12.4
+Date: Tue, 03 Mar 2026 06:19:31 +0000
+Message-ID: <496103.patch.96c93b1253b9@nixpkgs.nixlore.dev>
+In-Reply-To: <496103@nixpkgs.nixlore.dev>
+References: <496103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496103/commits/96c93b1253b98caaebbad95fe97b2833310f435c
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/modrinth/code/releases/tag/v0.11.0
-- https://github.com/modrinth/code/releases/tag/v0.11.1
-- https://github.com/modrinth/code/releases/tag/v0.11.2
-- https://github.com/modrinth/code/releases/tag/v0.11.3
-- https://github.com/modrinth/code/releases/tag/v0.11.4
-- https://github.com/modrinth/code/releases/tag/v0.12.0
-- https://github.com/modrinth/code/releases/tag/v0.12.1
-- https://github.com/modrinth/code/releases/tag/v0.12.2
-- https://github.com/modrinth/code/releases/tag/v0.12.3
-- https://github.com/modrinth/code/releases/tag/v0.12.4
-
-Diff: https://github.com/modrinth/code/compare/v0.10.30...v0.12.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496103
-base-commit: 3e595fdcb869ab3c0c52b56b8e3721ca8f7e8664
+ pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+index 8e04d1281217..b07812984535 100644
+--- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
++++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+@@ -31,13 +31,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "modrinth-app-unwrapped";
+-  version = "0.10.30";
++  version = "0.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "modrinth";
+     repo = "code";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qHRdWPpsMWgITx0i24zgm8K+I7LzFDOewOGfvjgbxgg=";
++    hash = "sha256-Cx6GBkncRF8dK8Xa5UELVZYMQ8BuReLxeLvZZpBwkuE=";
+   };
+ 
+   patches = [
+@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '1.0.0-local' '${finalAttrs.version}'
+   '';
+ 
+-  cargoHash = "sha256-hqEBGyMaAz8B11eHMm/r+6ItLnHmvSD9sD1uVNNQfxA=";
++  cargoHash = "sha256-kQD/g90gtWFp7Nb8W4H5wfYA71yTnA/4affXdmhQgyY=";
+   mitmCache = gradle.fetchDeps {
+     inherit (finalAttrs) pname;
+     data = ./deps.json;
+@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_9;
+     fetcherVersion = 3;
+-    hash = "sha256-1ZBIMqG6YPZ8++jG6qzhHEgFx1Y6JR8BBLB3JfuNyNU=";
++    hash = "sha256-pY0Ppp+swKkLP2qg3GYrWRPKkWeyHQZ9i7AfephZf1U=";
+   };
+ 
+   nativeBuildInputs = [
