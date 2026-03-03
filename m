@@ -1,34 +1,46 @@
 From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] n8n: fixes sorting by treating versions as numbers instead of strings
-Date: Tue, 03 Mar 2026 10:47:43 +0000
-Message-ID: <496172.patch.d60277995fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] n8n: 2.9.4 -> 2.10.2
+Date: Tue, 03 Mar 2026 10:47:44 +0000
+Message-ID: <496172.patch.e5884044d5f8@nixpkgs.nixlore.dev>
 In-Reply-To: <496172@nixpkgs.nixlore.dev>
 References: <496172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496172/commits/d60277995fbcf9af470c2b15a954ea08c2aee4df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496172/commits/e5884044d5f8b2102b6887fdbf110e04465cfbd9
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/n8/n8n/update.sh | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/n8/n8n/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/n8/n8n/update.sh b/pkgs/by-name/n8/n8n/update.sh
-index bcf02c247da9..066dae4bc0aa 100755
---- a/pkgs/by-name/n8/n8n/update.sh
-+++ b/pkgs/by-name/n8/n8n/update.sh
-@@ -2,6 +2,9 @@
- #!nix-shell --pure -i bash -p bash curl jq nix-update cacert git
- set -euo pipefail
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 0d32e1eaa21f..f2233ad94e93 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -25,20 +25,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "2.9.4";
++  version = "2.10.2";
  
--new_version="$(curl -s "https://api.github.com/repos/n8n-io/n8n/releases?per_page=30" | \
--  jq --raw-output 'map(select(.prerelease | not) | .tag_name) | sort | last | ltrimstr("n8n@")')"
-+new_version="$(curl -s 'https://api.github.com/repos/n8n-io/n8n/releases?per_page=30' | \
-+  jq -r '
-+    map(select(.prerelease | not) | .tag_name | sub("^n8n@"; ""))
-+    | sort_by(split(".") | map(tonumber)) | last
-+    ')"
- nix-update n8n --version "$new_version"
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     tag = "n8n@${finalAttrs.version}";
+-    hash = "sha256-XXQPZHtY66gOQ+nYH+Q1IjbR+SRZ9g06sgBy2x8gGh4=";
++    hash = "sha256-Mpeksn6Xkk7jc4xJIdFS+9rWy882H85h82/IZ0RlUhI=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-TU7HIShYj20QtdcthP0nQdubYl0bdy+XM3CoX5Rvhzk=";
++    hash = "sha256-fnaQKbJqv1Gkc75wbCgRId4g53os5VKRhb3Jlb2eWRQ=";
+   };
+ 
+   nativeBuildInputs = [
