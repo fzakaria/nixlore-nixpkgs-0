@@ -1,51 +1,55 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] firefly-iii: 6.4.14 -> 6.4.22
-Date: Wed, 04 Mar 2026 12:50:44 +0000
-Message-ID: <496554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefly-iii: 6.4.14 -> 6.4.22
+Date: Wed, 04 Mar 2026 12:50:45 +0000
+Message-ID: <496554.patch.23df66585840@nixpkgs.nixlore.dev>
+In-Reply-To: <496554@nixpkgs.nixlore.dev>
+References: <496554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496554/commits/23df6658584040ed112ce5dde9bb2ce2f3099d1f
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-- https://github.com/NixOS/nixpkgs/pull/491975
-
-Vendor hash of composer deps differs from master due to https://github.com/NixOS/nixpkgs/pull/459254 not being backported
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9487e9d572150a8236105930d7c83d5d0fd33c63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496554
-base-commit: e09fdf7a7174d3f1273e3c727e47b345abe6e4f5
+ pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index 2045674058ef..62c611f41754 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "firefly-iii";
+-  version = "6.4.14";
++  version = "6.4.22";
+ 
+   src = fetchFromGitHub {
+     owner = "firefly-iii";
+     repo = "firefly-iii";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hXqLy0i1q2RRx0yg67zOPZPxEQ2c+VsFp90LFIXOE2w=";
++    hash = "sha256-i20D0/z6GA7pZYrWvRJ8tUlptNI5Cl/e9UY0hKg9SP8=";
+   };
+ 
+   buildInputs = [ php84 ];
+@@ -38,13 +38,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     composerNoScripts = true;
+     composerStrictValidation = true;
+     strictDeps = true;
+-    vendorHash = "sha256-pvPyWvPzMhn4drxK5H2ItZBRkcoIBuhMfFt4NvWS01I=";
++    vendorHash = "sha256-GWiB7x2KJNA4fk7UfWh/EuCn0O6r1gZwZNxLPgL5QZ8=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-kmYxC5+Vi/wCP/mT4n7JtxbzW4nVHOsA4xFpNMn0Li8=";
++    hash = "sha256-pu8dxL0NRB1cyqlQEf2zT2wdVp2fbe+Vp85qMs7f6s0=";
+   };
+ 
+   preInstall = ''
