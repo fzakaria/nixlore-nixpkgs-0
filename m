@@ -1,12 +1,12 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] cups-dymo: use https for sources
-Date: Wed, 04 Mar 2026 13:14:34 +0000
-Message-ID: <496560.patch.23c7d71b5112@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] cups-toshiba-estudio: use https for sources
+Date: Wed, 04 Mar 2026 13:14:35 +0000
+Message-ID: <496560.patch.8f12e7251149@nixpkgs.nixlore.dev>
 In-Reply-To: <496560@nixpkgs.nixlore.dev>
 References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/23c7d71b5112b5934b9f3e273fc7b241d35a0cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/8f12e725114958d4e9792fe8a90fd086e1006c67
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- pkgs/by-name/cu/cups-dymo/package.nix | 2 +-
+ pkgs/by-name/cu/cups-toshiba-estudio/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cu/cups-dymo/package.nix b/pkgs/by-name/cu/cups-dymo/package.nix
-index 19b6cbb00c48..dc6162fd8a75 100644
---- a/pkgs/by-name/cu/cups-dymo/package.nix
-+++ b/pkgs/by-name/cu/cups-dymo/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   dl-name = "dymo-cups-drivers-1.4.0";
+diff --git a/pkgs/by-name/cu/cups-toshiba-estudio/package.nix b/pkgs/by-name/cu/cups-toshiba-estudio/package.nix
+index b506f523e654..8c2f43ab9cea 100644
+--- a/pkgs/by-name/cu/cups-toshiba-estudio/package.nix
++++ b/pkgs/by-name/cu/cups-toshiba-estudio/package.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+   version = "7.89";
  
    src = fetchurl {
--    url = "http://download.dymo.com/dymo/Software/Download%20Drivers/Linux/Download/${dl-name}.tar.gz";
-+    url = "https://download.dymo.com/dymo/Software/Download%20Drivers/Linux/Download/${dl-name}.tar.gz";
-     sha256 = "0wagsrz3q7yrkzb5ws0m5faq68rqnqfap9p98sgk5jl6x7krf1y6";
+-    url = "http://business.toshiba.com/downloads/KB/f1Ulds/15178/TOSHIBA_ColorMFP_CUPS.tar";
++    url = "https://business.toshiba.com/downloads/KB/f1Ulds/15178/TOSHIBA_ColorMFP_CUPS.tar";
+     sha256 = "0qz4r7q55i0adf4fv3aqnfqgi2pz3jb1jixkqm9x6nk4vanyjf4r";
    };
  
