@@ -1,19 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: move icon to spec-compliant location
-Date: Wed, 04 Mar 2026 07:36:30 +0000
-Message-ID: <496425.r3887689586@nixpkgs.nixlore.dev>
-In-Reply-To: <496425@nixpkgs.nixlore.dev>
-References: <496425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: remove transmission_4-gtk from darwin channel blockers
+Date: Wed, 04 Mar 2026 07:40:28 +0000
+Message-ID: <496445.c3995834225@nixpkgs.nixlore.dev>
+In-Reply-To: <496445@nixpkgs.nixlore.dev>
+References: <496445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496425#pullrequestreview-3887689586
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496445#issuecomment-3995834225
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thank you!
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+One confusing part is that the `darwin-tested` job isn't a subset of the `unstable` job.  That bit us here, as the `nixpkgs-unstable` channel did not get blocked by this failure but the backport did block `nixpkgs-unstable-25.11`.
