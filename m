@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustscan: add bodier123 as maintainer
-Date: Tue, 03 Mar 2026 23:52:24 +0000
-Message-ID: <493768.merged.1772581944@nixpkgs.nixlore.dev>
-In-Reply-To: <493768@nixpkgs.nixlore.dev>
-References: <493768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/eintopf: rename service to lauti
+Date: Wed, 04 Mar 2026 00:20:05 +0000
+Message-ID: <493803.merged.1772583605@nixpkgs.nixlore.dev>
+In-Reply-To: <493803@nixpkgs.nixlore.dev>
+References: <493803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493768
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493803
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf4d647f98d6e985ad80aa9a36201fd622cc880b.
+Merged into master as c4b04018026b09e488cc8d6277fec68e7b178a58.
