@@ -1,27 +1,42 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensearch-dashboards: init at 3.8.0
-Date: Wed, 04 Mar 2026 21:38:42 +0000
-Message-ID: <496303.rc2886270298@nixpkgs.nixlore.dev>
-In-Reply-To: <496303.patch.805b3b4e03dd@nixpkgs.nixlore.dev>
-References: <496303@nixpkgs.nixlore.dev> <496303.patch.805b3b4e03dd@nixpkgs.nixlore.dev>
+Subject: Re: minikube: docker driver doesn't work
+Date: Wed, 04 Mar 2026 21:40:37 +0000
+Message-ID: <496177.c4000473599@nixpkgs.nixlore.dev>
+In-Reply-To: <496177@nixpkgs.nixlore.dev>
+References: <496177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496303#discussion_r2886270298
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496177#issuecomment-4000473599
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/opensearch-dashboards.nix b/nixos/modules/services/search/opensearch-dashboards.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +        {
-> +          ExecStartPre = pkgs.writeShellScript "dashboards-exec-pre" ''
-> +            set -euo pipefail
-> +            umask u=r,g=,o=
-> +            ${utils.genJqSecretsReplacementSnippet cfg.settings configPath}
-> +          '';
-> +          ExecStart =
-> +            "${cfg.package}/bin/opensearch-dashboards" + " --config ${configPath}" + " --path.data ${stateDir}";
+I reproduced this in a NixOS VM with rootless Docker. Here's what's happening:
 
-any reason to split the line instead of just `"${cfg.package}/bin/opensearch-dashboards --config ${configPath} --path.data ${stateDir}";`
+**Reproduction:** Built a minimal NixOS VM with `virtualisation.docker.rootless.enable = true` and minikube — the `remount-ro ... operation not permitted` error reproduces consistently. Passing `--container-runtime=containerd` (as recommended by the [minikube rootless docs](https://minikube.sigs.k8s.io/docs/drivers/docker/#Rootless%20Docker)) does **not** fix it.
+
+**Root cause:** This is NixOS-specific. The kernel modules path on NixOS resolves through the Nix store:
+```
+/run/current-system/kernel-modules/lib/modules → /nix/store/...-linux-modules/lib/modules
+```
+
+In rootless Docker, rootlesskit sets up `/nix/store` as an overlay mount inside its user namespace. When minikube [bind-mounts this path](https://github.com/kubernetes/minikube/blob/master/pkg/drivers/kic/oci/oci.go#L114-L176) as `/lib/modules:ro` into the kicbase container, the mount source is on that Nix store overlay. Subsequently, `docker cp` (used to copy SSH keys into the container) calls Docker's `openContainerFS`, which tries to remount the overlay-backed path as read-only (`MS_REMOUNT | MS_RDONLY | MS_BIND`, flags `0x5021`). This remount fails in the rootless user namespace because the kernel doesn't allow changing mount flags of overlay-backed bind mounts without `CAP_SYS_ADMIN` in the init namespace.
+
+I confirmed this by:
+- **With** `-v /run/current-system/kernel-modules/lib/modules:/lib/modules:ro` → `docker cp` fails ❌
+- **Without** that bind mount → `docker cp` succeeds ✅
+
+**Workaround:** Use a non-rootless Docker daemon for minikube:
+```bash
+DOCKER_HOST=unix:///run/docker.sock minikube start --driver=docker
+```
+Or use a different driver entirely (`--driver=kvm2`, `--driver=qemu2`).
+
+**Possible fix directions:**
+- Docker/moby could handle overlay-backed mounts more gracefully in rootless mode during `openContainerFS` (upstream issue in moby/moby)
+- Alternatively, rootlesskit on NixOS could be configured to not use an overlay for `/nix/store`, though this may not be trivial
+
+This is not something that can be easily fixed in nixpkgs packaging alone — it requires changes in either Docker's rootless mount handling or in how rootlesskit manages the Nix store mount.
+
+cc @AtkinsChang @Chili-Man
