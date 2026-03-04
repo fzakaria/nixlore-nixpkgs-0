@@ -1,52 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] affine: 0.26.2 -> 0.26.4
-Date: Wed, 04 Mar 2026 12:26:51 +0000
-Message-ID: <496549.patch.94dd7856ff12@nixpkgs.nixlore.dev>
-In-Reply-To: <496549@nixpkgs.nixlore.dev>
-References: <496549@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zammad_6.5.2_=E2=86=92_7.0.0?=
+Date: Wed, 04 Mar 2026 12:27:36 +0000
+Message-ID: <496550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496549/commits/94dd7856ff125a6599db1c4f40844f8996a3944b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496550
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/af/affine/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-index f56ffb529b71..89e31b89c958 100644
---- a/pkgs/by-name/af/affine/package.nix
-+++ b/pkgs/by-name/af/affine/package.nix
-@@ -46,17 +46,17 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   pname = binName;
- 
--  version = "0.26.2";
-+  version = "0.26.4";
-   src = fetchFromGitHub {
-     owner = "toeverything";
-     repo = "AFFiNE";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qFJezmSNq6Uq6xvCGUITeidrChQiZWI6lw9ZX8PcwXc=";
-+    hash = "sha256-5tOAkKTpdkN1UDztmy4Dt9kpRrWYVLolnXRwHmfXpLo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-3cvq3FV3juzEaKczw/SUHSXHLLEIEJlcv2LUAMxGVVQ=";
-+    hash = "sha256-vZkKFUaNe9iIAkdUfXnnuD2lM6kuzwqj1Dyt5GAgXsM=";
-   };
- 
-   # keep yarnOfflineCache same output style with offlineCache = yarn-berry.fetchYarnBerryDeps { inherit (finalAttrs) src missingHashes; hash = "" };
-@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
-       '';
-     dontInstall = true;
-     outputHashMode = "recursive";
--    outputHash = "sha256-TgrepMMOZkVK2uUEvwllrnFzVsEjgvRb8AtBsDzrHSg=";
-+    outputHash = "sha256-nNPttQJBYJ3eyjR/INoC0MW5e3WcUkDpLdQ0W10+qj0=";
-   };
- 
-   buildInputs = lib.optionals hostPlatform.isDarwin [
+- Unstable (26.05)
+
+### Package name
+
+zammad
+
+### Upstream version
+
+7.0.0
+
+### Nixpkgs version
+
+6.5.2
+
+### Changelog
+
+https://zammad.com/en/product/releases/7-0
+
+### Additional context
+
+This is a security update and fixes a critical SQL Injection vulnerability. Zammad recommends upgrading ASAP.
+
+### Notify maintainers
+
+@Radvendii @NetaliDev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496550
