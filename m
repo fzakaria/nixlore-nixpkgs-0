@@ -1,19 +1,30 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selene: 0.30.0 -> 0.30.1
-Date: Wed, 04 Mar 2026 10:42:44 +0000
-Message-ID: <496452.r3888606154@nixpkgs.nixlore.dev>
-In-Reply-To: <496452@nixpkgs.nixlore.dev>
-References: <496452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: document write permissions
+Date: Wed, 04 Mar 2026 10:43:18 +0000
+Message-ID: <496418.rc2883072561@nixpkgs.nixlore.dev>
+In-Reply-To: <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
+References: <496418@nixpkgs.nixlore.dev> <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496452#pullrequestreview-3888606154
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#discussion_r2883072561
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -65,8 +65,7 @@ jobs:
+>      needs: [prepare]
+>      uses: ./.github/workflows/check.yml
+>      permissions:
+> -      # cherry-picks; formality right now, but unused
+> -      pull-requests: write
+> +      pull-requests: write # cherry-picks; formality right now, but unused
 
-Diff LTGM
+Slightly off-topic/out-of-scope: we could align the wording with the `eval` job's comments:
 
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+```suggestion
+      pull-requests: write # cherry-picks: unused in merge queue but required for check workflow
+```
+
+?
