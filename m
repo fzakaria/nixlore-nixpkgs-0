@@ -1,52 +1,45 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csxcad: fix build with boost 1.89
-Date: Wed, 04 Mar 2026 11:39:33 +0000
-Message-ID: <496542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csxcad: fix build with boost 1.89
+Date: Wed, 04 Mar 2026 11:39:34 +0000
+Message-ID: <496542.patch.005f826684ad@nixpkgs.nixlore.dev>
+In-Reply-To: <496542@nixpkgs.nixlore.dev>
+References: <496542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496542/commits/005f826684ad57a25bfa722d3d72dd0475046c47
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finding `boost_system` fails because the stub compiled library of Boost.System, which has been a header-only library since 1.69, [was removed in 1.89](https://www.boost.org/releases/1.89.0/).
+Finding `boost_system` fails because the stub compiled library of
+Boost.System, which has been a header-only library since 1.69, was
+removed in 1.89 [1].
 
-Hydra: https://hydra.nixos.org/build/323007399/nixlog/1
 Upstream PR: https://github.com/thliebig/CSXCAD/pull/68
-Tracking: https://github.com/NixOS/nixpkgs/issues/485826
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `csxcad`, `appcsxcad`, `qcsxcad`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://www.boost.org/releases/1.89.0/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496542
-base-commit: 235bc24c3be381896f02ee1e3b23b5d8fbfbd286
+ pkgs/by-name/cs/csxcad/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/cs/csxcad/package.nix b/pkgs/by-name/cs/csxcad/package.nix
+index 7ee94a9253da..73049736ce80 100644
+--- a/pkgs/by-name/cs/csxcad/package.nix
++++ b/pkgs/by-name/cs/csxcad/package.nix
+@@ -33,6 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/thliebig/CSXCAD/commit/b8ea64e11320910109a49b6da5352e1a1a18a736.patch";
+       hash = "sha256-mpQmpvrEDjOKgEAZ5laIIepG+PWqSr637tOY7FQst2s=";
+     })
++    # Finding `boost_system` fails because the stub compiled library of
++    # Boost.System, which has been a header-only library since 1.69, was
++    # removed in 1.89.
++    # Upstream PR: https://github.com/thliebig/CSXCAD/pull/68
++    (fetchpatch {
++      name = "boost-1.89.patch";
++      url = "https://github.com/thliebig/CSXCAD/commit/3ec8a3390eced48d919b5261fdaa140197fe40c4.patch";
++      hash = "sha256-3T5m0GbDY8k1EcHWQWWXMA0S1RREpJykfgZRcPcgljQ=";
++    })
+   ];
+ 
+   buildInputs = [
