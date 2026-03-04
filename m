@@ -1,17 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logstalgia: fix build with boost 1.89
-Date: Wed, 04 Mar 2026 12:56:25 +0000
-Message-ID: <494897.c3997386093@nixpkgs.nixlore.dev>
-In-Reply-To: <494897@nixpkgs.nixlore.dev>
-References: <494897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/cli: add toCommandLineString and toCommandLineStringGNU functions
+Date: Wed, 04 Mar 2026 13:23:32 +0000
+Message-ID: <494876.c3997527891@nixpkgs.nixlore.dev>
+In-Reply-To: <494876@nixpkgs.nixlore.dev>
+References: <494876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494897#issuecomment-3997386093
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494876#issuecomment-3997527891
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's now a fresh upstream release that contains this fix, fwiw!
+We do not need `toString` wrappers, especially not when you'd implicitly toString them anyway when interpolating.
 
-Could you please open an update request issue and ping me there? I'm busier than usual this week, but if no one else picks it up first, I should be able to start a PR later.
+Shell escape wrappers I can kind of see because those are the ones we need in 90% of cases. It's the non-escaped variants that aren't used very much and could be considered superflous but it makes sense from a technological PoV to have the raw format accessible.
