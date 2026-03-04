@@ -1,17 +1,17 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sc: 2024-08-15 -> 7.16_1.1.4, add meta.platforms
-Date: Wed, 04 Mar 2026 17:45:37 +0000
-Message-ID: <492925.r3890989778@nixpkgs.nixlore.dev>
-In-Reply-To: <492925@nixpkgs.nixlore.dev>
-References: <492925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cinny-unwrapped: 4.10.3 -> 4.10.5, cinny-desktop: 4.10.2 -> 4.10.5
+Date: Wed, 04 Mar 2026 17:52:58 +0000
+Message-ID: <492738.c3999171751@nixpkgs.nixlore.dev>
+In-Reply-To: <492738@nixpkgs.nixlore.dev>
+References: <492738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492925#pullrequestreview-3890989778
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492738#issuecomment-3999171751
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> * Prevent r-ryantm from generating updates as `cinny-unwrapped` and `cinny-desktop` need to be updated together.
 
-Reviewed-by: claes <claes@users.noreply.github.com>
+Why not just have the update script update them concurrently?
