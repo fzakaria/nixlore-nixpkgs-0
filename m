@@ -1,21 +1,17 @@
-From: "Scandiravian" <Scandiravian@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] mdbook-linkcheck2: init at 0.12.0
-Date: Wed, 04 Mar 2026 09:23:48 +0000
-Message-ID: <491741.c3996285936@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 09:39:12 +0000
+Message-ID: <491741.c3996364026@nixpkgs.nixlore.dev>
 In-Reply-To: <491741@nixpkgs.nixlore.dev>
 References: <491741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491741#issuecomment-3996285936
-X-GitHub-Login: Scandiravian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491741#issuecomment-3996364026
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We also must replace all usages of mdbook-linkcheck or otherwise eval fails.
+It looks like there a just 2.5 consumers? And if the claim that the classic linkcheck is broken for mdbook >= 0.5 is correct, those consumers would be broken as well, no?
 
-Exactly 
-
-I'd honestly prefer not dropping mdbook-linkcheck in this PR as I think it'll block getting the alternative merged, which will allow users to fix their builds. Replacing mdbook-linkcheck in the codebase seems like its own effort
-
-@phaer would that work for you?
+I'd prefer not having both a broken variant and a straight up fork in tree if it's easy to avoid. And to me it looks like it was rather easy to avoid.
