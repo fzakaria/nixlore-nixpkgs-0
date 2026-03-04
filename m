@@ -1,27 +1,17 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-11-28 -> 0-unstable-2026-03-03
-Date: Wed, 04 Mar 2026 14:17:03 +0000
-Message-ID: <494785.rc2884047046@nixpkgs.nixlore.dev>
-In-Reply-To: <494785.rc2881307792@nixpkgs.nixlore.dev>
-References: <494785@nixpkgs.nixlore.dev> <494785.rc2881307792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.41.90 -> 0.43.110
+Date: Wed, 04 Mar 2026 14:55:35 +0000
+Message-ID: <495030.r3889952247@nixpkgs.nixlore.dev>
+In-Reply-To: <495030@nixpkgs.nixlore.dev>
+References: <495030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494785#discussion_r2884047046
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495030#pullrequestreview-3889952247
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-> @@ -2,48 +2,66 @@
-> [...]
-> +      GIT_HASH = finalAttrs.src.rev;
->      })
-> -    ./0002-fix-network-call.patch
->    ];
->  
->    pnpmDeps = fetchPnpmDeps {
->      inherit (finalAttrs) pname version src;
-> -    pnpm = pnpm_9;
+Approved.
 
-updated to pnpm_10, thanks
+Reviewed-by: hauskens <hauskens@users.noreply.github.com>
