@@ -1,17 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] home-assistant: 2026.2.3 -> 2026.3.1
-Date: Wed, 04 Mar 2026 15:38:04 +0000
-Message-ID: <496442.r3890212625@nixpkgs.nixlore.dev>
-In-Reply-To: <496442@nixpkgs.nixlore.dev>
-References: <496442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
+Date: Wed, 04 Mar 2026 15:50:18 +0000
+Message-ID: <496253.rc2884574398@nixpkgs.nixlore.dev>
+In-Reply-To: <496253.rc2884388552@nixpkgs.nixlore.dev>
+References: <496253@nixpkgs.nixlore.dev> <496253.rc2884388552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442#pullrequestreview-3890212625
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#discussion_r2884574398
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2716 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -1,12 +1,10 @@
+> [...]
+> -  gitMinimal,
+> -  installShellFiles,
+> -  versionCheckHook,
+> +  stdenv,
+>    runCommand,
+> +  makeWrapper,
+> +  helix-unwrapped,
+> +  grammers ? [ ],
+
+Also I think I would prefer `null` as default, using `[]` as "all the grammars" and `[ a b c ]` for only grammars for `a`, `b` and `c` is counterintuitive IMO.
