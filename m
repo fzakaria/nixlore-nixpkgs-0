@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 2.1.0 -> 3.0.0
-Date: Wed, 04 Mar 2026 07:49:17 +0000
-Message-ID: <493891.c3995866130@nixpkgs.nixlore.dev>
-In-Reply-To: <493891@nixpkgs.nixlore.dev>
-References: <493891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: init at 0.11.0
+Date: Wed, 04 Mar 2026 08:06:54 +0000
+Message-ID: <493842.r3887805517@nixpkgs.nixlore.dev>
+In-Reply-To: <493842@nixpkgs.nixlore.dev>
+References: <493842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493891#issuecomment-3995866130
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493842#pullrequestreview-3887805517
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there have been new releases, could you please update this PR to the latest version [v3.0.3](https://github.com/afadil/wealthfolio/releases/tag/v3.0.3)?
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
