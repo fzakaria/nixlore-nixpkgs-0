@@ -1,12 +1,12 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] cryptoverif: use https for sources
-Date: Wed, 04 Mar 2026 13:14:33 +0000
-Message-ID: <496560.patch.7f9916ce5f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] cups-dymo: use https for sources
+Date: Wed, 04 Mar 2026 13:14:34 +0000
+Message-ID: <496560.patch.23c7d71b5112@nixpkgs.nixlore.dev>
 In-Reply-To: <496560@nixpkgs.nixlore.dev>
 References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/7f9916ce5f53525a7ff31a66bd295e8a45f5121b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/23c7d71b5112b5934b9f3e273fc7b241d35a0cb0
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- pkgs/by-name/cr/cryptoverif/package.nix | 2 +-
+ pkgs/by-name/cu/cups-dymo/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cr/cryptoverif/package.nix b/pkgs/by-name/cr/cryptoverif/package.nix
-index 7d86585df43d..538e8e2c3e0a 100644
---- a/pkgs/by-name/cr/cryptoverif/package.nix
-+++ b/pkgs/by-name/cr/cryptoverif/package.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "2.12";
+diff --git a/pkgs/by-name/cu/cups-dymo/package.nix b/pkgs/by-name/cu/cups-dymo/package.nix
+index 19b6cbb00c48..dc6162fd8a75 100644
+--- a/pkgs/by-name/cu/cups-dymo/package.nix
++++ b/pkgs/by-name/cu/cups-dymo/package.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   dl-name = "dymo-cups-drivers-1.4.0";
  
    src = fetchurl {
--    url = "http://prosecco.gforge.inria.fr/personal/bblanche/cryptoverif/cryptoverif${finalAttrs.version}.tar.gz";
-+    url = "https://prosecco.gforge.inria.fr/personal/bblanche/cryptoverif/cryptoverif${finalAttrs.version}.tar.gz";
-     hash = "sha256-d3MIYb57+95bB493hdtHiGnTOronYaQo1Qqq1TcJh1c=";
+-    url = "http://download.dymo.com/dymo/Software/Download%20Drivers/Linux/Download/${dl-name}.tar.gz";
++    url = "https://download.dymo.com/dymo/Software/Download%20Drivers/Linux/Download/${dl-name}.tar.gz";
+     sha256 = "0wagsrz3q7yrkzb5ws0m5faq68rqnqfap9p98sgk5jl6x7krf1y6";
    };
  
