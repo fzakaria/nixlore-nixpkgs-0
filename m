@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gavink97" <gavink97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normcap: move icon to spec-compliant location
-Date: Wed, 04 Mar 2026 10:55:44 +0000
-Message-ID: <496388.merged.1772621744@nixpkgs.nixlore.dev>
-In-Reply-To: <496388@nixpkgs.nixlore.dev>
-References: <496388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cooper: use installFonts
+Date: Wed, 04 Mar 2026 10:56:18 +0000
+Message-ID: <496406.r3888678794@nixpkgs.nixlore.dev>
+In-Reply-To: <496406@nixpkgs.nixlore.dev>
+References: <496406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496388
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496406#pullrequestreview-3888678794
+X-GitHub-Login: gavink97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1c4095af9c9988e948c14a5b975f3906fe2f836.
+Approved.
+
+👍🏽
+
+Reviewed-by: gavink97 <gavink97@users.noreply.github.com>
