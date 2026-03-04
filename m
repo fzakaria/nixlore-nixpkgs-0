@@ -1,25 +1,27 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helix-unwrapped: init at 25.07.1
-Date: Wed, 04 Mar 2026 09:41:12 +0000
-Message-ID: <496253.c3996374198@nixpkgs.nixlore.dev>
-In-Reply-To: <496253@nixpkgs.nixlore.dev>
-References: <496253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: init at 1.0.0
+Date: Wed, 04 Mar 2026 09:41:35 +0000
+Message-ID: <496513.c3996376411@nixpkgs.nixlore.dev>
+In-Reply-To: <496513@nixpkgs.nixlore.dev>
+References: <496513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496253#issuecomment-3996374198
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496513#issuecomment-3996376411
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem with this approach is that overriding the grammars would trigger a full rebuild of Helix.
+## `nixpkgs-review` result
 
-Ok this makes sense, even if it would be a problem only for `helix` variants overridden in a custom way, if we add `helix` (all the grammars) and `helix-unwrapped` (no grammars) to `pkgs/by-name` they will both be built (two times, so there is a potential waste, you are right) but then they will be both available from the cache.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> For now, this is just a first step, so it look duplicated compared to the current Helix packaging.
+Command: `nixpkgs-review pr 496513`
+Commit: `643ec44ee8d16da813937b61b43f30de26a5a149`
 
-What if we directly implement this instead? Temporary solutions have the tendency to become definitive, normally I don't like arresting the momentum but here it's not a lot a extra work.
+---
+### `x86_64-linux`
 
-If you want to work on it I would be glad to test and review it as quick as possible, otherwise, if you prefer I can do it myself and you can review it.
+  :white_check_mark: 1 package built:
 
-However I approve the general implementation in this PR and in your comment above, I would do just a few changes.
+- nerva
