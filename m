@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linux-doc: fix build for linux >= 6.19
-Date: Wed, 04 Mar 2026 16:19:29 +0000
-Message-ID: <496603.c3998598918@nixpkgs.nixlore.dev>
-In-Reply-To: <496603@nixpkgs.nixlore.dev>
-References: <496603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.12.0 -> 4.13.0
+Date: Wed, 04 Mar 2026 16:23:58 +0000
+Message-ID: <496580.r3890511889@nixpkgs.nixlore.dev>
+In-Reply-To: <496580@nixpkgs.nixlore.dev>
+References: <496580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496603#issuecomment-3998598918
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496580#pullrequestreview-3890511889
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-25.11 suffers from the same issue:
-https://hydra.nixos.org/build/323077101
+Approved.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
