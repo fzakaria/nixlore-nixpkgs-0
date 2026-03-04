@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmlight: 0.2.14 -> 0.2.16
-Date: Wed, 04 Mar 2026 02:17:31 +0000
-Message-ID: <496415.merged.1772590651@nixpkgs.nixlore.dev>
-In-Reply-To: <496415@nixpkgs.nixlore.dev>
-References: <496415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy-cli: init at version 1.68.0
+Date: Wed, 04 Mar 2026 02:17:43 +0000
+Message-ID: <496404.rc2881436947@nixpkgs.nixlore.dev>
+In-Reply-To: <496404.rc2881428647@nixpkgs.nixlore.dev>
+References: <496404@nixpkgs.nixlore.dev> <496404.rc2881428647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496415
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404#discussion_r2881436947
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 103711a1603549368ef14af7dfaa0c3aff109864.
+> diff --git a/pkgs/by-name/sm/smithy-cli/package.nix b/pkgs/by-name/sm/smithy-cli/package.nix
+
+I'm actually not sure if we even need `"-Dorg.gradle.java.home=${jdk17}"`.
