@@ -1,27 +1,32 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minimal-bootstrap: Minor improvements
-Date: Wed, 04 Mar 2026 22:48:57 +0000
-Message-ID: <496543.rc2886547536@nixpkgs.nixlore.dev>
-In-Reply-To: <496543.rc2884974602@nixpkgs.nixlore.dev>
-References: <496543@nixpkgs.nixlore.dev> <496543.rc2884974602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.10.30 -> 0.12.4
+Date: Wed, 04 Mar 2026 22:52:18 +0000
+Message-ID: <496103.r3892504515@nixpkgs.nixlore.dev>
+In-Reply-To: <496103@nixpkgs.nixlore.dev>
+References: <496103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496543#discussion_r2886547536
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496103#pullrequestreview-3892504515
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
-> @@ -105,10 +100,9 @@ bash.runCommand "${pname}-${version}"
-> [...]
->  
-> -    # binutils 2.42 has a broken check for TLS storage class, which results
-> -    # in the TLS macro begin undefined.
-> -    # Let's help it along. We won't need TLS anyway.
-> -    export ac_cv_tls=" "
-> +    # elf.c with mmap() seems unstable for some reason,
-> +    # thankfully only when compiled with tinycc.
-> +    export ac_cv_func_mmap_fixed_mapped=no
+Approved.
 
-https://lists.nongnu.org/archive/html/tinycc-devel/2026-03/msg00000.html
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496103`
+Commit: `0f42ad248dd942395b604cd660971bac6d1248c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
+
+Reviewed-by: encode42 <encode42@users.noreply.github.com>
