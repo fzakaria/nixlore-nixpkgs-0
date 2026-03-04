@@ -1,56 +1,60 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Bulk replace `http://` with `https://`
-Date: Wed, 04 Mar 2026 13:14:19 +0000
-Message-ID: <496560@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] celt: use https for sources
+Date: Wed, 04 Mar 2026 13:14:20 +0000
+Message-ID: <496560.patch.97af7a051b08@nixpkgs.nixlore.dev>
+In-Reply-To: <496560@nixpkgs.nixlore.dev>
+References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/97af7a051b08bd96ee41ba85f8b8ce61266cf893
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a branch I generated with custom tooling to discover the bulk of opportunities to replace `http://` sources with `https://`. Each commit has been verified to produce the same `src` as the original. For more information on the scripting involved, see https://discourse.nixos.org/t/http-links-in-nixpkgs/75799
-
-Summary of verification done so far:
-- `nix build .#package.src --rebuild` (original method)
-- Yank hashes and verify a hash mismatch is found
-- `curl $(nix eval .#package.src.url)` (using curl options from fetchurl)
-- `nix build --option store ./rebuild-store --option substitute false` of closure of all changed packages
-
-Hash yanking and curl each found false positives. The mass closure rebuild succeeded with no issues aside from the patches in the linked PR. The curl one is probably the most trustworthy verification method.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496560
-base-commit: f2471f580aa6f7a8f8da1a315c31aef4645ee6d9
+ pkgs/development/libraries/celt/0.5.1.nix   | 2 +-
+ pkgs/development/libraries/celt/0.7.nix     | 2 +-
+ pkgs/development/libraries/celt/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/celt/0.5.1.nix b/pkgs/development/libraries/celt/0.5.1.nix
+index ce69981e82e6..b812f1e7067b 100644
+--- a/pkgs/development/libraries/celt/0.5.1.nix
++++ b/pkgs/development/libraries/celt/0.5.1.nix
+@@ -6,7 +6,7 @@ callPackage ./generic.nix (
+     version = "0.5.1.3";
+ 
+     src = fetchurl {
+-      url = "http://downloads.xiph.org/releases/celt/celt-${version}.tar.gz";
++      url = "https://downloads.xiph.org/releases/celt/celt-${version}.tar.gz";
+       sha256 = "0bkam9z5vnrxpbxkkh9kw6yzjka9di56h11iijikdd1f71l5nbpw";
+     };
+ 
+diff --git a/pkgs/development/libraries/celt/0.7.nix b/pkgs/development/libraries/celt/0.7.nix
+index 5b17c0b0618e..13a7393645f3 100644
+--- a/pkgs/development/libraries/celt/0.7.nix
++++ b/pkgs/development/libraries/celt/0.7.nix
+@@ -6,7 +6,7 @@ callPackage ./generic.nix (
+     version = "0.7.1";
+ 
+     src = fetchurl {
+-      url = "http://downloads.xiph.org/releases/celt/celt-${version}.tar.gz";
++      url = "https://downloads.xiph.org/releases/celt/celt-${version}.tar.gz";
+       sha256 = "0rihjgzrqcprsv8a1pmiglwik7xqbs2yw3fwd6gb28chnpgy5w4k";
+     };
+   }
+diff --git a/pkgs/development/libraries/celt/default.nix b/pkgs/development/libraries/celt/default.nix
+index 66bafff16584..06b720ef65c8 100644
+--- a/pkgs/development/libraries/celt/default.nix
++++ b/pkgs/development/libraries/celt/default.nix
+@@ -6,7 +6,7 @@ callPackage ./generic.nix (
+     version = "0.11.3";
+ 
+     src = fetchurl {
+-      url = "http://downloads.xiph.org/releases/celt/celt-${version}.tar.gz";
++      url = "https://downloads.xiph.org/releases/celt/celt-${version}.tar.gz";
+       sha256 = "0dh893wqbh0q4a0x1xyqryykmnhpv7mkblpch019s04a99fq2r3y";
+     };
+   }
