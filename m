@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2025.0.0 -> 2025.1.0
-Date: Wed, 04 Mar 2026 19:39:36 +0000
-Message-ID: <496645.c3999817120@nixpkgs.nixlore.dev>
-In-Reply-To: <496645@nixpkgs.nixlore.dev>
-References: <496645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyportainer: 1.0.29 -> 1.0.31
+Date: Wed, 04 Mar 2026 19:40:12 +0000
+Message-ID: <496649.c3999820142@nixpkgs.nixlore.dev>
+In-Reply-To: <496649@nixpkgs.nixlore.dev>
+References: <496649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496645#issuecomment-3999817120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496649#issuecomment-3999820142
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 496645`
-Commit: `d8240e40eee1eb72ec65d8fa0f432ad36f33a7d3`
+Command: `nixpkgs-review pr 496649`
+Commit: `0b4684bcb9a03eea7bf0d1fcbd0781ee766e1f7a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.pylitterbot
-- python313Packages.pylitterbot.dist
-- tests.home-assistant-component-tests.litterrobot
+- python313Packages.pyportainer
+- python313Packages.pyportainer.dist
+- python314Packages.pyportainer
+- python314Packages.pyportainer.dist
+- tests.home-assistant-component-tests.portainer
