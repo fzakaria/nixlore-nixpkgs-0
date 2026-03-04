@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.74 -> 0.16.75
-Date: Wed, 04 Mar 2026 18:44:54 +0000
-Message-ID: <496627.c3999453424@nixpkgs.nixlore.dev>
-In-Reply-To: <496627@nixpkgs.nixlore.dev>
-References: <496627@nixpkgs.nixlore.dev>
+Subject: hyprland: split withSystemd into withSystemd & withUWSM
+Date: Wed, 04 Mar 2026 18:45:52 +0000
+Message-ID: <496640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496627#issuecomment-3999453424
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496640
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nwjsmith wants to merge this PR.
+## Problem
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nwjsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nwjsmith is a maintainer of all touched packages.
+Currently the hyprland package doesn't offer a way to specifically turn off the uwsm session.
+When uwsm isn't enabled on the system, this causes a session, that doesn't work, to be present in the session list (and in the case of #355912, selected as default).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## Proposal
+
+Split `withSystemd` into `withSystemd` and `withUWSM`.
+The NixOS module should also be updated accordingly.
+
+cc @khaneliman @johnrtitor @NotAShelf @donovanglover @fufexan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/496640
