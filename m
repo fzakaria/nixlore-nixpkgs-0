@@ -1,18 +1,15 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineflash: move icon to spec-compliant location
-Date: Wed, 04 Mar 2026 08:25:22 +0000
-Message-ID: <496462.r3887868417@nixpkgs.nixlore.dev>
-In-Reply-To: <496462@nixpkgs.nixlore.dev>
-References: <496462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asdf-vm: 0.18.0 -> 0.18.1
+Date: Wed, 04 Mar 2026 08:26:00 +0000
+Message-ID: <496491.merged.1772612760@nixpkgs.nixlore.dev>
+In-Reply-To: <496491@nixpkgs.nixlore.dev>
+References: <496491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496462#pullrequestreview-3887868417
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Build is failing in `postInstall`
-Unbalanced quote and imagemagick requires the destination to be a file
+Merged into master as b13899afbaaf6f8d4550e9edb69fe91748a5e684.
