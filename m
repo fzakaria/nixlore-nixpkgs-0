@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/40] Merge master into staging-nixos
+Subject: [PATCH 0/7] [Backport release-25.11] kernel updates for 2026-03-04
 Date: Wed, 04 Mar 2026 15:06:56 +0000
-Message-ID: <496583.patch.20af6fbade15@nixpkgs.nixlore.dev>
-In-Reply-To: <496583@nixpkgs.nixlore.dev>
-References: <496583@nixpkgs.nixlore.dev>
+Message-ID: <496584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496583/commits/20af6fbade155013e642eae2bc95565e1640d3cd
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 20af6fbade155013e642eae2bc95565e1640d3cd is a merge and has no patch of its own.]
+Bot-based backport to `release-25.11`, triggered by a label in #496567.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/496584
+base-commit: e09fdf7a7174d3f1273e3c727e47b345abe6e4f5
