@@ -1,42 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/89] python3Packages.uiprotect: 10.2.1 -> 10.2.2
-Date: Wed, 04 Mar 2026 22:29:17 +0000
-Message-ID: <496714.patch.7f98207ee54b@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/89] rumdl: 0.1.28 -> 0.1.39
+Date: Wed, 04 Mar 2026 22:29:18 +0000
+Message-ID: <496714.patch.135518a91de2@nixpkgs.nixlore.dev>
 In-Reply-To: <496714@nixpkgs.nixlore.dev>
 References: <496714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/7f98207ee54bae740d159e3b6c7734db271c8343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496714/commits/135518a91de297fcee2b8f8bc7f4ff4c5b91d3e7
 X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uilibs/uiprotect/compare/v10.2.1...v10.2.2
-
-Changelog: https://github.com/uilibs/uiprotect/blob/v10.2.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index 20f93da2d10f..2b44a01a3c73 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -38,14 +38,14 @@
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index f9aea3ccffbf..a316e7eb7f5d 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -11,16 +11,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "uiprotect";
--  version = "10.2.1";
-+  version = "10.2.2";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.1.28";
++  version = "0.1.39";
  
    src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
+     owner = "rvben";
+     repo = "rumdl";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4zgE5XbjCZzu+Ug66cgKy/Zqy1oyTDIVsPpyDrcra24=";
-+    hash = "sha256-C0daz9PY7UI/jUo1zZvvT7qN6YRp+VXiNl+Rm5H7uac=";
+-    hash = "sha256-cf55SEIeN8aGHfz9mcsqaW+uh9KXId+17v4X4t2KHgU=";
++    hash = "sha256-yhwBmzAuBVbZP8cYJvnqgFyicggxLwSPYw/e9q03akA=";
    };
  
-   build-system = [ poetry-core ];
+-  cargoHash = "sha256-IE7FDdSIIvYKhXBp6+EaNX3Y8tewU06ufiPUaOU/oIs=";
++  cargoHash = "sha256-rkb5QMnELa3XQXvt8BxrseyDVg+qoETZtTbbfGkPyME=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
