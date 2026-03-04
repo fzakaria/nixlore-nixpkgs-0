@@ -1,19 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop milibopp
-Date: Wed, 04 Mar 2026 01:14:22 +0000
-Message-ID: <496267.c3994614018@nixpkgs.nixlore.dev>
-In-Reply-To: <496267@nixpkgs.nixlore.dev>
-References: <496267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searchix: init at 0.4.4
+Date: Wed, 04 Mar 2026 01:14:43 +0000
+Message-ID: <496233.c3994615165@nixpkgs.nixlore.dev>
+In-Reply-To: <496233@nixpkgs.nixlore.dev>
+References: <496233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496267#issuecomment-3994614018
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496233#issuecomment-3994615165
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One responsibility of maintainership is reviewing PRs touching your package. (I suspect what happened for some of these PRs is that people saw you didn't review older PRs, and assumed you wouldn't review the new ones, and therefore didn't wait for you.)
+## `nixpkgs-review` result
 
-If you are interested in continued maintainership, and can commit to generally reviewing within a week when requested, we'd be happy to close this PR.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Unmaintained packages are not currently removed because they are unmaintained, and often they get updated by passers-by or the robot. (There was an accepted RFC to change this, but it has not yet been implemented.) But having maintainers makes everything easier and better, so if you'd like to make that commitment and stick around, we'd be happy to keep you :).
+Command: `nixpkgs-review pr 496233`
+Commit: [`09117f4589ae20d427040f15f4dc96cb6c51d9ea`](https://github.com/NixOS/nixpkgs/commit/09117f4589ae20d427040f15f4dc96cb6c51d9ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09117f4589ae20d427040f15f4dc96cb6c51d9ea..pull/496233/head))
+Merge: [`98c51ca3d9601b661042950b0256153339d16aa8`](https://github.com/NixOS/nixpkgs/commit/98c51ca3d9601b661042950b0256153339d16aa8)
+
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/22650117245
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- searchix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- searchix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- searchix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- searchix
