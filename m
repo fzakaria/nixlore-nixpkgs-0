@@ -1,23 +1,30 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nootka: Add updateScript and other clean ups
-Date: Wed, 04 Mar 2026 19:04:26 +0000
-Message-ID: <486624.rc2885542582@nixpkgs.nixlore.dev>
-In-Reply-To: <486624.rc2885174979@nixpkgs.nixlore.dev>
-References: <486624@nixpkgs.nixlore.dev> <486624.rc2885174979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.19.4 -> 0.20.4
+Date: Wed, 04 Mar 2026 20:09:27 +0000
+Message-ID: <487040.c3999985306@nixpkgs.nixlore.dev>
+In-Reply-To: <487040@nixpkgs.nixlore.dev>
+References: <487040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486624#discussion_r2885542582
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487040#issuecomment-3999985306
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nootka/package.nix b/pkgs/by-name/no/nootka/package.nix
-> @@ -47,16 +50,18 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    postPatch = ''
->      substituteInPlace CMakeLists.txt \
-> -      --replace-fail "cmake_minimum_required(VERSION 3.1.0)" "cmake_minimum_required(VERSION 3.10)"
-> +      --replace-fail "cmake_minimum_required(VERSION 3.1.0)" "cmake_minimum_required(VERSION 3.16.0)" # from https://github.com/SeeLook/nootka/commit/0789ac41de64f5cb4392623217ecc3a8d7acf936
+## `nixpkgs-review` result
 
-Oh I think I remember now, upstream has 3.1.0 in the latest tagged release, but they have updated to 3.16.0 in a commit since then and I figured better to be on something somewhat tested vs w/e was good when it was bumped here in nixpkgs. Not really necessary though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487040`
+Commit: `4f34aef7813fc253683ba5f6b16708bdec1e7d78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- python314Packages.marimo
+- python314Packages.marimo.dist
