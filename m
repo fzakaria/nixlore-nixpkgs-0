@@ -1,17 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inline-snapshot: 0.31.1 -> 0.32.4
-Date: Wed, 04 Mar 2026 01:42:14 +0000
-Message-ID: <496429.r3886261329@nixpkgs.nixlore.dev>
-In-Reply-To: <496429@nixpkgs.nixlore.dev>
-References: <496429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffado,ffado-mixer: migrate to by-name
+Date: Wed, 04 Mar 2026 01:44:07 +0000
+Message-ID: <496431.c3994706279@nixpkgs.nixlore.dev>
+In-Reply-To: <496431@nixpkgs.nixlore.dev>
+References: <496431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496429#pullrequestreview-3886261329
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496431#issuecomment-3994706279
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2477 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496431`
+Commit: `b7910c114700deeda0b2a3438bc4f056d03f0d0a`
