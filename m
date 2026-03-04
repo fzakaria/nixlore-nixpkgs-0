@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calendar-cli: 1.0.1 -> 1.0.2
-Date: Wed, 04 Mar 2026 00:45:49 +0000
-Message-ID: <496409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calendar-cli: 1.0.1 -> 1.0.2
+Date: Wed, 04 Mar 2026 00:45:50 +0000
+Message-ID: <496409.patch.dd650536efe7@nixpkgs.nixlore.dev>
+In-Reply-To: <496409@nixpkgs.nixlore.dev>
+References: <496409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496409/commits/dd650536efe701ec2811a743d4bb8b425129efae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,44 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tobixen/calendar-cli/compare/v1.0.1...v0.15.0
 
 Changelog: https://github.com/tobixen/calendar-cli/releases/tag/v0.15.0
-
-closes https://github.com/NixOS/nixpkgs/pull/495668
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/496409
-base-commit: 3e8ec8c8e6969bb1651c49bc91758781263dc036
+ pkgs/by-name/ca/calendar-cli/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/calendar-cli/package.nix b/pkgs/by-name/ca/calendar-cli/package.nix
+index 310aa702f60c..1f40239015e3 100644
+--- a/pkgs/by-name/ca/calendar-cli/package.nix
++++ b/pkgs/by-name/ca/calendar-cli/package.nix
+@@ -11,17 +11,21 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "calendar-cli";
+-  version = "1.0.1";
++  version = "1.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tobixen";
+     repo = "calendar-cli";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-w35ySLnfxXZR/a7BrPLYqXs2kqkuYhh5PcgNxJqjDtE=";
++    # https://github.com/tobixen/calendar-cli/pull/113#issuecomment-3977892432
++    tag = "v0.15.0";
++    hash = "sha256-P6ClvX6C5VargAvudgSvBwObIUouTRg7SQ62KxhcKiE=";
+   };
+ 
+   postPatch = ''
++    substituteInPlace calendar_cli/metadata.py \
++      --replace-fail '"version": "1.0.1"' '"version": "${finalAttrs.version}"'
++
+     patchShebangs tests
+     substituteInPlace tests/test_calendar-cli.sh \
+       --replace-fail "../bin/calendar-cli.py" "$out/bin/calendar-cli" \
+@@ -66,6 +70,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   };
+ 
+   meta = {
++    changelog = "https://github.com/tobixen/calendar-cli/releases/tag/${finalAttrs.src.tag}";
+     description = "Simple command-line CalDav client";
+     homepage = "https://github.com/tobixen/calendar-cli";
+     license = lib.licenses.gpl3Plus;
