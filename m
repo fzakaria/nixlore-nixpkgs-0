@@ -1,26 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: document write permissions
-Date: Wed, 04 Mar 2026 10:33:53 +0000
-Message-ID: <496418.rc2883030764@nixpkgs.nixlore.dev>
-In-Reply-To: <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
-References: <496418@nixpkgs.nixlore.dev> <496418.patch.55b21e9fd6f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: v11.7.0 -> v12.1.0
+Date: Wed, 04 Mar 2026 10:34:23 +0000
+Message-ID: <496509.merged.1772620463@nixpkgs.nixlore.dev>
+In-Reply-To: <496509@nixpkgs.nixlore.dev>
+References: <496509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496418#discussion_r2883030764
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496509
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-> @@ -31,7 +31,7 @@ jobs:
->    commits:
->      if: inputs.baseBranch && inputs.headBranch
->      permissions:
-> -      pull-requests: write
-> +      pull-requests: write # cherry-pick review comments
-
-Should this be more general? e.g.
-```suggestion
-      pull-requests: write # submitting PR reviews
-```
+Merged into master as e23e9a0318294b4336131420565584c95bdc0b5f.
