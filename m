@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/53] python3Packages.python-overseerr: 0.8.0 -> 0.9.0
-Date: Wed, 04 Mar 2026 01:57:32 +0000
-Message-ID: <496442.patch.53f8c55005b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/53] python313Packages.aranet4: 2.5.1 -> 2.6.0
+Date: Wed, 04 Mar 2026 01:57:33 +0000
+Message-ID: <496442.patch.9811124c96b8@nixpkgs.nixlore.dev>
 In-Reply-To: <496442@nixpkgs.nixlore.dev>
 References: <496442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/53f8c55005b0c21c8d2171e0c370f857d441cde5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496442/commits/9811124c96b851e7f16c7adc3a9a2f931ff9db6b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Anrijs/Aranet4-Python/releases/tag/v2.6.0
 ---
- pkgs/development/python-modules/python-overseerr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aranet4/default.nix          | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-overseerr/default.nix b/pkgs/development/python-modules/python-overseerr/default.nix
-index 40d22e5f2b83..040416961f67 100644
---- a/pkgs/development/python-modules/python-overseerr/default.nix
-+++ b/pkgs/development/python-modules/python-overseerr/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/aranet4/default.nix b/pkgs/development/python-modules/aranet4/default.nix
+index 4977c5269e2e..87c862c8fa76 100644
+--- a/pkgs/development/python-modules/aranet4/default.nix
++++ b/pkgs/development/python-modules/aranet4/default.nix
+@@ -3,7 +3,6 @@
+   bleak,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   pytestCheckHook,
+   requests,
+   setuptools,
+@@ -11,25 +10,16 @@
  
  buildPythonPackage rec {
-   pname = "python-overseerr";
--  version = "0.8.0";
-+  version = "0.9.0";
+   pname = "aranet4";
+-  version = "2.5.1";
++  version = "2.6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-overseerr";
+     owner = "Anrijs";
+     repo = "Aranet4-Python";
      tag = "v${version}";
--    hash = "sha256-izgUTgRG63FUjb8mH1W4yXFRvwPWIWPKsSiY9awq9SM=";
-+    hash = "sha256-9sJWglF1EqwXG0Cj1hOtNE2dYTmxIZoVWHYT5I4RQu0=";
+-    hash = "sha256-/FBrP4aceIX9dcZmm+k13PSAPuK4SQenjWqOAFPSvL8=";
++    hash = "sha256-9dVa2RCsA+cs0fA8rLaOnikedEDz6fSfQ1tfAV0A7Eo=";
    };
  
-   build-system = [ poetry-core ];
+-  patches = [
+-    # https://github.com/Anrijs/Aranet4-Python/pull/62
+-    (fetchpatch {
+-      name = "fix-for-failing-test-with-bleak-1.1.0.patch";
+-      url = "https://github.com/Anrijs/Aranet4-Python/pull/62/commits/0117633682050c77cd00ead1bce93375367d7a3c.patch";
+-      hash = "sha256-S4Di6bKbapCpDdOIy4sSiG9dO7OZq5ixjjK+ux4EEp0=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -49,7 +39,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to interact with Aranet4 devices";
+     homepage = "https://github.com/Anrijs/Aranet4-Python";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/Anrijs/Aranet4-Python/releases/tag/v${version}";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "aranetctl";
+   };
