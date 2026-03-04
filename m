@@ -1,17 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_22: 22.1.0-rc3 -> 22.1.2
-Date: Wed, 04 Mar 2026 17:04:17 +0000
-Message-ID: <493742.r3890768402@nixpkgs.nixlore.dev>
-In-Reply-To: <493742@nixpkgs.nixlore.dev>
-References: <493742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: 5.5.0 -> 5.6.0
+Date: Wed, 04 Mar 2026 18:20:48 +0000
+Message-ID: <493733.c3999318897@nixpkgs.nixlore.dev>
+In-Reply-To: <493733@nixpkgs.nixlore.dev>
+References: <493733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493742#pullrequestreview-3890768402
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493733#issuecomment-3999318897
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493733`
+Commit: `7c2f21a8bebde5a605045998808c7b7a2d47d267`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatzone-desktop
