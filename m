@@ -1,22 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.pkgsMusl.gcc: Use libssp_nonshared from musl
-Date: Wed, 04 Mar 2026 16:53:33 +0000
-Message-ID: <496518.rc2884929309@nixpkgs.nixlore.dev>
-In-Reply-To: <496518.patch.82c6fd534444@nixpkgs.nixlore.dev>
-References: <496518@nixpkgs.nixlore.dev> <496518.patch.82c6fd534444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc: 1.0.36 -> 1.0.37
+Date: Wed, 04 Mar 2026 17:00:14 +0000
+Message-ID: <496201.c3998859109@nixpkgs.nixlore.dev>
+In-Reply-To: <496201@nixpkgs.nixlore.dev>
+References: <496201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496518#discussion_r2884929309
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496201#issuecomment-3998859109
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-> @@ -252,3 +252,4 @@ optionals noSysDirs (
->      hash = "sha256-8I2G4430gkYoWgUued4unqhk8ZCajHf1dcivAeuLZ0E=";
->    })
->  ]
-> +++ optional (targetPlatform.isMusl && targetPlatform.isx86_32) ./libssp-noshared-musl32.patch
+I tried to use the nixosTest with `package = pkgs.tinc;` to validate this bump. That didn't work. But since i then noticed that it also doesn't work with the old version no relevant knowledge was gained. Since i'm not an actice user of this package i'll leave it there.
 
-Why limit this to `isx86_32`? Alpine applies the same patch to all musl targets.
+Commenting this so that others, who may try do the same, are warned that you would have to do at least some digging to get that working (JFTR i've done zero digging at all).
