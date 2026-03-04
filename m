@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 3.13.3 -> 3.13.4
-Date: Wed, 04 Mar 2026 09:11:52 +0000
-Message-ID: <496337.c3996227182@nixpkgs.nixlore.dev>
-In-Reply-To: <496337@nixpkgs.nixlore.dev>
-References: <496337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vscode: system-wide policies option
+Date: Wed, 04 Mar 2026 09:13:17 +0000
+Message-ID: <496195.r3888107210@nixpkgs.nixlore.dev>
+In-Reply-To: <496195@nixpkgs.nixlore.dev>
+References: <496195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496337#issuecomment-3996227182
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496195#pullrequestreview-3888107210
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #496522
+Approved.
+
+Reviewed-by: FriedrichAltheide <FriedrichAltheide@users.noreply.github.com>
