@@ -1,24 +1,35 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Vscode 1.110
-Date: Wed, 04 Mar 2026 21:43:42 +0000
-Message-ID: <496708.rc2886289757@nixpkgs.nixlore.dev>
-In-Reply-To: <496708.patch.1ac2f8781f65@nixpkgs.nixlore.dev>
-References: <496708@nixpkgs.nixlore.dev> <496708.patch.1ac2f8781f65@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 21:43:43 +0000
+Message-ID: <496708.r3892214955@nixpkgs.nixlore.dev>
+In-Reply-To: <496708@nixpkgs.nixlore.dev>
+References: <496708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496708#discussion_r2886289757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496708#pullrequestreview-3892214955
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -67,7 +71,7 @@ buildVscode {
->  
->    src = fetchurl {
->      name = "VSCode_${version}_${plat}.${archive_fmt}";
+## Pull request overview
 
-`name` is still based on `${version}` while the actual downloaded artifact is keyed by `${downloadVersion}`. When `version` is `X.Y` this produces an internal filename that doesn’t match the URL version (`X.Y.0`), which can be confusing during debugging/logging; consider switching the `name` to use `${downloadVersion}` (or alternatively keep `version` normalized to `X.Y.Z` and drop the mismatch).
-```suggestion
-    name = "VSCode_${downloadVersion}_${plat}.${archive_fmt}";
-```
+Updates the VS Code package to 1.110 and adjusts version handling so downloads work even when upstream releases are tagged as `X.Y` but binaries are served under `X.Y.Z`.
+
+**Changes:**
+- Bumped VS Code version/rev and updated hashes for all supported platforms.
+- Added a `downloadVersion` normalization to pad `version` to `X.Y.Z` for download URLs.
+- Relaxed the updater script’s version validation to allow `X.Y` tags.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 3 comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/applications/editors/vscode/vscode.nix | Bumps VS Code to 1.110 and normalizes the download URL version format. |
+| pkgs/applications/editors/vscode/update-vscode.sh | Accepts `X.Y` versions from GitHub tags in addition to `X.Y.Z`. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
