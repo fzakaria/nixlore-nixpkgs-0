@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dyff: 1.10.5 -> 1.11.2
-Date: Wed, 04 Mar 2026 20:37:15 +0000
-Message-ID: <496690.patch.0a1210c34b09@nixpkgs.nixlore.dev>
-In-Reply-To: <496690@nixpkgs.nixlore.dev>
-References: <496690@nixpkgs.nixlore.dev>
+Subject: Re: hyprland: split withSystemd into withSystemd & withUWSM
+Date: Wed, 04 Mar 2026 20:40:56 +0000
+Message-ID: <496640.c4000153561@nixpkgs.nixlore.dev>
+In-Reply-To: <496640@nixpkgs.nixlore.dev>
+References: <496640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496690/commits/0a1210c34b09bd82637e4474d77ae40188b18762
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496640#issuecomment-4000153561
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dy/dyff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'd leave the package as is and provide a wrapper to optionally remove the uwsm session file. Fiddling with flags means recompiling the entire package just to remove a file.
 
-diff --git a/pkgs/by-name/dy/dyff/package.nix b/pkgs/by-name/dy/dyff/package.nix
-index fd8d7a29d9d0..6b2283b2d385 100644
---- a/pkgs/by-name/dy/dyff/package.nix
-+++ b/pkgs/by-name/dy/dyff/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dyff";
--  version = "1.10.5";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "homeport";
-     repo = "dyff";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-6DmRNaquyAKaitmgkw6wXS4127PpMgSrFep/2d0yegY=";
-+    sha256 = "sha256-+z9AaoSu7FNRI+jPwW6s0qRHz2roPXq4/CTNDOQW77Y=";
-   };
- 
--  vendorHash = "sha256-3aaiiT87hPa3+u3E2wQrdLDb+eM49z3VnehQoxn/tbI=";
-+  vendorHash = "sha256-vpmgSQKmnvaos4ZVuk4R419doAdULjtg95y5ORRwhZg=";
- 
-   subPackages = [
-     "cmd/dyff"
+I've tried to see whether overriding with `overrideAttrs(_: _: { passthru.providedSessions = ["hyprland"]; })` did anything, but it seems the displayManager code that builds the `desktops` package only uses that to check the existence of the sessions listed, while linking the entire `*sessions` dir.
+
+https://github.com/NixOS/nixpkgs/blob/8c809a146a140c5c8806f13399592dbcb1bb5dc4/nixos/modules/services/display-managers/default.nix#L31-L36
