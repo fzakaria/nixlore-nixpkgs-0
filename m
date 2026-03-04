@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qxmpp: 1.13.0 -> 1.14.3
-Date: Wed, 04 Mar 2026 09:40:13 +0000
-Message-ID: <485042.merged.1772617213@nixpkgs.nixlore.dev>
-In-Reply-To: <485042@nixpkgs.nixlore.dev>
-References: <485042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stevenblack: add `whitelistRegex` option
+Date: Wed, 04 Mar 2026 15:39:20 +0000
+Message-ID: <484658.c3998347193@nixpkgs.nixlore.dev>
+In-Reply-To: <484658@nixpkgs.nixlore.dev>
+References: <484658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485042
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484658#issuecomment-3998347193
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0718b943a3eb1c59d376fa72fafd073b2066ef8.
+> Heya, is there any update?
+
+Sorry about that, I've been so busy with school and work that it completely slipped my mind to check this PR.
+
+I'll review it today and provide my comments/approval by tonight.
