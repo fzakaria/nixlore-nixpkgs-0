@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] mdbook-linkcheck2: init at 0.12.0
-Date: Wed, 04 Mar 2026 13:22:39 +0000
-Message-ID: <491741.closed.1772630559@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 13:22:41 +0000
+Message-ID: <491741.reopened.1772630561@nixpkgs.nixlore.dev>
 In-Reply-To: <491741@nixpkgs.nixlore.dev>
 References: <491741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
