@@ -1,12 +1,12 @@
 From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] fairymax: use https for sources
-Date: Wed, 04 Mar 2026 13:14:58 +0000
-Message-ID: <496560.patch.e3b74d27198d@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] fastjet: use https for sources
+Date: Wed, 04 Mar 2026 13:14:59 +0000
+Message-ID: <496560.patch.7e6f27cf4fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <496560@nixpkgs.nixlore.dev>
 References: <496560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/e3b74d27198df18f9247e29f25e539b685506db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496560/commits/7e6f27cf4fd4b4e7223d253ded97898892184bf7
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
- pkgs/by-name/fa/fairymax/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fa/fastjet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fa/fairymax/package.nix b/pkgs/by-name/fa/fairymax/package.nix
-index a28e8eed65ca..e07a806b99a6 100644
---- a/pkgs/by-name/fa/fairymax/package.nix
-+++ b/pkgs/by-name/fa/fairymax/package.nix
-@@ -9,12 +9,12 @@ stdenv.mkDerivation rec {
-   version = "4.8";
+diff --git a/pkgs/by-name/fa/fastjet/package.nix b/pkgs/by-name/fa/fastjet/package.nix
+index e50b2f0d491b..2f165241ff7a 100644
+--- a/pkgs/by-name/fa/fastjet/package.nix
++++ b/pkgs/by-name/fa/fastjet/package.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "3.4.3";
  
    src = fetchurl {
--    url = "http://home.hccnet.nl/h.g.muller/fmax4_8w.c";
-+    url = "https://home.hccnet.nl/h.g.muller/fmax4_8w.c";
-     hash = "sha256-ikn+CA5lxtDYSDT+Nsv1tfORhKW6/vlmHcGAT9SFfQc=";
-   };
- 
-   ini = fetchurl {
--    url = "http://home.hccnet.nl/h.g.muller/fmax.ini";
-+    url = "https://home.hccnet.nl/h.g.muller/fmax.ini";
-     hash = "sha256-lh2ivXx4jNdWn3pT1WKKNEvkVQ31JfdDx+vqNx44nf8=";
+-    url = "http://fastjet.fr/repo/fastjet-${finalAttrs.version}.tar.gz";
++    url = "https://fastjet.fr/repo/fastjet-${finalAttrs.version}.tar.gz";
+     hash = "sha256-zBdUcb+rhla4xhg6jl6a0F1fdQbkbzISqagjCQW49qM=";
    };
  
