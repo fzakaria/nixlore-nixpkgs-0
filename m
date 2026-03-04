@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bsky-cli: 0.0.74 -> 0.0.76
-Date: Wed, 04 Mar 2026 04:19:57 +0000
-Message-ID: <496472.patch.b74acadccfd8@nixpkgs.nixlore.dev>
-In-Reply-To: <496472@nixpkgs.nixlore.dev>
-References: <496472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwhspr-rs: 0.3.20 -> 0.3.22
+Date: Wed, 04 Mar 2026 04:20:44 +0000
+Message-ID: <496433.c3995168783@nixpkgs.nixlore.dev>
+In-Reply-To: <496433@nixpkgs.nixlore.dev>
+References: <496433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496472/commits/b74acadccfd89cf23f5d20959e6b9c799fde56fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496433#issuecomment-3995168783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bs/bsky-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@CodeF53 wants to merge this PR.
 
-diff --git a/pkgs/by-name/bs/bsky-cli/package.nix b/pkgs/by-name/bs/bsky-cli/package.nix
-index 905be6a65b4c..1e0844d01d50 100644
---- a/pkgs/by-name/bs/bsky-cli/package.nix
-+++ b/pkgs/by-name/bs/bsky-cli/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "bsky-cli";
--  version = "0.0.74";
-+  version = "0.0.76";
- 
-   src = fetchFromGitHub {
-     owner = "mattn";
-     repo = "bsky";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pLgPQYL4+BErqRe09Pj94gLt/OoxEt9r4n+gZtZSS4Y=";
-+    hash = "sha256-R8cKWVNk5gXj+wd0d1ZYSkxuXToXB2UZJsF7sCYGMqw=";
-   };
- 
-   vendorHash = "sha256-f9LZHJ5yXWUUh6HdF2JPEBucWuVud3YX5l2MkHs6UXc=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: CodeF53 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CodeF53 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
